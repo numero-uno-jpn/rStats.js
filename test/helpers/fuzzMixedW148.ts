@@ -386,18 +386,19 @@ const logicalSubsetNA = (c: FuzzCase): boolean => Array.isArray(c.opts.subset) &
 const nAGQ = (c: FuzzCase): number => Number(c.opts.nAGQ ?? 1);
 const fam = (c: FuzzCase): string => String(c.opts.family ?? "gaussian");
 const linkOf = (c: FuzzCase): string | undefined => (c.opts.link === undefined ? undefined : String(c.opts.link));
+const ON: Record<string, string[]> = {};
 const KNOWN_MIXED: KnownFuzz[] = [
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => ["scaleHuge", "scaleTiny", "offset", "pow2"].some((a) => has(c, a)) && rError(FIT_FAILS)(c), reason: SCALE_FAIL })),
+  ...on("SCALE_FAIL").map((fn) => ({ fn, when: (c: FuzzCase) => ["scaleHuge", "scaleTiny", "offset", "pow2"].some((a) => has(c, a)) && rError(FIT_FAILS)(c), reason: SCALE_FAIL })),
   { fn: "lmer.w148", when: (c) => has(c, "weights0") && weighted(c), reason: WEIGHT0 },
   { fn: "lmer.w148", when: (c) => logicalSubsetNA(c) && c.opts["na.action"] === "exclude" && [...fieldGaps(c).keys()].every((k) => k === "fitted" || k === "residuals"), reason: SUBSET_NA },
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => /criterion decreases without bound/.test(jsError(c)) && c.r.error === undefined, reason: UNBOUNDED })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => /fitted exactly by the fixed effects/.test(jsError(c)) && c.r.error === undefined, reason: EXACT_FIXED })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => /theta overflows in the units of the data/.test(jsError(c)) && has(c, "scaleTiny"), reason: TINY_SLOPE })),
-  ...ALL_FNS().map((fn) => ({ fn, when: jsBetter, reason: MIXED_BETTER })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => sameFit(c, Infinity) && boundaryOnly(c) && fixedGaps(c, ["theta", "messages"]) <= 1e-3, reason: BOUNDARY })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => !sameFit(c, 1e-7) && sameFit(c, Infinity) && fixedGaps(c, ["messages"]) <= 1e3 * thetaGap(c), reason: FLAT })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => ((jsResult(c)?.warnings as string[] | undefined) ?? []).some((w) => /^REML with one residual degree of freedom/.test(w)) && sameFit(c, Infinity), reason: REML_ONE_DF })),
-  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => onlyWarnings(c) && rConvergence(c), reason: CONV_WARNINGS })),
+  ...on("UNBOUNDED").map((fn) => ({ fn, when: (c: FuzzCase) => /criterion decreases without bound/.test(jsError(c)) && c.r.error === undefined, reason: UNBOUNDED })),
+  ...on("EXACT_FIXED").map((fn) => ({ fn, when: (c: FuzzCase) => /fitted exactly by the fixed effects/.test(jsError(c)) && c.r.error === undefined, reason: EXACT_FIXED })),
+  ...on("TINY_SLOPE").map((fn) => ({ fn, when: (c: FuzzCase) => /theta overflows in the units of the data/.test(jsError(c)) && has(c, "scaleTiny"), reason: TINY_SLOPE })),
+  ...on("MIXED_BETTER").map((fn) => ({ fn, when: jsBetter, reason: MIXED_BETTER })),
+  ...on("BOUNDARY").map((fn) => ({ fn, when: (c: FuzzCase) => sameFit(c, Infinity) && boundaryOnly(c) && fixedGaps(c, ["theta", "messages"]) <= 1e-3, reason: BOUNDARY })),
+  ...on("FLAT").map((fn) => ({ fn, when: (c: FuzzCase) => !sameFit(c, 1e-7) && sameFit(c, Infinity) && fixedGaps(c, ["messages"]) <= 1e3 * thetaGap(c), reason: FLAT })),
+  ...on("REML_ONE_DF").map((fn) => ({ fn, when: (c: FuzzCase) => ((jsResult(c)?.warnings as string[] | undefined) ?? []).some((w) => /^REML with one residual degree of freedom/.test(w)) && sameFit(c, Infinity), reason: REML_ONE_DF })),
+  ...on("CONV_WARNINGS").map((fn) => ({ fn, when: (c: FuzzCase) => onlyWarnings(c) && rConvergence(c), reason: CONV_WARNINGS })),
   { fn: "contest.lmer.w148", when: (c) => c.r.warnings.some((w) => /Contrast is rank deficient/.test(w)) && c.opts.joint !== false && nums(c.opts.rhs ?? 0).some((v) => v !== 0), reason: RANK_RHS },
   { fn: "contest.lmer.w148", when: (c) => c.opts.joint === false && nums(c.opts.rhs ?? 0).length > 1 && rError(/length\(rhs\) == 1L is not TRUE/)(c), reason: RHS_ROWS },
   { fn: "predict.lmer.w148", when: (c) => rError(/object 'X' not found/)(c) && c.opts["random.only"] === true, reason: X_NOT_FOUND },
@@ -423,6 +424,10 @@ const KNOWN_MIXED: KnownFuzz[] = [
 ];
 function ALL_FNS(): string[] {
   return Object.keys(CALLS);
+}
+/** The functions a rule over several functions applies to (those where it occurs; all where not listed) */
+function on(rule: string): string[] {
+  return ON[rule] ?? ALL_FNS();
 }
 export const KNOWN: KnownFuzz[] = [...KNOWN_MIXED];
 // lme4's convergence warnings (and those of its optimiser with the tighter stopping rules) are not rStats.js's (D0542,

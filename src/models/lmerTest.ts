@@ -541,7 +541,7 @@ export interface LmerContestOptions {
 export interface LmerContestF extends DataUsageResult {
   /** Whether the rows were tested jointly: always `true` here. */
   joint: true;
-  /** R's `Sum Sq`: F σ² NumDF. */
+  /** R's `Sum Sq`: Mean Sq NumDF. */
   sumSq: number[];
   /** R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out). */
   meanSq: number[];
