@@ -1,0 +1,100 @@
+x0 5.550791666666667 h 0.0085050000000000004 
+emmeans 2.0.6 
+coef names: c1|c2 c2|c3 c3|c4 Aa2 Aa3 x Aa2:x Aa3:x Bb2 
+zeta Bb2 -0.914041441484628 
+== linear.predictor rows of the trend: 6 key: A B 
+   A  B           trend              FD  trend_x_exp_zb trend_x_exp_half_zb
+1 a1 b1  0.003919158989  0.003919158989  0.003919158989      0.002481483003
+2 a2 b1 -0.390540330126 -0.390540330126 -0.390540330126     -0.247277335214
+3 a3 b1 -1.771948846869 -1.771948846869 -1.771948846869     -1.121939925765
+4 a1 b2  0.003919158989  0.009775883922  0.001571193695      0.002481483003
+5 a2 b2 -0.390540330126 -0.974157196766 -0.156567902964     -0.247277335214
+6 a3 b2 -1.771948846869 -4.419919246037 -0.710375584064     -1.121939925765
+  trend_div_exp_zb
+1   0.003919158989
+2  -0.390540330126
+3  -1.771948846869
+4   0.009775883922
+5  -0.974157196766
+6  -4.419919246037
+== latent rows of the trend: 6 key: A B 
+   A  B           trend              FD  trend_x_exp_zb trend_x_exp_half_zb
+1 a1 b1 -0.003919158989 -0.006189769249 -0.003919158989     -0.002481483003
+2 a2 b1  0.390540330126  0.616804404345  0.390540330126      0.247277335214
+3 a3 b1  1.771948846869  2.798547982663  1.771948846869      1.121939925765
+4 a1 b2 -0.003919158989 -0.006189769249 -0.001571193695     -0.002481483003
+5 a2 b2  0.390540330126  0.616804404345  0.156567902964      0.247277335214
+6 a3 b2  1.771948846869  2.798547982663  0.710375584064      1.121939925765
+  trend_div_exp_zb
+1  -0.003919158989
+2   0.390540330126
+3   1.771948846869
+4  -0.009775883922
+5   0.974157196766
+6   4.419919246037
+== (c) linear.predictor by A against the plain mean of the full grid
+NOTE: Results may be misleading due to involvement in interactions
+[1] "A"         "B"         "cut"       "emmean"    "SE"        "df"       
+[7] "asymp.LCL" "asymp.UCL"
+ A        emmean          SE  df    asymp.LCL    asymp.UCL
+ a1  0.586806499 0.502701951 Inf -0.398471221  1.572084218
+ a2 -0.964511796 0.765609614 Inf -2.465079066  0.536055474
+ a3  4.037303500 4.531298186 Inf -4.843877749 12.918484748
+
+Results are averaged over the levels of: B, cut 
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+mean of the full grid by A:  0.649163147772 -1.067005077896  4.466325193467 
+ A  B        emmean          SE  df    asymp.LCL    asymp.UCL
+ a1 b1  0.371546640 0.361390370 Inf -0.336765471  1.079858750
+ a2 b1 -0.610697253 0.490809918 Inf -1.572667015  0.351272509
+ a3 b1  2.556288234 2.934027852 Inf -3.194300685  8.306877154
+ a1 b2  0.926779656 0.782129894 Inf -0.606166768  2.459726080
+ a2 b2 -1.523312903 1.366538134 Inf -4.201678429  1.155052623
+ a3 b2  6.376362153 7.524378408 Inf -8.371148533 21.123872838
+
+Results are averaged over the levels of: cut 
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+mean of the full grid by A, B:  0.371546639517 -0.610697252917  2.556288234038  0.926779656028 -1.523312902876  6.376362152896 
+== D1549
+-- R0 emmeans, no offset, type response 
+   A        rate           SE
+1 a1 3.896338879 1.0077312577
+2 a2 7.125477572 1.3347150739
+3 a3 3.253827548 0.8943577996
+-- R1 ref_grid offset 0.5, type response 
+   A    x         rate
+1 a1 3.25  6.423976788
+2 a2 3.25 11.747926437
+3 a3 3.25  5.364654690
+-- R2 ref_grid offset 0.5, regrid response 
+   A    x         rate
+1 a1 3.25  6.423976788
+2 a2 3.25 11.747926437
+3 a3 3.25  5.364654690
+-- R3 emmeans of ref_grid(offset 0.5), regrid response 
+   A      emmean           SE
+1 a1 1.860037363 0.2586354239
+2 a2 2.463676752 0.1873158761
+3 a3 1.679832011 0.2748633068
+-- R4 emmeans offset 0.5, regrid response 
+   A        rate           SE
+1 a1 4.396338879 1.0077312577
+2 a2 7.625477572 1.3347150739
+3 a3 3.753827548 0.8943577996
+-- R5 emmeans offset 0.5, type response afterwards 
+   A         rate          SE
+1 a1  6.423976788 1.661467960
+2 a2 11.747926437 2.200573133
+3 a3  5.364654690 1.474546728
+-- R6 emmeans offset 0.5, type response in the call 
+   A         rate          SE
+1 a1  6.423976788 1.661467960
+2 a2 11.747926437 2.200573133
+3 a3  5.364654690 1.474546728
+-- R7 emmeans of ref_grid(regrid response), offset 0.5 
+   A        rate           SE
+1 a1 4.396338879 1.0077312577
+2 a2 7.625477572 1.3347150739
+3 a3 3.753827548 0.8943577996

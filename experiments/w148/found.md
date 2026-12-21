@@ -10,3 +10,8 @@ Each line: where it was found, the case, what R does, the block that takes it.
 - **B3 (mixed): lmer under ML with one residual degree of freedom.** Found in A0 (D1551). On y 1.2, 0.4, 2.9, 2.1;
   x1 0, 1, 0, 1; x2 0.3, 0.1, 0.9, 0.2; g a, a, b, b, `lmer("y ~ x1 + x2 + (1 | g)", data, { REML: false })` stops
   with "lmer: the minimisation of the criterion over theta did not converge". Compare with lme4.
+- **B5 (emmeans): linear.predictor averaged over the scale model's factor (D1548's unresolved part).** Found in C
+  (experiments/w148/c/01-verify-a.R, emmeans 2.0.6): emmeans averages the rows of the grid's linear functions, the scale
+  model's design included, and applies the scale once: by A over B (b2 with scale coefficient zeta) and cut, the mean
+  is the location's linear predictor times exp(-S_bar * zeta), S_bar the averaged scale design (0.5), not the mean of
+  the scaled values. Make rStats.js's emmeans (and the difference quotients of emtrends) follow it.
