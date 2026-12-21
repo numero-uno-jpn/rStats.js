@@ -51,3 +51,40 @@
   (lmer のリンクは恒等、random.only では足さない)。exempt にせずこの形で照合する。
 - glmer の fz_alone は family 既定 (gaussian・恒等) なので rStats.js はエラー (D0559)。optionsCombined no の組のための行で、
   照合は D0559 だけ。fz_oneway の glmer は family binomial を土台にした。
+
+## 2026-12-22 — 試しの実行と仕分け (関数ごとに分けて R、一時の場所の try1〜3)
+
+- 実験の作りの直し: fz_alone の空の選択肢 (startsWith(NULL))、ranova の当て直しが REML を局所変数から読めない (GREML)、
+  glmer の etastart (リンクが平均を受けないとき)、lme4 が標準出力に書く "(5!=1)" (glmer の nAGQ 0 など。capture.output)。
+  largeN の記録が大きい (34 件で 19 MB): fitted・residuals は先頭 20 行だけ、predict は newdata を必ず、数は 1/4 の倍数。
+- 見つかった rStats.js の誤り (直した。changelog-lines.md の Fixed):
+  1. lsMeans: emmeans の入れ子の検出で、空のセルのある A * B で lmerTest の NA (推定できない) のところに値を出していた。
+     pairwise で推定できない差があると TypeError ("s.data.t.ratio is not iterable": emmeans が z.ratio の名前にする)。
+     → emmeans(nesting: null) と列の名前の両方を読む。
+  2. lmer: θ によらない基準 (REML で n − p = 1、Z の列が X の列の中) で θ = 1e8 の丸めが見つけた点より低く出て
+     "criterion decreases without bound" のエラーになっていた (1.34.0 からの検査)。→ θ 1e4 でも見つけた点より低いことを
+     条件に (限りなく下がる基準・極限に下がる基準 (D1108 の型) はどちらも 1e4 で既に低い)。1e8 で分解できないときは 1e6。
+  3. lmerTest の Kenward-Roger の Sum Sq・Mean Sq: B3 は F σ² (尺度づけ後) としたが、lmerTest は尺度づけ前の Wald の F × σ²
+     (02-kr-mean-sq.mts: 2 自由度の項で R の Sum Sq = rStats.js の値 / λ、λ 0.9963・0.9961・0.9242 で 1e-9 まで。直す前の
+     rStats.js の値は 0.62531・1.70428・0.13190、R は 0.62763・1.71102・0.14272)。B3 の 03 の例は λ 0.99999 で見分けられなかった。
+  4. lmerStep: 固定効果の表に keep の項と別名の項 (検定のない NaN) を出していなかった (lmerTest は Eliminated 0 で出す)。
+     別名の項が最初にあると NaN の p で除去が止まっていた (R の which.max は NA を飛ばす)。
+  5. glmer の subset が mustart・etastart を絞っていなかった ("variable lengths differ (found for '(mustart)')")。
+  6. glmer: 与えた start (固定効果 -6.5e5 など) から最小化が終わらないとき、glmer の既定の出発点からやり直す (lme4 は
+     そこから当てはめる。rStats.js の基準の方が低い)。
+- R の実験: 03-nagq-weight0-typeII (nAGQ 0.5 は lme4 の "theta size mismatch"、1.5・2.5 は 1・2 として扱う → D1574。
+  gaussian・log の glmer で重み 0 の行があると lme4 の基準は Inf で出発点のまま → D1575。lmerTest の Type II の x (x * A) は
+  x の尺度で変わる → D1576)。04-predict-sefit-aliased (新しい水準の行の se.fit: 下の未解明 2)。
+- 新しい差異: D1574 (r-fails)、D1575 (r-fails)、D1576 (r-bug)、D1577 (意図的: lmerStep の alpha は [0, 1] だけ。lmerTest は
+  どんな数も受ける。B3 の試験 lmerStep148 が決めていた RangeError をそのまま)、D1578 (r-fails: se.fit と式の re.form で
+  lme4 の predict が止まる)。D0988 の文に「境界の局所最小で警告なしに止まる」と検査の条件を足した。
+- 未解明 (KNOWN に UNRESOLVED として):
+  - UNRESOLVED-B3b-1 (実験 3 回、js/gfail・g1208・g1208b): 応答が中央値の 100 倍 (inverse.gaussian の sqrt・log) や事前重み
+    1e8 (gaussian の sqrt・logit、Gamma の cloglog) の glmer で、rStats.js の PIRLS か最小化が終わらない (外れの行を除くか
+    重みを 5 にすると当てはまる)。lme4 は値を返す (出発点のままや基準 -1.7e9 のものも)。
+  - UNRESOLVED-B3b-2 (実験 3 回、04 と js/pred4): lme4 の新しい水準の行の se.fit は固定部分の標準誤差より小さい (釣り合った
+    データで 0.4377 と 0.4657。既知の水準の行は 1e-9 まで一致)。6 行・別名の列・外れ値の例では lme4 が全行に同じ 35.612 を出す。
+- 既知の差異の規則 (test/helpers/fuzzMixedW148.ts): D1099・D0542/D0555 (基準)・平らな基準・境界・D0556 (収束の警告は比べない:
+  fuzzMixedNew と同じ)・D1567・D1571・D0988・D0548・D1095・D1551・D1093・D1094・D1092・D0565・D0558・D0559・D1536・D1102・
+  D0618・ブートストラップの当て直し (fuzzMixedNew の replicates を写した)、ranova・step の当て直しの止まり方 (1e-3)、境界の
+  項の LRT の p 値 (1 の近く)。
