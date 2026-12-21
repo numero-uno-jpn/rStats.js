@@ -147,7 +147,8 @@ export const CALLS: Record<string, FuzzCall> = onceEach({
     call: (i, o: Any) => {
       const d = frame(i.data);
       const f = lmer(i.formula, d, i.offset === "default" ? { offset: d.o as number[] } : i.offset === "column" ? { offset: "o" } : {});
-      const opts: Any = { ...o, ...reFormOf(o) };
+      // (R's re.form NA is lmerPredict's false, NULL its null)
+      const opts: Any = { ...o, ...(o.reForm === undefined ? {} : { reForm: o.reForm === "NULL" ? null : o.reForm === "NA" ? false : o.reForm }) };
       if (i.newdata !== undefined) opts.newdata = frame(i.newdata);
       if (o.newoffset !== undefined) opts.newoffset = nums(o.newoffset);
       const p = lmerPredict(f, opts);
@@ -232,7 +233,75 @@ export const jsError = (c: FuzzCase): string => {
   }
 };
 
-export const KNOWN: KnownFuzz[] = [];
+const rValue = (c: FuzzCase): Record<string, unknown> => (c.r.value ?? {}) as Record<string, unknown>;
+const rError = (re: RegExp) => (c: FuzzCase): boolean => re.test(c.r.error ?? "");
+const has = (c: FuzzCase, axis: string): boolean => ((c.axes as string[] | undefined) ?? []).includes(axis);
+const relGap = (a: number, b: number): number => (a === b || (Number.isNaN(a) && Number.isNaN(b)) ? 0 : Math.abs(a - b) / Math.max(1, Math.abs(b)));
+/** rStats.js's criterion and theta against R's, relative (crit: signed, negative where rStats.js's is lower) */
+function fitGap(c: FuzzCase): { crit: number; theta: number } | undefined {
+  const js = jsResult(c);
+  const r = rValue(c);
+  if (js === undefined || r.crit === undefined || js.crit === undefined) return undefined;
+  const rc = nums(r.crit)[0]!;
+  const jc = Number(js.crit);
+  const rt = nums(r.theta);
+  const jt = js.theta as number[];
+  const theta = rt.length !== jt.length ? Infinity : Math.max(0, ...jt.map((v, j) => ((v === 0) !== (rt[j] === 0) ? Math.abs(v - rt[j]!) / Math.max(1, Math.abs(rt[j]!)) + (Math.abs(v - rt[j]!) > 1e-4 ? 1 : 0) : relGap(v, rt[j]!))));
+  return { crit: (jc - rc) / Math.max(1, Math.abs(rc)), theta };
+}
+/** rStats.js's criterion lower than R's by more than 1e-8 (relative): lme4 stops short (D0542, D0555) */
+const jsBetter = (c: FuzzCase): boolean => (fitGap(c)?.crit ?? 0) < -1e-8;
+/** The same criterion to `crit`, theta within `theta` */
+const sameFit = (c: FuzzCase, theta: number, crit = 1e-8): boolean => {
+  const g = fitGap(c);
+  return g !== undefined && Math.abs(g.crit) <= crit && g.theta <= theta;
+};
+const thetaGap = (c: FuzzCase): number => fitGap(c)?.theta ?? Infinity;
+/** The compared fields that differ, with the largest gap of each (relative above 1; Infinity: a length, a string, NaN in one) */
+function fieldGaps(c: FuzzCase): Map<string, number> {
+  const out = new Map<string, number>();
+  const js = jsResult(c);
+  if (js === undefined || c.r.value === undefined) return out;
+  for (const [k, rv] of Object.entries(rValue(c))) {
+    if (["crit", "theta", "term", "levels"].includes(k)) continue;
+    const jv = js[k];
+    if (typeof rv === "string" || (Array.isArray(rv) && rv.some((x) => typeof x === "string" && Number.isNaN(Number(x)) && x !== "NA" && x !== "NaN" && x !== "Inf" && x !== "-Inf"))) {
+      if (JSON.stringify([rv].flat()) !== JSON.stringify([jv].flat())) out.set(k, Infinity);
+      continue;
+    }
+    const a = [jv].flat() as number[];
+    const b = nums(rv);
+    if (a.length !== b.length) { out.set(k, Infinity); continue; }
+    const g = Math.max(0, ...b.map((v, j) => (Number.isNaN(v) !== Number.isNaN(Number(a[j])) ? Infinity : relGap(Number(a[j]), v))));
+    if (g > 1e-6) out.set(k, g);
+  }
+  return out;
+}
+const maxGap = (c: FuzzCase): number => Math.max(0, ...fieldGaps(c).values());
+/** Only warnings differ (none of the compared numbers) */
+const onlyWarnings = (c: FuzzCase): boolean => c.r.error === undefined && jsResult(c) !== undefined && fieldGaps(c).size === 0;
+/** lme4's and lmerTest's warnings about their optimiser's convergence (rStats.js gives none: D0556) */
+const CONVERGENCE = /convergence code|failed to converge|Model failed to converge|eigenvalue|numerically singular|unable to evaluate scaled gradient|nearly unidentifiable|degenerate +Hessian/;
+const rConvergence = (c: FuzzCase): boolean => c.r.warnings.some((w) => CONVERGENCE.test(w));
+const weighted = (c: FuzzCase): boolean => c.opts.weights !== undefined;
+
+const FIT_FAILS = /objective in x0 returns NA|Downdated VtV|PIRLS loop|pwrssUpdate did not converge|infinite or missing values in 'x'|invalid argument to unary operator|missing values in object|error in evaluating the argument 'x'/;
+const SCALE_FAIL = "D1099 (r-fails): lme4 fails to fit with a covariate at 1e300, 1e-300 or 1e8 + x (\"objective in x0 returns NA\", \"Downdated VtV is not positive definite\", \"PIRLS loop resulted in NaN value\", lmerTest's Hessian \"infinite or missing values in 'x'\" or \"invalid argument to unary operator\"); rStats.js fits (cf. D0560)";
+const MIXED_BETTER = "D0542, D0555: rStats.js's fit has a lower criterion than lme4's (with the tighter stopping rules): lme4 stops short of the optimum, so the estimates and everything computed from them differ";
+const FLAT = "D0542: the same criterion (to 1e-8), theta apart: the criterion is flat at the optimum (a ridge or a boundary), and the other numbers differ by at most 1e3 times theta's difference";
+const CONV_WARNINGS = "D0556: lmer and the functions of lmerTest give none of lme4's warnings about its optimiser's convergence (convergence codes, gradients, eigenvalues of the Hessian): rStats.js computes the exact optimum";
+const WEIGHT0 = "D1567: a row of prior weight 0 is left out of lmer's likelihood; lme4 counts it (its log-likelihood is -Inf and its estimates move): every number of the fit differs";
+const KNOWN_MIXED: KnownFuzz[] = [
+  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => ["scaleHuge", "scaleTiny", "offset", "pow2"].some((a) => has(c, a)) && rError(FIT_FAILS)(c), reason: SCALE_FAIL })),
+  { fn: "lmer.w148", when: (c) => has(c, "weights0") && weighted(c), reason: WEIGHT0 },
+  ...ALL_FNS().map((fn) => ({ fn, when: jsBetter, reason: MIXED_BETTER })),
+  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => onlyWarnings(c) && rConvergence(c), reason: CONV_WARNINGS })),
+  ...ALL_FNS().map((fn) => ({ fn, when: (c: FuzzCase) => !sameFit(c, 1e-7) && sameFit(c, Infinity) && maxGap(c) <= 1e3 * thetaGap(c), reason: FLAT })),
+];
+function ALL_FNS(): string[] {
+  return Object.keys(CALLS);
+}
+export const KNOWN: KnownFuzz[] = [...KNOWN_MIXED];
 
 /** The parts of the comparison: by function, glmer by array seed (its cases outside the arrays a part of their own) */
 const isLarge = (c: FuzzCase): boolean => (c.axes as string[] | undefined)?.includes("largeN") === true;
