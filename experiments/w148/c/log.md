@@ -58,3 +58,4 @@ by the agent of the block that owns the function (experiments/w148/found.md):
 - B5 = D0942 (free1way with mu) → B2. mu is the null value of the group shift, the coefficient theta = delta - mu; the
   permutation reference distribution is made once from the model constrained to a shift of 0; the interval inverts
   the score test on theta with the same distribution.
+- 最後の版の答え (chatgpt/w148-c の 8b73a181a、区切り A の手直しを含む) を answer.md に保存した (一時ブランチを消す前に)。
