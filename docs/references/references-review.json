@@ -291,14 +291,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "ahern2001": {
@@ -711,14 +711,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "anderson1954": {
@@ -787,14 +787,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "anderson1983": {
@@ -1185,12 +1185,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "austin2011caliper": {
@@ -1255,12 +1255,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "austin2015": {
@@ -1332,12 +1332,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "ayer_brunk_ewing_reid_silverman1955": {
@@ -1463,14 +1463,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "balduzzi2023": {
@@ -1865,14 +1865,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bauer_curran2005": {
@@ -3134,12 +3134,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bowker1948": {
@@ -3916,14 +3916,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "burnham_anderson2002_book": {
