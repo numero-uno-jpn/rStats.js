@@ -57,3 +57,6 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   todo.json を書き直した (8e3c5c395)。fuzzCoverage は通る。計算の試験の失敗は 0。
 - B3 のほかの塊への項目は found.md へ (A2: confintLmer の sig01 の profile の下限 R 0.1387・rStats.js 0.1153、B5: joint_tests の (confounded) の
   df2、道具: na-normalize.mjs を引数なしで流すと 19 ファイルを壊す)。
+- **ユーザーの決定 (B3 の判断待ち):** 項目 6 (glmer の .sigma のプロファイル) は今のまま (NaN と警告、D0674)。最適化の手法の control は受け取って何もしない
+  (エージェントの案、依頼文の「エラー」から変更)。ほかの 5 件 (重み 0・offset の列・subset の番号・名前 lmerStep と lsMeans・デモの例) は推奨どおり。
+  **網羅の配列は今、B4 の前に** → 新しい塊 B3b (依頼文 experiments/w148/request-agent-b3b.ja.md、目標は todo.json を B3 の前の状態に戻すこと)。
