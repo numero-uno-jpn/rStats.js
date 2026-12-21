@@ -37,3 +37,7 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 
 - **C2 (R018):** ChatGPT の答え (c9992e2ba) を受け取った (experiments/w148/c2/)。規則の説明は B2 で R-devel の出力で確かめてから使う (found.md)。
 - **ブランチの片づけ (ユーザーの決定 2026-12-22):** 一時の chatgpt/w148-c・c2 (リモートと手元) と手元の dev/w148-a1 を消した (答えは dev/1.48 に保存済み)。archive/* のブランチ 29 本は同じ名前のタグに移して消した (29 個とも SHA 一致、前からあった archive のタグ 27 個と合わせて 56 個)。ユーザーの別の作業の 3 本は触らない。公開の手順 7 を「archive はタグで」に直した。
+- **rStats Studio の返事 (2026-12-22):** 1.47.0 への意見の返事 (~/.claude/plans/w148/reply-to-studio.ja.md、ユーザーが渡した) を読み、3 件とも
+  そのままで構わない。exponentiate に対応しない結果 (metareg・metabias) ではエラーになる、と受け取り、Studio の側で渡す先を対応する結果だけに
+  絞る (Studio の HANDOFF の「2026-12-22 — To do when moving to rStats.js 1.48.0」)。rStats.js の側の変更はない。B9 に決まりを 1 つ伝えた:
+  対応しない結果に exponentiate を明示して渡したら "always" でも "never" でもエラー (渡さないときは今のまま)。
