@@ -333,7 +333,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mjca",
     when: (c) => given(c, "subsetcat") && c.r.error === undefined && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
-    reason: "UNRESOLVED-mv-2: mjca with subsetcat: rStats.js's dimensions and inertias of the subset analysis differ from the ca package's (R keeps J - Q dimensions of the full table where rStats.js has J_sub - Q_sub; the adjusted inertias differ, 0.093 against 0.141; rStats.js stops with \"empty active category\" on a subset whose category has no row where R fits)",
+    reason: "UNRESOLVED-mv-2 (narrowed in 1.47.0; 1 R experiment, the help, experiments/w147/w3/45a-help-mjca.txt): mjca with subsetcat. Since 1.47.0 rStats.js keeps rows without a category of the subset and up to min(J_sub, J - Q) dimensions (the subset matrix is centred with the full masses): the Burt subset analysis (#566) then has the ca package's singular values (the squares of the subset matrix's), inertias and column results, but not its row coordinates (R puts a row without a subset category at 0; for the others neither the barycentre of the categories' standard or principal coordinates nor rStats.js's u / sqrt(r) gives R's; experiments/w147/w3/c66-mjca-subset.mts). With lambda indicator (#513) R's singular values are those of the full analysis (the subset not used; rStats.js 3 dimensions of the subset matrix); with adjusted (#577) R's subset inertias (0.14125, 0.04254) are not (Q / (Q - 1)) (lambda - 1 / Q) of the subset's or the full analysis's lambda (0.0932, 0.0423 of the subset's)",
   },
   {
     fn: "mjca",

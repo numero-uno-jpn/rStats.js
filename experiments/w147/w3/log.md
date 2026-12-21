@@ -716,3 +716,19 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   So moving the forecast fixtures to 9.1.0 is a review of about 40 new differences and 13 stale known ones (half of them
   warning texts, the rest real changes of ets's estimation and model choice, stlm, auto.arima and ocsb), beside the
   two settled here. Recommendation (judgement pending): keep 9.0.2 for 1.47.0, move in 1.47.x.
+
+## mv-2: mjca's subset analyses (narrowed, c; a part fixed)
+
+- The 3 cases: 513 (lambda indicator, subset of one category of each of the 4 variables: rStats.js no dimension), 566
+  (Burt: rStats.js "empty active category", a row without a subset category) and 577 (adjusted: other inertias).
+- 45a-help-mjca.R (the help: "Indices of subset categories", Greenacre and Pardo 2006; no more). c66-mjca-subset.mts
+  (the subset matrix S = D_r^-1/2 (P_sub - r c_sub') D_c^-1/2 with the full masses, and the full analysis): #566's
+  R singular values are S's squared, all 7 (J_sub; rStats.js kept J_sub - Q_sub = 3); #513's R values are the full
+  analysis's (0.7489 ... = the full indicator's, 5 = J - Q; S's are 0.5551, 0.4215, 0.2534); #577's R values 0.14125,
+  0.04254 fit neither (Q / (Q - 1)) (lambda - 1 / Q) of S's lambda (0.0932, 0.0423) nor of the full analysis's.
+- Fixed (a, part): a row without a subset category is kept (the full masses), and a subset analysis keeps up to
+  min(J_sub, J - Q) dimensions (numerically zero ones left out as before). #566 then has R's sv, inertias, column
+  masses, coordinates, contributions and correlations; its row coordinates differ (R's row without a subset category
+  0 in every dimension; for the others neither the barycentre of the subset categories' standard or principal
+  coordinates nor u / sqrt(r) gives R's). The mjca tests pass (the wg93 subset fixture unchanged).
+- Left (c), the reason rewritten with these facts. R experiments: 1 (the help).
