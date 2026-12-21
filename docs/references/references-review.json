@@ -21525,14 +21525,14 @@
         ]
       },
       "translations": {
-        "ja": "completed",
-        "en": "completed",
-        "de": "completed",
-        "es": "completed",
-        "fr": "completed",
-        "ko": "completed",
-        "pt": "completed",
-        "zh": "completed"
+        "ja": "needs_review",
+        "en": "needs_review",
+        "de": "needs_review",
+        "es": "needs_review",
+        "fr": "needs_review",
+        "ko": "needs_review",
+        "pt": "needs_review",
+        "zh": "needs_review"
       },
       "apiReference": {
         "status": "verified_with_issues",
