@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (136)
+- [R の誤り](#r-bug) (137)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (235)
 - [意図的な違い](#design-choice) (648)
 - [R に合わせた挙動](#matched) (63)
 - [対応していないもの](#unsupported) (35)
-- [補足](#note) (35)
+- [補足](#note) (36)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -216,7 +216,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0845 | 1.24.0 | 同等性の検定の mvt は統計量の相関を使います | (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号がそろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。 | R: equivalence; R の誤り: 確定; 報告: R003 |
 | D1538 | 1.47.0 | emmeans の offset 引数を付けた emtrends | (`emtrends`; 1.47.0): emmeans は `offset` の値を傾きに足します (lm でも poisson の glm でも、offset の項の有無にかかわらず、`offset = 0.5` で傾き + 0.5、1 で + 1、−2 で − 2。experiments/w147/w4/11-emtrends-offset.txt)。傾きは微分なので一定の offset では変わりません。rStats.js は offset にかかわらず傾きを返します。 | R: emmeans; R の誤り: 疑い |
 | D1548 | 1.47.0 | 尺度のモデルのある clm の emtrends | (`emtrends`; 1.47.0): emmeans の latent・linear.predictor・mean.class のモードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き−22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度のモデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます("averaged over the levels of: x")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。 | R: emmeans, ordinal; R の誤り: 疑い |
-| D1549 | 1.47.0 | 同じ呼び出しで regrid を伴う emmeans の offset | (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`; 1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差はoffset 0 のもの)。offset 0.5・regrid "response" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの(exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid "log" (type "response") の logit の当てはめではoffset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid "sqrt" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から`regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそうなります。ヘルプは offset をリンクの尺度の予測に足すものとして説明しています。rStats.js はどの場合も offset を regridの前に線形予測子へ入れます (R の後からの regrid() と同じ)。experiments/w147/w3/38-emm-offset-regrid.R。 | 描画用のデータ; R: emmeans; R の誤り: 疑い |
+| D1549 | 1.47.0 | 同じ呼び出しで regrid を伴う emmeans の offset | (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`; 1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差はoffset 0 のもの)。offset 0.5・regrid "response" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの(exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid "log" (type "response") の logit の当てはめではoffset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid "sqrt" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から`regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそうなります。ヘルプは offset をリンクの尺度の予測に足すものとして説明しています。rStats.js はどの場合も offset を regridの前に線形予測子へ入れます (R の後からの regrid() と同じ)。experiments/w147/w3/38-emm-offset-regrid.R。clm の格子の順序のモード (prob・cum.prob・exc.prob・mean.class) もこの regrid にあたり、emmeans は確率に offset を足します(cum.prob 0.856 + 0.5 = 1.356、experiments/w147/w3/46-clm-emmip-offset.txt)。rStats.js は確率のモードには入れません(1.48.0: test/fuzz1351-plot-emmip.test.ts の clm の例)。 | 描画用のデータ; R: emmeans, ordinal; R の誤り: 疑い |
+| D1560 | 1.48.0 | 同じ呼び出しの regrid での emmeans のバイアス調整 | (`regrid`・`biasAdjust`・`sigma` を与えた `emmeans`・`refGrid`・`emmipData`; 1.48.0): emmeans は regrid で逆変換を調整し、さらに regrid した格子の要約のために `bias.adjust` と `sigma` を残すので、要約でもう一度調整します: poisson の当てはめで regrid "log"、bias.adjust、sigma 1.5 のとき、応答の尺度の率は調整なしの値の(1 + 1.5^2/2) の 2 乗倍です (3.312 に対して 14.956。1 回なら 7.038 で、後から emmeans 自身の `regrid()` をかけるとこの値です)。rStats.js は 1 回 (regrid のとき) だけ調整します。regrid で戻す変換がないとき (順序の格子の latent のモード) は、どちらも与えたsigma を残し、要約での新しい尺度の逆変換を調整します (0.2945 に対して 0.4748、同じ値)。experiments/w148/a1/10-emm-regrid-sigma.txt、c14-regrid-sigma.mts。 | 描画用のデータ; R: emmeans, ordinal; R の誤り: 疑い |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -2525,6 +2526,7 @@ rStats.js にない R の機能。
 | D0999 | 1.34.0 | "n non-positive fis" の数 | (`se: "nid"`) は、両方の再当てはめ (tau − h と tau + h) が同じ点を通る行の分だけ R と違うことがあります。その行の当てはめの差は厳密には 0、double では ±1e-17 ほどで、R は丸めの符号しだいで数えたり数えなかったりします。rStats.js は厳密な値どおり数えます。密度、したがって標準誤差は一致します。 | R: quantreg |
 | D1194 | 1.35.1 | 1e8 付近で差が約 1 の共変量の能力 | (`btAbilities`、`qvcalc`; 1.35.1): 対比の分散 V_ii + V_jj − 2V_ij は、V_ii が約 1e16 var(β) で、どちらでも桁落ちします。qvcalc は 1 つが正でないと停止し、rStats.js は同じ桁落ちの値を返します。 | R: qvcalc |
 | D1280 | 1.35.1 | 両方が途中で止まる mle | (`mle`, 1.35.1): maxit で同じ点で止まった場合、そこは最小値ではなく、そこでの数値ヘッセ行列は 1e-3 の範囲でしか一致しません。広がりが 2e-6 付近で 95.367 の標本では、対数尺度での最小値は平方和の丸めまでしか決まらず、2 つの BFGS の実行は 5e-5 離れて止まります。 |  |
+| D1561 | 1.48.0 | 別名の共変量がある当てはめでの clm の収束のメッセージ | (`clm` と、その当てはめの emmeans の格子; 1.48.0): x が定数、1e8 と小さな差、1e±300 付近 (別名) のとき、当てはめのメッセージのコードと 2 行目 ("(1) Hessian is numerically singular: parameters are not uniquely determined" に "In addition: Absolute and relative convergence criteria were met" がつくかどうか、R の "(-1) Model failed to converge ...") はそれぞれの最適化の道筋によります。推定できる部分の推定値と描画のデータは同じです (test/fuzz1351-plot-emmip.test.ts、1.47.0 の UNRESOLVED-plot-2 の例)。 | R: emmeans |
 
 <a id="note-mixed-models"></a>
 

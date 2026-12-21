@@ -910,7 +910,9 @@ export interface EmmGrid extends DataUsageResult {
   /**
    * The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,
    * lmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded
-   * grids).
+   * grids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no
+   * bias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not
+   * adjust again (`biasAdjust` false; R's do: D1560).
    */
   sigma: number;
   /** Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given). */
@@ -1408,7 +1410,16 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   // accepted and ignored)
   if (options.regrid !== undefined) {
     if (gridHooks.regrid === undefined) throw new Error(`${fn}: 'regrid' needs src/models/emmeans.ts`);
+    const before = g;
     g = gridHooks.regrid(g, options.regrid, options.biasAdjust);
+    // the bias adjustment of `biasAdjust` with `regrid` in the same call (1.48.0 A1, W3 plot-2;
+    // experiments/w148/a1/10-emm-regrid-sigma.txt): where the regrid made it (a transformation and a valid sigma), the
+    // regridded grid's summaries do not make it again (emmeans does: e.g. a poisson rate times (1 + sigma^2/2) twice,
+    // D1560; its own regrid() afterwards does not); where it did not (no transformation to undo, as an ordinal grid's
+    // latent mode, or no valid sigma), the grid keeps the sigma for its summaries, as emmeans (which then adjusts the
+    // back-transformation of the new scale, or warns once more without a valid sigma)
+    const adjusted = before.tran !== undefined && options.biasAdjust === true && Number.isFinite(before.sigma) && before.sigma >= 0;
+    g = adjusted ? { ...g, biasAdjust: false } : { ...g, sigma: before.sigma };
   }
   return g;
 }

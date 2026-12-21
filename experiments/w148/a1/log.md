@@ -113,3 +113,21 @@
     当てはめ、unscaleArima で戻す (scaledFit もつく) ように直した (src/timeseries/statsTs.ts)。ふつうの系列はビットまで前と同じ。
     遠い尺度どうしは 1e-12 で一致、ふつうの尺度の当てはめとは Nelder-Mead の止まり方で 2.4e-8 違う (標準化しない前と同じ精度)。
 - 試験 test/scaleState148.test.ts (5 件)。arima・autoArima・tobit・survreg の関係する 15 ファイル 565 件通過。
+
+## 項目 2 W3 の残り: plot-2 (clm の 19 件) (直した 1・記録した 16・未解明 2)
+
+- 19 件を c12-clm-values.mts (c68 に警告を足した) で見て種類に分けた:
+  - offset を確率のモード (prob・cum.prob・exc.prob・mean.class) か regrid と一緒に与えたもの (#26・30・145・147・157・241・258・
+    277・282): D1549 の種類 (emmeans は regrid の後に新しい尺度で offset を足し、順序の確率のモードもその regrid にあたる: #145 は
+    prob 0.333 + 0.5、#277 は regrid sqrt で (sqrt(7.6823) + 0.5)^2 = 10.7039)。D1549 の文を広げた。
+  - 推定値と SE は同じで、clm の当てはめの収束のメッセージだけが違うもの (#34・45・154・219・226): 新しい D1561 (note)。
+  - 別名の x の行を rStats.js が NaN、R が値 (#57・69): D0839 の種類。
+  - **#71 は rStats.js の誤り**: sigma 1.5 を与えた regrid つきの clm の格子で "Bias adjustment skipped: No valid 'sigma'" を出していた。
+    10-emm-regrid-sigma.R (poisson と clm、regrid・bias.adjust・sigma の組合せ) で R の規則: emmeans(regrid =) は regrid で調整し、
+    さらに regrid した格子の要約でも bias.adjust と sigma を使ってもう一度調整する (poisson の log で (1 + 1.5^2/2) が 2 回: D1560、
+    r-bug suspected。regrid() を後からかけると 1 回)。戻す変換のない latent のモードでは要約で 1 回だけ調整 (0.2945 → 0.4748)。
+    **直した** (src/models/emmGrid.ts の buildGrid の regrid): regrid で調整したときは要約で再び調整しない (biasAdjust false)、
+    調整しなかったときは sigma を残す。R と同じ値 (2e-8 以内: R は h'' を数値微分する、feat135-emmeans-log.md 6) と同じ警告。
+    oracle/emmRegridSigma.R、test/emmRegridSigma.test.ts (8 件)。
+  - 残り 2 件 (#289: latent・regrid logit・rescale で 1 つの値が 2e-6、#294: prob・offset 0・regrid probit・rescale で 1%):
+    UNRESOLVED-plot-2 (R の実験 3 回: 46・47・10)。

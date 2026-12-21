@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1559 件 (箇条書き 1117、表の行 442)、報告 79 件。
+項目 1561 件 (箇条書き 1119、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,25 +10,25 @@
 |---|---|---|
 | `r-inaccurate` | 235 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 407 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 136 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 137 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 648 | rStats.js の設計上の選択 |
 | `matched` | 63 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
-| `note` | 35 | 背景の説明 |
+| `note` | 36 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1408 | 該当しない |
-| `suspected` | 90 | 疑い |
+| `n/a` | 1409 | 該当しない |
+| `suspected` | 91 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1559 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1561 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -60,7 +60,7 @@
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | 推定周辺平均 (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
-| 推定周辺平均の続き (1.24.0) | 14 |  | 4 | 2 | 7 |  | 1 |  |
+| 推定周辺平均の続き (1.24.0) | 16 |  | 4 | 3 | 7 |  | 1 | 1 |
 | 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 50 | 10 | 10 | 2 | 21 | 3 | 2 | 2 |
@@ -91,16 +91,16 @@
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | 一般化線形モデル (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| 回帰 (`regression`) | 141 | 15 | 31 | 4 | 77 | 6 | 2 | 6 |
+| 回帰 (`regression`) | 142 | 15 | 31 | 4 | 77 | 6 | 2 | 7 |
 | 混合モデル (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
 | 生存時間解析 (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | メタ分析 (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
-| 推定周辺平均 (`estimated-marginal-means`) | 49 | 6 | 11 | 4 | 22 |  | 5 | 1 |
+| 推定周辺平均 (`estimated-marginal-means`) | 50 | 6 | 11 | 5 | 22 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 67 | 4 | 12 | 13 | 29 | 3 | 1 | 5 |
 | 時系列 (`time-series`) | 83 | 8 | 9 | 21 | 35 | 3 |  | 7 |
 | 平滑化 (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
-| 描画用のデータ (`plot-data`) | 19 |  | 2 | 1 | 14 |  | 2 |  |
+| 描画用のデータ (`plot-data`) | 20 |  | 2 | 2 | 14 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
 | 数値計算 (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
@@ -114,8 +114,8 @@
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 455 | 59 | 112 | 39 | 218 | 13 | 6 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
+| `emmeans` | 42 | 7 | 10 | 4 | 16 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `emmeans` | 40 | 7 | 10 | 3 | 16 |  | 3 | 1 |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
@@ -127,12 +127,12 @@
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
 | `PMCMRplus` | 16 | 1 | 5 | 2 | 6 | 1 | 1 |  |
 | `geepack` | 14 | 1 | 3 | 1 | 6 | 2 | 1 |  |
+| `ordinal` | 14 | 1 | 4 | 4 | 4 |  |  | 1 |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
 | `ca` | 11 |  | 3 | 4 | 2 |  | 1 | 1 |
@@ -204,19 +204,19 @@
 | `overflow` | 326 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 66 | 2 |  | 4 |
 | `scale` | 174 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 250 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 64 | 23 | 118 | 11 | 2 | 13 |
+| `degenerate` | 251 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 64 | 23 | 118 | 11 | 2 | 14 |
 | `missing` | 163 | 欠測値 (データの NA・NaN) | 1 | 59 | 16 | 72 | 11 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
-| `convergence` | 241 | 反復と最適化: 止まる所、最大点、初期値 | 49 | 51 | 17 | 96 | 11 | 3 | 14 |
+| `convergence` | 242 | 反復と最適化: 止まる所、最大点、初期値 | 49 | 51 | 17 | 96 | 11 | 3 | 15 |
 | `random` | 120 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
-| `large` | 71 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  |  |
+| `large` | 72 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  | 1 |
 | `interface` | 112 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 9 | 73 | 4 | 4 |  |
-| `output` | 218 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
+| `output` | 219 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 2 | 9 |
 | `intervals` | 148 | 信頼区間と予測区間 | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
 | `p-values` | 100 | p 値と検定統計量 | 20 | 15 | 12 | 47 | 6 |  |  |
-| `r-version` | 71 | R やパッケージの版による | 26 | 11 | 15 | 13 | 4 |  | 2 |
+| `r-version` | 72 | R やパッケージの版による | 26 | 11 | 16 | 13 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 155 | 重み (ケース・度数・抽出) | 11 | 39 | 11 | 77 | 9 | 5 | 3 |
@@ -271,7 +271,7 @@
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 68 | 9 | 13 | 14 | 18 | 8 | 2 | 4 |
-| 1.48.0 | 5 | 1 | 1 | 2 |  | 1 |  |  |
+| 1.48.0 | 7 | 1 | 1 | 3 |  | 1 |  | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -461,7 +461,8 @@
 | D1548 | 疑い | emmeans, ordinal |  | 尺度のモデルのある clm の emtrends (emtrends; 1.47.0): emmeans の latent・linear.predictor・mean.class の モードの傾きは、自身の … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 疑い | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
-| D1549 | 疑い | emmeans |  | 同じ呼び出しで regrid を伴う emmeans の offset (offset と regrid を与えた refGrid・emmeans・emmipData; 1.47.0): emmeans … |
+| D1549 | 疑い | emmeans, ordinal |  | 同じ呼び出しで regrid を伴う emmeans の offset (offset と regrid を与えた refGrid・emmeans・emmipData; 1.47.0): emmeans … |
+| D1560 | 疑い | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
 | D1096 | 疑い | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 疑い | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
@@ -623,6 +624,7 @@
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
 - D1548 r-bug (suspected) without a report: - **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends
 - D1549 r-bug (suspected) without a report: - **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmip
+- D1560 r-bug (suspected) without a report: - **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea
