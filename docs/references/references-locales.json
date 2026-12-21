@@ -361,8 +361,8 @@
     },
     "amos1986": {
       "note": {
-        "ja": "複素引数・非負次数のBessel関数およびAiry関数を計算するFortranサブルーチン群を提示したACMアルゴリズム論文。数値計算パッケージの歴史的な比較対象・関連実装資料として参照できる。",
-        "en": "This ACM algorithm paper presents a set of Fortran subroutines for computing Bessel functions of complex arguments and nonnegative orders, as well as Airy functions. It can serve as a historical comparison and related implementation reference for numerical software.",
+        "ja": "複素引数・非負次数のBessel関数およびAiry関数を計算するFortranサブルーチン群を提示した数値アルゴリズム論文。複素変数を扱う特殊関数計算の実装例・比較資料として参照できる。",
+        "en": "This numerical-algorithm paper presents Fortran subroutines for computing Bessel functions of complex arguments and nonnegative orders, as well as Airy functions. It is a reference implementation and comparison source for special-function computation with complex arguments.",
         "de": "Dieser ACM-Algorithmusartikel stellt eine Sammlung von Fortran-Unterprogrammen zur Berechnung von Bessel-Funktionen mit komplexen Argumenten und nichtnegativen Ordnungen sowie von Airy-Funktionen vor. Er eignet sich als historische Vergleichsquelle und als Referenz für verwandte Implementierungen numerischer Software.",
         "es": "Este artículo de algoritmos de ACM presenta un conjunto de subrutinas Fortran para calcular funciones de Bessel con argumentos complejos y órdenes no negativos, así como funciones de Airy. Puede utilizarse como referencia histórica comparativa y como documentación de implementaciones relacionadas en software numérico.",
         "fr": "Cet article consacré aux algorithmes de l'ACM présente un ensemble de sous-programmes Fortran pour le calcul des fonctions de Bessel à argument complexe et d'ordre non négatif, ainsi que des fonctions d'Airy. Il peut servir de référence historique comparative et de source sur des implémentations apparentées en logiciel numérique.",
@@ -373,8 +373,8 @@
     },
     "andersen_gill1982": {
       "note": {
-        "ja": "計数過程の理論を用いてCox回帰モデルの大標本性質を研究した論文。時変共変量や複数イベント過程を含む生存データ解析における計数過程表現と漸近理論の基礎資料である。",
-        "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It provides foundational material on counting-process representations and asymptotic theory for survival analysis involving time-dependent covariates and multiple event processes.",
+        "ja": "計数過程の理論を用いてCox回帰モデルの大標本性質を研究した論文。時変共変量や複数のイベント過程を含む生存データ解析について、強度過程・マルチンゲール表現と漸近理論の基礎を与える。",
+        "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It develops the intensity-process and martingale representations and asymptotic theory for survival data involving time-dependent covariates and multiple event processes.",
         "de": "Diese Arbeit untersucht die asymptotischen Eigenschaften des Cox-Regressionsmodells mithilfe der Theorie der Zählprozesse. Sie bietet grundlegende Darstellungen der Zählprozessrepräsentation und der asymptotischen Theorie für Überlebenszeitanalysen mit zeitabhängigen Kovariaten und mehreren Ereignisprozessen.",
         "es": "Este artículo estudia las propiedades asintóticas del modelo de regresión de Cox mediante la teoría de los procesos de conteo. Proporciona fundamentos sobre la representación mediante procesos de conteo y la teoría asintótica para el análisis de supervivencia con covariables dependientes del tiempo y múltiples procesos de eventos.",
         "fr": "Cet article étudie les propriétés asymptotiques du modèle de régression de Cox à l'aide de la théorie des processus de comptage. Il fournit les fondements de la représentation par processus de comptage et de la théorie asymptotique pour l'analyse de survie avec covariables dépendantes du temps et processus d'événements multiples.",
@@ -403,8 +403,8 @@
     },
     "ansari_bradley1960": {
       "note": {
-        "ja": "独立2標本の尺度（ばらつき）の違いを順位に基づいて検定するAnsari–Bradley法の原著論文。位置の差を検定する順位和検定とは異なり、分布の広がりの違いを対象とする。",
-        "en": "The original paper on the Ansari–Bradley procedure, a rank-based test for differences in scale or dispersion between two independent samples. Unlike rank-sum tests for location differences, it targets differences in spread.",
+        "ja": "独立2標本の尺度パラメータの違いを順位に基づいて検定するAnsari–Bradley法の原著論文。共通の分布形状の下で広がりの違いを対象とし、位置の差を検定する順位和検定とは異なる。任意の分布に対する一般的な分散同等性検定と同一視しない。",
+        "en": "The original paper on the Ansari–Bradley procedure, a rank-based test for differences in scale parameters between two independent samples. Under a common-shape assumption, it targets differences in spread and differs from rank-sum tests of location. It should not be treated as a general test of equal variances for arbitrary distributions.",
         "de": "Der Originalartikel zum Ansari-Bradley-Verfahren, einem rangbasierten Test auf Unterschiede der Skala beziehungsweise Streuung zwischen zwei unabhängigen Stichproben. Anders als Rangsummentests auf Lageunterschiede zielt das Verfahren auf Unterschiede in der Streuung ab.",
         "es": "Artículo original del procedimiento de Ansari-Bradley, una prueba basada en rangos para detectar diferencias de escala o dispersión entre dos muestras independientes. A diferencia de las pruebas de suma de rangos que evalúan diferencias de localización, este procedimiento se centra en las diferencias de dispersión.",
         "fr": "Article original présentant la procédure d'Ansari-Bradley, un test fondé sur les rangs destiné à détecter des différences d'échelle ou de dispersion entre deux échantillons indépendants. Contrairement aux tests de somme des rangs portant sur la localisation, cette procédure cible les différences de dispersion.",
@@ -415,8 +415,8 @@
     },
     "anscombe1948": {
       "note": {
-        "ja": "Poisson、二項、負の二項データに対する変換を扱った論文。分散安定化変換の理論的背景として参照できる。二項データの逆正弦平方根変換と、Poisson率に対する補正付き平方根変換などは区別して扱う。",
-        "en": "This paper studies transformations for Poisson, binomial, and negative-binomial data. It is a methodological source for variance-stabilizing transformations. The arcsine square-root transformation for binomial data should be distinguished from corrected square-root transformations for Poisson rates.",
+        "ja": "Poisson、二項、負の二項データに対する分散安定化変換を扱った論文。二項データの逆正弦平方根変換と、Poisson率・負の二項データに対する補正付き平方根変換などを示す。各データ型で変換式を区別し、単一の平方根変換として扱わない。",
+        "en": "This paper studies variance-stabilizing transformations for Poisson, binomial, and negative-binomial data. It presents, among other results, an arcsine square-root transformation for binomial data and corrected square-root transformations for Poisson rates and negative-binomial data. The transformations should be distinguished by data type rather than treated as one universal square-root formula.",
         "de": "Diese Arbeit untersucht Transformationen für Poisson-, Binomial- und negativ-binomiale Daten. Sie ist eine methodische Quelle für varianzstabilisierende Transformationen. Die arcsin-Quadratwurzel-Transformation für Binomialdaten ist dabei von korrigierten Quadratwurzeltransformationen für Poisson-Raten zu unterscheiden.",
         "es": "Este artículo estudia transformaciones para datos de Poisson, binomiales y binomiales negativos. Es una fuente metodológica sobre transformaciones estabilizadoras de la varianza. Debe distinguirse la transformación arcoseno de la raíz cuadrada para datos binomiales de las transformaciones de raíz cuadrada con corrección para tasas de Poisson.",
         "fr": "Cet article étudie des transformations pour les données de Poisson, binomiales et binomiales négatives. Il constitue une source méthodologique sur les transformations stabilisatrices de variance. Il convient de distinguer la transformation arcsinus de la racine carrée pour les données binomiales des transformations de racine carrée corrigées pour les taux de Poisson.",
@@ -433,8 +433,8 @@
     },
     "armitage_mcpherson_rowe1969": {
       "note": {
-        "ja": "データの蓄積に伴って同じ有意水準の検定を繰り返すと、帰無仮説が正しい場合でも有意な結果を得る確率が名目水準を超えることを示した論文。逐次解析や群逐次試験における第一種過誤率の制御を考える基礎資料である。",
-        "en": "This paper shows that repeatedly applying tests at a fixed significance level as data accumulate raises the probability of a significant result under the null above the nominal level. It is foundational for controlling type-I error in sequential analyses and group-sequential trials.",
+        "ja": "データの蓄積に伴って同じ有意水準の検定を繰り返すと、帰無仮説が正しい場合でも有意な結果を得る確率が名目水準を超えることを示した論文。逐次解析や群逐次試験で、反復検定による第一種過誤率の増加を制御する必要性を示す基礎資料である。",
+        "en": "This paper shows that repeatedly applying tests at a fixed significance level as data accumulate raises the probability of a significant result under the null above the nominal level. It establishes the need to control the increase in type-I error caused by repeated testing in sequential analyses and group-sequential trials.",
         "de": "Diese Arbeit zeigt, dass die wiederholte Anwendung von Tests mit einem festen Signifikanzniveau bei fortlaufend eintreffenden Daten unter der Nullhypothese die Wahrscheinlichkeit eines signifikanten Ergebnisses über das nominale Niveau hinaus erhöht. Sie bildet eine Grundlage für die Kontrolle des Fehlers 1. Art in sequentiellen Analysen und gruppensequenziellen Studien.",
         "es": "Este artículo muestra que aplicar repetidamente pruebas con un nivel de significación fijo a medida que se acumulan los datos aumenta, bajo la hipótesis nula, la probabilidad de obtener un resultado significativo por encima del nivel nominal. Es fundamental para controlar el error de tipo I en análisis secuenciales y ensayos secuenciales por grupos.",
         "fr": "Cet article montre que l'application répétée de tests à un niveau de signification fixe au fur et à mesure de l'accumulation des données augmente, sous l'hypothèse nulle, la probabilité d'obtenir un résultat significatif au-delà du niveau nominal. Il constitue une référence fondamentale pour contrôler le risque d'erreur de type I dans les analyses séquentielles et les essais séquentiels par groupes.",
@@ -445,8 +445,8 @@
     },
     "assimakopoulos_nikolopoulos2000": {
       "note": {
-        "ja": "Theta予測法を提案した論文。時系列の二階差分に係数Thetaを適用して局所曲率を変え、元系列の平均と傾きを保つTheta-lineを構成する。",
-        "en": "This paper introduces the Theta forecasting method. It modifies local curvature by applying a coefficient, Theta, to the second differences of a time series, producing Theta-lines that retain the original series' mean and slope.",
+        "ja": "Theta予測法を提案した論文。元の時系列の二階差分にTheta係数を適用して局所曲率を調整した複数のTheta-lineに分解し、それぞれを外挿して予測を組み合わせる。Theta-lineは元系列の平均水準と傾向を保ちながら曲率を変える。",
+        "en": "This paper introduces the Theta forecasting method. It decomposes a time series into multiple Theta-lines by applying a theta coefficient to the second differences to adjust local curvature, extrapolates the components separately, and combines their forecasts. The Theta-lines retain the original series' mean level and trend while modifying curvature.",
         "de": "Diese Arbeit führt die Theta-Prognosemethode ein. Dabei wird die lokale Krümmung verändert, indem ein Koeffizient Theta auf die zweiten Differenzen einer Zeitreihe angewendet wird. So entstehen Theta-Linien, die Mittelwert und Steigung der ursprünglichen Reihe beibehalten.",
         "es": "Este artículo introduce el método de pronóstico Theta. Modifica la curvatura local aplicando un coeficiente Theta a las segundas diferencias de una serie temporal y construye líneas Theta que conservan la media y la pendiente de la serie original.",
         "fr": "Cet article introduit la méthode de prévision Theta. Elle modifie la courbure locale en appliquant un coefficient Theta aux différences secondes d'une série temporelle et construit des lignes Theta qui conservent la moyenne et la pente de la série d'origine.",
@@ -457,8 +457,8 @@
     },
     "austin2009": {
       "note": {
-        "ja": "傾向スコアマッチング後の共変量バランスを評価する方法を論じた論文。標準化差、分散比、分布の比較などを扱い、標本サイズに強く依存する有意差検定だけに頼らないバランス診断を推奨する。",
-        "en": "This paper discusses methods for assessing covariate balance after propensity-score matching. It covers standardized differences, variance ratios, and distributional comparisons, recommending diagnostics that do not rely solely on significance tests that are strongly affected by sample size.",
+        "ja": "傾向スコアマッチング後の共変量バランスを評価する方法を論じた論文。標準化差、分散比、分布の比較などを扱い、標本サイズに強く依存する有意差検定だけに頼らないバランス診断を推奨する。傾向スコア自体の分布だけでは共変量バランスを十分に評価できない点にも注意を促す。",
+        "en": "This paper discusses methods for assessing covariate balance after propensity-score matching. It covers standardized differences, variance ratios, and distributional comparisons, recommending diagnostics that do not rely solely on significance tests that are strongly affected by sample size. It also cautions that comparing propensity-score distributions alone is insufficient to establish covariate balance.",
         "de": "Diese Arbeit behandelt Verfahren zur Beurteilung der Kovariatenbalance nach einem Propensity-Score-Matching. Sie erörtert standardisierte Differenzen, Varianzverhältnisse und Verteilungsvergleiche und empfiehlt Diagnosen, die sich nicht allein auf Signifikanztests stützen, deren Ergebnisse stark von der Stichprobengröße abhängen.",
         "es": "Este artículo aborda métodos para evaluar el equilibrio de covariables después del emparejamiento por puntuación de propensión. Examina diferencias estandarizadas, razones de varianzas y comparaciones de distribuciones, y recomienda diagnósticos que no dependan exclusivamente de pruebas de significación muy sensibles al tamaño muestral.",
         "fr": "Cet article présente des méthodes d'évaluation de l'équilibre des covariables après appariement par score de propension. Il examine les différences standardisées, les rapports de variances et les comparaisons de distributions, et recommande des diagnostics qui ne reposent pas uniquement sur des tests de signification fortement influencés par la taille de l'échantillon.",
@@ -469,8 +469,8 @@
     },
     "ayer_brunk_ewing_reid_silverman1955": {
       "note": {
-        "ja": "順序制約のある二項確率の最尤推定を扱った論文。隣接する推定値が制約に反する場合に観測数をプールして推定値を更新する手順を示し、isotonic regressionとpool-adjacent-violators algorithmの基礎となった。",
-        "en": "This paper studies maximum-likelihood estimation of binomial probabilities under order restrictions. It describes pooling adjacent observations when estimated proportions violate the required order, providing a foundation for isotonic regression and the pool-adjacent-violators algorithm.",
+        "ja": "順序制約のある二項確率の最尤推定を扱った論文。隣接する推定比率が単調性制約に反する場合に隣接ブロックをプールして再推定する手順を示し、isotonic regressionとpool-adjacent-violators algorithmの基礎となった。",
+        "en": "This paper studies maximum-likelihood estimation of binomial probabilities under order restrictions. When adjacent estimated proportions violate the monotonicity constraint, it pools adjacent blocks and re-estimates them, providing a foundation for isotonic regression and the pool-adjacent-violators algorithm.",
         "de": "Diese Arbeit untersucht die Maximum-Likelihood-Schätzung von Binomialwahrscheinlichkeiten unter Ordnungsrestriktionen. Sie beschreibt, wie benachbarte Beobachtungen zusammengefasst werden, wenn die geschätzten Anteile die vorgegebene Ordnung verletzen. Damit liefert sie eine Grundlage für isotone Regression und den Pool-Adjacent-Violators-Algorithmus.",
         "es": "Este artículo estudia la estimación de máxima verosimilitud de probabilidades binomiales bajo restricciones de orden. Describe cómo agrupar observaciones adyacentes cuando las proporciones estimadas incumplen el orden requerido. Proporciona así una base para la regresión isotónica y el algoritmo de agrupamiento de violadores adyacentes (PAVA).",
         "fr": "Cet article étudie l'estimation du maximum de vraisemblance de probabilités binomiales sous contraintes d'ordre. Il décrit le regroupement d'observations adjacentes lorsque les proportions estimées ne respectent pas l'ordre imposé. Il fournit ainsi un fondement à la régression isotonique et à l'algorithme de regroupement des violateurs adjacents (PAVA).",
@@ -481,8 +481,8 @@
     },
     "bakeman2005": {
       "note": {
-        "ja": "反復測定を含む分散分析の効果量としてgeneralized eta squaredを推奨した論文。partial eta squaredよりも被験者間・被験者内デザインをまたいだ比較可能性が高い点を説明する。",
-        "en": "This paper recommends generalized eta squared as an effect-size statistic for ANOVA designs with repeated measures. It explains its advantage over partial eta squared in supporting comparisons across between-subjects and within-subjects designs.",
+        "ja": "反復測定を含む一変量分散分析の効果量としてgeneralized eta squaredを推奨した論文。被験者間・被験者内の変動を考慮することで、partial eta squaredよりも異なる研究デザイン間の比較可能性を高める。多変量分散分析やあらゆる混合モデルにそのまま一般化できるという主張ではない。",
+        "en": "This paper recommends generalized eta squared as an effect-size statistic for univariate ANOVA designs with repeated measures. By accounting for between-subjects and within-subjects variation, it improves comparability across research designs relative to partial eta squared. The recommendation should not be generalized without qualification to multivariate ANOVA or every mixed-model setting.",
         "de": "Diese Arbeit empfiehlt generalisiertes Eta-Quadrat als Effektstärkemaß für ANOVA-Designs mit Messwiederholungen. Sie erläutert, dass dieses Maß im Vergleich zum partiellen Eta-Quadrat Vergleiche zwischen Between-Subjects- und Within-Subjects-Designs besser ermöglicht.",
         "es": "Este artículo recomienda el eta cuadrado generalizado como medida del tamaño del efecto en diseños ANOVA con medidas repetidas. Explica que, frente al eta cuadrado parcial, esta medida facilita las comparaciones entre diseños intersujetos e intrasujetos.",
         "fr": "Cet article recommande l'êta carré généralisé comme mesure de taille d'effet pour les plans d'ANOVA à mesures répétées. Il explique que, par rapport à l'êta carré partiel, cette mesure facilite les comparaisons entre plans inter-sujets et intra-sujets.",
@@ -529,8 +529,8 @@
     },
     "barnard1947": {
       "note": {
-        "ja": "2×2分割表に対するBarnardの無条件検定を提示した原著論文。独立した二項標本の成功確率の等しさを検定し、共通の nuisance parameter に関する扱いを含む。Fisherの条件付き検定とは異なり、両方の周辺度数を条件付けて固定しない。",
-        "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter. Unlike Fisher's conditional test, it does not condition on and fix both margins.",
+        "ja": "2×2分割表に対するBarnardの無条件検定を提示した原著論文。独立した二項標本の成功確率の等しさを検定し、帰無仮説下の共通成功確率というnuisance parameterを扱う。Fisherの条件付き検定とは異なり、両方の周辺度数を条件付けて固定しない。",
+        "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter given by the common success probability under the null. Unlike Fisher's conditional test, it does not condition on and fix both margins.",
         "de": "Der Originalartikel führt Barnards unbedingten Test für 2×2-Kontingenztafeln ein. Er prüft die Gleichheit der Erfolgswahrscheinlichkeiten zweier unabhängiger Binomialstichproben und behandelt den gemeinsamen Störparameter. Anders als Fishers bedingter Test fixiert er nicht beide Randhäufigkeiten durch Konditionierung.",
         "es": "Artículo original que introduce la prueba incondicional de Barnard para tablas de contingencia 2×2. Contrasta la igualdad de las probabilidades de éxito en dos muestras binomiales independientes y aborda el parámetro de molestia común. A diferencia de la prueba condicional de Fisher, no condiciona fijando ambos márgenes.",
         "fr": "Article original introduisant le test inconditionnel de Barnard pour les tableaux de contingence 2×2. Il teste l'égalité des probabilités de succès de deux échantillons binomiaux indépendants et traite le paramètre de nuisance commun. Contrairement au test conditionnel de Fisher, il ne conditionne pas sur les deux marges fixées.",
@@ -541,8 +541,8 @@
     },
     "bartlett_mental_factors1937": {
       "note": {
-        "ja": "因子分析における因子得点の推定法の基礎となった論文。独自性（uniqueness）を考慮した重み付き推定に基づくBartlett法の歴史的出典である。",
-        "en": "A foundational paper for estimating factor scores in factor analysis. It is the historical source of Bartlett's method, which uses weighted estimation accounting for uniquenesses.",
+        "ja": "因子分析におけるBartlett型因子得点推定の歴史的な基礎となった論文。独自性を表す誤差共分散で残差を重み付けし、その標準化残差平方和を最小化する重み付き最小二乗の考え方に結び付く。回帰法による因子得点推定とは区別する。",
+        "en": "This paper is a historical foundation for Bartlett-type factor-score estimation. The method is associated with weighted least squares that weights residuals by the error covariance representing uniquenesses and minimizes their standardized sum of squares. It should be distinguished from regression-based factor-score estimation.",
         "de": "Diese Arbeit gehört zu den Grundlagen der Schätzung von Faktorwerten in der Faktorenanalyse. Sie ist die historische Quelle für Bartletts Methode, bei der die spezifischen Varianzen der Variablen in einer gewichteten Schätzung berücksichtigt werden.",
         "es": "Este artículo es una de las fuentes fundamentales para la estimación de puntuaciones factoriales en el análisis factorial. Es la fuente histórica del método de Bartlett, que utiliza una estimación ponderada teniendo en cuenta las varianzas únicas.",
         "fr": "Cet article fait partie des travaux fondateurs sur l'estimation des scores factoriels en analyse factorielle. Il constitue la source historique de la méthode de Bartlett, qui repose sur une estimation pondérée tenant compte des variances spécifiques.",
