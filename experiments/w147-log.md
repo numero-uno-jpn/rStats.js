@@ -284,3 +284,9 @@
     契約の scaffold・spec:validate 通過。
   - Linux x86_64: Node 24 でこの版で変わった試験 82 ファイル。失敗 4 = エミュレーションの遅さによる時間の上限 3 (debug144-emmeans 2・tsEdge120) と
     glmConfint の補間の許容 (距離の 1.07e-10 > 1e-10。Mac は 8.7e-11) → 許容を 2e-10 に。Node 22 で照合の配列でない 38 ファイル: すべて通過。
+- **1.47.0 を公開** (main d93b7ab32、タグ v1.47.0、npm staged 8384f2fe をユーザーが承認)。Pages の日本語 API が docs/ja/api/other.json の重複キーで止まった →
+  other.json を消して cd29a934b [skip ci] (ユーザーが push)、Release の後の Pages は緑。公開後の確認: npm latest 1.47.0、jsDelivr 399 ファイル 200、
+  API 英日 v1.47.0、デモ (v1.47.0、エラー 0、522 例 pass)。道具 experiments/w147/release/。
+- **rstats-ui 0.3.0 を公開** (main 131ec44、タグ v0.3.0、staged dc3d7999 をユーザーが承認): メタデータは v1.47.0 から、新しい文 2113 件を haiku で訳した
+  ($0.1194)、KNOWN_FAILURES 9 を外した。typecheck・vitest 196・ブラウザ 81、CI・Pages 緑。npm latest 0.3.0、jsDelivr 193 ファイル 200、サンプルのエラー 0。
+- この日の外部の費用: haiku のレビュー $0.2882、警告の when $0.0002、rstats-ui の訳 $0.1194 (計 $0.4078)。

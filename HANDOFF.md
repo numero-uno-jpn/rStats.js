@@ -5,7 +5,36 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-20、セッション 89。次のセッションはここから)
+## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90。次のセッションはここから)
+
+**1.47.0 を 2026-12-21 に公開** (main d93b7ab32 = CI 緑の公開のコミット、タグ v1.47.0、npm 承認済み (staged 8384f2fe)。その上に
+cd29a934b [skip ci]: docs/ja/api/other.json の重複キー (ReportEffectSize・ReportStyle、@category Output の前の残り) で Pages の日本語 API が
+止まったので消した)。main の push はユーザーが `!` で、タグは私。公開後の確認: npm の latest 1.47.0、jsDelivr の入口 19 と読まれる 399 ファイル
+すべて 200 (`python3 -I experiments/w147/release/cdn-check.py 1.47.0`)、Pages の API 英日 v1.47.0、公開中のデモ
+(`node experiments/w147/release/live-demo.mjs`、playwright: v1.47.0 を読み退避なし、エラー 0、「R と比べる」522 例すべて pass、report-apa・translate-warning も pass)。
+公開の前: W3 の 4 回目 (エージェント、D1549〜D1554、forecast 9.1.0 で R008・R044・D1442 一致)、独立レビュー (haiku 5.5、$0.2882、本物 6 件を
+直した: experiments/review147-haiku-summary.md)、最後の警告の監査 (未訳 3 種類をカタログへ)、全体の試験 Node 24 13610・Node 22 13588、
+Linux Node 24 (82 ファイル、glmConfint の許容を直した) と Node 22 (38 ファイル)。記録 experiments/w147-log.md の「セッション 90」。
+
+**rstats-ui 0.3.0** (`~/repos/EMUYN/rstats-ui` main 131ec44、作業 release/0.3.0 は worktree `$CLAUDE_JOB_DIR/tmp/ui-wt`): メタデータは
+rStats.js v1.47.0 から、新しい文 2113 件を haiku で訳した ($0.1194)、KNOWN_FAILURES の 9 関数を外した。typecheck・vitest 196・ブラウザ 81。
+**rstats-ui 0.3.0 を 2026-12-21 に公開** (main 131ec44、タグ v0.3.0、npm 承認済み (staged dc3d7999))。CI・Pages 緑。公開後の確認: npm の latest
+0.3.0 (peer ^1.47.0)、jsDelivr 193 ファイルすべて 200 (メタデータは v1.47.0 から)、公開中のサンプル (`node experiments/w147/release/live-ui-sample.mjs`:
+rStats.js 1.47.0 を読み、フォーム 14、エラー 0)。
+
+**次にやること (1.47.x、ユーザーと範囲を決める):**
+1. 報告: D1548・D1549・D1554 を emmeans に (ユーザーの方針 2026-12-21: 報告する、下書きと裏取りはこれから)。W9 の送る 14 件はユーザーが送る
+   (送ったら `report submit`)。
+2. 1.47.x に回したもの (セッション 89 の決定): W1 の外部の読み手が要る差、W4 の細かい残り、W7、W8 (下の「残りの作業」)。加えて W3 の残り
+   (mv-2 の行の座標・indicator・adjusted、plot-2 の 19 件、D1553 の実装)、forecast の fixture を 9.1.0 に (新しい差 約 40・古い KNOWN 13、
+   D1242 の正規表現に "No model could be fitted.")、D1551 の警告 (lmer の REML で残差の df 1)、nsdiffs の ocsb で検定が失敗したときの R の警告
+   (log 107 から出していない)、W5 の警告の欄 86・zTest の conditional 1。
+3. 道具: api-ja-extract がファイルをまたぐ重複キーを見つけない (今回 Pages が止まった)。
+4. 片づけ (消す前にユーザーに聞く): rStats.js の chatgpt/w147-*・dev/w147-num・worktree w147num・dev/w-1.47 (archive/w-1.47 に push してから)、
+   rstats-ui の chatgpt/ui-147・chatgpt/ui-030・release/0.3.0 (archive/ui-0.3.0 に)、briefs/fit-state-fields。
+5. Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md、欠測の研究と照合の 2 項目を足した) はユーザーが渡す。
+
+## 前の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-20、セッション 89)
 
 **セッション 89 の決定 (ユーザー、2026-12-20): ChatGPT への依頼はやめ、OpenRouter の anthropic/claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし、
 費用は毎回報告)。順は ① c2 の置き換え (済み) → ② W9 の表 → ③ W3 の残り 8 件と forecast 9.1.0 (R、Claude のエージェント 1 体) → ④ 公開 (W10、
