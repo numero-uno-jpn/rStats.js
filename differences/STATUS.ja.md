@@ -433,6 +433,7 @@
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
 | D1558 | 疑い | ca |  | カテゴリの部分集合の mjca の indicator 分析 (lambda "indicator" と subsetcat の mjca; 1.48.0): ca パッケージは全体の分析の 特異値と慣性 … |
+| D1559 | 疑い | ca |  | カテゴリの部分集合の mjca の Burt 分析: 行 (lambda "Burt" と subsetcat の mjca; 1.48.0): ca パッケージの行の座標は、 部分集合のカテゴリについての sum_k … |
 | D1529 | 疑い | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
@@ -504,7 +505,6 @@
 | D1224 | 確定 |  | R069 | deriv = −1 での周期スプラインの predict (1.35.1): R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の … |
 | D1386 | 確定 | haven |  | readDta (1.37.0): %tC (UTC のうるう秒を数えた 1960 年からのミリ秒) は、1970 年からの秒にする前に 1972 年以降に挿入された うるう秒を除きます。Stata の help … |
 | D1388 | 確定 | haven |  | readDta (1.37.0): haven 2.5.5 が読めないファイルも読みます: 形式 120・121 (Stata 18 の別名変数。別名の値は別の frame にあり、 欠測として読んで警告)、2 進の … |
-| D1559 | 疑い | ca |  | カテゴリの部分集合の mjca の Burt 分析: 行 (lambda "Burt" と subsetcat の mjca; 1.48.0): ca パッケージの行の座標は、 部分集合のカテゴリについての sum_k … |
 
 ## 対応が必要なもの
 
@@ -611,6 +611,7 @@
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1558 r-bug (suspected) without a report: - **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` 
+- D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
 - D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
@@ -642,4 +643,3 @@
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
 - D1506 r-bug (suspected) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon
-- D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
