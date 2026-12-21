@@ -204,11 +204,11 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 325 | overflow and underflow beyond the double range | 52 | 196 | 6 | 65 | 2 |  | 4 |
 | `scale` | 172 | invariance under the units: data scaled by powers of ten or two, a large common value | 22 | 101 | 1 | 46 |  |  | 2 |
 | `ties` | 70 | ties and tied ranks | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 242 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 18 | 62 | 21 | 117 | 10 | 1 | 13 |
+| `degenerate` | 243 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 62 | 21 | 117 | 10 | 1 | 13 |
 | `missing` | 160 | missing values (NA, NaN in data) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
-| `convergence` | 239 | iterations and optimisers: where they stop, maxima, starting values | 47 | 51 | 17 | 96 | 11 | 3 | 14 |
+| `convergence` | 240 | iterations and optimisers: where they stop, maxima, starting values | 48 | 51 | 17 | 96 | 11 | 3 | 14 |
 | `random` | 120 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 49 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 71 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  |  |
@@ -219,7 +219,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 70 | depends on the version of R or of the package | 26 | 11 | 15 | 12 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 154 | weights (case, frequency, sampling) | 10 | 39 | 11 | 77 | 9 | 5 | 3 |
+| `weights` | 155 | weights (case, frequency, sampling) | 11 | 39 | 11 | 77 | 9 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version

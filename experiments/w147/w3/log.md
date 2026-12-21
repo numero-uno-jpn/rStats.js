@@ -624,3 +624,30 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   D1442 recorded. 9.1.0 also changes ets's message "No model able to be fitted" to "No model could be fitted." (15
   cases of ses, holt, thetaf: D1242's KNOWN regular expression matches only the old one).
 - The fixtures keep 9.0.2 (no tag changed). The other forecast experiments and oracles on 9.1.0: below.
+
+## reg-1: rlm with case weights on 4 or 5 rows (b, D1261; a for case 203)
+
+- The 7 cases (FUZZ_SKIP_KNOWN): 46, 98, 111, 124, 201, 203, 208; every one has y and x1 near 1e-306, 1e-299, 1e-292
+  or 1e300 (scaleTiny or scaleHuge), 4 or 5 rows, 3 coefficients.
+- 41-rlm-case-weights.R (designed: 5 and 6 rows, integer weights, MAD and proposal 2, huber and bisquare; a weight 0;
+  fractional weights) and c58-rlm-case.mts: MASS's case weights are the rows replicated (coefficients and scale to its
+  acc), the MAD is the weighted median of |r| (the weight-0 design: 0.2749 weighted against 0.975 over the rows), and
+  rStats.js's fits are R's in every design (to R's acc 1e-4 stopping). So the rule of the weighted scale is not the
+  difference.
+- 42-rlm-scaled.R (from c59-gen-rlm.mts: the 7 cases as recorded and with y, x1 and init's intercept and x2 coefficient
+  times 2^k): as recorded MASS stops after one iteration in all 7 (#111 after none, its scale 0; #203 its scale Inf);
+  on the rescaled data it iterates (3, 1000, 66, 33, 3 iterations) to other fits: #98 rStats.js's (x1 -2.79336, the
+  same "failed to converge in 1000 steps"), #111 rStats.js's to R's acc (0.121027); #46, #201, #203 R declares
+  coefficients NA as the psi weights of all rows but the heavy ones fall to 1e-14 (the fits collapse onto them).
+- c60-rlm-first-step.mts: rStats.js's fit with maxit 1 has R's recorded coefficients (#46, #98, #201, to 10 digits) or
+  R's psi weights (#124, #208: bisquare, whose first step rStats.js halves, D1293); #111's and #203's R coefficients
+  are the weighted least-squares fit (lm with the case weights; R's scale 0 or Inf, psi weights 1). rStats.js is
+  equivariant under 2^k (as is = rescaled in 6 of 7); the test's equivariance check divides by 1e-300 (inexact) and
+  the degenerate fits (one or two residual df, the scale collapsing toward 0) move by more than its 1e-6.
+- #203: rStats.js stopped with "'x' is singular" as recorded and converged after 3 iterations on the rows times
+  2^-1005 (the same iterates at every scale): the stopping criterion's sums of x_ij psi(u) with x1 near 1e301 and a
+  case weight of 1e8 overflowed to NaN, so it never stopped. Fixed (a): the criterion takes each column over a power
+  of 2 (a ratio, unchanged), and weightedLeastSquares scales the weighted columns and the response by powers of 2
+  (exact). The 4 rlm test files pass.
+- The KNOWN is now D1261's (its text extended): scaled, case weights, and R's fit is its first step (checked as above;
+  all 7 cases). Test: unresolved147 (#203 converges as at 2^-1005). R experiments: 2 (41, 42).

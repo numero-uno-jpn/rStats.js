@@ -438,10 +438,16 @@ function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly num
    response.push(y[i]! * sw);
  }
  if (rows.length < (x[0]?.length ?? 0)) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
- const decomposition = qr(rows, { tol: 1e-12 });
+ // (the weighted columns and the response scaled by powers of 2, exact, so that the decomposition neither overflows
+ // nor underflows: a column near 1e300 with a case weight of 1e8 made it "singular" where the same rows times 2^-1005
+ // are not; the rank decisions are relative to each column's norm and unchanged; 1.47.0, W3 reg-1)
+ const pow2 = (m: number): number => (m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1);
  const p = x[0]?.length ?? 0;
+ const scales = Array.from({ length: p }, (_, j) => pow2(rows.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0)));
+ const ys = pow2(response.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
+ const decomposition = qr(rows.map((row) => row.map((v, j) => v / scales[j]!)), { tol: 1e-12 });
  if (decomposition.rank !== p) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
- return qrCoef(decomposition, response) as number[];
+ return (qrCoef(decomposition, response.map((v) => v / ys)) as number[]).map((b, j) => (b * ys) / scales[j]!);
 }
 
 function crossProduct(x: readonly (readonly number[])[], weights: readonly number[]): number[][] {
@@ -855,7 +861,11 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  let robustWeights = new Array<number>(y.length).fill(1);
  let workingWeights = observationWeights.slice();
  let iterations = 0;
- const effectiveObsWeights = (residuals: readonly number[], s: number): number[] => {
+ const columnScales = Array.from({ length: p }, (_, j) => {
+   const m = x.reduce((acc, row) => Math.max(acc, Math.abs(row[j]!)), 0);
+   return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
+ });
+ const effectiveObsWeights =(residuals: readonly number[], s: number): number[] => {
    const u = residuals.map((r, i) => (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * r : r) / s);
    return u.map((v, i) => psiWeight(psi, v, model) * observationWeights[i]!);
  };
@@ -902,13 +912,17 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    let scoreNorm = 0, scoreFloor = 0;
    for (let j = 0; j < p; j++) {
      let score = 0, magnitude = 0, noise = 0;
+     // (the column taken over a power of 2, exact: the criterion is a ratio, and a column near 1e300 times a case
+     // weight of 1e8 overflowed the sums to NaN, so that the fit never stopped; 1.47.0, W3 reg-1 case 203)
+     const colScale = columnScales[j]!;
      for (let i = 0; i < y.length; i++) {
        const rootWeight = wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : observationWeights[i]!;
        const u = (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * nextResiduals[i]! : nextResiduals[i]!) / nextScale;
-       const contribution = rootWeight * x[i]![j]! * psiScore(psi, u, model);
+       const xij = x[i]![j]! / colScale;
+       const contribution = rootWeight * xij * psiScore(psi, u, model);
        score += contribution;
        magnitude += Math.abs(contribution);
-       noise += Math.abs(rootWeight * x[i]![j]!) * slope * (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * rounding[i]! / nextScale;
+       noise += Math.abs(rootWeight * xij) * slope * (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * rounding[i]! / nextScale;
      }
      scoreNorm = Math.max(scoreNorm, magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude);
      if (magnitude > 0) scoreFloor = Math.max(scoreFloor, noise / magnitude);
