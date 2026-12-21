@@ -2546,7 +2546,13 @@
     "delong1988": {
       "note": {
         "ja": "同一対象者に実施した複数の診断検査などから得られる、相関したROC曲線のAUCを比較するノンパラメトリック法を提案した論文。一般化U統計量の理論を用いてAUCの推定共分散行列を求め、曲線間の相関を考慮した比較を可能にする。",
-        "en": "This paper proposes a nonparametric method for comparing the areas under correlated ROC curves, such as curves obtained from multiple diagnostic tests performed on the same individuals. Using the theory of generalized U-statistics, it estimates the covariance matrix of the AUCs so that comparisons account for the correlation between curves."
+        "en": "This paper proposes a nonparametric method for comparing the areas under correlated ROC curves, such as curves obtained from multiple diagnostic tests performed on the same individuals. Using the theory of generalized U-statistics, it estimates the covariance matrix of the AUCs so that comparisons account for the correlation between curves.",
+        "de": "Die Arbeit schlägt ein nichtparametrisches Verfahren zum Vergleich der Flächen unter korrelierten ROC-Kurven vor, etwa bei mehreren diagnostischen Tests an denselben Personen. Mithilfe der Theorie verallgemeinerter U-Statistiken wird die Kovarianzmatrix der AUC-Schätzer bestimmt, sodass die Korrelation zwischen den Kurven beim Vergleich berücksichtigt wird.",
+        "es": "El artículo propone un método no paramétrico para comparar las áreas bajo curvas ROC correlacionadas, por ejemplo, cuando varias pruebas diagnósticas se realizan en las mismas personas. Mediante la teoría de estadísticos U generalizados estima la matriz de covarianzas de las AUC, de modo que la comparación tenga en cuenta la correlación entre las curvas.",
+        "fr": "L’article propose une méthode non paramétrique pour comparer les aires sous des courbes ROC corrélées, par exemple lorsque plusieurs tests diagnostiques sont réalisés chez les mêmes personnes. À l’aide de la théorie des statistiques U généralisées, il estime la matrice de covariance des AUC afin de tenir compte de la corrélation entre les courbes lors de leur comparaison.",
+        "ko": "동일한 대상자에게 여러 진단검사를 시행해 얻은 것과 같은 상관된 ROC 곡선의 AUC를 비교하는 비모수 방법을 제안한 논문이다. 일반화 U통계량 이론으로 AUC 추정량의 공분산행렬을 구해 곡선 간 상관을 고려한 비교를 가능하게 한다.",
+        "pt": "O artigo propõe um método não paramétrico para comparar áreas sob curvas ROC correlacionadas, como aquelas obtidas de vários testes diagnósticos realizados nos mesmos indivíduos. Usando a teoria de estatísticas U generalizadas, estima a matriz de covariâncias das AUCs para que a comparação considere a correlação entre as curvas.",
+        "zh": "本文提出一种非参数方法，用于比较相关 ROC 曲线下面积，例如对同一受试者实施多种诊断试验所得的曲线。文章利用广义 U 统计量理论估计 AUC 的协方差矩阵，从而在比较时考虑曲线之间的相关性。"
       }
     },
     "golub_pereyra1973": {
@@ -3163,8 +3169,14 @@
     },
     "agresti2002": {
       "note": {
-        "ja": "カテゴリカルデータ解析の体系的な教科書（第2版）。分割表、ロジスティック回帰、対数線形モデルに加え、順序カテゴリ応答の累積リンクモデルや名義応答モデルを扱う。rStats.jsの`clm`および`polr`の理論的背景となる。第3版は2012年刊行であり、新しい研究では別レコード`agresti2012`も参照する。",
-        "en": "A comprehensive textbook on categorical data analysis (second edition). It covers contingency tables, logistic regression, log-linear models, and models for ordinal and nominal responses, including cumulative-link models. It provides theoretical background for rStats.js's `clm` and `polr`. A third edition appeared in 2012; for newer work, see the separate `agresti2012` record."
+        "ja": "カテゴリカルデータ解析を体系的に扱う教科書。分割表、ロジスティック回帰、対数線形モデルに加え、順序応答・名義応答モデルや累積リンクモデルを解説する。順序カテゴリデータの解析とモデル化に関する理論的背景を提供する。",
+        "en": "A comprehensive textbook on categorical data analysis. It covers contingency tables, logistic regression, log-linear models, and models for ordinal and nominal responses, including cumulative-link models. It provides theoretical background for analysing and modelling ordinal categorical data.",
+        "de": "Umfassendes Lehrbuch zur Analyse kategorialer Daten. Es behandelt Kontingenztafeln, logistische Regression, loglineare Modelle sowie Modelle für ordinale und nominale Antworten, einschließlich kumulativer Link-Modelle. Es bietet einen theoretischen Hintergrund für die Analyse und Modellierung ordinaler kategorialer Daten.",
+        "es": "Manual exhaustivo sobre análisis de datos categóricos. Abarca tablas de contingencia, regresión logística, modelos loglineales y modelos para respuestas ordinales y nominales, incluidos los modelos de enlace acumulativo. Proporciona fundamentos teóricos para analizar y modelar datos categóricos ordinales.",
+        "fr": "Ouvrage de référence sur l’analyse des données catégorielles. Il traite des tableaux de contingence, de la régression logistique, des modèles log-linéaires et des modèles de réponses ordinales et nominales, notamment les modèles à lien cumulatif. Il fournit un fondement théorique pour l’analyse et la modélisation des données catégorielles ordinales.",
+        "ko": "범주형 자료 분석을 체계적으로 다루는 교과서이다. 분할표, 로지스틱 회귀, 로그선형 모형과 누적연결 모형을 포함한 순서형·명목형 반응 모형을 설명한다. 순서형 범주 자료의 분석과 모형화에 관한 이론적 배경을 제공한다.",
+        "pt": "Livro abrangente sobre análise de dados categóricos. Abrange tabelas de contingência, regressão logística, modelos log-lineares e modelos para respostas ordinais e nominais, incluindo modelos de ligação cumulativa. Fornece fundamentos teóricos para analisar e modelar dados categóricos ordinais.",
+        "zh": "本书系统介绍分类数据分析，涵盖列联表、逻辑回归、对数线性模型，以及包括累积链接模型在内的有序和名义响应模型，为有序分类数据的分析与建模提供理论背景。"
       }
     },
     "armitage1955": {
@@ -3301,8 +3313,14 @@
     },
     "golub_reinsch1970": {
       "note": {
-        "ja": "実用的な特異値分解（SVD）と最小二乗解の計算手順を示した古典的論文。Householder変換による二重対角化と暗黙的QR反復を用いるGolub–Reinschアルゴリズムを説明する。rStats.jsの`svd`を中心に、SVDに基づく一般化逆行列、条件数、主成分分析などの数値計算の方法論的出典となる。",
-        "en": "This classic paper presents practical algorithms for computing the singular value decomposition (SVD) and least-squares solutions. It describes the Golub–Reinsch algorithm, which uses Householder transformations for bidiagonalization followed by implicit QR iterations. It is the methodological source for rStats.js's `svd` and for numerical routines based on the SVD, including the generalized inverse, condition numbers, and principal component analysis."
+        "ja": "実用的な特異値分解（SVD）と最小二乗解の計算アルゴリズムを示した古典的論文。Householder変換による二重対角化と暗黙的QR反復を組み合わせるGolub–Reinsch法を説明する。一般化逆行列、条件数、主成分分析など、SVDに基づく数値計算の方法論的基盤となる。",
+        "en": "This classic paper presents practical algorithms for computing the singular value decomposition (SVD) and least-squares solutions. It describes the Golub–Reinsch method, which combines Householder bidiagonalization with implicit QR iterations. It provides a methodological foundation for numerical computations based on the SVD, including generalized inverses, condition numbers, and principal component analysis.",
+        "de": "Die klassische Arbeit stellt praktische Algorithmen zur Berechnung der Singulärwertzerlegung (SVD) und von Kleinste-Quadrate-Lösungen vor. Sie beschreibt das Golub-Reinsch-Verfahren, das die Bidiagonalisierung durch Householder-Transformationen mit impliziten QR-Iterationen kombiniert. Sie bildet eine methodische Grundlage für SVD-basierte numerische Berechnungen, darunter verallgemeinerte Inverse, Konditionszahlen und Hauptkomponentenanalyse.",
+        "es": "Este artículo clásico presenta algoritmos prácticos para calcular la descomposición en valores singulares (SVD) y soluciones de mínimos cuadrados. Describe el método de Golub–Reinsch, que combina la bidiagonalización de Householder con iteraciones QR implícitas. Proporciona una base metodológica para cálculos numéricos basados en SVD, incluidas las inversas generalizadas, los números de condición y el análisis de componentes principales.",
+        "fr": "Cet article classique présente des algorithmes pratiques pour calculer la décomposition en valeurs singulières (SVD) et les solutions des moindres carrés. Il décrit la méthode de Golub–Reinsch, qui combine la bidiagonalisation de Householder et des itérations QR implicites. Il constitue un fondement méthodologique pour les calculs numériques fondés sur la SVD, notamment les inverses généralisées, les nombres de condition et l’analyse en composantes principales.",
+        "ko": "특이값분해(SVD)와 최소제곱해를 계산하는 실용적인 알고리즘을 제시한 고전 논문이다. Householder 변환을 이용한 이중대각화와 암묵적 QR 반복을 결합한 Golub–Reinsch 방법을 설명한다. 일반화 역행렬, 조건수, 주성분분석 등 SVD 기반 수치 계산의 방법론적 토대를 제공한다.",
+        "pt": "Este artigo clássico apresenta algoritmos práticos para calcular a decomposição em valores singulares (SVD) e soluções de mínimos quadrados. Descreve o método de Golub–Reinsch, que combina bidiagonalização de Householder com iterações QR implícitas. Fornece uma base metodológica para cálculos numéricos baseados em SVD, incluindo inversas generalizadas, números de condição e análise de componentes principais.",
+        "zh": "本文提出计算奇异值分解（SVD）和最小二乘解的实用算法，介绍结合 Householder 双对角化与隐式 QR 迭代的 Golub–Reinsch 方法，为广义逆、条件数和主成分分析等基于 SVD 的数值计算提供方法学基础。"
       }
     },
     "golub_van_loan2013_book": {
@@ -3931,14 +3949,26 @@
     },
     "holm1979": {
       "note": {
-        "ja": "Holmのstep-down型逐次棄却手順を提案し、複数の仮説検定でfamily-wise error rate（FWER）をBonferroni法と同じ水準に制御しながら、単純Bonferroniより検出力を高める方法を示した原著論文。rStats.jsの`pAdjust(method=\"holm\")`および多重比較関数のHolm補正の出典である。",
-        "en": "This paper introduces Holm's step-down sequentially rejective procedure for controlling the family-wise error rate (FWER) across multiple hypotheses at the Bonferroni level while improving power over the simple Bonferroni correction. It is the original source for `pAdjust(method=\"holm\")` and Holm adjustment in rStats.js's multiple-comparison functions."
+        "ja": "Holmのstep-down型逐次棄却手順を提案した原著論文。複数の仮説検定でfamily-wise error rate（FWER）をBonferroni法と同じ水準に制御しながら、単純Bonferroni法より高い検出力を得る方法を示す。",
+        "en": "This is the original paper introducing Holm's step-down sequentially rejective procedure. It controls the family-wise error rate (FWER) across multiple hypotheses at the Bonferroni level while providing greater power than the simple Bonferroni correction.",
+        "de": "Die Originalarbeit stellt Holms sequenzielles Step-down-Verfahren mit sukzessiver Verwerfung vor. Es kontrolliert die Family-wise Error Rate (FWER) bei mehreren Hypothesen auf dem Niveau der Bonferroni-Korrektur und bietet zugleich eine höhere Teststärke als die einfache Bonferroni-Korrektur.",
+        "es": "Artículo original que introduce el procedimiento secuencial de rechazo step-down de Holm. Controla la tasa de error familiar (FWER) en pruebas de múltiples hipótesis al nivel de Bonferroni y ofrece mayor potencia que la corrección simple de Bonferroni.",
+        "fr": "Article original présentant la procédure séquentielle de rejet step-down de Holm. Elle contrôle le taux d’erreur familial (FWER) pour plusieurs hypothèses au niveau de Bonferroni, tout en offrant une puissance supérieure à celle de la correction simple de Bonferroni.",
+        "ko": "Holm의 단계적(step-down) 순차 기각 절차를 제안한 원저 논문이다. 다중 가설검정에서 Bonferroni와 같은 수준으로 가족단위 오류율(FWER)을 제어하면서 단순 Bonferroni 보정보다 높은 검정력을 제공한다.",
+        "pt": "Artigo original que introduz o procedimento sequencial de rejeição step-down de Holm. Controla a taxa de erro familiar (FWER) em múltiplas hipóteses no nível de Bonferroni, oferecendo maior poder que a correção simples de Bonferroni.",
+        "zh": "本文首次提出 Holm 的 step-down 顺序拒绝程序。该方法在多重假设检验中以 Bonferroni 法相同的水平控制家族错误率（FWER），同时比简单 Bonferroni 校正具有更高的检验效能。"
       }
     },
     "holt1957_report": {
       "note": {
-        "ja": "指数加重平均を用いたトレンド予測法を示したHoltの研究報告。水準と加法トレンドを逐次更新するHolt線形法の原著資料であり、季節成分を加えたHolt–Winters法はWinters（1960）による拡張と区別する。rStats.jsの`holt`および`holtWinters`の非季節トレンド経路の方法論的出典である。",
-        "en": "This research report presents Holt's forecasting method based on exponentially weighted averages. It is the original source for Holt's linear method, which updates the level and additive trend recursively. It should be distinguished from the seasonal extension introduced by Winters (1960). It is the methodological source for the nonseasonal trend path in rStats.js's `holt` and `holtWinters`."
+        "ja": "指数加重平均を用いたトレンド予測法を示した研究報告。水準と加法トレンドを逐次更新するHolt線形法の原著資料であり、季節成分を加えたHolt–Winters法とは区別する。",
+        "en": "This research report presents a forecasting method based on exponentially weighted averages. It is the original source for Holt's linear method, which recursively updates the level and additive trend, and should be distinguished from the seasonal Holt–Winters method.",
+        "de": "Der Forschungsbericht stellt ein Prognoseverfahren auf Grundlage exponentiell gewichteter Mittelwerte vor. Er ist die Originalquelle von Holts linearer Methode, die Niveau und additiven Trend rekursiv aktualisiert, und ist von der saisonalen Holt-Winters-Methode zu unterscheiden.",
+        "es": "Este informe de investigación presenta un método de pronóstico basado en promedios ponderados exponencialmente. Es la fuente original del método lineal de Holt, que actualiza recursivamente el nivel y la tendencia aditiva, y debe distinguirse del método estacional de Holt–Winters.",
+        "fr": "Ce rapport de recherche présente une méthode de prévision fondée sur des moyennes pondérées exponentiellement. Il constitue la source originale de la méthode linéaire de Holt, qui met à jour récursivement le niveau et la tendance additive, et doit être distingué de la méthode saisonnière de Holt–Winters.",
+        "ko": "지수 가중평균을 이용한 추세 예측법을 제시한 연구보고서이다. 수준과 가법 추세를 순차적으로 갱신하는 Holt 선형법의 원전이며 계절 성분을 추가한 Holt–Winters 방법과 구분해야 한다.",
+        "pt": "Este relatório de pesquisa apresenta um método de previsão baseado em médias ponderadas exponencialmente. É a fonte original do método linear de Holt, que atualiza recursivamente o nível e a tendência aditiva, e deve ser distinguido do método sazonal de Holt–Winters.",
+        "zh": "本文介绍一种基于指数加权平均的趋势预测方法，是递归更新水平项和加法趋势项的 Holt 线性法的原始文献，应与加入季节成分的 Holt–Winters 方法区分。"
       }
     },
     "hommel1988": {
@@ -4003,8 +4033,14 @@
     },
     "hotelling1951": {
       "note": {
-        "ja": "多変量平均の一般化T検定と多変量分散の測度を扱い、仮説行列と誤差行列の一般化固有値に基づくMANOVA統計量を整理したBerkeley Symposium論文。一般化固有値の和であるHotelling–Lawley traceの方法論的出典の一つであり、Hotelling（1931）のT²とは別の多変量分散分析統計量である。",
-        "en": "This Berkeley Symposium paper develops a generalized T test for multivariate means and measures of multivariate dispersion, using the generalized eigenvalues of the hypothesis and error matrices. It is one of the methodological sources for the Hotelling–Lawley trace, the sum of the generalized eigenvalues, and concerns a MANOVA statistic distinct from Hotelling's T² in the 1931 paper."
+        "ja": "多変量平均に対する一般化T検定と多変量分散の測度を扱い、仮説行列と誤差行列の一般化固有値に基づくMANOVA統計量を整理した研究。一般化固有値の和であるHotelling–Lawley traceの方法論的出典の一つであり、Hotelling T²とは異なる統計量である。",
+        "en": "This work develops a generalized T test for multivariate means and measures of multivariate dispersion, using the generalized eigenvalues of the hypothesis and error matrices. It is one of the methodological sources for the Hotelling–Lawley trace, the sum of the generalized eigenvalues, and concerns a MANOVA statistic distinct from Hotelling's T².",
+        "de": "Die Arbeit entwickelt einen verallgemeinerten T-Test für multivariate Mittelwerte und Maße multivariater Streuung auf Grundlage der verallgemeinerten Eigenwerte der Hypothesen- und Fehlermatrizen. Sie ist eine der methodischen Quellen für die Hotelling-Lawley-Spur, also die Summe der verallgemeinerten Eigenwerte, und behandelt eine von Hotellings T² verschiedene MANOVA-Statistik.",
+        "es": "Este trabajo desarrolla una prueba T generalizada para medias multivariantes y medidas de dispersión multivariante, utilizando los valores propios generalizados de las matrices de hipótesis y de error. Es una de las fuentes metodológicas de la traza de Hotelling–Lawley, suma de los valores propios generalizados, y trata un estadístico MANOVA distinto de la T² de Hotelling.",
+        "fr": "Ce travail développe un test T généralisé pour les moyennes multivariées et des mesures de dispersion multivariée, à partir des valeurs propres généralisées des matrices d’hypothèse et d’erreur. Il constitue l’une des sources méthodologiques de la trace de Hotelling–Lawley, somme des valeurs propres généralisées, et porte sur une statistique de MANOVA distincte du T² de Hotelling.",
+        "ko": "다변량 평균에 대한 일반화 T 검정과 다변량 산포의 측도를 다루며 가설행렬과 오차행렬의 일반화 고유값을 이용하는 MANOVA 통계량을 정리한 연구이다. 일반화 고유값의 합인 Hotelling–Lawley trace의 방법론적 출처 중 하나이며 Hotelling T²와는 다른 통계량이다.",
+        "pt": "Este trabalho desenvolve um teste T generalizado para médias multivariadas e medidas de dispersão multivariada, usando os autovalores generalizados das matrizes de hipótese e de erro. É uma das fontes metodológicas do traço de Hotelling–Lawley, a soma dos autovalores generalizados, e trata de uma estatística MANOVA distinta do T² de Hotelling.",
+        "zh": "本文提出多元均值的广义 T 检验和多元离散程度的度量，利用假设矩阵与误差矩阵的广义特征值构造 MANOVA 统计量。该文是 Hotelling–Lawley 迹（广义特征值之和）的方法学出处之一；这一统计量不同于 Hotelling T²。"
       }
     },
     "hothorn2008a": {
@@ -4081,8 +4117,14 @@
     },
     "hunter_schmidt2015_meta_book": {
       "note": {
-        "ja": "心理学・教育学などの研究成果を統合するメタ解析を扱う第3版の教科書。研究の測定誤差やアーティファクトによる効果量の減衰を補正する方法を詳述し、Hunter–Schmidt型の研究間分散推定量（methodTau=\"HS\"）の背景資料となる。一般的なメタ解析の全手法を網羅する教科書ではなく、HSkの小標本補正はBrannick et al.（2019）に別途対応する。",
-        "en": "The third edition is a textbook on meta-analysis, particularly the synthesis of findings in psychology and education. It develops methods for correcting attenuation in effect sizes due to measurement error and other study artifacts and provides background for the Hunter–Schmidt estimator of between-study variance (`methodTau=\"HS\"`). It is not a comprehensive source for every general meta-analysis method; the small-sample HSk correction is separately sourced to Brannick et al. (2019)."
+        "ja": "心理学・教育学などの研究成果を統合するメタ解析を扱う教科書。測定誤差や研究上のアーティファクトによる効果量の減衰を補正する方法を詳述し、Hunter–Schmidt型の研究間分散推定法の背景を提供する。一般的なメタ解析の全手法を網羅するものではなく、小標本補正などには別の方法論資料が必要となる。",
+        "en": "A textbook on meta-analysis, particularly the synthesis of findings in psychology and education. It develops methods for correcting attenuation in effect sizes due to measurement error and other study artifacts and provides background for Hunter–Schmidt approaches to estimating between-study variance. It is not a comprehensive source for every general meta-analysis method; small-sample corrections require separate methodological references.",
+        "de": "Lehrbuch zur Metaanalyse, insbesondere zur Synthese von Forschungsergebnissen aus Psychologie und Bildungswissenschaften. Es entwickelt Verfahren zur Korrektur der Abschwächung von Effektstärken durch Messfehler und andere Studienartefakte und bietet Hintergrund für Hunter-Schmidt-Verfahren zur Schätzung der Zwischenstudienvarianz. Es ist keine umfassende Quelle für alle allgemeinen Metaanalyseverfahren; Korrekturen für kleine Stichproben erfordern gesonderte methodische Referenzen.",
+        "es": "Manual sobre metaanálisis, en particular la síntesis de resultados de investigación en psicología y educación. Desarrolla métodos para corregir la atenuación de los tamaños del efecto debida al error de medición y a otros artefactos de los estudios, y aporta fundamentos para los métodos de Hunter–Schmidt de estimación de la varianza entre estudios. No es una fuente exhaustiva de todos los métodos generales de metaanálisis; las correcciones para muestras pequeñas requieren referencias metodológicas independientes.",
+        "fr": "Ouvrage consacré à la méta-analyse, notamment à la synthèse des résultats de recherche en psychologie et en sciences de l’éducation. Il développe des méthodes pour corriger l’atténuation des tailles d’effet due aux erreurs de mesure et à d’autres artefacts d’étude, et fournit un contexte aux méthodes de Hunter–Schmidt d’estimation de la variance interétudes. Il ne couvre pas exhaustivement toutes les méthodes générales de méta-analyse ; les corrections pour petits échantillons nécessitent des références méthodologiques distinctes.",
+        "ko": "심리학과 교육학 등의 연구 결과를 종합하는 메타분석 교과서이다. 측정오차 및 연구상 인공물로 인한 효과크기 감쇠를 보정하는 방법을 상세히 다루고 Hunter–Schmidt형 연구 간 분산 추정법의 배경을 제공한다. 일반 메타분석의 모든 방법을 망라하지 않으며 소표본 보정에는 별도의 방법론 자료가 필요하다.",
+        "pt": "Livro sobre metanálise, especialmente a síntese de resultados de pesquisas em psicologia e educação. Desenvolve métodos para corrigir a atenuação dos tamanhos de efeito causada por erro de medição e outros artefatos de estudo, oferecendo fundamentos para abordagens de Hunter–Schmidt na estimação da variância entre estudos. Não é uma fonte abrangente para todos os métodos gerais de metanálise; correções para pequenas amostras exigem referências metodológicas próprias.",
+        "zh": "本书介绍荟萃分析，尤其是心理学和教育学研究结果的综合方法，详细讨论校正测量误差及其他研究因素导致的效应量衰减，并为 Hunter–Schmidt 型研究间方差估计提供背景。该书并未涵盖所有一般荟萃分析方法，小样本校正还需要其他方法学参考文献。"
       }
     },
     "hurvich_tsai1989": {
@@ -4255,8 +4297,14 @@
     },
     "irwin1935": {
       "note": {
-        "ja": "小標本の2×2分割表で、2群の比率の差を正確に検定する方法をFisher（1935）とは独立に示した論文。両側p値の具体的な定義には複数の流儀があり、Campbell（2007）が「Fisher–Irwin検定」と呼ぶ確率順序付け（観測表以下の確率を持つ表の確率を合計する方式）は、その後の実務的な定義として区別して説明する。",
-        "en": "This paper independently of Fisher (1935) presents an exact test for the difference between two proportions in a small-sample 2×2 table. Several conventions exist for defining a two-sided p-value. The probability-ordering convention described by Campbell (2007) as the Fisher–Irwin test—summing probabilities of tables no more likely than the observed table—should be identified as a later practical definition rather than automatically attributed to Irwin's original paper."
+        "ja": "小標本の2×2分割表で2群の比率差を正確に検定する方法を、Fisherとは独立に示した論文。両側p値の定義には複数の流儀がある。観測表と同等以下の確率を持つ表の確率を合計する方法は後の実務的な定義の一つであり、Irwinの原著で一意に定義された方式とみなさない。",
+        "en": "This paper independently presents an exact test for the difference between two proportions in a small-sample 2×2 table. Several conventions exist for defining a two-sided p-value. Summing the probabilities of tables no more likely than the observed table is one later practical convention and should not be treated as the uniquely specified definition in Irwin's original work.",
+        "de": "Die Arbeit stellt unabhängig einen exakten Test für die Differenz zweier Anteile in einer 2×2-Tabelle mit kleiner Stichprobe vor. Für zweiseitige p-Werte gibt es mehrere Konventionen. Die Summe der Wahrscheinlichkeiten von Tabellen, die höchstens so wahrscheinlich wie die beobachtete Tabelle sind, ist eine spätere praktische Konvention und sollte nicht als einzig festgelegte Definition in Irwins Originalarbeit behandelt werden.",
+        "es": "El artículo presenta de forma independiente una prueba exacta para la diferencia entre dos proporciones en una tabla 2×2 con muestra pequeña. Existen varias convenciones para definir un valor p bilateral. Sumar las probabilidades de las tablas que son igual o menos probables que la observada es una convención práctica posterior y no debe considerarse la única definición especificada en el trabajo original de Irwin.",
+        "fr": "L’article présente indépendamment un test exact de la différence entre deux proportions dans un tableau 2×2 de petit échantillon. Plusieurs conventions existent pour définir une valeur p bilatérale. La somme des probabilités des tableaux aussi peu ou moins probables que le tableau observé constitue une convention pratique ultérieure et ne doit pas être considérée comme l’unique définition spécifiée dans le travail original d’Irwin.",
+        "ko": "소표본 2×2 표에서 두 집단 비율 차이를 정확하게 검정하는 방법을 Fisher와 독립적으로 제시한 논문이다. 양측 p값의 정의에는 여러 관례가 있다. 관측표보다 확률이 같거나 낮은 표들의 확률을 합산하는 방식은 후대의 실무적 관례 중 하나이며 Irwin 원저에서 유일하게 규정된 정의로 보아서는 안 된다.",
+        "pt": "O artigo apresenta independentemente um teste exato para a diferença entre duas proporções em uma tabela 2×2 com amostra pequena. Existem várias convenções para definir um valor de p bilateral. Somar as probabilidades das tabelas tão ou menos prováveis que a tabela observada é uma convenção prática posterior e não deve ser tratada como a única definição especificada no trabalho original de Irwin.",
+        "zh": "本文独立于 Fisher 提出一种用于小样本 2×2 列联表中两组比例差异的精确检验。双侧 p 值存在多种定义惯例。将概率不高于观测表的所有表格的概率相加，是后来形成的一种实务惯例，不应视为 Irwin 原文中唯一明确规定的定义。"
       }
     },
     "ishimori2004": {
@@ -4477,14 +4525,26 @@
     },
     "juran1951_book": {
       "note": {
-        "ja": "品質管理の実務を体系化した初期の標準的ハンドブック。Pareto分析、累積度数による重点項目の可視化、管理図、工程能力、抜取検査などを品質改善の文脈で解説する。rStats.jsの`paretoChart`における品質管理でのPareto図の使い方を説明する資料であり、Paretoの法則や図の数学的原理の原著ではない。",
-        "en": "An early standard handbook that systematizes quality-control practice. It discusses Pareto analysis, cumulative-frequency displays for prioritizing problems, control charts, process capability, and acceptance sampling in the context of quality improvement. It provides practical background for the use of Pareto charts in quality control in rStats.js's `paretoChart`, not the original source of the Pareto principle or the mathematical construction of the chart."
+        "ja": "品質管理の実務を体系化した初期の標準的ハンドブック。Pareto分析、累積度数による重点項目の可視化、管理図、工程能力、抜取検査などを品質改善の文脈で解説する。Pareto図の品質管理への応用を理解する資料であり、Paretoの法則や図の数学的原理の原著ではない。",
+        "en": "An early standard handbook that systematizes quality-control practice. It discusses Pareto analysis, cumulative-frequency displays for prioritizing problems, control charts, process capability, and acceptance sampling in the context of quality improvement. It provides practical background on applying Pareto charts in quality control, not the original source of the Pareto principle or the mathematical construction of the chart.",
+        "de": "Ein frühes Standardhandbuch, das die Praxis der Qualitätskontrolle systematisiert. Es behandelt Pareto-Analysen, kumulative Häufigkeitsdarstellungen zur Priorisierung von Problemen, Regelkarten, Prozessfähigkeit und Annahmestichproben im Kontext der Qualitätsverbesserung. Es bietet praktischen Hintergrund zur Anwendung von Pareto-Diagrammen in der Qualitätskontrolle, ist jedoch nicht die Originalquelle des Pareto-Prinzips oder der mathematischen Konstruktion des Diagramms.",
+        "es": "Manual clásico que sistematiza la práctica del control de calidad. Trata el análisis de Pareto, las representaciones de frecuencias acumuladas para priorizar problemas, los gráficos de control, la capacidad del proceso y el muestreo de aceptación en el contexto de la mejora de la calidad. Aporta fundamentos prácticos para aplicar diagramas de Pareto al control de calidad, pero no es la fuente original del principio de Pareto ni de la construcción matemática del gráfico.",
+        "fr": "Manuel de référence ancien qui systématise les pratiques du contrôle qualité. Il traite de l’analyse de Pareto, des représentations de fréquences cumulées pour hiérarchiser les problèmes, des cartes de contrôle, de la capabilité des procédés et de l’échantillonnage d’acceptation dans le cadre de l’amélioration de la qualité. Il fournit un contexte pratique pour l’utilisation des diagrammes de Pareto en contrôle qualité, mais n’est pas la source originale du principe de Pareto ni de la construction mathématique du graphique.",
+        "ko": "품질관리 실무를 체계화한 초기의 표준 핸드북이다. Pareto 분석, 문제의 우선순위를 정하기 위한 누적도수 표시, 관리도, 공정능력 및 수락표본검사 등을 품질개선 맥락에서 설명한다. 품질관리에서 Pareto 도표를 적용하는 실무적 배경을 제공하지만 Pareto 법칙이나 도표의 수학적 구성의 원전은 아니다.",
+        "pt": "Manual clássico que sistematiza a prática do controle da qualidade. Discute análise de Pareto, gráficos de frequência acumulada para priorizar problemas, gráficos de controle, capacidade do processo e amostragem de aceitação no contexto da melhoria da qualidade. Fornece fundamentos práticos para aplicar diagramas de Pareto no controle da qualidade, mas não é a fonte original do princípio de Pareto nem da construção matemática do gráfico.",
+        "zh": "这是一本较早系统整理质量管理实践的标准手册，介绍 Pareto 分析、用于确定问题优先级的累积频数图、控制图、过程能力和验收抽样等内容。该书为质量管理中应用 Pareto 图提供实践背景，但并非 Pareto 法则或该图数学构造的原始出处。"
       }
     },
     "kachitvichyanukul_schmeiser1985": {
       "note": {
-        "ja": "超幾何分布から効率的に乱数を生成するHINおよびH2PEアルゴリズムを提示した論文。棄却法とパラメータ領域に応じた近似・変換を組み合わせ、極端なパラメータでも効率的な生成を目指す。rStats.jsの`rhyper`が用いるH2PE法の直接のアルゴリズム出典である。",
-        "en": "This paper presents the HIN and H2PE algorithms for efficient generation of random variates from the hypergeometric distribution. The methods combine rejection sampling with transformations or approximations suited to different parameter regions to maintain efficiency for extreme parameter values. It is the direct algorithmic source for the H2PE method used by rStats.js's `rhyper`."
+        "ja": "超幾何分布から効率的に乱数を生成するHINおよびH2PEアルゴリズムを提示した論文。棄却抽出と、パラメータ領域に応じた変換・近似を組み合わせ、極端なパラメータでも効率的な生成を目指す。",
+        "en": "This paper presents the HIN and H2PE algorithms for efficient generation of random variates from the hypergeometric distribution. The methods combine rejection sampling with transformations or approximations suited to different parameter regions to maintain efficiency even for extreme parameter values.",
+        "de": "Die Arbeit stellt die HIN- und H2PE-Algorithmen zur effizienten Erzeugung von Zufallsvariablen aus der hypergeometrischen Verteilung vor. Die Verfahren kombinieren Ablehnungsstichproben mit Transformationen oder Approximationen, die an unterschiedliche Parameterbereiche angepasst sind, um auch bei extremen Parameterwerten effizient zu bleiben.",
+        "es": "El artículo presenta los algoritmos HIN y H2PE para generar eficazmente variables aleatorias de la distribución hipergeométrica. Los métodos combinan muestreo por rechazo con transformaciones o aproximaciones adaptadas a distintas regiones de parámetros para mantener la eficiencia incluso con valores extremos.",
+        "fr": "L’article présente les algorithmes HIN et H2PE pour générer efficacement des variables aléatoires selon la loi hypergéométrique. Les méthodes combinent l’échantillonnage par rejet avec des transformations ou des approximations adaptées à différentes régions de paramètres afin de préserver l’efficacité même pour des valeurs extrêmes.",
+        "ko": "초기하분포에서 난수를 효율적으로 생성하는 HIN 및 H2PE 알고리즘을 제시한 논문이다. 기각추출과 모수 영역에 맞춘 변환 또는 근사를 결합해 극단적인 모수값에서도 효율성을 유지하도록 한다.",
+        "pt": "O artigo apresenta os algoritmos HIN e H2PE para gerar eficientemente variáveis aleatórias da distribuição hipergeométrica. Os métodos combinam amostragem por rejeição com transformações ou aproximações adequadas a diferentes regiões de parâmetros para manter a eficiência mesmo com valores extremos.",
+        "zh": "本文提出从超几何分布高效生成随机变量的 HIN 和 H2PE 算法。该方法结合拒绝抽样以及针对不同参数区域的变换或近似，即使在参数极端时也力求保持生成效率。"
       }
     },
     "kachitvichyanukul_schmeiser1988": {
