@@ -11224,8 +11224,8 @@
           {
             "field": "version-specific annotation claims",
             "existingValue": "Pairwise correlation was added in HAD 5.0; APIM in HAD 10.40; current reference to HAD 18.020.",
-            "proposedValue": null,
-            "explanation": "The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined.",
+            "proposedValue": "Describe HAD as a free Excel-VBA statistical analysis program and summarize only features supported by the current official overview. Do not claim exact feature-introduction versions or a particular comparison build unless archived official release notes or the software versions are examined.",
+            "explanation": "The current locale annotations now describe the general software scope and explicitly avoid the unverified version-specific claims. The protected YAML still contains those claims, so the annotation remains verified with an issue until the source note can be corrected or the archived versions are checked.",
             "evidence": [
               {
                 "source": "Developer's official HAD page",
@@ -11246,14 +11246,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "hainmueller2012": {
@@ -11457,48 +11457,22 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
-        "issues": [
-          {
-            "field": "API attribution",
-            "existingValue": "The annotation calls the paper the theoretical basis for Hall–Sheather bandwidth selection in rqBandwidth and nid sandwich covariance.",
-            "proposedValue": null,
-            "explanation": "The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
-            "evidence": [
-              {
-                "source": "Oxford Academic (official journal publisher)",
-                "url": "https://academic.oup.com/jrsssb/article/50/3/381/7027843",
-                "checkedOn": "2026-12-21",
-                "supports": "This authoritative source supports the issue concerning API attribution: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
-                "notes": "The abstract discusses the asymptotic variance of sample quantiles and the smoothing parameter used in studentization."
-              },
-              {
-                "source": "Oxford Academic (issue table of contents)",
-                "url": "https://academic.oup.com/jrsssb/issue/50/3",
-                "checkedOn": "2026-12-21",
-                "supports": "This authoritative source supports the issue concerning API attribution: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
-                "notes": "Publication record checked during the reference audit."
-              },
-              {
-                "source": "rStats.js source code",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rq.ts",
-                "checkedOn": "2026-12-21",
-                "supports": "The implementation in src/models/rq.ts establishes the actual code path relevant to the issue: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
-                "notes": "Implementation evidence for field: API attribution."
-              }
-            ]
-          }
-        ]
+        "status": "verified",
+        "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified",
+        "issues": []
       }
     },
     "hampel1974": {
@@ -12378,14 +12352,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "hedges1981": {
@@ -14993,8 +14967,8 @@
           {
             "field": "replacement-standard status",
             "existingValue": "The note says the successor is the JIS Z 9020-2 series and implies the catalogue confirms the current standard.",
-            "proposedValue": "Specify that JIS Z 9020-2:2016 replaced JIS Z 9021:1998, then note that the 2016 edition was itself withdrawn/replaced by later 2023/2025 editions.",
-            "explanation": "The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current.",
+            "proposedValue": "State that the 2016 successor replaced the 1998 standard, that the 2023 edition replaced the 2016 edition, and that the 2025 edition replaced the 2023 edition and is the current edition as checked. Do not describe the 2016 edition as current.",
+            "explanation": "The official 2016 foreword confirms the immediate replacement of the 1998 standard; the official 2025 JSA preview states that the 2025 revision replaces the 2023 edition, and current standards catalogues show the 2025 edition as current. The locale annotation now treats the 1998 standard as a historical source only.",
             "evidence": [
               {
                 "source": "Japanese Standards Association (official standard catalogue)",
@@ -15009,20 +14983,41 @@
                 "checkedOn": "2026-12-21",
                 "supports": "This authoritative source supports the issue concerning replacement-standard status: The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current.",
                 "notes": "The title page explicitly distinguishes the committee's deliberation from JSA's publication role."
+              },
+              {
+                "source": "Japanese Standards Association (official 2025 preview)",
+                "url": "https://webdesk.jsa.or.jp/preview/pre_jis_z_09020_002_000_2025_j_ed10_ch.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The 2025 foreword states that the 2025 revision replaces the 2023 edition.",
+                "notes": ""
+              },
+              {
+                "source": "Intertek Inform (Japanese Standards Association catalogue distributor)",
+                "url": "https://www.intertekinform.com/en-us/standards/jis-z-9020-2-2025-1444272_saig_jsa_jsa_3741777/",
+                "checkedOn": "2026-12-21",
+                "supports": "The 2025 edition is listed as current.",
+                "notes": ""
+              },
+              {
+                "source": "Intertek Inform (Japanese Standards Association catalogue distributor)",
+                "url": "https://www.intertekinform.com/en-us/standards/jis-z-9020-2-2023-623232_saig_jsa_jsa_3259913/",
+                "checkedOn": "2026-12-21",
+                "supports": "The 2023 edition is listed as withdrawn and superseded by the 2025 edition.",
+                "notes": ""
               }
             ]
           }
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "joanes_gill1998": {
@@ -21619,8 +21614,8 @@
           {
             "field": "version citation",
             "existingValue": "The annotation identifies the resource as the 2010 handbook sections without recording the current online DLMF version.",
-            "proposedValue": "Identify §§10.40–10.41 as live DLMF sections and cite version 1.2.7 (released 2026-06-15) in addition to the original handbook lineage.",
-            "explanation": "The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication.",
+            "proposedValue": "Identify the linked sections as live, continuously maintained DLMF content and distinguish the original handbook lineage from the current online version. The locale annotation should avoid duplicating version identifiers or release dates.",
+            "explanation": "The official project page identifies a current online version and release date, while the linked sections are maintained online. The locale annotation now makes this distinction without duplicating bibliographic identifiers or dates; the protected YAML note still identifies only the original handbook year.",
             "evidence": [
               {
                 "source": "NIST Digital Library of Mathematical Functions, §10.40",
@@ -21641,14 +21636,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "nist_dlmf2010": {
