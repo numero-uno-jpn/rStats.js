@@ -6,9 +6,31 @@
 
 ## 判断待ち
 
-(下の各項目の「判断」を集めたもの)
+(下の各項目の「判断」を集めたもの。どれも推奨で進めた)
+
+- 項目 1: 報告 R084 の番号。メインのセッションが同じ時期に報告を足すと番号がぶつかる (取り込みのときに確かめる)。
+- 項目 2 (1): データフレームとベクトル・行列の組み合わせはエラー (D1565、unsupported)。ほかの案: R と同じく受け、名前のない側の名前を
+  "" や "[,1]" にする。
+- 項目 2 (2): y の位置の空の object {} は選択肢 (cor(d, {}) = cor(d))。
+- 項目 2 (3): 網羅は新しい配列を作らず、既存の配列 (descriptive-basic・na-vec・na-matrix・multivariate-basic) の全件で行列の形と同じ値に
+  なることの変態試験 (test/corFrameFuzz.test.ts) と R の fixture (corFrame) にした。ほかの案: データフレームの配列を作って R で流す。
+- 項目 2 (4)(5): cov のエラーの文は R の stopifnot の文のまま。covWt の center は名前のない number[] のまま。
+- 項目 3 (1): **Studio の理解と違う点**: netleague は文字の表を返すので format() の exponentiate は効かせられない。netleague 自身に
+  `exponentiate` を足し、format(netleague(...), { exponentiate }) は決まりどおりエラー。Studio は netleague には netleague の選択肢で
+  渡す必要がある (Studio への返事に書く)。ほかの案: netleague の結果を数を持つ object に変える (戻り値の型が変わる)。
+- 項目 3 (2): 選択肢の名前は `exponentiate` (format() と同じ 3 値。Studio の例は sm がないので "always" が要る)。ほかの案: R の
+  `backtransf: boolean`。
+- 項目 3 (3): 明示した "auto" (と backtransf: true) はエラーにしない (既定の値なので)。ほかの案: "auto" も明示ならエラー。
+- 項目 3 (4): netmeta の format() の配置は今の generic のまま値だけ変えた (R の print の参照の治療との表には寄せない)。
+- 項目 3 (5): 網羅は fuzz1351-tests-Cnet の netleague 70 件を sm "OR"・backtransf で R に流した別の照合 (test/netleagueBacktransfFuzz.test.ts)。
+  配列の仕様には足さず、fuzz-coverage では exempt.json に理由つきで入れた (netmeta の sm、netleague の exponentiate と、その組)。
+  ほかの案: 配列の仕様に因子を足して tests 分野の fixture を作り直す (数時間)。
+- 道具: scripts/option-keys.mjs の RESULT_NAME に NamedMatrix を足した (cov2cor の名前つきの行列を選択肢と見て checkOptions を生成して
+  いた)。scripts/differences/reports.mjs の版を記録するパッケージに outliers を足した。
 
 ## 残り
+
+- なし (Studio への返事の文面はメインのセッション: 項目 3 (1) の netleague の渡し方を伝える)。
 
 ## 2026-12-22
 
