@@ -25047,6 +25047,13 @@
                 "checkedOn": "2026-12-21",
                 "supports": "The `decompDesign` and `netsplit` entries currently cite this paper as their only algorithm-or-method source.",
                 "notes": "The crosswalk remains unchanged."
+              },
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3767",
+                "checkedOn": "2026-12-21",
+                "supports": "The article introduces node-splitting to separate direct and indirect evidence for a particular comparison and assess inconsistency.",
+                "notes": ""
               }
             ]
           }
