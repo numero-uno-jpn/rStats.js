@@ -26,7 +26,13 @@
     "fagerland2017_book": {
       "note": {
         "ja": "2×2表から多次元分割表までを扱う分割表解析の教科書。各種検定、効果量、信頼区間を含む方法を体系的に解説する。特定の査読対応を正当化するための権威としてではなく、手法の選択と解釈を確認する方法論資料として参照する。",
-        "en": "A textbook on contingency-table analysis, ranging from 2×2 tables to multidimensional tables. It provides a systematic treatment of tests, effect measures, and confidence intervals. It is best cited as a methodological reference for selecting and interpreting methods, rather than as an authority to invoke in a reviewer rebuttal."
+        "en": "A textbook on contingency-table analysis, ranging from 2×2 tables to multidimensional tables. It systematically explains methods including tests, effect measures, and confidence intervals. It should be used as a methodological reference for selecting and interpreting methods, not as an authority to justify a particular response to peer review.",
+        "de": "Lehrbuch zur Kontingenztafelauswertung von 2×2- bis zu mehrdimensionalen Tabellen. Es erläutert systematisch Verfahren einschließlich Tests, Effektmaßen und Konfidenzintervallen. Es sollte als methodische Referenz zur Auswahl und Interpretation von Verfahren dienen, nicht als Autorität zur Rechtfertigung einer bestimmten Antwort auf ein Peer-Review.",
+        "es": "Manual de análisis de tablas de contingencia, desde tablas 2×2 hasta tablas multidimensionales. Explica sistemáticamente métodos que incluyen pruebas, medidas de efecto e intervalos de confianza. Debe utilizarse como referencia metodológica para seleccionar e interpretar métodos, no como autoridad para justificar una respuesta concreta a la revisión por pares.",
+        "fr": "Ouvrage consacré à l’analyse des tableaux de contingence, des tableaux 2×2 aux tableaux multidimensionnels. Il présente systématiquement des méthodes comprenant des tests, des mesures d’effet et des intervalles de confiance. Il doit servir de référence méthodologique pour choisir et interpréter les méthodes, et non d’autorité pour justifier une réponse particulière à l’évaluation par les pairs.",
+        "ko": "2×2 표부터 다차원 분할표까지 다루는 분할표 분석 교과서이다. 각종 검정, 효과척도 및 신뢰구간을 포함한 방법을 체계적으로 설명한다. 특정 심사 의견에 대한 답변을 정당화하는 권위로 사용하기보다 방법 선택과 해석을 확인하는 방법론 자료로 참조해야 한다.",
+        "pt": "Livro sobre análise de tabelas de contingência, desde tabelas 2×2 até tabelas multidimensionais. Explica sistematicamente métodos que incluem testes, medidas de efeito e intervalos de confiança. Deve ser usado como referência metodológica para selecionar e interpretar métodos, não como autoridade para justificar uma resposta específica à revisão por pares.",
+        "zh": "本书介绍列联表分析，从 2×2 表到多维列联表均有涉及，系统讲解各类检验、效应量和置信区间。应将其作为选择和解释方法的方法学参考，而非用来为某一具体审稿回复背书的权威依据。"
       }
     },
     "zou2004": {
@@ -2030,7 +2036,13 @@
     "filliben1975": {
       "note": {
         "ja": "正規確率プロットにおける標本順序統計量と理論正規分位点の相関を、正規性の検定統計量として用いる方法を提示した論文。一般的な確率プロット作成関数やRのplotting positionsの原著ではなく、確率プロット相関係数検定の出典である。",
-        "en": "This paper introduces the correlation between sample order statistics and theoretical normal quantiles in a normal probability plot as a test statistic for normality. It is the source for the probability-plot correlation coefficient test, not for general probability-plot functions or R plotting-position conventions."
+        "en": "This paper proposes using the correlation between sample order statistics and theoretical normal quantiles in a normal probability plot as a test statistic for normality. It is the source of the probability-plot correlation-coefficient test, not of general probability-plot functions or R's plotting-position conventions.",
+        "de": "Die Arbeit schlägt vor, die Korrelation zwischen Stichprobenordnungsstatistiken und theoretischen Normalquantilen in einem Normalwahrscheinlichkeitsdiagramm als Teststatistik für Normalität zu verwenden. Sie ist die Quelle des Tests mit dem Wahrscheinlichkeitsplot-Korrelationskoeffizienten, nicht allgemeiner Wahrscheinlichkeitsplot-Funktionen oder der Plotting-Position-Konventionen von R.",
+        "es": "El artículo propone utilizar la correlación entre los estadísticos de orden muestrales y los cuantiles normales teóricos de un gráfico de probabilidad normal como estadístico de prueba de normalidad. Es la fuente de la prueba del coeficiente de correlación del gráfico de probabilidad, no de las funciones generales para crear gráficos de probabilidad ni de las convenciones de posiciones de trazado de R.",
+        "fr": "L’article propose d’utiliser comme statistique de test de normalité la corrélation entre les statistiques d’ordre de l’échantillon et les quantiles normaux théoriques dans un graphique de probabilité normale. Il constitue la source du test fondé sur le coefficient de corrélation du graphique de probabilité, et non celle des fonctions générales de tracé de probabilité ni des conventions de positions de tracé de R.",
+        "ko": "정규확률도에서 표본 순서통계량과 이론적 정규분위수 사이의 상관을 정규성 검정통계량으로 사용하는 방법을 제안한 논문이다. 확률도 상관계수 검정의 출처이며 일반적인 확률도 작성 함수나 R의 plotting position 규칙의 원전은 아니다.",
+        "pt": "O artigo propõe usar a correlação entre estatísticas de ordem amostrais e quantis normais teóricos em um gráfico de probabilidade normal como estatística de teste de normalidade. É a fonte do teste do coeficiente de correlação do gráfico de probabilidade, não das funções gerais de gráficos de probabilidade nem das convenções de posições de plotagem do R.",
+        "zh": "本文提出将正态概率图中样本顺序统计量与理论正态分位数之间的相关系数作为正态性检验统计量。该文是概率图相关系数检验的出处，而非一般概率图绘制函数或 R 绘图位置规则的原始文献。"
       }
     },
     "fine_gray1999": {
@@ -2179,8 +2191,14 @@
     },
     "fleiss2003": {
       "note": {
-        "ja": "率・比率およびカテゴリカルデータの設計と解析を扱う第3版の教科書。二項比率、4分割表、対応データ、ロジスティック・Poisson回帰、欠測、誤分類、評価者間一致、標準化率などを扱う。出版社の目次には生存分析の章はない。",
-        "en": "The third edition of a textbook on the design and analysis of rates, proportions, and categorical data. It covers binomial proportions, fourfold tables, matched data, logistic and Poisson regression, missing data, misclassification, interrater agreement, and standardized rates. The publisher's table of contents does not include a survival-analysis chapter."
+        "ja": "率・比率およびカテゴリカルデータの設計と解析を扱う教科書。二項比率、4分割表、対応データ、ロジスティック・Poisson回帰、欠測、誤分類、評価者間一致、標準化率などを扱う。生存分析を主題とする章は含まれない。",
+        "en": "A textbook on the design and analysis of rates, proportions, and categorical data. It covers binomial proportions, 2×2 tables, paired data, logistic and Poisson regression, missing data, misclassification, inter-rater agreement, and standardized rates. It does not contain a chapter devoted to survival analysis.",
+        "de": "Lehrbuch zur Planung und Analyse von Raten, Anteilen und kategorialen Daten. Es behandelt Binomialanteile, 2×2-Tabellen, gepaarte Daten, logistische und Poisson-Regression, fehlende Daten, Fehlklassifikation, Beurteilerübereinstimmung und standardisierte Raten. Ein eigenes Kapitel zur Überlebenszeitanalyse ist nicht enthalten.",
+        "es": "Manual sobre el diseño y el análisis de tasas, proporciones y datos categóricos. Abarca proporciones binomiales, tablas 2×2, datos pareados, regresión logística y de Poisson, datos faltantes, clasificación errónea, concordancia entre evaluadores y tasas estandarizadas. No incluye un capítulo dedicado al análisis de supervivencia.",
+        "fr": "Ouvrage consacré à la conception et à l’analyse des taux, des proportions et des données catégorielles. Il traite des proportions binomiales, des tableaux 2×2, des données appariées, des régressions logistique et de Poisson, des données manquantes, des erreurs de classification, de l’accord interévaluateurs et des taux standardisés. Il ne comporte pas de chapitre consacré à l’analyse de survie.",
+        "ko": "발생률, 비율 및 범주형 자료의 설계와 분석을 다루는 교과서이다. 이항 비율, 2×2 표, 대응자료, 로지스틱 및 포아송 회귀, 결측자료, 오분류, 평가자 간 일치도와 표준화율 등을 다룬다. 생존분석을 전담하는 장은 포함하지 않는다.",
+        "pt": "Livro sobre delineamento e análise de taxas, proporções e dados categóricos. Abrange proporções binomiais, tabelas 2×2, dados pareados, regressão logística e de Poisson, dados ausentes, classificação incorreta, concordância entre avaliadores e taxas padronizadas. Não contém um capítulo dedicado à análise de sobrevivência.",
+        "zh": "本书讨论率、比例和分类数据的研究设计与分析，涵盖二项比例、2×2 列联表、配对数据、逻辑回归和 Poisson 回归、缺失数据、误分类、评定者间一致性及标准化率等内容，不包含专门讨论生存分析的章节。"
       }
     },
     "fleming1982": {
@@ -2323,8 +2341,14 @@
     },
     "friedman2010": {
       "note": {
-        "ja": "glmnetの正則化パスを座標降下法で計算するアルゴリズムを解説した論文。論文本文が対象とするモデルは線形回帰、二値ロジスティック回帰、多項ロジスティック回帰であり、Poisson回帰の説明はこの論文に帰属させず、現行パッケージの機能として別途記述する。",
-        "en": "This paper describes coordinate-descent algorithms for computing regularization paths in glmnet. The models explicitly covered in the article are linear regression, two-class logistic regression, and multinomial regression; Poisson regression support should be described separately as a current package capability, not attributed to this paper."
+        "ja": "glmnetの正則化パスを座標降下法で計算するアルゴリズムを解説した論文。論文が対象とするモデルは線形回帰、二値ロジスティック回帰、多項ロジスティック回帰であり、Poisson回帰は現行パッケージの機能として別途扱う。",
+        "en": "This paper describes coordinate-descent algorithms for computing regularization paths in glmnet. The models covered in the paper are linear regression, two-class logistic regression, and multinomial logistic regression; Poisson regression should be treated separately as a capability of the current package.",
+        "de": "Die Arbeit beschreibt Koordinatenabstiegsalgorithmen zur Berechnung von Regularisierungspfaden in glmnet. Behandelt werden lineare Regression, binäre logistische Regression und multinomiale logistische Regression; Poisson-Regression ist getrennt als Funktionalität der aktuellen Software zu behandeln.",
+        "es": "El artículo describe algoritmos de descenso por coordenadas para calcular trayectorias de regularización en glmnet. Los modelos tratados son regresión lineal, regresión logística binaria y regresión logística multinomial; la regresión de Poisson debe tratarse por separado como una capacidad del paquete actual.",
+        "fr": "L’article décrit des algorithmes de descente par coordonnées pour calculer les chemins de régularisation dans glmnet. Les modèles étudiés sont la régression linéaire, la régression logistique binaire et la régression logistique multinomiale ; la régression de Poisson doit être présentée séparément comme une fonctionnalité du package actuel.",
+        "ko": "glmnet에서 좌표하강법으로 정규화 경로를 계산하는 알고리즘을 설명한 논문이다. 논문에서 다루는 모형은 선형 회귀, 이항 로지스틱 회귀 및 다항 로지스틱 회귀이며, 포아송 회귀는 현재 패키지의 기능으로 별도 설명해야 한다.",
+        "pt": "O artigo descreve algoritmos de descida coordenada para calcular caminhos de regularização no glmnet. Os modelos abordados são regressão linear, regressão logística binária e regressão logística multinomial; a regressão de Poisson deve ser tratada separadamente como um recurso do pacote atual.",
+        "zh": "本文介绍使用坐标下降算法计算 glmnet 正则化路径的方法。论文讨论的模型包括线性回归、二分类逻辑回归和多项逻辑回归；Poisson 回归应作为当前软件包的功能另行说明。"
       }
     },
     "friedrich_adhikari_beyene2008": {
@@ -2353,8 +2377,14 @@
     },
     "fuller1976_book": {
       "note": {
-        "ja": "時系列解析と確率過程を扱う古典的教科書。定常・非定常時系列、自己回帰モデル、単位根を持つ系列、推定と検定の理論を説明する。1976年刊のため、1984年以降のADF拡張や1988年のPhillips–Perron検定の原著・臨界値表の出典ではない。",
-        "en": "A classic textbook on time-series analysis and stochastic processes. It covers stationary and nonstationary time series, autoregressive models, unit-root processes, and theory of estimation and testing. Published in 1976, it is not the original source or critical-value source for the ADF extension (1984) or Phillips–Perron test (1988)."
+        "ja": "時系列解析と確率過程を扱う教科書。定常・非定常時系列、自己回帰モデル、単位根を持つ系列、推定と検定の理論を説明する。後年に開発されたADF拡張やPhillips–Perron検定の原著・臨界値表の出典ではない。",
+        "en": "A textbook on time-series analysis and stochastic processes. It covers stationary and nonstationary series, autoregressive models, unit-root processes, and the theory of estimation and testing. It is not the original source of the later augmented Dickey–Fuller extension or the Phillips–Perron test and their critical values.",
+        "de": "Lehrbuch zur Zeitreihenanalyse und zu stochastischen Prozessen. Es behandelt stationäre und nichtstationäre Reihen, autoregressive Modelle, Einheitswurzelprozesse sowie die Theorie der Schätzung und des Testens. Es ist nicht die Originalquelle der später entwickelten augmentierten Dickey-Fuller-Erweiterung oder des Phillips-Perron-Tests und ihrer kritischen Werte.",
+        "es": "Manual sobre análisis de series temporales y procesos estocásticos. Trata series estacionarias y no estacionarias, modelos autorregresivos, procesos con raíz unitaria y la teoría de la estimación y las pruebas. No es la fuente original de la posterior extensión Dickey–Fuller aumentada ni de la prueba de Phillips–Perron y sus valores críticos.",
+        "fr": "Ouvrage consacré à l’analyse des séries temporelles et aux processus stochastiques. Il traite des séries stationnaires et non stationnaires, des modèles autorégressifs, des processus à racine unitaire et de la théorie de l’estimation et des tests. Il n’est pas la source originale de l’extension ultérieure de Dickey–Fuller augmenté ni du test de Phillips–Perron et de leurs valeurs critiques.",
+        "ko": "시계열 분석과 확률과정을 다루는 교과서이다. 정상 및 비정상 시계열, 자기회귀모형, 단위근 과정, 추정과 검정 이론을 설명한다. 후대에 개발된 ADF 확장이나 Phillips–Perron 검정 및 그 임계값의 원전은 아니다.",
+        "pt": "Livro sobre análise de séries temporais e processos estocásticos. Abrange séries estacionárias e não estacionárias, modelos autorregressivos, processos com raiz unitária e a teoria da estimação e dos testes. Não é a fonte original da extensão posterior Dickey–Fuller aumentada nem do teste de Phillips–Perron e de seus valores críticos.",
+        "zh": "本书介绍时间序列分析和随机过程，涵盖平稳与非平稳序列、自回归模型、单位根过程以及估计和检验理论。它并非后来发展的增广 Dickey–Fuller 扩展或 Phillips–Perron 检验及其临界值的原始出处。"
       }
     },
     "gail_lubin_rubinstein1981": {
@@ -3181,8 +3211,14 @@
     },
     "goldfarb1970": {
       "note": {
-        "ja": "変分的な導出に基づくrank-two変数計量法の一つを提案し、DFP法やrank-one法を含む変数計量更新の族を論じた論文。BFGS更新を構成する歴史的な関連研究の一つだが、BFGS公式全体をGoldfarb単独の提案とみなすべきではない。rStats.jsの`optim`における準Newton法の理論的背景となる。",
-        "en": "This paper derives a rank-two variable-metric method through a variational approach and discusses a family of variable-metric updates that includes the DFP and rank-one methods. It is one of the historical contributions related to the BFGS family, but the BFGS formula should not be attributed to Goldfarb alone. It provides theoretical background for the quasi-Newton methods in rStats.js's `optim`."
+        "ja": "変分的な導出に基づくrank-two変数計量法の一つを提案し、DFP法やrank-one法を含む変数計量更新の族を論じた論文。BFGS更新を構成する歴史的な関連研究の一つだが、BFGS公式全体をGoldfarb単独の提案とみなすべきではない。",
+        "en": "This paper proposes a rank-two variable-metric method derived variationally and discusses a family of variable-metric updates that includes DFP and rank-one methods. It is one of the historical contributions related to the BFGS update, but the full BFGS formula should not be attributed to Goldfarb alone.",
+        "de": "Die Arbeit schlägt ein variational hergeleitetes Rang-2-Verfahren der variablen Metrik vor und behandelt eine Familie von Aktualisierungen variabler Metrik, zu der DFP- und Rang-1-Verfahren gehören. Sie ist einer der historischen Beiträge im Zusammenhang mit dem BFGS-Update; die vollständige BFGS-Formel sollte jedoch nicht Goldfarb allein zugeschrieben werden.",
+        "es": "El artículo propone un método de métrica variable de rango dos derivado mediante un enfoque variacional y analiza una familia de actualizaciones de métrica variable que incluye los métodos DFP y de rango uno. Es una de las contribuciones históricas relacionadas con la actualización BFGS, pero la fórmula BFGS completa no debe atribuirse únicamente a Goldfarb.",
+        "fr": "L’article propose une méthode de métrique variable de rang deux obtenue par une dérivation variationnelle et étudie une famille de mises à jour de métrique variable comprenant les méthodes DFP et de rang un. Il s’agit de l’une des contributions historiques liées à la mise à jour BFGS, mais la formule BFGS complète ne doit pas être attribuée à Goldfarb seul.",
+        "ko": "변분적 유도로 얻은 rank-two 변수계량법을 제안하고 DFP법과 rank-one법을 포함하는 변수계량 갱신 계열을 논의한 논문이다. BFGS 갱신법과 관련된 역사적 기여 중 하나이지만 BFGS 공식 전체를 Goldfarb 단독의 제안으로 돌려서는 안 된다.",
+        "pt": "O artigo propõe um método de métrica variável de posto dois, derivado por meios variacionais, e discute uma família de atualizações de métrica variável que inclui os métodos DFP e de posto um. É uma das contribuições históricas relacionadas à atualização BFGS, mas a fórmula BFGS completa não deve ser atribuída exclusivamente a Goldfarb.",
+        "zh": "本文提出一种通过变分方法推导的二阶变量度量法，并讨论包含 DFP 法和一阶方法在内的一族变量度量更新。该文是与 BFGS 更新有关的历史贡献之一，但不应将完整的 BFGS 公式归功于 Goldfarb 一人。"
       }
     },
     "golub_reinsch1970": {
@@ -3205,8 +3241,14 @@
     },
     "gonzalez1999": {
       "note": {
-        "ja": "区別可能な2者からなるダイアド（例：夫婦、親子、専門家と novice）について、個人レベルとダイアドレベルを区別した相関分析法を提案した論文。2者の役割が異なる場合の全体相関の計算と、個人内・ダイアド間の相関成分の分離を扱う。単純な役割調整済みペアワイズ偏相関の方法論として引用しない。",
-        "en": "This paper develops correlational methods for dyads composed of two distinguishable members (for example, spouses, parent–child pairs, or expert–novice pairs). It presents a way to calculate an overall correlation for distinguishable dyads and to separate dyad-level from individual-level components. It should not be cited as a method for ordinary role-adjusted pairwise partial correlations."
+        "ja": "区別可能な2者からなるダイアド（例：夫婦、親子、専門家と初心者）について、個人レベルとダイアドレベルを区別した相関分析法を提案した論文。2者の役割が異なる場合の全体相関の計算と、個人内・ダイアド間の相関成分の分離を扱う。単純な役割調整済みペアワイズ偏相関の方法論として引用しない。",
+        "en": "This paper proposes a correlation-analysis method for dyads with distinguishable members, such as couples, parent–child pairs, or expert–novice pairs. It addresses the calculation of an overall correlation when the two members have different roles and the separation of individual-level and dyad-level correlation components. It should not be cited as a method for ordinary role-adjusted pairwise partial correlation.",
+        "de": "Die Arbeit schlägt ein Korrelationsanalyseverfahren für Dyaden mit unterscheidbaren Mitgliedern vor, etwa Paare, Eltern-Kind-Paare oder Experten-Anfänger-Paare. Sie behandelt die Berechnung einer Gesamtkorrelation bei unterschiedlichen Rollen der beiden Mitglieder und die Trennung individueller und dyadischer Korrelationskomponenten. Sie sollte nicht als Methode für gewöhnliche rollenadjustierte paarweise Partialkorrelation zitiert werden.",
+        "es": "El artículo propone un método de análisis de correlación para díadas con miembros distinguibles, como parejas, pares progenitor-hijo o experto-principiante. Trata el cálculo de una correlación global cuando los dos miembros desempeñan roles diferentes y la separación de los componentes de correlación individuales y diádicos. No debe citarse como método de correlación parcial por pares ajustada por rol convencional.",
+        "fr": "L’article propose une méthode d’analyse de corrélation pour les dyades dont les membres sont distinguables, telles que les couples, les paires parent-enfant ou expert-novice. Il traite du calcul d’une corrélation globale lorsque les deux membres ont des rôles différents et de la séparation des composantes de corrélation individuelles et dyadiques. Il ne doit pas être cité comme méthode de corrélation partielle ordinaire par paires ajustée sur le rôle.",
+        "ko": "부부, 부모-자녀, 전문가-초보자처럼 구성원의 역할을 구분할 수 있는 다이애드에 대한 상관분석법을 제안한 논문이다. 두 구성원의 역할이 다를 때 전체 상관을 계산하고 개인 수준과 다이애드 수준의 상관 성분을 분리하는 방법을 다룬다. 일반적인 역할 조정 쌍별 편상관의 방법론으로 인용해서는 안 된다.",
+        "pt": "O artigo propõe um método de análise de correlação para díades com membros distinguíveis, como casais, pares progenitor-filho ou especialista-novato. Aborda o cálculo de uma correlação global quando os dois membros têm papéis diferentes e a separação dos componentes de correlação individuais e diádicos. Não deve ser citado como método de correlação parcial pareada convencional ajustada pelo papel.",
+        "zh": "本文提出适用于成员可区分的二元组（如夫妻、亲子或专家与新手）的相关分析方法，讨论成员角色不同情况下总体相关的计算，以及个体层面和二元组层面相关成分的分离。不应将其作为常规角色调整配对偏相关方法的出处。"
       }
     },
     "goodman1954": {
@@ -3223,14 +3265,26 @@
     },
     "goulet_pelletier_cousineau2018": {
       "note": {
-        "ja": "Cohenのd・Hedgesのgについて、標準化に用いる分母、バイアス補正、標準誤差、信頼区間を実験計画別に整理し、非心t分布を用いる区間推定法を比較したレビュー論文。rStats.jsの`tsumTOST`にある`smdCi=\"goulet\"`の方法論的出典である。ただし本文には2019年の訂正（反復測定効果量の式）と2020年の付録Cの訂正があるため、実装・引用では訂正後の式と図を確認する。",
-        "en": "This review organizes definitions, bias corrections, standard errors, and confidence intervals for Cohen's d and Hedges' g across experimental designs, including intervals based on the noncentral t distribution. It is the methodological source for `smdCi=\"goulet\"` in rStats.js's `tsumTOST`. The article has a 2019 corrigendum correcting formulas for repeated-measures effect sizes and a 2020 erratum correcting Figure 7 in Appendix C; implementations and citations should take those corrections into account."
+        "ja": "Cohenのd・Hedgesのgについて、標準化に用いる分母、バイアス補正、標準誤差、信頼区間を実験計画別に整理し、非心t分布を用いる区間推定法を比較したレビュー論文。rStats.jsの`tsumTOST`にある`smdCi=\"goulet\"`の方法論的出典である。本文には後続の訂正があるため、実装・引用では訂正後の式と図を確認する。",
+        "en": "This review organizes the denominator used for standardization, bias correction, standard errors, and confidence intervals for Cohen's d and Hedges' g by experimental design, and compares interval methods based on the noncentral t distribution. It is the methodological source for `smdCi=\"goulet\"` in rStats.js's `tsumTOST`. The article has subsequent corrections, so corrected formulas and figures should be checked when implementing or citing it.",
+        "de": "Diese Übersichtsarbeit ordnet für Cohen's d und Hedges' g den Standardisierungsnenner, die Bias-Korrektur, Standardfehler und Konfidenzintervalle nach Versuchsdesign und vergleicht Intervallverfahren auf Grundlage der nichtzentralen t-Verteilung. Sie ist die methodische Quelle für `smdCi=\"goulet\"` in `tsumTOST` von rStats.js. Der Artikel wurde später korrigiert; bei Implementierung und Zitierung sind die berichtigten Formeln und Abbildungen zu prüfen.",
+        "es": "Esta revisión organiza, según el diseño experimental, el denominador de estandarización, la corrección del sesgo, los errores estándar y los intervalos de confianza para la d de Cohen y la g de Hedges, y compara métodos de intervalos basados en la distribución t no central. Es la fuente metodológica de `smdCi=\"goulet\"` en `tsumTOST` de rStats.js. El artículo recibió correcciones posteriores, por lo que deben consultarse las fórmulas y figuras corregidas al implementarlo o citarlo.",
+        "fr": "Cette revue organise, selon le plan expérimental, le dénominateur de standardisation, la correction du biais, les erreurs-types et les intervalles de confiance pour le d de Cohen et le g de Hedges, et compare des méthodes d’intervalle fondées sur la loi t non centrale. Elle constitue la source méthodologique de `smdCi=\"goulet\"` dans `tsumTOST` de rStats.js. L’article a fait l’objet de corrections ultérieures ; les formules et figures corrigées doivent être vérifiées lors de l’implémentation ou de la citation.",
+        "ko": "Cohen의 d와 Hedges의 g에 대해 표준화 분모, 편향 보정, 표준오차 및 신뢰구간을 실험설계별로 정리하고 비중심 t분포에 기반한 구간 추정법을 비교한 종설 논문이다. rStats.js `tsumTOST`의 `smdCi=\"goulet\"`에 대한 방법론적 출처이다. 후속 정정이 있으므로 구현하거나 인용할 때 수정된 공식과 그림을 확인해야 한다.",
+        "pt": "Esta revisão organiza, por delineamento experimental, o denominador de padronização, a correção de viés, os erros-padrão e os intervalos de confiança para d de Cohen e g de Hedges, e compara métodos de intervalo baseados na distribuição t não central. É a fonte metodológica de `smdCi=\"goulet\"` em `tsumTOST` do rStats.js. O artigo recebeu correções posteriores; as fórmulas e figuras corrigidas devem ser verificadas na implementação ou citação.",
+        "zh": "本文按实验设计整理 Cohen d 和 Hedges g 的标准化分母、偏倚校正、标准误及置信区间，并比较基于非中心 t 分布的区间方法。该文是 rStats.js 的 `tsumTOST` 中 `smdCi=\"goulet\"` 的方法学来源。该文后来有勘误，因此实现或引用时应核对更正后的公式和图示。"
       }
     },
     "gower_ross1969": {
       "note": {
-        "ja": "最小全域木（MST）とsingle-linkage階層クラスタリングの同値性を示した論文。点集合のsingle-linkageクラスタリングに必要な情報がMSTにすべて含まれることを示し、MSTからクラスタ階層を構成できる。rStats.jsの`hclust(method=\"single\")`の方法論的出典であり、一般的な`cutree`や階級区間生成の原著ではない。",
-        "en": "This paper establishes the equivalence between minimum spanning trees (MSTs) and single-linkage hierarchical clustering. It shows that an MST contains all the information needed for single-linkage clustering and that the hierarchy can be recovered from the tree. It is the methodological source for `hclust(method=\"single\")` in rStats.js, not an original source for general `cutree` operations or class-interval construction."
+        "ja": "最小全域木（MST）とsingle-linkage階層クラスタリングの同値性を示した論文。点集合のsingle-linkageクラスタリングに必要な情報がMSTにすべて含まれることを示し、MSTからクラスタ階層を構成できる。一般的なデンドログラムの切断法や階級区間生成法の原著ではない。",
+        "en": "This paper establishes the equivalence between minimum spanning trees (MSTs) and single-linkage hierarchical clustering. It shows that an MST contains all the information needed for single-linkage clustering of a point set and that the cluster hierarchy can be constructed from the MST. It is not the original source of general dendrogram-cutting or class-interval construction methods.",
+        "de": "Die Arbeit zeigt die Äquivalenz zwischen minimalen Spannbäumen (MSTs) und hierarchischem Single-Linkage-Clustering. Sie weist nach, dass ein MST alle für das Single-Linkage-Clustering einer Punktmenge erforderlichen Informationen enthält und dass sich die Clusterhierarchie aus dem MST konstruieren lässt. Sie ist nicht die Originalquelle allgemeiner Verfahren zum Schneiden von Dendrogrammen oder zur Klassenintervallbildung.",
+        "es": "El artículo demuestra la equivalencia entre los árboles de expansión mínima (MST) y el agrupamiento jerárquico de enlace simple. Muestra que un MST contiene toda la información necesaria para el agrupamiento de enlace simple de un conjunto de puntos y que la jerarquía de clústeres puede construirse a partir del MST. No es la fuente original de métodos generales para cortar dendrogramas ni para construir intervalos de clase.",
+        "fr": "L’article établit l’équivalence entre les arbres couvrants minimaux (MST) et le regroupement hiérarchique par liaison simple. Il montre qu’un MST contient toutes les informations nécessaires au regroupement par liaison simple d’un ensemble de points et que la hiérarchie des groupes peut être construite à partir du MST. Il n’est pas la source originale des méthodes générales de découpage des dendrogrammes ni de construction d’intervalles de classes.",
+        "ko": "최소신장트리(MST)와 단일연결 계층적 군집화의 동등성을 보인 논문이다. 점 집합의 단일연결 군집화에 필요한 정보가 MST에 모두 포함되며 MST로부터 군집 계층을 구성할 수 있음을 보인다. 일반적인 덴드로그램 절단법이나 계급 구간 생성법의 원전은 아니다.",
+        "pt": "O artigo demonstra a equivalência entre árvores geradoras mínimas (MST) e agrupamento hierárquico por ligação simples. Mostra que uma MST contém todas as informações necessárias para o agrupamento por ligação simples de um conjunto de pontos e que a hierarquia dos grupos pode ser construída a partir da MST. Não é a fonte original de métodos gerais de corte de dendrogramas nem de construção de intervalos de classe.",
+        "zh": "本文证明了最小生成树（MST）与单连接层次聚类之间的等价性，指出点集单连接聚类所需的信息均包含在 MST 中，并可据此构造聚类层次。该文并非通用树状图切割方法或组距区间构造方法的原始出处。"
       }
     },
     "gower1966": {
@@ -3331,8 +3385,14 @@
     },
     "greenland_robins1985": {
       "note": {
-        "ja": "疎な層別追跡データにおける共通効果の推定を扱い、Mantel–Haenszelリスク比・リスク差・率比推定量の整合性と分散を検討した論文。特に二項・Poissonの疎データ条件で、単純な最尤法や重み付き最小二乗法が偏る一方、Mantel–Haenszel型推定量が整合的となる条件を示す。オッズ比の原著ではなく、リスク比・リスク差・率比の方法論的出典として参照する。",
-        "en": "This paper studies estimation of common effects from sparse stratified follow-up data, establishing consistency and variance results for Mantel–Haenszel risk-ratio, risk-difference, and rate-ratio estimators. It shows conditions under which Mantel–Haenszel estimators remain consistent in sparse binomial and Poisson settings while ordinary maximum-likelihood or weighted least-squares estimators can be biased. It is a source for risk ratios, risk differences, and rate ratios, not the original source for the odds ratio estimator."
+        "ja": "疎な層別追跡データにおける共通効果の推定を扱い、Mantel–Haenszelリスク比・リスク差・率比推定量の整合性と分散を検討した論文。二項・Poissonの疎データ条件で、単純な最尤法や重み付き最小二乗法が偏る一方、Mantel–Haenszel型推定量が整合的となる条件を示す。オッズ比の原著ではなく、リスク比・リスク差・率比の方法論的出典として参照する。",
+        "en": "This paper studies estimation of a common effect from sparse stratified follow-up data and examines the consistency and variance of Mantel–Haenszel estimators of risk ratios, risk differences, and rate ratios. For sparse binomial and Poisson data, it identifies conditions under which simple maximum-likelihood and weighted least-squares estimators are biased while Mantel–Haenszel-type estimators remain consistent. It is a methodological source for risk and rate measures, not the original source of the odds-ratio estimator.",
+        "de": "Die Arbeit untersucht die Schätzung eines gemeinsamen Effekts aus dünn besetzten stratifizierten Follow-up-Daten und analysiert Konsistenz und Varianz von Mantel-Haenszel-Schätzern für Risikoverhältnisse, Risikodifferenzen und Ratenverhältnisse. Für dünn besetzte Binomial- und Poisson-Daten werden Bedingungen identifiziert, unter denen einfache Maximum-Likelihood- und gewichtete Kleinste-Quadrate-Schätzer verzerrt sind, während Mantel-Haenszel-Schätzer konsistent bleiben. Sie ist eine methodische Quelle für Risiko- und Ratenmaße, nicht für den Odds-Ratio-Schätzer.",
+        "es": "El artículo estudia la estimación de un efecto común a partir de datos de seguimiento estratificados y escasos, y examina la consistencia y la varianza de los estimadores de Mantel–Haenszel para razones de riesgo, diferencias de riesgo y razones de tasas. Para datos binomiales y de Poisson escasos, identifica condiciones en las que los estimadores sencillos de máxima verosimilitud y mínimos cuadrados ponderados están sesgados, mientras que los estimadores de tipo Mantel–Haenszel siguen siendo consistentes. Es una fuente metodológica para medidas de riesgo y tasas, no para el estimador de odds ratio.",
+        "fr": "L’article étudie l’estimation d’un effet commun à partir de données de suivi stratifiées peu denses et examine la convergence et la variance des estimateurs de Mantel–Haenszel des rapports de risque, différences de risque et rapports de taux. Pour des données binomiales et de Poisson peu denses, il identifie les conditions dans lesquelles les estimateurs simples du maximum de vraisemblance et des moindres carrés pondérés sont biaisés, tandis que les estimateurs de type Mantel–Haenszel restent convergents. Il constitue une source méthodologique pour les mesures de risque et de taux, et non pour l’estimateur du rapport de cotes.",
+        "ko": "희소한 층화 추적 자료에서 공통 효과를 추정하는 문제를 다루고 Mantel–Haenszel 위험비, 위험차 및 발생률비 추정량의 일치성과 분산을 검토한 논문이다. 희소 이항 및 포아송 자료에서 단순 최대우도 및 가중최소제곱 추정량이 편향되는 반면 Mantel–Haenszel형 추정량이 일치성을 유지하는 조건을 제시한다. 위험 및 발생률 지표의 방법론적 출처이며 오즈비 추정량의 원전은 아니다.",
+        "pt": "O artigo estuda a estimação de um efeito comum a partir de dados de acompanhamento estratificados e esparsos e examina a consistência e a variância dos estimadores de Mantel–Haenszel de razões de risco, diferenças de risco e razões de taxas. Para dados binomiais e de Poisson esparsos, identifica condições em que estimadores simples de máxima verossimilhança e mínimos quadrados ponderados são viesados, enquanto estimadores do tipo Mantel–Haenszel permanecem consistentes. É uma fonte metodológica para medidas de risco e taxas, não para o estimador de odds ratio.",
+        "zh": "本文研究如何从稀疏的分层随访数据中估计共同效应，并考察 Mantel–Haenszel 风险比、风险差和率比估计量的一致性与方差。对于稀疏二项和 Poisson 数据，文章指出在某些条件下，简单最大似然和加权最小二乘估计量会产生偏倚，而 Mantel–Haenszel 型估计量仍保持一致。该文是风险和率类指标的方法学来源，并非比值比估计量的原始出处。"
       }
     },
     "greenwood1926_report": {
