@@ -247,8 +247,8 @@
     },
     "aalen_johansen1978": {
       "note": {
-        "ja": "打ち切りを含む観測から、非一様連続時間Markov過程の遷移確率行列を推定する方法を提示した論文。競合リスクや多状態モデルにおけるAalen–Johansen推定量の基礎となる。",
-        "en": "This paper develops an estimator of the transition probability matrix for non-homogeneous continuous-time Markov processes with censored observations. It provides a foundation for the Aalen–Johansen estimator used in competing-risks and multi-state models.",
+        "ja": "有限状態の非一様連続時間Markov連鎖について、打ち切りを含む観測から遷移確率行列を推定する積分積型の積極限推定量を導いた原著論文。Nelson–Aalen型の累積遷移強度推定量を行列として積分積する構成により、競合リスクや多状態過程の状態遷移確率を推定する。",
+        "en": "This is the original paper deriving a product-limit estimator, expressed as a product integral, for the transition probability matrix of a finite-state non-homogeneous continuous-time Markov chain with censored observations. It constructs the estimator as the product integral of a matrix of Nelson–Aalen-type cumulative transition-intensity estimators, providing a basis for estimating transition probabilities in competing-risks and multi-state processes.",
         "de": "Diese Arbeit entwickelt einen Schätzer der Übergangswahrscheinlichkeitsmatrix für nicht homogene zeitstetige Markov-Prozesse bei zensierten Beobachtungen. Sie bildet eine Grundlage für den Aalen-Johansen-Schätzer, der in der Analyse konkurrierender Risiken und in Mehrzustandsmodellen verwendet wird.",
         "es": "Este artículo desarrolla un estimador de la matriz de probabilidades de transición para procesos de Markov continuos no homogéneos con observaciones censuradas. Constituye una base del estimador de Aalen-Johansen, utilizado en el análisis de riesgos competitivos y en modelos multiestado.",
         "fr": "Cet article développe un estimateur de la matrice des probabilités de transition pour les processus de Markov continus non homogènes en présence d'observations censurées. Il constitue l'un des fondements de l'estimateur d'Aalen-Johansen, utilisé dans l'analyse des risques concurrents et les modèles multi-états.",
@@ -259,8 +259,8 @@
     },
     "aalen1978": {
       "note": {
-        "ja": "計数過程の枠組みによる非パラメトリック推論を扱い、累積ハザード過程に関する経験過程とその漸近性質を研究した論文。Nelson–Aalen型累積ハザード推定の理論的背景の一つである。",
-        "en": "This paper develops nonparametric inference in the counting-process framework and studies empirical processes for cumulative hazard processes and their asymptotic properties. It is one of the theoretical foundations for Nelson–Aalen-type cumulative-hazard estimation.",
+        "ja": "計数過程と強度過程に基づく非パラメトリック推論を展開した論文。累積強度の経験過程を構成し、その一致性・弱収束などの漸近性質をマルチンゲール理論で研究する。生存分析のNelson–Aalen型累積ハザード推定や積極限推定量に関する理論的基盤の一つである。",
+        "en": "This paper develops nonparametric inference based on counting processes and intensity processes. It constructs an empirical process for cumulative intensities and studies its asymptotic properties, including consistency and weak convergence, using martingale theory. It is one of the theoretical foundations for Nelson–Aalen-type cumulative-hazard estimation and product-limit estimators in survival analysis.",
         "de": "Diese Arbeit entwickelt die nichtparametrische Inferenz im Zählprozessrahmen und untersucht empirische Prozesse für kumulative Hazardprozesse sowie deren asymptotische Eigenschaften. Sie gehört zu den theoretischen Grundlagen der kumulativen Hazard-Schätzung vom Nelson-Aalen-Typ.",
         "es": "Este artículo desarrolla la inferencia no paramétrica en el marco de los procesos de conteo y estudia los procesos empíricos asociados a los procesos de riesgo acumulado y sus propiedades asintóticas. Es uno de los fundamentos teóricos de la estimación del riesgo acumulado de tipo Nelson-Aalen.",
         "fr": "Cet article développe l'inférence non paramétrique dans le cadre des processus de comptage et étudie les processus empiriques associés aux processus de risque cumulé ainsi que leurs propriétés asymptotiques. Il constitue l'un des fondements théoriques des estimateurs du risque cumulé de type Nelson-Aalen.",
@@ -271,8 +271,8 @@
     },
     "abramowitz_stegun1964_book": {
       "note": {
-        "ja": "ガンマ・ベータ・誤差・Bessel関数など、多数の特殊関数について定義、公式、近似、漸近展開、数表をまとめたNBSのハンドブック。数値計算で用いる特殊関数の標準的な参照資料である。",
-        "en": "An NBS handbook collecting definitions, formulas, approximations, asymptotic expansions, and tables for many special functions, including gamma, beta, error, and Bessel functions. It is a standard reference for special functions used in numerical computation.",
+        "ja": "多数の特殊関数について、定義、恒等式、積分・級数表示、漸近展開、近似式、グラフおよび数表をまとめたNBSの数学ハンドブック。ガンマ・ベータ・誤差・Bessel・超幾何関数などの標準的な参照資料であり、特定の数値アルゴリズムの原著ではない。",
+        "en": "An NBS mathematical handbook compiling definitions, identities, integral and series representations, asymptotic expansions, approximations, graphs, and tables for many special functions. It is a standard reference for gamma, beta, error, Bessel, and hypergeometric functions, rather than the original source of a particular numerical algorithm.",
         "de": "Ein Handbuch des NBS, das Definitionen, Formeln, Approximationen, asymptotische Entwicklungen und Tabellen zu zahlreichen speziellen Funktionen zusammenstellt, darunter Gamma-, Beta-, Fehler- und Bessel-Funktionen. Es ist ein Standardnachschlagewerk für spezielle Funktionen in numerischen Berechnungen.",
         "es": "Manual del NBS que reúne definiciones, fórmulas, aproximaciones, desarrollos asintóticos y tablas de numerosas funciones especiales, entre ellas las funciones gamma, beta, error y Bessel. Es una obra de consulta estándar para las funciones especiales utilizadas en el cálculo numérico.",
         "fr": "Manuel du NBS réunissant définitions, formules, approximations, développements asymptotiques et tables de nombreuses fonctions spéciales, notamment les fonctions gamma, bêta, erreur et de Bessel. Il constitue un ouvrage de référence classique pour les fonctions spéciales utilisées en calcul numérique.",
@@ -283,8 +283,8 @@
     },
     "aer_tobit_manual2026": {
       "note": {
-        "ja": "AER 1.2-17の公式リファレンスマニュアルに含まれるTobit回帰のAPI資料。打ち切り境界や分布指定など、当該バージョンの関数引数と動作を確認するためのソフトウェア資料であり、Tobitモデルの方法論的原著ではない。",
-        "en": "The official reference-manual documentation for the Tobit regression function in AER 1.2-17. It is a software reference for checking function arguments and behavior, including censoring limits and distribution specifications; it is not an original methodological source for the Tobit model.",
+        "ja": "RのAERパッケージにおけるTobit回帰の公式リファレンスマニュアル。関数は生存回帰用の基盤を利用する簡便なインターフェースで、既定では正規分布と左打ち切り点0を用い、左・右の打ち切り境界や誤差分布を指定できる。ソフトウェアの引数・既定動作を確認する資料であり、Tobitモデルの方法論的原著ではない。",
+        "en": "The official reference manual for Tobit regression in R's AER package. The function is a convenience interface built on survival-regression machinery; by default it assumes a normal distribution and left-censoring at zero, while allowing the left and right censoring limits and error distribution to be specified. It documents software arguments and defaults, not the original methodology of the Tobit model.",
         "de": "Die offizielle Referenzdokumentation für die Tobit-Regressionsfunktion in AER 1.2-17. Sie dient als Softwaredokumentation zur Prüfung der Funktionsargumente und des Verhaltens, einschließlich Zensierungsgrenzen und Verteilungsangaben; sie ist keine methodische Originalarbeit zum Tobit-Modell.",
         "es": "Documentación oficial de referencia de la función de regresión Tobit de AER 1.2-17. Es una referencia de software para comprobar los argumentos y el comportamiento de la función, incluidos los límites de censura y las distribuciones especificadas; no es una fuente metodológica original del modelo Tobit.",
         "fr": "Documentation de référence officielle de la fonction de régression Tobit d'AER 1.2-17. Il s'agit d'une référence logicielle permettant de vérifier les arguments et le comportement de la fonction, notamment les limites de censure et les distributions spécifiées ; ce n'est pas une source méthodologique originale du modèle Tobit.",
@@ -301,8 +301,8 @@
     },
     "ahern2001": {
       "note": {
-        "ja": "正確二項分布に基づく単群一段階第II相試験デザインの標本数表を提示した論文。許容できない奏効率と望ましい奏効率を区別し、試験の判定規則を正確二項確率に基づいて設計する。",
-        "en": "This paper provides sample-size tables for exact single-stage phase II designs based on the binomial distribution. It designs decision rules using exact binomial probabilities to distinguish an unacceptable response rate from a desirable one.",
+        "ja": "正確二項分布に基づく単群一段階第II相試験の標本数表と判定規則を提示した論文。許容できない奏効率と望ましい奏効率を区別するため、正確二項確率から有意水準・検出力・成功数のカットオフを求める。正規近似に基づく設計で生じ得る有意水準や検出力のずれを避けることを目的とする。",
+        "en": "This paper provides sample-size tables and decision rules for single-arm, single-stage phase II trials based on the exact binomial distribution. To distinguish an unacceptable response rate from a desirable one, it derives significance levels, power, and success-count cutoffs from exact binomial probabilities. Its purpose is to avoid distortions in significance level and power that can arise from normal-approximation designs.",
         "de": "Diese Arbeit enthält Stichprobenumfangstabellen für exakte einstufige Phase-II-Designs auf Grundlage der Binomialverteilung. Die Entscheidungsregeln werden anhand exakter Binomialwahrscheinlichkeiten so festgelegt, dass eine nicht akzeptable von einer erwünschten Ansprechrate unterschieden wird.",
         "es": "Este artículo presenta tablas de tamaños muestrales para diseños exactos de fase II de una sola etapa basados en la distribución binomial. Las reglas de decisión se diseñan mediante probabilidades binomiales exactas para distinguir una tasa de respuesta inaceptable de otra deseable.",
         "fr": "Cet article présente des tables de tailles d'échantillon pour les plans exacts de phase II à une étape fondés sur la loi binomiale. Les règles de décision sont construites à partir de probabilités binomiales exactes afin de distinguer un taux de réponse inacceptable d'un taux souhaitable.",
@@ -331,8 +331,8 @@
     },
     "akaike1974": {
       "note": {
-        "ja": "統計モデルの識別に用いる情報量規準AICを導入した原著論文。最尤推定の下で、適合度と推定パラメータ数に基づくモデル選択基準を提示した。AICは仮説検定の代替としてではなく、候補モデル間の相対的な選択基準として解釈する。",
-        "en": "The original paper introducing the Akaike Information Criterion (AIC) for statistical model identification. It presents a model-selection criterion based on likelihood fit and the number of estimated parameters. AIC is interpreted as a relative criterion for comparing candidate models, not as a replacement for hypothesis testing.",
+        "ja": "統計モデルの識別を、最尤推定に基づく情報量規準の最小化として定式化した原著論文。AICを、最大対数尤度とモデル内で独立に調整したパラメータ数から構成し、そのAICを最小にするモデルと推定値を選ぶMAICEを定義する。AICは候補モデル間の相対的な選択基準であり、仮説検定やモデルの真偽判定そのものではない。",
+        "en": "This is the original paper formulating statistical model identification as minimization of an information criterion based on maximum likelihood. It defines AIC using the maximized log-likelihood and the number of independently adjusted parameters, and defines MAICE as the model and parameter estimates that minimize AIC. AIC is a relative criterion for selecting among candidate models, not a hypothesis test or a determination that a model is true.",
         "de": "Der Originalartikel führt das Akaike-Informationskriterium (AIC) zur statistischen Modellidentifikation ein. Er formuliert ein Modellselektionskriterium auf Grundlage der Likelihood-Anpassung und der Anzahl geschätzter Parameter. AIC ist als relatives Kriterium zum Vergleich von Kandidatenmodellen zu verstehen, nicht als Ersatz für Hypothesentests.",
         "es": "Artículo original que introduce el criterio de información de Akaike (AIC) para la identificación de modelos estadísticos. Propone un criterio de selección basado en el ajuste de la verosimilitud y el número de parámetros estimados. El AIC debe interpretarse como un criterio relativo para comparar modelos candidatos, no como sustituto de las pruebas de hipótesis.",
         "fr": "Article fondateur introduisant le critère d'information d'Akaike (AIC) pour l'identification des modèles statistiques. Il propose un critère de sélection fondé sur l'ajustement de la vraisemblance et le nombre de paramètres estimés. L'AIC s'interprète comme un critère relatif de comparaison de modèles candidats, et non comme un substitut aux tests d'hypothèse.",
@@ -349,8 +349,8 @@
     },
     "amemiya1984": {
       "note": {
-        "ja": "Tobitモデルを含む打ち切り・切断従属変数モデルを整理した総説。モデルの分類、尤度に基づく推定、計算上の論点を概観する。Tobin (1958)の原著と区別し、方法論の全体像を把握するための資料として用いる。",
-        "en": "A review of limited dependent-variable models, including Tobit models with censoring and truncation. It surveys model classifications, likelihood-based estimation, and computational issues. It should be distinguished from Tobin's (1958) original paper and used as a broad methodological overview.",
+        "ja": "Tobitを含む限定従属変数モデルを、尤度関数の形に基づいて5種類に分類し、各モデルの推定法と計算上の問題を批判的に整理した総説。打ち切りでは説明変数と境界情報が観測される一方、切断では範囲外の観測自体が得られないという区別を明確にする。生存モデルは関連する構造を持つが、総説の詳細な対象からは除外されている。",
+        "en": "This review classifies limited dependent-variable models, including Tobit models, into five types according to the form of their likelihood functions and critically surveys estimation methods and computational issues. It distinguishes censoring, where covariates and boundary information remain observable, from truncation, where observations outside the specified range are not observed at all. Survival models have related structure but are explicitly outside the review's detailed scope.",
         "de": "Ein Überblick über Modelle mit begrenzter abhängiger Variable, einschließlich Tobit-Modellen mit Zensierung und Trunkierung. Die Arbeit behandelt Modellklassifikationen, likelihoodbasierte Schätzung und rechnerische Fragen. Sie ist von Tobins Originalarbeit (1958) zu unterscheiden und dient als umfassende methodische Übersicht.",
         "es": "Revisión de los modelos con variable dependiente limitada, incluidos los modelos Tobit con censura y truncamiento. Resume las clasificaciones de modelos, la estimación basada en la verosimilitud y las cuestiones computacionales. Debe distinguirse del trabajo original de Tobin (1958) y utilizarse como panorama metodológico general.",
         "fr": "Revue des modèles à variable dépendante limitée, notamment les modèles Tobit avec censure et troncature. Elle présente les classifications de modèles, l'estimation fondée sur la vraisemblance et les questions de calcul. Elle doit être distinguée de l'article original de Tobin (1958) et sert de synthèse méthodologique générale.",
