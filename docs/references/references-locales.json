@@ -1058,13 +1058,25 @@
     "chalmers2012_mirt": {
       "note": {
         "ja": "多次元項目反応理論を扱うRパッケージmirtの解説論文。探索的・確認的な多次元モデル、二値・多値項目、Gauss–Hermite求積によるEM推定、確率的推定アルゴリズムなどを紹介する。",
-        "en": "A paper describing the mirt package for multidimensional item response theory in R. It introduces exploratory and confirmatory multidimensional models, dichotomous and polytomous items, EM estimation using Gauss–Hermite quadrature, and stochastic estimation algorithms."
+        "en": "A paper describing the mirt package for multidimensional item response theory in R. It introduces exploratory and confirmatory multidimensional models, dichotomous and polytomous items, EM estimation using Gauss–Hermite quadrature, and stochastic estimation algorithms.",
+        "de": "Ein Artikel zur Beschreibung des R-Pakets mirt für die multidimensionale Item-Response-Theorie. Er stellt explorative und konfirmatorische multidimensionale Modelle, dichotome und polytome Items, EM-Schätzung mit Gauss-Hermite-Quadratur sowie stochastische Schätzalgorithmen vor.",
+        "es": "Artículo que describe el paquete mirt de R para la teoría de respuesta al ítem multidimensional. Presenta modelos multidimensionales exploratorios y confirmatorios, ítems dicotómicos y politómicos, estimación EM mediante cuadratura de Gauss–Hermite y algoritmos de estimación estocástica.",
+        "fr": "Article décrivant le package R mirt pour la théorie de réponse à l'item multidimensionnelle. Il présente des modèles multidimensionnels exploratoires et confirmatoires, des items dichotomiques et polytomiques, l'estimation EM par quadrature de Gauss-Hermite et des algorithmes d'estimation stochastiques.",
+        "ko": "다차원 문항반응이론을 위한 R 패키지 mirt를 소개하는 논문이다. 탐색적·확인적 다차원 모형, 이분형 및 다분형 문항, Gauss–Hermite 구적법을 이용한 EM 추정, 확률적 추정 알고리즘 등을 소개한다.",
+        "pt": "Artigo que descreve o pacote mirt do R para a teoria de resposta ao item multidimensional. Apresenta modelos multidimensionais exploratórios e confirmatórios, itens dicotômicos e politômicos, estimação EM por quadratura de Gauss–Hermite e algoritmos de estimação estocástica.",
+        "zh": "本文介绍了用于多维项目反应理论的 R 包 mirt，涵盖探索性和验证性多维模型、二分与多分项目、利用 Gauss–Hermite 求积进行的 EM 估计，以及随机估计算法。"
       }
     },
     "chambers_freeny_heiberger1992": {
       "note": {
         "ja": "Statistical Models in Sの第5章「Analysis of Variance; Designed Experiments」。因子で表される実験計画の分散分析、モデル表現、設計生成、診断、コントラスト、エイリアシングを扱う。",
-        "en": "Chapter 5, “Analysis of Variance; Designed Experiments,” in Statistical Models in S. It covers ANOVA for factor-based experimental designs, model representation, design generation, diagnostics, contrasts, and aliasing."
+        "en": "Chapter 5, “Analysis of Variance; Designed Experiments,” in Statistical Models in S. It covers ANOVA for factor-based experimental designs, model representation, design generation, diagnostics, contrasts, and aliasing.",
+        "de": "Kapitel 5, „Analysis of Variance; Designed Experiments“, aus *Statistical Models in S*. Es behandelt die ANOVA für faktorbasierte Versuchspläne, die Modelldarstellung, die Erzeugung von Versuchsplänen, Diagnostik, Kontraste und Aliasstrukturen.",
+        "es": "Capítulo 5, «Analysis of Variance; Designed Experiments», de *Statistical Models in S*. Trata el ANOVA para diseños experimentales basados en factores, la representación de modelos, la generación de diseños, el diagnóstico, los contrastes y la aliasación.",
+        "fr": "Chapitre 5, « Analysis of Variance; Designed Experiments », de *Statistical Models in S*. Il traite de l'ANOVA pour les plans expérimentaux définis par des facteurs, de la représentation des modèles, de la génération des plans, du diagnostic, des contrastes et de l'aliasage.",
+        "ko": "『Statistical Models in S』의 제5장 「Analysis of Variance; Designed Experiments」이다. 요인으로 표현되는 실험 설계의 분산분석, 모형 표현, 설계 생성, 진단, 대비 및 별칭(aliasing) 구조를 다룬다.",
+        "pt": "Capítulo 5, “Analysis of Variance; Designed Experiments”, de *Statistical Models in S*. Aborda ANOVA para delineamentos experimentais baseados em fatores, representação de modelos, geração de delineamentos, diagnóstico, contrastes e aliasing.",
+        "zh": "《Statistical Models in S》第 5 章“Analysis of Variance; Designed Experiments”，讨论基于因子的实验设计方差分析、模型表示、设计生成、诊断、对比以及别名结构。"
       }
     },
     "chatfield_yar1991": {
@@ -1082,13 +1094,25 @@
     "choi2011_lordif": {
       "note": {
         "ja": "順序ロジスティック回帰と項目反応理論を反復的に組み合わせ、差異項目機能（DIF）を検出するRパッケージlordifの解説論文。群別項目パラメータによるtrait scoreの調整と、Monte Carloシミュレーションによる判定基準の構築を扱う。",
-        "en": "A paper describing the lordif R package, which iteratively combines ordinal logistic regression and item response theory to detect differential item functioning (DIF). It covers adjustment of trait scores using group-specific item parameters and Monte Carlo-based criteria."
+        "en": "A paper describing the lordif R package, which iteratively combines ordinal logistic regression and item response theory to detect differential item functioning (DIF). It covers adjustment of trait scores using group-specific item parameters and Monte Carlo-based criteria.",
+        "de": "Ein Artikel zum R-Paket lordif, das ordinale logistische Regression und Item-Response-Theorie iterativ kombiniert, um Differential Item Functioning (DIF) zu erkennen. Behandelt werden die Anpassung von Merkmalswerten anhand gruppenspezifischer Itemparameter und auf Monte-Carlo-Simulationen beruhende Entscheidungskriterien.",
+        "es": "Artículo que describe el paquete lordif de R, que combina iterativamente la regresión logística ordinal y la teoría de respuesta al ítem para detectar el funcionamiento diferencial de los ítems (DIF). Trata el ajuste de las puntuaciones del rasgo mediante parámetros de ítem específicos por grupo y criterios basados en simulaciones de Monte Carlo.",
+        "fr": "Article décrivant le package R lordif, qui combine de manière itérative la régression logistique ordinale et la théorie de réponse à l'item pour détecter le fonctionnement différentiel des items (DIF). Il traite de l'ajustement des scores de trait à l'aide de paramètres d'item propres aux groupes et de critères fondés sur des simulations de Monte-Carlo.",
+        "ko": "순서형 로지스틱 회귀와 문항반응이론을 반복적으로 결합하여 차별문항기능(DIF)을 탐지하는 R 패키지 lordif를 소개하는 논문이다. 집단별 문항 모수를 이용한 특성 점수 조정과 Monte Carlo 시뮬레이션에 기반한 판정 기준을 다룬다.",
+        "pt": "Artigo que descreve o pacote lordif do R, que combina iterativamente regressão logística ordinal e teoria de resposta ao item para detectar funcionamento diferencial do item (DIF). Aborda o ajuste dos escores de traço usando parâmetros de item específicos por grupo e critérios baseados em simulações de Monte Carlo.",
+        "zh": "本文介绍了 R 包 lordif，该包通过迭代结合有序 logistic 回归与项目反应理论来检测项目功能差异（DIF），并讨论利用组别特定项目参数调整特质得分，以及基于 Monte Carlo 模拟构建判定标准。"
       }
     },
     "chou_owen_borrego1990": {
       "note": {
         "ja": "正規工程からの標本に基づき、Cp、CPL、CPU、Cpkなどの工程能力指数の下側信頼限界を導いた論文。工程能力を点推定だけで判断せず、推定の不確実性を考慮するための方法論資料である。",
-        "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk based on samples from a normally distributed process. It provides methods for accounting for estimation uncertainty rather than relying only on point estimates."
+        "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk based on samples from a normally distributed process. It provides methods for accounting for estimation uncertainty rather than relying only on point estimates.",
+        "de": "Diese Arbeit leitet unter Annahme einer Stichprobe aus einem normalverteilten Prozess untere Konfidenzgrenzen für Prozessfähigkeitsindizes wie Cp, CPL, CPU und Cpk her. Sie bietet Methoden, um die Schätzunsicherheit zu berücksichtigen, statt die Prozessfähigkeit allein anhand von Punktschätzungen zu beurteilen.",
+        "es": "Este artículo deriva límites inferiores de confianza para índices de capacidad del proceso como Cp, CPL, CPU y Cpk a partir de muestras de un proceso con distribución normal. Proporciona métodos para tener en cuenta la incertidumbre de estimación, en lugar de basarse únicamente en estimaciones puntuales.",
+        "fr": "Cet article établit des bornes inférieures de confiance pour des indices de capabilité du procédé tels que Cp, CPL, CPU et Cpk, à partir d'échantillons issus d'un procédé normalement distribué. Il propose des méthodes tenant compte de l'incertitude d'estimation plutôt que de s'appuyer uniquement sur des estimations ponctuelles.",
+        "ko": "이 논문은 정규분포 공정에서 추출한 표본을 바탕으로 Cp, CPL, CPU, Cpk 등의 공정능력지수에 대한 하한 신뢰한계를 도출한다. 점추정치만으로 공정능력을 판단하지 않고 추정의 불확실성을 고려하는 방법을 제공한다.",
+        "pt": "Este artigo deriva limites inferiores de confiança para índices de capacidade do processo, como Cp, CPL, CPU e Cpk, com base em amostras de um processo com distribuição normal. Fornece métodos para considerar a incerteza da estimação, em vez de depender apenas de estimativas pontuais.",
+        "zh": "本文基于来自正态分布过程的样本，推导了 Cp、CPL、CPU 和 Cpk 等过程能力指数的置信下限，提供了考虑估计不确定性而非仅依赖点估计来评估过程能力的方法。"
       }
     },
     "chow_shao_wang2003_book": {
@@ -1106,25 +1130,49 @@
     "chow2008_book": {
       "note": {
         "ja": "臨床研究における標本数計算の第2版。平均値、比率、生存時間、群逐次法、同等性、用量反応、マイクロアレイ、ベイズ的設計などを扱う。初版（2003年）と区別して引用する。",
-        "en": "The second edition of a textbook on sample-size calculations in clinical research. It covers means, proportions, survival outcomes, group-sequential methods, equivalence, dose-response, microarrays, and Bayesian designs. Cite it distinctly from the first edition (2003)."
+        "en": "The second edition of a textbook on sample-size calculations in clinical research. It covers means, proportions, survival outcomes, group-sequential methods, equivalence, dose-response, microarrays, and Bayesian designs. Cite it distinctly from the first edition (2003).",
+        "de": "Die zweite Auflage eines Lehrbuchs zur Fallzahlplanung in der klinischen Forschung. Behandelt werden Mittelwerte, Anteile, Überlebensendpunkte, gruppensequenzielle Verfahren, Äquivalenz, Dosis-Wirkungs-Beziehungen, Microarrays und Bayes'sche Designs. Sie ist von der ersten Auflage aus dem Jahr 2003 zu unterscheiden.",
+        "es": "Segunda edición de un libro sobre el cálculo del tamaño muestral en investigación clínica. Abarca medias, proporciones, resultados de supervivencia, métodos secuenciales por grupos, equivalencia, relaciones dosis-respuesta, microarrays y diseños bayesianos. Debe distinguirse de la primera edición de 2003.",
+        "fr": "Deuxième édition d'un ouvrage sur le calcul de la taille d'échantillon en recherche clinique. Il traite des moyennes, des proportions, des critères de survie, des méthodes séquentielles par groupes, de l'équivalence, des relations dose-réponse, des puces à ADN et des plans bayésiens. À distinguer de la première édition de 2003.",
+        "ko": "임상연구의 표본수 계산을 다룬 교재의 제2판이다. 평균, 비율, 생존 결과, 군 순차 방법, 동등성, 용량-반응, 마이크로어레이 및 베이지안 설계 등을 다룬다. 2003년 초판과 구분하여 인용해야 한다.",
+        "pt": "Segunda edição de um livro sobre cálculo do tamanho amostral em pesquisa clínica. Abrange médias, proporções, desfechos de sobrevivência, métodos sequenciais por grupos, equivalência, relações dose-resposta, microarranjos e delineamentos bayesianos. Deve ser distinguida da primeira edição de 2003.",
+        "zh": "这是一本关于临床研究样本量计算的教材的第二版，涵盖均值、比例、生存结局、组序贯方法、等效性、剂量反应、微阵列和贝叶斯设计。引用时应与 2003 年初版区分。"
       }
     },
     "christensen2019_ordinal": {
       "note": {
         "ja": "Rのordinalパッケージversion 2019.12-10に付属する累積リンクモデルの公式vignette。clmの閾値構造、名義効果、scale効果、リンク関数、プロファイル尤度、検定、予測など、パッケージ固有のモデル仕様を説明する。累積リンクモデルの理論原著とは区別する。",
-        "en": "The official cumulative-link-model vignette distributed with version 2019.12-10 of the ordinal package for R. It documents package-specific model features, including threshold structures, nominal and scale effects, link functions, profile likelihood, tests, and prediction. It should be distinguished from original theoretical papers on cumulative link models."
+        "en": "The official cumulative-link-model vignette distributed with version 2019.12-10 of the ordinal package for R. It documents package-specific model features, including threshold structures, nominal and scale effects, link functions, profile likelihood, tests, and prediction. It should be distinguished from original theoretical papers on cumulative link models.",
+        "de": "Die offizielle Vignette zu kumulativen Link-Modellen, die mit Version 2019.12-10 des R-Pakets ordinal ausgeliefert wird. Sie dokumentiert paketspezifische Modelleigenschaften, darunter Schwellenstrukturen, nominale und Skaleneffekte, Linkfunktionen, Profil-Likelihood, Tests und Vorhersagen. Sie ist von theoretischen Originalarbeiten zu kumulativen Link-Modellen zu unterscheiden.",
+        "es": "Viñeta oficial sobre modelos de enlace acumulativo incluida en la versión 2019.12-10 del paquete ordinal para R. Documenta características específicas del paquete, como estructuras de umbrales, efectos nominales y de escala, funciones de enlace, verosimilitud perfilada, pruebas y predicción. Debe distinguirse de los trabajos teóricos originales sobre modelos de enlace acumulativo.",
+        "fr": "Vignette officielle sur les modèles à lien cumulatif fournie avec la version 2019.12-10 du package R ordinal. Elle documente les caractéristiques propres au package, notamment les structures de seuils, les effets nominaux et d'échelle, les fonctions de lien, la vraisemblance profilée, les tests et la prédiction. À distinguer des travaux théoriques fondateurs sur les modèles à lien cumulatif.",
+        "ko": "R 패키지 ordinal 버전 2019.12-10에 포함된 누적 링크 모형 공식 비네트이다. 임계값 구조, 명목 효과와 척도 효과, 링크 함수, 프로파일 우도, 검정 및 예측 등 패키지 고유의 모형 사양을 설명한다. 누적 링크 모형의 이론적 원전과 구분해야 한다.",
+        "pt": "Vinheta oficial sobre modelos de ligação cumulativa distribuída com a versão 2019.12-10 do pacote ordinal para R. Documenta características específicas do pacote, incluindo estruturas de limiares, efeitos nominais e de escala, funções de ligação, verossimilhança perfilada, testes e predição. Deve ser distinguida dos trabalhos teóricos originais sobre modelos de ligação cumulativa.",
+        "zh": "这是 R 的 ordinal 包 2019.12-10 版本附带的累积链接模型官方说明文档，介绍包特有的模型特性，包括阈值结构、名义效应和尺度效应、链接函数、剖面似然、检验及预测。应与累积链接模型的理论原始文献区分。"
       }
     },
     "ckmeans_manual_2026": {
       "note": {
         "ja": "CRANが公開するCkmeans.1d.dp version 4.3.6の公式リファレンスマニュアル。関数の引数・返却値、重み付き一次元クラスタリング、BICなど、特定バージョンのAPI仕様を確認する資料。基礎アルゴリズムの原著Wang & Song (2011)や高速化手法の論文を置き換えるものではない。",
-        "en": "The official CRAN reference manual for Ckmeans.1d.dp version 4.3.6. It documents version-specific API behavior, including function arguments and return values, weighted univariate clustering, and BIC. It does not replace the original algorithm paper by Wang and Song (2011) or later papers on acceleration."
+        "en": "The official CRAN reference manual for Ckmeans.1d.dp version 4.3.6. It documents version-specific API behavior, including function arguments and return values, weighted univariate clustering, and BIC. It does not replace the original algorithm paper by Wang and Song (2011) or later papers on acceleration.",
+        "de": "Das offizielle CRAN-Referenzhandbuch für Ckmeans.1d.dp Version 4.3.6. Es dokumentiert versionsspezifisches API-Verhalten, darunter Funktionsargumente und Rückgabewerte, gewichtete eindimensionale Clusteranalyse und BIC. Es ersetzt weder die Originalarbeit zum Algorithmus von Wang und Song (2011) noch spätere Arbeiten zur Beschleunigung.",
+        "es": "Manual oficial de referencia de CRAN para Ckmeans.1d.dp versión 4.3.6. Documenta el comportamiento de la API específico de esa versión, incluidos los argumentos y valores devueltos de las funciones, el agrupamiento unidimensional ponderado y el BIC. No sustituye el artículo original del algoritmo de Wang y Song (2011) ni los trabajos posteriores sobre su aceleración.",
+        "fr": "Manuel de référence officiel de CRAN pour Ckmeans.1d.dp version 4.3.6. Il documente le comportement de l'API propre à cette version, notamment les arguments et valeurs de retour des fonctions, le clustering unidimensionnel pondéré et le BIC. Il ne remplace ni l'article original de Wang et Song (2011) ni les travaux ultérieurs sur l'accélération de l'algorithme.",
+        "ko": "Ckmeans.1d.dp 버전 4.3.6에 대한 CRAN 공식 참조 매뉴얼이다. 함수 인수와 반환값, 가중 일차원 군집화 및 BIC 등 해당 버전의 API 동작을 설명한다. Wang과 Song(2011)의 알고리즘 원논문이나 이후의 가속화 연구를 대체하지 않는다.",
+        "pt": "Manual oficial de referência do CRAN para Ckmeans.1d.dp versão 4.3.6. Documenta o comportamento da API específico dessa versão, incluindo argumentos e valores de retorno das funções, agrupamento unidimensional ponderado e BIC. Não substitui o artigo original do algoritmo de Wang e Song (2011) nem os trabalhos posteriores sobre aceleração.",
+        "zh": "这是 CRAN 发布的 Ckmeans.1d.dp 4.3.6 版官方参考手册，记录该版本的 API 行为，包括函数参数与返回值、加权一维聚类和 BIC。它不能替代 Wang 和 Song（2011）的算法原始论文，也不能替代后续关于算法加速的研究。"
       }
     },
     "ckmeans2011": {
       "note": {
         "ja": "一次元k-meansクラスタリングの最適解を動的計画法で求めるアルゴリズムを提示した論文。反復型k-meansのように局所解に依存せず、クラスタ内平方和を最小化する連続区間への分割を保証する。",
-        "en": "This paper presents a dynamic-programming algorithm for optimal one-dimensional k-means clustering. Unlike iterative k-means, it does not depend on a local solution and guarantees a partition into contiguous clusters that minimizes within-cluster sum of squares."
+        "en": "This paper presents a dynamic-programming algorithm for optimal one-dimensional k-means clustering. Unlike iterative k-means, it does not depend on a local solution and guarantees a partition into contiguous clusters that minimizes within-cluster sum of squares.",
+        "de": "Diese Arbeit stellt einen dynamischen Programmieralgorithmus für das optimale eindimensionale k-Means-Clustering vor. Anders als iteratives k-Means hängt er nicht von einem lokalen Optimum ab und garantiert eine Zerlegung in zusammenhängende Cluster, welche die Summe der quadrierten Abweichungen innerhalb der Cluster minimiert.",
+        "es": "Este artículo presenta un algoritmo de programación dinámica para el agrupamiento k-means óptimo en una dimensión. A diferencia del k-means iterativo, no depende de una solución local y garantiza una partición en conglomerados contiguos que minimiza la suma de cuadrados intragrupo.",
+        "fr": "Cet article présente un algorithme de programmation dynamique pour le clustering k-means optimal en une dimension. Contrairement au k-means itératif, il ne dépend pas d'une solution locale et garantit une partition en groupes contigus qui minimise la somme des carrés intra-groupes.",
+        "ko": "이 논문은 최적의 일차원 k-means 군집화를 위한 동적 계획법 알고리즘을 제시한다. 반복형 k-means와 달리 국소해에 의존하지 않으며, 군집 내 제곱합을 최소화하는 연속 구간 분할을 보장한다.",
+        "pt": "Este artigo apresenta um algoritmo de programação dinâmica para o agrupamento k-means ótimo em uma dimensão. Ao contrário do k-means iterativo, não depende de uma solução local e garante uma partição em grupos contíguos que minimiza a soma de quadrados intragrupo.",
+        "zh": "本文提出了一种用于一维最优 k-means 聚类的动态规划算法。与迭代式 k-means 不同，该算法不依赖局部解，并保证将数据划分为连续簇，使簇内平方和最小。"
       }
     },
     "classint_manual_2025": {
