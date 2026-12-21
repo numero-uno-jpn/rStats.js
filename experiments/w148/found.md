@@ -36,3 +36,8 @@ Each line: where it was found, the case, what R does, the block that takes it.
   the axes of values near 1e+-150 and of many levels in the covering arrays of every area (days: the arrays' specs, the
   R runs, the sorting).
 
+- **B2 (tests): R018, wilcox.test's exact intervals with ties as R-devel (PR#19404's fix, r91087).** An outside reader's
+  account of R-devel r91121's rule: experiments/w148/c2/answer.md (summary in c2/log.md). Check it with R-devel's
+  outputs (image rstats-rdevel-src-arm64, r91121; its small inputs in (d)) against A1's 126 cases
+  (experiments/w148/a1/12-r018-rdevel.R, c19-r018-compare-out.txt); if it holds, follow R-devel (the review table of
+  1.47.0: "R-devel の直しに合わせる") and update D0079 and R018's record.

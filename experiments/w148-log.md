@@ -35,3 +35,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **ユーザーの決定 (A1 の残り):** 気づいた差のうち ets の AAN・stlm の季節の etsModel・autoArima の値 1 つ・mjca(adjusted) の R のエラーは B8 へ
   (found.md)。W4-1〜6 と網羅の配列の 1e±150・多数の水準の軸は、機能の塊の後に新しい塊 A2 として 1 体で。
 
+- **C2 (R018):** ChatGPT の答え (c9992e2ba) を受け取った (experiments/w148/c2/)。規則の説明は B2 で R-devel の出力で確かめてから使う (found.md)。
