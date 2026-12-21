@@ -691,3 +691,28 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   iteration (R "Ran out of iterations"). #259 (rel.tolerance 0, toler.chol 0, four rows): R aliases gb and gc both and
   has the lower log-likelihood. One KNOWN (last in the list) for them; D1303's text extended. R experiments: 0 here
   (reg-3), 1 before for reg-4 (36).
+
+## forecast 9.1.0: the other experiments and oracles (for the decision on the fixtures; nothing remade)
+
+- scratch/f91/run2.sh (not committed): the 8 other experiments that load forecast and the oracles forecastSimple,
+  autoArima, forecastArima, stl, options134 on 4.6.2-w147b (about 20 min; options134 stops: it reads
+  /out/netmeta.json, which the run did not provide). Each experiment's test with FUZZ_CASES_FILE (scratch/f91/cmp.sh)
+  and the oracle outputs against the fixtures (scratch/f91/jdiff.py):
+  - unchanged: timeseries-arima, -decomp, -filter, -fcstl (and its tslm part), forecastArima.
+  - timeseries-urtest: 22 new differences, all warning texts restyled in 9.1.0 (ndiffs 20: "Specified `alpha` value is
+    larger than the maximum, setting `alpha = 0.1`."; nsdiffs: "Seasonality is not supported for data with frequency
+    less than 1, ignoring it."; dm.test: "Variance is negative, proceeding with horizon `h = 1`. Try `varestimator =
+    \"bartlett\"`."). fcutil: 1 (BoxCox.lambda's "Guerrero's method ... (`lambda`) ..."), and D0807 (meanf's missing
+    value) stale: fixed in 9.1.0.
+  - timeseries-expsmooth: 6 new (ets 4: a given beta/gamma with lambda or another chosen model, "ETS(A,Ad,N)" with
+    loglik Inf; forecast.ets 1; ses 1: the mean 86.9039 against 86.8944), 6 known stale (D0957/D0812 a missing value
+    among the first observations, D0814 a constant series, D1242's message now "No model could be fitted.", D0805
+    croston's last state).
+  - timeseries-fcarima: 1 (Arima with lambda "auto" and biasadj); its auto parts 4 (auto.arima) and D1246 stale.
+  - timeseries-fcstl: stlm 2 (forecast.stlm's means 0.008 to 0.016 apart), 3 known stale (D1247, D0957/D0812).
+  - oracles: forecastSimple (calendar's easter in q2010_2 shifted, croston, tslm's interval shape), autoArima
+    (LakeHuron: another model, ARIMA(2,0,1) for (0,0,0), its trace 23 lines for 10), stl (6 nsdiffs with the OCSB test
+    0 <-> 1); forecastArima the same.
+  So moving the forecast fixtures to 9.1.0 is a review of about 40 new differences and 13 stale known ones (half of them
+  warning texts, the rest real changes of ets's estimation and model choice, stlm, auto.arima and ocsb), beside the
+  two settled here. Recommendation (judgement pending): keep 9.0.2 for 1.47.0, move in 1.47.x.
