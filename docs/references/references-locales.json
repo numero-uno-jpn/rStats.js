@@ -1490,49 +1490,97 @@
     "cronbach1951": {
       "note": {
         "ja": "内的一貫性を評価する係数alphaを定式化した原著論文。alphaが、テスト項目を異なる方法で二分した場合に得られる全ての折半係数の平均として表されることを示し、テストの内部構造との関係を論じる。",
-        "en": "The original paper formulating coefficient alpha as an index of internal consistency. It shows that alpha is the mean of all split-half coefficients obtained from different ways of splitting a test and discusses its relationship to the internal structure of a test."
+        "en": "The original paper formulating coefficient alpha as an index of internal consistency. It shows that alpha is the mean of all split-half coefficients obtained from different ways of splitting a test and discusses its relationship to the internal structure of a test.",
+        "de": "Der Originalartikel formuliert Koeffizient Alpha als Maß der internen Konsistenz. Er zeigt, dass Alpha dem Mittelwert aller Split-Half-Koeffizienten entspricht, die sich aus den verschiedenen Möglichkeiten ergeben, einen Test in zwei Teile aufzuteilen, und erörtert den Zusammenhang mit der inneren Struktur eines Tests.",
+        "es": "Artículo original que formula el coeficiente alfa como índice de consistencia interna. Muestra que alfa es la media de todos los coeficientes de división por mitades que se obtienen al dividir una prueba de distintas maneras y analiza su relación con la estructura interna del test.",
+        "fr": "Article original qui définit le coefficient alpha comme indice de cohérence interne. Il montre que l'alpha correspond à la moyenne de tous les coefficients de fidélité par moitiés obtenus selon les différentes façons de scinder un test en deux et examine son lien avec la structure interne du test.",
+        "ko": "내적 일관성 지표로서 alpha 계수를 정식화한 원논문이다. 검사를 여러 방식으로 두 부분으로 나누었을 때 얻는 모든 반분 신뢰도 계수의 평균으로 alpha를 나타낼 수 있음을 보이고, 검사 내부 구조와의 관계를 논의한다.",
+        "pt": "Artigo original que formula o coeficiente alfa como índice de consistência interna. Mostra que o alfa corresponde à média de todos os coeficientes de confiabilidade por metades obtidos pelas diferentes maneiras de dividir um teste em duas partes e discute sua relação com a estrutura interna do teste.",
+        "zh": "本文首次将 alpha 系数形式化为内部一致性指标，指出 alpha 可表示为以不同方式将测验分成两半所得所有折半系数的平均值，并讨论其与测验内部结构的关系。"
       }
     },
     "croston1972": {
       "note": {
         "ja": "断続需要の予測と在庫管理を扱う原著論文。需要量と需要発生間隔を別々に指数平滑し、両者の推定値を組み合わせて予測する方法を提示する。",
-        "en": "The original paper on forecasting and stock control for intermittent demand. It proposes separately smoothing demand size and the interval between demand occurrences, then combining the two estimates to produce forecasts."
+        "en": "The original paper on forecasting and stock control for intermittent demand. It proposes separately smoothing demand size and the interval between demand occurrences, then combining the two estimates to produce forecasts.",
+        "de": "Der Originalartikel zur Prognose und Bestandssteuerung bei intermittierender Nachfrage. Er schlägt vor, die Nachfragehöhe und die Abstände zwischen Nachfrageereignissen getrennt exponentiell zu glätten und anschließend beide Schätzungen zu Prognosen zu kombinieren.",
+        "es": "Artículo original sobre la previsión y el control de inventarios para la demanda intermitente. Propone suavizar exponencialmente por separado la magnitud de la demanda y los intervalos entre episodios de demanda, y después combinar ambas estimaciones para generar pronósticos.",
+        "fr": "Article original sur la prévision et la gestion des stocks en présence d'une demande intermittente. Il propose de lisser séparément, par lissage exponentiel, la taille de la demande et les intervalles entre occurrences, puis de combiner les deux estimations pour produire des prévisions.",
+        "ko": "간헐적 수요의 예측과 재고 관리를 다룬 원논문이다. 수요량과 수요 발생 간격을 각각 지수평활한 뒤 두 추정치를 결합하여 예측하는 방법을 제안한다.",
+        "pt": "Artigo original sobre previsão e controle de estoque para demanda intermitente. Propõe suavizar exponencialmente, de forma separada, o tamanho da demanda e os intervalos entre ocorrências de demanda, combinando depois as duas estimativas para produzir previsões.",
+        "zh": "本文是关于间歇性需求预测与库存控制的原始论文，提出分别对需求量和需求发生间隔进行指数平滑，再将两者的估计值结合起来生成预测。"
       }
     },
     "davison_hinkley1997_bootstrap_book": {
       "note": {
         "ja": "ブートストラップ法の理論と応用を体系的に扱う教科書。ノンパラメトリック、パラメトリック、セミパラメトリックな再標本化、標準誤差、バイアス、信頼区間、検定を扱う。個々のパッケージの実装仕様ではなく、ブートストラップ推論の一般的背景資料である。",
-        "en": "A comprehensive textbook on the theory and application of bootstrap methods. It covers nonparametric, parametric, and semiparametric resampling, standard errors, bias, confidence intervals, and tests. It is a general methodological reference for bootstrap inference, not a source for the implementation details of a particular package."
+        "en": "A comprehensive textbook on the theory and application of bootstrap methods. It covers nonparametric, parametric, and semiparametric resampling, standard errors, bias, confidence intervals, and tests. It is a general methodological reference for bootstrap inference, not a source for the implementation details of a particular package.",
+        "de": "Ein umfassendes Lehrbuch zur Theorie und Anwendung von Bootstrap-Verfahren. Es behandelt nichtparametrisches, parametrisches und semiparametrisches Resampling, Standardfehler, Bias, Konfidenzintervalle und Tests. Es ist eine allgemeine methodische Referenz zur Bootstrap-Inferenz und keine Quelle für die Implementierungsdetails eines bestimmten Pakets.",
+        "es": "Libro de referencia sobre la teoría y la aplicación de los métodos bootstrap. Abarca remuestreo no paramétrico, paramétrico y semiparamétrico, errores estándar, sesgo, intervalos de confianza y pruebas. Es una referencia metodológica general sobre inferencia bootstrap, no una fuente de detalles de implementación de un paquete concreto.",
+        "fr": "Ouvrage de référence sur la théorie et l'application des méthodes bootstrap. Il traite du rééchantillonnage non paramétrique, paramétrique et semi-paramétrique, des erreurs-types, du biais, des intervalles de confiance et des tests. Il constitue une référence méthodologique générale pour l'inférence bootstrap, et non une source sur les détails d'implémentation d'un package particulier.",
+        "ko": "부트스트랩 방법의 이론과 응용을 포괄적으로 다룬 교재이다. 비모수·모수·준모수 재표집, 표준오차, 편향, 신뢰구간 및 검정을 다룬다. 특정 패키지의 구현 사양이 아니라 부트스트랩 추론의 일반적인 방법론 참고 문헌이다.",
+        "pt": "Livro abrangente sobre a teoria e a aplicação dos métodos bootstrap. Abrange reamostragem não paramétrica, paramétrica e semiparamétrica, erros-padrão, viés, intervalos de confiança e testes. É uma referência metodológica geral para inferência bootstrap, não uma fonte sobre detalhes de implementação de um pacote específico.",
+        "zh": "本书系统介绍了 bootstrap 方法的理论与应用，涵盖非参数、参数和半参数重抽样、标准误、偏倚、置信区间和检验。它是 bootstrap 推断的一般方法学参考资料，而非某个特定软件包实现细节的来源。"
       }
     },
     "de_boor1978_book": {
       "note": {
         "ja": "B-splineの基底、再帰関係、節点、補間、近似などを体系的に解説するスプライン理論の標準的教科書。実用的な計算アルゴリズムを重視し、スプライン基底の構成や数値計算の理論的背景となる。",
-        "en": "A standard textbook on spline theory covering B-spline bases, recurrence relations, knots, interpolation, and approximation. It emphasizes practical computational algorithms and provides theoretical background for constructing spline bases and numerical calculations."
+        "en": "A standard textbook on spline theory covering B-spline bases, recurrence relations, knots, interpolation, and approximation. It emphasizes practical computational algorithms and provides theoretical background for constructing spline bases and numerical calculations.",
+        "de": "Ein Standardlehrbuch zur Spline-Theorie mit einer systematischen Darstellung von B-Spline-Basen, Rekursionsbeziehungen, Knoten, Interpolation und Approximation. Es legt besonderen Wert auf praktische Berechnungsalgorithmen und bietet den theoretischen Hintergrund für den Aufbau von Spline-Basen und numerische Berechnungen.",
+        "es": "Libro de referencia sobre teoría de splines que trata sistemáticamente las bases B-spline, las relaciones de recurrencia, los nudos, la interpolación y la aproximación. Da prioridad a los algoritmos computacionales prácticos y proporciona fundamentos teóricos para construir bases spline y realizar cálculos numéricos.",
+        "fr": "Ouvrage de référence sur la théorie des splines, qui présente systématiquement les bases B-splines, les relations de récurrence, les nœuds, l'interpolation et l'approximation. Il privilégie les algorithmes de calcul pratiques et fournit le cadre théorique de la construction des bases spline et des calculs numériques.",
+        "ko": "B-spline 기저, 점화 관계, 매듭점, 보간 및 근사를 체계적으로 설명하는 스플라인 이론의 표준 교재이다. 실용적인 계산 알고리즘을 중시하며 스플라인 기저 구성과 수치 계산의 이론적 배경을 제공한다.",
+        "pt": "Livro de referência sobre a teoria de splines que apresenta sistematicamente bases B-spline, relações de recorrência, nós, interpolação e aproximação. Dá ênfase a algoritmos computacionais práticos e fornece fundamentos teóricos para a construção de bases spline e cálculos numéricos.",
+        "zh": "这是一本样条理论的经典教材，系统介绍 B 样条基函数、递推关系、节点、插值和逼近，强调实用计算算法，并为样条基函数的构造和数值计算提供理论基础。"
       }
     },
     "deming_stephan1940": {
       "note": {
         "ja": "既知の周辺度数を持つ標本分割表を最小二乗基準で調整する方法を提示した論文。周辺度数の制約を満たすよう行・列の度数を反復的に調整するraking/IPFの初期の方法論的出典である。",
-        "en": "This paper presents a least-squares adjustment of a sampled frequency table when expected marginal totals are known. It is an early methodological source for raking and iterative proportional fitting, which repeatedly adjusts row and column totals to satisfy marginal constraints."
+        "en": "This paper presents a least-squares adjustment of a sampled frequency table when expected marginal totals are known. It is an early methodological source for raking and iterative proportional fitting, which repeatedly adjusts row and column totals to satisfy marginal constraints.",
+        "de": "Diese Arbeit stellt eine Anpassungstheorie nach der Methode der kleinsten Quadrate für eine Stichprobenhäufigkeitstabelle bei bekannten erwarteten Randsummen vor. Sie ist eine frühe methodische Quelle für Raking und iterative proportionale Anpassung (IPF), bei denen Zeilen- und Spaltensummen wiederholt so angepasst werden, dass die Randbedingungen erfüllt sind.",
+        "es": "Este artículo presenta un método de ajuste por mínimos cuadrados de una tabla de frecuencias muestral cuando se conocen los totales marginales esperados. Es una fuente metodológica temprana del raking y del ajuste proporcional iterativo (IPF), que ajustan repetidamente los totales de filas y columnas para satisfacer las restricciones marginales.",
+        "fr": "Cet article présente une méthode d'ajustement par moindres carrés d'un tableau de fréquences échantillonnal lorsque les totaux marginaux attendus sont connus. Il constitue une source méthodologique ancienne du raking et de l'ajustement proportionnel itératif (IPF), qui ajustent à plusieurs reprises les totaux des lignes et des colonnes pour satisfaire les contraintes marginales.",
+        "ko": "이 논문은 기대 주변합이 알려진 표본 빈도표를 최소제곱 기준으로 조정하는 방법을 제시한다. 행과 열의 합이 주변합 제약을 만족하도록 반복 조정하는 레이킹 및 반복 비례 적합(IPF)의 초기 방법론적 출처이다.",
+        "pt": "Este artigo apresenta um método de ajuste por mínimos quadrados de uma tabela de frequências amostral quando os totais marginais esperados são conhecidos. É uma fonte metodológica inicial do raking e do ajuste proporcional iterativo (IPF), que ajustam repetidamente os totais de linhas e colunas para satisfazer as restrições marginais.",
+        "zh": "本文提出了在已知期望边际总数时对抽样频数表进行最小二乘调整的方法，是 raking 和迭代比例拟合（IPF）的早期方法学来源；这些方法通过反复调整行、列合计来满足边际约束。"
       }
     },
     "deming1943": {
       "note": {
         "ja": "測定誤差を含むデータの統計的調整を扱う古典的教科書。観測値と未知の真値の関係、誤差を含む変数の扱い、回帰や測定法比較に関係する推定問題を論じる。",
-        "en": "A classic textbook on statistical adjustment of data containing measurement error. It discusses relationships between observations and unknown true values, variables measured with error, and estimation problems relevant to regression and method comparison."
+        "en": "A classic textbook on statistical adjustment of data containing measurement error. It discusses relationships between observations and unknown true values, variables measured with error, and estimation problems relevant to regression and method comparison.",
+        "de": "Ein klassisches Lehrbuch zur statistischen Anpassung von Daten mit Messfehlern. Es behandelt die Beziehung zwischen Beobachtungen und unbekannten wahren Werten, Variablen mit Messfehlern sowie Schätzprobleme im Zusammenhang mit Regression und Methodenvergleich.",
+        "es": "Libro clásico sobre el ajuste estadístico de datos que contienen errores de medición. Analiza la relación entre las observaciones y los valores verdaderos desconocidos, las variables medidas con error y los problemas de estimación relacionados con la regresión y la comparación de métodos.",
+        "fr": "Ouvrage classique sur l'ajustement statistique de données comportant des erreurs de mesure. Il examine la relation entre les observations et les valeurs vraies inconnues, les variables mesurées avec erreur et les problèmes d'estimation liés à la régression et à la comparaison de méthodes.",
+        "ko": "측정오차가 포함된 자료의 통계적 조정을 다룬 고전 교재이다. 관측값과 알려지지 않은 참값의 관계, 측정오차가 있는 변수의 처리, 회귀 및 측정법 비교와 관련된 추정 문제를 논의한다.",
+        "pt": "Livro clássico sobre o ajuste estatístico de dados que contêm erros de medição. Discute a relação entre observações e valores verdadeiros desconhecidos, variáveis medidas com erro e problemas de estimação relacionados à regressão e à comparação de métodos.",
+        "zh": "这是一本关于含测量误差数据统计调整的经典教材，讨论观测值与未知真值之间的关系、含误差变量的处理，以及与回归和测量方法比较相关的估计问题。"
       }
     },
     "dennis_schnabel1983_book": {
       "note": {
         "ja": "非制約最適化と非線形方程式の数値解法を扱う教科書。Newton法、準Newton法、信頼領域法、線探索、非線形方程式の解法などを理論とアルゴリズムの両面から解説する。1996年のSIAM版は1983年初版の再刊である。",
-        "en": "A textbook on numerical methods for unconstrained optimization and nonlinear equations. It covers Newton and quasi-Newton methods, trust-region methods, line searches, and algorithms for nonlinear systems. The 1996 SIAM edition is a republication of the 1983 first edition."
+        "en": "A textbook on numerical methods for unconstrained optimization and nonlinear equations. It covers Newton and quasi-Newton methods, trust-region methods, line searches, and algorithms for nonlinear systems. The 1996 SIAM edition is a republication of the 1983 first edition.",
+        "de": "Ein Lehrbuch zu numerischen Verfahren für unbeschränkte Optimierung und nichtlineare Gleichungen. Es behandelt Newton- und Quasi-Newton-Verfahren, Trust-Region-Methoden, Liniensuchen und Algorithmen für nichtlineare Gleichungssysteme. Die SIAM-Ausgabe von 1996 ist ein Nachdruck der Erstausgabe von 1983.",
+        "es": "Libro sobre métodos numéricos para optimización sin restricciones y ecuaciones no lineales. Trata los métodos de Newton y cuasi-Newton, los métodos de región de confianza, las búsquedas lineales y los algoritmos para sistemas no lineales. La edición de SIAM de 1996 es una reimpresión de la primera edición de 1983.",
+        "fr": "Ouvrage consacré aux méthodes numériques pour l'optimisation sans contraintes et les équations non linéaires. Il traite des méthodes de Newton et quasi-Newton, des méthodes de région de confiance, des recherches linéaires et des algorithmes pour les systèmes non linéaires. L'édition SIAM de 1996 est une réimpression de la première édition de 1983.",
+        "ko": "제약 없는 최적화와 비선형 방정식의 수치해법을 다룬 교재이다. Newton 및 준Newton 방법, 신뢰영역법, 선탐색 및 비선형 방정식계 알고리즘을 설명한다. 1996년 SIAM판은 1983년 초판의 재출판본이다.",
+        "pt": "Livro sobre métodos numéricos para otimização sem restrições e equações não lineares. Aborda métodos de Newton e quase-Newton, métodos de região de confiança, buscas lineares e algoritmos para sistemas não lineares. A edição da SIAM de 1996 é uma reedição da primeira edição de 1983.",
+        "zh": "这是一本关于无约束优化和非线性方程数值方法的教材，涵盖 Newton 和拟 Newton 方法、信赖域方法、线搜索及非线性方程组算法。1996 年 SIAM 版是 1983 年初版的重印本。"
       }
     },
     "dersimonian_kacker2007": {
       "note": {
         "ja": "ランダム効果メタ解析における研究間分散の推定法を比較・整理した論文。既存の主要な推定量を一般的なモーメント法の枠組みで位置づけ、反復法と非反復法、および二段階推定法を提示する。",
-        "en": "This paper compares and organizes estimators of between-study variance in random-effects meta-analysis. It places leading existing estimators within a general method-of-moments framework and presents iterative, non-iterative, and two-step estimators."
+        "en": "This paper compares and organizes estimators of between-study variance in random-effects meta-analysis. It places leading existing estimators within a general method-of-moments framework and presents iterative, non-iterative, and two-step estimators.",
+        "de": "Diese Arbeit vergleicht und ordnet Schätzer der Zwischenstudienvarianz in Random-Effects-Metaanalysen. Sie ordnet wichtige vorhandene Schätzer in einen allgemeinen Momentenmethoden-Rahmen ein und stellt iterative, nicht iterative und zweistufige Schätzer vor.",
+        "es": "Este artículo compara y organiza estimadores de la varianza entre estudios en metanálisis de efectos aleatorios. Sitúa los principales estimadores existentes dentro de un marco general de método de momentos y presenta estimadores iterativos, no iterativos y de dos etapas.",
+        "fr": "Cet article compare et organise les estimateurs de la variance interétudes dans les méta-analyses à effets aléatoires. Il situe les principaux estimateurs existants dans un cadre général de méthode des moments et présente des estimateurs itératifs, non itératifs et en deux étapes.",
+        "ko": "이 논문은 랜덤효과 메타분석에서 연구 간 분산 추정량을 비교하고 체계화한다. 주요 기존 추정량을 일반적인 적률법 틀 안에서 정리하고 반복형, 비반복형 및 2단계 추정량을 제시한다.",
+        "pt": "Este artigo compara e organiza estimadores da variância entre estudos em metanálises de efeitos aleatórios. Enquadra os principais estimadores existentes em uma estrutura geral de método dos momentos e apresenta estimadores iterativos, não iterativos e em duas etapas.",
+        "zh": "本文比较并整理了随机效应荟萃分析中的研究间方差估计量，将主要现有估计量置于一般矩估计框架下，并介绍迭代、非迭代和两步估计量。"
       }
     },
     "diaconis_mosteller1989": {
