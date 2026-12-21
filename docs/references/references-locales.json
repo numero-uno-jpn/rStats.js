@@ -2114,7 +2114,13 @@
     "fligner_killeen1976": {
       "note": {
         "ja": "2標本の尺度差を順位に基づいて検定するFligner–Killeen法を提示した論文。分布形や正規性に強い仮定を置かず、中央値からの絶対偏差を変換した順位を用いて尺度の違いを評価する。",
-        "en": "This paper presents the Fligner–Killeen procedure for testing scale differences between two samples using ranks. It avoids strong assumptions about distribution shape or normality and assesses scale differences using ranks of transformed absolute deviations from the median."
+        "en": "This paper presents the Fligner–Killeen procedure for testing scale differences between two samples using ranks. It avoids strong assumptions about distribution shape or normality and assesses scale differences using ranks of transformed absolute deviations from the median.",
+        "de": "Die Arbeit stellt das Fligner-Killeen-Verfahren vor, mit dem Skalenunterschiede zwischen zwei Stichproben rangbasiert getestet werden. Es kommt ohne starke Annahmen über Verteilungsform oder Normalität aus und beurteilt Skalenunterschiede anhand der Ränge transformierter absoluter Abweichungen vom Median.",
+        "es": "El artículo presenta el procedimiento de Fligner–Killeen para contrastar diferencias de escala entre dos muestras mediante rangos. Evita supuestos fuertes sobre la forma de la distribución o la normalidad y evalúa las diferencias de escala usando los rangos de desviaciones absolutas transformadas respecto de la mediana.",
+        "fr": "L’article présente la procédure de Fligner–Killeen, fondée sur les rangs, pour tester les différences d’échelle entre deux échantillons. Elle évite les hypothèses fortes sur la forme de la distribution ou la normalité et évalue les différences d’échelle à partir des rangs des écarts absolus transformés à la médiane.",
+        "ko": "두 표본 간 척도 차이를 순위에 기반해 검정하는 Fligner–Killeen 절차를 제시한 논문이다. 분포 형태나 정규성에 대한 강한 가정 없이 중앙값으로부터의 절대편차를 변환한 값의 순위를 이용해 척도 차이를 평가한다.",
+        "pt": "O artigo apresenta o procedimento de Fligner–Killeen para testar diferenças de escala entre duas amostras com base em postos. Evita pressupostos fortes sobre a forma da distribuição ou a normalidade e avalia diferenças de escala usando os postos dos desvios absolutos transformados em relação à mediana.",
+        "zh": "本文提出 Fligner–Killeen 方法，利用秩次检验两个样本之间的尺度差异。该方法不对分布形态或正态性作强假设，而是利用相对于中位数的绝对偏差经变换后的秩次来评价尺度差异。"
       }
     },
     "forgy1965": {
@@ -2126,43 +2132,85 @@
     "forsythe_malcolm_moler1977_book": {
       "note": {
         "ja": "数値計算の実用的アルゴリズムをまとめた教科書。補間、数値積分、線形方程式、固有値問題、スプラインなどを扱い、FMM三次スプライン係数の計算と境界条件に関する方法論的背景となる。",
-        "en": "A textbook of practical numerical algorithms. It covers interpolation, numerical integration, linear systems, eigenvalue problems, and splines, and provides methodological background for computing FMM cubic-spline coefficients and boundary conditions."
+        "en": "A textbook of practical numerical algorithms. It covers interpolation, numerical integration, linear systems, eigenvalue problems, and splines, and provides methodological background for computing FMM cubic-spline coefficients and boundary conditions.",
+        "de": "Lehrbuch mit praktischen Algorithmen der numerischen Mathematik. Es behandelt Interpolation, numerische Integration, lineare Gleichungssysteme, Eigenwertprobleme und Splines und bietet methodischen Hintergrund für die Berechnung von FMM-Kubikspline-Koeffizienten und Randbedingungen.",
+        "es": "Manual de algoritmos prácticos de cálculo numérico. Abarca interpolación, integración numérica, sistemas lineales, problemas de valores propios y splines, y proporciona fundamentos metodológicos para calcular coeficientes y condiciones de contorno de splines cúbicos FMM.",
+        "fr": "Ouvrage présentant des algorithmes pratiques de calcul numérique. Il traite de l’interpolation, de l’intégration numérique, des systèmes linéaires, des problèmes de valeurs propres et des splines, et fournit un contexte méthodologique pour le calcul des coefficients et des conditions aux limites des splines cubiques FMM.",
+        "ko": "실용적인 수치계산 알고리즘을 정리한 교과서이다. 보간, 수치적분, 선형방정식, 고유값 문제 및 스플라인을 다루며 FMM 3차 스플라인 계수와 경계조건 계산의 방법론적 배경을 제공한다.",
+        "pt": "Livro de algoritmos práticos de métodos numéricos. Abrange interpolação, integração numérica, sistemas lineares, problemas de autovalores e splines, oferecendo fundamentos metodológicos para o cálculo dos coeficientes e das condições de contorno de splines cúbicos FMM.",
+        "zh": "介绍实用数值计算算法的教材，涵盖插值、数值积分、线性方程组、特征值问题和样条，并为 FMM 三次样条系数及边界条件的计算提供方法学背景。"
       }
     },
     "fox2019_book": {
       "note": {
         "ja": "Rを用いた応用回帰分析の第3版ガイド。car・effectsパッケージを含む回帰モデルの推定、診断、可視化、モデル比較を実例で説明する。出版社ページは発売を2018年9月、著者サイトや一部図書館書誌は2019年としているため、発売年と著作権・引用年の区別を確認する。",
-        "en": "The third-edition guide to applied regression analysis using R. It explains estimation, diagnostics, visualization, and model comparison with examples, including the car and effects packages. The publisher lists a September 2018 release, while the authors' site and some library catalogues use 2019; distinguish release date from copyright or citation year."
+        "en": "The third-edition guide to applied regression analysis using R. It explains estimation, diagnostics, visualization, and model comparison with examples, including the car and effects packages. The publisher lists a September 2018 release, while the authors' site and some library catalogues use 2019; distinguish release date from copyright or citation year.",
+        "de": "Leitfaden zur angewandten Regressionsanalyse mit R in der dritten Auflage. Anhand von Beispielen werden Schätzung, Diagnostik, Visualisierung und Modellvergleich erläutert, einschließlich der Pakete car und effects. Der Verlag nennt eine Veröffentlichung im September 2018, während die Website der Autoren und einige Bibliothekskataloge 2019 angeben; Veröffentlichungsdatum und Copyright- bzw. Zitierjahr sind zu unterscheiden.",
+        "es": "Guía de análisis de regresión aplicada con R, tercera edición. Explica mediante ejemplos la estimación, el diagnóstico, la visualización y la comparación de modelos, incluidos los paquetes car y effects. La editorial indica una publicación en septiembre de 2018, mientras que el sitio de los autores y algunos catálogos bibliotecarios usan 2019; deben distinguirse la fecha de lanzamiento y el año de copyright o de cita.",
+        "fr": "Guide d’analyse de régression appliquée avec R, troisième édition. À l’aide d’exemples, il présente l’estimation, le diagnostic, la visualisation et la comparaison de modèles, notamment avec les packages car et effects. L’éditeur indique une parution en septembre 2018, tandis que le site des auteurs et certains catalogues de bibliothèques retiennent 2019 ; il faut distinguer la date de parution de l’année de copyright ou de citation.",
+        "ko": "R을 이용한 응용 회귀분석 안내서의 제3판이다. car 및 effects 패키지를 포함한 예제를 통해 회귀모형의 추정, 진단, 시각화와 모형 비교를 설명한다. 출판사는 2018년 9월 발매로 기재하지만 저자 웹사이트와 일부 도서관 목록은 2019년을 사용하므로 발매일과 저작권 연도 또는 인용 연도를 구분해야 한다.",
+        "pt": "Guia de análise de regressão aplicada com R, terceira edição. Explica, por meio de exemplos, estimação, diagnóstico, visualização e comparação de modelos, incluindo os pacotes car e effects. A editora informa lançamento em setembro de 2018, enquanto o site dos autores e alguns catálogos de bibliotecas usam 2019; é necessário distinguir a data de lançamento do ano de copyright ou de citação.",
+        "zh": "使用 R 进行应用回归分析的指南（第三版）。通过实例讲解回归模型的估计、诊断、可视化和比较，包括 car 与 effects 软件包。出版社标注的发行时间为 2018 年 9 月，而作者网站及部分图书馆目录使用 2019 年；应区分发行日期与版权年份或引用年份。"
       }
     },
     "freedman_diaconis1981": {
       "note": {
         "ja": "ヒストグラムを密度推定量としてL2誤差で評価し、ビン幅の選択と漸近的性質を論じた論文。Freedman–Diaconisのビン幅規則は、四分位範囲と標本サイズに基づく選択法として知られる。",
-        "en": "This paper evaluates histograms as density estimators using L2 error and studies bin-width selection and asymptotic properties. The Freedman–Diaconis rule is a bin-width selection method based on the interquartile range and sample size."
+        "en": "This paper evaluates histograms as density estimators using L2 error and studies bin-width selection and asymptotic properties. The Freedman–Diaconis rule is a bin-width selection method based on the interquartile range and sample size.",
+        "de": "Die Arbeit bewertet Histogramme als Dichteschätzer anhand des L2-Fehlers und untersucht die Wahl der Klassenbreite sowie asymptotische Eigenschaften. Die Freedman-Diaconis-Regel wählt die Klassenbreite anhand des Interquartilsabstands und des Stichprobenumfangs.",
+        "es": "El artículo evalúa los histogramas como estimadores de densidad mediante el error L2 y estudia la selección del ancho de clase y sus propiedades asintóticas. La regla de Freedman–Diaconis selecciona el ancho de clase a partir del rango intercuartílico y del tamaño muestral.",
+        "fr": "L’article évalue les histogrammes comme estimateurs de densité au moyen de l’erreur L2 et étudie le choix de la largeur des classes ainsi que les propriétés asymptotiques. La règle de Freedman–Diaconis choisit cette largeur à partir de l’écart interquartile et de la taille de l’échantillon.",
+        "ko": "히스토그램을 L2 오차를 이용해 밀도 추정량으로 평가하고 구간 너비의 선택과 점근적 성질을 논의한 논문이다. Freedman–Diaconis 규칙은 사분위범위와 표본 크기에 근거해 구간 너비를 선택한다.",
+        "pt": "O artigo avalia histogramas como estimadores de densidade usando o erro L2 e estuda a escolha da largura das classes e suas propriedades assintóticas. A regra de Freedman–Diaconis escolhe a largura com base na amplitude interquartil e no tamanho da amostra.",
+        "zh": "本文利用 L2 误差将直方图作为密度估计量进行评价，并研究组距选择及其渐近性质。Freedman–Diaconis 规则根据四分位距和样本量选择组距。"
       }
     },
     "freedman1982": {
       "note": {
         "ja": "ログランク検定を用いる臨床試験の必要患者数を計算する表と使用方法を示した論文。イベント発生率や追跡期間に基づく生存試験の標本数設計を扱う。",
-        "en": "This paper provides tables and instructions for calculating the number of patients required in clinical trials using the logrank test. It addresses sample-size planning for survival trials based on event rates and follow-up duration."
+        "en": "This paper provides tables and instructions for calculating the number of patients required in clinical trials using the logrank test. It addresses sample-size planning for survival trials based on event rates and follow-up duration.",
+        "de": "Die Arbeit enthält Tabellen und Anleitungen zur Berechnung der in klinischen Studien mit dem Logrank-Test benötigten Patientenzahl. Sie behandelt die Stichprobenplanung für Überlebensstudien anhand von Ereignisraten und Nachbeobachtungsdauer.",
+        "es": "El artículo proporciona tablas e instrucciones para calcular el número de pacientes necesarios en ensayos clínicos que utilizan la prueba de log-rank. Trata la planificación del tamaño muestral en estudios de supervivencia a partir de las tasas de eventos y la duración del seguimiento.",
+        "fr": "L’article fournit des tableaux et des instructions pour calculer le nombre de patients requis dans les essais cliniques utilisant le test du log-rank. Il traite du calcul de la taille d’échantillon pour les études de survie en fonction du taux d’événements et de la durée du suivi.",
+        "ko": "로그순위 검정을 사용하는 임상시험에 필요한 환자 수를 계산하는 표와 사용법을 제시한 논문이다. 사건 발생률과 추적 기간을 바탕으로 생존시험의 표본수를 설계하는 방법을 다룬다.",
+        "pt": "O artigo fornece tabelas e instruções para calcular o número de pacientes necessário em ensaios clínicos que utilizam o teste log-rank. Aborda o planejamento do tamanho amostral em estudos de sobrevivência com base nas taxas de eventos e na duração do acompanhamento.",
+        "zh": "本文提供使用 log-rank 检验的临床试验所需患者数量的计算表和使用说明，讨论如何根据事件发生率和随访时长设计生存试验的样本量。"
       }
     },
     "freeman_tukey1950": {
       "note": {
         "ja": "二項・Poissonデータに対する角度変換と平方根変換に関連する分散安定化変換を提示した論文。メタ解析のPFTやIRFTで用いるFreeman–Tukey変換の原著であり、実装上の尺度（和か平均か）は変換式と標準誤差を併せて確認する必要がある。",
-        "en": "This paper presents variance-stabilizing transformations related to angular and square-root transformations for binomial and Poisson data. It is the original source for the Freeman–Tukey transformation used in PFT and IRFT meta-analysis; implementation scale (sum versus average) should be checked together with the standard error formula."
+        "en": "This paper presents variance-stabilizing transformations related to angular and square-root transformations for binomial and Poisson data. It is the original source for the Freeman–Tukey transformation used in PFT and IRFT meta-analysis; implementation scale (sum versus average) should be checked together with the standard error formula.",
+        "de": "Die Arbeit stellt varianzstabilisierende Transformationen vor, die mit Winkel- und Quadratwurzeltransformationen für Binomial- und Poisson-Daten zusammenhängen. Sie ist die Originalquelle der Freeman-Tukey-Transformation, die in PFT- und IRFT-Metaanalysen verwendet wird; die verwendete Skala (Summe oder Mittelwert) ist zusammen mit der Formel für den Standardfehler zu prüfen.",
+        "es": "El artículo presenta transformaciones estabilizadoras de la varianza relacionadas con las transformaciones angular y de raíz cuadrada para datos binomiales y de Poisson. Es la fuente original de la transformación de Freeman–Tukey utilizada en metaanálisis PFT e IRFT; la escala de implementación (suma o promedio) debe comprobarse junto con la fórmula del error estándar.",
+        "fr": "L’article présente des transformations stabilisatrices de la variance apparentées aux transformations angulaire et racine carrée pour les données binomiales et de Poisson. Il constitue la source originale de la transformation de Freeman–Tukey utilisée dans les méta-analyses PFT et IRFT ; l’échelle d’implémentation (somme ou moyenne) doit être vérifiée conjointement avec la formule de l’erreur-type.",
+        "ko": "이항 및 포아송 자료에 대한 각도 변환과 제곱근 변환에 관련된 분산 안정화 변환을 제시한 논문이다. PFT 및 IRFT 메타분석에서 사용하는 Freeman–Tukey 변환의 원전이며, 구현에서 사용하는 척도(합 또는 평균)는 표준오차 공식과 함께 확인해야 한다.",
+        "pt": "O artigo apresenta transformações estabilizadoras de variância relacionadas às transformações angular e de raiz quadrada para dados binomiais e de Poisson. É a fonte original da transformação de Freeman–Tukey usada em metanálises PFT e IRFT; a escala da implementação (soma ou média) deve ser verificada em conjunto com a fórmula do erro-padrão.",
+        "zh": "本文提出与二项及泊松数据的角度变换和平方根变换相关的方差稳定化变换。该文是 PFT 和 IRFT 荟萃分析所用 Freeman–Tukey 变换的原始文献；实现中采用的尺度（总和或平均值）应结合标准误公式一并核对。"
       }
     },
     "friedman_stuetzle1981": {
       "note": {
         "ja": "複数の一変量ridge functionの和として回帰関数を表現するProjection Pursuit Regression（PPR）を提示した原著論文。射影方向とridge関数を反復的に推定し、高次元の非線形回帰曲面を構成する。",
-        "en": "The original paper presenting Projection Pursuit Regression (PPR), which represents a regression function as a sum of univariate ridge functions. It iteratively estimates projection directions and ridge functions to construct nonlinear regression surfaces in high dimensions."
+        "en": "The original paper presenting Projection Pursuit Regression (PPR), which represents a regression function as a sum of univariate ridge functions. It iteratively estimates projection directions and ridge functions to construct nonlinear regression surfaces in high dimensions.",
+        "de": "Originalarbeit zur Projection-Pursuit-Regression (PPR), bei der eine Regressionsfunktion als Summe eindimensionaler Ridge-Funktionen dargestellt wird. Projektionsrichtungen und Ridge-Funktionen werden iterativ geschätzt, um nichtlineare Regressionsflächen in hohen Dimensionen aufzubauen.",
+        "es": "Artículo original sobre la regresión por búsqueda de proyecciones (PPR), que representa una función de regresión como suma de funciones ridge univariantes. Estima iterativamente las direcciones de proyección y las funciones ridge para construir superficies de regresión no lineales en dimensiones altas.",
+        "fr": "Article original sur la régression par projection pursuit (PPR), qui représente une fonction de régression comme une somme de fonctions ridge univariées. Les directions de projection et les fonctions ridge sont estimées de manière itérative afin de construire des surfaces de régression non linéaires en grande dimension.",
+        "ko": "회귀함수를 여러 일변량 ridge 함수의 합으로 표현하는 Projection Pursuit Regression(PPR)을 제시한 원저 논문이다. 투영 방향과 ridge 함수를 반복적으로 추정하여 고차원 비선형 회귀 곡면을 구성한다.",
+        "pt": "Artigo original sobre regressão por busca de projeções (PPR), que representa uma função de regressão como uma soma de funções ridge univariadas. Estima iterativamente as direções de projeção e as funções ridge para construir superfícies de regressão não lineares em altas dimensões.",
+        "zh": "本文提出投影追踪回归（PPR），将回归函数表示为多个单变量 ridge 函数之和。该方法迭代估计投影方向和 ridge 函数，以构建高维非线性回归曲面。"
       }
     },
     "friedman1984_report": {
       "note": {
         "ja": "局所線形適合に基づく可変スパン平滑化法を提示したSLAC技術報告。局所交差検証で位置ごとの最適スパンを推定し、更新式を用いて計算を効率化する。後のSUPSMU実装の方法論的出典である。",
-        "en": "A SLAC technical report presenting a variable-span smoother based on local linear fits. It estimates the optimal span at each location using local cross-validation and uses updating formulas for computational efficiency. It is a methodological source for the later SUPSMU implementation."
+        "en": "A SLAC technical report presenting a variable-span smoother based on local linear fits. It estimates the optimal span at each location using local cross-validation and uses updating formulas for computational efficiency. It is a methodological source for the later SUPSMU implementation.",
+        "de": "Technischer Bericht des SLAC über einen Glätter mit variabler Spannweite auf Grundlage lokaler linearer Anpassungen. Die optimale Spannweite an jeder Position wird durch lokale Kreuzvalidierung geschätzt; Aktualisierungsformeln verbessern die Recheneffizienz. Der Bericht ist eine methodische Quelle für die spätere SUPSMU-Implementierung.",
+        "es": "Informe técnico del SLAC que presenta un suavizador de amplitud variable basado en ajustes lineales locales. Estima la amplitud óptima en cada posición mediante validación cruzada local y utiliza fórmulas de actualización para mejorar la eficiencia computacional. Es una fuente metodológica para la implementación posterior de SUPSMU.",
+        "fr": "Rapport technique du SLAC présentant un lisseur à portée variable fondé sur des ajustements linéaires locaux. La portée optimale en chaque position est estimée par validation croisée locale ; des formules de mise à jour améliorent l’efficacité du calcul. Ce rapport constitue une source méthodologique pour l’implémentation ultérieure de SUPSMU.",
+        "ko": "국소 선형 적합에 기반한 가변 스팬 평활화 방법을 제시한 SLAC 기술 보고서이다. 국소 교차검증으로 각 위치의 최적 스팬을 추정하고 갱신 공식을 이용해 계산 효율을 높인다. 후속 SUPSMU 구현의 방법론적 출처이다.",
+        "pt": "Relatório técnico do SLAC que apresenta um suavizador de amplitude variável baseado em ajustes lineares locais. Estima a amplitude ótima em cada posição por validação cruzada local e utiliza fórmulas de atualização para melhorar a eficiência computacional. É uma fonte metodológica para a implementação posterior do SUPSMU.",
+        "zh": "SLAC 技术报告，提出一种基于局部线性拟合的可变跨度平滑器。该方法通过局部交叉验证估计每个位置的最优跨度，并利用更新公式提高计算效率。该报告是后续 SUPSMU 实现的方法学来源。"
       }
     },
     "friedman2010": {
@@ -2174,13 +2222,25 @@
     "friedrich_adhikari_beyene2008": {
       "note": {
         "ja": "連続アウトカムのメタ解析で、平均差や標準化平均差に代わる効果量として平均比（ratio of means）を検討した論文。シミュレーションにより、平均比を用いる条件と平均差を用いる場合との性能を比較する。",
-        "en": "This paper evaluates the ratio of means as an effect measure for meta-analysis of continuous outcomes, as an alternative to the mean difference or standardized mean difference. It uses simulations to compare performance and identify settings in which the ratio of means is useful."
+        "en": "This paper evaluates the ratio of means as an effect measure for meta-analysis of continuous outcomes, as an alternative to the mean difference or standardized mean difference. It uses simulations to compare performance and identify settings in which the ratio of means is useful.",
+        "de": "Die Arbeit untersucht das Mittelwertverhältnis als Effektmaß für Metaanalysen kontinuierlicher Endpunkte und als Alternative zur Mittelwertdifferenz oder standardisierten Mittelwertdifferenz. Mithilfe von Simulationen werden die Leistungsfähigkeit und geeignete Anwendungssituationen verglichen.",
+        "es": "El artículo evalúa la razón de medias como medida del efecto en metaanálisis de resultados continuos, como alternativa a la diferencia de medias o a la diferencia de medias estandarizada. Mediante simulaciones compara su rendimiento e identifica las situaciones en las que resulta útil.",
+        "fr": "L’article évalue le rapport des moyennes comme mesure d’effet dans les méta-analyses de critères continus, en alternative à la différence de moyennes ou à la différence de moyennes standardisée. Des simulations servent à comparer ses performances et à identifier les situations où il est utile.",
+        "ko": "연속형 결과의 메타분석에서 평균차 또는 표준화 평균차의 대안 효과크기로 평균비(ratio of means)를 평가한 논문이다. 시뮬레이션을 통해 평균비를 사용할 조건과 성능을 비교한다.",
+        "pt": "O artigo avalia a razão de médias como medida de efeito em metanálises de desfechos contínuos, como alternativa à diferença de médias ou à diferença de médias padronizada. Utiliza simulações para comparar o desempenho e identificar situações em que a razão de médias é útil.",
+        "zh": "本文评估均值比作为连续结局荟萃分析中的效应量，作为均值差或标准化均值差的替代方法。文章通过模拟比较其性能，并识别适合使用均值比的情形。"
       }
     },
     "fritsch_carlson1980": {
       "note": {
         "ja": "単調なデータに対して単調性を保つ区分三次補間を構成するFritsch–Carlson法の原著論文。各区間で三次多項式が単調となる必要十分条件を導き、視覚的に滑らかな補間アルゴリズムを示す。",
-        "en": "The original paper on the Fritsch–Carlson method for constructing monotone piecewise-cubic interpolants to monotone data. It derives necessary and sufficient conditions for a cubic to be monotone on each interval and presents a visually smooth interpolation algorithm."
+        "en": "The original paper on the Fritsch–Carlson method for constructing monotone piecewise-cubic interpolants to monotone data. It derives necessary and sufficient conditions for a cubic to be monotone on each interval and presents a visually smooth interpolation algorithm.",
+        "de": "Originalarbeit zur Fritsch-Carlson-Methode für monotone stückweise kubische Interpolation monotoner Daten. Sie leitet notwendige und hinreichende Bedingungen dafür her, dass ein kubisches Polynom auf jedem Intervall monoton ist, und stellt einen visuell glatten Interpolationsalgorithmus vor.",
+        "es": "Artículo original sobre el método de Fritsch–Carlson para construir interpolantes cúbicos por tramos monótonos a partir de datos monótonos. Deriva condiciones necesarias y suficientes para que un polinomio cúbico sea monótono en cada intervalo y presenta un algoritmo de interpolación visualmente suave.",
+        "fr": "Article original sur la méthode de Fritsch–Carlson pour construire des interpolants cubiques par morceaux monotones à partir de données monotones. Il établit les conditions nécessaires et suffisantes pour qu’un polynôme cubique soit monotone sur chaque intervalle et présente un algorithme d’interpolation visuellement régulier.",
+        "ko": "단조 데이터에 대해 단조성을 유지하는 구간별 3차 보간을 구성하는 Fritsch–Carlson 방법의 원저 논문이다. 각 구간에서 3차 다항식이 단조가 되기 위한 필요충분조건을 유도하고 시각적으로 매끄러운 보간 알고리즘을 제시한다.",
+        "pt": "Artigo original sobre o método de Fritsch–Carlson para construir interpolantes cúbicos por partes monótonos a partir de dados monótonos. Deriva condições necessárias e suficientes para que um polinômio cúbico seja monótono em cada intervalo e apresenta um algoritmo de interpolação visualmente suave.",
+        "zh": "本文是 Fritsch–Carlson 方法的原始论文，该方法针对单调数据构造保持单调性的分段三次插值。文章推导了三次多项式在每个区间上保持单调的充要条件，并提出视觉上平滑的插值算法。"
       }
     },
     "fuller1976_book": {
