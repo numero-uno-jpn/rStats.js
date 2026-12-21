@@ -28,7 +28,7 @@ Before making changes, read:
 
 Inspect the current branch and its recent history. Do not assume this instruction file describes every existing convention; reconcile it with the repository's actual data and schemas.
 
-The documented snapshot previously stated 667 bibliography records. The latest complete ID recount finds 666 IDs in the protected YAML source and 667 in the normalized index; the only set difference is `magis2010_difR`, which exists in the index but not in YAML. Keep all three protected source datasets unchanged and record this discrepancy in the review ledger and related documentation until the user authorizes a source-of-truth correction.
+The current complete ID recount finds 667 records in the protected YAML source and 667 in the normalized index, with identical ID sets. The `magis2010_difR` record is present in both datasets. Keep all three protected source datasets unchanged; do not carry forward the obsolete discrepancy recorded in earlier audit notes.
 
 ## 3. Non-negotiable preservation rules
 
