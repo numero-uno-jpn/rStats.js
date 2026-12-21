@@ -35,7 +35,7 @@
 - 新しい関数と選択肢は網羅の配列 (fuzz1351: 仕様 briefs/check-1.35.1/arrays/、`node scripts/fuzz-array.mjs`、HANDOFF.md の「道具」の手順) で照合する。端のケースは全部の軸で点検する: 尺度 (2^±600 まで)・同じ値・重み (0 を含む)・分離・退化・大きな n・NA・長さ 0 と 1
 - 許容を緩めて通さない。許容を変えるときは理由を記録する
 - 既存の計算のコードを変えたら、全体の試験 (Node 24、約 10 分、後ろで) を流して失敗 0 を確かめる。足すだけなら関係する試験に絞ってよい
-- TSDoc を書き、rStats-CS の契約 (結果の欄の説明・警告と when) も合わせる。新しい警告は `npm run warning:audit` のカタログの形で足す
+- TSDoc を書き、rStats-CS の契約の結果の欄の説明も合わせる。新しい警告は英語の文を src に書くだけにする (8 言語のカタログ・when・契約は公開の前に Claude がまとめて作る)。その代わり、新しい警告の文・出る関数と条件・src のファイルを changelog-lines.md の「## Warnings (to catalogue in P9)」の節に 1 行ずつ書く
 - TSDoc を変えたら `node scripts/r-index.mjs` と `node scripts/api-ja-extract.mjs` の数 (未訳・stale) を報告する。docs/ja/api の訳は Claude が後で haiku で作るので、戻してよい
 - 差異の DB の unsupported の項目は、実装したら直すか消す (`node scripts/differences.mjs set`・`check`)
 - CHANGELOG の行は experiments/w148/<塊>/changelog-lines.md に、Added・Changed・Fixed・Differences に分けて英語で書く
