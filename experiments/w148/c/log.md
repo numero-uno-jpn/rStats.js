@@ -36,3 +36,25 @@ CRAN has 2.0.5 (2026-11-23).
   recorded the transcripts on R 4.6.2 with emmeans 2.0.4; the same code on 2.0.6 (repro-R08*-2.0.6.txt) gives the same
   output (R082 with only the error messages printed: the same errors).
 - ユーザーの決定 (2026-12-21): R080〜R083 は今は送らない。データベースの下書き (draft) にとどめ、後日ユーザーが改めて送る (各報告の notes に記録)。
+
+## Section B (answer 8b73a181a on chatgpt/w148-c, copied to answer-b.md)
+
+Clean-room check: no R, C, Fortran or C++ code and no quotation of the source. Two points: B2 names what looks like a
+variable of R's Fortran (the half-window "ibw"): not to be used in rStats.js's code or texts; and every item ends with
+links to source files (r-source, cran/lme4, cran/lmerTest, cran/mcr, cran/robslopes, rvlenth/emmeans): **not to be
+opened** (they are the sources). The rules are words and formulas; each is to be checked with R's outputs before use,
+by the agent of the block that owns the function (experiments/w148/found.md):
+
+- B1 = D1046 (counterfactuals, prior weights and the SE) → B5. Within a group the plain mean, the gradient the
+  prior-weighted mean, the groups averaged by their summed weights, the covariance from all gradients at once, the
+  model matrices made again for every counterfactual level. Not a bug (no report).
+- B2 = D0909 (supsmu, span "cv", tied x) → B8. Leave-one-out by observation with the leverage correction, windows by
+  the sorted positions; the CV scores smoothed with span 0.2 and averaged within tied x. D0909's text to be corrected.
+- B3 (lmer's df with two or more non-estimable directions) → B3. lme4 drops columns by a pivoted QR (tolerance 1e-7),
+  not by an SVD; lmerTest's denominator df is Satterthwaite's on the remaining coefficients (no subtraction).
+- B4 = D1086 / D0504 (mcr's Theil-Sen with tied x) → B2. The finite slopes leave out pairs of exactly equal x; the
+  analytical interval's concordance is counted on z = y - beta x sorted by x then z with a relative tolerance 1e-12
+  (tied z: a tie); methodlarge = FALSE uses the tolerance on x too.
+- B5 = D0942 (free1way with mu) → B2. mu is the null value of the group shift, the coefficient theta = delta - mu; the
+  permutation reference distribution is made once from the model constrained to a shift of 0; the interval inverts
+  the score test on theta with the same distribution.

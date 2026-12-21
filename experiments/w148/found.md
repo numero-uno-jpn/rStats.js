@@ -15,3 +15,10 @@ Each line: where it was found, the case, what R does, the block that takes it.
   model's design included, and applies the scale once: by A over B (b2 with scale coefficient zeta) and cut, the mean
   is the location's linear predictor times exp(-S_bar * zeta), S_bar the averaged scale design (0.5), not the mean of
   the scaled values. Make rStats.js's emmeans (and the difference quotients of emtrends) follow it.
+- **From ChatGPT c's answer, section B (experiments/w148/c/answer-b.md; the rules are an outside reader's account in
+  words: check each with R's outputs before using it; do not open the links to source files at the end of its items,
+  do not use the variable name it gives in B2):**
+  - B5: D1046, counterfactuals with prior weights (answer-b.md B1).
+  - B8: D0909, supsmu's span "cv" with tied x (answer-b.md B2).
+  - B3: lmer with two or more non-estimable fixed-effect directions, the dropped columns and lmerTest's df (answer-b.md B3).
+  - B2: D1086 and D0504, mcr's Theil-Sen with tied x (answer-b.md B4); D0942, free1way with mu (answer-b.md B5).
