@@ -22,4 +22,15 @@
 
 ## Differences
 
+- D1574: glmer with nAGQ between 0 and 1 (0.5) is the fit of nAGQ 0 (the integer part); lme4 stops ("theta size mismatch").
+- D1575: a gaussian glmer (a link other than the identity) with a prior weight of 0 leaves the row out; lme4's criterion is
+  Inf and its optimiser returns its start.
+- D1576: lmerTest's Type II test of a covariate in an interaction (y ~ x * A) changes with the scale of x (x times 2^-20);
+  rStats.js's does not.
+- D1577: `lmerStep` refuses `alphaRandom` and `alphaFixed` outside 0 to 1 (lmerTest takes any number).
+- D1578: lme4's predict with se.fit and a formula for re.form stops ("number of rows of matrices must match");
+  `lmerPredict` gives the standard errors.
+
 ## Warnings (to catalogue in P9)
+
+(none new)
