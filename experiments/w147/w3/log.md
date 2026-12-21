@@ -609,3 +609,18 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
 - The test: five KNOWN entries replace UNRESOLVED-plot-3 (each checked by FUZZ_SKIP_KNOWN to catch only its cases: D1549
   #33, #179 (and #264, which the D1109 entry would also take); D1551 #269; D0840 #153; D1111 #204; D1109 #299). R
   experiments: 3 (38, 39, 40).
+
+## forecast 9.1.0: R008, R044 (D0801) and D1442 compared again
+
+- The image rstats-oracle-amd64:4.6.2-w147b (forecast91/Dockerfile: only forecast replaced, 9.0.2 -> 9.1.0; checked
+  with packageVersion). oracle/ets.R run on it (42 s) into f91/ets-9.1.0.json; c57-ets-f91.mts: at R's own estimates
+  rStats.js's means, intervals and amse agree with 9.1.0's in all 16 fits to 1.4e-12 of the series' scale (co2's
+  intervals; the others 2e-14 or less), air_MAdM's mean and intervals (class 3, R008), the ANA / MNA intervals
+  (usacc_ANA, usacc_MNA, ukgas_ANA, R044) and the damped amse (uspop_AAdN, uspop_MAdN, usacc_AAdA, air_MAdM) among
+  them. Against the 9.0.2 fixture only those fields changed (par and loglik identical in every fit, the ZZZ choices
+  and AICc the same). D0801 recorded; R008 and R044 `report reply` (fixed, resolved 2026-12-21).
+- fuzz1351-na-ts run on it (21 s) and the test with FUZZ_CASES_FILE: dm.test agrees in all 10 cases (D1442's KNOWN
+  stale; the k = 47 case 4.9304 = rStats.js's, 9.0.2 had 4.98), f91/na-ts-dmtest-9.1.0.json (the dm.test cases).
+  D1442 recorded. 9.1.0 also changes ets's message "No model able to be fitted" to "No model could be fitted." (15
+  cases of ses, holt, thetaf: D1242's KNOWN regular expression matches only the old one).
+- The fixtures keep 9.0.2 (no tag changed). The other forecast experiments and oracles on 9.1.0: below.

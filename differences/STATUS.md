@@ -131,10 +131,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
+| `forecast` | 12 |  |  | 4 | 5 | 1 |  | 2 |
 | `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
-| `forecast` | 11 |  |  | 3 | 5 | 1 |  | 2 |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
@@ -283,7 +283,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | wont-fix | 2026-11-30 | 2026-12-15 | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | sent | 2026-11-27 | 2026-12-15 | D0804 |
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | withdrawn |  | 2026-12-01 | D0804 |
-| [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | fixed | 2026-11-27 | 2026-12-01 | D0801 |
+| [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | fixed | 2026-11-27 | 2026-12-21 | D0801 |
 | R009 | forecast | croston() forecasts from the state before the last observation | withdrawn |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | draft |  | 2026-11-30 | D0242, D0244 |
 | [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | sent | 2026-12-01 | 2026-12-15 | D0574 |
@@ -319,7 +319,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | draft |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | draft |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | fixed | 2026-11-09 | 2026-12-07 | D0061 |
-| [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | fixed | 2026-11-27 | 2026-12-01 | D0801 |
+| [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | fixed | 2026-11-27 | 2026-12-21 | D0801 |
 | R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | draft |  |  | D0893 |
 | R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | draft |  |  | D0898 |
 | R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | draft |  |  | D0904 |
@@ -441,7 +441,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1525 | suspected | survival, survivalROC |  | survivalROC with a prediction time before every observed time (survivalROC with method: "KM"; 1.47.0) … |
 | D0799 | confirmed |  | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
 | D0800 | confirmed |  | R002 | stl with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even … |
-| D0801 | confirmed |  | R008, R044 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
+| D0801 | confirmed | forecast | R008, R044 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
 | D0803 | confirmed |  | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
 | D0804 | confirmed | forecast | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
 | D0805 | confirmed |  | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
@@ -508,7 +508,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R003 fixed in emmeans development version (GitHub main, merged 2026-12-01); not on CRAN: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R004 sent 2026-11-29: check for an answer (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
 - R006 sent 2026-11-27: check for an answer (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
-- R008 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
+- R008 fixed in forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 sent 2026-12-01: check for an answer (R (stats): The third derivative divides by h once instead of h^2)
 - R012 sent 2026-11-20: check for an answer (MASS: predict.polr ignores the offset of newdata)
@@ -534,7 +534,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R041 draft: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - R043 fixed in R-devel (Bug 19293 closed 2026-12-07); not yet in a release: update rStats.js's documents and fixtures if they depend on the old behaviour
-- R044 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
+- R044 fixed in forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
 - R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
 - R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
