@@ -58,6 +58,37 @@
 - 水準 1 つのグループ化因子 (check.nlev.gtr.1 を外したとき): REML の基準が θ によらない。lme4 は θ 0、rStats.js は初期値 1 → D1572 (note)。
 - 古い試験 (対応しないキーを確かめていた lmerReport014・lmerTest・unknownOptions・formula122・glmer) を新しい動作に直した。
 
+## 2026-12-22 — 項目 4: ranova・ls_means・step
+
+- 11・12: lmerTest の出力。ranova の行は式の順 (|| と a/b は lme4 の展開の順)、reduce.terms で左辺の変数を 1 つずつ除く
+  ("x in (x + z | g)" は (z | g)、変数がなくなれば (1 | g))、切片だけの項は除く。同じ項は 1 つ (R の terms)。当て直しは当てはめの基準
+  (REML か ML) のまま。変量効果がなくなると lm (その REML か ML の対数尤度)。ls_means は因子だけの項について emmeans と同じ推定値と
+  SE (等しい重み、共変量は平均)、df は Satterthwaite が既定 (emmeans の lmer の既定は KR)、多重性の調整なし、pairwise は全対。R の
+  ls_means は character の列を因子とみなさない (最初の実行は空の表)。step: 変量効果 → 固定効果の後ろ向き、表の形 (除いた順、残りは 0)、
+  変量効果がなくなると固定効果は lm の drop1 の F (列が違う)。
+- 実装 src/models/lmerStep.ts: ranova・lsMeans (R の ls_means)・lmerStep (R の step。rStats.js の step は lm・glm 用にあるので別名)。
+  fixture lmerTestMore (oracle/lmertestmore.R): ranova 10 例、ls_means 5 例、step 4 例。試験 test/lmerStep148.test.ts はすべて通る。
+- 最終の式の項の順は R と違う (R は update() で A:B を後ろに置く): 項の集合で照合。
+
+## 2026-12-22 — 項目 5: simulate・confint・profile
+
+- もうある (simulateLmer・confintLmer の profile・Wald・boot・bootMerLmer)。lme4 の profile() そのもの (プロファイルの表) は
+  rStats.js にない: confintLmer の method profile が区間を出す (glmer と同じ形)。D0617 の記述を直すだけ (最後にまとめて)。
+  重みつきの当てはめでも使えることは項目 1 で確かめた (D1568・D1569)。
+
+## 2026-12-22 — 項目 8: 見つかったもの
+
+- 4 行の ML (13-ml-four-rows.R): y は固定効果と g で厳密に当たる (lm(y ~ x1 + x2 + g) の残差 0)。ML の基準は θ → ∞ で −∞ に下がる
+  (rStats.js と lme4 の値は θ 0.5〜1000 で一致)。lme4 は θ 94953・σ 6e-6 で収束の警告 3 つ。rStats.js は最小化が θ = ∞ に向かう途中で
+  止まり "did not converge" だった。→ 最小化が失敗したときにも θ を大きくした点の基準を見て、下がっていれば D0988 の
+  "criterion decreases without bound" のエラーにした。D0988 の記述を直し、fuzz1351-mixed-post の既知の違いの照合と lmerReport014 の
+  試験を新しい文に直した。REML は残差の自由度 1 で基準が平ら (D1551、警告つきの当てはめ)。
+- 推定できない方向が 2 つ (14-rank-deficient.R): 外部の読み手の説明 (answer-b.md B3: lme4 はピボットつきの QR で後ろの列を落とす、
+  lmerTest の df は残った係数の Satterthwaite) を R の出力で確かめた: 列の順を変えると残る列が変わり (a b / c e / e c)、尺度 (c × 1000)
+  では変わらない。df は冗長な列のないモデルと同じ (引き算はない)。rStats.js も同じ列を残し、df は 1e-8 まで一致 (14-rank-deficient.mts)。
+  試験 test/lmerItem8148.test.ts。もとの未解明 (emmeans の joint_tests の (confounded) の df2 が R の SVD の零空間の基底による、
+  experiments/feat135-emmfix-log.md の Choice 35) は emmeans の側の問題で、この塊の範囲の外 (B5 の候補)。
+
 ## 判断待ち
 
 - (項目 1) 重み 0 の行を尤度から除いた (lme4 は数える)。ほかの案: lme4 に合わせる (logLik -Inf)。理由: 情報のない行で推定値が変わるのは
@@ -70,6 +101,8 @@
 - (項目 3) 最適化の手法の control は受けて効果なし (エラーにしない)。依頼文は「対応が取れないものはエラー」。理由: R のコードの写しで
   lmerControl(optimizer = "bobyqa") はよくあり、rStats.js の推定値はどれを選んでも同じ厳密な最適点なので、エラーより受けて TSDoc に書く方が
   役に立つ。null (最適化しない) だけはエラー。
+- (項目 4) R の step は rStats.js では lmerStep、ls_means は lsMeans (rStats.js の step は lm と glm の stepAIC 系にある)。最終の式は
+  固定効果の項、次に変量効果の項の順 (R の update() とは順が違う)。変量効果がなくなったとき model は undefined (式を lm で当てはめる)。
 
 (下に順に足す)
 

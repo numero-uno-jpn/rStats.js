@@ -754,7 +754,6 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // log det(R'R), so the minimiser is the same. The results below are computed at θ̂ with X itself
   const start = startTheta(options.start, s.theta.length);
   const sStart = start === undefined ? sScaled : { ...sScaled, theta: start };
-  const theta = minimiseCriterionScaled({ ...sStart, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart, start !== undefined);
   // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
   // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
   // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without
@@ -764,12 +763,30 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     const e = profiledDeviance(sScaled, t, reml);
     return reml ? e.logDetL + e.logDetRX + (n - p) * Math.log(e.prss) : e.logDetL + n * Math.log(e.prss);
   };
-  const thetaLarge = theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
+  const thetaLarge = s.theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
   let large = Infinity;
   try {
     large = criterionAt(thetaLarge);
   } catch {
     // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
+  }
+  let theta: number[];
+  try {
+    theta = minimiseCriterionScaled({ ...sStart, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart, start !== undefined);
+  } catch (err) {
+    // (the minimiser followed the criterion towards θ = ∞ and stopped there without converging: the same case as
+    // below, said as such. y ~ x1 + x2 + (1 | g) on 4 rows of 2 groups under ML: y is fitted exactly by the fixed
+    // effects and g; lme4 ends at θ 94953 with σ 6e-6 and convergence warnings, experiments/w148/b3/13-ml-four-rows.txt)
+    if ((err as Error).message === OPTIMISATION_FAILED) {
+      let atStart = Infinity;
+      try {
+        atStart = criterionAt(sStart.theta);
+      } catch {
+        // (no evidence)
+      }
+      if (large < atStart - 1e-6 * Math.max(1, Math.abs(atStart))) throw new Error(UNBOUNDED_ERROR);
+    }
+    throw err;
   }
   // A column of Z beyond 2^±500 (a random slope on x near 4e-306, constant there, 1.35.1 NEW-mpost-4): θ is minimised
   // on Z rescaled (minimiseCriterionScaled), but in the units of the data an element of θ near 2^±1000 overflows in

@@ -1,0 +1,13 @@
+REML FALSE WARNING: convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error occurs in NEWUOA if one tries to achieve a tolerance too close to machine precision.) 
+REML FALSE WARNING: unable to evaluate scaled gradient 
+REML FALSE WARNING: Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+REML FALSE theta 94952.77884 sigma 6.32989125e-06 logLik 18.58973873 fixef 2.050001001 -0.7999999998 5.279376935e-10 
+REML TRUE theta 5.3125 sigma 0.2205648378 logLik -1.256419604 fixef 1.953846983 -0.7278852375 0.1602550277 
+start 0.5 theta 0.5 ML deviance 5.89721269 
+start 1 theta 1 ML deviance 5.842958444 
+start 10 theta 10 ML deviance -0.5940690154 
+start 100 theta 100 ML deviance -9.756110234 
+start 1000 theta 1000 ML deviance -18.96596357 
+1 2 3 4 
+0 0 0 0 

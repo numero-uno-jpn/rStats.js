@@ -1,0 +1,23 @@
+y ~ a + b + c + e + (1 | g) kept (Intercept) a b 
+  fixef 0.2311584897 0.9881288280 -0.5305418998 
+  df 4.926408192 23.21290574 22.91120423 [
+  'fixed-effect model matrix is rank deficient so dropping 2 columns / coefficients'
+]
+y ~ c + e + a + b + (1 | g) kept (Intercept) c e 
+  fixef 0.2311584897 -0.5305418998 0.7593353639 
+  df 4.926408192 22.91120423 23.03879999 [
+  'fixed-effect model matrix is rank deficient so dropping 2 columns / coefficients'
+]
+y ~ e + c + b + a + (1 | g) kept (Intercept) e c 
+  fixef 0.2311584897 0.7593353639 -0.5305418998 
+  df 4.926408192 23.03879999 22.91120423 [
+  'fixed-effect model matrix is rank deficient so dropping 2 columns / coefficients'
+]
+y ~ a + b + c1000 + e + (1 | g) kept (Intercept) a b 
+  fixef 0.2311584897 0.9881288280 -0.5305418998 
+  df 4.926408192 23.21290574 22.91120423 [
+  'fixed-effect model matrix is rank deficient so dropping 2 columns / coefficients'
+]
+y ~ a + b + (1 | g) kept (Intercept) a b 
+  fixef 0.2311584897 0.9881288280 -0.5305418998 
+  df 4.926408192 23.21290574 22.91120423 []

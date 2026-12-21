@@ -253,9 +253,9 @@ describe("lmer: a response fitted exactly by the fixed effects (section 4)", () 
     expect(Math.abs(fit.fixef[0]! - 5)).toBeLessThan(1e-8);
   });
 
-  it("a response fitted by the fixed and random effects together keeps the existing error", () => {
+  it("a response fitted by the fixed and random effects together: the criterion is unbounded (D0988; 1.48.0, before the minimiser's error)", () => {
     const y = g.map((v) => ({ a: 1, b: 2, c: 4, d: 3 })[v]!);
-    expect(() => lmer("y ~ 0 + x + (1 | g)", { y, x, g })).toThrow("lmer: the minimisation of the criterion over theta did not converge");
+    expect(() => lmer("y ~ 0 + x + (1 | g)", { y, x, g })).toThrow("lmer: the criterion decreases without bound as theta grows");
   });
 });
 
