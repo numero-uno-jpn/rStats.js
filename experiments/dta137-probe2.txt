@@ -1,0 +1,137 @@
+== 1. trailing blanks
+version 8  bytes 'trail  ' in file: TRUE  read: 'trail','  lead','both','x' 
+version 13  bytes 'trail  ' in file: TRUE  read: 'trail','  lead','both','x' 
+version 15  bytes 'trail  ' in file: TRUE  read: 'trail','  lead','both','x' 
+
+== 2. tagged NA labels in as_factor
+values:  3, 1,NA(c),NA(a),NA,NA(b), 2 
+labels:  1, 3, 9,NA(a),NA(b),NA(c)  names: One,Three,Unused,Amiss,Bmiss,Cmiss 
+default : Three,One,Cmiss,Amiss,NA,Bmiss,2 | levels: One,2,Three,Unused,Cmiss,Amiss,Bmiss 
+both : [3] Three,[1] One,[NA] Cmiss,[NA] Amiss,NA,[NA] Bmiss,2 | levels: [1] One,2,[3] Three,[9] Unused,[NA] Cmiss,[NA] Amiss,[NA] Bmiss 
+labels : Three,One,Cmiss,Amiss,NA,Bmiss,NA | levels: One,Three,Unused,Amiss,Bmiss,Cmiss 
+values : 3,1,NA,NA,NA,NA,2 | levels: 1,2,3 
+shared default : Same,Same,Same | levels: Same 
+shared both : [1] Same,[NA] Same,[NA] Same | levels: [1] Same,[NA] Same 
+shared labels : Same,Same,Same | levels: Same 
+shared values : 1,NA,NA | levels: 1 
+
+== 3. date formats
+-- version 8 ok 
+%td                      -> fmt=%td                    class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tc                      -> fmt=%tc                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tC                      -> fmt=%tC                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tw                      -> fmt=%tw                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tm                      -> fmt=%tm                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tq                      -> fmt=%tq                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%th                      -> fmt=%th                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%ty                      -> fmt=%ty                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tb                      -> fmt=%tb                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%d                       -> fmt=%d                     class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%-td                     -> fmt=%-td                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdD_m_Y                 -> fmt=%tdD_m_Y               class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tcHH:MM                 -> fmt=%tcHH:MM               class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tCDDmonCCYY_HH:MM:SS    -> fmt=%tCDDmonCCYY           class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%-tc                     -> fmt=%-tc                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%9.0g                    -> fmt=%9.0g                  class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%TD                      -> fmt=%TD                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdCCYY-NN-DD            -> fmt=%tdCCYY-NN-D           class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%10.0g                   -> fmt=%10.0g                 class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+-- version 13 ok 
+%td                      -> fmt=%td                    class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tc                      -> fmt=%tc                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tC                      -> fmt=%tC                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tw                      -> fmt=%tw                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tm                      -> fmt=%tm                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tq                      -> fmt=%tq                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%th                      -> fmt=%th                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%ty                      -> fmt=%ty                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tb                      -> fmt=%tb                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%d                       -> fmt=%d                     class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%-td                     -> fmt=%-td                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdD_m_Y                 -> fmt=%tdD_m_Y               class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tcHH:MM                 -> fmt=%tcHH:MM               class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tCDDmonCCYY_HH:MM:SS    -> fmt=%tCDDmonCCYY_HH:MM:SS  class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%-tc                     -> fmt=%-tc                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%9.0g                    -> fmt=%9.0g                  class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%TD                      -> fmt=%TD                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdCCYY-NN-DD            -> fmt=%tdCCYY-NN-DD          class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%10.0g                   -> fmt=%10.0g                 class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+-- version 14 ok 
+%td                      -> fmt=%td                    class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tc                      -> fmt=%tc                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tC                      -> fmt=%tC                    class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tw                      -> fmt=%tw                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tm                      -> fmt=%tm                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tq                      -> fmt=%tq                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%th                      -> fmt=%th                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%ty                      -> fmt=%ty                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tb                      -> fmt=%tb                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%d                       -> fmt=%d                     class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%-td                     -> fmt=%-td                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdD_m_Y                 -> fmt=%tdD_m_Y               class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%tcHH:MM                 -> fmt=%tcHH:MM               class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%tCDDmonCCYY_HH:MM:SS    -> fmt=%tCDDmonCCYY_HH:MM:SS  class=POSIXct/POSIXt   values=-315619200.00000000,-315619199.99900001,-315619200.00099999,-315619176.28399998,1184380800.00000000,NA
+%-tc                     -> fmt=%-tc                   class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%9.0g                    -> fmt=%9.0g                  class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%TD                      -> fmt=%TD                    class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+%tdCCYY-NN-DD            -> fmt=%tdCCYY-NN-DD          class=Date             values=        -3653,        -3652,        -3654,        20063,1499999996347,NA
+%10.0g                   -> fmt=%10.0g                 class=numeric          values= 0.0000e+00, 1.0000e+00,-1.0000e+00, 2.3716e+04, 1.5000e+12,NA
+
+== 4. strings beyond ASCII before 118
+-- version 8 : ok 
+   utf-8 bytes of café in file: TRUE 
+   encoding NULL : 'cafÃ©','æ—¥æœ¬èªž','plain'  label: labÃ©l 
+   encoding latin1 : 'cafÃ©','æ¥æ¬èª','plain'  label: labÃ©l 
+   encoding UTF-8 : 'café','日本語','plain'  label: labél 
+   encoding CP932 : 'cafﾃｩ','譌･譛ｬ隱','plain'  label: labﾃｩl 
+-- version 13 : ok 
+   utf-8 bytes of café in file: TRUE 
+   encoding NULL : 'cafÃ©','æ—¥æœ¬èªž','plain'  label: labÃ©l 
+   encoding latin1 : 'cafÃ©','æ¥æ¬èª','plain'  label: labÃ©l 
+   encoding UTF-8 : 'café','日本語','plain'  label: labél 
+   encoding CP932 : 'cafﾃｩ','譌･譛ｬ隱','plain'  label: labﾃｩl 
+-- version 14 : ok 
+   utf-8 bytes of café in file: TRUE 
+   encoding NULL : 'café','日本語','plain'  label: labél 
+   encoding latin1 : 'cafÃ©','æ¥æ¬èª','plain'  label: labÃ©l 
+   encoding UTF-8 : 'café','日本語','plain'  label: labél 
+   encoding CP932 : 'cafﾃｩ','譌･譛ｬ隱','plain'  label: labﾃｩl 
+
+== 5. long strings
+-- version 8 : Failed to insert value [1, 1]: A provided string value was longer than the available storage size of the specified column. 
+-- version 12 : Failed to insert value [1, 1]: A provided string value was longer than the available storage size of the specified column. 
+-- version 13 : ok 
+   nchar s: 2045,2046,0,1  t: 300,1,0,0  format s: %-9s  t: %-9s 
+-- version 14 : ok 
+   nchar s: 2045,2046,0,1  t: 300,1,0,0  format s: %-9s  t: %-9s 
+-- version 15 : ok 
+   nchar s: 2045,2046,0,1  t: 300,1,0,0  format s: %-9s  t: %-9s 
+
+== 6. options
+skip=2 names: aa,bb,cc nrow: 4 a: 3,4,5,6 
+n_max=3 names: aa,bb,cc nrow: 3 a: 1,2,3 
+skip=4 n_max=5 names: aa,bb,cc nrow: 2 a: 5,6 
+skip=99 names: aa,bb,cc nrow: 0 a:  
+n_max=0 names: aa,bb,cc nrow: 0 a:  
+n_max=-1 names: aa,bb,cc nrow: 6 a: 1,2,3,4,5,6 
+skip=-1 names: aa,bb,cc nrow: 6 a: 1,2,3,4,5,6 
+n_max=2.5 names: aa,bb,cc nrow: 2 a: 1,2 
+skip=1.5 ERROR: Expected single integer value 
+col_select=cc col_select=aa names: aa,cc nrow: 6 a: 1,2,3,4,5,6 
+col_select=zz ERROR: Can't select columns that don't exist.
+✖ Column `zz` doesn't exist. 
+skip=6 names: aa,bb,cc nrow: 0 a:  
+n_max=Inf names: aa,bb,cc nrow: 6 a: 1,2,3,4,5,6 
+n_max=NA names: aa,bb,cc nrow: 6 a: 1,2,3,4,5,6 
+
+== 7. empty
+0 rows v 8 : ok 3 0 
+0 cols v 8 : ok Failed to parse /tmp/Rtmpl930Mp/file179af373c.dta: Unable to read from file. 
+0 rows v 14 : ok 3 0 
+0 cols v 14 : ok Failed to parse /tmp/Rtmpl930Mp/file15ced7c45.dta: Unable to read from file. 
+
+== 8. numeric storage types haven writes
+ii numeric double %12.0g 
+dd numeric double %10.0g 
+ll numeric double %12.0g 
+small numeric double %10.0g 

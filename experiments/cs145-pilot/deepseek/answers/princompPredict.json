@@ -1,0 +1,104 @@
+{
+ "name": "princompPredict",
+ "spec": "functions/multivariate/princomp-predict.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 1575,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1515,
+  "completion_tokens": 1057,
+  "total_tokens": 2572,
+  "cost": 0.0005743,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005743,
+   "upstream_inference_prompt_cost": 0.0001515,
+   "upstream_inference_completions_cost": 0.0004228
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 864,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.0005743,
+ "ms": 8146,
+ "written": {
+  "labels": 2,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 4,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted PCA result",
+     "ja": "PCA 当てはめ結果"
+    },
+    "constraint": null
+   },
+   {
+    "path": "newdata",
+    "label": {
+     "en": "New observations",
+     "ja": "新しい観測値"
+    },
+    "constraint": null
+   }
+  ],
+  "details": [
+   "Scores are computed as (x - center) / scale multiplied by the loadings.",
+   "A vector supplied as newdata is treated as a single row.",
+   "Columns of newdata must be in the same order as the fitted data.",
+   "A fit made from 'covmat' has no centre and is rejected."
+  ],
+  "errors": [
+   {
+    "when": "The fit has no centre because it was made from 'covmat'.",
+    "message": "the fit has no centre",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "princomp",
+      "args": [
+       null,
+       {
+        "covmat": [
+         [
+          1,
+          0
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     [
+      [
+       1,
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}

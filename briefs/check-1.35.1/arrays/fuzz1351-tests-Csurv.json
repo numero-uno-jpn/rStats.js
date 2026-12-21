@@ -1,0 +1,180 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Csurv.R (1.35.1 P3u, tests group C, survival): survival's clogit, survSplit and tmerge, cmprsk's cuminc, timepoints and predict.crr, BlandAltmanLeh's bland.altman.stats (blandAltman; its ciMethod \"exact\", rStats.js's own, against the noncentral t limits of oracle/blandaltman.R). The input axes are on the covariate (clogit), the times (cuminc, timepoints, predict.crr, survSplit), the measurements (bland.altman.stats) and the values of tdc (tmerge). Extra factors: cuminc groups (default one group: group and strata are option keys), tmerge opsKind (the second call's operations: default tdc, cumtdc, event, cumevent, init (tdc with an initial value)). Seeds 1351724 and 1351725 and each level alone (fz_alone) added in 1.35.1 P3w.",
+  "seeds": [
+    1351721,
+    1351722,
+    1351723,
+    1351724,
+    1351725
+  ],
+  "functions": {
+    "clogit": {
+      "export": "clogit",
+      "factors": [
+        "method",
+        "confLevel",
+        "control.eps",
+        "control.iterMax",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "confLevel",
+        "control.eps",
+        "control.iterMax"
+      ]
+    },
+    "cuminc": {
+      "export": "cuminc",
+      "factors": [
+        "group",
+        "strata",
+        "rho",
+        "cencode",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "group",
+        "strata",
+        "cencode"
+      ]
+    },
+    "timepoints": {
+      "export": "timepoints",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "predict.crr": {
+      "export": "predictCrr",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "survSplit": {
+      "export": "survSplit",
+      "factors": [
+        "cut",
+        "start",
+        "end",
+        "event",
+        "episode",
+        "id",
+        "zero",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "cut"
+      ]
+    },
+    "tmerge": {
+      "export": "tmerge",
+      "factors": [
+        "id",
+        "ops",
+        "tstart",
+        "tstop",
+        "idname",
+        "tstartname",
+        "tstopname",
+        "delay",
+        "naRm",
+        "tdcstart",
+        "opsKind",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "id",
+        "ops",
+        "tstart",
+        "tstop",
+        "idname",
+        "tstartname",
+        "tstopname",
+        "delay",
+        "naRm",
+        "tdcstart"
+      ],
+      "extra": {
+        "opsKind": [
+          "default",
+          "cumtdc",
+          "event",
+          "cumevent",
+          "init"
+        ]
+      }
+    },
+    "bland.altman.stats": {
+      "export": "blandAltman",
+      "factors": [
+        "two",
+        "mode",
+        "confLevel",
+        "ciMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "ciMethod"
+      ],
+      "r": {
+        "confLevel": "conf.int"
+      }
+    }
+  }
+}

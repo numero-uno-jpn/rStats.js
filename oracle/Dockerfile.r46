@@ -1,0 +1,233 @@
+# The R used by scripts/oracle.sh to write the fixtures since 1.1.0: R 4.6.2 (image names rstats-oracle:4.6.2 and
+# rstats-oracle-amd64:4.6.2, the defaults of scripts/oracle.sh and scripts/reference.sh). oracle/Dockerfile (R 4.5.2,
+# the fixtures up to 1.0.0) is kept unchanged beside it:
+#
+#   docker build -f oracle/Dockerfile.r46 -t rstats-oracle:4.6.2 oracle
+#   docker build --platform linux/amd64 -f oracle/Dockerfile.r46 -t rstats-oracle-amd64:4.6.2 oracle
+#   npm run oracle -- <name>
+#
+# The same packages in the same layers as oracle/Dockerfile, from the same dated snapshot, so that a difference in
+# the results comes from R itself (and from the system's OpenBLAS, 0.3.32 here against 0.3.26). rocker/r-ver 4.6 is built on Ubuntu 26.04 (resolute) and points to
+# __linux__/resolute/latest, so the snapshot is set for resolute.
+
+ARG R_VERSION=4.6.2
+FROM rocker/r-ver:${R_VERSION}
+
+ARG CRAN_SNAPSHOT=2026-10-23
+RUN set -e; \
+    PROFILE=/usr/local/lib/R/etc/Rprofile.site; \
+    sed -i "s|/cran/__linux__/resolute/[a-z0-9-]*|/cran/__linux__/resolute/${CRAN_SNAPSHOT}|g" "$PROFILE"; \
+    ACTUAL=$(Rscript -e 'cat(getOption("repos")[["CRAN"]])'); \
+    case "$ACTUAL" in \
+      *"${CRAN_SNAPSHOT}") echo "CRAN repository: $ACTUAL" ;; \
+      *) echo "failed to set the snapshot (expected ${CRAN_SNAPSHOT}, got $ACTUAL)"; exit 1 ;; \
+    esac
+ENV CRAN=https://p3m.dev/cran/__linux__/resolute/${CRAN_SNAPSHOT}
+
+# The binary packages expect the system libraries they link to; install.packages does not install them
+# (libmpfr for Rmpfr, libgmp for gmp, libuv for fs, which DescTools loads)
+RUN apt-get update && apt-get install -y --no-install-recommends libmpfr6 libgmp10 libuv1t64 \
+    && rm -rf /var/lib/apt/lists/*
+
+# jsonlite: fixture output. Rmpfr, gmp: high-precision references. MASS, Matrix: ginv, lu.
+# For functions that R itself lacks: extraDistr (distributions), e1071 (skewness, kurtosis),
+# DescTools (Gmean, Mode, MeanAD), pracma (interpolation, gammainc, erfinv), deSolve (ode),
+# numDeriv (grad, hessian), BSDA (z.test).
+RUN install2.r --error --skipinstalled \
+        jsonlite Rmpfr gmp MASS Matrix extraDistr e1071 DescTools pracma deSolve numDeriv BSDA \
+    && Rscript -e 'pk <- c("jsonlite", "Rmpfr", "gmp", "MASS", "Matrix", "extraDistr", "e1071", "DescTools", \
+                         "pracma", "deSolve", "numDeriv", "BSDA"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# lawstat (brunner.munzel.test), added for 0.8.0 in a layer of its own, so that the packages above stay the cached
+# ones the earlier fixtures were generated with
+RUN install2.r --error --skipinstalled lawstat \
+    && Rscript -e 'suppressPackageStartupMessages(library(lawstat)); cat("lawstat", as.character(packageVersion("lawstat")), "\n")'
+
+# car (Anova, types II and III) and afex (aov_ez: repeated measures with the Greenhouse-Geisser and Huynh-Feldt
+# corrections), added for the analysis of variance in a layer of their own, so that the layers above stay cached
+RUN install2.r --error --skipinstalled car afex \
+    && Rscript -e 'pk <- c("car", "afex", "lme4"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# effectsize (Cohen's d, Hedges' g, eta and omega squared with their intervals) and pwr (power calculations), added
+# for the effect sizes in a layer of their own
+RUN install2.r --error --skipinstalled effectsize pwr \
+    && Rscript -e 'pk <- c("effectsize", "pwr", "insight", "bayestestR", "parameters", "datawizard"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Packages for the later items of the roadmap, in a layer of their own: multiple comparisons (PMCMRplus, dunn.test,
+# multcomp), more tests (clinfun, nortest), agreement and reliability (irr, psych, GPArotation, polycor) and the
+# matrix exponential (expm). survival is one of R's recommended packages and already present.
+RUN install2.r --error --skipinstalled PMCMRplus dunn.test multcomp clinfun nortest irr psych GPArotation polycor expm \
+    && Rscript -e 'pk <- c("PMCMRplus", "dunn.test", "multcomp", "mvtnorm", "clinfun", "nortest", "irr", "psych", \
+                         "GPArotation", "polycor", "expm", "survival"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Contingency tables and proportions (1.2.0), in a layer of their own: exact2x2 (Fisher's mid-p, boschloo), Exact
+# (Boschloo's test), epitools (odds ratio intervals), coin (linear-by-linear association), epiR (epi.2by2) and
+# equivalence (tost). DescTools (BinomCI, BinomDiffCI, BinomRatioCI, GTest, StuartMaxwellTest) is in the first layer.
+# epiR imports sf and flextable, whose binary packages link to GDAL, GEOS, PROJ, udunits and libwebpmux.
+RUN apt-get update && apt-get install -y --no-install-recommends libgdal38 libgeos-c1t64 libproj25 libudunits2-0 \
+        libwebpmux3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && install2.r --error --skipinstalled exact2x2 Exact epitools coin epiR equivalence \
+    && Rscript -e 'pk <- c("exact2x2", "exactci", "Exact", "epitools", "coin", "libcoin", "epiR", "equivalence", \
+                         "DescTools"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Diagnostic accuracy and measurement agreement (1.4.0), in a layer of their own: pROC (ROC curves, AUC, DeLong),
+# BlandAltmanLeh (Bland-Altman), mcr (Deming and Passing-Bablok regression) and TOSTER (equivalence tests).
+# psych (ICC) is in an earlier layer.
+RUN install2.r --error --skipinstalled pROC BlandAltmanLeh mcr TOSTER \
+    && Rscript -e 'pk <- c("pROC", "BlandAltmanLeh", "mcr", "TOSTER", "psych"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Survival analysis, continued (1.4.0), in a layer of their own: survRM2 (restricted mean survival time) and cmprsk
+# (competing risks: cuminc, crr). survival (survfit, cox.zph, survreg) is one of R's recommended packages.
+RUN install2.r --error --skipinstalled survRM2 cmprsk \
+    && Rscript -e 'pk <- c("survRM2", "cmprsk", "survival"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Sample size and power for trial designs (roadmap item 1), in a layer of its own: powerSurvEpi (survival: Freedman's
+# and Schoenfeld's methods). epiR (equivalence, non-inferiority, superiority), exact2x2 (McNemar) and clinfun
+# (Simon's two-stage design) are in earlier layers.
+RUN install2.r --error --skipinstalled powerSurvEpi \
+    && Rscript -e 'pk <- c("powerSurvEpi", "epiR", "exact2x2", "clinfun"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Meta-analysis (roadmap item 1 after 1.5.0's sample sizes), in a layer of its own: metafor (rma, regtest, escalc) and
+# metadat (its example data).
+RUN install2.r --error --skipinstalled metafor \
+    && Rscript -e 'pk <- c("metafor", "metadat"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Regression continued (1.8.0), in a layer of their own: quantreg (rq), geepack (geeglm) and glmnet (glmnet,
+# cv.glmnet). Matrix (glmnet, quantreg) is one of R's recommended packages.
+RUN install2.r --error --skipinstalled quantreg geepack glmnet \
+    && Rscript -e 'pk <- c("quantreg", "SparseM", "geepack", "glmnet", "Matrix"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Small tests and multivariate analysis (1.9.0), in a layer of their own: outliers (grubbs.test). PMCMRplus
+# (tamhaneT2Test, pageTest) is in an earlier layer; manova and cancor are R's own (stats), lda is MASS's.
+RUN install2.r --error --skipinstalled outliers \
+    && Rscript -e 'pk <- c("outliers", "PMCMRplus", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Correspondence analysis (1.11.0), in a layer of their own: ca (ca, mjca). acf, pacf and ccf are R's own (stats);
+# isoMDS and sammon are MASS's.
+RUN install2.r --error --skipinstalled ca \
+    && Rscript -e 'pk <- c("ca", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Propensity score matching (1.12.0), in a layer of its own: Matching (Match), cobalt (bal.tab) and tableone
+# (CreateTableOne). survival (clogit, coxph) is one of R's recommended packages; glm and mantelhaen.test are stats'.
+RUN install2.r --error --skipinstalled Matching cobalt tableone \
+    && Rscript -e 'pk <- c("Matching", "cobalt", "tableone", "survey", "survival"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Inverse probability of treatment weighting (1.13.0), in a layer of its own: WeightIt (weightit, trim, summary) and
+# CBPS (method = "cbps"). survey (svyglm) came with tableone; sandwich (vcovHC) is installed here if missing.
+RUN install2.r --error --skipinstalled WeightIt CBPS sandwich \
+    && Rscript -e 'pk <- c("WeightIt", "CBPS", "sandwich", "survey", "survival"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Mediation, moderation and moderated mediation (1.16.0), in a layer of its own: mediation (mediate), interactions
+# (sim_slopes, johnson_neyman) with jtools. MASS (mvrnorm), sandwich and lmtest (HC3) came before.
+RUN install2.r --error --skipinstalled mediation interactions jtools lmtest \
+    && Rscript -e 'pk <- c("mediation", "interactions", "jtools", "lmtest", "sandwich", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Tobit and beta regression (1.17.0), in a layer of its own: AER (tobit, on survival's survreg) and betareg.
+# loglin is base R's stats; MASS (loglm) came before.
+RUN install2.r --error --skipinstalled AER betareg \
+    && Rscript -e 'pk <- c("AER", "betareg", "Formula", "survival", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Control charts and paired comparisons (1.18.0), in a layer of its own: qcc (control charts, capability, CUSUM, EWMA,
+# OC curves), BradleyTerry2 (BTm, BTabilities) and qvcalc (quasi-variances).
+RUN install2.r --error --skipinstalled qcc BradleyTerry2 qvcalc \
+    && Rscript -e 'pk <- c("qcc", "BradleyTerry2", "qvcalc", "lme4"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Time-dependent ROC curves (1.19.0), in a layer of its own: timeROC (with pec, and timereg for the Aalen censoring
+# weights) and survivalROC.
+RUN install2.r --error --skipinstalled timeROC survivalROC timereg \
+    && Rscript -e 'pk <- c("timeROC", "survivalROC", "timereg", "pec", "mvtnorm", "survival"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Time series and meta-analysis (1.20.0), in a layer of its own: tseries (unit-root and other tests) beside forecast
+# (already here), and meta and netmeta (pairwise and network meta-analysis). netmeta's igraph needs the GLPK library.
+RUN apt-get update && apt-get install -y --no-install-recommends libglpk40 \
+    && rm -rf /var/lib/apt/lists/* \
+    && install2.r --error --skipinstalled forecast tseries meta netmeta \
+    && Rscript -e 'pk <- c("forecast", "tseries", "meta", "netmeta", "metafor"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Estimated marginal means and contrasts (1.23.0), in a layer of its own: emmeans (emmeans, contrast, pairs, joint
+# tests) with estimability; pbkrtest (Kenward-Roger degrees of freedom for lmer) and lmerTest (Satterthwaite) for the
+# mixed models; multcomp and mvtnorm (the multivariate t adjustment) came before.
+RUN install2.r --error --skipinstalled emmeans estimability pbkrtest lmerTest \
+    && Rscript -e 'pk <- c("emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm", "lme4"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Ordinal models (1.25.0), in a layer of its own: ordinal (clm, clmm, clm2, clmm2) with ucminf and numDeriv (its
+# optimisers and derivatives); MASS (polr) and emmeans came before.
+RUN install2.r --error --skipinstalled ordinal ucminf numDeriv \
+    && Rscript -e 'pk <- c("ordinal", "ucminf", "numDeriv", "emmeans", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Survival, continued (1.26.0), in a layer of its own: coxme (Cox models with random effects) with bdsmatrix (its
+# block-diagonal sparse matrices); survival (frailty, tt, survSplit, tmerge) and emmeans came before. survminer is not
+# installed: its tables and plots are read off survival's own summaries.
+RUN install2.r --error --skipinstalled coxme bdsmatrix \
+    && Rscript -e 'pk <- c("coxme", "bdsmatrix", "survival", "emmeans", "Matrix"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# The noncentral hypergeometric distributions (BiasedUrn), which the meta-analysis oracles of 1.27.0 load for
+# metafor's rma.glmm (CM.EL): metafor only suggests it, so install2.r did not install it with metafor. Added for
+# 1.34.0 in a layer of its own at the end, so that the layers above stay the cached ones; the build fails if the
+# snapshot gives another version than that of the fixtures (test/fixtures/meta127.json). tidyr and tidyselect
+# (oracle/pivot.R) come with the packages above; their versions are checked here too.
+RUN install2.r --error --skipinstalled BiasedUrn \
+    && Rscript -e 'want <- c(BiasedUrn = "2.0.12", metafor = "5.2.1", tidyr = "1.3.2", tidyselect = "1.2.1"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# 1.38.0 (classification and clustering): Ckmeans.1d.dp, the reference of ckmeans (optimal one-dimensional k-means;
+# LGPL: its functions are only called, its source is not read). cluster, classInt and e1071 are already installed
+# (silhouette, classIntervals, naiveBayes). Added by the owner's decision of 2026-12-08.
+RUN install2.r --error --skipinstalled Ckmeans.1d.dp \
+    && Rscript -e 'for (p in c("Ckmeans.1d.dp", "cluster", "classInt", "e1071", "KernSmooth")) \
+                     cat(p, as.character(packageVersion(p)), "\n")'
+
+# 1.44.0 (sample size and power, the range of EZR and ReactiveStat): TrialSize (the comparison trials of two
+# proportions, means, hazard rates and Cox models, McNemar's test) and WebPower (repeated-measures ANOVA, correlation),
+# the references of the new functions; their functions are only called, their source is not read. Added in a layer of
+# its own at the end, so that the layers above stay the cached ones (the owner's decision of 2026-12-11).
+RUN install2.r --error --skipinstalled TrialSize WebPower \
+    && Rscript -e 'for (p in c("TrialSize", "WebPower", "pwr", "clinfun")) cat(p, as.character(packageVersion(p)), "\n")'

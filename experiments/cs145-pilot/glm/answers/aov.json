@@ -1,0 +1,312 @@
+{
+ "name": "aov",
+ "spec": "functions/hypothesis-tests/aov.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 5282,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2764,
+  "completion_tokens": 1496,
+  "total_tokens": 4260,
+  "cost": 0.0005813,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005813,
+   "upstream_inference_prompt_cost": 0.0002073,
+   "upstream_inference_completions_cost": 0.000374
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 419,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.0005813,
+ "ms": 8985,
+ "written": {
+  "labels": 8,
+  "applies": 4,
+  "constraints": 0,
+  "choices": 3,
+  "details": 5,
+  "errors": 6
+ },
+ "rejected": [],
+ "testValues": {
+  "options.weights": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "options.contrasts": {
+   "A": "contr.sum"
+  },
+  "options.levels": {
+   "A": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "x",
+    "label": {
+     "en": "Samples",
+     "ja": "標本"
+    }
+   },
+   {
+    "path": "g",
+    "label": {
+     "en": "Group labels",
+     "ja": "群のラベル"
+    }
+   },
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    }
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    }
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Weights",
+     "ja": "重み"
+    },
+    "applies": "overload == \"formula\"",
+    "testValue": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "overload == \"formula\"",
+    "testValue": {
+     "A": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    "applies": "overload == \"formula\"",
+    "testValue": {
+     "A": [
+      "c",
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing values",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "overload == \"formula\"",
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Leaves out rows with missing values",
+      "ja": "欠測のある行を除きます"
+     },
+     {
+      "value": "fail",
+      "en": "Throws on missing values",
+      "ja": "欠測があるとエラーにします"
+     },
+     {
+      "value": "exclude",
+      "en": "Omits rows, pads outputs with NaN",
+      "ja": "行を除き、出力のその行を NaN で詰めます"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "With an array of samples the levels of the group factor are the sorted group labels, or the positions of the samples from 1 when labels are not given.",
+   "Missing values are left out, and a sample left empty has no level.",
+   "The formula fit is the same as lm with a formula; aovSummary gives the table of R's summary(aov(...)).",
+   "A formula with one Error() term gives an AovStrataFit with one table per error stratum.",
+   "The default contrast is \"contr.treatment\", and a boolean variable takes a contrast too."
+  ],
+  "errors": [
+   {
+    "when": "The formula has more than one Error() term",
+    "message": "there are 2 Error terms: only 1 is allowed",
+    "kind": "Error",
+    "call": [
+     "y ~ W + Error(a) + Error(b)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "W": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "a": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "b": [
+       "c",
+       "c",
+       "d",
+       "d"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "The group factor has fewer than 2 levels (fewer than 2 non-empty samples)",
+    "message": "contrasts can be applied only to factors with 2 or more levels",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "when": "Weights are given for a multistratum (Error strata) fit",
+    "message": "weights are not supported in a multistratum aov() fit",
+    "kind": "Error",
+    "call": [
+     "y ~ W + Error(id)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "W": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "id": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     },
+     {
+      "weights": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "The formula has no response variable",
+    "message": "the formula has no response",
+    "kind": "TypeError",
+    "call": [
+     "~ x",
+     {
+      "x": [
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "when": "The response contains a non-finite value",
+    "message": "NA/NaN/Inf in 'y'",
+    "kind": "RangeError",
+    "call": [
+     "y ~ g",
+     {
+      "y": [
+       1,
+       {
+        "$num": "NaN"
+       },
+       3
+      ],
+      "g": [
+       "a",
+       "a",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "A variable of the model has a missing value and naAction is \"fail\"",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ g",
+     {
+      "y": [
+       1,
+       null,
+       3
+      ],
+      "g": [
+       "a",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

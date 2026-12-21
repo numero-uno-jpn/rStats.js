@@ -1,0 +1,96 @@
+== x1 = 0 + x 
+  polr     x1=1.40294 gb=0.686278 gc=-0.733522 dev=95.33038176 | warn:  | msg: 
+  clm      x1=1.40295 gb=0.686295 gc=-0.733522 dev=95.33038176 | warn:  | msg: 
+  multinom (Intercept)=-0.22194 x1=1.09415 gb=12.8547 gc=-0.0527466 dev=86.47621832 | warn:  | msg: 
+== x1 = 10000 + x 
+  polr     x1=1.68445 gb=0.693256 gc=-0.919643 dev=95.74519775 | warn:  | msg: 
+  clm      x1=1.40295 gb=0.686295 gc=-0.733522 dev=95.33038176 | warn: (1) Hessian is numerically singular: parameters are not uniquely determined 
+In addition: Absolute and relative convergence criteria were met | msg: 
+  multinom (Intercept)=0.0690105 x1=-9.85752e-05 gb=16.512 gc=0.917046 dev=100.2908675 | warn:  | msg: 
+== x1 = 1e+06 + x 
+  polr     x1=1.68443 gb=0.693186 gc=-0.919696 dev=95.7451384 | warn:  | msg: 
+  clm      x1=0.0999843 gb=0.833869 gc=0.22277 dev=106.5430867 | warn: (-1) Model failed to converge with max|grad| = 0.000100915 (tol = 1e-06) 
+In addition: step factor reduced below minimum | msg: 
+  multinom (Intercept)=0.000569252 x1=-9.17033e-07 gb=14.7997 gc=0.916557 dev=100.2908517 | warn:  | msg: 
+== x1 = 1e+07 + x 
+  polr     x1=1.68443 gb=0.693189 gc=-0.919696 dev=95.74513786 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=5.64072e-05 x1=-9.16521e-08 gb=14.6314 gc=0.916533 dev=100.2908515 | warn:  | msg: 
+== x1 = 1e+08 + x 
+  polr     x1=1.68443 gb=0.693174 gc=-0.919703 dev=95.7451378 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=5.70755e-06 x1=-9.16354e-09 gb=14.4593 gc=0.916409 dev=100.2908538 | warn:  | msg: 
+== x1 = 1e+09 + x 
+  polr     x1=1.68443 gb=0.693181 gc=-0.919701 dev=95.74513722 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=4.17437e-07 x1=-9.15536e-10 gb=12.8877 gc=0.91511 dev=100.2909151 | warn:  | msg: 
+== x1 = 1e+10 + x 
+  polr     x1=1.68443 gb=0.693194 gc=-0.919738 dev=95.74512977 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=2.32064e-14 x1=2.87362e-11 gb=0.000248052 gc=-5.16712e-05 dev=109.8964146 | warn:  | msg: 
+== x1 = 1e+12 + x 
+  polr     gb=0.855361 gc=0.300298 dev=108.4159701 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=2.65045e-12 x1=-3.90617e-13 gb=2.37562 gc=-0.28987 dev=106.6626906 | warn:  | msg: 
+== x1 = 1e+14 + x 
+  polr     gb=0.855361 gc=0.300298 dev=108.4159701 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=8.79609e-30 x1=8.79609e-16 gb=1.31941e-29 gc=1.09951e-30 dev=110.9035489 | warn:  | msg: 
+== x1 = 1 + 0.0001 x 
+  polr     x1=16844.4 gb=0.693199 gc=-0.919687 dev=95.74516775 | warn:  | msg: 
+  clm      x1=14029.5 gb=0.686295 gc=-0.733522 dev=95.33038176 | warn: (1) Hessian is numerically singular: parameters are not uniquely determined 
+In addition: Absolute and relative convergence criteria were met | msg: 
+  multinom (Intercept)=-0.426929 x1=-0.489176 gb=15.4374 gc=0.916051 dev=100.2908687 | warn:  | msg: 
+== x1 = 1 + 1e-06 x 
+  polr     x1=1.68443e+06 gb=0.693176 gc=-0.919704 dev=95.7451381 | warn:  | msg: 
+  clm      x1=99984.3 gb=0.833869 gc=0.22277 dev=106.5430867 | warn:  | msg: 
+  multinom (Intercept)=-0.457743 x1=-0.458314 gb=14.7552 gc=0.915914 dev=100.2908511 | warn:  | msg: 
+== x1 = 1 + 1e-07 x 
+  polr     x1=1.68443e+07 gb=0.693176 gc=-0.919704 dev=95.74513782 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=-0.458 x1=-0.458057 gb=14.7552 gc=0.915913 dev=100.29085 | warn:  | msg: 
+== x1 = 1 + 1e-08 x 
+  polr     x1=1.68443e+08 gb=0.693176 gc=-0.919704 dev=95.74513769 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=-0.458026 x1=-0.458032 gb=14.7552 gc=0.915913 dev=100.2908498 | warn:  | msg: 
+== x1 = 1 + 1e-10 x 
+  polr     x1=1.68443e+10 gb=0.693175 gc=-0.919706 dev=95.74513666 | warn:  | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=-0.458029 x1=-0.458029 gb=14.7552 gc=0.915913 dev=100.2908498 | warn:  | msg: 
+== x1 constant 3 
+  polr     gb=0.855361 gc=0.300298 dev=108.4159701 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=-0.0916439 x1=-0.274932 gb=14.8349 gc=0.91653 dev=100.2908489 | warn:  | msg: 
+== x1 constant 1e8 + 0.5 
+  polr     gb=0.855361 gc=0.300298 dev=108.4159701 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=1.19255e-15 x1=-2.44956e-10 gb=1.04326 gc=-0.0228155 dev=105.7669421 | warn:  | msg: 
+== x3 = 2 x1 + 0 z 
+  polr     x1=1.40294 gb=0.686278 gc=-0.733522 dev=95.33038176 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=1.40295 gb=0.686295 gc=-0.733522 x3=NA dev=95.33038176 | warn:  | msg: 
+  multinom (Intercept)=-0.222621 x1=0.218819 gb=15.2932 gc=-0.0517122 x3=0.437637 dev=86.47614056 | warn:  | msg: 
+== x3 = 2 x1 + 1e-06 z 
+  polr     x1=103393 gb=0.697778 gc=-0.730856 x3=-51695.7 dev=95.42385885 | warn:  | msg: 
+  clm      x1=-127652 gb=0.67269 gc=-0.73739 x3=63826.8 dev=95.28946487 | warn: (1) Hessian is numerically singular: parameters are not uniquely determined 
+In addition: Absolute and relative convergence criteria were met | msg: 
+  multinom (Intercept)=-0.222621 x1=0.218616 gb=15.2932 gc=-0.0517123 x3=0.437739 dev=86.47614006 | warn:  | msg: 
+== x3 = 2 x1 + 1e-08 z 
+  polr     x1=1.03391e+07 gb=0.697778 gc=-0.730857 x3=-5.16955e+06 dev=95.42385857 | warn:  | msg: 
+  clm      x1=1.40295 gb=0.686295 gc=-0.733522 x3=NA dev=95.33038176 | warn:  | msg: 
+  multinom (Intercept)=-0.222621 x1=0.218817 gb=15.2932 gc=-0.0517122 x3=0.437638 dev=86.47614056 | warn:  | msg: 
+== x3 = 2 x1 + 1e-10 z 
+  polr     x1=1.03392e+09 gb=0.697888 gc=-0.730713 x3=-5.16962e+08 dev=95.42385976 | warn:  | msg: 
+  clm      x1=1.40295 gb=0.686295 gc=-0.733522 x3=NA dev=95.33038176 | warn:  | msg: 
+  multinom (Intercept)=-0.222621 x1=0.218819 gb=15.2932 gc=-0.0517122 x3=0.437637 dev=86.47614056 | warn:  | msg: 
+== x1 = 1e8 + x, x3 = 2 x1 + 0 z 
+  polr     x1=1.68443 gb=0.693174 gc=-0.919703 dev=95.7451378 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 x3=NA dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=2.93675e-08 x1=4.40935e-10 gb=2.15939 gc=-0.0490568 x3=-2.01004e-09 dev=104.6753764 | warn:  | msg: 
+== x1 = 1e8 + x, x3 = 2 x1 + 1e-08 z 
+  polr     x1=1.68443 gb=0.693174 gc=-0.919703 dev=95.7451378 | warn: design appears to be rank-deficient, so dropping some coefs | msg: 
+  clm      x1=NA gb=0.855362 gc=0.300299 x3=NA dev=108.4159701 | warn:  | msg: 
+  multinom (Intercept)=5.75492e-18 x1=5.75492e-10 gb=4.73948e-16 gc=-9.62213e-17 x3=1.15098e-09 dev=109.8977939 | warn:  | msg: 
+== x1 = 1e8 + x, no g 
+  polr     x1=1.34986 dev=99.2188301 | warn:  | msg: 
+  clm      x1=NA dev=109.8977937 | warn:  | msg: 
+  multinom (Intercept)=1.97578e-09 x1=2.88246e-09 dev=109.8978003 | warn:  | msg: 

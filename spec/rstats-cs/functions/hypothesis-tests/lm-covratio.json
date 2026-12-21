@@ -1,0 +1,163 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.lm-covratio",
+    "name": "lmCovratio",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmResult",
+            "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmResult): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The ratio of the determinants of the coefficients' covariance matrices without and with each row (COVRATIO), one per\nrow of non-zero weight. Equivalent to R's `covratio()`. For an `lm` fit; NaN for a row of leverage 1 and with one\nresidual degree of freedom.",
+    "details": [
+      "The result has one value per row with non-zero weight, in row order.",
+      "The value for a row is NaN when its leverage is 1 and the residual degrees of freedom are 1.",
+      "The fit must be the result of lm, so the argument is an LmResult rather than raw data."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted lm model",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "lm の当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lmCovratio",
+      "source": "src/models/influenceMeasures.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nlmCovratio(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/core129influence.test.ts",
+      "test/degenerate134-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/naaction143review.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/core129.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/core129influence.test.ts",
+        "fixture": "test/fixtures/core129.json#core129-influence"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

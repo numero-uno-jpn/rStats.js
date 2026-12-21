@@ -1,0 +1,161 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "res": {
+    "cancor": {
+      "ok": true,
+      "warnings": []
+    },
+    "cancor_collinear": {
+      "ok": true,
+      "warnings": []
+    },
+    "cancor_small": {
+      "ok": true,
+      "warnings": []
+    },
+    "cancor_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp_cor": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp_const_cor": {
+      "error": "cannot use 'cor = TRUE' with a constant variable",
+      "warnings": []
+    },
+    "princomp_collinear": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp_summary": {
+      "ok": true,
+      "warnings": []
+    },
+    "princomp_fewrows": {
+      "error": "'princomp' can only be used with more units than variables",
+      "warnings": []
+    },
+    "sammon": {
+      "ok": true,
+      "warnings": []
+    },
+    "sammon_dup": {
+      "error": "zero or negative distance between objects 1 and 11",
+      "warnings": []
+    },
+    "sammon_k1": {
+      "ok": true,
+      "warnings": []
+    },
+    "sammon_maxit": {
+      "ok": true,
+      "warnings": []
+    },
+    "isoMDS": {
+      "ok": true,
+      "warnings": []
+    },
+    "isoMDS_dup": {
+      "error": "zero or negative distance between objects 1 and 11",
+      "warnings": []
+    },
+    "isoMDS_maxit": {
+      "ok": true,
+      "warnings": []
+    },
+    "isoMDS_k1": {
+      "ok": true,
+      "warnings": []
+    },
+    "ca": {
+      "ok": true,
+      "warnings": []
+    },
+    "ca_summary": {
+      "error": "arguments imply differing number of rows: 0, 4",
+      "warnings": []
+    },
+    "ca_sparse": {
+      "ok": true,
+      "warnings": []
+    },
+    "ca_rank1": {
+      "ok": true,
+      "warnings": []
+    },
+    "mjca_adjusted": {
+      "ok": true,
+      "warnings": []
+    },
+    "mjca_indicator": {
+      "ok": true,
+      "warnings": []
+    },
+    "mjca_Burt": {
+      "ok": true,
+      "warnings": []
+    },
+    "mjca_JCA": {
+      "ok": true,
+      "warnings": []
+    },
+    "manova_Pillai": {
+      "ok": true,
+      "warnings": []
+    },
+    "manova_Wilks": {
+      "ok": true,
+      "warnings": []
+    },
+    "manova_Hotelling-Lawley": {
+      "ok": true,
+      "warnings": []
+    },
+    "manova_Roy": {
+      "ok": true,
+      "warnings": []
+    },
+    "manova_small": {
+      "ok": true,
+      "warnings": []
+    },
+    "multinom_sep": {
+      "ok": true,
+      "warnings": []
+    },
+    "multinom_sep_fit": {
+      "ok": true,
+      "warnings": []
+    },
+    "multinom_ok": {
+      "ok": true,
+      "warnings": []
+    },
+    "multinom_anova": {
+      "ok": true,
+      "warnings": []
+    },
+    "betareg_summary": {
+      "ok": true,
+      "warnings": []
+    },
+    "tobit_summary": {
+      "ok": true,
+      "warnings": []
+    },
+    "tobit_allcens": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

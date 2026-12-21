@@ -1,0 +1,16 @@
+plain : 0.362492 0.168617 0.267084 
+constant y :  7.99757e-01  2.09779e-17 -5.31832e-17 
+x1 1e300 : TIMEOUT (the child is left running) 
+constant y, x1 1e300 : TIMEOUT (the child is left running) 
+constant y, x1 1e300, weight 0 : TIMEOUT (the child is left running) 
+constant y, x1 1e300, weight 0, value 0.5 : TIMEOUT (the child is left running) 
+constant y, x1 1e300 geeglm : TIMEOUT (the child is left running) 
+x1 1e300 geeglm : TIMEOUT (the child is left running) 
+x1 1e300 gaussian geeglm : NaN NaN NaN 
+constant y gaussian geeglm : NaN NaN NaN 
+x1 1e-300 Gamma geeglm :  4.60017e-01 8.30695e+298  2.39249e-01 
+x1 1e300 poisson geeglm : TIMEOUT (the child is left running) 
+x1 1e-300 poisson geeglm :  -1.27487e+00  2.17517e+300   9.88001e-01 
+x1 1e300 binomial geeglm : TIMEOUT (the child is left running) 
+x1 1e-300 binomial geeglm :   1.59133e+01 -1.40388e+301  -5.94244e+00 
+x1 1e-300 gaussian geeglm :   5.14120e+00 -2.69543e+300  -7.79086e-01 

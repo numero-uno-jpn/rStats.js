@@ -1,0 +1,103 @@
+# edgeall: functions that gave a NaN or a wrong number without an error near the ends of the range (data scaled by up to 2^±600 so that their largest is near 2^1000 or their smallest near 2^-1000), from the audit of invariance (test/helpers/metamorphic.ts), 2026-12-10. Not fixed (the user's decision: the practical findings first); some are the audit's own false alarms (options in absolute units: nls self-start, glmnet's lambda, TOST bounds). Columns: experiment, function, findings, first example (exponent, field, rule, values).
+causal-fns bal.tab                               1 -600 diffUn[1] (s^0): base 0.503500580784119, got 0.5625961263100616, expected 0.503500580784119
+descriptive-qcc ewma                             1 -600 violations[0] (s^0): base 1, got undefined, missing
+descriptive-qcc mqcc                             2 -600 beyond[0] (s^0): base 1, got undefined, missing
+emmeans-krprep vcovAdj                          15 +600 ddf[0] (s^0): base 20.00778328969167, got NaN, expected 20.00778328969167
+emmeans-new summary.emmGrid                      3 +600 estimate[0] (s^0): base 0.25071492950275226, got NaN, expected 0.25071492950275226
+emmeans-new confint.emmGrid                      3 -600 rate[1] (s^1): base 64.00000000000003, got 1.3887943864964252e-12, expected 1.5423487136658465e-179
+emmeans-new test.emmGrid                         5 +600 SE[0] (s^0): base 0.19073618747717105, got NaN, expected 0.19073618747717105
+emmeans-new emmeans.new                          4 -600 emm.rate[0] (log 1.000): base 1.0986122886681104, got -27.302585092994025, expected -414.78969604729906
+emmeans-new emtrends.new                         1 -600 emm.x.trend[1] (s^-1): base -1199.7623486707162, got -1.7161994150326524e+157, expected -4.97843254476636
+emmeans-new ref_grid.new                        19 -600 rate[0] (s^1): base 2.333333333333329, got 1.388794386496519e-12, expected 5.623146351906719e-181
+emmeans-new joint_tests.new                     11 -600 df2[0] (s^0): base 4.434423347157898, got NaN, expected 4.434423347157898
+emmeans-new regrid.new                           2 +600 SE[0] (s^1): base 15.832667033563915, got NaN, expected 6.569789835268231e+181
+emmeans-new plot.emmGrid                         2 -600 the.emmean[0] (log 1.000): base 0.5082875648927071, got -27.302585092994086, expected -415.3800207772163
+mixed-coxme coxme                               13 -600 variance[0] (s^0): base 329.95010683189696, got 7.139471599322181, expected 329.95010683189696
+mixed-coxme predict.coxme                       16 -600 fit[0] (s^0): base 23056908.17452518, got 11180647.623936249, expected 23056908.17452518
+mixed-coxme anova.coxme                         17 -600 loglik[0] (s^0): base -6.068425588244111, got -8.014335737299424, expected -6.068425588244111
+mixed-new confint.lmer                          12 +600 lower[0] (s^1): base 0.17336507330881074, got NaN, expected 7.193810707951048e+179
+mixed-new simulate.lmer                          1 +600 crit (log 76.00): base -1095.059136649312, got 30514.977702870645, expected 30512.45229688418
+mixed-post summary.glmerMod                      2 +600 correlation[1] (s^0): base -0.8249732573982069, got NaN, expected -0.8249732573982069
+mixed-post anova.glmerMod                        2 +600 sumSq[0] (s^0): base 29.21164775347318, got NaN, expected 29.21164775347318
+mixed-post contest.lmerModLmerTest               1 -600 DenDF[0] (s^0): base 1.0885036866755824, got NaN, expected 1.0885036866755824
+multivariate-basic princomp                      1 +600 loadings[4] (s^0): base 1, got 0.5236338174517163, expected 1
+multivariate-basic predict.princomp              7 +600 loadings[4] (s^0): base 1, got 0.745329103800566, expected 1
+multivariate-basic summary.princomp              1 -600 proportion[0] (s^0): base 0.9996018981441499, got NaN, expected 0.9996018981441499
+multivariate-basic cancor                        1 -600 yrow (s^0): base 2, got 1, expected 2
+multivariate-clusteredge naiveBayes              2 +600 t_v01[2] (s^1): base 1.9148542155126762e+300, got NaN, expected Infinity (overflow)
+multivariate-cmdscale cmdscale                  12 +600 points[1] (s^1): base 2.5355136818397506e-12, got 1.121744296169659e+168, expected 1.0521153497904814e+16
+multivariate-mds sammon                          6 +600 stress (s^0): base 9.185414090762554e-28, got 9.189902501171033e-28, expected 9.185414090762554e-28
+multivariate-mds isoMDS                          6 +600 stress (s^0): base 0.0026438033471857295, got NaN, expected 0.0026438033471857295
+numerics-deriv hessian                           1 +600 value[1] (s^0): base 1, got 0, expected 1
+numerics-deriv jacobian                          1 +600 value[0] (s^0): base 1, got 2.453761824311056e+80, expected 1
+numerics-interp spline                           1 -600 y[6] (s^1): base -0.378, got NaN, expected -9.109497090088902e-182
+numerics-nlm nlm                                 3 -600 minimum (s^1): base 1.8286704821956806e-33, got 0, expected 4.406949321770641e-214
+regression-aovtools alias                        6 +600 complete.values[1] (s^-1): base -1.594896331738438, got 0, expected -3.843572352636181e-181
+regression-aovtools se.contrast                  7 -600 value (s^1): base 6.860853665941357e+263, got 7.886575399741412e+82, expected 1.6534107541116023e+83
+regression-gee summary.geeglm                    7 -600 values[0] (log 1.000): base 18.420680768009607, got -227.3025850929941, expected -397.4676275679574
+regression-gee vcov.geeglm                       3 -600 values[0] (s^0): base 0.7543717235545802, got 0.12500177736306228, expected 0.7543717235545802
+regression-gee predict.geeglm                    2 -600 value[1] (log 1.000): base 0.7316070901132683, got -227.302585092994, expected -415.15670124585324
+regression-glmnet cv.glmnet                     10 +600 cvm[0] (s^2): base 8.161415455419975, got NaN, expected Infinity (overflow)
+regression-glmnet predict.glmnet                 1 -600 value[13] (s^1): base 0.0020837970077991486, got 5.021774826286024e-184, expected 5.021783803937118e-184
+regression-glmnet glmnet                         3 +600 df[1] (s^0): base 1, got 0, expected 1
+regression-nls SSlogis                           1 -600 value[0] (s^0): base 10, got 0.15267153880374443, expected 10
+regression-nls SSasymp                           2 -600 value[0] (s^0): base 10, got 1, expected 10
+regression-nls SSasympOff                        1 -600 value[0] (s^0): base 10, got -2.0194336847031447, expected 10
+regression-nls SSasympOrig                       1 -600 value[0] (s^0): base 10, got 0, expected 10
+regression-nls SSgompertz                        1 -600 value[0] (s^0): base 10, got 1.353352832366127, expected 10
+regression-nls SSweibull                         1 -600 value[0] (s^0): base 10, got 1, expected 10
+regression-ordinal scale_test                    1 +600 values[10] (s^0): base 2, got NaN, expected 2
+regression-ordinal confint.polr                 40 +600 values[0] (s^-1): base 642969.5437846812, got NaN, expected 1.549505076222842e-175
+regression-ordinal summary.polr                 34 +600 values[1] (s^-1): base 8265.05204462034, got 0, expected 1.991811310843977e-177
+regression-ordinal vcov.polr                    17 +600 values[3] (s^-1): base -1.211927286455591, got -3.936676080497379e-180, expected -2.920647642689562e-181
+regression-robust rlm                            1 -600 coefficients[0] (s^1): base 0.000004880905151370479, got 0, expected 1.1762590283970718e-186
+regression-robust summary.rlm                    4 +600 values[2] (s^0): base 0.5861564001755021, got 0, expected 0.5861564001755021
+regression-robust vcov.rlm                       3 -600 values[1] (s^1): base -1.5524755563021537e-7, got 0, expected -3.741341683219211e-188
+regression-tobit tobit                           6 +600 var[6] (s^0): base 0.0865856749494015, got 0, expected 0.0865856749494015
+regression-tobit summary.tobit                   5 -600 table[18] (log 5.100): base 16.78282389301484, got -4.427424253526243, expected -2104.2419907610933
+smoothing-models loess                           8 +600 fitted[0] (s^1): base 2.0449699723909995e-305, got 0, expected 8.485634738330587e-125
+smoothing-models predict.loess                  32 +600 fit[1] (s^1): base 99999999.97914673, got 0, expected 4.1495155680156834e+188
+smoothing-models anova.loess                    16 -600 enp[0] (s^0): base 1, got 1.9999999999999996, expected 1
+smoothing-ppr ppr                                1 +600 alpha[0] (s^0): base 0.7106031580702507, got 1, expected 0.7106031580702507
+smoothing-ppr predict.ppr                       34 -600 pred[0] (s^1): base 0.013138546123288686, got 1.7206827836834595e-181, expected 3.166284330108389e-183
+smoothing-splines interpSpline                   2 -600 coefficients[0] (s^1): base 455.281419361356, got NaN, expected 1.0971917367311686e-178
+smoothing-splines polySpline                     1 -600 coefficients[2] (s^-2): base 1.1368683772161603e-13, got NaN, expected Infinity (overflow)
+smoothing-splines predict.spline                 1 -600 y[3] (s^-2): base 12866573116806.523, got NaN, expected Infinity (overflow)
+smoothing-splines backSpline                     1 +600 coefficients[41] (s^0): base -0.8212270039138787, got 0, expected -0.8212270039138787
+tests-Banova Anova                               7 +600 table[0] (s^2): base 34059.67733893144, got NaN, expected Infinity (overflow)
+tests-Bes eta_squared                            2 +600 table[0] (s^0): base 0.047854231516747135, got NaN, expected 0.047854231516747135
+tests-Bes omega_squared                          4 +600 table[0] (s^0): base 0.032817074943354535, got NaN, expected 0.032817074943354535
+tests-Bes epsilon_squared                        6 +600 table[0] (s^0): base 0.020484362009267905, got NaN, expected 0.020484362009267905
+tests-Binf lm.influence                         16 -600 sigma[0] (s^1): base 2.8002737694299394e-37, got NaN, expected 6.748435384675744e-218
+tests-Binf influence.measures                   18 -600 infmat[0] (s^0): base 0.06828815707482262, got NaN, expected 0.06828815707482262
+tests-Binf glm.influence                         4 -600 hat[0] (s^0): base 0.2500000000000001, got 0, expected 0.2500000000000001
+tests-Binf glm.dfbeta                            4 -600 value[0] (s^-1): base -0.005844443579893064, got undefined, missing
+tests-Binf glm.dfbetas                           4 -600 value[0] (s^0): base -1.2176432503959946, got undefined, missing
+tests-Binf glm.influence.measures                7 -600 infmat[5] (s^1): base 0.15755208346764613, got 1.4466608192670527e-13, expected 3.796878957370281e-182
+tests-Bsel extractAIC                            2 -600 value[1] (log 20.00): base 12122.374656212962, got 3795.2131467595273, expected 3804.608489493732
+tests-Bsel drop1                                20 +600 aic[0] (log 120.0): base -6670.676189761611, got 43072.20109413201, expected 43235.920810554424
+tests-Bsel add1                                 13 +600 aic[0] (log 80.00): base -4446.98121962556, got 28841.548446766334, expected 28824.083447251905
+tests-Bsel step                                  6 -600 residDeviance[0] (s^1): base 0.9905554062692922, got 2.2220710183942332e-11, expected 2.3871591510534252e
+tests-Bsel stepAIC                               2 +600 deviance[1] (s^2): base 0.003757163518356421, got NaN, expected Infinity (overflow)
+tests-Bsw coeftest                               5 -600 estimate[0] (log 1.000): base 0.29550666342546555, got -27.302585092994093, expected -415.59280167323897
+tests-Btt t_TOST                                 1 -600 upper[3] (s^0): base 1, got 0, expected 1
+tests-Cmvpost predict.rma.mv                     5 -600 pred[0] (s^1): base 1.0000000000000001e+158, got -3.048582568667961e+141, expected 2.4099198651028843e-23
+tests-Cmvpost confint.rma.mv                     1 -600 random[1] (s^0): base -1, got 1, expected -1
+tests-metamv rma.mv                              4 -600 zval[1] (s^0): base 1.670251668628355e-16, got NaN, expected 1.670251668628355e-16
+tests-toster wilcox_TOST                         5 -600 upper[0] (s^0): base 6, got 0, expected 6
+timeseries-arima arima                           1 -600 coef[0] (s^0): base 0.5042330099874084, got 0.1, expected 0.5042330099874084
+timeseries-arima predict.Arima                   2 +600 se[0] (s^0): base 1.414213562373095, got 0, expected 1.414213562373095
+timeseries-arima arima0                          2 -600 residuals[0] (s^1): base -9.416479501643172e+290, got -1.7123510539128147e+107, expected -2.2692961010343
+timeseries-arima tsdiag                          4 +600 std[0] (s^0): base -0.8080812378820728, got 0, expected -0.8080812378820728
+timeseries-decomp findfrequency                  1 -600 value (s^0): base 1, got 14, expected 1
+timeseries-expsmooth ets                         1 -600 sigma2 (s^1): base 103.662681653989, got 0, expected 2.498187557877844e-179
+timeseries-fcarima auto.arima                    3 -600 sigma2 (s^1): base 0.0003141238216839276, got 4, expected 7.570132379781332e-185
+timeseries-fcarima Arima                         1 -600 fitted[0] (s^1): base 100000000.00001764, got 6.140171821955203e-8, expected 2.4099198651033093e-173
+timeseries-fcarima forecast.Arima                1 -600 mean[0] (s^1): base 100000026.46367598, got 0, expected 2.4099205028562685e-173
+timeseries-fcstl stlm                            1 -600 fitted[0] (s^1): base 100000000.00002226, got 0, expected 2.4099198651034206e-173
+timeseries-fcstl forecast.stlm                   2 -600 lower[0] (s^1): base 100000114.55393088, got 2.4099274223092215e-173, expected 2.4099226257608206e-173
+timeseries-fcutil BoxCox                         3 -600 value[0] (s^2): base 5000001624400132, got -0.5, expected 0 (underflow)
+timeseries-filter convolve                       4 +600 value[0] (s^2): base 35400000, got NaN, expected Infinity (overflow)
+timeseries-kalman KalmanLike                     1 -600 mod_a[0] (s^1): base 99999999.81887001, got 3.623050850846908e-8, expected 2.4099198607377965e-173
+timeseries-kalman KalmanRun                      8 +600 values[1] (s^2): base 3418802051283461.5, got NaN, expected Infinity (overflow)
+timeseries-kalman KalmanSmooth                   3 -600 smooth[29] (s^1): base 99999686.36916797, got 0.00006874225903184006, expected 2.40991230685116e-173

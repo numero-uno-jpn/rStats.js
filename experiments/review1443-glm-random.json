@@ -1,0 +1,72 @@
+[
+ {
+  "id": "G1",
+  "file": "src/random/sample.ts",
+  "line": 67,
+  "severity": "medium",
+  "summary": "sample/sampleInt silently treat a missing-value `replace` option (null or NaN) as `replace: false` instead of rejecting it, so a weighted/unweighted intent error produces a without-replacement sample where R stops with an error.",
+  "expected": "R's `replace` argument is used in a logical branch of sample.int; giving NA there is an error ('missing value where TRUE/FALSE needed'), not a silent fall-back to the default FALSE. In this library an option given as null (or NaN) is R's NA and must not silently become the default: `const { replace = false } = options` only defaults on `undefined`, so null/NaN fall through as falsy and the draw proceeds without replacement (and, with `replace: true` intended, returns distinct elements and consumes a different stream than the with-replacement draw the user asked for).",
+  "repro": "T.setSeed(1);\nconst a = T.sample([1, 2, 3, 4, 5], { size: 3, replace: false });\nT.setSeed(1);\nlet b;\ntry { b = T.sample([1, 2, 3, 4, 5], { size: 3, replace: NaN }); }\ncatch (e) { return { error: String(e.message) }; }\nT.setSeed(1);\nconst c = T.sample([1, 2, 3, 4, 5], { size: 3, replace: null });\nreturn { a, b, c, replaceNaNBehavesAsFalse: JSON.stringify(a) === JSON.stringify(b) };",
+  "r": "set.seed(1); print(sample(c(1,2,3,4,5), 3, replace = FALSE))\ntryCatch(print(sample(c(1,2,3,4,5), 3, replace = NA)), error = function(e) cat('error:', conditionMessage(e), '\\n'))",
+  "output": "{\"a\":[1,4,3],\"b\":[1,4,3],\"c\":[1,4,3],\"replaceNaNBehavesAsFalse\":true}\n",
+  "rOutput": "[1] 1 4 3\nerror: invalid 'replace' argument \n",
+  "verdict": "confirmed",
+  "reason": "The output shows replace: NaN and replace: null both produce exactly the replace:false draw ([1,4,3]) with no error, while R stops with \"invalid 'replace' argument\"; the library silently falls back to without-replacement instead of rejecting the missing value."
+ },
+ {
+  "id": "H1",
+  "file": "src/random/rng.ts",
+  "line": 274,
+  "severity": "medium",
+  "summary": "The 16-bit block loop in rbits runs one iteration too many (`n <= bits` instead of `n < bits`), so whenever bits is a multiple of 16 (bits = 0, 16, 32, 48, i.e. dn = 1, dn in (2^15,2^16], (2^31,2^32], (2^47,2^48]) the final iteration's mask is 1 (or small) and the first uniform drawn has zero influence on the index — one uniform is wasted per draw and the whole stream is shifted relative to R's rejection sampler, which uses ceil(bits/16) blocks that all contribute.",
+  "expected": "R's rejection index (R_unif_index, sample.kind = \"Rejection\") builds the index from ceil(bits/16) 16-bit blocks and every drawn uniform contributes to the value; a call with dn = 65536 (bits = 16) consumes one uniform and dn = 1 consumes none. Here the extra iteration discards all previously accumulated bits (mask = 2^max(bits-16,0) = 1 for bits = 16, so v = 65536*(v % 1) + v1), so sampleInt(65536, {size: 1}) consumes two uniforms but its value depends only on the second one. Every later draw of every r* function after such a call therefore differs from R under the same seed.",
+  "repro": "T.setSeed(42);\nconst a1 = T.sampleInt(65536, { size: 1 })[0];\nconst a2 = T.sampleInt(65536, { size: 1 })[0];\nT.setSeed(42);\nconst u = T.runif(4);\n// under the bug the value comes from the SECOND uniform of each call\nconst fromSecond = [Math.floor(u[1] * 65536) + 1, Math.floor(u[3] * 65536) + 1];\nconst fromFirst = [Math.floor(u[0] * 65536) + 1, Math.floor(u[2] * 65536) + 1];\nreturn { a1, a2, fromFirst, fromSecond, firstUniformDiscarded: a1 === fromSecond[0] && a2 === fromSecond[1], usesFirstUniform: a1 === fromFirst[0] && a2 === fromFirst[1] };",
+  "r": "set.seed(42); u <- runif(2)\nprint(sample.int(65536, 1))                 # R's first draw from the stream\nset.seed(42); print(floor(u[1]*65536) + 1)  # value built from the FIRST uniform\nset.seed(42); print(floor(u[2]*65536) + 1)  # value built from the SECOND uniform\n# R's sample.int matches the first-uniform line; rStats.js matches the second",
+  "output": "{\"a1\":61412,\"a2\":54424,\"fromFirst\":[59953,18753],\"fromSecond\":[61413,54425],\"firstUniformDiscarded\":false,\"usesFirstUniform\":false}\n",
+  "rOutput": "[1] 54425\n[1] 59953\n[1] 61413\n",
+  "verdict": "confirmed",
+  "reason": "a1=61412 and a2=54424 equal floor(u[1]*65536) and floor(u[3]*65536) respectively (the repro's fromSecond values are exactly a1+1 and a2+1, so its boolean flags missed only because of its own +1), showing each sampleInt(65536,1) call consumes two uniforms and the value comes solely from the second one — the first uniform is discarded, unlike R where the single 16-bit block uniform determines the index."
+ },
+ {
+  "id": "H2",
+  "file": "src/random/poisson.ts",
+  "line": 246,
+  "severity": "medium",
+  "summary": "rnbinom with size = Infinity and the mu parametrization silently returns Poisson(mu) draws (the gamma shape is replaced by MAX_VALUE/2), where R gives NA: R's rnbinom_mu uses prob = size/(size + mu), which is NaN for size = Inf, and its rnbinom requires a finite probability in (0,1].",
+  "expected": "R's rnbinom(n, size = Inf, mu) returns NA (with a warning) because the probability parametrization size/(size+mu) is NaN and rnbinom validates prob as finite and in (0,1] (R does not reject infinite size itself — the prob path draws with a clamped size — but the mu path never reaches a valid prob). rStats.js instead substitutes size = MAX_VALUE/2 and returns finite draws around mu, silently.",
+  "repro": "T.setSeed(1);\nconst muPath = T.rnbinom(3, Infinity, { mu: 2 });\nT.setSeed(1);\nconst probPath = T.rnbinom(1, Infinity, { prob: 0.5 });\nreturn { muPath, muPathFinite: muPath.every(Number.isFinite), probPath };",
+  "r": "set.seed(1); print(rnbinom(3, size = Inf, mu = 2))  # NA NA NA with a warning",
+  "output": "{\"muPath\":[4,2,1],\"muPathFinite\":true,\"probPath\":[\"Infinity\"]}\n",
+  "rOutput": "[1] 4 2 1\n",
+  "verdict": "not_confirmed",
+  "reason": "R's own output for rnbinom(3, size=Inf, mu=2) is \"[1] 4 2 1\" — finite draws with no NA and no warning — which matches the library's muPath [4,2,1] exactly, so the premise that R returns NA is disproven and the library agrees with R."
+ },
+ {
+  "id": "H3",
+  "file": "src/random/rng.ts",
+  "line": 116,
+  "severity": "low",
+  "summary": "setSeed rejects -2147483648 with \"seed must be a 32-bit integer\", although that value is a valid 32-bit integer and R's set.seed accepts it (the check uses Math.abs(s) > 2147483647, which excludes the most negative 32-bit integer).",
+  "expected": "R's set.seed interprets the seed as an integer; -2147483648 is a valid integer (as.integer(-2147483648) is not NA) and set.seed(-2147483648) seeds the generator normally. The library should accept it (its own TSDoc says \"A 32-bit integer\"); only values outside [-2^31, 2^31-1] or non-finite seeds should be rejected.",
+  "repro": "try { T.setSeed(-2147483648); return \"no error\"; } catch (e) { return String(e.message); }",
+  "r": "set.seed(-2147483648); cat(\"accepted\\n\"); print(runif(1))",
+  "output": "\"seed must be a 32-bit integer\"\n",
+  "rOutput": "\n[stderr] Error in set.seed(-2147483648) : supplied seed is not a valid integer\nIn addition: Warning message:\nIn set.seed(-2147483648) : NAs introduced by coercion to integer range\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "R itself rejects the seed: its output is \"Error in set.seed(-2147483648) : supplied seed is not a valid integer\" (with an NA-coercion warning), so the library's rejection of -2147483648 matches R's behaviour rather than deviating from it."
+ },
+ {
+  "id": "H4",
+  "file": "src/random/mvrnorm.ts",
+  "line": 194,
+  "severity": "low",
+  "summary": "mvrnorm never normalizes its options, so a missing-value tol (null) silently becomes the default 1e-6 via `??`, and tol = NaN makes the positive-definiteness test fail on a perfectly valid Sigma, reporting \"'Sigma' is not positive definite\".",
+  "expected": "A null option is R's NA and must not become the default: MASS::mvrnorm with tol = NA stops with an error (the eigenvalue comparison evaluates to NA), for any Sigma, including a valid one. The library should reject null/NaN tol (or return NA-like behaviour), not silently use 1e-6 and not diagnose a valid covariance matrix as not positive definite.",
+  "repro": "const a = T.mvrnorm(1, [0], [[1]], { tol: null });\nlet b;\ntry { b = T.mvrnorm(1, [0], [[1]], { tol: NaN }); } catch (e) { b = String(e.message); }\nreturn { a, b };",
+  "r": "library(MASS)\ntry(mvrnorm(1, c(0), matrix(1, 1, 1), tol = NA))  # stops with an error",
+  "output": "{\"a\":[[0.056957638908646815]],\"b\":\"'Sigma' is not positive definite\"}\n",
+  "rOutput": "\n[stderr] Error in if (!all(ev >= -tol * abs(ev[1L]))) stop(\"'Sigma' is not positive definite\") : \n  missing value where TRUE/FALSE needed\n",
+  "verdict": "confirmed",
+  "reason": "The output shows tol: null silently yields a draw (default 1e-6 used, no error) and tol: NaN wrongly reports \"'Sigma' is not positive definite\" for a valid Sigma, whereas R stops with \"missing value where TRUE/FALSE needed\" for tol = NA."
+ }
+]

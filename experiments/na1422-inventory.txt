@@ -1,0 +1,20 @@
+functions 829, na axis 598, na cases 525, KNOWN on NA 167, doc words 275
+no signature: 0 ; unmapped R names: 7 %*% * + - / marginSums proportions
+roles: {"vector":314,"fit":206,"factorVector":21,"weights":39,"newdata":23,"dataFrame":75,"dataInOptions":181,"naRm":18,"matrix":124,"naOption:use":2,"naOption:useNA":1,"formula":48,"groups":29,"offset":12,"naOption:na":1,"naOption:naStrings":5,"naOption:naAction":6}
+ 148  post-fit (a fitted object only)  [na axis 143, KNOWN 17]  causal 2, descriptive 1, emmeans 8, mixed 13, multivariate 6, plot 1, regression 40, smoothing 1, tests 65, timeseries 11  e.g. matchWeights weightSummary ocCurves refGrid pairs
+ 139  elementwise (distributions, special functions)  [na axis 0, KNOWN 20]  distributions 121, special 18  e.g. dnorm pnorm qnorm dgamma pgamma
+ 102  vector, R errors  [na axis 102, KNOWN 32]  causal 1, descriptive 9, emmeans 1, linalg 8, multivariate 1, numerics 8, regression 3, smoothing 11, tests 23, timeseries 37  e.g. match diff cut pretty bwNrd0
+  79  vector, propagates NA  [na axis 79, KNOWN 17]  causal 1, descriptive 18, linalg 3, multivariate 2, numerics 4, regression 11, smoothing 5, tests 26, timeseries 9  e.g. balTab cumsum cumprod cummax cummin
+  57  no data input (parameters only)  [na axis 15, KNOWN 10]  causal 1, linalg 1, multivariate 1, numerics 3, regression 5, smoothing 1, tests 39, timeseries 6  e.g. weightit seq dist integrate optimize
+  55  vector, drops NA  [na axis 54, KNOWN 19]  causal 2, descriptive 10, emmeans 2, linalg 2, multivariate 2, numerics 3, regression 1, smoothing 3, tests 17, timeseries 13  e.g. tableOneSmd trimWeights fivenum rank tabulate
+  54  vector, no na case  [na axis 30, KNOWN 5]  descriptive 3, regression 3, smoothing 1, tests 38, timeseries 9  e.g. propTable marginTable ppoints glmnet glmnetCoef
+  45  model on a data frame (formula), drops rows  [na axis 44, KNOWN 16]  descriptive 8, linalg 2, mixed 4, multivariate 3, plot 1, regression 14, smoothing 2, tests 11  e.g. xtabs completeCases split aggregate merge
+  31  matrix, R errors  [na axis 29, KNOWN 10]  descriptive 2, linalg 11, multivariate 8, regression 2, smoothing 1, tests 4, timeseries 3  e.g. addmargins mqcc chol2inv qr qrSolve
+  25  post-fit with newdata  [na axis 23, KNOWN 2]  causal 3, emmeans 1, mixed 4, multivariate 2, regression 10, tests 5  e.g. mediate simSlopes johnsonNeyman contrast glmerPredict
+  18  naRm option  [na axis 18, KNOWN 1]  descriptive 15, tests 3  e.g. sum prod mean weightedMean variance
+  18  matrix, propagates NA  [na axis 18, KNOWN 5]  descriptive 2, linalg 9, multivariate 1, smoothing 1, tests 4, timeseries 1  e.g. ftable scale crossprod tcrossprod norm
+  17  test with vector and formula forms  [na axis 17, KNOWN 2]  tests 17  e.g. tTest wilcoxTest corTest varTest bartlettTest
+  13  reader (produces missing values)  [na axis 0, KNOWN 0]  io 13  e.g. readSas readDta readXpt readSav readPor
+  12  matrix, drops NA  [na axis 12, KNOWN 6]  linalg 1, mixed 1, multivariate 4, tests 6  e.g. diag lmerContest asDist cmdscale sammon
+  10  matrix, no na case  [na axis 8, KNOWN 1]  linalg 5, regression 2, tests 3  e.g. matMul add subtract multiply divide
+   6  naAction option  [na axis 6, KNOWN 4]  smoothing 1, timeseries 5  e.g. runmed acf pacf ccf specPgram

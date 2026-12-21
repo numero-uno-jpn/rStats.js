@@ -1,0 +1,186 @@
+   Df	polrAnova col of [Model,Resid. df,Resid. Dev,Test,   Df,LR stat.,Pr(Chi)]
+(Intercept)	rlm field=-5.641e-14
+(O-E)^2/E	survdiff col of [N,Observed,Expected,(O-E)^2/E,(O-E)^2/V]
+(O-E)^2/V	survdiff col of [N,Observed,Expected,(O-E)^2/E,(O-E)^2/V]
+0.95LCL	survPlotData col of [records,n.max,n.start,events,rmean,se(rmean),median,0.95LCL,0.95UCL]
+0.95UCL	survPlotData col of [records,n.max,n.start,events,rmean,se(rmean),median,0.95LCL,0.95UCL]
+a	sobelTest field=0.88
+A	Anova col of [y,A,B]
+a:b	replications field=1
+ab	sobelTest field=1.071
+accuracy	coords field=0.7692
+algorithm	nls field=…
+aov	mediate@F field=…
+assign	mediate@F col of [assign,variables]
+Asym	getInitial field=10.03
+b	sobelTest field=1.217
+B	Anova col of [y,A,B]
+bfitj	crr field=0.1579, 0.2337, 0.6099
+C	mediate col of [X,C,M,Y,W]
+cases	rocPlotData field=0.35, 0.8, 0.9
+columns	readTable tableTitle cols=name,type
+conc	nls col of [conc,rate]
+contrast	contrast col of [contrast,estimate,SE]
+control	balTab col of [rows,control,treated]
+convergence	ordinalProbData@F fieldsTitle
+D	ssizeCT col of [time,lambda,RRlambda,delta,A,B,C,D,E]
+data	asFactor@F fieldsTitle
+day	tmerge col of [id,day,v]
+delta	ssizeCT col of [time,lambda,RRlambda,delta,A,B,C,D,E]
+direction	rocPlotData field=…
+dispersion	glmSummary field=1
+dose	polr field=-1.144
+E	ssizeCT col of [time,lambda,RRlambda,delta,A,B,C,D,E]
+ECV	omega field=0.6923
+epsilon	negativeBinomial@F field=1e-08
+estimand	match field=…
+exps	multinom@F col of [centre,exps,kept]
+f	pprPredict col of [z,f]
+F	ICC col of [type,name,ICC,F,df1,df2,pValue,lower,upper]
+fit	predictSmoothSpline fieldsTitle
+futime	tmerge col of [id,futime,status]
+g	refGrid col of [y,g,x]
+G	powerEpiInt field=4.752
+G6	omega field=0.777
+gb	ordinalProbData@F field=1.618
+glm	svyglm@F fieldsTitle
+gradient	ordinalProbData@F col of [gradient]
+h	emmeans col of [y,g,h]
+hat	lmInfluence col of [hat,sigma,wtRes]
+heading	polrAnova field=…
+high|low	polr field=-1.765
+hypothesis	tTOST field=…
+ICC	ICC col of [type,name,ICC,F,df1,df2,pValue,lower,upper]
+id	etaSquared col of [y,W,id]
+inf	crr tableTitle cols=cov11
+internal	multinom@F fieldsTitle
+invinf	crr tableTitle cols=cov11
+J	tTOST@F field=0.9461
+k	ckmeans col of [k,bic]
+K	nls field=0.06258
+kept	multinom@F col of [centre,exps,kept]
+kernel	specPgram fieldsTitle
+kind	naiveBayes@F field=…
+knots	backSpline field=1, 2.5, 3, 6, 9
+L	lu tableTitle cols=[,1],[,2]
+label	asFactor col of [name,label,type,format,valueLabels]
+left	polrAnova@F fieldsTitle
+leverage	lmDiagnosticsData@F tableTitle cols=x,y,cooks,index,extreme
+limits	qccPlotData tableTitle cols=lcl,ucl
+lmer	ICC field=…
+lo|mid	ordinalProbData@F field=2.559
+loadings	princomp tableTitle cols=[,1],[,2]
+low|medium	polr field=-0.07392
+m	netgraphData field=4
+M	match field=1
+margin	binomDiffEquivalenceTest field=0.15
+mask	arima@F field=…
+measure	labbePlotData field=…
+message	ordinalProbData@F field=…
+messages	lmerAnova list=refitting model(s) with ML (instead of R
+mid|hi	ordinalProbData@F field=6.622
+ml	pprPredict field=1
+model	labbePlotData field=…
+MSB	ICC field=11.24
+MSE	ICC field=1.019
+MSJ	ICC field=32.49
+MSW	ICC field=6.264
+mu	pprPredict field=1
+name	asFactor col of [name,label,type,format,valueLabels]
+names	clmm@F col of [group,names,covariance,stdDev,correlation]
+null	logTOST field=1
+objective	factanal field=3.597e-14
+observations	balTab tableTitle cols=rows,control,treated
+offset	polr@F col of [y,weights,offset,rows]
+oneDelta	loess field=13.44
+op	polrAnova@F field=…
+order	mediate@F field=1, 1
+p0	powerEpiInt field=0.6094
+p1	powerEpiInt field=0.625
+parms	tobit@F field=4
+phi	arima@F field=0.5739
+pivot	mediate@F field=0, 1, 2
+Pn	kalmanLike tableTitle cols=[,1]
+Pr(>Chi)	glmAnova col of [Df,Deviance,Resid. Df,Resid. Dev,Pr(>Chi)]
+Pr(Chi)	polrAnova col of [Model,Resid. df,Resid. Dev,Test,   Df,LR stat.,Pr(Chi)]
+precision	betareg col of [fitted,linearPredictor,precision]
+prediction	refGrid col of [g,x,prediction,SE]
+priorGiven	negativeBinomial@F col of [yGiven,priorGiven,offset,rows]
+psi	ssizeEpi field=0.5
+q	powerEpiInt field=0.3043
+qraux	mediate@F field=1.316, 1.24, 1.019
+r	ph2single field=10
+R	bootTTOST field=1999
+range	predictSmoothSpline field=7
+rate	nls col of [conc,rate]
+rating	polrAnova col of [rating,dose,treatment]
+records	survPlotData col of [records,n.max,n.start,events,rmean,se(rmean),median,0.95LCL,0.95UCL]
+res	crr tableTitle cols=cov11
+result	tost field=…
+rho	rq field=1.333
+rho2	ssizeEpi field=0.1111
+right	polrAnova@F fieldsTitle
+RRlambda	ssizeCT col of [time,lambda,RRlambda,delta,A,B,C,D,E]
+s	kenwardRoger col of [y,t,s]
+s2	kalmanLike field=0.3549
+sa	sobelTest field=0.3715
+sb	sobelTest field=0.06001
+scal	getInitial field=1.325
+score	tobit@F col of [score,tableRowNames,value,se,z,p]
+scores	princomp tableTitle cols=[,1],[,2]
+sensitivity	coords field=0.8571
+sex	asFactor@F field=…
+side	lmDiagnosticsData@F col of [level,side,x,y]
+singular	lmer field=…
+size	ckmeans col of [centers,withinss,size]
+sizes	qccPlotData field=3, 3, 3, 3, 3
+slope	blandAltmanRegression field=-0.05817
+specificity	coords field=0.6667
+statistics	qccPlotData field=78.33, 58.67, 50, 59.33, 57
+status	coxphForestData col of [time,status,g]
+subjects	kendallW field=6
+t	kenwardRoger col of [y,t,s]
+T	kalmanLike tableTitle cols=[,1]
+t0	bootMerLmer col of [t0]
+t1	pivotLonger col of [id,t1,t2]
+t2	pivotLonger col of [id,t1,t2]
+table	polrAnova tableTitle cols=Model,Resid. df,Resid. Dev,Test,   Df,LR stat.,Pr(Chi)
+tableRowNames	tobit@F col of [score,tableRowNames,value,se,z,p]
+tables	naiveBayes@F fieldsTitle
+test	wilcoxTOST fieldsTitle
+tfs	crr tableTitle cols=cov11
+theta	polr@F field=-1.144, -0.6211, 0.5252
+Theta	ordinalProbData@F fieldsTitle
+threshold	ordinalProbData@F field=…
+time	survPlotData@F col of [time,nRisk,nEvent,nCensor,surv,stdErr,lower,upper,cumhaz,stdChaz]
+tJac	ordinalProbData@F tableTitle cols=[,1],[,2]
+total	tobit@F field=8
+trace	medpolish field=19, 19
+treatment	polrAnova col of [rating,dose,treatment]
+treatmentB	polrAnova field=-0.2091
+twoDelta	loess field=13.11
+u	svd tableTitle cols=[,1],[,2]
+U	lu tableTitle cols=[,1],[,2]
+useLapack	mediate@F field=…
+v	tmerge col of [id,day,v]
+V	kalmanLike tableTitle cols=[,1]
+values	simSlopes col of [values,estimate,se,lower,upper,statistic,p]
+variables	mediate@F col of [assign,variables]
+vi.f	labbePlotData field=0.3571, 0.2081, 0.4334
+Vm	nls field=210.9
+w	predictSmoothSpline col of [x,y,w,yin,lev,residuals]
+W	mediate col of [X,C,M,Y,W]
+warnings	polr list=glm.fit: fitted probabilities numericall
+x	mediate@F tableTitle cols=(Intercept),X,C
+X	mediate col of [X,C,M,Y,W]
+x1	naiveBayes col of [y,x1,x2]
+x2	naiveBayes col of [y,x1,x2]
+xmid	getInitial field=5.019
+xScaled	betareg@F tableTitle cols=[,1],[,2]
+y	mediate@F col of [residuals,fittedValues,rows,y,effects]
+Y	mediate col of [X,C,M,Y,W]
+yb	pprPredict field=0.5932
+yGiven	negativeBinomial@F col of [yGiven,priorGiven,offset,rows]
+yi.f	labbePlotData field=-0.9387, -1.666, -1.386
+ys	pprPredict field=0.5406
+Z	kalmanLike field=1

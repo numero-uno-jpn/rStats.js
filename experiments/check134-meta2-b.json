@@ -1,0 +1,323 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "metafor": "5.2.1",
+  "lme4": "2.0.6",
+  "fits": {
+    "orZero UM.FS ML": {
+      "beta": -0.60936457630740026,
+      "tau2": 0,
+      "QE.Wld": 2.1065707140591954,
+      "QE.LRT": 7.3559519280478085,
+      "warnings": []
+    },
+    "orZero UM.FS EE": {
+      "beta": -0.60936457630752683,
+      "tau2": 0,
+      "QE.Wld": 2.1065707140591954,
+      "QE.LRT": 7.3559519280478085,
+      "warnings": []
+    },
+    "orZero UM.RS ML": {
+      "beta": -0.59870364837123113,
+      "tau2": 2.3840135286159937e-10,
+      "QE.Wld": 0.25128576303488226,
+      "QE.LRT": 7.7753866851250848,
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+    },
+    "orZero UM.RS EE": {
+      "beta": -0.59890615460230245,
+      "tau2": 0,
+      "QE.Wld": 0.23939274315319073,
+      "QE.LRT": 7.7608169258708184,
+      "warnings": ["Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+    },
+    "orZero CM.AL ML": {
+      "beta": -0.51082562360953054,
+      "tau2": 0,
+      "QE.Wld": 1.8323360285627845,
+      "QE.LRT": 7.1376245254667552,
+      "warnings": []
+    },
+    "orZero CM.AL EE": {
+      "beta": -0.51082562376599061,
+      "tau2": 0,
+      "QE.Wld": 1.8323360285627845,
+      "QE.LRT": 7.1376245254667552,
+      "warnings": []
+    },
+    "orZero CM.EL ML": {
+      "error": "Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).",
+      "warnings": []
+    },
+    "orZero CM.EL EE": {
+      "beta": -0.60218856859071923,
+      "tau2": 0,
+      "QE.Wld": 2.0702781279626361,
+      "QE.LRT": 7.2901625647048451,
+      "warnings": []
+    },
+    "orZero2 UM.FS ML": {
+      "beta": -0.80116803807549652,
+      "tau2": 0.7974943770131615,
+      "QE.Wld": 0.016381657870630839,
+      "QE.LRT": 14.846650326909625,
+      "warnings": []
+    },
+    "orZero2 UM.FS EE": {
+      "beta": -0.69400018183006107,
+      "tau2": 0,
+      "QE.Wld": 0.016381657870630839,
+      "QE.LRT": 14.846650326909625,
+      "warnings": []
+    },
+    "orZero2 UM.RS ML": {
+      "beta": -0.68127659250114381,
+      "tau2": 0,
+      "QE.Wld": 0.56668215503838582,
+      "QE.LRT": 11.295637527372342,
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+    },
+    "orZero2 UM.RS EE": {
+      "beta": -0.6815588207500427,
+      "tau2": 0,
+      "QE.Wld": 0.58725229106855981,
+      "QE.LRT": 11.293134177257784,
+      "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+    },
+    "orZero2 CM.AL ML": {
+      "beta": -0.9463681901745572,
+      "tau2": 3.2429768879631031,
+      "QE.Wld": 0.024220175034306735,
+      "QE.LRT": 14.347528026197253,
+      "warnings": []
+    },
+    "orZero2 CM.AL EE": {
+      "beta": -0.58374792206526505,
+      "tau2": 0,
+      "QE.Wld": 0.024220175034306735,
+      "QE.LRT": 14.347528026197253,
+      "warnings": []
+    },
+    "orZero2 CM.EL ML": {
+      "beta": -1.0584098870763434,
+      "tau2": 3.9812962871386524,
+      "QE.Wld": 0.015189085400406199,
+      "QE.LRT": 14.656583430462319,
+      "warnings": []
+    },
+    "orZero2 CM.EL EE": {
+      "beta": -0.68625042204001152,
+      "tau2": 0,
+      "QE.Wld": 0.015189085400406199,
+      "QE.LRT": 14.656583430462319,
+      "warnings": []
+    },
+    "orAll UM.FS ML": {
+      "beta": 0.025575207262385664,
+      "tau2": 0.41367026775483901,
+      "QE.Wld": 2.1065707303341203,
+      "QE.LRT": 11.175536288042025,
+      "warnings": []
+    },
+    "orAll UM.FS EE": {
+      "beta": -0.15779561779644302,
+      "tau2": 0,
+      "QE.Wld": 2.1065707303341203,
+      "QE.LRT": 11.175536288042025,
+      "warnings": []
+    },
+    "orAll UM.RS ML": {
+      "beta": -0.020790217079501194,
+      "tau2": 0.30219222345510477,
+      "QE.Wld": 1.6313366663059086,
+      "QE.LRT": 12.516299588505916,
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+    },
+    "orAll UM.RS EE": {
+      "beta": -0.15509934131701603,
+      "tau2": 0,
+      "QE.Wld": 1.6336221235687935,
+      "QE.LRT": 12.509368788854964,
+      "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+    },
+    "orAll CM.AL ML": {
+      "beta": -0.049439042512306131,
+      "tau2": 0,
+      "QE.Wld": 3.598864216028034,
+      "QE.LRT": 3.8151536980556493,
+      "warnings": []
+    },
+    "orAll CM.AL EE": {
+      "beta": -0.049439042512306387,
+      "tau2": 0,
+      "QE.Wld": 3.598864216028034,
+      "QE.LRT": 3.8151536980556493,
+      "warnings": []
+    },
+    "orAll CM.EL ML": {
+      "beta": 0.061234311302649544,
+      "tau2": 0.52360770326474193,
+      "QE.Wld": 2.0687027961494091,
+      "QE.LRT": 11.064624730944683,
+      "warnings": []
+    },
+    "orAll CM.EL EE": {
+      "beta": -0.15592659321142452,
+      "tau2": 0,
+      "QE.Wld": 2.0687027961494091,
+      "QE.LRT": 11.064624730944683,
+      "warnings": []
+    },
+    "ploZero UM.FS ML": {
+      "beta": -1.6307941649013238,
+      "tau2": 0.097259360436345602,
+      "QE.Wld": 1.9539319438084088,
+      "QE.LRT": 10.34489744318233,
+      "warnings": []
+    },
+    "ploZero UM.FS EE": {
+      "beta": -1.562185027559545,
+      "tau2": 0,
+      "QE.Wld": 1.9539319438084088,
+      "QE.LRT": 10.34489744318233,
+      "warnings": []
+    },
+    "ploAll UM.FS ML": {
+      "beta": -0.49092048043186076,
+      "tau2": 4.5012730623226744,
+      "QE.Wld": 1.9539319934370438,
+      "QE.LRT": 56.927430191946293,
+      "warnings": []
+    },
+    "ploAll UM.FS EE": {
+      "beta": -0.8157495026522773,
+      "tau2": 0,
+      "QE.Wld": 1.9539319934370438,
+      "QE.LRT": 56.927430191946293,
+      "warnings": []
+    },
+    "irlnZero UM.FS ML": {
+      "beta": -3.9861309775817828,
+      "tau2": 0,
+      "QE.Wld": 1.5614540555392038,
+      "QE.LRT": 5.564818549322375,
+      "warnings": []
+    },
+    "irlnZero UM.FS EE": {
+      "beta": -3.9861309775515958,
+      "tau2": 0,
+      "QE.Wld": 1.5614540555392038,
+      "QE.LRT": 5.564818549322375,
+      "warnings": []
+    },
+    "irrZero UM.FS ML": {
+      "beta": -0.2076393647781738,
+      "tau2": 0,
+      "QE.Wld": 0.084483685094110167,
+      "QE.LRT": 9.6580799510301603,
+      "warnings": []
+    },
+    "irrZero UM.FS EE": {
+      "beta": -0.20763936477812958,
+      "tau2": 0,
+      "QE.Wld": 0.084483685094110167,
+      "QE.LRT": 9.6580799510301603,
+      "warnings": []
+    },
+    "irrZero UM.RS ML": {
+      "beta": -0.20762709559065651,
+      "tau2": 4.4007913648333325e-09,
+      "QE.Wld": 1.5614537525252954,
+      "QE.LRT": 4.9158181335241338,
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+    },
+    "irrZero UM.RS EE": {
+      "beta": -0.20762635359495657,
+      "tau2": 0,
+      "QE.Wld": 1.5614535084794079,
+      "QE.LRT": 4.9212188666342733,
+      "warnings": []
+    },
+    "irrZero CM.AL ML": {
+      "beta": -0.20763936477809009,
+      "tau2": 0,
+      "QE.Wld": 0.084483758838387046,
+      "QE.LRT": 9.6580799509307589,
+      "warnings": []
+    },
+    "irrZero CM.AL EE": {
+      "beta": -0.20763936477769401,
+      "tau2": 0,
+      "QE.Wld": 0.084483758838387046,
+      "QE.LRT": 9.6580799509307589,
+      "warnings": []
+    },
+    "irrZero CM.EL ML": {
+      "beta": -0.20763936477809009,
+      "tau2": 0,
+      "QE.Wld": 0.084483758838387046,
+      "QE.LRT": 9.6580799509307589,
+      "warnings": []
+    },
+    "irrZero CM.EL EE": {
+      "beta": -0.20763936477769401,
+      "tau2": 0,
+      "QE.Wld": 0.084483758838387046,
+      "QE.LRT": 9.6580799509307589,
+      "warnings": []
+    },
+    "orPlain UM.FS ML": {
+      "beta": -0.39578320727940192,
+      "tau2": 0,
+      "QE.Wld": 2.1770731757304174,
+      "QE.LRT": 2.4977931614326039,
+      "warnings": []
+    },
+    "orPlain UM.FS EE": {
+      "beta": -0.39578320727940514,
+      "tau2": 0,
+      "QE.Wld": 2.1770731757304174,
+      "QE.LRT": 2.4977931614326039,
+      "warnings": []
+    },
+    "orPlain UM.RS ML": {
+      "beta": -0.38711312439285689,
+      "tau2": 0,
+      "QE.Wld": 0.452791196535756,
+      "QE.LRT": 0.45790571677659386,
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+    },
+    "orPlain UM.RS EE": {
+      "beta": -0.38718240451155805,
+      "tau2": 0,
+      "QE.Wld": 0.44722372758594575,
+      "QE.LRT": 0.45416015184341774,
+      "warnings": []
+    },
+    "orPlain CM.AL ML": {
+      "beta": -0.33203927442705866,
+      "tau2": 0,
+      "QE.Wld": 1.8737055856355098,
+      "QE.LRT": 2.1695799058184164,
+      "warnings": []
+    },
+    "orPlain CM.AL EE": {
+      "beta": -0.33203927442529113,
+      "tau2": 0,
+      "QE.Wld": 1.8737055856355098,
+      "QE.LRT": 2.1695799058184164,
+      "warnings": []
+    },
+    "orPlain CM.EL ML": {
+      "error": "Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).",
+      "warnings": []
+    },
+    "orPlain CM.EL EE": {
+      "beta": -0.39115544655122092,
+      "tau2": 0,
+      "QE.Wld": 2.1374899076523808,
+      "QE.LRT": 2.4581961018637362,
+      "warnings": []
+    }
+  }
+}

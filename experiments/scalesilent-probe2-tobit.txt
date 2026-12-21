@@ -1,0 +1,7 @@
+2^ 0 
+           Estimate Std. Error  z value     Pr(>|z|)
+Log(scale) 3.760996  0.1465244 25.66805 2.65852e-145
+2^ 31 R fails
+2^ 32 R fails
+2^ -31 R fails
+2^ -32 R fails

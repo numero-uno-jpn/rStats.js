@@ -1,0 +1,87 @@
+{
+ "l:random": {
+  "before": "zufälliger Effekt",
+  "after": "Zufallseffekte",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "fester Effekt",
+  "after": "gemeinsamer Effekt",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session); 'fester Effekt' would be fixed, not common"
+ },
+ "l:weights (common)": {
+  "before": "Gewichte (fix)",
+  "after": "Gewichte (gemeinsamer Effekt)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:weights (random)": {
+  "before": "Gewichte (zufällig)",
+  "after": "Gewichte (Zufallseffekte)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:level": {
+  "before": "Stufe",
+  "after": "Niveau",
+  "why": "level is a confidence level (a number) in the results; levels are a factor's levels (review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "Alternativhypothese: wahres {name} ist ungleich {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist ungleich {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "Alternativhypothese: wahres {name} ist kleiner als {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist kleiner als {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "Alternativhypothese: wahres {name} ist größer als {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist größer als {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "l:hat": {
+  "before": "Hut",
+  "after": "Hebelwert",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: hat values (leverage), not a hat"
+ },
+ "l:lower CL": {
+  "before": "untere KG",
+  "after": "untere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: KI as in the other confidence-limit labels"
+ },
+ "l:upper CL": {
+  "before": "obere KG",
+  "after": "obere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "l:CI lower": {
+  "before": "KI untere Grenze",
+  "after": "untere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same wording as 'lower CL'"
+ },
+ "l:CI upper": {
+  "before": "KI obere Grenze",
+  "after": "obere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same wording as 'upper CL'"
+ },
+ "m:fStatistic": {
+  "before": "F-Statistik: {value} bei {numdf} und {dendf} df, p-Wert: {p}",
+  "after": "F-Statistik: {value} mit {numdf} und {dendf} Freiheitsgraden, p-Wert: {p}",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: German wording of the degrees of freedom"
+ },
+ "m:moreRows": {
+  "before": "… {n} weitere Zeilen (format(x, { full: true }) zeigt sie an)",
+  "after": "… {n} weitere Zeilen",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "Nicht angezeigt: {names} (format(x, { full: true }) zeigt sie an)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "Freiheitsgrade, Konfidenzintervalle und Tests: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ }
+}

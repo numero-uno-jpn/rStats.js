@@ -1,0 +1,1 @@
+{"experiment":"fuzz1351-emmeans-new","fn":"ref_grid.new","index":690,"property":"crash","opts":{"bias.adjust":false,"type":"link","mult.levs":{"T":["t1","t2"]}},"detail":{"call":"empty","error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'map')","at":"src/multivariate/manova.ts:273"}}}

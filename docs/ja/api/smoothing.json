@@ -1,0 +1,1522 @@
+{
+  "AnovaLoessResult#summary": {
+    "hash": "4c865866d756",
+    "en": "Result of {@link anovaLoess}.",
+    "ja": "{@link anovaLoess} の結果です。"
+  },
+  "AnovaLoessResult.enp#summary": {
+    "hash": "2398fdb601eb",
+    "en": "The equivalent number of parameters of each model.",
+    "ja": "各モデルの等価パラメータ数です。"
+  },
+  "AnovaLoessResult.fValue#summary": {
+    "hash": "40ebdcdac9fa",
+    "en": "F of each model against the one before (NaN in the first row).",
+    "ja": "各モデルの、直前のモデルに対する F 値です (最初の行は NaN)。"
+  },
+  "AnovaLoessResult.pValue#summary": {
+    "hash": "f939211e31ce",
+    "en": "The p-values.",
+    "ja": "p 値です。"
+  },
+  "AnovaLoessResult.rss#summary": {
+    "hash": "ff05c9c783cc",
+    "en": "The residual sums of squares.",
+    "ja": "残差平方和です。"
+  },
+  "AnovaLoessResult.warnings#summary": {
+    "hash": "74977d8c54fd",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits. anova.loess gives\nnone of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。anova.loess 自身の警告はありません (experiments/check134-C2-misc.json)。"
+  },
+  "BSpline#summary": {
+    "hash": "16f2b439655c",
+    "en": "A spline in B-spline form (R's nbSpline or pbSpline).",
+    "ja": "B スプライン形式のスプラインです (R の nbSpline または pbSpline)。"
+  },
+  "BSpline.coefficients#summary": {
+    "hash": "718a7081cc69",
+    "en": "The B-spline coefficients.",
+    "ja": "B スプラインの係数です。"
+  },
+  "BSpline.kind#summary": {
+    "hash": "010c592ceed5",
+    "en": "\"nbSpline\" (natural) or \"pbSpline\" (periodic).",
+    "ja": "\"nbSpline\" (自然) または \"pbSpline\" (周期的) です。"
+  },
+  "BSpline.knots#summary": {
+    "hash": "523599310d40",
+    "en": "The full knot sequence.",
+    "ja": "結び目の全体の列です。"
+  },
+  "BSpline.order#summary": {
+    "hash": "19d882bb0f16",
+    "en": "The order (4: cubic).",
+    "ja": "次数 (order) です (4: 3 次)。"
+  },
+  "BSpline.period#summary": {
+    "hash": "14ef1b72a51e",
+    "en": "The period of a periodic spline.",
+    "ja": "周期的スプラインの周期です。"
+  },
+  "InterpSplineOptions#summary": {
+    "hash": "fcd460e2e1c1",
+    "en": "Options for {@link interpSpline}.",
+    "ja": "{@link interpSpline} のオプションです。"
+  },
+  "InterpSplineOptions.bSpline#summary": {
+    "hash": "8fc464026346",
+    "en": "Return the B-spline form (nbSpline) instead of the polynomial form (npolySpline). Default `false`.",
+    "ja": "多項式形式 (npolySpline) ではなく B スプライン形式 (nbSpline) を返します。既定は `false` です。"
+  },
+  "IsoregResult#summary": {
+    "hash": "ed3bbd2cb76b",
+    "en": "Result of {@link isoreg}.",
+    "ja": "{@link isoreg} の結果です。"
+  },
+  "IsoregResult.fitted#summary": {
+    "hash": "31871f69719f",
+    "en": "The fitted values in the given order (R's `fitted()`).",
+    "ja": "与えられた順序での当てはめ値です (R の `fitted()`)。"
+  },
+  "IsoregResult.iKnots#summary": {
+    "hash": "4bf9452a3354",
+    "en": "The 1-based positions (in the order of increasing x) where a block of equal fitted values ends.",
+    "ja": "等しい当てはめ値のブロックが終わる位置です (x の昇順での 1 始まりの位置)。"
+  },
+  "IsoregResult.isOrd#summary": {
+    "hash": "026d07478f89",
+    "en": "Whether x was already strictly increasing.",
+    "ja": "x がすでに厳密に増加していたかどうかです。"
+  },
+  "IsoregResult.ord#summary": {
+    "hash": "e94ea754ee85",
+    "en": "The 1-based order of x (tied x by decreasing y, as R), when x was not strictly increasing.",
+    "ja": "x が厳密に増加していなかったときの、x の 1 始まりの順序です (R と同じく、x が同じ値のものは y の降順)。"
+  },
+  "IsoregResult.x#summary": {
+    "hash": "11af319d59d5",
+    "en": "The x values (1, ..., n when only y was given).",
+    "ja": "x の値です (y だけが与えられたときは 1, ..., n)。"
+  },
+  "IsoregResult.y#summary": {
+    "hash": "bdf0b740bfaa",
+    "en": "The y values, in the given order.",
+    "ja": "y の値です。与えられた順序のままです。"
+  },
+  "IsoregResult.yc#summary": {
+    "hash": "8ea8e6f92abd",
+    "en": "The cumulative sums of y in the order of increasing x, with a leading 0 (n + 1 values).",
+    "ja": "x の昇順に並べた y の累積和です。先頭に 0 を付けます (n + 1 個の値)。"
+  },
+  "IsoregResult.yf#summary": {
+    "hash": "8902ff7bed30",
+    "en": "The fitted values in the order of increasing x.",
+    "ja": "x の昇順での当てはめ値です。"
+  },
+  "KsmoothOptions#summary": {
+    "hash": "9d73b55b9449",
+    "en": "Options for {@link ksmooth}.",
+    "ja": "{@link ksmooth} のオプションです。"
+  },
+  "KsmoothOptions.bandwidth#summary": {
+    "hash": "00bd9a6cdfec",
+    "en": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`.",
+    "ja": "バンド幅です。核の四分位点は ±0.25 バンド幅の位置にあります。既定は `0.5` です。"
+  },
+  "KsmoothOptions.kernel#summary": {
+    "hash": "ce3d0706b815",
+    "en": "`\"box\"` (default) or `\"normal\"`.",
+    "ja": "`\"box\"` (既定) または `\"normal\"` です。"
+  },
+  "KsmoothOptions.nPoints#summary": {
+    "hash": "6b8d73ccd8db",
+    "en": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
+    "ja": "評価点の数です。`rangeX` の範囲に等間隔に置きます (小数は R と同じく切り上げ。負の値はエラー)。既定は max(100, n) です。"
+  },
+  "KsmoothOptions.rangeX#summary": {
+    "hash": "d1b030d6d7f1",
+    "en": "The range of the evaluation points. Default: the range of `x`.",
+    "ja": "評価点の範囲です。既定は `x` の範囲です。"
+  },
+  "KsmoothOptions.xPoints#summary": {
+    "hash": "69182455b6cf",
+    "en": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored.",
+    "ja": "評価点です (ソートされ、欠測値は除かれ、無限大の点は NaN になります)。これを指定すると `nPoints` と `rangeX` は無視されます。"
+  },
+  "LoessOptions#summary": {
+    "hash": "0c5f509d42c4",
+    "en": "Options for {@link loess}.",
+    "ja": "{@link loess} のオプションです。"
+  },
+  "LoessOptions.cell#summary": {
+    "hash": "542a9318b3d6",
+    "en": "The cells of the k-d tree hold at most floor(n span cell) points. Default `0.2`.",
+    "ja": "k-d 木のセルが持つ点は、多くても floor(n span cell) 個です。既定は `0.2` です。"
+  },
+  "LoessOptions.degree#summary": {
+    "hash": "c6ebd8bd7e7b",
+    "en": "The degree of the local polynomials: 0, 1 or 2 (default).",
+    "ja": "局所多項式の次数です。0、1、2 (既定) のいずれかです。"
+  },
+  "LoessOptions.dropSquare#summary": {
+    "hash": "68bc7232052b",
+    "en": "The predictors (0-based indices) whose squares are left out of degree-2 fits.",
+    "ja": "2 次の当てはめで 2 乗の項を除く説明変数です (0 始まりの添字)。"
+  },
+  "LoessOptions.enpTarget#summary": {
+    "hash": "e5ac5f025e93",
+    "en": "The equivalent number of parameters to aim at, instead of `span` (span = 1.2 k / enpTarget, k the local parameters).",
+    "ja": "`span` の代わりに目標とする等価パラメータ数です (span = 1.2 k / enpTarget、k は局所パラメータの数)。"
+  },
+  "LoessOptions.family#summary": {
+    "hash": "395a585d6eb3",
+    "en": "`\"gaussian\"` (default, least squares) or `\"symmetric\"` (Tukey's biweight robustness iterations).",
+    "ja": "`\"gaussian\"` (既定、最小二乗法) または `\"symmetric\"` (Tukey の biweight による頑健化の反復) です。"
+  },
+  "LoessOptions.iterations#summary": {
+    "hash": "2654dc34ca75",
+    "en": "The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds; truncated, as R, and below 1 an error for either family). Default `4`.",
+    "ja": "symmetric の分布族での反復の回数です (Gaussian の当てはめと、iterations - 1 回の頑健化の反復。R と同じく切り捨てられ、どちらの分布族でも 1 未満はエラー)。既定は `4` です。"
+  },
+  "LoessOptions.normalize#summary": {
+    "hash": "e004d6679946",
+    "en": "Divide each predictor by its 10%-trimmed standard deviation (with two or more predictors). Default `true`.",
+    "ja": "各説明変数を、10% 刈り込み標準偏差で割ります (説明変数が 2 つ以上のとき)。既定は `true` です。"
+  },
+  "LoessOptions.parametric#summary": {
+    "hash": "d0bd0b74dec1",
+    "en": "The predictors (0-based indices) that enter globally (conditionally parametric).",
+    "ja": "大域的に取り込む説明変数です (0 始まりの添字、条件付きパラメトリック)。"
+  },
+  "LoessOptions.span#summary": {
+    "hash": "3fcf74f15195",
+    "en": "The fraction of the data in each local fit (alpha). Default `0.75`.",
+    "ja": "各局所的な当てはめに使うデータの割合です (alpha)。既定は `0.75` です。"
+  },
+  "LoessOptions.statistics#summary": {
+    "hash": "7b3d5e940e4b",
+    "en": "`\"approximate\"` (default) and `\"exact\"` both give the exact statistics; `\"none\"` skips them.",
+    "ja": "`\"approximate\"` (既定) と `\"exact\"` はどちらも正確な統計量を返します。`\"none\"` は統計量の計算を省きます。"
+  },
+  "LoessOptions.surface#summary": {
+    "hash": "d2c397e7d1c6",
+    "en": "`\"interpolate\"` (default; one predictor only, else `\"direct\"`) or `\"direct\"` (a local fit at every point).",
+    "ja": "`\"interpolate\"` (既定、説明変数が 1 つのときだけ。それ以外は `\"direct\"`) または `\"direct\"` (すべての点で局所的な当てはめを行う) です。"
+  },
+  "LoessOptions.traceHat#summary": {
+    "hash": "2a47a110571b",
+    "en": "Accepted for R's `trace.hat`; the trace is always exact.",
+    "ja": "R の `trace.hat` に合わせて受け付けますが、トレースは常に正確に計算します。"
+  },
+  "LoessOptions.weights#summary": {
+    "hash": "3c94c7a3ce4c",
+    "en": "Prior weights of the observations.",
+    "ja": "観測値の事前の重みです。"
+  },
+  "LoessResult#summary": {
+    "hash": "ea7b48e1c90b",
+    "en": "Result of {@link loess}.",
+    "ja": "{@link loess} の結果です。"
+  },
+  "LoessResult.degree#summary": {
+    "hash": "13c3c4d29ced",
+    "en": "The degree.",
+    "ja": "次数です。"
+  },
+  "LoessResult.enp#summary": {
+    "hash": "c48b72d77f74",
+    "en": "The equivalent number of parameters, one.delta + 2 traceHat - n.",
+    "ja": "等価パラメータ数です。one.delta + 2 traceHat - n です。"
+  },
+  "LoessResult.fitted#summary": {
+    "hash": "d51ceddfde28",
+    "en": "The fitted values.",
+    "ja": "当てはめ値です。"
+  },
+  "LoessResult.loessState#summary": {
+    "hash": "437e31257390",
+    "en": "What `predictLoess` computes from (the data, the settings, the robustness weights, the interpolation vertices). R has no such element.",
+    "ja": "`predictLoess` が計算に使うものです (データ、設定、頑健性の重み、補間の頂点)。R にはこの要素はありません。"
+  },
+  "LoessResult.n#summary": {
+    "hash": "e6f4fb96e4d0",
+    "en": "The number of observations.",
+    "ja": "観測数です。"
+  },
+  "LoessResult.oneDelta#summary": {
+    "hash": "389ae0a6e79f",
+    "en": "tr((I - L)'(I - L)) (exact).",
+    "ja": "tr((I - L)'(I - L)) (正確な値) です。"
+  },
+  "LoessResult.residuals#summary": {
+    "hash": "d5fd0cb691fa",
+    "en": "The residuals y - fitted.",
+    "ja": "残差 y - fitted です。"
+  },
+  "LoessResult.s#summary": {
+    "hash": "3ba352e2e0ba",
+    "en": "The residual standard error.",
+    "ja": "残差の標準誤差です。"
+  },
+  "LoessResult.span#summary": {
+    "hash": "63e03df39728",
+    "en": "The span used.",
+    "ja": "使ったスパンです。"
+  },
+  "LoessResult.surface#summary": {
+    "hash": "8e56a21aa6c6",
+    "en": "The surface used (`\"direct\"` with two or more predictors).",
+    "ja": "使った曲面です (説明変数が 2 つ以上のときは `\"direct\"`)。"
+  },
+  "LoessResult.traceHat#summary": {
+    "hash": "dc61e4b3ceb8",
+    "en": "The trace of the hat matrix L.",
+    "ja": "ハット行列 L のトレースです。"
+  },
+  "LoessResult.twoDelta#summary": {
+    "hash": "6dcc9fb61afd",
+    "en": "tr(((I - L)'(I - L))^2) (exact).",
+    "ja": "tr(((I - L)'(I - L))^2) (正確な値) です。"
+  },
+  "LoessResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "LoessSmoothOptions#summary": {
+    "hash": "e5c26bc45ed9",
+    "en": "Options for {@link loessSmooth}.",
+    "ja": "{@link loessSmooth} のオプションです。"
+  },
+  "LoessSmoothOptions.degree#summary": {
+    "hash": "ccfbc38e78cf",
+    "en": "Default `1`.",
+    "ja": "既定は `1` です。"
+  },
+  "LoessSmoothOptions.evaluation#summary": {
+    "hash": "18d495243bce",
+    "en": "The number of evaluation points. Default `50`.",
+    "ja": "評価点の数です。既定は `50` です。"
+  },
+  "LoessSmoothOptions.family#summary": {
+    "hash": "a7d3dd181c99",
+    "en": "Default `\"symmetric\"`.",
+    "ja": "既定は `\"symmetric\"` です。"
+  },
+  "LoessSmoothOptions.span#summary": {
+    "hash": "69274972a942",
+    "en": "Default `2/3`.",
+    "ja": "既定は `2/3` です。"
+  },
+  "PeriodicSplineOptions#summary": {
+    "hash": "e9eedf21fb82",
+    "en": "Options for {@link periodicSpline}.",
+    "ja": "{@link periodicSpline} のオプションです。"
+  },
+  "PeriodicSplineOptions.ord#summary": {
+    "hash": "adbd32172be4",
+    "en": "The order of the spline (at least 2). Default `4`.",
+    "ja": "スプラインの次数 (order、2 以上) です。既定は `4` です。"
+  },
+  "PeriodicSplineOptions.period#summary": {
+    "hash": "56cc336c8776",
+    "en": "The period. Default `2 pi`.",
+    "ja": "周期です。既定は `2 pi` です。"
+  },
+  "PolySpline#summary": {
+    "hash": "fb76d3f6f703",
+    "en": "A spline in polynomial form (R's npolySpline, ppolySpline or polySpline): Taylor coefficients (value, slope, second\nderivative / 2, third / 6) of the piece to the right of each knot.",
+    "ja": "多項式形式のスプラインです (R の npolySpline、ppolySpline または polySpline)。各結び目の右側の区間のテイラー係数 (値、傾き、2 階微分 / 2、3 階微分 / 6) です。"
+  },
+  "PolySpline.coefficients#summary": {
+    "hash": "b8c79f369052",
+    "en": "One row of 4 coefficients per knot.",
+    "ja": "結び目ごとに 4 つの係数からなる 1 行です。"
+  },
+  "PolySpline.kind#summary": {
+    "hash": "1249df2ca107",
+    "en": "\"npolySpline\" (natural), \"ppolySpline\" (periodic) or \"polySpline\" (backSpline's).",
+    "ja": "\"npolySpline\" (自然)、\"ppolySpline\" (周期的) または \"polySpline\" (backSpline の結果) です。"
+  },
+  "PolySpline.knots#summary": {
+    "hash": "cdb444a95e82",
+    "en": "The knots.",
+    "ja": "結び目です。"
+  },
+  "PolySpline.period#summary": {
+    "hash": "14ef1b72a51e",
+    "en": "The period of a periodic spline.",
+    "ja": "周期的スプラインの周期です。"
+  },
+  "PprOptions#summary": {
+    "hash": "e301c474246f",
+    "en": "Options for {@link ppr}.",
+    "ja": "{@link ppr} のオプションです。"
+  },
+  "PprOptions.bass#summary": {
+    "hash": "881a8df080a1",
+    "en": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
+    "ja": "supsmu の bass です (0〜10。範囲の外は R と同じく 0)。既定は `0`。"
+  },
+  "PprOptions.df#summary": {
+    "hash": "650e7c50ef39",
+    "en": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
+    "ja": "\"spline\" のときの各リッジ関数の等価自由度です。既定は `5`。"
+  },
+  "PprOptions.gcvpen#summary": {
+    "hash": "9e9758c0a7f6",
+    "en": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
+    "ja": "\"gcvspline\" のときの、GCV での自由度 1 つあたりの罰則です。既定は `1`。"
+  },
+  "PprOptions.maxTerms#summary": {
+    "hash": "7b52511c3e61",
+    "en": "The number of terms to build before removing them down to nterms. Default `nterms`.",
+    "ja": "nterms まで減らす前に作る項の数です。既定は `nterms`。"
+  },
+  "PprOptions.nterms#summary": {
+    "hash": "50c1a5dc6586",
+    "en": "The number of terms of the final model.",
+    "ja": "最終的なモデルの項の数です。"
+  },
+  "PprOptions.optlevel#summary": {
+    "hash": "97d362e52198",
+    "en": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
+    "ja": "項を当てはめ直す程度です。0 (しない)、1 (リッジ関数と係数)、2 (既定) または 3 (方向も)。"
+  },
+  "PprOptions.smMethod#summary": {
+    "hash": "c5947e852976",
+    "en": "The smoother of the ridge functions: \"supsmu\" (default), \"spline\" (with `df`) or \"gcvspline\".",
+    "ja": "リッジ関数の平滑化です。\"supsmu\" (既定)、\"spline\" (`df` を使う)、\"gcvspline\" のいずれかです。"
+  },
+  "PprOptions.span#summary": {
+    "hash": "f575c7a94a04",
+    "en": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
+    "ja": "supsmu のスパンです。0 (既定) で交差検証、または 1 までの値 (それより大きい値は R と同じく 1)。"
+  },
+  "PprOptions.weights#summary": {
+    "hash": "211cd8f3c5dd",
+    "en": "Case weights (non-negative). Default: equal.",
+    "ja": "ケースの重み (非負) です。既定は等しい重み。"
+  },
+  "PprResult#summary": {
+    "hash": "6758cd7fc698",
+    "en": "Result of {@link ppr}.",
+    "ja": "{@link ppr} の結果です。"
+  },
+  "PprResult.alpha#summary": {
+    "hash": "b71d6f204568",
+    "en": "The directions: one column of unit length per term (variables x terms).",
+    "ja": "方向です。項ごとに長さ 1 の列 (変数 x 項) です。"
+  },
+  "PprResult.beta#summary": {
+    "hash": "7352ce02145e",
+    "en": "The coefficients of the terms (on the scale of the standardised response).",
+    "ja": "項の係数です (標準化した応答の尺度)。"
+  },
+  "PprResult.edf#summary": {
+    "hash": "e3af4aef7ad1",
+    "en": "The equivalent degrees of freedom of each ridge function (the spline methods; 0 for supsmu).",
+    "ja": "各リッジ関数の等価自由度です (スプラインの方法。supsmu では 0)。"
+  },
+  "PprResult.fitted#summary": {
+    "hash": "d51ceddfde28",
+    "en": "The fitted values.",
+    "ja": "当てはめ値です。"
+  },
+  "PprResult.gof#summary": {
+    "hash": "1e4774f1a32c",
+    "en": "The weighted residual sum of squares of the model.",
+    "ja": "モデルの重みつき残差平方和です。"
+  },
+  "PprResult.gofn#summary": {
+    "hash": "ae4325b98b38",
+    "en": "The weighted residual sum of squares for 1, 2, ..., maxTerms terms (0 below nterms).",
+    "ja": "項の数 1, 2, ..., maxTerms ごとの重みつき残差平方和です (nterms より少ない所は 0)。"
+  },
+  "PprResult.ml#summary": {
+    "hash": "937630318a21",
+    "en": "The maximum number of terms (`maxTerms`).",
+    "ja": "項の最大の数です (`maxTerms`)。"
+  },
+  "PprResult.mu#summary": {
+    "hash": "d1c4dde21235",
+    "en": "The number of terms (`nterms`).",
+    "ja": "項の数です (`nterms`)。"
+  },
+  "PprResult.residuals#summary": {
+    "hash": "d5fd0cb691fa",
+    "en": "The residuals y - fitted.",
+    "ja": "残差 y - fitted です。"
+  },
+  "PprResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "PprResult.xNames#summary": {
+    "hash": "aaac53deb0fe",
+    "en": "The names of the variables.",
+    "ja": "変数の名前です。"
+  },
+  "PprResult.yb#summary": {
+    "hash": "b861f415b229",
+    "en": "The weighted mean of the response.",
+    "ja": "応答の重みつき平均です。"
+  },
+  "PprResult.ys#summary": {
+    "hash": "259f039e49f4",
+    "en": "The root mean square of the response about yb.",
+    "ja": "yb のまわりの応答の二乗平均平方根です。"
+  },
+  "PredictLoessOptions#summary": {
+    "hash": "8a7731d3fd9c",
+    "en": "Options for {@link predictLoess}.",
+    "ja": "{@link predictLoess} のオプションです。"
+  },
+  "PredictLoessOptions.se#summary": {
+    "hash": "9f22f028d1eb",
+    "en": "Also the standard errors. Default `false`.",
+    "ja": "標準誤差も返します。既定は `false` です。"
+  },
+  "PredictSmoothSplineOptions#summary": {
+    "hash": "89d938083997",
+    "en": "Options for {@link predictSmoothSpline}.",
+    "ja": "{@link predictSmoothSpline} のオプションです。"
+  },
+  "PredictSmoothSplineOptions.deriv#summary": {
+    "hash": "8b6d7dc2c912",
+    "en": "The derivative: 0 (default), 1, 2 or 3 (and higher, which are 0).",
+    "ja": "導関数の階数です。0 (既定)、1、2、3 です (それより高い階数は 0)。"
+  },
+  "RunmedOptions#summary": {
+    "hash": "f67a4d58d6f9",
+    "en": "Options for {@link runmed}.",
+    "ja": "{@link runmed} のオプションです。"
+  },
+  "RunmedOptions.endrule#summary": {
+    "hash": "e014d54c21b6",
+    "en": "How the k2 values at each end are smoothed: `\"median\"` (default, smoothEnds), `\"keep\"` or `\"constant\"`.",
+    "ja": "両端の k2 個の値をどう平滑化するかです。`\"median\"` (既定、smoothEnds)、`\"keep\"`、`\"constant\"` のいずれかです。"
+  },
+  "RunmedOptions.naAction#summary": {
+    "hash": "09b138b66745",
+    "en": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error).",
+    "ja": "欠測値 (NaN) の扱いです。`\"+Big_alternate\"` (既定) または `\"-Big_alternate\"` (内部では +B、-B、... に置き換えます)、\n`\"na.omit\"` (存在する値だけを平滑化します)、`\"fail\"` (エラー) のいずれかです。"
+  },
+  "RunmedResult#summary": {
+    "hash": "5e554ca24c5f",
+    "en": "Result of {@link runmed}.",
+    "ja": "{@link runmed} の結果です。"
+  },
+  "RunmedResult.k#summary": {
+    "hash": "c6b8f4087cb4",
+    "en": "The (odd) window used.",
+    "ja": "使った (奇数の) 窓の幅です。"
+  },
+  "RunmedResult.warnings#summary": {
+    "hash": "232f68b44d1d",
+    "en": "R's warnings (an even k, or k larger than n).",
+    "ja": "R の警告です (k が偶数、または k が n より大きいとき)。"
+  },
+  "RunmedResult.y#summary": {
+    "hash": "59b03b7c3e7f",
+    "en": "The running medians.",
+    "ja": "移動中央値です。"
+  },
+  "SmoothSplineControl#summary": {
+    "hash": "7de599b0ea3b",
+    "en": "The control of the search for spar ({@link SmoothSplineOptions}).",
+    "ja": "spar の探索の制御です ({@link SmoothSplineOptions})。"
+  },
+  "SmoothSplineControl.eps#summary": {
+    "hash": "b453935377ea",
+    "en": "The relative tolerance. Default `2e-8`.",
+    "ja": "相対許容誤差です。既定は `2e-8` です。"
+  },
+  "SmoothSplineControl.high#summary": {
+    "hash": "5b0c93588274",
+    "en": "The upper end. Default `1.5`.",
+    "ja": "探索の上端です。既定は `1.5` です。"
+  },
+  "SmoothSplineControl.low#summary": {
+    "hash": "2224261fe2fa",
+    "en": "The lower end of the search. Default `-1.5`.",
+    "ja": "探索の下端です。既定は `-1.5` です。"
+  },
+  "SmoothSplineControl.maxit#summary": {
+    "hash": "1d7c842fb9e0",
+    "en": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
+    "ja": "反復の最大回数です (0 以下: R のエラー \"invalid 'control.spar'\")。既定は `500` です。"
+  },
+  "SmoothSplineControl.tol#summary": {
+    "hash": "8fb549aa3159",
+    "en": "The absolute tolerance. Default `1e-4`.",
+    "ja": "絶対許容誤差です。既定は `1e-4` です。"
+  },
+  "SmoothSplineOptions#summary": {
+    "hash": "d8ce5c46500c",
+    "en": "Options for {@link smoothSpline}.",
+    "ja": "{@link smoothSpline} のオプションです。"
+  },
+  "SmoothSplineOptions.allKnots#summary": {
+    "hash": "46dd642d581a",
+    "en": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them).",
+    "ja": "相異なる x のすべてを節点にします (既定は `false` で、節点は {@link nknotsSmspl} 個)。"
+  },
+  "SmoothSplineOptions.controlSpar#summary": {
+    "hash": "0da757f2b62c",
+    "en": "The control of the search for spar.",
+    "ja": "spar の探索の制御です。"
+  },
+  "SmoothSplineOptions.cv#summary": {
+    "hash": "0a5e28b45f9b",
+    "en": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation.",
+    "ja": "`false` (既定) は一般化クロスバリデーションで spar を決めます。`true` は通常の (1 個抜きの) クロスバリデーションで決めます。"
+  },
+  "SmoothSplineOptions.df#summary": {
+    "hash": "9b3833c79365",
+    "en": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it.",
+    "ja": "目標とする等価自由度です (1 < df <= 相異なる x の数)。これに達するように spar を選びます。"
+  },
+  "SmoothSplineOptions.dfOffset#summary": {
+    "hash": "6b9a4adfe922",
+    "en": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
+    "ja": "GCV で自由度に加える値です (負でない値)。既定は `0` です。"
+  },
+  "SmoothSplineOptions.lambda#summary": {
+    "hash": "0ceffc7cac94",
+    "en": "The penalty coefficient itself; not with `spar`.",
+    "ja": "ペナルティの係数そのものです。`spar` とは併用できません。"
+  },
+  "SmoothSplineOptions.nknots#summary": {
+    "hash": "68e07dd41a39",
+    "en": "The number of inner knots (at most the number of unique x).",
+    "ja": "内側の節点の数です (多くても相異なる x の数)。"
+  },
+  "SmoothSplineOptions.penalty#summary": {
+    "hash": "2dc183e5f302",
+    "en": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
+    "ja": "GCV での自由度の重みです (正の値)。既定は `1` です。"
+  },
+  "SmoothSplineOptions.spar#summary": {
+    "hash": "88cbcb4f0a20",
+    "en": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`.",
+    "ja": "平滑化パラメータです (lambda = r 256^(3 spar - 1))。`lambda` とは併用できません。"
+  },
+  "SmoothSplineOptions.tol#summary": {
+    "hash": "83ff3ffd8994",
+    "en": "x values closer than this are one value. Default 1e-6 IQR(x).",
+    "ja": "この値より近い x の値は、1 つの値として扱います。既定は 1e-6 IQR(x) です。"
+  },
+  "SmoothSplineOptions.w#summary": {
+    "hash": "063ecb7a29e2",
+    "en": "Weights of the observations (non-negative, some positive). Default: equal.",
+    "ja": "観測値の重みです (非負で、正の値を含むこと)。既定は等しい重みです。"
+  },
+  "SmoothSplineResult#summary": {
+    "hash": "092bb9110576",
+    "en": "Result of {@link smoothSpline}.",
+    "ja": "{@link smoothSpline} の結果です。"
+  },
+  "SmoothSplineResult.crit#summary": {
+    "hash": "b8779304df65",
+    "en": "The criterion minimised (GCV, CV, or 3 + (df - target)^2), at `spar`.",
+    "ja": "最小化した基準です (GCV、CV、または 3 + (df - target)^2)。`spar` での値です。"
+  },
+  "SmoothSplineResult.cvCrit#summary": {
+    "hash": "2aa432e2a8d8",
+    "en": "The criterion of the other kind: GCV, or the cross-validated mean squared error with `cv: true` (R's `cv.crit`).",
+    "ja": "もう一方の種類の基準です。GCV、または `cv: true` のときはクロスバリデーションした平均二乗誤差です (R の `cv.crit`)。"
+  },
+  "SmoothSplineResult.df#summary": {
+    "hash": "d3b832a2f9f2",
+    "en": "The equivalent degrees of freedom (the sum of the leverages).",
+    "ja": "等価自由度です (てこ比の和)。"
+  },
+  "SmoothSplineResult.fit#summary": {
+    "hash": "c1f77b887c08",
+    "en": "The B-spline fit: the knots (on [0, 1]), the coefficients, and the range of x they are scaled from.",
+    "ja": "B スプラインの当てはめです。節点 ([0, 1] 上)、係数、およびそれらの尺度の元になった x の範囲を持ちます。"
+  },
+  "SmoothSplineResult.fit.coef#summary": {
+    "hash": "718a7081cc69",
+    "en": "The B-spline coefficients.",
+    "ja": "B-スプラインの係数です。"
+  },
+  "SmoothSplineResult.fit.knot#summary": {
+    "hash": "fa3859700be2",
+    "en": "The knots, scaled to [0, 1].",
+    "ja": "節点です。[0, 1] に尺度化したものです。"
+  },
+  "SmoothSplineResult.fit.min#summary": {
+    "hash": "e569adfba174",
+    "en": "The smallest unique x, the origin of the scaling.",
+    "ja": "一意な x の最小値です。尺度化の原点です。"
+  },
+  "SmoothSplineResult.fit.nk#summary": {
+    "hash": "0fefa675be92",
+    "en": "The number of B-spline coefficients.",
+    "ja": "B-スプラインの係数の数です。"
+  },
+  "SmoothSplineResult.fit.range#summary": {
+    "hash": "90f2265e913f",
+    "en": "The range of the unique x, the scale of the scaling.",
+    "ja": "一意な x の範囲です。尺度化の尺度です。"
+  },
+  "SmoothSplineResult.fitted#summary": {
+    "hash": "26ceb76c8029",
+    "en": "The fitted values at the observations, in their order.",
+    "ja": "各観測値での当てはめ値です。観測値と同じ順序です。"
+  },
+  "SmoothSplineResult.iter#summary": {
+    "hash": "bc02def5ff11",
+    "en": "The number of iterations of the search (0 without a search).",
+    "ja": "探索の反復回数です (探索しないときは 0)。"
+  },
+  "SmoothSplineResult.lambda#summary": {
+    "hash": "9d0ef3fb3b80",
+    "en": "The penalty coefficient.",
+    "ja": "ペナルティの係数です。"
+  },
+  "SmoothSplineResult.lev#summary": {
+    "hash": "87d02ae68b09",
+    "en": "The leverages (the diagonal of the smoother matrix) at the unique x.",
+    "ja": "相異なる x でのてこ比です (平滑化行列の対角成分)。"
+  },
+  "SmoothSplineResult.penCrit#summary": {
+    "hash": "d2aaaa792112",
+    "en": "The weighted residual sum of squares at the unique x (R's `pen.crit`).",
+    "ja": "相異なる x での重み付き残差平方和です (R の `pen.crit`)。"
+  },
+  "SmoothSplineResult.ratio#summary": {
+    "hash": "2d3af146c930",
+    "en": "r in lambda = r 256^(3 spar - 1).",
+    "ja": "lambda = r 256^(3 spar - 1) の r です。"
+  },
+  "SmoothSplineResult.residuals#summary": {
+    "hash": "d5fd0cb691fa",
+    "en": "The residuals y - fitted.",
+    "ja": "残差 y - fitted です。"
+  },
+  "SmoothSplineResult.spar#summary": {
+    "hash": "23e1b3a45a1f",
+    "en": "The smoothing parameter (NaN when `lambda` was given).",
+    "ja": "平滑化パラメータです (`lambda` を与えたときは NaN)。"
+  },
+  "SmoothSplineResult.w#summary": {
+    "hash": "8c2a0269538d",
+    "en": "Their weights (summed over the tied observations).",
+    "ja": "それらの重みです (x が同じ観測値の重みを合計したもの)。"
+  },
+  "SmoothSplineResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "SmoothSplineResult.x#summary": {
+    "hash": "6b8c2c3917e5",
+    "en": "The unique x values, sorted.",
+    "ja": "相異なる x の値です。ソート済みです。"
+  },
+  "SmoothSplineResult.y#summary": {
+    "hash": "ba9ebb86b462",
+    "en": "The fitted values at them.",
+    "ja": "それらでの当てはめ値です。"
+  },
+  "SmoothSplineResult.yin#summary": {
+    "hash": "829496b4073f",
+    "en": "The weighted mean of y at each unique x.",
+    "ja": "相異なる各 x での y の重み付き平均です。"
+  },
+  "SplineBasis#summary": {
+    "hash": "e1e69c42b80d",
+    "en": "A B-spline (bs) or natural cubic spline (ns) basis: the matrix and the knots that define it.",
+    "ja": "B スプライン (bs) または自然 3 次スプライン (ns) の基底です: 基底の行列と、それを定める結び目です。"
+  },
+  "SplineBasis.basis#summary": {
+    "hash": "8223e9c02744",
+    "en": "The basis: one row per x (NaN for a missing x), one column per basis function.",
+    "ja": "基底です: x ごとに 1 行 (欠測の x は NaN)、基底関数ごとに 1 列です。"
+  },
+  "SplineBasis.boundaryKnots#summary": {
+    "hash": "dae932f86c0c",
+    "en": "The boundary knots.",
+    "ja": "境界の結び目です。"
+  },
+  "SplineBasis.degree#summary": {
+    "hash": "720f04d31879",
+    "en": "The degree (3 for ns).",
+    "ja": "次数 (degree) です (ns では 3)。"
+  },
+  "SplineBasis.intercept#summary": {
+    "hash": "3a4e273922fd",
+    "en": "Whether the intercept column is included.",
+    "ja": "切片の列を含むかどうかです。"
+  },
+  "SplineBasis.kind#summary": {
+    "hash": "4727db2b9851",
+    "en": "\"bs\" or \"ns\".",
+    "ja": "\"bs\" または \"ns\" です。"
+  },
+  "SplineBasis.knots#summary": {
+    "hash": "b45d203a3a42",
+    "en": "The interior knots.",
+    "ja": "内部の結び目です。"
+  },
+  "SplineBasis.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "SplineBasisOptions#summary": {
+    "hash": "34725c3d2d10",
+    "en": "Options for {@link bs} and {@link ns}.",
+    "ja": "{@link bs} と {@link ns} のオプションです。"
+  },
+  "SplineBasisOptions.boundaryKnots#summary": {
+    "hash": "948cae6edaba",
+    "en": "The boundary knots. Default: the range of the non-missing x.",
+    "ja": "境界の結び目です。既定は、欠測でない x の範囲です。"
+  },
+  "SplineBasisOptions.degree#summary": {
+    "hash": "d9111af2f642",
+    "en": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`.",
+    "ja": "bs のみ: 区分多項式の次数です (R と同じく整数に切り捨てます)。既定は `3` です。"
+  },
+  "SplineBasisOptions.df#summary": {
+    "hash": "16023cbc8f76",
+    "en": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given).",
+    "ja": "列の数です (x の分位点に内部の結び目を選びます。`knots` を与えたときは無視されます)。"
+  },
+  "SplineBasisOptions.intercept#summary": {
+    "hash": "5915252a298d",
+    "en": "Include the first B-spline (an intercept column). Default `false`.",
+    "ja": "最初の B スプライン (切片の列) を含めます。既定は `false` です。"
+  },
+  "SplineBasisOptions.knots#summary": {
+    "hash": "b45d203a3a42",
+    "en": "The interior knots.",
+    "ja": "内部の結び目です。"
+  },
+  "SplineBasisOptions.warnOutside#summary": {
+    "hash": "f2a01994cffc",
+    "en": "bs only: warn when x is outside the boundary knots. Default `true`.",
+    "ja": "bs のみ: x が境界の結び目の外にあるときに警告します。既定は `true` です。"
+  },
+  "SplineDesignOptions#summary": {
+    "hash": "e35883f2f815",
+    "en": "Options for {@link splineDesign}.",
+    "ja": "{@link splineDesign} のオプションです。"
+  },
+  "SplineDesignOptions.derivs#summary": {
+    "hash": "b6e0f97ed6ce",
+    "en": "The derivative at each x (recycled; 0 to ord - 1). Default `0`.",
+    "ja": "各 x での微分の階数です (繰り返し使います。0 から ord - 1)。既定は `0` です。"
+  },
+  "SplineDesignOptions.ord#summary": {
+    "hash": "3398f28c4af1",
+    "en": "The order of the B-splines (degree + 1). Default `4`.",
+    "ja": "B スプラインの次数 (order、degree + 1) です。既定は `4` です。"
+  },
+  "SplineDesignOptions.outerOk#summary": {
+    "hash": "cff270805795",
+    "en": "Allow x outside the inner knots (the partial B-splines; zero outside all knots). Default `false`.",
+    "ja": "x が内側の結び目の外にあることを許します (部分的な B スプライン。すべての結び目の外では 0)。既定は `false` です。"
+  },
+  "SplineObject#summary": {
+    "hash": "bf68907e23a4",
+    "en": "A spline object of the splines package.",
+    "ja": "splines パッケージのスプラインオブジェクトです。"
+  },
+  "SupsmuOptions#summary": {
+    "hash": "264815d443db",
+    "en": "Options for {@link supsmu}.",
+    "ja": "{@link supsmu} のオプションです。"
+  },
+  "SupsmuOptions.bass#summary": {
+    "hash": "fed2106492dd",
+    "en": "Bass enhancement in [0, 10]: larger values give smoother curves (with span \"cv\"). Default `0`.",
+    "ja": "[0, 10] の範囲の bass 強調です。大きいほど曲線が滑らかになります (スパンが \"cv\" のとき)。既定は `0` です。"
+  },
+  "SupsmuOptions.periodic#summary": {
+    "hash": "307143ec0a74",
+    "en": "x is periodic with period 1 (x must lie in [0, 1]). Default `false`.",
+    "ja": "x が周期 1 の周期的な値です (x は [0, 1] の範囲にあること)。既定は `false` です。"
+  },
+  "SupsmuOptions.span#summary": {
+    "hash": "29455978dfc5",
+    "en": "`\"cv\"` (default): the span chosen at each point by cross-validation; or a fixed span in [0, 1].",
+    "ja": "`\"cv\"` (既定) は、各点でのスパンをクロスバリデーションで選びます。または [0, 1] の範囲の固定のスパンです。"
+  },
+  "SupsmuOptions.wt#summary": {
+    "hash": "c1afa954dae4",
+    "en": "Weights of the observations. Default: equal.",
+    "ja": "観測値の重みです。既定は等しい重みです。"
+  },
+  "TukeySmoothKind#summary": {
+    "hash": "ba4328cec778",
+    "en": "The kinds of Tukey's smoothers.",
+    "ja": "Tukey の平滑化の種類です。"
+  },
+  "TukeySmoothOptions#summary": {
+    "hash": "d2c6097b2a6d",
+    "en": "Options for {@link tukeySmooth}.",
+    "ja": "{@link tukeySmooth} のオプションです。"
+  },
+  "TukeySmoothOptions.doEnds#summary": {
+    "hash": "a148f95176de",
+    "en": "Split also the 2-flats next to the ends (the missing outer neighbour taken as the inner one). Default `false`.",
+    "ja": "両端の隣にある 2 つ組の平らな部分も分割します (外側の隣が存在しないときは、内側の隣で代用します)。既定は `false` です。"
+  },
+  "TukeySmoothOptions.endrule#summary": {
+    "hash": "7012386fe839",
+    "en": "The ends of the \"3\" stages: `\"Tukey\"` (default, Tukey's end-point rule) or `\"copy\"`.",
+    "ja": "\"3\" の段階での両端の扱いです。`\"Tukey\"` (既定、Tukey の端点の規則) または `\"copy\"` です。"
+  },
+  "TukeySmoothOptions.kind#summary": {
+    "hash": "d673fa15ff81",
+    "en": "The smoother: `\"3RS3R\"` (default), `\"3RSS\"`, `\"3RSR\"`, `\"3R\"`, `\"3\"` or `\"S\"`.",
+    "ja": "平滑化の方法です。`\"3RS3R\"` (既定)、`\"3RSS\"`、`\"3RSR\"`、`\"3R\"`、`\"3\"`、`\"S\"` のいずれかです。"
+  },
+  "TukeySmoothOptions.twiceit#summary": {
+    "hash": "f1f2ad7b0d77",
+    "en": "Smooth twice (\"twicing\"): the smooth plus the smooth of the residuals. Default `false`.",
+    "ja": "2 回平滑化します (\"twicing\")。平滑化した値に、残差を平滑化した値を加えます。既定は `false` です。"
+  },
+  "TukeySmoothResult#summary": {
+    "hash": "93f3f738b7da",
+    "en": "Result of {@link tukeySmooth}.",
+    "ja": "{@link tukeySmooth} の結果です。"
+  },
+  "TukeySmoothResult.changed#summary": {
+    "hash": "fb2474c851f5",
+    "en": "Whether a splitting stage changed a value (kind \"S\" only; R's `changed`, which R gets wrong in some cases).",
+    "ja": "分割の段階で値が変わったかどうかです (種類 \"S\" のときだけ。R の `changed` で、R は場合によって誤った値を返します)。"
+  },
+  "TukeySmoothResult.iter#summary": {
+    "hash": "b955895187b4",
+    "en": "The number of passes of the \"3\" stages (R's `iter`).",
+    "ja": "\"3\" の段階を繰り返した回数です (R の `iter`)。"
+  },
+  "TukeySmoothResult.y#summary": {
+    "hash": "9eb4725c7d4c",
+    "en": "The smoothed values.",
+    "ja": "平滑化した値です。"
+  },
+  "anovaLoess#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "anovaLoess#@throws": {
+    "hash": "66280eb601c6",
+    "en": "RangeError for fewer than two fits.",
+    "ja": "当てはめが 2 つ未満のときは RangeError です。"
+  },
+  "anovaLoess#summary": {
+    "hash": "f6fbfae49a11",
+    "en": "Compares nested loess fits of the same data. Equivalent to R's `anova.loess()`. F = ((RSS_a - RSS_b) / (delta1_a -\ndelta1_b)) / (RSS_b / delta1_b), b the model with more parameters, with the degrees of freedom (delta1_a - delta1_b)^2\n/ (delta2_a - delta2_b) and delta1_b^2 / delta2_b.",
+    "ja": "同じデータに当てはめた、入れ子の loess の当てはめを比べます。R の `anova.loess()` と同等です。F = ((RSS_a - RSS_b) / (delta1_a - delta1_b)) / (RSS_b / delta1_b) で、b はパラメータの多いモデルです。自由度は (delta1_a - delta1_b)^2 / (delta2_a - delta2_b) と delta1_b^2 / delta2_b です。"
+  },
+  "backSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "backSpline#@param s": {
+    "hash": "c188bbcd992e",
+    "en": "Strictly monotone spline object to invert.",
+    "ja": "逆関数を求める、厳密に単調なスプラインオブジェクトです。"
+  },
+  "backSpline#@throws": {
+    "hash": "c24b37921674",
+    "en": "RangeError for a periodic spline, fewer than 4 knots, or a spline that is not strictly monotone.",
+    "ja": "周期的スプライン、結び目が 4 つ未満、または厳密に単調でないスプラインのときは RangeError です。"
+  },
+  "backSpline#summary": {
+    "hash": "ed2b8b0d0e45",
+    "en": "The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. Equivalent to\n`splines::backSpline()` in R. The interior pieces are cubic Hermite pieces with the slopes 1 / f'; the end pieces are\nR's quadratic or linear pieces (found from R's output). Unlike R, a decreasing spline is inverted correctly (R's\nresult is garbage), and a spline in polynomial form that backSpline returned is taken too (its inverse is the spline\nthrough the original points; R has no method for it).",
+    "ja": "単調な補間スプラインの逆関数で、当てはめ値の上の多項式形式のスプラインとして返します。R の `splines::backSpline()` と同等です。内部の区間は傾き 1 / f' の Hermite 3 次の区間で、両端の区間は R の 2 次または 1 次の区間です (R の出力から求めました)。R と違い、減少するスプラインも正しく逆変換できます (R の結果は無意味な値になります)。また backSpline が返した多項式形式のスプラインも受け付けます (その逆関数は元の点を通るスプラインです。R にはそのメソッドがありません)。"
+  },
+  "bs#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "bs#@param options": {
+    "hash": "2b1c7dc625a0",
+    "en": "See {@link SplineBasisOptions}; controls degree, degrees of freedom, knots, and boundary knots.",
+    "ja": "{@link SplineBasisOptions} を参照してください。次数、自由度、節点、境界の節点を制御します。"
+  },
+  "bs#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
+  "bs#@throws": {
+    "hash": "d0c75fa2762e",
+    "en": "RangeError for a degree below 1 or no non-missing x.",
+    "ja": "次数が 1 未満、または欠測でない x がないときは RangeError です。"
+  },
+  "bs#summary": {
+    "hash": "ea9006a4de87",
+    "en": "The B-spline basis of a piecewise polynomial of the given degree. Equivalent to `splines::bs()` in R.",
+    "ja": "指定した次数の区分多項式の B スプライン基底です。R の `splines::bs()` と同等です。"
+  },
+  "interpSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "interpSpline#@param options": {
+    "hash": "c8470d183d48",
+    "en": "See {@link InterpSplineOptions}; controls boundary conditions and whether a B-spline representation is returned.",
+    "ja": "{@link InterpSplineOptions} を参照してください。境界条件と、B-スプラインによる表現を返すかどうかを制御します。"
+  },
+  "interpSpline#@param x": {
+    "hash": "ebaf5a2436c8",
+    "en": "Numeric predictor values, strictly increasing and without duplicates.",
+    "ja": "数値の説明変数の値です。厳密に増加し、重複があってはいけません。"
+  },
+  "interpSpline#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
+  },
+  "interpSpline#@throws": {
+    "hash": "ff0b39e570b5",
+    "en": "RangeError for fewer than 4 points, repeated x, or missing or infinite values.",
+    "ja": "点が 4 つ未満、x の重複、または欠測値か無限大の値があるときは RangeError です。"
+  },
+  "interpSpline#summary": {
+    "hash": "aed9c3b629d4",
+    "en": "The natural cubic interpolation spline through (x, y) (second derivative 0 at the ends, linear beyond them).\nEquivalent to `splines::interpSpline()` in R. Unlike R, a scale of x of 1e8 or 1e-8 works (R: \"system is\ncomputationally singular\"); beyond about 1e+-100 the polynomial pieces' coefficients (in units of 1 / x^3) leave\nthe range of the doubles (the B-spline form, `bSpline: true`, does not). R's `period` (ignored by R) and `ord`\n(failing in R) are not offered.",
+    "ja": "(x, y) を通る自然 3 次補間スプラインです (両端で 2 階微分が 0、その外側では線形)。`splines::interpSpline()` と同等です。R と違い、x の尺度が 1e8 や 1e-8 でも動作します (R: \"system is computationally singular\")。およそ 1e±100 を超えると、多項式の区間の係数 (単位は 1 / x^3) が倍精度の範囲を出ます (B-スプラインの形、`bSpline: true` では出ません)。R の `period` (R では無視されます) と `ord` (R では失敗します) は用意していません。"
+  },
+  "isoreg#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "isoreg#@throws": {
+    "hash": "10c8349b1ae5",
+    "en": "RangeError for missing values, an infinite sum of y, or lengths that differ.",
+    "ja": "欠測値がある、y の和が無限大、または長さが異なるときは RangeError です。"
+  },
+  "isoreg#summary": {
+    "hash": "f6473f2fb45d",
+    "en": "Isotonic (monotonically increasing) least-squares regression by the pool-adjacent-violators algorithm. Equivalent to\nR's `isoreg()`. With one argument, x is 1, ..., n. Tied x values get one fitted value (as R).",
+    "ja": "プール隣接違反者法による、単調 (単調増加) な最小二乗回帰です。R の `isoreg()` と同等です。引数が 1 つのときは、x を 1, ..., n とします。x が同じ値のものには、(R と同じく) 1 つの当てはめ値を与えます。"
+  },
+  "ksmooth#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ksmooth#@throws": {
+    "hash": "ba2293d81346",
+    "en": "RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`.",
+    "ja": "x と y の長さが異なるとき (R は y の範囲を越えて読みます)、または `rangeX` が減少するときは RangeError です。"
+  },
+  "ksmooth#summary": {
+    "hash": "38f7bffbc16f",
+    "en": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's\nvalues are NA from some evaluation point on when a value is missing: D1429).",
+    "ja": "格子点での Nadaraya-Watson のカーネル回帰です。R の `ksmooth()` と同等です。box の核は、0.5 バンド幅以内の観測値に等しい重みを与えます。normal の核の標準偏差は 0.3706506 バンド幅で、標準偏差の 4 倍で打ち切ります。重みを持つ観測値がない点では NaN です。x か y が欠けた組は除きます (R は値に欠測があると、ある評価点から先が NA になります: D1429)。"
+  },
+  "ksmooth.x#summary": {
+    "hash": "54f4b97e9992",
+    "en": "The evaluation points: `xPoints`, or `nPoints` evenly spaced points.",
+    "ja": "評価点です。`xPoints`、または等間隔の `nPoints` 個の点です。"
+  },
+  "ksmooth.y#summary": {
+    "hash": "a88a0dee8512",
+    "en": "The smoothed values at them (NaN where no observation has weight).",
+    "ja": "その点での平滑化した値です (重みを持つ観測値がない点は NaN)。"
+  },
+  "loess(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "loess(0)#@param options": {
+    "hash": "608a33beba74",
+    "en": "See {@link LoessOptions}.",
+    "ja": "{@link LoessOptions} を参照してください。"
+  },
+  "loess(0)#@param x": {
+    "hash": "6a4ccfc9b0dc",
+    "en": "Predictor vector or matrix, with one row per observation.",
+    "ja": "観測値ごとに 1 行をもつ説明変数のベクトルまたは行列です。"
+  },
+  "loess(0)#@param y": {
+    "hash": "a75ca6ca1b97",
+    "en": "Numeric response for each observation.",
+    "ja": "各観測値の数値の応答です。"
+  },
+  "loess(0)#@throws": {
+    "hash": "96847d3e9e8d",
+    "en": "RangeError for a span that is too small, a degree other than 0, 1 or 2, more than four predictors, or\n  missing or infinite values.",
+    "ja": "スパンが小さすぎる、次数が 0、1、2 以外、説明変数が 4 つより多い、または欠測値か無限大の値があるときは RangeError です。"
+  },
+  "loess(0)#summary": {
+    "hash": "435120707160",
+    "en": "Local polynomial regression (LOESS). Equivalent to R's `loess()`. With one predictor the default surface interpolates\nthe local fits at the vertices of a k-d tree as R does; with two to four predictors the surface is computed directly\nat every point (R's two-dimensional interpolation is not reproduced). The statistics (trace of the hat matrix,\none.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,\nrows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.",
+    "ja": "局所多項式回帰 (LOESS) です。R の `loess()` と同等です。説明変数が 1 つのときは、既定の曲面が R と同じく k-d 木の頂点での局所的な当てはめを補間します。説明変数が 2 つから 4 つのときは、すべての点で曲面を直接計算します (R の 2 次元の補間は再現しません)。統計量 (ハット行列のトレース、one.delta、two.delta、残差の標準誤差) は、R の既定が近似するのに対して正確な値です。式を使うと、欠測値のある行は重みとともに除かれます (R の na.omit)。観測が 1 つのときは R と同じくエラーです。"
+  },
+  "loess(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "loess(1)#@param data": {
+    "hash": "47b37bd24342",
+    "en": "Data frame containing the formula variables.",
+    "ja": "式の変数を含むデータフレームです。"
+  },
+  "loess(1)#@param formula": {
+    "hash": "3cb1aceef9b2",
+    "en": "Formula with the numeric response on the left and predictors on the right.",
+    "ja": "左辺に数値の応答、右辺に説明変数をもつ式です。"
+  },
+  "loess(1)#@param options": {
+    "hash": "608a33beba74",
+    "en": "See {@link LoessOptions}.",
+    "ja": "{@link LoessOptions} を参照してください。"
+  },
+  "loess(1)#summary": {
+    "hash": "86edbf1d3df7",
+    "en": "LOESS with a formula `\"y ~ x\"` or `\"y ~ x1 + x2\"` and a data frame (rows with a missing value left out).",
+    "ja": "式 `\"y ~ x\"` または `\"y ~ x1 + x2\"` とデータフレームによる LOESS です (欠測値を含む行は除きます)。"
+  },
+  "loessSmooth#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "loessSmooth#summary": {
+    "hash": "f676e466c0e2",
+    "en": "The loess curve at evenly spaced points over the range of x (R's scatter.smooth curve). Equivalent to R's\n`loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points. Pairs with a\nmissing or infinite value are left out, as R.",
+    "ja": "x の範囲を等間隔に区切った点での loess 曲線です (R の scatter.smooth の曲線)。R の `loess.smooth()` と同等です。既定は次数 1、スパン 2/3 の symmetric な loess で、50 点で評価します。欠測値または無限大の値を含む組は、R と同じく除かれます。"
+  },
+  "loessSmooth.x#summary": {
+    "hash": "625287b1cbca",
+    "en": "The evaluation points, evenly spaced over the range of x.",
+    "ja": "評価点です。x の範囲に等間隔に置きます。"
+  },
+  "loessSmooth.y#summary": {
+    "hash": "eb94354ed565",
+    "en": "The fitted loess values at them.",
+    "ja": "その点での loess の当てはめ値です。"
+  },
+  "nknotsSmspl#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "nknotsSmspl#summary": {
+    "hash": "c5c0734184f5",
+    "en": "The number of inner knots smooth.spline uses for n unique x values (`all.knots = FALSE`). Equivalent to R's\n`.nknots.smspl()`. n for n < 50, then growing like a power of n through 100 knots at n = 200, 140 at 800 and 200 at\n3200, and 200 + (n - 3200)^0.2 beyond.",
+    "ja": "相異なる x の値が n 個のとき、smooth.spline が使う内側の節点の数です (`all.knots = FALSE`)。R の `.nknots.smspl()` と同等です。n < 50 のときは n で、そこから n のべき乗で増え、n = 200 で 100 個、800 で 140 個、3200 で 200 個になり、それより大きいときは 200 + (n - 3200)^0.2 です。"
+  },
+  "ns#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ns#@param options": {
+    "hash": "bf52e49180f8",
+    "en": "See {@link SplineBasisOptions}; controls degrees of freedom, knots, and boundary knots for the natural spline.",
+    "ja": "{@link SplineBasisOptions} を参照してください。自然スプラインの自由度、節点、境界の節点を制御します。"
+  },
+  "ns#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
+  "ns#@throws": {
+    "hash": "1a19affa1cf6",
+    "en": "RangeError for no non-missing x, all interior knots on a boundary knot, or knots outside the boundary.",
+    "ja": "欠測でない x がない、内部の結び目がすべて境界の結び目に一致する、または結び目が境界の外にあるときは RangeError です。"
+  },
+  "ns#summary": {
+    "hash": "24f8c6d19750",
+    "en": "The basis of a natural cubic spline (linear beyond the boundary knots). Equivalent to `splines::ns()` in R. Unlike R,\ninterior knots outside the boundary knots are a clear error (R: \"NA/NaN/Inf in foreign function call\").",
+    "ja": "自然 3 次スプライン (境界の結び目の外側では線形) の基底です。R の `splines::ns()` と同等です。R と違い、境界の結び目の外にある内部の結び目は明確なエラーになります (R: \"NA/NaN/Inf in foreign function call\")。"
+  },
+  "periodicSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "periodicSpline#@param options": {
+    "hash": "c9aec439913b",
+    "en": "See {@link PeriodicSplineOptions}; controls the period and spline order.",
+    "ja": "{@link PeriodicSplineOptions} を参照してください。周期とスプラインの次数を制御します。"
+  },
+  "periodicSpline#@param x": {
+    "hash": "e104616547e3",
+    "en": "Numeric predictor values spanning less than one period.",
+    "ja": "1 周期未満にわたる数値の説明変数の値です。"
+  },
+  "periodicSpline#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
+  },
+  "periodicSpline#@throws": {
+    "hash": "6d2c00029089",
+    "en": "RangeError for an ord below 2, fewer than ord points, repeated x, missing values, or a range of x not below\n  the period.",
+    "ja": "ord が 2 未満、点が ord 個未満、x の重複、欠測値、または x の範囲が周期未満でないときは RangeError です。"
+  },
+  "periodicSpline#summary": {
+    "hash": "5b373a3f64a2",
+    "en": "The periodic interpolation spline through (x, y) with the given period (B-spline form on knots wrapped by the\nperiod). Equivalent to `splines::periodicSpline()` in R.",
+    "ja": "(x, y) を通り、指定した周期を持つ周期的補間スプラインです (周期で折り返した結び目の上の B スプライン形式)。`splines::periodicSpline()` と同等です。"
+  },
+  "polySpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polySpline#@param s": {
+    "hash": "04514e1f95ef",
+    "en": "Spline object to convert to its piecewise-polynomial representation.",
+    "ja": "区分多項式表現に変換するスプラインオブジェクトです。"
+  },
+  "polySpline#summary": {
+    "hash": "3ed790d440fd",
+    "en": "The polynomial form of a spline (npolySpline from nbSpline, ppolySpline from pbSpline). Equivalent to\n`splines::polySpline()` in R.",
+    "ja": "スプラインの多項式形式です (nbSpline からは npolySpline、pbSpline からは ppolySpline)。`splines::polySpline()` と同等です。"
+  },
+  "ppr(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ppr(0)#@param options": {
+    "hash": "25cf12a4d223",
+    "en": "See {@link PprOptions}; `nterms` is required.",
+    "ja": "{@link PprOptions} を参照してください。`nterms` は必須です。"
+  },
+  "ppr(0)#@param x": {
+    "hash": "7b7e14e2d682",
+    "en": "Predictor matrix, with one row per observation.",
+    "ja": "1 観測値につき 1 行をもつ説明変数の行列です。"
+  },
+  "ppr(0)#@param y": {
+    "hash": "a75ca6ca1b97",
+    "en": "Numeric response for each observation.",
+    "ja": "各観測値の数値の応答です。"
+  },
+  "ppr(0)#@throws": {
+    "hash": "1b4a93fa488d",
+    "en": "RangeError for missing values, weights of the wrong length or negative, nterms < 1 or nterms > maxTerms.",
+    "ja": "欠測値がある場合、重みの長さが違うか負の場合、nterms < 1 または nterms > maxTerms の場合は RangeError です。"
+  },
+  "ppr(0)#summary": {
+    "hash": "b3b65fc41d99",
+    "en": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
+    "ja": "1 つの応答の射影追跡回帰 y = yb + ys sum_m beta_m f_m(alpha_m' x) です。R の `ppr()` と同等です。Friedman の SMART の手順を rStats.js の平滑化で組んでいます。R の当てはめは SMART の Fortran の探索から得られ、データの順序・同順位・コンパイラに左右されるので、rStats.js の方向と gof は R とおおまかにしか一致しません (同順位のない滑らかなデータで数パーセント以内)。予測変数の行列と応答、または式とデータフレームで与えます。"
+  },
+  "ppr(1)#@param data": {
+    "hash": "47b37bd24342",
+    "en": "Data frame containing the formula variables.",
+    "ja": "式の変数を含むデータフレームです。"
+  },
+  "ppr(1)#@param formula": {
+    "hash": "3cb1aceef9b2",
+    "en": "Formula with the numeric response on the left and predictors on the right.",
+    "ja": "左辺に数値の応答、右辺に説明変数をもつ式です。"
+  },
+  "ppr(1)#@param options": {
+    "hash": "25cf12a4d223",
+    "en": "See {@link PprOptions}; `nterms` is required.",
+    "ja": "{@link PprOptions} を参照してください。`nterms` は必須です。"
+  },
+  "ppr(1)#summary": {
+    "hash": "1266308e006c",
+    "en": "Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
+    "ja": "式とデータフレームによる射影追跡回帰です (数値の予測変数。R の式のメソッド)。"
+  },
+  "pprPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pprPredict#summary": {
+    "hash": "ad53b7c2bc55",
+    "en": "Predictions of a ppr fit at new rows of the predictors: each ridge function interpolated linearly between the fitted\ncases and held constant beyond them. Equivalent to R's `predict.ppr()`.",
+    "ja": "ppr の当てはめの、予測変数の新しい行での予測です。各リッジ関数を当てはめたケースの間で線形に補間し、その外では一定に保ちます。R の `predict.ppr()` と同等です。"
+  },
+  "predictBasis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictBasis#@param fit": {
+    "hash": "2717a9c36711",
+    "en": "Spline basis specification returned by {@link bs} or {@link ns}.",
+    "ja": "{@link bs} または {@link ns} が返す、スプラインの基底の指定です。"
+  },
+  "predictBasis#@param newx": {
+    "hash": "38b9ab781f88",
+    "en": "New predictor values at which to evaluate the stored basis.",
+    "ja": "保存された基底を評価する新しい説明変数の値です。"
+  },
+  "predictBasis#summary": {
+    "hash": "161ec3b060eb",
+    "en": "The basis evaluated at new x with the knots of a fitted one (bs extrapolates the end polynomials, with R's warning;\nns linearly). Equivalent to R's `predict()`. For bs and ns bases.",
+    "ja": "当てはめ済みの基底の結び目を使って、新しい x で評価した基底です (bs は端の多項式で外挿し、R の警告を出します。ns は線形に外挿します)。R の `predict()` と同等です。bs と ns の基底に使います。"
+  },
+  "predictLoess#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictLoess#summary": {
+    "hash": "fcc33e985f7d",
+    "en": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard\nerrors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /\ntwo.delta.",
+    "ja": "新しい点での loess の当てはめの予測値です (説明変数が 1 つのときは点ごとの数値、複数のときは行)。R の `predict.loess()` と同等です。補間した曲面では、データの範囲の外は (R と同じく) NaN です。`se` を指定すると、標準誤差 s ||l|| (l は予測の作用素の行)、残差の尺度、および自由度 one.delta^2 / two.delta も返します。"
+  },
+  "predictLoess.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
+  "predictLoess.df#summary": {
+    "hash": "ea36b4045c5c",
+    "en": "The degrees of freedom one.delta^2 / two.delta (with `se`).",
+    "ja": "自由度 one.delta^2 / two.delta です (`se` を指定した場合)。"
+  },
+  "predictLoess.fit#summary": {
+    "hash": "99f15fd39d08",
+    "en": "The predicted values.",
+    "ja": "予測値です。"
+  },
+  "predictLoess.residualScale#summary": {
+    "hash": "c1d8340dc2a5",
+    "en": "The residual scale s (with `se`).",
+    "ja": "残差の尺度 s です (`se` を指定した場合)。"
+  },
+  "predictLoess.se#summary": {
+    "hash": "83dcf055bcba",
+    "en": "The standard errors of the predictions (with `se`).",
+    "ja": "予測の標準誤差です (`se` を指定した場合)。"
+  },
+  "predictSmoothSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictSmoothSpline#@throws": {
+    "hash": "e83eee5425a7",
+    "en": "RangeError for a negative or non-integer `deriv`.",
+    "ja": "`deriv` が負、または整数でないときは RangeError です。"
+  },
+  "predictSmoothSpline#summary": {
+    "hash": "1742a9c8de5e",
+    "en": "Values (or derivatives) of a smoothing spline at new x. Equivalent to R's `predict.smooth.spline()`. Beyond the range\nof the data the spline continues as a straight line (the boundary value and slope; the second and third derivatives\n0 there). NaN for a missing x.",
+    "ja": "新しい x での平滑化スプラインの値 (または導関数) です。R の `predict.smooth.spline()` と同等です。データの範囲の外では、スプラインは直線として続きます (境界での値と傾き。2 階と 3 階の導関数はそこで 0)。x が欠測値のときは NaN です。"
+  },
+  "predictSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictSpline#@param options": {
+    "hash": "28f62bfd811e",
+    "en": "Optional derivative order (`deriv`), default 0 for the function itself.",
+    "ja": "省略可能な導関数の階数 (`deriv`) です。既定は 0 で、関数そのものを表します。"
+  },
+  "predictSpline#@param s": {
+    "hash": "4d62aa26e80b",
+    "en": "Spline object to evaluate.",
+    "ja": "評価するスプラインオブジェクトです。"
+  },
+  "predictSpline#@param x": {
+    "hash": "78141e7d2180",
+    "en": "Predictor values at which to evaluate the spline.",
+    "ja": "スプラインを評価する説明変数の値です。"
+  },
+  "predictSpline#@throws": {
+    "hash": "4016039059a7",
+    "en": "RangeError for a derivative outside 0..3 or a missing x.",
+    "ja": "微分の階数が 0..3 の範囲外、または欠測の x のときは RangeError です。"
+  },
+  "predictSpline#summary": {
+    "hash": "27b0411d0275",
+    "en": "Evaluates a spline object (or a derivative, 0 to 3) at x. Natural splines extrapolate linearly; periodic ones wrap x\ninto a period; backSpline's result is NaN outside its knots. Equivalent to R's `predict()`. For spline objects.",
+    "ja": "スプラインオブジェクト (またはその微分、0 から 3 階) を x で評価します。自然スプラインは線形に外挿し、周期的スプラインは x を 1 周期に折り返します。backSpline の結果は結び目の外では NaN です。R の `predict()` と同等です。スプラインオブジェクトに使います。"
+  },
+  "predictSpline.x#summary": {
+    "hash": "d8577a007fe4",
+    "en": "The points the spline was evaluated at (the input `x`).",
+    "ja": "スプラインを評価した点です (入力の `x`)。"
+  },
+  "predictSpline.y#summary": {
+    "hash": "c04eb421d1a5",
+    "en": "The values of the spline (or of its derivative) at `x`.",
+    "ja": "`x` でのスプラインの値 (またはその導関数の値) です。"
+  },
+  "runmed#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "runmed#@throws": {
+    "hash": "1f88c2b14f09",
+    "en": "RangeError for a negative k, or a missing value with `naAction: \"fail\"`.",
+    "ja": "k が負、または `naAction: \"fail\"` で欠測値があるときは RangeError です。"
+  },
+  "runmed#summary": {
+    "hash": "62add9951589",
+    "en": "Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()`. Both of R's algorithms give the\nsame values. An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.",
+    "ja": "Tukey の端の規則を使った、奇数のスパン k の移動中央値です。R の `runmed()` と同等です。R の 2 つのアルゴリズムは同じ値を返します。偶数の k は奇数 (k + 1) にし、n より大きい k は k <= n の最大の奇数にします。どちらも R の警告を伴います。"
+  },
+  "smoothEnds#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "smoothEnds#@throws": {
+    "hash": "a906dd3b49cf",
+    "en": "RangeError for a k that is not odd and positive.",
+    "ja": "k が奇数で正の数でないときは RangeError です。"
+  },
+  "smoothEnds#summary": {
+    "hash": "59a6580975e2",
+    "en": "Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule.\nEquivalent to R's `smoothEnds()`. `y` is the vector whose ends are replaced (the interior is kept); positions 2 to\nk2 get the medians of the symmetric windows of `y` that fit (3, 5, ..., k), then the first and last values Tukey's\nrule on the smoothed neighbours. Missing values are left out of the medians.",
+    "ja": "移動中央値による平滑化の両端を、幅を減らした奇数の窓の中央値と Tukey の端点の規則で平滑化します。R の `smoothEnds()` と同等です。`y` は両端を置き換えるベクトルです (内部はそのまま残ります)。2 番目から k2 番目の位置には、収まる範囲の `y` の対称な窓 (3、5、...、k) の中央値を与え、最初と最後の値には、平滑化した隣の値に Tukey の規則を適用します。欠測値は中央値の計算から除きます。"
+  },
+  "smoothSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "smoothSpline#@throws": {
+    "hash": "115b83d2c1f4",
+    "en": "RangeError for missing or infinite values, fewer than four unique x, invalid weights, or both spar and lambda.",
+    "ja": "欠測値か無限大の値がある、相異なる x が 4 つ未満、重みが不正、または spar と lambda の両方を指定したときは RangeError です。"
+  },
+  "smoothSpline#summary": {
+    "hash": "4b8fe7f51424",
+    "en": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
+    "ja": "3 次の平滑化スプラインです。R の `smooth.spline()` と同等です。平滑化パラメータは、与える (`spar` または `lambda`)、目標の `df` から求める、または一般化 (既定) もしくは通常のクロスバリデーションで選ぶ、のいずれかです。R の内部の近似を再現しているので、spar、lambda、df は R と同じ意味になります (1/3 に対するペナルティの 0.333、対角成分 3 から nk - 3 にわたる比、探索の最後の点での当てはめ)。"
+  },
+  "splineDesign#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineDesign#@param knots": {
+    "hash": "9fef018c3742",
+    "en": "Non-decreasing knot sequence defining the B-spline basis.",
+    "ja": "B-スプラインの基底を定める、非減少の節点列です。"
+  },
+  "splineDesign#@param options": {
+    "hash": "9e8d2c194155",
+    "en": "See {@link SplineDesignOptions}; controls spline order, derivatives, and boundary behavior.",
+    "ja": "{@link SplineDesignOptions} を参照してください。スプラインの次数、導関数、境界での振る舞いを制御します。"
+  },
+  "splineDesign#@param x": {
+    "hash": "a1fab51466f5",
+    "en": "Evaluation points for the basis functions.",
+    "ja": "基底関数を評価する点です。"
+  },
+  "splineDesign#@throws": {
+    "hash": "8377bcdccb4e",
+    "en": "RangeError for missing values, too few knots, knots all equal (no interval: the B-splines are not defined;\n  R returns a row), an invalid ord or derivs, or x outside the inner knots without outerOk.",
+    "ja": "欠測値、結び目の不足、すべて等しい結び目 (区間がなく、B スプラインが定義されません。R は 1 行を返します)、不正な ord や derivs があるとき、または outerOk なしで x が内側の結び目の外にあるときは RangeError です。"
+  },
+  "splineDesign#summary": {
+    "hash": "02166d37273e",
+    "en": "The design matrix of the B-splines of order ord on the knots at x (one row per x, one column per B-spline), or of\ntheir derivatives. Equivalent to `splines::splineDesign()` in R. Dense only (R's sparse form is left out).",
+    "ja": "結び目の上の次数 ord の B スプラインを x で評価した計画行列 (x ごとに 1 行、B スプラインごとに 1 列)、またはその微分です。R の `splines::splineDesign()` と同等です。密な行列のみです (R の疎な形式は含みません)。"
+  },
+  "splineKnots#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineKnots#@param s": {
+    "hash": "223361e95210",
+    "en": "Spline object whose knot sequence is returned.",
+    "ja": "節点列を返すスプラインオブジェクトです。"
+  },
+  "splineKnots#summary": {
+    "hash": "1703f6cfdee6",
+    "en": "The knots of a spline object. Equivalent to `splines::splineKnots()` in R.",
+    "ja": "スプラインオブジェクトの結び目です。R の `splines::splineKnots()` と同等です。"
+  },
+  "splineOrder#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineOrder#@param s": {
+    "hash": "848a2faee7d8",
+    "en": "Spline object whose order is returned.",
+    "ja": "次数を返すスプラインオブジェクトです。"
+  },
+  "splineOrder#summary": {
+    "hash": "ff987fa898cc",
+    "en": "The order of a spline object (4 for the cubic polynomial forms). Equivalent to `splines::splineOrder()` in R.",
+    "ja": "スプラインオブジェクトの次数 (order) です (3 次の多項式形式では 4)。R の `splines::splineOrder()` と同等です。"
+  },
+  "supsmu#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "supsmu#@param options": {
+    "hash": "c51915113fb0",
+    "en": "See {@link SupsmuOptions}; controls the smoothing span and periodicity.",
+    "ja": "{@link SupsmuOptions} を参照してください。平滑化のスパンと周期性を制御します。"
+  },
+  "supsmu#@param x": {
+    "hash": "a7c7f12e8483",
+    "en": "Numeric predictor or time values.",
+    "ja": "数値の説明変数または時刻の値です。"
+  },
+  "supsmu#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
+  },
+  "supsmu#@throws": {
+    "hash": "92e690623a86",
+    "en": "RangeError for a span outside [0, 1], weights of the wrong length, or periodic x outside [0, 1].",
+    "ja": "スパンが [0, 1] の範囲の外、重みの長さが違う、または周期的な x が [0, 1] の範囲の外のときは RangeError です。"
+  },
+  "supsmu#summary": {
+    "hash": "6e76e1e00964",
+    "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.\nObservations with a missing or infinite value are left out with R's warning. The\nresult has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `\"cv\"` the\nresult differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.",
+    "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。欠測値または無限大の値を含む観測は、R の警告とともに除かれます。結果は相異なる x を持ちます。x が同じ観測は R と同じく y の順に並べ、その当てはめを平均します。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。"
+  },
+  "supsmu.x#summary": {
+    "hash": "6b8c2c3917e5",
+    "en": "The unique x values, sorted.",
+    "ja": "一意な x の値です。昇順に並べています。"
+  },
+  "supsmu.y#summary": {
+    "hash": "50e8c30ec3e0",
+    "en": "The smoothed values at them.",
+    "ja": "その点での平滑化した値です。"
+  },
+  "tukeySmooth#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "tukeySmooth#@throws": {
+    "hash": "657e8a9aa44e",
+    "en": "RangeError for missing values or an unknown kind.",
+    "ja": "欠測値がある、または未知の種類のときは RangeError です。"
+  },
+  "tukeySmooth#summary": {
+    "hash": "eb08b2e551a5",
+    "en": "Tukey's running-median smoothers (3RS3R, 3RSS, 3RSR, 3R, 3, S), with twicing. Equivalent to R's `smooth()`. R's\nbookkeeping errors are not imitated: the stages after a splitting step always run, the end rule `\"copy\"` copies in\nevery kind, and `doEnds` is as given.",
+    "ja": "twicing を伴う Tukey の移動中央値による平滑化です (3RS3R、3RSS、3RSR、3R、3、S)。R の `smooth()` と同等です。R の記録上の誤りは模倣しません。分割の段階の後の段階は常に実行し、端の規則 `\"copy\"` はどの種類でも値をコピーし、`doEnds` は与えたとおりに扱います。"
+  }
+}

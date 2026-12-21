@@ -1,0 +1,19 @@
+step kmeans 20 centers
+  gc ok
+step dist + hclust
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step bclust
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step classIntervals bclust
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+In addition: Warning message:
+In classIntervals(x, 5, style = "bclust", verbose = FALSE) :
+  jittering in bclust
+  error: bclust failed after jittering
+  gc ok
+END

@@ -1,0 +1,26 @@
+names: method subjects raters irr.name value stat.name statistic p.value 
+List of 7
+ $ subjects : int 4
+ $ raters   : int 3
+ $ irr.name : chr "W"
+ $ value    : num 0.644
+ $ stat.name: chr "Chisq(3)"
+ $ statistic: num 5.8
+ $ p.value  : num 0.122
+List of 8
+ $ subjects : int 4
+ $ raters   : int 3
+ $ irr.name : chr "W"
+ $ value    : num 0.7
+ $ stat.name: chr "Chisq(3)"
+ $ statistic: num 6.3
+ $ p.value  : num 0.0979
+ $ error    : chr "Coefficient may be incorrect due to ties"
+List of 7
+ $ subjects : int 4
+ $ raters   : int 3
+ $ irr.name : chr "Wt"
+ $ value    : num 0.75
+ $ stat.name: chr "Chisq(3)"
+ $ statistic: num 6.75
+ $ p.value  : num 0.0803

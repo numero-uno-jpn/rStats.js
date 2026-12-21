@@ -1,0 +1,50 @@
+[
+ {
+  "test": "test/format.test.ts > families metagen",
+  "message": "Error: Snapshot `families > metagen 1` mismatched"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 formats the named-table result families using the reference inputs",
+  "message": "AssertionError: expected false to be true // Object.is equality"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 recognizes the shared rows/cols/values named-matrix shape",
+  "message": "AssertionError: expected [ { label: 'c1' }, { label: 'c2' } ] to deeply equal [ 'c1', 'c2' ]"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts > format 1.46.0 b2, stage 3 back-transforms the reference OR by default and labels the log scale when disabled",
+  "message": "AssertionError: expected 'Number of studies: k = 5\\nHeterogenei…' to contain 'Test of heterogeneity'"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples en",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ja",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples zh-Hans",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ko",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples es",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples de",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples fr",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples pt-BR",
+  "message": "AssertionError: expected [ 'label Estimate (nlsSummary)', …(5) ] to deeply equal []"
+ }
+]

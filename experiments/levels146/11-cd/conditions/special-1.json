@@ -1,0 +1,101 @@
+[
+{
+"function": "besselJ",
+"file": "functions/special/bessel-j.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms",
+"message": "needs a continued fraction of about",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[500000000,100000000]}",
+"observedMessage": "besselJ: x = 500000000, nu = 100000000 needs a continued fraction of about 400000000 terms (at most 2^25)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x is just below nu so that the recurrence needs more than 2^31 steps",
+"message": "needs a recurrence of about",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2900000000,3000000000]}",
+"observedMessage": "besselJ: x = 2900000000, nu = 3000000000 needs a recurrence of about 3000000000 steps (at most 2^31)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "choose",
+"file": "functions/special/choose.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by the function",
+"message": "unknown option 'foo' for choose",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for choose (known: rCompatible)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lchoose",
+"file": "functions/special/lchoose.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by lchoose",
+"message": "unknown option 'foo' for lchoose",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,2,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for lchoose (known: rCompatible)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "psigamma",
+"file": "functions/special/psigamma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name not in the known option keys is passed in the options object",
+"message": "unknown option 'foo' for psigamma",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,2,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for psigamma (known: rCompatible)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "trigamma",
+"file": "functions/special/trigamma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known trigamma options",
+"message": "unknown option 'foo' for trigamma",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for trigamma (known: rCompatible)",
+"triggerStatus": "verified"
+}
+]
+}
+]

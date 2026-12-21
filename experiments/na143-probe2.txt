@@ -1,0 +1,24 @@
+polr omit : fit= 13 pred= 13 probs= 13 res= 0 summ= TRUE 
+survfit omit : n= 14 times= 11 
+manova omit : res= 14 fit= 14 summ= FALSE 
+t.test formula omit : -1.079592 
+kruskal formula omit : 2.1 
+lm newdata NA omit : 1.706647       NA 
+polr exclude : fit= 15 pred= 15 probs= 15 res= 0 summ= TRUE 
+survfit exclude : n= 14 times= 11 
+manova exclude : res= 15 fit= 15 summ= FALSE 
+t.test formula exclude : -1.079592 
+kruskal formula exclude : 2.1 
+lm newdata NA exclude : 1.706647       NA 
+polr fail : ERROR: missing values in object 
+survfit fail : ERROR: missing values in object 
+manova fail : ERROR: missing values in object 
+t.test formula fail : -1.079592 
+kruskal formula fail : ERROR: missing values in object 
+lm newdata NA fail : ERROR: missing values in object 
+polr pass : ERROR: missing value where TRUE/FALSE needed 
+survfit pass : ERROR: missing value where TRUE/FALSE needed 
+manova pass : ERROR: NA/NaN/Inf in 'y' 
+t.test formula pass : -1.079592 
+kruskal formula pass : 2.1 
+lm newdata NA pass : ERROR: NA/NaN/Inf in 'x' 

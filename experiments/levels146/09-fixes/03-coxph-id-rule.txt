@@ -1,0 +1,15 @@
+1 shared id, <=1 event per id: var naive n n.id      1.37192981461077 NA 8 4
+1 the same with cluster(id)                          0.827376659517364 1.37192981461077 8 NA
+1 the same with robust = TRUE, id                    0.827376659517364 1.37192981461077 8 4
+1 no id, robust = TRUE (per row)                     1.13739062739547 1.37192981461077 8 NA
+2 shared id, id 1 two events: var naive n n.id       0.466752940070207 0.783039766513205 8 4
+2 robust = FALSE                                     0.783039766513205 NA 8 4
+3 unique id, robust = TRUE                           0.397260470695281 0.783039766513205 8 8
+4 id 1's second event row dropped (NA x)             1.38980446411068 NA 7 4
+4 the same with cluster(id)                          0.819189267761876 1.38980446411068 7 NA
+5 counting process, an event row of id 1 dropped     0.0860730202908954 NA 10 8
+6 strata, id 1 one event in each stratum             24.984571462797 663516662.115871 8 4  [W] Ran out of iterations and did not converge
+6 the same with cluster(id)                          24.984571462797 663516662.115871 8 NA  [W] Ran out of iterations and did not converge
+7 integer weights, id, <=1 event per id              1.47327275261852 NA 8 4
+8 D summary coefficients                             1.37580652728076 3.95826788690251 0.884895342124257 0.68319319381139 2.01378839798655 0.0440317543377063
+8 D robscore                                         1.18239844569928 1 0.276868260070004

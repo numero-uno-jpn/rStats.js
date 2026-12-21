@@ -1,0 +1,12 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-omega.R (1.35.1 P3t): psych's omega (nfactors; covmat as a correlation matrix given in place of the data) on data of a general factor and three group factors (p items), with the input axes. One observation and a constant item (correlations NA: psych refuses: I am sorry, missing values in the correlation matrix) are cases of their own outside the arrays, as their first run hid the other factors of half the rows.",
+  "seeds": [1351611, 1351612, 1351613, 1351614, 1351615],
+  "functions": {
+    "omega": {
+      "export": "omega",
+      "factors": ["nfactors", "covmat", "@na", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "p"],
+      "custom": ["covmat"],
+      "extra": { "p": ["default", "6", "12"] }
+    }
+  }
+}

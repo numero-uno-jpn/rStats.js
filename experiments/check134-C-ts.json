@@ -1,0 +1,867 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "forecast": "9.0.2",
+  "tseries": "0.10.63",
+  "series": {
+    "wn": [0.1317339887, -0.2091320226, 0.4774019661, 0.1913359548, -0.0673300564999995, -0.2985960678, 0.497537920900001, 0.321071909600001, 0.1720058983, 0.0503398870000007, -0.0439261243000004, -0.110792135600001, -0.150258146899999, -0.162324158199999, -0.1469901695, -0.1042561808, -0.0341221920999981, 0.0634117966000005, 0.188345785300001, 0.340679774000002, -0.479586237299998, -0.272452248600001, -0.0379182598999996, 0.224015728800001, -0.486650282500001, -0.1699162938, 0.174217694900001, -0.454248316399998, -0.0553143276999961, 0.371019660999998, -0.1752463503, 0.305887638400002, -0.185578372899997, 0.350355615800005, -0.0863103955, -0.495576406799998, 0.122557581900004, -0.231908429399994, 0.441025559300002, 0.141359548000004, -0.130906463299993, -0.375772474599998, 0.406761514100005, 0.2166955028, 0.0540294915000032, -0.0812365198000009, -0.189102531099998, -0.269568542399995, -0.322634553699999, -0.348300565000002, -0.346566576300006, -0.317432587599995, -0.260898598899999, -0.176964610200002, -0.0656306214999915, 0.0731033672000052, 0.239237355900002, 0.432771344600013, -0.346294666700004, -0.0979606779999926, 0.17777331069999, 0.480907299400002, -0.188558711899987, 0.169375276799997, -0.445290734499991, -0.032556745800008, 0.407577242900004, -0.124888768399984, 0.3700452203, -0.107620791000002, 0.442113197699996, 0.0192471864000083, -0.376218824899993, 0.255715163800005, -0.0849508474999965, -0.398216858799998, 0.315917129900015, 0.0574511185999995, -0.173614892699987, -0.377280903999974, 0.446453084700011, 0.297587073399995, 0.176121062100009, 0.0820550508000224, 0.0153890395000076, -0.0238769717999787, -0.0357429830999934, -0.0202089944000079, 0.0227249943000061, 0.0930589829999917, 0.190792971700006, 0.31592696040002, 0.468460949100006, -0.351605062200008, -0.144271073499993, 0.0904629152000211, 0.352596903900007, -0.357869107399978, -0.0409351187000198, 0.303398869999995, -0.32486714129999, 0.074266847399997, -0.499199163899988, -0.0452651751999724, 0.436068813500015, -0.0551971977999983, 0.480936790900017, 0.0444707795999761, -0.36459523169998, 0.253738757000008, -0.100527254300005, -0.427393265599989, 0.273140723100028, 0.00107471180001539, -0.243591299499997, -0.460857310799952, 0.349276677899979, 0.186810666600024, 0.0517446553000127, -0.0559213559999989],
+    "rw": [0.1317339887, -0.0773980338999999, 0.4000039322, 0.591339887, 0.524009830500001, 0.2254137627, 0.722951683600002, 1.0440235932, 1.2160294915, 1.2663693785, 1.2224432542, 1.1116511186, 0.961392971700003, 0.799068813500004, 0.652078644000004, 0.547822463200004, 0.513700271100005, 0.577112067700006, 0.765457853000007, 1.10613762700001, 0.626551389700011, 0.35409914110001, 0.316180881200011, 0.540196610000012, 0.0535463275000109, -0.116369966299989, 0.057847728600012, -0.396400587799986, -0.451714915499982, -0.0806952544999834, -0.255941604799984, 0.049946033600018, -0.135632339299979, 0.214723276500027, 0.128412881000027, -0.367163525799971, -0.244605943899967, -0.476514373299961, -0.0354888139999591, 0.105870734000045, -0.0250357292999485, -0.400808203899946, 0.00595331020005829, 0.222648813000059, 0.276678304500062, 0.195441784700061, 0.00633925360006315, -0.263229288799932, -0.58586384249993, -0.934164407499933, -1.28073098379994, -1.59816357139993, -1.85906217029993, -2.03602678049994, -2.10165740199993, -2.02855403479992, -1.78931667889992, -1.35654533429991, -1.70284000099991, -1.8008006789999, -1.62302736829991, -1.14212006889991, -1.3306787807999, -1.1613035039999, -1.60659423849989, -1.6391509842999, -1.2315737413999, -1.35646250979988, -0.986417289499881, -1.09403808049988, -0.651924882799887, -0.632677696399878, -1.00889652129987, -0.753181357499867, -0.838132204999863, -1.23634906379986, -0.920431933899846, -0.862980815299847, -1.03659570799983, -1.41387661199981, -0.967423527299798, -0.669836453899802, -0.493715391799794, -0.411660340999771, -0.396271301499764, -0.420148273299742, -0.455891256399736, -0.476100250799743, -0.453375256499737, -0.360316273499746, -0.16952330179974, 0.14640365860028, 0.614864607700286, 0.263259545500278, 0.118988472000285, 0.209451387200306, 0.562048291100313, 0.204179183700336, 0.163244065000316, 0.466642935000311, 0.141775793700321, 0.216042641100318, -0.283156522799669, -0.328421697999642, 0.107647115500373, 0.0524499177003744, 0.533386708600392, 0.577857488200368, 0.213262256500388, 0.467001013500396, 0.366473759200391, -0.0609195063995972, 0.21222121670043, 0.213295928500446, -0.0302953709995509, -0.491152681799503, -0.141876003899523, 0.0449346627005011, 0.0966793180005138, 0.0407579620005148]
+  },
+  "res": {
+    "adf_wn": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "adfexpl_wn": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "kpss_wn": {
+      "ok": true,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "kpssT_wn": {
+      "ok": true,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "pp_wn": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "ppt_wn": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "jb_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "box_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "armle_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "arols_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima100_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima212_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima011_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima0_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_wn": {
+      "error": "Croston's model only applies to non-negative data",
+      "warnings": []
+    },
+    "spec_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_wn": {
+      "ok": true,
+      "warnings": []
+    },
+    "adf_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "adfexpl_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "kpss_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "kpssT_rw": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "pp_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "ppt_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "jb_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "box_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "armle_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "arols_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima100_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima212_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima011_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima0_rw": {
+      "ok": true,
+      "warnings": ["possible convergence problem: optim gave code = 1"]
+    },
+    "ets_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_rw": {
+      "error": "Croston's model only applies to non-negative data",
+      "warnings": []
+    },
+    "spec_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_rw": {
+      "ok": true,
+      "warnings": []
+    },
+    "adf_line": {
+      "ok": true,
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "adfexpl_line": {
+      "ok": true,
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "kpss_line": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "kpssT_line": {
+      "ok": true,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "pp_line": {
+      "error": "Singularities in regression",
+      "warnings": []
+    },
+    "ppt_line": {
+      "error": "Singularities in regression",
+      "warnings": []
+    },
+    "jb_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "box_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "armle_line": {
+      "error": "non-finite finite-difference value [1]",
+      "warnings": []
+    },
+    "arols_line": {
+      "ok": true,
+      "warnings": ["model order:  2 singularities in the computation of the projection matrix results are only valid up to model order 1"]
+    },
+    "arima100_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima212_line": {
+      "error": "non-stationary AR part from CSS",
+      "warnings": []
+    },
+    "arima011_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima0_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "spec_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_line": {
+      "ok": true,
+      "warnings": []
+    },
+    "adf_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "adfexpl_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "kpss_const": {
+      "ok": true,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "kpssT_const": {
+      "ok": true,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "pp_const": {
+      "error": "Singularities in regression",
+      "warnings": []
+    },
+    "ppt_const": {
+      "error": "Singularities in regression",
+      "warnings": []
+    },
+    "jb_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_const": {
+      "error": "0 (non-NA) cases",
+      "warnings": []
+    },
+    "box_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_const": {
+      "error": "zero-variance series",
+      "warnings": []
+    },
+    "armle_const": {
+      "error": "non-finite value supplied by optim",
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "arols_const": {
+      "ok": true,
+      "warnings": ["model order:  1 singularities in the computation of the projection matrix results are only valid up to model order 0"]
+    },
+    "arima100_const": {
+      "error": "non-finite value supplied by optim",
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "arima212_const": {
+      "error": "initial value in 'vmmin' is not finite",
+      "warnings": []
+    },
+    "arima011_const": {
+      "error": "initial value in 'vmmin' is not finite",
+      "warnings": []
+    },
+    "arima0_const": {
+      "error": "non-finite value supplied by optim",
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "ets_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "spec_const": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_const": {
+      "error": "zero-variance series",
+      "warnings": []
+    },
+    "adf_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "adfexpl_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "kpss_seas": {
+      "ok": true,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "kpssT_seas": {
+      "ok": true,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "pp_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ppt_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "jb_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "box_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "armle_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "arols_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima100_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima212_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima011_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima0_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "spec_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "adf_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "adfexpl_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "kpss_short": {
+      "ok": true,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "kpssT_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "pp_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ppt_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "jb_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ter_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "box_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "acf_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "pacf_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ar_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "armle_short": {
+      "ok": true,
+      "warnings": ["possible convergence problem: optim gave code = 1"]
+    },
+    "arols_short": {
+      "ok": true,
+      "warnings": ["model order:  4 singularities in the computation of the projection matrix results are only valid up to model order 3"]
+    },
+    "arima100_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima212_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima011_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima0_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ses_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "holt_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "thetaf_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "croston_short": {
+      "error": "Croston's model only applies to non-negative data",
+      "warnings": []
+    },
+    "spec_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "specar_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "po": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "po_wn": {
+      "ok": true,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "runs": {
+      "ok": true,
+      "warnings": []
+    },
+    "white": {
+      "ok": true,
+      "warnings": []
+    },
+    "ccf": {
+      "ok": true,
+      "warnings": []
+    },
+    "stl_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "stl7_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "decompose_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "hw_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "hwmult_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "sarima_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "sarima_over_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "fhw_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "stlf_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "mstl_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "tslm_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "ocsb_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "structts_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "checkres_seas": {
+      "ok": true,
+      "warnings": []
+    },
+    "stl_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "stl7_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "decompose_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "hw_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "hwmult_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "autoarima_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "sarima_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "sarima_over_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "fhw_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "stlf_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "mstl_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "tslm_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "ocsb_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "structts_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "checkres_AirPassengers": {
+      "ok": true,
+      "warnings": []
+    },
+    "hw_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "hw_noseas": {
+      "ok": true,
+      "warnings": []
+    },
+    "hw_exp": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_na": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_na_css": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_over": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_overml": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_lh_css": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_fixed": {
+      "ok": true,
+      "warnings": []
+    },
+    "arima_fixed_tp": {
+      "ok": true,
+      "warnings": ["some AR parameters were fixed: setting transform.pars = FALSE"]
+    },
+    "acf_na": {
+      "ok": true,
+      "warnings": []
+    },
+    "stl_short": {
+      "ok": true,
+      "warnings": []
+    },
+    "ets_freq52": {
+      "ok": true,
+      "warnings": ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."]
+    },
+    "ets_na": {
+      "ok": true,
+      "warnings": ["1 missing value deleted"]
+    },
+    "ets_mult_neg": {
+      "error": "Inappropriate model for data with negative or zero values",
+      "warnings": []
+    },
+    "autoarima_na": {
+      "ok": true,
+      "warnings": []
+    },
+    "predict_arima": {
+      "ok": true,
+      "warnings": []
+    },
+    "forecast_arima": {
+      "ok": true,
+      "warnings": []
+    },
+    "forecast_ets": {
+      "ok": true,
+      "warnings": []
+    },
+    "dm": {
+      "ok": true,
+      "warnings": []
+    },
+    "dm_same": {
+      "error": "Variance of DM statistic is zero",
+      "warnings": []
+    },
+    "tsdiag": {
+      "ok": true,
+      "warnings": []
+    },
+    "cpgram": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

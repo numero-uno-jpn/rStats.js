@@ -1,0 +1,2 @@
+src/format/families.ts(687,64): error TS18046: 'x.studlab' is of type 'unknown'.
+test/formatB2146-stage3.test.ts(35,30): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.

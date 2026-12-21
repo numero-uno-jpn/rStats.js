@@ -1,0 +1,30 @@
+eqb 0.5 only : -0.5  0.5 
+low -1 high 2 only : -1  2 
+eqb 0.5, low -1 high 2 : -0.5  0.5 
+eqb 0.5, high 2 : -0.5  0.5 
+low 2 high 0.5 : 2.0 0.5  [Equivalence interval does not include zero.] 
+low 2 high 0.5 TOST p : 0.81732231567 0.99944691091 0.06301106089  [Equivalence interval does not include zero.] 
+low 0 high 0 : 0 0 
+constant scale 1 mu 0 wilcox.test :  0.0000000000000  0.0001554001554 -6.0000000000000 -6.0000000000000 -6.0000000000000 
+constant scale 1 mu 0 wilcox_TOST : ERROR: missing value where TRUE/FALSE needed  [cannot compute confidence interval when all observations are tied] 
+constant scale 1 mu 0.5 wilcox.test :  0.0000000000000  0.0001554001554 -6.0000000000000 -6.0000000000000 -6.0000000000000 
+constant scale 1 mu 0.5 wilcox_TOST : ERROR: missing value where TRUE/FALSE needed  [cannot compute confidence interval when all observations are tied] 
+constant scale 1 mu -0.5 wilcox.test :  0.0000000000000  0.0001554001554 -6.0000000000000 -6.0000000000000 -6.0000000000000 
+constant scale 1 mu -0.5 wilcox_TOST : ERROR: missing value where TRUE/FALSE needed  [cannot compute confidence interval when all observations are tied] 
+constant scale 1e-300 mu 0 wilcox.test :   0.000000000e+00   1.554001554e-04 -6.000000000e-300 -6.000000000e-300 -6.000000000e-300 
+constant scale 1e-300 mu 0 wilcox_TOST : ERROR: lower < upper  is not fulfilled 
+constant scale 1e-300 mu 0.5 wilcox.test :   0.000000000e+00   1.554001554e-04 -6.000000000e-300 -6.000000000e-300 -6.000000000e-300 
+constant scale 1e-300 mu 0.5 wilcox_TOST : ERROR: lower < upper  is not fulfilled 
+constant scale 1e-300 mu -0.5 wilcox.test :   6.400000000e+01   1.554001554e-04 -6.000000000e-300 -6.000000000e-300 -6.000000000e-300 
+constant scale 1e-300 mu -0.5 wilcox_TOST : ERROR: lower < upper  is not fulfilled 
+x161 scale 1 mu 0.5 : 140.00000000000   0.09340948611  -2.00000000000   1.00000000000  -1.00000000000 
+x161 scale 1e300 mu 0.5 :   1.5350000e+02   1.6545818e-01 -2.0000000e+300  1.0000000e+300 -1.0000000e+300 
+x161 scale 1e300 mu 0 :   1.535000000e+02   3.684940338e-01 -2.000000000e+300  1.000000000e+300 -1.000000000e+300 
+constant scale 1 approx : ERROR: missing value where TRUE/FALSE needed  [cannot compute confidence interval when all observations are tied] 
+constant scale 1e-300 approx : ERROR: lower < upper  is not fulfilled 
+x161 scale 1 approx 0.8 :  1.400000000e+02  9.429345968e-02 -1.999988042e+00  8.817052508e-05 -9.999706487e-01 
+x161 scale 1e+300 approx 0.8 :   1.535000000e+02   1.660828342e-01 -2.000000000e+300  -2.458290220e+58 -1.000000000e+300  [_NOT_ converged in 1000 iterations] 
+x161 1e300 wilcox_TOST : Error in cat(label, ":", if (is.character(v)) v else format(v, digits = 10),  : 
+  argument 3 (type 'list') cannot be handled by 'cat'
+Calls: say -> cat
+Execution halted

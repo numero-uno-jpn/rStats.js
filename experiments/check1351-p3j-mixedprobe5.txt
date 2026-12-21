@@ -1,0 +1,73 @@
+P1
+case 240 confint.lmer level 0.5
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+ delta.cutoff 0.125 
+  warnings: 8 unexpected decrease in profile: using minstep | non-monotonic profile for .sig01 | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization al 
+                          25 %               75 %
+.sig01       0.000000000000000  0.758533139012109
+.sigma       1.254797836434322  1.849887617688413
+(Intercept)  5.233825648181176  6.691174340599209
+Aa2          0.764785456865742  2.646214528649808
+Aa3         -2.645600999522519 -0.121399019910421
+ delta.cutoff 0.03125 
+  warnings: 7 unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned 
+                          25 %               75 %
+.sig01       0.000000000000000  0.747889904853382
+.sigma       1.248442805766011  1.845943193286910
+(Intercept)  5.233816537342600  6.691183462721110
+Aa2          0.764773694823714  2.646226305258534
+Aa3         -2.645616779957831 -0.121383219931818
+ delta.cutoff 0.0078125 
+  warnings: 16 unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned 
+                         25 %               75 %
+.sig01       0.00000000000000  0.747338379072517
+.sigma       1.24849050858914  1.845978676541498
+(Intercept)  5.23381647355068  6.691183526449286
+Aa2          0.76477361246870  2.646226387531256
+Aa3         -2.64561689044868 -0.121383109551379
+case 266 confint.lmer level 0.5
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+ delta.cutoff 0.125 
+  warnings: 10 slightly lower deviances (diff=-1.13687e-13) detected | Last two rows have identical or NA .zeta values: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led 
+                         25 %              75 %
+.sig01       0.00000000000000  1.80902034407331
+.sigma      11.25154416123675 12.64274326766392
+(Intercept)  2.87623997064976  5.76756648067972
+Aa2          1.42588615206195  5.37030739593860
+ delta.cutoff 0.03125 
+  warnings: 14 slightly lower deviances (diff=-1.13687e-13) detected | Last two rows have identical or NA .zeta values: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led 
+                         25 %              75 %
+.sig01       0.00000000000000  1.82708921270868
+.sigma      11.25154410512896 12.64274354329272
+(Intercept)  2.87623962731680  5.76756682429646
+Aa2          1.42588568367798  5.37030786470943
+ delta.cutoff 0.0078125 
+  warnings: 35 slightly lower deviances (diff=-1.13687e-13) detected | Last two rows have identical or NA .zeta values: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led 
+                         25 %              75 %
+.sig01       0.00000000000000  1.82800740385891
+.sigma      11.25154410594874 12.64274354328627
+(Intercept)  2.87623962721478  5.76756682439795
+Aa2          1.42588568353904  5.37030786484807
+P2 case 434
+       (Intercept)                Aa2 
+0.0735668817868053 0.4376632640057218 
+    S.(Intercept) 
+0.107821570184408 
+ use.hessian TRUE 
+                           [,1]              [,2]
+(Intercept) -0.3568608315272259 0.503994595100836
+Aa2         -0.0885739872045229 0.963900515215966
+ use.hessian FALSE 
+                           [,1]              [,2]
+(Intercept) -0.3456805562642535 0.492814319837864
+Aa2         -0.0859696822076346 0.961296210219078
+Warning message:
+In vcov.merMod(f, use.hessian = h) :
+  variance-covariance matrix computed from finite-difference Hessian
+and from RX differ by >1e-04: consider 'use.hessian=TRUE'
+                          2.5 %            97.5 %
+.sig01                       NA                NA
+(Intercept) -0.3568608315272259 0.503994595100836
+Aa2         -0.0885739872045229 0.963900515215966

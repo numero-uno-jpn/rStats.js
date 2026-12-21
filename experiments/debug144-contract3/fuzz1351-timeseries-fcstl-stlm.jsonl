@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-timeseries-fcstl","fn":"stlm","index":322,"property":"na-row","opts":{"method":"ets","s.window":2,"robust":true,"lambda":0.5,"etsModel":"ANN","frequency":12},"detail":["loglik: 1248.0072033695246 -> 1276.4869028402165"]}
+{"experiment":"fuzz1351-timeseries-fcstl","fn":"forecast.stlm","index":421,"property":"na-row","opts":{"h":6},"detail":["method: \"STL +  ARIMA(2,0,2) with non-zero mean\" -> \"STL +  ARIMA(0,0,0) with non-zero mean\""]}

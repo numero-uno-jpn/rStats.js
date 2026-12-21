@@ -1,0 +1,242 @@
+line iter -1 : [1] 1.3125 0.0000
+line iter 0 : [1] 1.3125 0.0000
+line iter 0.5 : [1] 1.3125 0.0000
+line iter 1 : [1] 1.735846 1.150861
+line iter 2 : [1] 1.740347 1.154658
+line iter 2.5 : [1] 1.740347 1.154658
+model.tables cterms A : Tables of effects
+
+ A 
+A
+      a       b       c 
+ 0.2656 -0.3542  0.0886 
+model.tables se means : Tables of means
+Grand mean
+         
+10.27592 
+
+ A 
+A
+     a      b      c 
+10.542  9.922 10.365 
+
+ B 
+B
+     p      q 
+ 9.957 10.595 
+
+ A:B 
+   B
+A   p      q     
+  a 10.264 10.819
+  b  9.594 10.250
+  c 10.012 10.717
+
+Standard errors for differences of means
+             A      B    A:B
+        0.6273 0.5122 0.8871
+replic.      4      6      2
+se.contrast coef : [1] 0.5432362
+se.contrast coef bad : ERROR: 'coef' must define a contrast, i.e., sum to 0 
+proj onedf :    (Intercept)         Ab            Ac         Bq        Ab:Bq         Ac:Bq
+1     10.27592  0.1770833  8.850000e-02 -0.3194167  0.004416667  3.750000e-02
+2     10.27592 -0.3541667 -2.081668e-17 -0.3194167 -0.008833333 -1.734723e-18
+3     10.27592  0.1770833 -8.850000e-02 -0.3194167  0.004416667 -3.750000e-02
+4     10.27592  0.1770833  8.850000e-02 -0.3194167  0.004416667  3.750000e-02
+5     10.27592 -0.3541667  6.938894e-18 -0.3194167 -0.008833333  1.908196e-17
+6     10.27592  0.1770833 -8.850000e-02 -0.3194167  0.004416667 -3.750000e-02
+7     10.27592  0.1770833  8.850000e-02  0.3194167 -0.004416667 -3.750000e-02
+8     10.27592 -0.3541667  6.938894e-18  0.3194167  0.008833333  0.000000e+00
+9     10.27592  0.1770833 -8.850000e-02  0.3194167 -0.004416667  3.750000e-02
+10    10.27592  0.1770833  8.850000e-02  0.3194167 -0.004416667 -3.750000e-02
+11    10.27592 -0.3541667  6.938894e-18  0.3194167  0.008833333  0.000000e+00
+12    10.27592  0.1770833 -8.850000e-02  0.3194167 -0.004416667  3.750000e-02
+   Residuals
+1    -0.7480
+2    -0.3345
+3     1.1490
+4     0.7480
+5     0.3345
+6    -1.1490
+7     0.0820
+8     0.6020
+9     0.0110
+10   -0.0820
+11   -0.6020
+12   -0.0110
+attr(,"df")
+(Intercept)          Ab          Ac          Bq       Ab:Bq       Ac:Bq 
+          1           1           1           1           1           1 
+  Residuals 
+          6 
+attr(,"formula")
+y ~ A * B
+attr(,"onedf")
+[1] TRUE
+attr(,"factors")
+attr(,"factors")$`(Intercept)`
+[1] "(Intercept)"
+
+attr(,"factors")$<NA>
+NULL
+
+attr(,"factors")$<NA>
+NULL
+
+attr(,"factors")$<NA>
+NULL
+
+attr(,"factors")$<NA>
+NULL
+
+attr(,"factors")$<NA>
+NULL
+
+attr(,"factors")$Residuals
+[1] "A"      "B"      "Within"
+
+attr(,"call")
+aov(formula = y ~ A * B, data = d)
+attr(,"t.factor")
+  A B A:B
+y 0 0   0
+A 1 0   1
+B 0 1   1
+attr(,"class")
+[1] "aovproj"
+proj unweighted.scale :    (Intercept)          A          B    Residuals
+1     10.24642  0.2950833 -0.3319167 -0.693583333
+2     10.24642 -0.3246667 -0.3319167 -0.330833333
+3     10.24642  0.1180833 -0.3319167  1.128416667
+4     10.24642  0.2950833 -0.3319167  0.802416667
+5     10.24642 -0.3246667 -0.3319167  0.338166667
+6     10.24642  0.1180833 -0.3319167 -1.169583333
+7     10.24642  0.2950833  0.3319167  0.027583333
+8     10.24642 -0.3246667  0.3319167  0.598333333
+9     10.24642  0.1180833  0.3319167  0.031583333
+10    10.24642  0.2950833  0.3319167 -0.136416667
+11    10.24642 -0.3246667  0.3319167 -0.605666667
+12    10.24642  0.1180833  0.3319167  0.009583333
+attr(,"df")
+(Intercept)           A           B   Residuals 
+          1           2           1           8 
+attr(,"formula")
+y ~ A + B
+attr(,"onedf")
+[1] FALSE
+attr(,"unweighted.scale")
+[1] TRUE
+attr(,"factors")
+attr(,"factors")$`(Intercept)`
+[1] "(Intercept)"
+
+attr(,"factors")$A
+[1] "A"
+
+attr(,"factors")$B
+[1] "B"
+
+attr(,"factors")$Residuals
+[1] "A"      "B"      "Within"
+
+attr(,"call")
+aov(formula = y ~ A + B, data = d, weights = rep(1:3, 4))
+attr(,"t.factor")
+  A B
+y 0 0
+A 1 0
+B 0 1
+attr(,"class")
+[1] "aovproj"
+alias complete partial : Model :
+y ~ x + x2 + A
+
+Complete :
+   (Intercept) x Ab Ac
+x2 0           2 0  0 
+
+Partial :
+            (Intercept)          x         Ab         Ac
+(Intercept)           0 -0.8464621 -0.5678330 -0.7384930
+x                     0  0.0000000  0.2389222  0.4829722
+Ab                    0  0.0000000  0.0000000  0.5405309
+Ac                    0  0.0000000  0.0000000  0.0000000
+
+alias complete FALSE : Model :
+y ~ x + x2 + A
+
+Partial :
+            (Intercept)          x         Ab         Ac
+(Intercept)           0 -0.8464621 -0.5678330 -0.7384930
+x                     0  0.0000000  0.2389222  0.4829722
+Ab                    0  0.0000000  0.0000000  0.5405309
+Ac                    0  0.0000000  0.0000000  0.0000000
+
+dummy.coef use.na : Full coefficients are 
+                                                                              
+(Intercept):      10.16447                                                    
+A:                       a          b          c                              
+                 0.0000000 -0.6484269 -0.1990794                              
+B:                       p          q                                         
+                 0.0000000  0.5558226                                         
+x:                  0.1371                                                    
+x2:                     NA                                                    
+A:B:                   a:p        b:p        c:p       a:q       b:q       c:q
+                 0.0000000  0.0000000  0.0000000 0.0000000 0.1007459 0.1414312
+dummy.coef helmert : Full coefficients are 
+                                                                           
+(Intercept):         9.9565                                                
+A:                        a           b           c                        
+                     0.3075     -0.3630      0.0555                        
+B:                        p           q                                    
+                  0.0000000   0.6388333                                    
+A:B:                    a:p         b:p         c:p         a:q         b:q
+                 0.00000000  0.00000000  0.00000000 -0.08383333  0.01766667
+                           
+(Intercept):               
+A:                         
+                           
+B:                         
+                           
+A:B:                    c:q
+                 0.06616667
+replications :   A   B A:B 
+  4   6   2 
+replications na : $A
+A
+a b c 
+4 3 4 
+
+$B
+B
+p q 
+5 6 
+
+$`A:B`
+   B
+A   p q
+  a 2 2
+  b 1 2
+  c 2 2
+
+model.tables na : Tables of effects
+
+ A 
+         a       b         c
+    0.1731 -0.2257 -0.003864
+rep 4.0000  3.0000  4.000000
+
+ B 
+          p      q
+    -0.2949 0.2458
+rep  5.0000 6.0000
+
+ A:B 
+     B
+A     p      q     
+  a   -0.001  0.001
+  rep  2.000  2.000
+  b    0.154 -0.077
+  rep  1.000  2.000
+  c   -0.076  0.076
+  rep  2.000  2.000

@@ -1,0 +1,36 @@
+{"experiment":"fuzz1351-linalg-fns","fn":"forwardsolve","index":158,"property":"crash","opts":{"k":2,"upper.tri":true},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'length')","at":"src/linalg/matrix.ts:46"}}}
+{"experiment":"fuzz1351-linalg-fns","fn":"%*%","index":1660,"property":"null-vs-nan","opts":[],"detail":["m[0]: NaN -> -0.26754400000000045"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"%*%","index":1663,"property":"null-vs-nan","opts":[],"detail":["m[0]: NaN -> 9.329568"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"%*%","index":1690,"property":"null-vs-nan","opts":[],"detail":["m[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"+","index":1727,"property":"na-row","opts":[],"detail":["m[2]: -3.3930000000000002 -> -0.44900000000000007","m[4]: 4.978999999999999 -> 3.4959999999999996","m[7]: -1.096 -> -1.4760000000000002","m[8]: -5.926 -> -7.789","m[10]: NaN -> -5.986000000000001"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"+","index":1727,"property":"null-vs-nan","opts":[],"detail":["m[1]: NaN -> 2.9450000000000003","m[5]: NaN -> -1.334","m[9]: NaN -> -3.0170000000000003","m[11]: NaN -> -1.5970000000000002","m[13]: NaN -> -6.188"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"-","index":1750,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'length')","at":"src/linalg/ops.ts:49"}}}
+{"experiment":"fuzz1351-linalg-fns","fn":"-","index":1792,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'length')","at":"src/linalg/ops.ts:49"}}}
+{"experiment":"fuzz1351-linalg-fns","fn":"*","index":1822,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"/","index":1900,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -Infinity","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"/","index":1906,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"/","index":1924,"property":"null-vs-nan","opts":[],"detail":["v[7]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1934,"property":"na-row","opts":[],"detail":["m: length 12 -> 14","dim[0]: 6 -> 7"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1934,"property":"null-vs-nan","opts":[],"detail":["m[12]: NaN -> 0","m[13]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1943,"property":"na-row","opts":{"FUN":"^"},"detail":["m: length 8 -> 10","dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1943,"property":"null-vs-nan","opts":{"FUN":"^"},"detail":["m[4]: NaN -> 1","m[9]: NaN -> 1"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1948,"property":"na-row","opts":{"FUN":"*"},"detail":["dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1948,"property":"null-vs-nan","opts":{"FUN":"*"},"detail":["m[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1953,"property":"na-row","opts":{"FUN":"^"},"detail":["dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1953,"property":"null-vs-nan","opts":{"FUN":"^"},"detail":["m[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1962,"property":"na-row","opts":{"FUN":"given"},"detail":["m: length 16 -> 25","dim[0]: 4 -> 5","dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1962,"property":"null-vs-nan","opts":{"FUN":"given"},"detail":["m[0]: NaN -> 1","m[1]: NaN -> 1","m[2]: NaN -> 1","m[3]: NaN -> 1","m[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1971,"property":"na-row","opts":{"FUN":"/"},"detail":["m: length 6 -> 8","dim[1]: 3 -> 4"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1971,"property":"null-vs-nan","opts":{"FUN":"/"},"detail":["m[0]: NaN -> 0","m[1]: NaN -> 0","m[6]: NaN -> Infinity","m[7]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"t","index":1979,"property":"na-row","opts":[],"detail":["dim[1]: 7 -> 8"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"matrix","index":2365,"property":"na-row","opts":{"ncol":1,"byrow":true},"detail":["dim[0]: 14 -> 15"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2592,"property":"na-row","opts":[],"detail":["m: length 6 -> 8","dim[0]: 6 -> 8"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2592,"property":"null-vs-nan","opts":[],"detail":["m[0]: NaN -> 0","m[2]: NaN -> 0","m[4]: NaN -> 0","m[5]: NaN -> 0","m[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2597,"property":"na-row","opts":[],"detail":["v: length 9 -> 16"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2597,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0","v[7]: NaN -> 0","v[11]: NaN -> 0","v[12]: NaN -> 0","v[13]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2600,"property":"na-row","opts":[],"detail":["m: length 18 -> 24","dim[0]: 9 -> 12"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2600,"property":"null-vs-nan","opts":[],"detail":["m[18]: NaN -> 0","m[19]: NaN -> 0","m[20]: NaN -> 0","m[21]: NaN -> 0","m[22]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2605,"property":"na-row","opts":[],"detail":["m: length 24 -> 28","dim[0]: 12 -> 14"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2605,"property":"null-vs-nan","opts":[],"detail":["m[2]: NaN -> 0","m[4]: NaN -> 0","m[5]: NaN -> 0","m[6]: NaN -> 0","m[7]: NaN -> 0"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2610,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"object null is not iterable (cannot read property Symbol(Symbol.iterator))","at":"src/linalg/ops.ts:592"}}}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2612,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"object null is not iterable (cannot read property Symbol(Symbol.iterator))","at":"src/linalg/ops.ts:592"}}}

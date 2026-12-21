@@ -1,0 +1,15 @@
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":390,"property":"null-vs-nan","opts":{"deriv":1},"detail":["value[10]: null -> true"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":396,"property":"null-vs-nan","opts":{"deriv":0,"k":0.5},"detail":["value[30]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":402,"property":"null-vs-nan","opts":{"deriv":0,"k":2},"detail":["value[11]: NaN -> 1","value[12]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":408,"property":"null-vs-nan","opts":{"deriv":0,"k":2},"detail":["value[0]: NaN -> 1","value[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":427,"property":"null-vs-nan","opts":{"deriv":0,"k":0.5},"detail":["value[5]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":433,"property":"null-vs-nan","opts":{"k":0.5},"detail":["value[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":439,"property":"null-vs-nan","opts":{"deriv":0},"detail":["value[0]: NaN -> 1","value[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.huber","index":445,"property":"null-vs-nan","opts":{"deriv":0,"k":2},"detail":["value[18]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.hampel","index":494,"property":"null-vs-nan","opts":{"deriv":0,"a":1.5,"b":5,"c":10},"detail":["value[29]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.hampel","index":503,"property":"null-vs-nan","opts":{"c":10},"detail":["value[5]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.bisquare","index":537,"property":"null-vs-nan","opts":{"deriv":0,"c":2},"detail":["value[28]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.bisquare","index":543,"property":"null-vs-nan","opts":{"c":2},"detail":["value[5]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.bisquare","index":550,"property":"null-vs-nan","opts":{"deriv":0,"c":0.5},"detail":["value[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.bisquare","index":576,"property":"null-vs-nan","opts":{"deriv":1,"c":2},"detail":["value[23]: NaN -> 1"]}
+{"experiment":"fuzz1351-regression-robust","fn":"psi.bisquare","index":595,"property":"null-vs-nan","opts":{"deriv":1,"c":2},"detail":["value[0]: NaN -> 1","value[3]: NaN -> 1"]}

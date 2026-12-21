@@ -1,0 +1,165 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.erf",
+    "name": "erf",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Argument.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Error function, erf(x) = 2 / sqrt(pi) * integral from 0 to x of exp(-t^2) dt.\nNot an R function. R writes it as `2 * pnorm(x * sqrt(2)) - 1`, which loses the relative accuracy of small x.",
+    "details": [
+      "erf is defined by the integral 2 / sqrt(pi) * integral from 0 to x of exp(-t^2) dt, so it is an odd function: erf(-x) = -erf(x).",
+      "The result keeps relative accuracy for small x; the R-style form 2 * pnorm(x * sqrt(2)) - 1 would lose it, e.g. erf(1e-10) is about 1.1283791670955126e-10.",
+      "The argument is checked with naNumber, so a NaN argument is rejected; the validation line does not state the bounds or the message for other non-finite inputs."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Value",
+        "help": "- Argument.",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "erf",
+      "source": "src/special/erf.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\nerf(0.5);    // 0.5204998778130465\nerf(1e-10);  // 1.1283791670955126e-10\n```"
+      ],
+      "returns": [
+        "erf(x)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/erf.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/thresholds.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/erf.mpmath.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/erf.test.ts",
+        "fixture": "test/fixtures/erf.mpmath.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

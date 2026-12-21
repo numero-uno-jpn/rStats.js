@@ -1,0 +1,72 @@
+[
+ {
+  "id": "G1",
+  "file": "src/distributions/wilcox.ts",
+  "line": 396,
+  "severity": "high",
+  "summary": "Null boolean options (R's NA) are silently taken as false in dwilcox/pwilcox/qwilcox: dwilcox uses `options.log ?? false` (null becomes the default false) and pwilcox/qwilcox destructure `lowerTail`/`logP` without any NA handling, so a null `lowerTail` is falsy and silently produces the OPPOSITE tail.",
+  "expected": "An option given as null is R's NA and must not silently become the default or its opposite: the result should be NA (NaN). In particular pwilcox(5, 4, 6, {lowerTail: null}) must not return P[W>5] = 0.9142857... (R gives NA, or at worst the lower-tail value 0.08571428... since a NA logical is never the upper tail), and dwilcox(5, 4, 6, {log: null}) must not return the plain density 0.02857142857142857 (R gives NA, or at worst the log density -3.557). Note wilcox.ts calls no naOptions at all, unlike uniform.ts/weibull.ts which at least NA-ify their numeric options.",
+  "repro": "const out = {};\ntry { out.p = T.pwilcox(5, 4, 6, { lowerTail: null }); } catch (e) { out.p = 'error: ' + e.message; }\ntry { out.d = T.dwilcox(5, 4, 6, { log: null }); } catch (e) { out.d = 'error: ' + e.message; }\ntry { out.q = T.qwilcox(0.9, 4, 6, { lowerTail: null }); } catch (e) { out.q = 'error: ' + e.message; }\nreturn out;",
+  "r": "pwilcox(5, 4, 6, lower.tail = NA)\ndwilcox(5, 4, 6, log = NA)\nqwilcox(0.9, 4, 6, lower.tail = NA)",
+  "output": "{\"p\":0.9142857142857143,\"d\":0.02857142857142857,\"q\":6}\n",
+  "rOutput": "[1] 0.08571429\n[1] -3.555348\n[1] 18\n",
+  "verdict": "confirmed",
+  "reason": "Output shows pwilcox(5,4,6,{lowerTail:null})=0.9142857 (opposite tail; R gives 0.08571429), dwilcox log:null gives plain density 0.0285714 (R gives -3.555348), and qwilcox lowerTail:null gives 6 (R gives 18) — null silently acts as false instead of NA."
+ },
+ {
+  "id": "G2",
+  "file": "src/distributions/uniform.ts",
+  "line": 99,
+  "severity": "high",
+  "summary": "null in the boolean options `log`, `lowerTail`, `logP` is not mapped to R's NA (naOptions is called with an empty NA list and the destructured defaults leave null in place as a falsy value), so dunif silently returns the plain density and punif/qunif silently return the opposite tail.",
+  "expected": "A null option is R's NA and must not silently act as false: dunif(0.5, {min:0, max:2, log:null}) should give NA (NaN), not the plain density 0.5 (R gives NA, or at worst the log density -0.6931, since a NA logical is never FALSE); punif(0.3, {lowerTail:null}) should give NA (NaN), not the upper-tail 0.7 (R gives NA, or at worst the lower tail 0.3).",
+  "repro": "const out = {};\ntry { out.d = T.dunif(0.5, { min: 0, max: 2, log: null }); } catch (e) { out.d = 'error: ' + e.message; }\ntry { out.p = T.punif(0.3, { lowerTail: null }); } catch (e) { out.p = 'error: ' + e.message; }\ntry { out.q = T.qunif(0.75, { lowerTail: null }); } catch (e) { out.q = 'error: ' + e.message; }\nreturn out;",
+  "r": "dunif(0.5, 0, 2, log = NA)\npunif(0.3, lower.tail = NA)\nqunif(0.75, lower.tail = NA)",
+  "output": "{\"d\":0.5,\"p\":0.7,\"q\":0.25}\n",
+  "rOutput": "[1] -0.6931472\n[1] 0.3\n[1] 0.75\n",
+  "verdict": "confirmed",
+  "reason": "Output shows dunif log:null returns 0.5 (R: -0.6931472), punif lowerTail:null returns 0.7 (R: 0.3), qunif lowerTail:null returns 0.25 (R: 0.75) — null booleans silently take the wrong/default behaviour instead of NA."
+ },
+ {
+  "id": "G3",
+  "file": "src/distributions/weibull.ts",
+  "line": 186,
+  "severity": "high",
+  "summary": "Same as uniform.ts: null in `log`, `lowerTail`, `logP` is not treated as R's NA (naOptions only lists \"scale\"), so dweibull silently returns the plain density and pweibull/qweibull silently return the opposite tail.",
+  "expected": "A null option is R's NA: dweibull(1, 2, {log:null}) should give NA (NaN), not the plain density 0.7357588823428847 (R gives NA, or at worst the log density -0.3066); pweibull(1, 2, {lowerTail:null}) should give NA (NaN), not the upper-tail 0.36787944117144233 (R gives NA, or at worst the lower tail 0.6321205588285577).",
+  "repro": "const out = {};\ntry { out.d = T.dweibull(1, 2, { log: null }); } catch (e) { out.d = 'error: ' + e.message; }\ntry { out.p = T.pweibull(1, 2, { lowerTail: null }); } catch (e) { out.p = 'error: ' + e.message; }\ntry { out.q = T.qweibull(0.9, 1.5, { scale: 3, lowerTail: null }); } catch (e) { out.q = 'error: ' + e.message; }\nreturn out;",
+  "r": "dweibull(1, 2, log = NA)\npweibull(1, 2, lower.tail = NA)\nqweibull(0.9, 1.5, scale = 3, lower.tail = NA)",
+  "output": "{\"d\":0.7357588823428847,\"p\":0.36787944117144233,\"q\":0.6692265769107513}\n",
+  "rOutput": "[1] -0.3068528\n[1] 0.6321206\n[1] 5.231165\n",
+  "verdict": "confirmed",
+  "reason": "Output shows dweibull log:null returns 0.7357588823428847 (R: -0.3068528), pweibull lowerTail:null returns 0.36787944117144233 (R: 0.6321206), qweibull lowerTail:null returns 0.6692265769107513 (R: 5.231165) — null options silently act as false rather than NA."
+ },
+ {
+  "id": "H1",
+  "file": "src/distributions/weibull.ts",
+  "line": 97,
+  "severity": "medium",
+  "summary": "dweibull returns 0 (log: -Inf) whenever (x/scale)^shape overflows to +Infinity, even when (shape-1)*log(x/scale) also overflows to +Infinity, where R's defining formula gives NaN (Inf - Inf).",
+  "expected": "R evaluates the exponent (shape-1)*log(x/scale) - (x/scale)^shape. When both terms overflow to +Inf (e.g. shape = 1e308, x/scale = 10, so (shape-1)*log u = 2.3e308 = Inf and u^shape = Inf), the exponent is Inf - Inf = NaN and R returns NaN. The code's own comment at lines 100-102 shows R propagates the exponent difference ((shape-1)*log u = -Inf gives -Inf there), so the +Inf/+Inf case must give NaN too; but the early return at line 97 (t[0] === Infinity -> d0) fires before e = m - t is ever formed, silently replacing R's NaN with 0. Without that early return the DD subtraction would produce NaN, matching R; the return is only needed for the case where m stays finite, which lines 106/109 already handle correctly.",
+  "repro": "const a = T.dweibull(10, 1e308);\nconst b = T.dweibull(10, 1e308, { log: true });\nreturn { a, b };",
+  "r": "print(dweibull(10, 1e308))\nprint(dweibull(10, 1e308, log = TRUE))",
+  "output": "{\"a\":0,\"b\":\"-Infinity\"}\n",
+  "rOutput": "[1] NaN\n[1] NaN\n\n[stderr] Warning message:\nIn dweibull(10, 1e+308) : NaNs produced\nWarning message:\nIn dweibull(10, 1e+308, log = TRUE) : NaNs produced\n",
+  "verdict": "confirmed",
+  "reason": "Output shows dweibull(10, 1e308) returns 0 and log:true returns -Infinity, while R returns NaN (with a NaNs-produced warning) for both, confirming the early return replaces R's Inf-Inf=NaN with 0."
+ },
+ {
+  "id": "H2",
+  "file": "src/distributions/weibull.ts",
+  "line": 85,
+  "severity": "low",
+  "summary": "dweibull with scale = Infinity returns 0 for any x > 0 without regard to shape, so shape = Infinity gives 0 where R's formula gives NaN (shape/scale = Inf/Inf).",
+  "expected": "The comment's limit argument (shape*(x/scale)^(shape-1)/scale -> 0) only holds for finite shape. With shape = Inf and scale = Inf, R's formula has the factor shape/scale = Inf/Inf = NaN (and (shape-1)*log(x/scale) = Inf*finite = ±Inf meeting (x/scale)^shape), so R returns NaN for every x > 0. The branch at line 85 returns d0(log) = 0 before shape is ever considered, silently giving 0 instead of NaN.",
+  "repro": "const a = T.dweibull(1, Infinity, { scale: Infinity });\nconst b = T.dweibull(1, Infinity, { scale: Infinity, log: true });\nreturn { a, b };",
+  "r": "print(dweibull(1, Inf, Inf))\nprint(dweibull(1, Inf, Inf, log = TRUE))",
+  "output": "{\"a\":0,\"b\":\"-Infinity\"}\n",
+  "rOutput": "[1] NaN\n[1] NaN\n\n[stderr] Warning message:\nIn dweibull(1, Inf, Inf) : NaNs produced\nWarning message:\nIn dweibull(1, Inf, Inf, log = TRUE) : NaNs produced\n",
+  "verdict": "confirmed",
+  "reason": "Output shows dweibull(1, Infinity, {scale: Infinity}) returns 0 (and -Infinity on log scale), while R returns NaN for both, confirming the scale=Infinity branch ignores the shape=Infinity NaN case."
+ }
+]

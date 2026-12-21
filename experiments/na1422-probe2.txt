@@ -1,0 +1,31 @@
+g1 kruskal formula g NA : 0.2142857 
+g2 aov vector-like g NA : 0.0904166 
+g3 pairwise.t.test g NA :  1  1 NA  1 
+g4 t.test formula g NA : -0.3010288 
+g5 chisq x,y factors NA : 0  [warn: Chi-squared approximation may be incorrect] 
+g6 xtabs g NA : 2 3 2 
+g7 xtabs g NA addNA : 2 3 2 1 
+g8 lm factor all one level after NA : ERROR: contrasts can be applied only to factors with 2 or more levels 
+g9 empty string level : 2.100000 6.800000 8.133333 9.050000 
+w1 glm weights NA : 0.9080226 0.2360439 
+w2 glm offset NA : 0.8465541 0.2445600 
+w3 glm x NA : 0.8465541 0.2445600 
+w4 weighted lm all weights NA : ERROR: 0 (non-NA) cases 
+nd1 glm predict newdata NA : 4.010705       NA 
+boundary (singular) fit: see help('isSingular')
+nd2 lmer predict x NA : 3.444225       NA 
+nd3 lmer predict s NA : ERROR: NAs are not allowed in prediction data for grouping variables unless allow.new.levels is TRUE 
+s1 coxph time NA : -0.2398885 
+s2 coxph status NA : -0.08435042 
+s3 coxph strata NA : -0.2728371 
+s4 survfit time NA n : 7 
+c1 geeglm id NA : ERROR: nrow(zsca) and length(y) not match 
+c2 geeglm y NA : 1.1697280 0.2096275 
+r1 rma yi NA : 2.368442e-01 1.690342e-06 4.000000e+00  [warn: 1 study with NAs omitted from model fitting.] 
+r2 rma vi NA : 0.2928595 4.0000000  [warn: 1 study with NAs omitted from model fitting.] 
+ts1 arima NA :   0.9119959   3.4467260 -18.5736000 
+ts2 arima many NA :  0.9999999 -1.6503990 
+ts3 ar NA : ERROR: missing values in object 
+ts4 Box.test NA : 8.312472 
+ts5 diff NA : -0.7   NA   NA -0.5 
+ts6 cor pairwise : 0.9793739 

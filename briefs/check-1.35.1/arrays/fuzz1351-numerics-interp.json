@@ -1,0 +1,142 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-interp.R (1.35.1 P2b: the interpolation of /numerics and polyroot). The axes act on x (ties, constant, single, smallN, offset), on y (outlier) or on both (the scales; na on one of them). Extra factor deriv (splinefun and splinefunH: the order of the derivative evaluated). xout, rule's pair, yleft/yright's NaN, xmin/xmax and ties given (a function: the sum) are set by the experiment. pracma's barylag is not a reference package of scripts/r-experiment-check.mjs: not here. spline's extra factor ends: xmin/xmax given inside the data's range (default) or outside it.",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003
+ ],
+ "functions": {
+  "approx": {
+   "export": "approx",
+   "factors": [
+    "xout",
+    "method",
+    "n",
+    "yleft",
+    "yright",
+    "rule",
+    "f",
+    "ties",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "xout",
+    "rule",
+    "yleft",
+    "yright",
+    "ties"
+   ]
+  },
+  "spline": {
+   "export": "spline",
+   "factors": [
+    "n",
+    "method",
+    "xmin",
+    "xmax",
+    "xout",
+    "ties",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier",
+    "ends"
+   ],
+   "custom": [
+    "xmin",
+    "xmax",
+    "xout",
+    "ties"
+   ],
+   "extra": {
+    "ends": [
+     "default",
+     "outside"
+    ]
+   }
+  },
+  "splinefun": {
+   "export": "splinefun",
+   "factors": [
+    "method",
+    "ties",
+    "deriv",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "ties"
+   ],
+   "extra": {
+    "deriv": [
+     "default",
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  "splinefunH": {
+   "export": "splinefunH",
+   "factors": [
+    "deriv",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "extra": {
+    "deriv": [
+     "default",
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  "polyroot": {
+   "export": "polyroot",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  }
+ }
+}

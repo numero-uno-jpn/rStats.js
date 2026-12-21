@@ -1,0 +1,22 @@
+[
+ {
+  "test": "test/format.test.ts > families metagen",
+  "message": "Error: Snapshot `families > metagen 1` mismatched"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 combines ARIMA and ETS forecasts, and retains a supplied time index",
+  "message": "AssertionError: expected [ { msg: 'forecastPoint' }, …(2) ] to deeply equal [ 'Point Forecast', 'Lo 90', 'Hi 90' ]"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 formats the named-table result families using the reference inputs",
+  "message": "AssertionError: expected false to be true // Object.is equality"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts > format 1.46.0 b2, stage 3 back-transforms the reference OR by default and labels the log scale when disabled",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage4.test.ts > format 1.46.0 b2, stage 4 translates meta, subgroup, influence, and trim-fill output in every non-English locale",
+  "message": "AssertionError: expected '研究数: k = 9\\nトリム・アンド・フィル: 2 件の研究を右側に追加…' to contain '左'"
+ }
+]

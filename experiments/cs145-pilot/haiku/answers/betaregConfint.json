@@ -1,0 +1,207 @@
+{
+ "name": "betaregConfint",
+ "spec": "functions/models/betareg-confint.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 1628,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2178,
+  "completion_tokens": 1661,
+  "total_tokens": 3839,
+  "cost": 0.00092293,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00092293,
+   "upstream_inference_prompt_cost": 0.00009243,
+   "upstream_inference_completions_cost": 0.0008305
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 756,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00092293,
+ "ms": 6912,
+ "written": {
+  "labels": 2,
+  "applies": 1,
+  "constraints": 1,
+  "choices": 0,
+  "details": 4,
+  "errors": 3
+ },
+ "rejected": [],
+ "testValues": {
+  "options.level": 0.9
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted model",
+     "ja": "当てはめ結果"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.level",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   }
+  ],
+  "details": [
+   "The result has the parallel arrays names, lower and upper, one entry per coefficient of the fit.",
+   "The names follow the fit's coefficient order: the mean-model coefficients first, then the precision parameter labelled \"(phi)\".",
+   "The intervals are Wald intervals built from the fit's estimates and standard errors.",
+   "When options.level is omitted, the default confidence level is 0.95."
+  ],
+  "errors": [
+   {
+    "when": "options.level is 1 (not strictly less than 1)",
+    "message": "'level' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "betareg",
+      "args": [
+       "y ~ x",
+       {
+        "y": [
+         0.21,
+         0.35,
+         0.3,
+         0.52,
+         0.48,
+         0.66,
+         0.6,
+         0.81
+        ],
+        "x": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "level": 1
+     }
+    ]
+   },
+   {
+    "when": "options.level is 0 (not strictly greater than 0)",
+    "message": "'level' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "betareg",
+      "args": [
+       "y ~ x",
+       {
+        "y": [
+         0.21,
+         0.35,
+         0.3,
+         0.52,
+         0.48,
+         0.66,
+         0.6,
+         0.81
+        ],
+        "x": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "level": 0
+     }
+    ]
+   },
+   {
+    "when": "options.level is NaN",
+    "message": "'level' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "betareg",
+      "args": [
+       "y ~ x",
+       {
+        "y": [
+         0.21,
+         0.35,
+         0.3,
+         0.52,
+         0.48,
+         0.66,
+         0.6,
+         0.81
+        ],
+        "x": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "level": {
+       "$num": "NaN"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

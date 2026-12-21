@@ -1,0 +1,94 @@
+case 311 confint.lmer y ~ x + (1 | S) level 0.95
+ ML minimum -2logL 258.716676998527 ; |zeta| at a root 1.95996398454005 
+  rStats.js lower 13.7201306855836 zeta 1.95996398434702 
+  R lower 14.29726992303 zeta 1.65111810602274 
+  rStats.js upper 23.7908838873651 zeta 1.95996398473338 
+  R upper 23.7989698838356 zeta 1.96217199253721 
+case 592 confint.glmer yb ~ x + (1 | S) level 0.95
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ -2 log L at the fit 19.3355319222537 ; |zeta| at a root 1.95996398454005 
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 0.01 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 0.5 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 1 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 2 -> error
+  rStats.js lower -6.42465021588907 zeta Inf 
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 0.01 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 0.5 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 1 -> error
+   (refit error: (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate )
+   start theta 2 -> error
+  R lower -6.22622876167467 zeta Inf 
+case 393 confint.glmer yb ~ x + (1 | S) level 0.95
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ -2 log L at the fit 42.6843477509405 ; |zeta| at a root 1.95996398454005 
+   start theta 0.01 -> theta 0.484234287625833 -2logL 46.5258065715189 
+   start theta 0.5 -> theta 0.484234240201295 -2logL 46.5258065715189 
+   start theta 1 -> theta 0.484234234943251 -2logL 46.5258065715189 
+   start theta 2 -> theta 0.484234253767396 -2logL 46.5258065715189 
+  rStats.js upper 0.944376118946441 zeta 1.95996398451054 
+   start theta 0.01 -> theta 0.4453696689107 -2logL 46.3144520779943 
+   start theta 0.5 -> theta 0.445369688672927 -2logL 46.3144520779943 
+   start theta 1 -> theta 0.445369677223133 -2logL 46.3144520779943 
+   start theta 2 -> theta 0.445369682189845 -2logL 46.3144520779943 
+  R upper 0.917106719765739 zeta 1.90528326688023 
+   start theta 0.01 -> theta 0.276530824973865 -2logL 46.5258065717641 
+   start theta 0.5 -> theta 0.276530815189208 -2logL 46.5258065717641 
+   start theta 1 -> theta 0.276530833975258 -2logL 46.5258065717641 
+   start theta 2 -> theta 0.276530838162576 -2logL 46.5258065717641 
+  rStats.js lower -0.515529037022846 zeta 1.9599639845731 
+   start theta 0.01 -> theta 0.276463766376252 -2logL 46.5255438290734 
+   start theta 0.5 -> theta 0.276463787214283 -2logL 46.5255438290734 
+   start theta 1 -> theta 0.276463787551604 -2logL 46.5255438290735 
+   start theta 2 -> theta 0.276463766493206 -2logL 46.5255438290734 
+  R lower -0.515501928516192 zeta 1.9598969559987 
+case 410 confint.glmer cbind(sc, fc) ~ A + (1 | S) level 0.99
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ -2 log L at the fit 2.09299257505819 ; |zeta| at a root 2.5758293035489 
+   start theta 0.01 -> theta 1.53734812976664 -2logL 8.7278894066598 
+   start theta 0.5 -> theta 1.53734812373058 -2logL 8.72788940665982 
+   start theta 1 -> theta 1.53734811292944 -2logL 8.72788940665984 
+   start theta 2 -> theta 1.53734811956966 -2logL 8.72788940665981 
+  rStats.js upper 1.05184591942846 zeta 2.57582934830738 
+   start theta 0.01 -> theta 1.04836338962142 -2logL 7.75831659229792 
+   start theta 0.5 -> theta 1.04836337660321 -2logL 7.75831659229791 
+   start theta 1 -> theta 1.0483633759508 -2logL 7.75831659229792 
+   start theta 2 -> theta 1.04836343704181 -2logL 7.75831659229792 
+  R upper 0.733556573173934 zeta 2.38019411335288 
+case 467 confint.glmer cbind(sc, fc) ~ A + (1 | S) level 0.9
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ -2 log L at the fit 1.57809200613536 ; |zeta| at a root 1.64485362695147 
+   start theta 0.01 -> theta 0.811327764315096 -2logL 4.28363546029479 
+   start theta 0.5 -> theta 0.811327765703199 -2logL 4.28363546029479 
+   start theta 1 -> theta 0.811327765005322 -2logL 4.28363546029479 
+   start theta 2 -> theta 0.811327766551543 -2logL 4.28363546029479 
+  rStats.js upper 0.542556082062463 zeta 1.64485362697093 
+   start theta 0.01 -> theta 0.669866975638571 -2logL 3.95606235785239 
+   start theta 0.5 -> theta 0.669866974086746 -2logL 3.9560623578524 
+   start theta 1 -> theta 0.669866979287978 -2logL 3.95606235785239 
+   start theta 2 -> theta 0.669866961345636 -2logL 3.9560623578524 
+  R upper 0.42659142663941 zeta 1.54206690896246 
+case 563 confint.glmer cnt ~ x + (1 | S) level 0.9
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ -2 log L at the fit 5.41494355943271 ; |zeta| at a root 1.64485362695147 
+   start theta 0.01 -> theta 0.329801722145214 -2logL 8.12048701356231 
+   start theta 0.5 -> theta 0.329801721906365 -2logL 8.12048701356231 
+   start theta 1 -> theta 0.329801726229405 -2logL 8.12048701356231 
+   start theta 2 -> theta 0.329801723732051 -2logL 8.12048701356231 
+  rStats.js lower 0.347180430807452 zeta 1.64485362696186 
+   start theta 0.01 -> theta 0.29873850602163 -2logL 7.92276306432523 
+   start theta 0.5 -> theta 0.298738507139403 -2logL 7.92276306432523 
+   start theta 1 -> theta 0.2987385058448 -2logL 7.92276306432522 
+   start theta 2 -> theta 0.298738506580767 -2logL 7.92276306432523 
+  R lower 0.372981092910519 zeta 1.58360964410189 

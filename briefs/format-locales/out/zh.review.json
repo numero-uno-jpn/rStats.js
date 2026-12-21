@@ -1,0 +1,172 @@
+{
+ "l:Df": {
+  "en": "Df",
+  "before": "自由度",
+  "after": "df",
+  "why": "与其他 df 标签保持一致",
+  "jamovi": null
+ },
+ "l:df of Q": {
+  "en": "df of Q",
+  "before": "Q 的 df",
+  "after": "Q 的自由度",
+  "why": "与“QM 的自由度”等条目统一用语",
+  "jamovi": null
+ },
+ "l:SMD": {
+  "en": "SMD",
+  "before": "SMD",
+  "after": "标准化均值差",
+  "why": "SMD 的全称译法，与“均值差”统一",
+  "jamovi": null
+ },
+ "l:studies": {
+  "en": "studies",
+  "before": "研究",
+  "after": "研究数",
+  "why": "计数标签，与“事件数”等统一",
+  "jamovi": null
+ },
+ "l:p-value adjustment": {
+  "en": "p-value adjustment",
+  "before": "p 值校正",
+  "after": "p 值校正方法",
+  "why": "指校正的方法，并非校正操作本身",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ "l:weights (common)": {
+  "en": "weights (common)",
+  "before": "权重（共同）",
+  "after": "权重（共同效应）",
+  "why": "共同效应模型的权重，“共同”指代不明",
+  "jamovi": null
+ },
+ "l:weights (random)": {
+  "en": "weights (random)",
+  "before": "权重（随机）",
+  "after": "权重（随机效应）",
+  "why": "随机效应模型的权重，补全术语",
+  "jamovi": null
+ },
+ "l:n at start": {
+  "en": "n at start",
+  "before": "起始 n",
+  "after": "起始人数",
+  "why": "去掉中英混用，与“风险人数”统一",
+  "jamovi": null
+ },
+ "l:SE of restricted mean": {
+  "en": "SE of restricted mean",
+  "before": "限制平均数的标准误",
+  "after": "受限均值的标准误",
+  "why": "restricted mean 应译为受限均值，而非限制平均数",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ]
+ },
+ "l:restricted mean": {
+  "en": "restricted mean",
+  "before": "限制平均数",
+  "after": "受限均值",
+  "why": "restricted mean 的standard译法，“限制平均数”不通顺",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ]
+ },
+ "l:emmean": {
+  "en": "emmean",
+  "before": "emmean",
+  "after": "估计边际均值",
+  "why": "emmean 为 estimated marginal mean，应译出",
+  "jamovi": null
+ },
+ "l:lower CL": {
+  "en": "lower CL",
+  "before": "下限",
+  "after": "置信下限",
+  "why": "CL 指置信限，单写“下限”含义不明",
+  "jamovi": null
+ },
+ "l:upper CL": {
+  "en": "upper CL",
+  "before": "上限",
+  "after": "置信上限",
+  "why": "CL 指置信限，单写“上限”含义不明",
+  "jamovi": null
+ },
+ "l:n start": {
+  "en": "n start",
+  "before": "起始 n",
+  "after": "n 起始值",
+  "why": "与“n 最大值”格式保持一致",
+  "jamovi": null
+ },
+ "l:sensitivity": {
+  "en": "sensitivity",
+  "before": "敏感度",
+  "after": "灵敏度",
+  "why": "与“特异度”并列时统一用标准术语“灵敏度”",
+  "jamovi": [
+   [
+    "sensitivity",
+    "灵敏度"
+   ]
+  ]
+ },
+ "l:assign": {
+  "en": "assign",
+  "before": "分配",
+  "after": "所属项",
+  "why": "assign 指各列所属的模型项，“分配”含义不符",
+  "jamovi": null
+ },
+ "t:Linear-by-Linear Association Test": {
+  "en": "Linear-by-Linear Association Test",
+  "before": "线性与线性关联检验",
+  "after": "线性-线性关联检验",
+  "why": "\"by\" means a cross-product of two linear variables; \"与\" (and) is wrong, and the standard term uses 线性-线性",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ]
+  ]
+ },
+ "t:poisson": {
+  "en": "poisson",
+  "before": "Poisson",
+  "after": "泊松",
+  "why": "与高斯、二项等分布的译名一致，用中文译名",
+  "jamovi": null
+ },
+ "t:quasipoisson": {
+  "en": "quasipoisson",
+  "before": "拟 Poisson",
+  "after": "拟泊松",
+  "why": "同上，与“拟二项”保持一致",
+  "jamovi": null
+ },
+ "t:Gamma": {
+  "en": "Gamma",
+  "before": "Gamma",
+  "after": "伽马",
+  "why": "分布族名应译为伽马，与高斯等保持一致；jamovi 的“Gamma系数”指另一概念",
+  "jamovi": [
+   [
+    "gamma",
+    "Gamma系数"
+   ]
+  ]
+ }
+}

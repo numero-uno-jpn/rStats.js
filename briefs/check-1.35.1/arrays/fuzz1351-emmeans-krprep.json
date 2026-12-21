@@ -1,0 +1,17 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-emmeans-krprep.R (1.35.1 P3, the emmeans area's functions not yet compared: pbkrtest's Kenward-Roger quantities of lmer fits, metafor's emmprep). vcovAdj: the adjusted covariance (pbkrtest::vcovAdj) and the df of the rows of L (get_Lb_ddf: each fixed effect alone, and all jointly); extra factors form (default y ~ x + (1 | S); ax y ~ A + x + (1 | S); slope y ~ x + (x | S); crossed y ~ A + (1 | S) + (1 | I)) and reml (default REML, ml). emmprep: rma(yi, vi, mods = ~ alloc + x) (REML) prepared by emmprep with df, sigma and measure (string: OR; metafor's emmprep has no measure argument, so R is given its transformation, tran = \"log\"), then summary(emmeans(., ~ alloc)), with type response (extra factor type: default the link scale, response). The axes act on x (ties, constant, outlier, offset, scales), on the response (na: one row missing) and on n (smallN: 3 groups of 2 rows for lmer, 5 studies for rma); largeN is one case per function after the arrays (n = 2000 for vcovAdj: V is n x n).",
+  "seeds": [1354601, 1354602, 1354603],
+  "functions": {
+    "vcovAdj": {
+      "export": "kenwardRoger",
+      "factors": ["form", "reml", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "slope", "crossed"], "reml": ["default", "ml"] }
+    },
+    "emmprep": {
+      "export": "emmprep",
+      "factors": ["df", "sigma", "measure", "type", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "custom": ["measure"],
+      "extra": { "type": ["default", "response"] }
+    }
+  }
+}

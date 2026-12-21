@@ -1,0 +1,31 @@
+U1 fisher 5x5 n=250 : ERROR: FEXACT error 6.  LDKEY=621 is too small for this problem,
+  (ii := key2[itp=97] = 344343350, ldstp=18630)
+Try increasing the size of the workspace and possibly 'mult' 
+U1 fisher 4x4 n=200 : 1 
+U1 fisher 3x3 : 0.86603953322219 
+U1 fisher 3x5 n=189 : ERROR: FEXACT error 7(location). LDSTP=18630 is too small for this problem,
+  (pastp=97.6977, ipn_0:=ipoin[itp=311]=5184, stp[ipn_0]=96.7692).
+Increase workspace or consider using 'simulate.p.value=TRUE' 
+U1 fisher 3x5 n=189 workspace 2e8 : 0.202372672067003 
+U2 binom p NA : ERROR: 'p' must be a single number between 0 and 1 
+U2 binom conf.level NA : ERROR: 'conf.level' must be a single number between 0 and 1 
+U2 prop conf.level NA : ERROR: 'conf.level' must be a single number between 0 and 1 
+U2 poisson r NA : ERROR: 'r' must be a single positive number 
+U2 poisson T NA : ERROR: 'T' must be nonnegative 
+U2 poisson conf.level NA : NA NA 
+U2 poisson 2 conf.level NA : ERROR: 'conf.level' must be a single number between 0 and 1 
+U2 fisher or NA : ERROR: 'or' must be a single number between 0 and Inf 
+U2 fisher conf.level NA : ERROR: 'conf.level' must be a single number between 0 and 1 
+U2 mantelhaen conf.level NA : ERROR: 'conf.level' must be a single number between 0 and 1 
+U3 factor duplicated level : ERROR: factor level [4] is duplicated 
+U4 chisq character matrix : ERROR: invalid 'type' (character) of argument 
+U4 chisq character vector : ERROR: invalid 'type' (character) of argument 
+U4 chisq numbers : 1.45599637881468 
+U4 fisher character matrix : ERROR: all entries of 'x' must be nonnegative and finite 
+U4 binom character x n : ERROR: non-numeric argument to mathematical function 
+U4 binom character x : ERROR: non-numeric argument to mathematical function 
+U4 binom character pair : ERROR: non-numeric argument to mathematical function 
+U4 mcnemar character matrix : ERROR: non-numeric argument to binary operator 
+U4 prop character x : ERROR: elements of 'x' must not be greater than those of 'n' 
+U4 poisson character x : ERROR: non-numeric argument to mathematical function 
+U5 fisher vector : ERROR: if 'x' is not a matrix, 'y' must be given 

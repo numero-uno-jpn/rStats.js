@@ -1,0 +1,790 @@
+[
+ {
+  "id": "l:residual df",
+  "kind": "label",
+  "en": "residual df",
+  "current": "gl do resíduo",
+  "jamovi": [
+   [
+    "residual",
+    "Residual"
+   ]
+  ]
+ },
+ {
+  "id": "l:standard deviation",
+  "kind": "label",
+  "en": "standard deviation",
+  "current": "desvio padrão",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desvio-padrão"
+   ]
+  ]
+ },
+ {
+  "id": "l:intercept",
+  "kind": "label",
+  "en": "intercept",
+  "current": "intercepto",
+  "jamovi": [
+   [
+    "intercept",
+    "Interceptar"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights",
+  "kind": "label",
+  "en": "weights",
+  "current": "pesos",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ]
+ },
+ {
+  "id": "l:counts",
+  "kind": "label",
+  "en": "counts",
+  "current": "contagens",
+  "jamovi": [
+   [
+    "counts",
+    "Contagem"
+   ]
+  ]
+ },
+ {
+  "id": "l:residual sum of squares",
+  "kind": "label",
+  "en": "residual sum of squares",
+  "current": "soma dos quadrados dos resíduos",
+  "jamovi": [
+   [
+    "residual",
+    "Residual"
+   ]
+  ]
+ },
+ {
+  "id": "l:Mean Sq",
+  "kind": "label",
+  "en": "Mean Sq",
+  "current": "Quadrado Médio",
+  "jamovi": [
+   [
+    "mean",
+    "Média"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI lower",
+  "kind": "label",
+  "en": "CI lower",
+  "current": "limite inferior do IC",
+  "jamovi": [
+   [
+    "ci lower",
+    "IC mais baixo"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI upper",
+  "kind": "label",
+  "en": "CI upper",
+  "current": "limite superior do IC",
+  "jamovi": [
+   [
+    "ci upper",
+    "IC mais alto"
+   ]
+  ]
+ },
+ {
+  "id": "l:prediction",
+  "kind": "label",
+  "en": "prediction",
+  "current": "predição",
+  "jamovi": [
+   [
+    "prediction",
+    "Previsão"
+   ]
+  ]
+ },
+ {
+  "id": "l:sum of squares",
+  "kind": "label",
+  "en": "sum of squares",
+  "current": "soma de quadrados",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:mean difference",
+  "kind": "label",
+  "en": "mean difference",
+  "current": "diferença média",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ]
+ },
+ {
+  "id": "l:total sum of squares",
+  "kind": "label",
+  "en": "total sum of squares",
+  "current": "soma de quadrados total",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:within sum of squares",
+  "kind": "label",
+  "en": "within sum of squares",
+  "current": "soma de quadrados dentro dos grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "soma de quadrados dentro dos grupos total",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:between sum of squares",
+  "kind": "label",
+  "en": "between sum of squares",
+  "current": "soma de quadrados entre grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value adjustment",
+  "kind": "label",
+  "en": "p-value adjustment",
+  "current": "ajuste do valor de p",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ]
+ },
+ {
+  "id": "l:adjusted p-value",
+  "kind": "label",
+  "en": "adjusted p-value",
+  "current": "valor de p ajustado",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ]
+ },
+ {
+  "id": "l:prior weights",
+  "kind": "label",
+  "en": "prior weights",
+  "current": "pesos a priori",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights (common)",
+  "kind": "label",
+  "en": "weights (common)",
+  "current": "pesos (efeito comum)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights (random)",
+  "kind": "label",
+  "en": "weights (random)",
+  "current": "pesos (efeito aleatório)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ]
+ },
+ {
+  "id": "l:hypothesis",
+  "kind": "label",
+  "en": "hypothesis",
+  "current": "hipótese",
+  "jamovi": [
+   [
+    "hypothesis",
+    "Hipóteses"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "hipótese alternativa: o {name} verdadeiro é diferente de {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "hipótese alternativa: o {name} verdadeiro é menor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "hipótese alternativa: o {name} verdadeiro é maior que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: two-sided",
+  "current": "hipótese alternativa: bilateral",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: less",
+  "current": "hipótese alternativa: menor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: greater",
+  "current": "hipótese alternativa: maior",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "intervalo de confiança de {level} por cento:",
+  "jamovi": [
+   [
+    "level",
+    "Nível"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "critério REML na convergência: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "Teste da razão de verossimilhanças = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Teste de Wald = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "Teste escore (log-rank) = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "Qui-quadrado = {value} com {df} graus de liberdade, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:rmaRandom",
+  "kind": "message",
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "current": "Modelo de efeitos aleatórios (k = {k}; estimador de tau²: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Método"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "Teste de heterogeneidade: Q(gl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "Teste de moderadores: QM(gl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum exact test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum exact test",
+  "current": "Teste exato da soma de postos de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test with continuity correction",
+  "current": "Teste da soma de postos de Wilcoxon com correção de continuidade",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test",
+  "current": "Teste da soma de postos de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "current": "Teste dos postos sinalizados de Wilcoxon com correção de continuidade",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Teste de postos sinalizados de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test",
+  "current": "Teste dos postos sinalizados de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Teste de postos sinalizados de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Exact binomial test",
+  "kind": "term",
+  "en": "Exact binomial test",
+  "current": "Teste binomial exato",
+  "jamovi": [
+   [
+    "binomial test",
+    "Teste Binominal"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) goodness of fit test",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) goodness of fit test",
+  "current": "Teste G de aderência (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence without correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "current": "Teste G de independência sem correção (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "current": "Teste G de independência com correção de Williams (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "current": "Teste G de independência com correção de Yates (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ]
+ },
+ {
+  "id": "t:DeLong's test for two correlated ROC curves",
+  "kind": "term",
+  "en": "DeLong's test for two correlated ROC curves",
+  "current": "Teste de DeLong para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ]
+ },
+ {
+  "id": "t:Bootstrap test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Bootstrap test for two correlated ROC curves",
+  "current": "Teste bootstrap para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ]
+ },
+ {
+  "id": "t:Specificity test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Specificity test for two correlated ROC curves",
+  "current": "Teste de especificidade para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ]
+ },
+ {
+  "id": "t:Sensitivity test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Sensitivity test for two correlated ROC curves",
+  "current": "Teste de sensibilidade para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (based on sample size)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "current": "Teste de regressão linear para assimetria do gráfico de funil (baseado no tamanho amostral)",
+  "jamovi": [
+   [
+    "sample size",
+    "Tamanho da Amostra"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "Cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ],
+   [
+    "proportion",
+    "Proporção"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ],
+   [
+    "proportion",
+    "Proporção"
+   ]
+  ]
+ },
+ {
+  "id": "t:proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "Cálculo do poder para proporção na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference",
+  "kind": "term",
+  "en": "mean difference",
+  "current": "diferença de médias",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference (x - y)",
+  "kind": "term",
+  "en": "mean difference (x - y)",
+  "current": "diferença de médias (x - y)",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in proportions",
+  "kind": "term",
+  "en": "difference in proportions",
+  "current": "diferença de proporções",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "Diferença em proporções"
+   ]
+  ]
+ },
+ {
+  "id": "t:standard deviation",
+  "kind": "term",
+  "en": "standard deviation",
+  "current": "desvio padrão",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desvio-padrão"
+   ]
+  ]
+ },
+ {
+  "id": "t:binomial",
+  "kind": "term",
+  "en": "binomial",
+  "current": "binomial",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ]
+  ]
+ },
+ {
+  "id": "t:Gamma",
+  "kind": "term",
+  "en": "Gamma",
+  "current": "Gama",
+  "jamovi": [
+   [
+    "gamma",
+    "Gamma"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.alternative",
+  "kind": "explain",
+  "en": "Alternative hypothesis.",
+  "current": "Hipótese alternativa.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.pValue",
+  "kind": "explain",
+  "en": "p-value of the test.",
+  "current": "Valor p do teste.",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ]
+ }
+]

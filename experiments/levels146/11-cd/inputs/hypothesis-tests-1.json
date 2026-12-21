@@ -1,0 +1,4047 @@
+[
+{
+"function": "adTest",
+"file": "functions/hypothesis-tests/ad-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): NormalityTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample; `NaN` values are omitted. At least 8 observations are required."
+}
+]
+}
+]
+},
+{
+"function": "add1",
+"file": "functions/hypothesis-tests/add1.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: StepModel, data: DataFrame, options?: AddDropOptions): AddDropTable",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "StepModel",
+"required": true,
+"description": "A fit of {@link lm} or {@link glm} with a formula."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame the fit was made from."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AddDropOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R…"
+},
+{
+"id": "scope",
+"type": "string",
+"tsType": "string",
+"description": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be a…"
+},
+{
+"id": "test",
+"type": "string",
+"tsType": "\"Chisq\" | \"F\" | \"LRT\" | \"none\"",
+"description": "A test column: `\"F\"` (lm; glm with an estimated dispersion), `\"Chisq\"` or `\"LRT\"` (the likelihood-ratio test of\nglm; for lm the change of RSS scaled by the residual variance), or `\"none\"` (default)."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "Anova",
+"file": "functions/hypothesis-tests/anova-upper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmFormulaResult, options?: AnovaOptions): AnovaTable",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": "A fit from {@link lm } with a formula."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AnovaOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "type",
+"type": "string-or-number",
+"tsType": "\"II\" | \"III\" | 2 | 3",
+"description": "The type of the tests: 2 (default, as car) or 3; `\"II\"` and `\"III\"` are accepted too."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "anova",
+"file": "functions/hypothesis-tests/anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmFormulaResult, ...fits: LmFormulaResult[]): AnovaTable",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": "A fit from {@link lm } (or {@link aov } without `Error()`) with a formula."
+},
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "LmFormulaResult[]",
+"required": true,
+"description": "More fits to compare with the first."
+}
+]
+}
+]
+},
+{
+"function": "ansariTest",
+"file": "functions/hypothesis-tests/ansari-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: AnsariTestOptions): HTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric sample; `NaN` values are omitted."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric sample; `NaN` values are omitted."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AnsariTestOptions | undefined",
+"required": false,
+"description": "See {@link AnsariTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes ov…"
+},
+{
+"id": "confInt",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the interval. Default `0.95`."
+},
+{
+"id": "naAction",
+"type": "t-test-na-action",
+"tsType": "\"fail\" | \"omit\"",
+"description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and …"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"…",
+"keys": []
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "`\"y ~ g\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns (`null` or `NaN` for a missing value)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AnsariTestOptions | undefined",
+"required": false,
+"description": "See {@link AnsariTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes ov…"
+},
+{
+"id": "confInt",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the interval. Default `0.95`."
+},
+{
+"id": "naAction",
+"type": "t-test-na-action",
+"tsType": "\"fail\" | \"omit\"",
+"description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and …"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"…",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the grouping column of y ~ g",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "reference-first"
+},
+"description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "aovEz",
+"file": "functions/hypothesis-tests/aov-ez.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: DataFrame, options: AovEzOptions): AovEzResult",
+"arguments": [
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Long data: one row per observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AovEzOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "id",
+"type": "string",
+"tsType": "string",
+"description": "Column of the subject identifiers."
+},
+{
+"id": "dv",
+"type": "string",
+"tsType": "string",
+"description": "Column of the response."
+},
+{
+"id": "between",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Between-subjects factors (columns)."
+},
+{
+"id": "within",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Within-subjects factors (columns)."
+},
+{
+"id": "type",
+"type": "number",
+"tsType": "2 | 3",
+"description": "Type of the sums of squares: 3 (default) or 2."
+},
+{
+"id": "correction",
+"type": "string",
+"tsType": "\"GG\" | \"HF\" | \"none\"",
+"description": "Sphericity correction of the anova table: `\"GG\"` (default), `\"HF\"` or `\"none\"`."
+},
+{
+"id": "es",
+"type": "string-scalar-or-vector",
+"tsType": "AovEzEffectSize | readonly AovEzEffectSize[]",
+"description": "Effect sizes: `\"ges\"` (default), `\"pes\"`, or both."
+},
+{
+"id": "observed",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Observed (not manipulated) factors, for the generalized eta squared."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "aovSummary",
+"file": "functions/hypothesis-tests/aov-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: AovStrataFit): AovStrataSummary",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "AovStrataFit",
+"required": true,
+"description": "A fit from {@link aov } (or {@link lm }) with a formula."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: LmFormulaResult): AnovaTable",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(fit: AovStrataFit | LmFormulaResult): AnovaTable | AovStrataSummary",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "AovStrataFit | LmFormulaResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "aov",
+"file": "functions/hypothesis-tests/aov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): LmFormulaResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "Sample | readonly Sample[]",
+"required": true,
+"description": "An array of samples (groups), or one sample with group labels `g`."
+},
+{
+"id": "g",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[] | undefined",
+"required": false,
+"description": "Group labels, parallel to `x`."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): AovStrataFit | LmFormulaResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"y ~ A * B\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LmFormulaOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Weights: an array parallel to the rows of `data`, or the name of a numeric column."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, ContrastName>",
+"description": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignor…"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R: values not\namong them are missing (their rows dropped). Values are matched by their text as R's `as.c…",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "auc",
+"file": "functions/hypothesis-tests/auc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(curve: RocResult, options?: AucOptions): AucResult",
+"arguments": [
+{
+"id": "curve",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AucOptions",
+"required": false,
+"description": "See {@link AucOptions}.",
+"options": [
+{
+"id": "partialAuc",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The limits `[a, b]` (in either order, within [0, 1]) of the specificity or sensitivity: the partial AUC."
+},
+{
+"id": "focus",
+"type": "string",
+"tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+"description": "Which axis the limits are on: `\"specificity\"` (default) or `\"sensitivity\"`; abbreviations are accepted."
+},
+{
+"id": "correct",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Standardise the partial AUC as McClish (1989), so that 0.5 is the diagonal and 1 the perfect curve. Default\n`false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "bartlettTest",
+"file": "functions/hypothesis-tests/bartlett-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(groups: readonly Sample[]): BartlettTestResult",
+"arguments": [
+{
+"id": "groups",
+"type": "matrix",
+"tsType": "readonly Sample[]",
+"required": true,
+"description": "The samples (at least two), each with at least two finite values."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: DataFrame, options?: TestNaActionOptions): BartlettTestResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "`\"y ~ g\"` (one variable on each side)."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns (`null` or `NaN` for a missing value)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TestNaActionOptions | undefined",
+"required": false,
+"description": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+"options": [
+{
+"id": "naAction",
+"type": "t-test-na-action",
+"tsType": "\"fail\" | \"omit\"",
+"description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "baujat",
+"file": "functions/hypothesis-tests/baujat.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(m: MetaResult): { x: number[]; y: number[]; studlab: string[]; }",
+"arguments": [
+{
+"id": "m",
+"type": "typescript-type",
+"tsType": "MetaResult",
+"required": true,
+"description": "Meta-analysis result for which study-level heterogeneity and influence coordinates are computed."
+}
+]
+}
+]
+},
+{
+"function": "binomCI",
+"file": "functions/hypothesis-tests/binom-ci.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, n: number, options?: BinomCIOptions): BinomCIResult",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of successes."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of trials."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BinomCIOptions",
+"required": false,
+"description": "See {@link BinomCIOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | BinomCIMethod",
+"description": "The interval: `\"wilson\"` (default), `\"wald\"`, `\"wilsoncc\"`, `\"agresti-coull\"`, `\"jeffreys\"`,\n`\"clopper-pearson\"` or `\"midp\"`. Unambiguous abbreviations are accepted."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in (0, 1). Default `0.95`."
+},
+{
+"id": "sides",
+"type": "string",
+"tsType": "(string & {}) | CISides",
+"description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "binomDiffCI",
+"file": "functions/hypothesis-tests/binom-diff-ci.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x1: number, n1: number, x2: number, n2: number, options?: BinomDiffCIOptions): BinomDiffCIResult",
+"arguments": [
+{
+"id": "x1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 1."
+},
+{
+"id": "n1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 1."
+},
+{
+"id": "x2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 2."
+},
+{
+"id": "n2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 2."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BinomDiffCIOptions",
+"required": false,
+"description": "See {@link BinomDiffCIOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | BinomDiffCIMethod",
+"description": "`\"ac\"` (Agresti-Caffo, the default), `\"wald\"`, `\"score\"` (Newcombe's hybrid score interval), `\"mn\"`\n(Miettinen-Nurminen) or `\"mee\"` (Farrington-Manning / Mee). Unambiguous abbreviations are accepted."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in (0, 1). Default `0.95`."
+},
+{
+"id": "sides",
+"type": "string",
+"tsType": "(string & {}) | CISides",
+"description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "binomDiffEquivalenceTest",
+"file": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x1: number, n1: number, x2: number, n2: number, options?: BinomDiffEquivalenceTestOptions): BinomDiffEquivalenceTestResult",
+"arguments": [
+{
+"id": "x1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 1."
+},
+{
+"id": "n1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 1."
+},
+{
+"id": "x2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 2."
+},
+{
+"id": "n2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 2."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BinomDiffEquivalenceTestOptions",
+"required": false,
+"description": "See {@link BinomDiffEquivalenceTestOptions}; `margin` is required.",
+"options": [
+{
+"id": "margin",
+"type": "number",
+"tsType": "number",
+"description": "The equivalence margin epsilon, in (0, 1): equivalence means -epsilon < p1 - p2 < epsilon. Required."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | BinomDiffEquivalenceMethod",
+"description": "The statistic: `\"mn\"` (Miettinen-Nurminen score, the default), `\"mee\"` (Farrington-Manning score) or `\"wald\"`.\nUnambiguous abbreviations are accepted."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "The level of each one-sided test, in (0, 0.5). Default `0.05`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "binomRatioCI",
+"file": "functions/hypothesis-tests/binom-ratio-ci.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x1: number, n1: number, x2: number, n2: number, options?: BinomRatioCIOptions): BinomRatioCIResult",
+"arguments": [
+{
+"id": "x1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 1."
+},
+{
+"id": "n1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 1."
+},
+{
+"id": "x2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Successes in group 2."
+},
+{
+"id": "n2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Trials in group 2."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BinomRatioCIOptions",
+"required": false,
+"description": "See {@link BinomRatioCIOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | BinomRatioCIMethod",
+"description": "`\"katz.log\"` (the default) or `\"koopman\"` (Koopman's score interval). Unambiguous abbreviations are accepted."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in (0, 1). Default `0.95`."
+},
+{
+"id": "sides",
+"type": "string",
+"tsType": "(string & {}) | CISides",
+"description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "binomTest",
+"file": "functions/hypothesis-tests/binom-test.json",
+"overloads": [
+{
+"overload": "counts",
+"tsSignature": "(x: number | readonly [number, number], n?: BinomTestOptions | number, options?: BinomTestOptions): BinomTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "number-or-count-pair",
+"tsType": "number | readonly [number, number]",
+"required": true,
+"description": "Number of successes, or a two-element pair [successes, failures]."
+},
+{
+"id": "n",
+"type": "number-or-binomial-options",
+"tsType": "BinomTestOptions | number | undefined",
+"required": false,
+"description": "Number of trials when x is scalar; when x is a pair, this position may instead contain the options object."
+},
+{
+"id": "options",
+"type": "binomial-test-options",
+"tsType": "BinomTestOptions",
+"required": false,
+"description": "Test options when using the scalar x/n form.",
+"options": [
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"description": "Hypothesized probability of success."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "blandAltmanRegression",
+"file": "functions/hypothesis-tests/bland-altman-regression.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: BlandAltmanRegressionOptions): BlandAltmanRegressionResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the first method."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the second method, paired with `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BlandAltmanRegressionOptions",
+"required": false,
+"description": "See {@link BlandAltmanRegressionOptions}.",
+"options": [
+{
+"id": "two",
+"type": "number",
+"tsType": "number",
+"description": "The multiple of the standard deviation in the limits, positive. Default `1.96`."
+},
+{
+"id": "mode",
+"type": "number",
+"tsType": "1 | 2",
+"description": "`1` for the differences `x - y` (the default), `2` for `y - x`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "blandAltmanRepeated",
+"file": "functions/hypothesis-tests/bland-altman-repeated.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, subject: readonly (number | string)[], options?: BlandAltmanRepeatedOptions): BlandAltmanRepeatedResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the first method."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the second method (`\"varying\"`: paired with `x`)."
+},
+{
+"id": "subject",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"required": true,
+"description": "The subject of each value of `x` (and of `y` unless `ySubject` is given)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BlandAltmanRepeatedOptions",
+"required": false,
+"description": "See {@link BlandAltmanRepeatedOptions}.",
+"options": [
+{
+"id": "trueValue",
+"type": "string",
+"tsType": "\"constant\" | \"varying\" | (string & {})",
+"description": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the sam…"
+},
+{
+"id": "ySubject",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"description": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`)."
+},
+{
+"id": "two",
+"type": "number",
+"tsType": "number",
+"description": "The multiple of the standard deviation in the limits, positive. Default `1.96`."
+},
+{
+"id": "mode",
+"type": "number",
+"tsType": "1 | 2",
+"description": "`1` for the differences `x - y` (the default), `2` for `y - x`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"anova\" | \"zou\" | (string & {})",
+"description": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the …"
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "blandAltman",
+"file": "functions/hypothesis-tests/bland-altman.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: BlandAltmanOptions): BlandAltmanResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the first method."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Measurements by the second method, paired with `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BlandAltmanOptions",
+"required": false,
+"description": "See {@link BlandAltmanOptions}.",
+"options": [
+{
+"id": "two",
+"type": "number",
+"tsType": "number",
+"description": "The multiple of the standard deviation of the differences in the limits of agreement, positive. Default `1.96`."
+},
+{
+"id": "mode",
+"type": "number",
+"tsType": "1 | 2",
+"description": "`1` for the differences `x - y` (the default), `2` for `y - x`."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Level of the confidence intervals, in [0, 1] (two-sided). Default `0.95`."
+},
+{
+"id": "ciMethod",
+"type": "string",
+"tsType": "(string & {}) | BlandAltmanCiMethod",
+"description": "Interval of the two limits of agreement: `\"package\"` (the default), BlandAltmanLeh's `limit ± t sqrt(3 s²/n)` with\nt quantiles on n - 1 degrees of freedom (Bland and Altman 1986's approximation), or `…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "bootTTOST",
+"file": "functions/hypothesis-tests/boot-ttost.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y?: Sample, options?: BootTTOSTOptions): BootTTOSTResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN)."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample | undefined",
+"required": false,
+"description": "Second sample (omit for one sample)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BootTTOSTOptions",
+"required": false,
+"description": "See {@link BootTTOSTOptions}; the bounds are required.",
+"options": [
+{
+"id": "eqb",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The bounds: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order)."
+},
+{
+"id": "lowEqbound",
+"type": "number",
+"tsType": "number",
+"description": "The lower bound (with `highEqbound`, where `eqb` is not given)."
+},
+{
+"id": "highEqbound",
+"type": "number",
+"tsType": "number",
+"description": "The upper bound (with `lowEqbound`, where `eqb` is not given)."
+},
+{
+"id": "hypothesis",
+"type": "string",
+"tsType": "\"EQU\" | \"MET\" | (string & {})",
+"description": "`\"EQU\"` (default): equivalence, the effect lies inside the bounds; `\"MET\"`: minimal effect, outside them."
+},
+{
+"id": "paired",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Paired samples (the pairs are resampled together). Default `false`."
+},
+{
+"id": "varEqual",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Two samples: pooled variance (Student's t) instead of Welch's, in the observed and the resampled t. Default `false`."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "The difference (or mean) of the two-sided test (the `tTest` row), subtracted from the effect. Default `0`."
+},
+{
+"id": "eqboundType",
+"type": "string",
+"tsType": "\"SMD\" | \"raw\" | (string & {})",
+"description": "`\"raw\"` (default): the bounds are in the units of the data; `\"SMD\"`: in units of the standardised difference."
+},
+{
+"id": "biasCorrection",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Hedges' small-sample correction J of the standardised difference (g instead of d). Default `true`."
+},
+{
+"id": "rmCorrection",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Paired samples: standardise by the SD of the differences over sqrt(2(1 − r)) (d_rm). Default `false`."
+},
+{
+"id": "glass",
+"type": "string",
+"tsType": "\"glass1\" | \"glass2\" | (string & {})",
+"description": "`\"glass1\"` or `\"glass2\"`: Glass's delta, standardised by the SD of the first or second sample."
+},
+{
+"id": "R",
+"type": "number",
+"tsType": "number",
+"description": "The number of bootstrap replicates, an integer from 2 to 2^24. Default `1999`."
+},
+{
+"id": "bootCi",
+"type": "string",
+"tsType": "\"basic\" | \"perc\" | \"stud\" | (string & {})",
+"description": "The bootstrap interval of the raw effect and of the standardised difference: `\"stud\"` (default, studentized),\n`\"basic\"` or `\"perc\"` (percentile)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "boschlooTest",
+"file": "functions/hypothesis-tests/boschloo-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: readonly Counts[], options?: BoschlooTestOptions): BoschlooTestResult",
+"arguments": [
+{
+"id": "table",
+"type": "matrix",
+"tsType": "readonly Counts[]",
+"required": true,
+"description": "A 2 x 2 table of counts: rows are the groups, column 1 the events."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BoschlooTestOptions",
+"required": false,
+"description": "See {@link BoschlooTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis, in Exact's orientation: `\"less\"` means pi1 < pi2 (the proportion of row 1 below that of\nrow 2). Default `\"two.sided\"`. Unambiguous abbreviations are accepted."
+},
+{
+"id": "tsmethod",
+"type": "string",
+"tsType": "(string & {}) | BoschlooTsMethod",
+"description": "Two-sided method: `\"square\"` (the default, as Exact) or `\"central\"`. Ignored for one-sided tests."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "brunnerMunzelTest",
+"file": "functions/hypothesis-tests/brunner-munzel-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: BrunnerMunzelTestOptions): HTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric sample; `NaN` values are omitted. At least two observations are required."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric sample; `NaN` values are omitted. At least two observations are required."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BrunnerMunzelTestOptions",
+"required": false,
+"description": "See {@link BrunnerMunzelTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`. As in lawstat, `\"greater\"`\nmeans that `x` tends to be larger than `y` (the relative effect is below 1/2) and `\"less\"…"
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the interval for the relative effect (lawstat's `1 - alpha`). Default `0.95`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "chisqTest",
+"file": "functions/hypothesis-tests/chisq-test.json",
+"overloads": [
+{
+"overload": "counts",
+"tsSignature": "(x: Counts | readonly Counts[], options?: ChisqTestOptions): ChisqTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-matrix",
+"tsType": "Counts | readonly Counts[]",
+"required": true,
+"description": "Non-negative finite counts as a vector or rectangular matrix."
+},
+{
+"id": "options",
+"type": "chisq-test-options",
+"tsType": "ChisqTestOptions | undefined",
+"required": false,
+"description": "Expected probabilities, continuity correction, simulation, and N-1 options.",
+"options": [
+{
+"id": "correct",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Apply Yates continuity correction to 2 x 2 tables only."
+},
+{
+"id": "p",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Expected probabilities for goodness-of-fit; defaults to equal probabilities and is ignored for contingency tables."
+},
+{
+"id": "rescaleP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Rescale p to sum to one instead of requiring an exact sum of one."
+},
+{
+"id": "simulatePValue",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute Monte Carlo p-value."
+},
+{
+"id": "B",
+"type": "number",
+"tsType": "number",
+"description": "Number of Monte Carlo replicates."
+},
+{
+"id": "nMinus1",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use Campbell's N-1 chi-squared statistic for contingency tables."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's `table(factor(x, levels = ...), factor(y, levels = ...))`. Values are matched by their text (numbers and boolean…",
+"keys": []
+}
+]
+}
+]
+},
+{
+"overload": "factors",
+"tsSignature": "(x: Factor, y: Factor, options?: ChisqTestOptions): ChisqTestFactorsResult",
+"arguments": [
+{
+"id": "x",
+"type": "factor-vector",
+"tsType": "Factor",
+"required": true,
+"description": "First factor vector; missing labels are dropped pairwise."
+},
+{
+"id": "y",
+"type": "factor-vector",
+"tsType": "Factor",
+"required": true,
+"description": "Second factor vector; must have the same length as x."
+},
+{
+"id": "options",
+"type": "chisq-test-options",
+"tsType": "ChisqTestOptions | undefined",
+"required": false,
+"description": "Simulation options and other chi-squared test options.",
+"options": [
+{
+"id": "correct",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Apply Yates continuity correction to 2 x 2 tables only."
+},
+{
+"id": "p",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Ignored for contingency tables."
+},
+{
+"id": "rescaleP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Rescale p to sum to one."
+},
+{
+"id": "simulatePValue",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute Monte Carlo p-value."
+},
+{
+"id": "B",
+"type": "number",
+"tsType": "number",
+"description": "Number of Monte Carlo replicates."
+},
+{
+"id": "nMinus1",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use Campbell's N-1 chi-squared statistic."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's `table(factor(x, levels = ...), factor(y, levels = ...))`. Values are matched by their text (numbers and boolean…",
+"keys": [
+{
+"key": "x",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "x"
+},
+"description": "The order of the rows."
+},
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "y"
+},
+"description": "The order of the columns."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ciAuc",
+"file": "functions/hypothesis-tests/ci-auc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(curve: RocResult, options?: CiAucOptions): CiAucResult",
+"arguments": [
+{
+"id": "curve",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc }."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CiAucOptions",
+"required": false,
+"description": "See {@link CiAucOptions}.",
+"options": [
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in [0, 1]. Default `0.95`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"bootstrap\" | \"delong\" | (string & {})",
+"description": "`\"delong\"` (default) or `\"bootstrap\"`; abbreviations are accepted."
+},
+{
+"id": "bootN",
+"type": "number",
+"tsType": "number",
+"description": "Number of bootstrap replicates. Default `2000`."
+},
+{
+"id": "bootStratified",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Resample the controls and the cases separately (default `true`), or all observations together."
+},
+{
+"id": "partialAuc",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The limits of a partial AUC, as {@link auc}'s `partialAuc` (pROC's AUC specification of the curve): its interval\nby the bootstrap (the default method then; DeLong's is an error, as pROC)."
+},
+{
+"id": "focus",
+"type": "string",
+"tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+"description": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`."
+},
+{
+"id": "correct",
+"type": "boolean",
+"tsType": "boolean",
+"description": "McClish's standardisation of the partial AUC (pROC's `partial.auc.correct`). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ciCoords",
+"file": "functions/hypothesis-tests/ci-coords.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(curve: RocResult, x: \"best\" | number | readonly number[], options?: CiCoordsOptions): CiCoordsResult",
+"arguments": [
+{
+"id": "curve",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc}."
+},
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "\"best\" | number | readonly number[]",
+"required": true,
+"description": "Thresholds (a number or an array), or `\"best\"`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CiCoordsOptions",
+"required": false,
+"description": "See {@link CiCoordsOptions}.",
+"options": [
+{
+"id": "ret",
+"type": "string-vector",
+"tsType": "readonly CiCoordsRet[]",
+"description": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC)."
+},
+{
+"id": "bestMethod",
+"type": "string",
+"tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
+"description": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`."
+},
+{
+"id": "bestWeights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The weights of the criterion, as {@link coords}' `bestWeights`."
+},
+{
+"id": "bestPolicy",
+"type": "string",
+"tsType": "\"omit\" | \"random\" | \"stop\" | (string & {})",
+"description": "When a replicate has several best thresholds: `\"stop\"` (default; pROC's error), `\"omit\"` (the replicate is left\nout, with pROC's warning) or `\"random\"` (one of them drawn with R's random stream)."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in [0, 1]. Default `0.95`."
+},
+{
+"id": "bootN",
+"type": "number",
+"tsType": "number",
+"description": "Number of bootstrap replicates. Default `2000`."
+},
+{
+"id": "bootStratified",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Resample the controls and the cases separately (default `true`), or all observations together."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clogit",
+"file": "functions/hypothesis-tests/clogit.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
+"arguments": [
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`)."
+},
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Numeric covariate matrix, one row per observation."
+},
+{
+"id": "strata",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Matched-set label for each observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClogitOptions",
+"required": false,
+"description": "See {@link ClogitOptions}; selects exact or approximate conditional likelihood.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"approximate\" | \"breslow\" | \"exact\"",
+"description": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's …",
+"keys": [
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<control value>, <case value>]."
+}
+]
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the intervals of exp(coef). Default 0.95."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "{ eps?: number; iterMax?: number; }",
+"description": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cochranQTest",
+"file": "functions/hypothesis-tests/cochran-q-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly (readonly (boolean | null | number | string)[])[], options?: CochranQTestOptions): ChisqStatTestResult",
+"arguments": [
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly (readonly (boolean | null | number | string)[])[]",
+"required": true,
+"description": "Blocks as rows, treatments as columns, values 0 or 1 (any two labels with `levels.y`). Rows with a missing\nvalue are dropped."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CochranQTestOptions",
+"required": false,
+"description": "See {@link CochranQTestOptions}.",
+"options": [
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): the…",
+"keys": [
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<0 value>, <1 value>] for every cell."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coefci",
+"file": "functions/hypothesis-tests/coefci.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RobustFit, options?: CoefciOptions): CoefciResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RobustFit",
+"required": true,
+"description": "The result of {@link lm } or {@link glm }."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoefciOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "parm",
+"type": "typescript-type",
+"tsType": "number | readonly number[] | readonly string[] | string",
+"description": "The coefficients: 0-based indices into the coefficients kept, in the order given, or names (the coefficients kept\nwhose names are among them, in their order; unknown names give no row). Default: all."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in [0, 1]. Default `0.95`."
+},
+{
+"id": "vcov",
+"type": "typescript-type",
+"tsType": "VcovArgument",
+"description": "See {@link CoeftestOptions}."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "See {@link CoeftestOptions}."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coeftest",
+"file": "functions/hypothesis-tests/coeftest.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RobustFit, options?: CoeftestOptions): CoeftestResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RobustFit",
+"required": true,
+"description": "The result of {@link lm } or {@link glm }."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoeftestOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "vcov",
+"type": "typescript-type",
+"tsType": "VcovArgument",
+"description": "The covariance of the coefficients. Default: the fit's own (R's `vcov(fit)`), with NaN for aliased coefficients."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "Degrees of freedom of the t tests. Default: the residual degrees of freedom for an lm fit and `Infinity` (z tests)\nfor a glm fit, of every family (lmtest's default; `glmSummary` uses t tests for the f…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cohenES",
+"file": "functions/hypothesis-tests/cohen-es.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(test?: (string & {}) | CohenTest, size?: \"large\" | \"medium\" | \"small\" | (string & {})): CohenESResult",
+"arguments": [
+{
+"id": "test",
+"type": "string",
+"tsType": "(string & {}) | CohenTest | undefined",
+"required": false,
+"description": "Test family (`\"p\"`, `\"t\"`, `\"r\"`, `\"anov\"`, `\"chisq\"` or `\"f2\"`); defaults to `\"p\"`."
+},
+{
+"id": "size",
+"type": "string",
+"tsType": "\"large\" | \"medium\" | \"small\" | (string & {}) | undefined",
+"required": false,
+"description": "Conventional effect-size category: `\"small\"`, `\"medium\"` or `\"large\"` (default `\"small\"`)."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(test: (string & {}) | CohenTest | undefined, options: CohenESOptions): CohenESResult",
+"arguments": [
+{
+"id": "test",
+"type": "string",
+"tsType": "(string & {}) | CohenTest | undefined",
+"required": true,
+"description": "Test family; defaults to `\"p\"` when omitted."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CohenESOptions",
+"required": true,
+"description": "See {@link CohenESOptions}.",
+"options": [
+{
+"id": "size",
+"type": "string",
+"tsType": "\"large\" | \"medium\" | \"small\" | (string & {})",
+"description": "The conventional size: `\"small\"` (default), `\"medium\"` or `\"large\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cohensD",
+"file": "functions/hypothesis-tests/cohens-d.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y?: Sample, options?: CohensDOptions): CohensDResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample; `NaN` values are omitted."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample | undefined",
+"required": false,
+"description": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CohensDOptions",
+"required": false,
+"description": "See {@link CohensDOptions}.",
+"options": [
+{
+"id": "pooledSd",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Two samples: standardize by the pooled standard deviation (default `true`) or by `sqrt((s1² + s2²)/2)`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "The difference (or mean) under the null hypothesis. Default `0`."
+},
+{
+"id": "paired",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Paired samples: the effect size of the differences `x - y`. Default `false`."
+},
+{
+"id": "ci",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Confidence level of the interval, or `null` for no interval. Default `0.95`."
+},
+{
+"id": "alternative",
+"type": "string",
+"tsType": "(string & {}) | Alternative",
+"description": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`: a one-sided interval is open on the other side."
+},
+{
+"id": "adjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "{@link cohensD} only: apply Hedges' small-sample correction (the result is Hedges' g). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "confintRmaMv",
+"file": "functions/hypothesis-tests/confint-rma-mv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RmaMvResult, options?: ConfintRmaMvOptions): ConfintRmaMvResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RmaMvResult",
+"required": true,
+"description": "A fit of {@link rmaMv}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ConfintRmaMvOptions",
+"required": false,
+"description": "One component (`sigma2: 1`, ...; default all estimated ones) and the level.",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha."
+},
+{
+"id": "sigma2",
+"type": "number",
+"tsType": "number",
+"description": "The number of a sigma^2 component."
+},
+{
+"id": "tau2",
+"type": "number",
+"tsType": "number",
+"description": "The number of a tau^2 component."
+},
+{
+"id": "rho",
+"type": "number",
+"tsType": "number",
+"description": "The number of a rho component."
+},
+{
+"id": "gamma2",
+"type": "number",
+"tsType": "number",
+"description": "The number of a gamma^2 component."
+},
+{
+"id": "phi",
+"type": "number",
+"tsType": "number",
+"description": "The number of a phi component."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "confintRma",
+"file": "functions/hypothesis-tests/confint-rma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(object: RmaResult, options?: ConfintRmaOptions): { random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }; digits: Record<string, string>; \"ci.null\": boolean; \"lb.sign\": string; \"ub.sign\": string; \"tau2.min\": string; warni…",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "RmaResult",
+"required": true,
+"description": "A fitted meta-analysis model returned by {@link rma}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ConfintRmaOptions",
+"required": false,
+"description": "See {@link ConfintRmaOptions}.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"GENQ\" | \"PL\" | \"QP\"",
+"description": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM) or \"PL\" (profile likelihood). Default: \"GENQ\" …"
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "confint",
+"file": "functions/hypothesis-tests/confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmResult, options?: ConfintOptions): { lower: number[]; upper: number[]; dataUsage?: DataUsage; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmResult",
+"required": true,
+"description": "The fitted linear model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ConfintOptions",
+"required": false,
+"description": "See {@link ConfintOptions}.",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level. Default `0.95`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coords",
+"file": "functions/hypothesis-tests/coords.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(curve: RocResult, x?: \"all\" | \"best\" | (string & {}) | number | readonly number[], options?: CoordsOptions): CoordsResult",
+"arguments": [
+{
+"id": "curve",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc}."
+},
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "\"all\" | \"best\" | (string & {}) | number | readonly number[]",
+"required": false,
+"description": "`\"all\"` (default: every point of the curve), `\"best\"`, or thresholds (a number or an array)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoordsOptions",
+"required": false,
+"description": "See {@link CoordsOptions}.",
+"options": [
+{
+"id": "bestMethod",
+"type": "string",
+"tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
+"description": "The criterion of `\"best\"`: `\"youden\"` (default; the maximum of se + r·sp) or `\"closest.topleft\"` (the minimum of\n(1 − se)² + r(1 − sp)²; `\"topleft\"` is the same); abbreviations are accepted."
+},
+{
+"id": "bestWeights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "corTest",
+"file": "functions/hypothesis-tests/cor-test.json",
+"overloads": [
+{
+"overload": "two-samples",
+"tsSignature": "(x: Sample, y: Sample, options?: CorTestOptions): CorTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric sample."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric sample; must have the same length as x."
+},
+{
+"id": "options",
+"type": "cor-test-options",
+"tsType": "CorTestOptions | undefined",
+"required": false,
+"description": "Correlation method, hypothesis, exactness, confidence, and missing-row options.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Correlation coefficient method."
+},
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Request an exact p-value where the selected method supports it; omission uses method- and sample-dependent defaults."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level in [0, 1] for the Pearson correlation interval."
+},
+{
+"id": "continuity",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Apply continuity correction to the normal approximation for rank correlations."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "\"fail\" | \"omit\"",
+"description": "Formula-form action for rows with missing values."
+}
+]
+}
+]
+},
+{
+"overload": "formula-data-frame",
+"tsSignature": "(formula: string, data: DataFrame, options?: CorTestOptions): CorTestResult",
+"arguments": [
+{
+"id": "formula",
+"type": "formula",
+"tsType": "string",
+"required": true,
+"description": "Formula specifying exactly two variables."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Column-oriented data frame containing the formula variables."
+},
+{
+"id": "options",
+"type": "cor-test-options",
+"tsType": "CorTestOptions | undefined",
+"required": false,
+"description": "Correlation method, hypothesis, exactness, confidence, and missing-row options.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Correlation coefficient method."
+},
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Request an exact p-value where the selected method supports it."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level in [0, 1] for the Pearson correlation interval."
+},
+{
+"id": "continuity",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Apply continuity correction to the normal approximation for rank correlations."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "\"fail\" | \"omit\"",
+"description": "Action for rows with missing formula variables."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "covRoc",
+"file": "functions/hypothesis-tests/cov-roc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(roc1: RocResult, roc2: RocResult, options?: VarRocOptions): VarRocResult",
+"arguments": [
+{
+"id": "roc1",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc }."
+},
+{
+"id": "roc2",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": "A curve from {@link roc } on the same observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "VarRocOptions",
+"required": false,
+"description": "See {@link VarRocOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"bootstrap\" | \"delong\" | \"obuchowski\" | (string & {})",
+"description": "`\"delong\"` (default for a full AUC), `\"bootstrap\"` (default for a partial AUC) or `\"obuchowski\"` (binormal);\nabbreviations are accepted."
+},
+{
+"id": "partialAuc",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The limits of a partial AUC, as {@link auc}'s `partialAuc`."
+},
+{
+"id": "focus",
+"type": "string",
+"tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+"description": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`."
+},
+{
+"id": "correct",
+"type": "boolean",
+"tsType": "boolean",
+"description": "McClish's standardisation of the partial AUC. Default `false`."
+},
+{
+"id": "bootN",
+"type": "number",
+"tsType": "number",
+"description": "Number of bootstrap replicates. Default `2000`."
+},
+{
+"id": "bootStratified",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Resample the controls and the cases separately (default `true`), or all observations together."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coxEquality",
+"file": "functions/hypothesis-tests/cox-equality.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(alpha: number, beta: number, loghr: number, p1: number, d: number): number",
+"arguments": [
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the significance level"
+},
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "one minus the power"
+},
+{
+"id": "loghr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the log hazard ratio b = log(λ2/λ1)"
+},
+{
+"id": "p1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the proportion of patients in group 1"
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the probability of observing an event"
+}
+]
+}
+]
+},
+{
+"function": "coxEquivalence",
+"file": "functions/hypothesis-tests/cox-equivalence.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(alpha: number, beta: number, loghr: number, p1: number, d: number, delta: number): number",
+"arguments": [
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the significance level"
+},
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "one minus the power"
+},
+{
+"id": "loghr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the log hazard ratio b = log(λ2/λ1)"
+},
+{
+"id": "p1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the proportion of patients in group 1"
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the probability of observing an event"
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the equivalence limit of the log hazard ratio"
+}
+]
+}
+]
+},
+{
+"function": "coxNis",
+"file": "functions/hypothesis-tests/cox-nis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(alpha: number, beta: number, loghr: number, p1: number, d: number, delta: number): number",
+"arguments": [
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the significance level"
+},
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "one minus the power"
+},
+{
+"id": "loghr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the log hazard ratio b = log(λ2/λ1)"
+},
+{
+"id": "p1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the proportion of patients in group 1"
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the probability of observing an event"
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the non-inferiority or superiority margin of the log hazard ratio"
+}
+]
+}
+]
+},
+{
+"function": "coxZph",
+"file": "functions/hypothesis-tests/cox-zph.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: CoxphResult, options?: CoxZphOptions): CoxZphResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "CoxphResult",
+"required": true,
+"description": "A result returned by `coxph`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoxZphOptions",
+"required": false,
+"description": "See {@link CoxZphOptions}.",
+"options": [
+{
+"id": "transform",
+"type": "typescript-type",
+"tsType": "CoxZphTransform",
+"description": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order."
+},
+{
+"id": "terms",
+"type": "typescript-type",
+"tsType": "CoxZphTerms",
+"description": "Zero-based column groups defining formula terms; false makes each column its own term. A multi-column group is collapsed by default."
+},
+{
+"id": "collapseTerms",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep grouped columns separate in y, var and the test table. Default true."
+},
+{
+"id": "global",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include the global test row. Default true."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coxphResiduals",
+"file": "functions/hypothesis-tests/coxph-residuals.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: CoxphResult, options: CoxphResidualsOptions): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "CoxphResult",
+"required": true,
+"description": "A fit of {@link coxph } (matrix or formula form; not one with a frailty or tt() term)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoxphResidualsOptions",
+"required": true,
+"description": "See {@link CoxphResidualsOptions}.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "CoxphResidualType",
+"description": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required."
+},
+{
+"id": "weighted",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R."
+},
+{
+"id": "collapse",
+"type": "typescript-type",
+"tsType": "boolean | readonly GroupLabel[]",
+"description": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coxph",
+"file": "functions/hypothesis-tests/coxph.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
+"arguments": [
+{
+"id": "time",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Follow-up/stop times; with `start`, these are the stop times."
+},
+{
+"id": "status",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`; any other value is an error. With\n`levels.status`, any two values (such as `\"alive\"` and `\"dead\"`)."
+},
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "The covariate matrix, one row per observation (at least one column)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoxphOptions | undefined",
+"required": false,
+"description": "See {@link CoxphOptions}.",
+"options": [
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Start times for counting-process data; when present, time is the stop time."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <ev…",
+"keys": [
+{
+"key": "status",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "status"
+},
+"description": "[<censored value>, <event value>]; a value not listed and not missing is an error."
+}
+]
+},
+{
+"id": "id",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[]",
+"description": "Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `nId` is the number of\ndistinct identifiers among the rows used. When an identifier has more than one event am…"
+},
+{
+"id": "ties",
+"type": "string",
+"tsType": "\"breslow\" | \"efron\"",
+"description": "Handling of tied event times. Default `\"efron\"`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`)."
+},
+{
+"id": "strata",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[]",
+"description": "Stratum labels, one per observation: a separate baseline hazard per stratum."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Starting coefficients. Default 0."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "CoxphControl",
+"description": "See {@link CoxphControl}."
+},
+{
+"id": "nocenter",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the intervals of exp(coef). Default 0.95."
+},
+{
+"id": "robust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, an `id` has\nmore than one event among the rows used, or some case weight is not an integer, else `f…"
+},
+{
+"id": "cluster",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[]",
+"description": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: DataFrame, options?: CoxphFormulaOptions): CoxphFormulaResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CoxphFormulaOptions | undefined",
+"required": false,
+"description": "See {@link CoxphFormulaOptions}.",
+"options": [
+{
+"id": "tt",
+"type": "typescript-type",
+"tsType": "TimeTransform | readonly TimeTransform[]",
+"description": "The time-transform functions of the formula's tt() terms (R's `tt`): one function, or one per tt() term in their\norder. Each is called once with the covariate's values and the event times at which the…"
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+"description": "Case weights: an array parallel to the rows of `data`, or the name of a column."
+},
+{
+"id": "id",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[] | string",
+"description": "Subject identifiers (R's `id`; 1.46.0): an array parallel to the rows of `data`, or the name of a column. As the\noption `id` of the matrix form: the rows with a missing id are dropped (an error with `…"
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, ContrastName>",
+"description": "A contrast per factor (default `\"contr.treatment\"`)."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the intervals of exp(coef). Default 0.95."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <ev…",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the event column of Surv()",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary"
+},
+"description": "[<censored value>, <event value>]; a value not listed is missing."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor or strata() column",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference."
+}
+]
+},
+{
+"id": "ties",
+"type": "string",
+"tsType": "\"breslow\" | \"efron\"",
+"description": "Handling of tied event times. Default `\"efron\"`."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Starting coefficients. Default 0."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "CoxphControl",
+"description": "See {@link CoxphControl}."
+},
+{
+"id": "robust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, an `id` has\nmore than one event among the rows used, or some case weight is not an integer, else `f…"
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cronbachAlpha",
+"file": "functions/hypothesis-tests/cronbach-alpha.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[]): CronbachAlphaResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "- An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects."
+}
+]
+}
+]
+},
+{
+"function": "crr",
+"file": "functions/hypothesis-tests/crr.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(time: readonly number[], status: readonly GroupLabel[], cov1: readonly (readonly number[])[] | undefined, options?: CrrOptions): CrrResult",
+"arguments": [
+{
+"id": "time",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Follow-up times (finite; negative values are allowed)."
+},
+{
+"id": "status",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Event codes."
+},
+{
+"id": "cov1",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[] | undefined",
+"required": true,
+"description": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CrrOptions",
+"required": false,
+"description": "See {@link CrrOptions}.",
+"options": [
+{
+"id": "cov2",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "Time-dependent covariate matrix, one row per observation."
+},
+{
+"id": "tf",
+"type": "typescript-type",
+"tsType": "CrrTimeFunction",
+"description": "Transform the unique failure times to a matrix with one row per time. Required with cov2."
+},
+{
+"id": "failcode",
+"type": "string-or-number",
+"tsType": "GroupLabel",
+"description": "Cause whose subdistribution hazard is modelled. Default 1."
+},
+{
+"id": "cencode",
+"type": "string-or-number",
+"tsType": "GroupLabel",
+"description": "Censoring code. Default 0."
+},
+{
+"id": "gtol",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance. Default 1e-6."
+},
+{
+"id": "maxiter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum Newton iterations. Default 10."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Initial coefficient vector. Default all zero."
+},
+{
+"id": "variance",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to compute the sandwich variance and residuals. Default true."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level for exponentiated coefficient intervals. Default 0.95."
+},
+{
+"id": "names",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Coefficient names, in the order of cov1 then cov2 interactions."
+},
+{
+"id": "cengroup",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"description": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after t…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cuminc",
+"file": "functions/hypothesis-tests/cuminc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(time: readonly number[], status: readonly GroupLabel[], options?: CumincOptions): CumincResult",
+"arguments": [
+{
+"id": "time",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Follow-up times (finite and non-negative)."
+},
+{
+"id": "status",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Event codes; every code other than `cencode` is a competing event cause."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CumincOptions",
+"required": false,
+"description": "See {@link CumincOptions}.",
+"options": [
+{
+"id": "group",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[]",
+"description": "Group labels, one per observation. Omitted: one group."
+},
+{
+"id": "strata",
+"type": "typescript-type",
+"tsType": "readonly (GroupLabel | null)[]",
+"description": "Stratification labels for Gray's test; curves remain group-specific."
+},
+{
+"id": "rho",
+"type": "number",
+"tsType": "number",
+"description": "Power of the Gray test's weight, G(t-)^rho. Default 0."
+},
+{
+"id": "cencode",
+"type": "string-or-number",
+"tsType": "GroupLabel",
+"description": "Censoring code. Default 0."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the…",
+"keys": [
+{
+"key": "group",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "options.group"
+}
+},
+{
+"key": "status",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "status"
+},
+"description": "The order of the causes; the censoring code (cencode) may be among them."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cvmTest",
+"file": "functions/hypothesis-tests/cvm-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): CvmTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample; `NaN` values are omitted. At least 8 observations are required."
+}
+]
+}
+]
+},
+{
+"function": "decompDesign",
+"file": "functions/hypothesis-tests/decomp-design.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NetmetaResult): DecompDesignResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NetmetaResult",
+"required": true,
+"description": "Result returned by {@link netmeta}."
+}
+]
+}
+]
+},
+{
+"function": "diagnosticTests",
+"file": "functions/hypothesis-tests/diagnostic-tests.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: readonly (readonly number[])[], options?: DiagnosticTestsOptions): DiagnosticTestsResult",
+"arguments": [
+{
+"id": "table",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "The 2 × 2 table of counts (an array of two rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DiagnosticTestsOptions",
+"required": false,
+"description": "See {@link DiagnosticTestsOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"exact\" | \"jeffreys\" | \"wilson\" | (string & {})",
+"description": "The interval of the proportions: `\"exact\"` (default; Clopper-Pearson), `\"wilson\"` or `\"jeffreys\"`;\nabbreviations are accepted."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level, in (0, 1). Default `0.95`."
+},
+{
+"id": "prevalence",
+"type": "number",
+"tsType": "number",
+"description": "A prevalence in (0, 1) at which to give the predictive values as well (`ppvAtPrevalence`, `npvAtPrevalence`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "discomb",
+"file": "functions/hypothesis-tests/discomb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options?: DiscombOptions): NetcombResult",
+"arguments": [
+{
+"id": "TE",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Direct treatment-effect estimates for each comparison."
+},
+{
+"id": "seTE",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Standard errors corresponding to the treatment-effect estimates."
+},
+{
+"id": "treat1",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"required": true,
+"description": "First treatment label for each comparison; combination labels are split into components."
+},
+{
+"id": "treat2",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"required": true,
+"description": "Second treatment label for each comparison; combination labels are split into components."
+},
+{
+"id": "studlab",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"required": true,
+"description": "Study identifier for each direct comparison."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DiscombOptions",
+"required": false,
+"description": "Inactive component and separator used in combination-treatment labels.",
+"options": [
+{
+"id": "inactive",
+"type": "string",
+"tsType": "string",
+"description": "Treatment label whose component is treated as inactive and omitted from the component estimates."
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "Separator used to split combination-treatment labels into component names."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "drop1",
+"file": "functions/hypothesis-tests/drop1.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: StepModel, data: DataFrame, options?: AddDropOptions): AddDropTable",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "StepModel",
+"required": true,
+"description": "A fit of {@link lm} or {@link glm} with a formula."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame the fit was made from."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AddDropOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R…"
+},
+{
+"id": "scope",
+"type": "string",
+"tsType": "string",
+"description": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be a…"
+},
+{
+"id": "test",
+"type": "string",
+"tsType": "\"Chisq\" | \"F\" | \"LRT\" | \"none\"",
+"description": "A test column: `\"F\"` (lm; glm with an estimated dispersion), `\"Chisq\"` or `\"LRT\"` (the likelihood-ratio test of\nglm; for lm the change of RSS scaled by the residual variance), or `\"none\"` (default)."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dscfAllPairsTest",
+"file": "functions/hypothesis-tests/dscf-all-pairs-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: GroupLevelsOptions): PMCMRResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric response values."
+},
+{
+"id": "g",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Group label for each response value."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GroupLevelsOptions",
+"required": false,
+"description": "See {@link GroupLevelsOptions} (the order of the groups).",
+"options": [
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of…",
+"keys": [
+{
+"key": "g",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first",
+"valuesFrom": "g"
+},
+"description": "The order sets the direction of the pairs and the order of the result."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dunnTest",
+"file": "functions/hypothesis-tests/dunn-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: DunnTestOptions): DunnTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric response values."
+},
+{
+"id": "g",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Group label for each response."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DunnTestOptions",
+"required": false,
+"description": "See {@link DunnTestOptions}; selects p-value adjustment and alternative.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "DunnTestMethod",
+"description": "Adjustment of the p-values. Default `\"none\"`."
+},
+{
+"id": "altp",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Report two-sided p-values (twice the upper tail of |Z|) instead of one-sided ones. Default `false`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of…",
+"keys": [
+{
+"key": "g",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first",
+"valuesFrom": "g"
+},
+"description": "The order sets the direction of the pairs and the order of the result."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dunnettTest",
+"file": "functions/hypothesis-tests/dunnett-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: ManyOneTestOptions): PMCMRResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric response values."
+},
+{
+"id": "g",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Group label for each response; the first group is the control."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ManyOneTestOptions",
+"required": false,
+"description": "See {@link ManyOneTestOptions}; configures the many-to-one comparison.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+"description": "Alternative hypothesis for each group against the control. Default `\"two.sided\"`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of…",
+"keys": [
+{
+"key": "g",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first",
+"valuesFrom": "g"
+},
+"description": "The first is the control group."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSsequb",
+"file": "functions/hypothesis-tests/epi-ssequb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(treat: number, control: number, delta: null | number, options?: EpiOptions): EpiResult",
+"arguments": [
+{
+"id": "treat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected treatment-group proportion."
+},
+{
+"id": "control",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected control-group proportion."
+},
+{
+"id": "delta",
+"type": "number-or-null",
+"tsType": "null | number",
+"required": true,
+"description": "Equivalence margin; pass null for equality."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiOptions",
+"required": false,
+"description": "Sample-size, power and allocation options.",
+"options": [
+{
+"id": "n",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Total sample size; null/omitted when solving for sample size."
+},
+{
+"id": "power",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Target power; null/omitted when solving for power."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Treatment/control allocation ratio. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"equality\" | \"equivalence\" | (string & {})",
+"description": "Equivalence or equality. Default \"equivalence\"."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level. Default 0.05."
+},
+{
+"id": "sidedTest",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSsequc",
+"file": "functions/hypothesis-tests/epi-ssequc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(treat: number, control: number, sigma: number, delta: null | number, options?: EpiOptions): EpiResult",
+"arguments": [
+{
+"id": "treat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected treatment-group mean."
+},
+{
+"id": "control",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected control-group mean."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Common standard deviation."
+},
+{
+"id": "delta",
+"type": "number-or-null",
+"tsType": "null | number",
+"required": true,
+"description": "Equivalence margin; pass null for equality."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiOptions",
+"required": false,
+"description": "Sample-size, power and allocation options.",
+"options": [
+{
+"id": "n",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Total sample size; null/omitted when solving for sample size."
+},
+{
+"id": "power",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Target power; null/omitted when solving for power."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Treatment/control allocation ratio. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"equality\" | \"equivalence\" | (string & {})",
+"description": "Equivalence or equality. Default \"equivalence\"."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level. Default 0.05."
+},
+{
+"id": "sidedTest",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSsninfb",
+"file": "functions/hypothesis-tests/epi-ssninfb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(treat: number, control: number, delta: number, options?: EpiOptions): EpiResult",
+"arguments": [
+{
+"id": "treat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected treatment-group proportion."
+},
+{
+"id": "control",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected control-group proportion."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Non-inferiority margin."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiOptions",
+"required": false,
+"description": "Sample-size, power and allocation options.",
+"options": [
+{
+"id": "n",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Total sample size; null/omitted when solving for sample size."
+},
+{
+"id": "power",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Target power; null/omitted when solving for power."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Treatment/control allocation ratio. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"equality\" | \"equivalence\" | (string & {})",
+"description": "Equivalence or equality. Default \"equivalence\"."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level. Default 0.05."
+},
+{
+"id": "sidedTest",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSsninfc",
+"file": "functions/hypothesis-tests/epi-ssninfc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(treat: number, control: number, sigma: number, delta: number, options?: EpiOptions): EpiResult",
+"arguments": [
+{
+"id": "treat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected treatment-group mean."
+},
+{
+"id": "control",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected control-group mean."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Common standard deviation."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Non-inferiority margin."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiOptions",
+"required": false,
+"description": "Sample-size, power and allocation options.",
+"options": [
+{
+"id": "n",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Total sample size; null/omitted when solving for sample size."
+},
+{
+"id": "power",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Target power; null/omitted when solving for power."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Treatment/control allocation ratio. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"equality\" | \"equivalence\" | (string & {})",
+"description": "Equivalence or equality. Default \"equivalence\"."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level. Default 0.05."
+},
+{
+"id": "sidedTest",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSssimpleestb",
+"file": "functions/hypothesis-tests/epi-sssimpleestb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(Py: number, epsilon: number, options?: EpiSssimpleestbOptions): number",
+"arguments": [
+{
+"id": "Py",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the expected proportion"
+},
+{
+"id": "epsilon",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the largest difference between the estimate and the true value, relative or absolute (`error`)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiSssimpleestbOptions",
+"required": false,
+"description": "`N`, `error`, `se`, `sp`, `nfractional` and `confLevel`",
+"options": [
+{
+"id": "N",
+"type": "number",
+"tsType": "number",
+"description": "The number of individuals eligible (a finite population correction n / (1 + n / N)); default: infinite."
+},
+{
+"id": "error",
+"type": "string",
+"tsType": "\"absolute\" | \"relative\"",
+"description": "`\"relative\"` (default: the error is `epsilon` times `Py`) or `\"absolute\"`."
+},
+{
+"id": "se",
+"type": "number",
+"tsType": "number",
+"description": "The sensitivity of the test. Default 1."
+},
+{
+"id": "sp",
+"type": "number",
+"tsType": "number",
+"description": "The specificity of the test. Default 1."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the fractional sample size instead of rounding up. Default false."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSssimpleestc",
+"file": "functions/hypothesis-tests/epi-sssimpleestc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(xbar: number, sigma: number, epsilon: number, options?: EpiSssimpleestcOptions): number",
+"arguments": [
+{
+"id": "xbar",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the expected mean"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the expected standard deviation"
+},
+{
+"id": "epsilon",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "the largest difference between the estimate and the true value, relative or absolute (`error`)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiSssimpleestcOptions",
+"required": false,
+"description": "`N`, `error`, `nfractional` and `confLevel`",
+"options": [
+{
+"id": "N",
+"type": "number",
+"tsType": "number",
+"description": "The number of individuals eligible (a finite population correction, see {@link epiSssimpleestc}); default:\ninfinite."
+},
+{
+"id": "error",
+"type": "string",
+"tsType": "\"absolute\" | \"relative\"",
+"description": "`\"relative\"` (default: the error is `epsilon` times `xbar`) or `\"absolute\"`."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the fractional sample size instead of rounding up. Default false."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "epiSssupb",
+"file": "functions/hypothesis-tests/epi-sssupb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(treat: number, control: number, delta: number, options?: EpiOptions): EpiResult",
+"arguments": [
+{
+"id": "treat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected treatment-group proportion."
+},
+{
+"id": "control",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Expected control-group proportion."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Superiority margin."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EpiOptions",
+"required": false,
+"description": "Sample-size, power and allocation options.",
+"options": [
+{
+"id": "n",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Total sample size; null/omitted when solving for sample size."
+},
+{
+"id": "power",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "Target power; null/omitted when solving for power."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Treatment/control allocation ratio. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"equality\" | \"equivalence\" | (string & {})",
+"description": "Equivalence or equality. Default \"equivalence\"."
+},
+{
+"id": "nfractional",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level. Default 0.05."
+},
+{
+"id": "sidedTest",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2."
+}
+]
+}
+]
+}
+]
+}
+]

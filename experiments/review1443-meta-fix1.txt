@@ -1,0 +1,91 @@
+K1 vector : [1] 0.312762571610439
+K1 vector se : [1] 0.104817139428693
+K1 no intercept : [1] 0.271726864285318
+K1 wrong length : [1] 0.522352779259208
+K2 rma NA : [1] "WARNING: 1 study with NAs omitted from model fitting."
+K2 rma Inf : [1] "ERROR: infinite or missing values in 'x'"
+warning: 1 row with NAs omitted from model fitting. 
+K2 rma.mv NA vector coef :            intrcpt               mods 
+0.0890030832472440 0.0678442959950728 
+K2 rma.mv k : [1] 7
+K2 rma.mv se : [1] 0.1337267235813567 0.0265331532699378
+K2 sigma2 : [1] 1.55121210697185e-11
+K2 rma.mv Inf : [1] "ERROR: Error in check for redundant predictors."
+K2 rma.mv cbind NA : [1] "WARNING: 1 row with NAs omitted from model fitting."
+warning: 1 study with NAs omitted from model fitting. 
+warning: Some yi/vi values are NA. 
+K2 rma.glmm NA :             intrcpt                mods                   k 
+-0.8928495990158940  0.0767859366201191  4.0000000000000000 
+K2 rma.glmm Inf : [1] "ERROR: NA/NaN/Inf in 'x'"
+warning: 1 study with NAs omitted from model fitting. 
+K2 metareg NA :           intrcpt                 x                 k 
+0.100113929811248 0.063496757329047 7.000000000000000 
+K2 metareg Inf : [1] "ERROR: infinite or missing values in 'x'"
+warning: 2 studies with NAs omitted from model fitting. 
+K2 metareg NA and seTE 0 :            intrcpt                  x                  k 
+0.0596167193937785 0.0693458780713209 6.0000000000000000 
+K3 trimfill : [1] 2.0000000000000000 0.3189588474456676 0.1624650894496912 0.4754526054416440
+[5] 0.0853704947513584
+K3 method : [1] "HK"
+K3 level.ma : [1] 0.9
+K4 metainf lower : [1] 0.320593973776749 0.271367695123885 0.263302168495581 0.239404008198142
+[5] 0.278364967760144 0.241599608128173 0.237944717310369 0.243119430607291
+K4 metainf upper : [1] 0.544399466737349 0.487125561685562 0.481160118816244 0.450839569635488
+[5] 0.487930824622564 0.457357474689850 0.461750210270968 0.448738734327512
+K4 metainf random lower : [1] 0.308327352802654 0.226644922049789 0.216935493368599 0.199431842343087
+[5] 0.240342596693167 0.197562034421825 0.197076003174369 0.220053219478969
+K4 metacum random lower : [1] -0.130279507773206044 -0.438834169275323149  0.000482834299113194
+[4]  0.072565447563409685  0.112598718056804437  0.171795226669921586
+[7]  0.220053219478968748  0.237173463856479333
+K4 metacum common lower : [1] -0.13027950777320604  0.00306502757489205  0.08651966636539790
+[4]  0.16054010378159922  0.15743638140585214  0.20512529144840641
+[7]  0.24311943060729141  0.26833128550692475
+K5 :                   a                   b                   a                   b 
+0.00527193032272311 0.00527193032272311 0.26342104596879190 0.46240264159135741 
+                  a                   b                     
+0.10070859357322799 0.08982062502449585 2.17428612910050489 
+K6 rma : [1] 2.84672282927160492 0.00441718031027452                  NA
+K6 est : NULL
+K6 ci : NULL
+K6 fit coef :             intrcpt                mods                 sei 
+-0.3280441537055474  0.0187336065031305  3.5196052795924535 
+K6 knha : [1] 2.8456008662811150 0.0248444620901937 7.0000000000000000
+K6 lm : [1] 2.8456009856114131 0.0248444578438984 7.0000000000000000
+K6 lm est : NULL
+K7 ni rma : [1] 0.688767213707245 0.490969771043516                NA
+K7 ni lm : [1] 0.299040025593373 0.772530585919581 8.000000000000000
+K7 ninv rma :                                                                     intrcpt 
+-1.379001127521332  0.167894406259658                 NA  0.455082072251023 
+                                      
+ 0.259138102306472  0.651026042195573 
+K7 ninv lm : [1] -1.168437663978492  0.276268118560633  8.000000000000000  0.401576694796461
+[5]  0.186150239807451  0.617003149785471
+K7 sqrtni rma : [1] 0.885909978750919 0.375666038481071                NA
+K7 sqrtni lm : [1] 0.525413823087325 0.613542648152587 8.000000000000000
+K7 sqrtninv rma :                                                                     intrcpt 
+-1.258307567526559  0.208280545410544                 NA  0.561146950869630 
+                                      
+ 0.212890482954429  0.909403418784831 
+K7 sqrtninv lm : [1] -0.9954936336636546  0.3486494969934042  8.0000000000000000
+[4]  0.4723191503210797  0.0939520070972319  0.8506862935449275
+K7 ni without ni : [1] "ERROR: No sample size information available to use this predictor."
+K7 unknown : [1] "ERROR: 'arg' should be one of “sei”, “vi”, “ni”, “ninv”, “sqrtni”, “sqrtninv”"
+K8 Z : [1] "ERROR: Admissible values for argument 'reference.group':\n  'A' - 'B' - 'C'\n  (unmatched value: 'Z')"
+K8 lower : [1] "A"
+K8 partial : [1] ""
+warning: 1 row with NAs omitted from model fitting. 
+K11 rma.mv formula :            intrcpt                 xm                  k 
+0.0890030832472440 0.0678442959950728 7.0000000000000000 
+K12 slab : [1] "ERROR: Length of the 'slab' argument (2) does not correspond to the size of the dataset (8)."
+K13 rma.mv btt 3 : [1] "ERROR: Non-existent coefficient(s) specified via 'btt'."
+K13 rma.mv btt 0 : [1] "ERROR: Non-existent coefficient(s) specified via 'btt'."
+K13 rma.glmm btt 3 : [1] "ERROR: Non-existent coefficient(s) specified via 'btt'."
+K13 rma.glmm btt 0 : [1] "ERROR: Non-existent coefficient(s) specified via 'btt'."
+K14 class : [1] "data.frame"
+  studlab                   x                   y
+1      s1 1.71727280685016748 0.73425871537283749
+2      s2 0.00946310271144512 0.00241220859226809
+3      s3 0.17293819655801287 0.05145651229280545
+4      s4 2.50489721623767370 0.43085031250500727
+5      s5 0.14392593680396748 0.01986623036636117
+K14 zero : [1] "ERROR: invalid 'pos' value"

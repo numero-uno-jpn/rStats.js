@@ -1,0 +1,487 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-residuals",
+    "name": "glmResiduals",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "A fitted generalized linear model.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "type",
+            "position": 2,
+            "type": "string",
+            "required": false,
+            "tsType": "GlmResidualType | undefined",
+            "description": "Residual kind: deviance (default), Pearson, working, or response.",
+            "acceptedValues": [
+              "pearson",
+              "deviance",
+              "working",
+              "response"
+            ],
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "acceptedValues": "typescript",
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: GlmResult, type?: GlmResidualType): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "A fitted generalized linear model.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmResidualsOptions",
+            "description": "See {@link GlmResidualsOptions}.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "GlmResidualType",
+                "default": "deviance",
+                "description": "Kind of residuals. Default `\"deviance\"`.",
+                "acceptedValues": [
+                  "pearson",
+                  "deviance",
+                  "working",
+                  "response"
+                ],
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: GlmResult, options: GlmResidualsOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Residuals of a generalized linear model, one per row, for a `glm` fit (default `\"deviance\"`). Equivalent to R's\n`residuals(fit, type)`. The kind is the second argument or the option `type` (giving both is a RangeError).\nResiduals of a generalized linear model, with the kind in the options: `glmResiduals(fit, { type: \"pearson\" })`.",
+    "details": [
+      "Returns one residual per row of the fitted generalized linear model.",
+      "The default residual kind is deviance.",
+      "The kind may be supplied as the second positional argument or as options.type; supplying both is a RangeError.",
+      "The four kinds are pearson, deviance, working and response."
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "both a positional type and options.type are supplied",
+        "message": "both",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            "pearson",
+            {
+              "type": "pearson"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "'type' is given both as an argument and in the options"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted generalized linear model.",
+        "localized": {
+          "ja": {
+            "label": "適合モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "type",
+        "widget": "select",
+        "order": 2,
+        "label": "Residual type",
+        "help": "Residual kind: deviance (default), Pearson, working, or response.",
+        "localized": {
+          "ja": {
+            "label": "残差の種類"
+          }
+        },
+        "choices": [
+          {
+            "value": "pearson",
+            "help": "Pearson residuals",
+            "localized": {
+              "ja": {
+                "help": "Pearson 残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "deviance",
+            "help": "Deviance residuals (default)",
+            "localized": {
+              "ja": {
+                "help": "逸脱度残差（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "working",
+            "help": "Working residuals",
+            "localized": {
+              "ja": {
+                "help": "作業残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Response residuals",
+            "localized": {
+              "ja": {
+                "help": "応答残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Residual type",
+        "help": "Kind of residuals. Default `\"deviance\"`.",
+        "localized": {
+          "ja": {
+            "label": "残差の種類",
+            "help": "残差の種類です。既定は `\"deviance\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "pearson",
+            "help": "Pearson residuals",
+            "localized": {
+              "ja": {
+                "help": "Pearson 残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "deviance",
+            "help": "Deviance residuals (default)",
+            "localized": {
+              "ja": {
+                "help": "逸脱度残差（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "working",
+            "help": "Working residuals",
+            "localized": {
+              "ja": {
+                "help": "作業残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Response residuals",
+            "localized": {
+              "ja": {
+                "help": "応答残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      }
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmResiduals",
+      "source": "src/models/glm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nglmResiduals(fit); // [-0.30644, -0.54776, 1.4436, -1.4436, 0.54776, 0.30644]\nglmResiduals(fit, \"pearson\"); // [-0.21925, -0.40231, 1.3546, -1.3546, 0.40231, 0.21925]\n```",
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nglmResiduals(fit, { type: \"pearson\" }); // [-0.21925, -0.40231, 1.3546, -1.3546, 0.40231, 0.21925]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/glm.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/guide13.test.ts",
+      "test/issue165.test.ts",
+      "test/issue168.test.ts",
+      "test/issue169.test.ts",
+      "test/naaction143review.test.ts",
+      "test/positionalOrOptions.test.ts",
+      "test/review1444.test.ts",
+      "test/review26.test.ts",
+      "test/review64.test.ts",
+      "test/review65.test.ts",
+      "test/scaleInvarianceModels.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glm.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glm.test.ts",
+        "fixture": "test/fixtures/glm.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-agree.R (1.35.1 P1, third part): mcr's mcreg (every method.reg with LinReg, WLinReg, PaBaLarge, PBequi and TS of 1.35.0, every method.ci and method.bootstrap.ci, the numeric options; alpha recorded as conf.level) and psych's ICC (alpha, rStats.js's confLevel as alpha, lmer; missing ratings, the REML path of 1.35.0, through the axis na: three missing ratings).",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "mcreg": {
+      "export": "mcreg",
+      "factors": ["methodReg", "methodCi", "methodBootstrapCi", "errorRatio", "confLevel", "slopeMeasure", "nsamples", "nnested", "rngSeed", "iterMax", "threshold", "naRm", "nBins", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": {"methodReg": "method.reg", "methodCi": "method.ci", "methodBootstrapCi": "method.bootstrap.ci", "errorRatio": "error.ratio", "confLevel": "conf.level", "slopeMeasure": "slope.measure", "rngSeed": "rng.seed", "iterMax": "iter.max", "naRm": "na.rm", "nBins": "NBins"}
+    },
+    "ICC": {
+      "export": "ICC",
+      "factors": ["alpha", "confLevel", "lmer", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": {"confLevel": "conf.level"}
+    }
+  }
+}

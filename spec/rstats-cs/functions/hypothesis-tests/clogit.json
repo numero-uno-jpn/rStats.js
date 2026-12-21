@@ -1,0 +1,805 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.clogit",
+    "name": "clogit",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`)."
+            ],
+            "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "x",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "Numeric covariate matrix, one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric covariate matrix, one row per observation."
+            ],
+            "provenance": {
+              "acceptedScales": "llm",
+              "constraints": "llm",
+              "dataRole": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "strata",
+            "position": 3,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Matched-set label for each observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClogitOptions",
+            "default": {},
+            "description": "See {@link ClogitOptions}; selects exact or approximate conditional likelihood.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"approximate\" | \"breslow\" | \"exact\"",
+                "default": "exact",
+                "description": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties).",
+                "acceptedValues": [
+                  "exact",
+                  "breslow",
+                  "approximate"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<control value>, <case value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the intervals of exp(coef). Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "{ eps?: number; iterMax?: number; }",
+                "description": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Conditional logistic regression for matched sets (1:1, 1:M or several cases per set). Equivalent to\n`survival::clogit()` in R. The call followed is `clogit(y ~ x1 + ... + strata(set), method)`.\n\n`y` is 1 for a case and 0 for a control, `x` one row of covariates per observation, `strata` the matched set of\neach observation (for matched pairs from {@link match }, the pair number). Sets with only cases or only controls\ncarry no information. `\"exact\"` (R's default) uses the exact conditional likelihood, summing over the subsets of each\nset with as many members as it has cases; `\"approximate\"` is Breslow's approximation, the same as {@link coxph}\nwith equal times, `ties: \"breslow\"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`\nor NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.",
+    "details": [
+      "The default method is \"exact\", R's default; \"approximate\" and \"breslow\" are equivalent and select Breslow's approximation to the conditional likelihood.",
+      "Rows with a missing response, a NaN covariate or a null or NaN set label are dropped before fitting, as in R.",
+      "The degrees of freedom of the tests equal the number of coefficients that are not aliased.",
+      "Iteration stops when the relative change of the log likelihood is below control.eps or after control.iterMax iterations; iterMax must be a non-negative integer.",
+      "Sets containing only cases or only controls contribute no information to the fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+        "message": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "trigger": "verified"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The clogit check requires value, fits, none, Surv as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2\".",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "y, x and strata do not have the same length",
+        "message": "'y', 'x' and 'strata' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y', 'x' and 'strata' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) != length(x) or length(y) != length(strata)",
+          "requires": [
+            "y",
+            "x",
+            "strata"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "the method option is not exact, approximate or breslow",
+        "message": "invalid 'method'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'method': foo",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "control.iterMax is negative",
+        "message": "'iterMax' must be a non-negative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "control": {
+                "iterMax": -1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'iterMax' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.control.iterMax < 0",
+          "requires": [
+            "options.control"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "the covariate rows do not all have the same positive number of finite values",
+        "message": "'x' must have the same positive number of finite covariates in every row",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must have the same positive number of finite covariates in every row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The clogit condition compares covariate, rows, do, all across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must have the same positive number of finite covariates in every row\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Case/control outcome",
+        "help": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case). Any other value is an error.",
+        "localized": {
+          "ja": {
+            "label": "症例・対照の結果",
+            "help": "症例の指標で、R の `Surv()` が clogit の応答を読むのと同じく読みます: 0/1 (1 が症例)、1/2 (2 が症例。最大の値が 2 のときの\n符号化)、true/false (true が症例)。ほかの値はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Covariates",
+        "help": "Numeric covariate matrix, one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "共変量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "strata",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Matched set",
+        "help": "Matched-set label for each observation.",
+        "localized": {
+          "ja": {
+            "label": "マッチした組"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "Likelihood method",
+        "help": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties).",
+        "localized": {
+          "ja": {
+            "label": "尤度の方法",
+            "help": "尤度: `\"exact\"` (既定、R と同じ)、または `\"approximate\"` / `\"breslow\"` (Breslow の同順位の扱いによる Cox の尤度) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "exact",
+            "help": "Exact conditional likelihood summing over subsets of each set (default)",
+            "localized": {
+              "ja": {
+                "help": "各組の部分集合について和を取る正確な条件付き尤度 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "breslow",
+            "help": "Breslow approximation, same as Cox likelihood with Breslow ties",
+            "localized": {
+              "ja": {
+                "help": "Breslow の近似 (Breslow の同順位による Cox の尤度と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "approximate",
+            "help": "Breslow approximation, same as the breslow choice",
+            "localized": {
+              "ja": {
+                "help": "Breslow の近似 (breslow と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level of the intervals of exp(coef). Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "exp(coef) の信頼区間の信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 6,
+        "label": "Convergence control",
+        "help": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
+        "localized": {
+          "ja": {
+            "label": "収束の制御",
+            "help": "収束: 対数尤度の相対変化 (既定は 1e-9) と反復の最大回数 (既定は 20) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Response levels",
+        "help": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "`y` の値を順に並べたもので、`{ y: [<control value>, <case value>] }` です。R の `factor(x, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): R の `clogit(y == <case value>\n~ ...)` と同じです。このとき並べていない欠測でない値はエラーです。与えないときは、Surv() の符号化で読みます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clogit",
+      "source": "src/models/clogit.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst y = [1, 0, 1, 0, 1, 0, 0, 1];\nconst x = [[1], [0], [1], [0], [0], [0], [1], [0]];\nconst fit = clogit(y, x, [1, 1, 2, 2, 3, 3, 4, 4]);\nfit.coefficients; // [0.6931471805599454] (log 2: two discordant pairs for x, one against)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/causalEdge.test.ts",
+      "test/check1351Fixes-p3u.test.ts",
+      "test/clogit.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/match.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/clogit.test.ts",
+        "fixture": "test/fixtures/match.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "clogit",
+        "cases": 131
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,1975 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "arch": "x86_64",
+  "emmeans": "2.0.4",
+  "fb_coef": {
+    "(Intercept)": -3.4812315238303402,
+    "Aa2": 3.8915711639019284,
+    "Aa3": 6.385511264772112,
+    "x": 4.1342577525726005
+  },
+  "b_link": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "emmean": -1.7861858452755739,
+          "SE": 1.3109830227091936,
+          "df": "Inf",
+          "asymp.LCL": -4.3556653541290489,
+          "asymp.UCL": 0.78329366357790087
+        },
+        {
+          "A": "a2",
+          "emmean": 2.1053853186263547,
+          "SE": 1.3174476212904671,
+          "df": "Inf",
+          "asymp.LCL": -0.47676457062092492,
+          "asymp.UCL": 4.6875352078736343
+        },
+        {
+          "A": "a3",
+          "emmean": 4.5993254194965383,
+          "SE": 2.2250438657305134,
+          "df": "Inf",
+          "asymp.LCL": 0.23831957864295727,
+          "asymp.UCL": 8.9603312603501202
+        }
+      ],
+      "mesg": ["Results are given on the logit (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.41000000000000003],
+        [1, 1, 0, 0.41000000000000003],
+        [1, 0, 1, 0.41000000000000003]
+      ],
+      "estName": "emmean",
+      "tran": "logit",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_link_ci": {
+    "value": {
+      "ci": [
+        {
+          "A": "a1",
+          "emmean": -1.7861858452755739,
+          "SE": 1.3109830227091936,
+          "df": "Inf",
+          "asymp.LCL": -4.3556653541290489,
+          "asymp.UCL": 0.78329366357790087
+        },
+        {
+          "A": "a2",
+          "emmean": 2.1053853186263547,
+          "SE": 1.3174476212904671,
+          "df": "Inf",
+          "asymp.LCL": -0.47676457062092492,
+          "asymp.UCL": 4.6875352078736343
+        },
+        {
+          "A": "a3",
+          "emmean": 4.5993254194965383,
+          "SE": 2.2250438657305134,
+          "df": "Inf",
+          "asymp.LCL": 0.23831957864295727,
+          "asymp.UCL": 8.9603312603501202
+        }
+      ],
+      "mesg": ["Results are given on the logit (not the response) scale.", "Confidence level used: 0.95"]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_resp": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": 0.1435409868986969,
+          "SE": 0.16116828312754169,
+          "df": "Inf",
+          "asymp.LCL": 0.012671275799214914,
+          "asymp.UCL": 0.686389539345578
+        },
+        {
+          "A": "a2",
+          "prob": 0.89142550243277219,
+          "SE": 0.12751058565985535,
+          "df": "Inf",
+          "asymp.LCL": 0.38301641526524227,
+          "asymp.UCL": 0.99087468096759024
+        },
+        {
+          "A": "a3",
+          "prob": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.55929949437928228,
+          "asymp.UCL": 0.99987161277376635
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the logit scale"],
+      "linfct": [
+        [1, 0, 0, 0.41000000000000003],
+        [1, 1, 0, 0.41000000000000003],
+        [1, 0, 1, 0.41000000000000003]
+      ],
+      "estName": "emmean",
+      "tran": "logit",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_resp_infer": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": 0.1435409868986969,
+          "SE": 0.16116828312754169,
+          "df": "Inf",
+          "asymp.LCL": 0.012671275799214914,
+          "asymp.UCL": 0.686389539345578,
+          "null": 0.5,
+          "z.ratio": -1.3624782429175601,
+          "p.value": 0.17304700588264785
+        },
+        {
+          "A": "a2",
+          "prob": 0.89142550243277219,
+          "SE": 0.12751058565985535,
+          "df": "Inf",
+          "asymp.LCL": 0.38301641526524227,
+          "asymp.UCL": 0.99087468096759024,
+          "null": 0.5,
+          "z.ratio": 1.5980789555520138,
+          "p.value": 0.11002540646487827
+        },
+        {
+          "A": "a3",
+          "prob": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.55929949437928228,
+          "asymp.UCL": 0.99987161277376635,
+          "null": 0.5,
+          "z.ratio": 2.0670717959021068,
+          "p.value": 0.038727389261345016
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the logit scale", "Tests are performed on the logit scale"],
+      "linfct": [
+        [1, 0, 0, 0.41000000000000003],
+        [1, 1, 0, 0.41000000000000003],
+        [1, 0, 1, 0.41000000000000003]
+      ],
+      "estName": "emmean",
+      "tran": "logit",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_resp_spec": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": 0.1435409868986969,
+          "SE": 0.16116828312754169,
+          "df": "Inf",
+          "asymp.LCL": 0.012671275799214914,
+          "asymp.UCL": 0.686389539345578
+        },
+        {
+          "A": "a2",
+          "prob": 0.89142550243277219,
+          "SE": 0.12751058565985535,
+          "df": "Inf",
+          "asymp.LCL": 0.38301641526524227,
+          "asymp.UCL": 0.99087468096759024
+        },
+        {
+          "A": "a3",
+          "prob": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.55929949437928228,
+          "asymp.UCL": 0.99987161277376635
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the logit scale"],
+      "linfct": [
+        [1, 0, 0, 0.41000000000000003],
+        [1, 1, 0, 0.41000000000000003],
+        [1, 0, 1, 0.41000000000000003]
+      ],
+      "estName": "emmean",
+      "tran": "logit",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_pairs_link": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a1 - a2",
+          "estimate": -3.8915711639019284,
+          "SE": 2.1395540499409531,
+          "df": "Inf",
+          "z.ratio": -1.8188702285924148,
+          "p.value": 0.16336992283825702
+        },
+        {
+          "contrast": "a1 - a3",
+          "estimate": -6.385511264772112,
+          "SE": 3.0994134034710163,
+          "df": "Inf",
+          "z.ratio": -2.060232190265749,
+          "p.value": 0.098244978801707239
+        },
+        {
+          "contrast": "a2 - a3",
+          "estimate": -2.4939401008701836,
+          "SE": 2.0013616436051507,
+          "df": "Inf",
+          "z.ratio": -1.2461216636378256,
+          "p.value": 0.42598151637287895
+        }
+      ],
+      "mesg": ["Results are given on the log odds ratio (not the response) scale.", "P value adjustment: tukey method for comparing a family of 3 estimates"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": "log.o.r.",
+      "inv.lbl": "odds.ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a1 / a2",
+          "odds.ratio": 0.020413248270310255,
+          "SE": 0.043675248009192459,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.8188702285924148,
+          "p.value": 0.16336992283825702
+        },
+        {
+          "contrast": "a1 / a3",
+          "odds.ratio": 0.0016858063818250776,
+          "SE": 0.0052250108954856236,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -2.060232190265749,
+          "p.value": 0.098244978801707239
+        },
+        {
+          "contrast": "a2 / a3",
+          "odds.ratio": 0.082583935662849578,
+          "SE": 0.16528032121358266,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.2461216636378256,
+          "p.value": 0.42598151637287895
+        }
+      ],
+      "mesg": ["P value adjustment: tukey method for comparing a family of 3 estimates", "Tests are performed on the log odds ratio scale"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": "log.o.r.",
+      "inv.lbl": "odds.ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_pairs_resp_ci": {
+    "value": {
+      "ci": [
+        {
+          "contrast": "a1 / a2",
+          "odds.ratio": 0.020413248270310255,
+          "SE": 0.043675248009192459,
+          "df": "Inf",
+          "asymp.LCL": 0.00013556690866995663,
+          "asymp.UCL": 3.0737641584776432
+        },
+        {
+          "contrast": "a1 / a3",
+          "odds.ratio": 0.0016858063818250776,
+          "SE": 0.0052250108954856236,
+          "df": "Inf",
+          "asymp.LCL": 1.1804577385990585e-06,
+          "asymp.UCL": 2.4074925040306083
+        },
+        {
+          "contrast": "a2 / a3",
+          "odds.ratio": 0.082583935662849578,
+          "SE": 0.16528032121358266,
+          "df": "Inf",
+          "asymp.LCL": 0.00075822334783170271,
+          "asymp.UCL": 8.9948515158088842
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Conf-level adjustment: tukey method for comparing a family of 3 estimates", "Intervals are back-transformed from the log odds ratio scale"]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_trt_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a2 / a1",
+          "odds.ratio": 48.987793944309935,
+          "SE": 104.81203293122122,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": 1.8188702285924148,
+          "p.value": 0.12673007464139574
+        },
+        {
+          "contrast": "a3 / a1",
+          "odds.ratio": 593.18793117711778,
+          "SE": 1838.5346246676015,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": 2.060232190265749,
+          "p.value": 0.074014889138292794
+        }
+      ],
+      "mesg": ["P value adjustment: dunnettx method for 2 tests", "Tests are performed on the log odds ratio scale"],
+      "linfct": [
+        [0, 1, 0, 0],
+        [0, 0, 1, 0]
+      ],
+      "estName": "estimate",
+      "tran": "log.o.r.",
+      "inv.lbl": "odds.ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_eff_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a1 effect",
+          "odds.ratio": 0.032526694976953173,
+          "SE": 0.053515679991950622,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -2.0821282376851364,
+          "p.value": 0.093080631602324479
+        },
+        {
+          "contrast": "a2 effect",
+          "odds.ratio": 1.5934110312204035,
+          "SE": 1.4603772655088612,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": 0.50831631113601217,
+          "p.value": 0.61123153288785992
+        },
+        {
+          "contrast": "a3 effect",
+          "odds.ratio": 19.294442901408019,
+          "SE": 30.605965916529694,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": 1.8659114570174475,
+          "p.value": 0.093080631602324479
+        }
+      ],
+      "mesg": ["P value adjustment: fdr method for 3 tests", "Tests are performed on the log odds ratio scale"],
+      "linfct": [
+        [1.1102230246251565e-16, -0.33333333333333331, -0.33333333333333331, 5.5511151231257827e-17],
+        [1.1102230246251565e-16, 0.66666666666666674, -0.33333333333333331, 5.5511151231257827e-17],
+        [1.1102230246251565e-16, -0.33333333333333331, 0.66666666666666674, 5.5511151231257827e-17]
+      ],
+      "estName": "estimate",
+      "tran": "log.o.r.",
+      "inv.lbl": "odds.ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": 0.1435409868986969,
+          "SE": 0.16116828312754169,
+          "df": "Inf",
+          "asymp.LCL": -0.17234304348143922,
+          "asymp.UCL": 0.459425017278833
+        },
+        {
+          "A": "a2",
+          "prob": 0.89142550243277219,
+          "SE": 0.12751058565985537,
+          "df": "Inf",
+          "asymp.LCL": 0.64150934689184624,
+          "asymp.UCL": 1.1413416579736981
+        },
+        {
+          "A": "a3",
+          "prob": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.94704517261775623,
+          "asymp.UCL": 1.0330379262888052
+        }
+      ],
+      "mesg": "Confidence level used: 0.95",
+      "linfct": [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "estName": "prob",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid_pairs": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a1 - a2",
+          "estimate": -0.74788451553407531,
+          "SE": 0.2357973809185275,
+          "df": "Inf",
+          "z.ratio": -3.1717252864334555,
+          "p.value": 0.0043235274370181376
+        },
+        {
+          "contrast": "a1 - a3",
+          "estimate": -0.84650056255458384,
+          "SE": 0.17325169563748119,
+          "df": "Inf",
+          "z.ratio": -4.8859583130766904,
+          "p.value": 3.0768853835905219e-06
+        },
+        {
+          "contrast": "a2 - a3",
+          "estimate": -0.098616047020508524,
+          "SE": 0.11908752071538907,
+          "df": "Inf",
+          "z.ratio": -0.82809723830084636,
+          "p.value": 0.6855541261169128
+        }
+      ],
+      "mesg": "P value adjustment: tukey method for comparing a family of 3 estimates",
+      "linfct": [
+        [1, -1, 0],
+        [1, 0, -1],
+        [0, 1, -1]
+      ],
+      "estName": "estimate",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid_log": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": -1.9411346615775065,
+          "SE": 1.1228032258220793,
+          "df": "Inf",
+          "asymp.LCL": -4.1417885459141743,
+          "asymp.UCL": 0.25951922275916139
+        },
+        {
+          "A": "a2",
+          "prob": -0.11493340946365255,
+          "SE": 0.14304121355275196,
+          "df": "Inf",
+          "asymp.LCL": -0.39528903633194901,
+          "asymp.UCL": 0.16542221740464391
+        },
+        {
+          "A": "a3",
+          "prob": -0.010008367589453364,
+          "SE": 0.022157989301158372,
+          "df": "Inf",
+          "asymp.LCL": -0.053437228589547608,
+          "asymp.UCL": 0.033420493410640878
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "estName": "prob",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid_log_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "a1 / a2",
+          "ratio": 0.16102409736647869,
+          "SE": 0.18954440895374985,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.5514169468481647,
+          "p.value": 0.26701630155266021
+        },
+        {
+          "contrast": "a1 / a3",
+          "ratio": 0.14498481096875468,
+          "SE": 0.16443007387424163,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.7027540892840882,
+          "p.value": 0.20411494272010189
+        },
+        {
+          "contrast": "a2 / a3",
+          "ratio": 0.90039201175449035,
+          "SE": 0.12097775859149824,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -0.7809176714501761,
+          "p.value": 0.71477447664825799
+        }
+      ],
+      "mesg": ["P value adjustment: tukey method for comparing a family of 3 estimates", "Tests are performed on the log scale"],
+      "linfct": [
+        [1, -1, 0],
+        [1, 0, -1],
+        [0, 1, -1]
+      ],
+      "estName": "estimate",
+      "tran": "log",
+      "inv.lbl": "ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid_logit_resp": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "response": 0.1435409868986969,
+          "SE": 0.16116828312754172,
+          "df": "Inf",
+          "asymp.LCL": 0.012671275799214914,
+          "asymp.UCL": 0.68638953934557811
+        },
+        {
+          "A": "a2",
+          "response": 0.89142550243277219,
+          "SE": 0.12751058565985537,
+          "df": "Inf",
+          "asymp.LCL": 0.38301641526524216,
+          "asymp.UCL": 0.99087468096759024
+        },
+        {
+          "A": "a3",
+          "response": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.5592994943792845,
+          "asymp.UCL": 0.99987161277376635
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the logit scale"],
+      "linfct": [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "estName": "prob",
+      "tran": "logit",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_regrid_response_resp": {
+    "value": {
+      "summary": [
+        {
+          "A": "a1",
+          "prob": 0.1435409868986969,
+          "SE": 0.16116828312754169,
+          "df": "Inf",
+          "asymp.LCL": -0.17234304348143922,
+          "asymp.UCL": 0.459425017278833
+        },
+        {
+          "A": "a2",
+          "prob": 0.89142550243277219,
+          "SE": 0.12751058565985537,
+          "df": "Inf",
+          "asymp.LCL": 0.64150934689184624,
+          "asymp.UCL": 1.1413416579736981
+        },
+        {
+          "A": "a3",
+          "prob": 0.99004154945328071,
+          "SE": 0.021937330060488053,
+          "df": "Inf",
+          "asymp.LCL": 0.94704517261775623,
+          "asymp.UCL": 1.0330379262888052
+        }
+      ],
+      "mesg": "Confidence level used: 0.95",
+      "linfct": [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "estName": "prob",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "b_cand": {
+    "prob": [0.1435409868986969, 0.89142550243277208, 0.99004154945328082],
+    "sdv": [0.16116828312754169, 0.12751058565985543, 0.02193733006048787],
+    "lcl": [0.012671275799214914, 0.38301641526524227, 0.55929949437928239]
+  },
+  "p_resp": {
+    "value": {
+      "summary": [
+        {
+          "B": "b1",
+          "prob": 0.41481526308482325,
+          "SE": 0.091687584812012085,
+          "df": "Inf",
+          "asymp.LCL": 0.24946406979917379,
+          "asymp.UCL": 0.59709165116990881
+        },
+        {
+          "B": "b2",
+          "prob": 0.64220932337737857,
+          "SE": 0.084090698702466646,
+          "df": "Inf",
+          "asymp.LCL": 0.46926632385742495,
+          "asymp.UCL": 0.78983685117201419
+        },
+        {
+          "B": "b3",
+          "prob": 0.7802200879587452,
+          "SE": 0.073341785482647845,
+          "df": "Inf",
+          "asymp.LCL": 0.61301223225571755,
+          "asymp.UCL": 0.89592970832761754
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the probit scale"],
+      "linfct": [
+        [1, 0, 0, 0.5],
+        [1, 1, 0, 0.5],
+        [1, 0, 1, 0.5]
+      ],
+      "estName": "emmean",
+      "tran": "probit",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "p_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "b1 - b2",
+          "estimate": -0.57954596642581802,
+          "SE": 0.32524048475435186,
+          "df": "Inf",
+          "z.ratio": -1.7818998359430511,
+          "p.value": 0.17564551126591832
+        },
+        {
+          "contrast": "b1 - b3",
+          "estimate": -0.98811218884357466,
+          "SE": 0.34176135544671415,
+          "df": "Inf",
+          "z.ratio": -2.8912344040537272,
+          "p.value": 0.010715616833723463
+        },
+        {
+          "contrast": "b2 - b3",
+          "estimate": -0.40856622241775664,
+          "SE": 0.33540409196396054,
+          "df": "Inf",
+          "z.ratio": -1.2181312995479419,
+          "p.value": 0.44238785683609771
+        }
+      ],
+      "mesg": ["Note: contrasts are still on the probit scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.", "P value adjustment: tukey method for comparing a family of 3 estimates"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": null,
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "cl_resp": {
+    "value": {
+      "summary": [
+        {
+          "B": "b1",
+          "prob": 0.41506117340017368,
+          "SE": 0.09160182338540078,
+          "df": "Inf",
+          "asymp.LCL": 0.26106426680696765,
+          "asymp.UCL": 0.61344404872756364
+        },
+        {
+          "B": "b2",
+          "prob": 0.64097339682362697,
+          "SE": 0.084345178977858745,
+          "df": "Inf",
+          "asymp.LCL": 0.47977127599824038,
+          "asymp.UCL": 0.79925326703379818
+        },
+        {
+          "B": "b3",
+          "prob": 0.78002969701489966,
+          "SE": 0.07333248700325691,
+          "df": "Inf",
+          "asymp.LCL": 0.62602516372151307,
+          "asymp.UCL": 0.90283089301326924
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the cloglog scale"],
+      "linfct": [
+        [1, 0, 0, 0.5],
+        [1, 1, 0, 0.5],
+        [1, 0, 1, 0.5]
+      ],
+      "estName": "emmean",
+      "tran": "cloglog",
+      "inv.lbl": "prob",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "fo_coef": {
+    "(Intercept)": 0.86081270508373853,
+    "Cc2": 0.37192338338763814,
+    "Cc3": 0.54402216323479868,
+    "v": 0.11266484596980436
+  },
+  "mean_tt": 2.2166666666666668,
+  "mean_logtt": 0.73569880446796587,
+  "o_rg": {
+    "value": {
+      "grid": [
+        {
+          "C": "c1",
+          "v": 0.14999999999999999,
+          "tt": 2.2166666666666668,
+          ".offset.": 0.79600456599965308,
+          ".wgt.": 4
+        },
+        {
+          "C": "c2",
+          "v": 0.14999999999999999,
+          "tt": 2.2166666666666668,
+          ".offset.": 0.79600456599965308,
+          ".wgt.": 4
+        },
+        {
+          "C": "c3",
+          "v": 0.14999999999999999,
+          "tt": 2.2166666666666668,
+          ".offset.": 0.79600456599965308,
+          ".wgt.": 4
+        }
+      ]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "o_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 1.6737169979788624,
+          "SE": 0.23574972935057403,
+          "df": "Inf",
+          "asymp.LCL": 1.2116560190866721,
+          "asymp.UCL": 2.1357779768710525
+        },
+        {
+          "C": "c2",
+          "emmean": 2.0456403813665007,
+          "SE": 0.18217264858594179,
+          "df": "Inf",
+          "asymp.LCL": 1.6885885511697833,
+          "asymp.UCL": 2.4026922115632181
+        },
+        {
+          "C": "c3",
+          "emmean": 2.217739161213661,
+          "SE": 0.15470962889381223,
+          "df": "Inf",
+          "asymp.LCL": 1.9145138605202319,
+          "asymp.UCL": 2.5209644619070901
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": [0.79600456599965308, 0.79600456599965308, 0.79600456599965308]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "o_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "rate": 5.3319498563077019,
+          "SE": 1.2570057355353728,
+          "df": "Inf",
+          "asymp.LCL": 3.3590426879766873,
+          "asymp.UCL": 8.4636284534104238
+        },
+        {
+          "C": "c2",
+          "rate": 7.7341097321733603,
+          "SE": 1.4089432543643299,
+          "df": "Inf",
+          "asymp.LCL": 5.4118367812023216,
+          "asymp.UCL": 11.052893087438891
+        },
+        {
+          "C": "c3",
+          "rate": 9.1865380885574019,
+          "SE": 1.4212458984995868,
+          "df": "Inf",
+          "asymp.LCL": 6.7836401999574099,
+          "asymp.UCL": 12.440589353935037
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": [0.79600456599965308, 0.79600456599965308, 0.79600456599965308]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "o_offset0": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "rate": 2.4053909126200157,
+          "SE": 0.56707025663249899,
+          "df": "Inf",
+          "asymp.LCL": 1.5153576035985052,
+          "asymp.UCL": 3.8181782496588386
+        },
+        {
+          "C": "c2",
+          "rate": 3.489072059627079,
+          "SE": 0.63561349820947199,
+          "df": "Inf",
+          "asymp.LCL": 2.4414301268581897,
+          "asymp.UCL": 4.9862675582431075
+        },
+        {
+          "C": "c3",
+          "rate": 4.1443028970935654,
+          "SE": 0.64116356323289636,
+          "df": "Inf",
+          "asymp.LCL": 3.0602888120108607,
+          "asymp.UCL": 5.6122959491436273
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": [0, 0, 0]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "o_at_tt1": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "rate": 2.4053909126200157,
+          "SE": 0.56707025663249899,
+          "df": "Inf",
+          "asymp.LCL": 1.5153576035985052,
+          "asymp.UCL": 3.8181782496588386
+        },
+        {
+          "C": "c2",
+          "rate": 3.489072059627079,
+          "SE": 0.63561349820947199,
+          "df": "Inf",
+          "asymp.LCL": 2.4414301268581897,
+          "asymp.UCL": 4.9862675582431075
+        },
+        {
+          "C": "c3",
+          "rate": 4.1443028970935654,
+          "SE": 0.64116356323289636,
+          "df": "Inf",
+          "asymp.LCL": 3.0602888120108607,
+          "asymp.UCL": 5.6122959491436273
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "o_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "c1 / c2",
+          "ratio": 0.68940706053434453,
+          "SE": 0.20506408139478954,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.2503730772412818,
+          "p.value": 0.4235119614831464
+        },
+        {
+          "contrast": "c1 / c3",
+          "ratio": 0.58040905125610798,
+          "SE": 0.16377310373789447,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -1.9280051511434124,
+          "p.value": 0.13080294941231019
+        },
+        {
+          "contrast": "c2 / c3",
+          "ratio": 0.84189600670211495,
+          "SE": 0.20241410865536252,
+          "df": "Inf",
+          "null": 1,
+          "z.ratio": -0.7158062077497005,
+          "p.value": 0.75413404539176065
+        }
+      ],
+      "mesg": ["P value adjustment: tukey method for comparing a family of 3 estimates", "Tests are performed on the log scale"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": "log",
+      "inv.lbl": "ratio",
+      "offset": [
+        [0],
+        [0],
+        [0]
+      ]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "a_rg": {
+    "value": {
+      "grid": [
+        {
+          "C": "c1",
+          "v": 0.14999999999999999,
+          ".static.offset.": 0.73569880446796587,
+          ".offset.": 0.73569880446796587,
+          ".wgt.": 4
+        },
+        {
+          "C": "c2",
+          "v": 0.14999999999999999,
+          ".static.offset.": 0.73569880446796587,
+          ".offset.": 0.73569880446796587,
+          ".wgt.": 4
+        },
+        {
+          "C": "c3",
+          "v": 0.14999999999999999,
+          ".static.offset.": 0.73569880446796587,
+          ".offset.": 0.73569880446796587,
+          ".wgt.": 4
+        }
+      ]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "a_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 1.6134112364471751,
+          "SE": 0.23574972935057403,
+          "df": "Inf",
+          "asymp.LCL": 1.1513502575549848,
+          "asymp.UCL": 2.0754722153393654
+        },
+        {
+          "C": "c2",
+          "emmean": 1.9853346198348132,
+          "SE": 0.18217264858594179,
+          "df": "Inf",
+          "asymp.LCL": 1.6282827896380958,
+          "asymp.UCL": 2.3423864500315306
+        },
+        {
+          "C": "c3",
+          "emmean": 2.1574333996819739,
+          "SE": 0.15470962889381223,
+          "df": "Inf",
+          "asymp.LCL": 1.8542080989885448,
+          "asymp.UCL": 2.460658700375403
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": [0.73569880446796587, 0.73569880446796587, 0.73569880446796587]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "a_offset0": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 0.87771243197920923,
+          "SE": 0.23574972935057403,
+          "df": "Inf",
+          "asymp.LCL": 0.4156514530870189,
+          "asymp.UCL": 1.3397734108713997
+        },
+        {
+          "C": "c2",
+          "emmean": 1.2496358153668474,
+          "SE": 0.18217264858594179,
+          "df": "Inf",
+          "asymp.LCL": 0.89258398517013005,
+          "asymp.UCL": 1.6066876455635648
+        },
+        {
+          "C": "c3",
+          "emmean": 1.4217345952140079,
+          "SE": 0.15470962889381223,
+          "df": "Inf",
+          "asymp.LCL": 1.1185092945205786,
+          "asymp.UCL": 1.7249598959074373
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": [0, 0, 0]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "q_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 1.5076038601959363,
+          "SE": 0.27957609785056275,
+          "df": "Inf",
+          "asymp.LCL": 0.95964477747058741,
+          "asymp.UCL": 2.0555629429212852
+        },
+        {
+          "C": "c2",
+          "emmean": 2.0310813606330527,
+          "SE": 0.21591387120058539,
+          "df": "Inf",
+          "asymp.LCL": 1.6078979493172854,
+          "asymp.UCL": 2.4542647719488198
+        },
+        {
+          "C": "c3",
+          "emmean": 2.3582377380310668,
+          "SE": 0.18317690112186427,
+          "df": "Inf",
+          "asymp.LCL": 1.9992176090325584,
+          "asymp.UCL": 2.7172578670295753
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "q_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "rate": 4.5158970991832375,
+          "SE": 1.2625368892843254,
+          "df": "Inf",
+          "asymp.LCL": 2.6107689047521689,
+          "asymp.UCL": 7.8112339139980094
+        },
+        {
+          "C": "c2",
+          "rate": 7.6223243853610869,
+          "SE": 1.6457655655899348,
+          "df": "Inf",
+          "asymp.LCL": 4.9923061100897641,
+          "asymp.UCL": 11.637873911266549
+        },
+        {
+          "C": "c3",
+          "rate": 10.572303857274166,
+          "SE": 1.9366018582942142,
+          "df": "Inf",
+          "asymp.LCL": 7.3832772291434772,
+          "asymp.UCL": 15.138752803340273
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "rate",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "g_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 0.62418073724311729,
+          "SE": 0.17771222336191711,
+          "df": 8,
+          "lower.CL": 0.21437561529421006,
+          "upper.CL": 1.0339858591920246
+        },
+        {
+          "C": "c2",
+          "emmean": 0.77742299231834755,
+          "SE": 0.1789793497366681,
+          "df": 8,
+          "lower.CL": 0.36469587170943829,
+          "upper.CL": 1.1901501129272569
+        },
+        {
+          "C": "c3",
+          "emmean": 0.94281146045317277,
+          "SE": 0.17818845170130321,
+          "df": 8,
+          "lower.CL": 0.53190815398433977,
+          "upper.CL": 1.3537147669220058
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "g_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 1.8667159999027878,
+          "SE": 0.33173825072798868,
+          "df": 8,
+          "lower.CL": 1.2390879877939727,
+          "upper.CL": 2.8122527686649366
+        },
+        {
+          "C": "c2",
+          "response": 2.1758578320388828,
+          "SE": 0.38943361989775566,
+          "df": 8,
+          "lower.CL": 1.4400759736990991,
+          "upper.CL": 3.2875746778025077
+        },
+        {
+          "C": "c3",
+          "response": 2.5671888317792351,
+          "SE": 0.45744340315961923,
+          "df": 8,
+          "lower.CL": 1.7021772279907026,
+          "upper.CL": 3.8717816157084854
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "gi_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 1.8782411577184777,
+          "SE": 0.33481195462802943,
+          "df": 8,
+          "lower.CL": 1.3310812648849961,
+          "upper.CL": 3.1892122158020211
+        },
+        {
+          "C": "c2",
+          "response": 2.1645691133223939,
+          "SE": 0.38242792888249139,
+          "df": 8,
+          "lower.CL": 1.5379737784206018,
+          "upper.CL": 3.6527641854415522
+        },
+        {
+          "C": "c3",
+          "response": 2.5218407964806202,
+          "SE": 0.44741028090262758,
+          "df": 8,
+          "lower.CL": 1.7896593152012981,
+          "upper.CL": 4.2679248000286734
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the inverse scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "inverse",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "gi_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "c1 - c2",
+          "estimate": 0.070427284321760389,
+          "SE": 0.12488492015522351,
+          "df": 8,
+          "t.ratio": 0.563937457254439,
+          "p.value": 0.84242717870265538
+        },
+        {
+          "contrast": "c1 - c3",
+          "estimate": 0.13587725747545118,
+          "SE": 0.11803147939859412,
+          "df": 8,
+          "t.ratio": 1.1511950724314113,
+          "p.value": 0.51207713279558664
+        },
+        {
+          "contrast": "c2 - c3",
+          "estimate": 0.065449973153690791,
+          "SE": 0.10626067219471214,
+          "df": 8,
+          "t.ratio": 0.61593787995016835,
+          "p.value": 0.81571549951917599
+        }
+      ],
+      "mesg": ["Note: contrasts are still on the inverse scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.", "P value adjustment: tukey method for comparing a family of 3 estimates"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": null,
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "gau_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 1.8943100358422946,
+          "SE": 0.37083561657017272,
+          "df": 8,
+          "lower.CL": 1.03916157055049,
+          "upper.CL": 2.7494585011340993
+        },
+        {
+          "C": "c2",
+          "emmean": 2.192069892473119,
+          "SE": 0.37347975427529928,
+          "df": 8,
+          "lower.CL": 1.3308240346992433,
+          "upper.CL": 3.0533157502469948
+        },
+        {
+          "C": "c3",
+          "emmean": 2.5636200716845883,
+          "SE": 0.37182937167898578,
+          "df": 8,
+          "lower.CL": 1.7061800030024803,
+          "upper.CL": 3.4210601403666963
+        }
+      ],
+      "mesg": "Confidence level used: 0.95",
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l_link": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 1.4778673835125455,
+          "SE": 0.21986615510765509,
+          "df": 8,
+          "lower.CL": 0.9708551206428524,
+          "upper.CL": 1.9848796463822387
+        },
+        {
+          "C": "c2",
+          "emmean": 2.1163978494623659,
+          "SE": 0.22143384808218186,
+          "df": 8,
+          "lower.CL": 1.6057704801106834,
+          "upper.CL": 2.6270252188140484
+        },
+        {
+          "C": "c3",
+          "emmean": 2.5807347670250897,
+          "SE": 0.22045534639654513,
+          "df": 8,
+          "lower.CL": 2.0723638266067899,
+          "upper.CL": 3.0891057074433896
+        }
+      ],
+      "mesg": ["Results are given on the log (not the response) scale.", "Confidence level used: 0.95"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 4.3835871951086132,
+          "SE": 0.96380246216768106,
+          "df": 8,
+          "lower.CL": 2.6402011848648135,
+          "upper.CL": 7.2781713784830782
+        },
+        {
+          "C": "c2",
+          "response": 8.3011814617559363,
+          "SE": 1.8381625547050884,
+          "df": 8,
+          "lower.CL": 4.9816964224642062,
+          "upper.CL": 13.832559798357636
+        },
+        {
+          "C": "c3",
+          "response": 13.20683854492882,
+          "SE": 2.9115181662255272,
+          "df": 8,
+          "lower.CL": 7.9435781837183175,
+          "upper.CL": 21.957432824079394
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "c1 / c2",
+          "ratio": 0.52806786784556803,
+          "SE": 0.16522107113400419,
+          "df": 8,
+          "null": 1,
+          "t.ratio": -2.040825782052214,
+          "p.value": 0.1644873213585174
+        },
+        {
+          "contrast": "c1 / c3",
+          "ratio": 0.33191798174831388,
+          "SE": 0.10315964655047598,
+          "df": 8,
+          "null": 1,
+          "t.ratio": -3.5484952528643423,
+          "p.value": 0.018373803058897908
+        },
+        {
+          "contrast": "c2 / c3",
+          "ratio": 0.62855174866534835,
+          "SE": 0.19744054402890499,
+          "df": 8,
+          "null": 1,
+          "t.ratio": -1.4782160520242498,
+          "p.value": 0.35025203734536203
+        }
+      ],
+      "mesg": ["P value adjustment: tukey method for comparing a family of 3 estimates", "Tests are performed on the log scale"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": "log",
+      "inv.lbl": "ratio",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l_regrid_pairs": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "c1 - c2",
+          "estimate": -3.9175942666473231,
+          "SE": 2.0800571619838482,
+          "df": 8,
+          "t.ratio": -1.8834070227718789,
+          "p.value": 0.2050943386070454
+        },
+        {
+          "contrast": "c1 - c3",
+          "estimate": -8.8232513498202074,
+          "SE": 3.063629751253937,
+          "df": 8,
+          "t.ratio": -2.8799992382267701,
+          "p.value": 0.0483701890846856
+        },
+        {
+          "contrast": "c2 - c3",
+          "estimate": -4.9056570831728834,
+          "SE": 3.4597035828893588,
+          "df": 8,
+          "t.ratio": -1.4179414408317437,
+          "p.value": 0.37722225523581188
+        }
+      ],
+      "mesg": "P value adjustment: tukey method for comparing a family of 3 estimates",
+      "linfct": [
+        [1, -1, 0],
+        [1, 0, -1],
+        [0, 1, -1]
+      ],
+      "estName": "estimate",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "s_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 4.5207647276294995,
+          "SE": 1.3767323426656914,
+          "df": 8,
+          "lower.CL": 1.9033890101514002,
+          "upper.CL": 8.2528899606642057
+        },
+        {
+          "C": "c2",
+          "response": 8.7030981580844688,
+          "SE": 1.9238275007619203,
+          "df": 8,
+          "lower.CL": 4.8320954844058335,
+          "upper.CL": 13.704803828758802
+        },
+        {
+          "C": "c3",
+          "response": 13.481776271584499,
+          "SE": 2.383852466398106,
+          "df": 8,
+          "lower.CL": 8.5449686619019509,
+          "upper.CL": 19.539315952363317
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the sqrt scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "sqrt",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "s_pairs_resp": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "c1 - c2",
+          "estimate": -0.82389237723367514,
+          "SE": 0.46071343395768871,
+          "df": 8,
+          "t.ratio": -1.7882968381367847,
+          "p.value": 0.23366543494569358
+        },
+        {
+          "contrast": "c1 - c3",
+          "estimate": -1.545544837615344,
+          "SE": 0.4576508245583995,
+          "df": 8,
+          "t.ratio": -3.3771267409092616,
+          "p.value": 0.023466931803289626
+        },
+        {
+          "contrast": "c2 - c3",
+          "estimate": -0.72165246038166886,
+          "SE": 0.46254126608892671,
+          "df": 8,
+          "t.ratio": -1.5601904376742166,
+          "p.value": 0.31582349609664984
+        }
+      ],
+      "mesg": ["Note: contrasts are still on the sqrt scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.", "P value adjustment: tukey method for comparing a family of 3 estimates"],
+      "linfct": [
+        [0, -1, 0, 0],
+        [0, 0, -1, 0],
+        [0, 1, -1, 0]
+      ],
+      "estName": "estimate",
+      "tran": null,
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l1_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 4.4285928979764027,
+          "SE": 1.0526010390524259,
+          "df": 8,
+          "lower.CL": 2.471362231078726,
+          "upper.CL": 7.489353426767611
+        },
+        {
+          "C": "c2",
+          "response": 8.3901702181645508,
+          "SE": 1.8337309308962797,
+          "df": 8,
+          "lower.CL": 4.9855150508354802,
+          "upper.CL": 13.731446830761312
+        },
+        {
+          "C": "c3",
+          "response": 13.24019602259666,
+          "SE": 2.7685651106867106,
+          "df": 8,
+          "lower.CL": 8.0951161467031074,
+          "upper.CL": 21.295832124748035
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log(mu + 1) scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l10_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 4.3835871951086132,
+          "SE": 0.96380246216768128,
+          "df": 8,
+          "lower.CL": 2.6402011848648135,
+          "upper.CL": 7.2781713784830799
+        },
+        {
+          "C": "c2",
+          "response": 8.3011814617559381,
+          "SE": 1.8381625547050888,
+          "df": 8,
+          "lower.CL": 4.9816964224642071,
+          "upper.CL": 13.832559798357639
+        },
+        {
+          "C": "c3",
+          "response": 13.206838544928827,
+          "SE": 2.9115181662255285,
+          "df": 8,
+          "lower.CL": 7.9435781837183228,
+          "upper.CL": 21.957432824079401
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log10 scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log10",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "sc_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 0.46793747740836683,
+          "SE": 0.20599227822749835,
+          "df": 8,
+          "lower.CL": -0.0070815680043714302,
+          "upper.CL": 0.94295652282110509
+        },
+        {
+          "C": "c2",
+          "response": 0.90964285719554205,
+          "SE": 0.20746104747588898,
+          "df": 8,
+          "lower.CL": 0.43123682382235429,
+          "upper.CL": 1.3880488905687298
+        },
+        {
+          "C": "c3",
+          "response": 1.3775841222331877,
+          "SE": 0.20654429068185187,
+          "df": 8,
+          "lower.CL": 0.90129213381802598,
+          "upper.CL": 1.8538761106483495
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the identity scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "identity",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "l2_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 4.3835871951086105,
+          "SE": 0.96380246216768084,
+          "df": 8,
+          "lower.CL": 2.6402011848648117,
+          "upper.CL": 7.2781713784830755
+        },
+        {
+          "C": "c2",
+          "response": 8.3011814617559345,
+          "SE": 1.8381625547050886,
+          "df": 8,
+          "lower.CL": 4.9816964224642044,
+          "upper.CL": 13.832559798357634
+        },
+        {
+          "C": "c3",
+          "response": 13.206838544928821,
+          "SE": 2.9115181662255281,
+          "df": 8,
+          "lower.CL": 7.9435781837183193,
+          "upper.CL": 21.957432824079408
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the log2 scale"],
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": "log2",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "inv_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "emmean": 0.24051110442951626,
+          "SE": 0.032743073252902141,
+          "df": 8,
+          "lower.CL": 0.16500544210903101,
+          "upper.CL": 0.31601676675000151
+        },
+        {
+          "C": "c2",
+          "emmean": 0.13264764486065311,
+          "SE": 0.032976538407545226,
+          "df": 8,
+          "lower.CL": 0.056603610928134818,
+          "upper.CL": 0.20869167879317141
+        },
+        {
+          "C": "c3",
+          "emmean": 0.078325249692572901,
+          "SE": 0.032830817242069793,
+          "df": 8,
+          "lower.CL": 0.0026172493702277255,
+          "upper.CL": 0.15403325001491808
+        }
+      ],
+      "mesg": "Confidence level used: 0.95",
+      "linfct": [
+        [1, 0, 0, 0.14999999999999999],
+        [1, 1, 0, 0.14999999999999999],
+        [1, 0, 1, 0.14999999999999999]
+      ],
+      "estName": "emmean",
+      "tran": null,
+      "inv.lbl": null,
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "exp_resp": {
+    "value": {
+      "summary": [
+        {
+          "C": "c1",
+          "response": 0.20751846282281769,
+          "SE": 0.19484267687704704,
+          "df": 9,
+          "lower.CL": -0.37366660347060382,
+          "upper.CL": 0.57269251676763333
+        },
+        {
+          "C": "c2",
+          "response": 0.14381437724983653,
+          "SE": 0.2076588384340172,
+          "df": 9,
+          "lower.CL": -0.49060537538253324,
+          "upper.CL": 0.52891140979774887
+        },
+        {
+          "C": "c3",
+          "response": 0.27124693223409424,
+          "SE": 0.18281303762566484,
+          "df": 9,
+          "lower.CL": -0.26242404149751641,
+          "upper.CL": 0.61735249226593181
+        }
+      ],
+      "mesg": ["Confidence level used: 0.95", "Intervals are back-transformed from the exp scale"],
+      "linfct": [
+        [1, 0, 0],
+        [1, 1, 0],
+        [1, 0, 1]
+      ],
+      "estName": "emmean",
+      "tran": "exp",
+      "inv.lbl": "response",
+      "offset": null
+    },
+    "warnings": [],
+    "messages": []
+  }
+}

@@ -1,0 +1,56 @@
+        y     x  A  B
+1   1.003 1e+08 a1 b2
+2   2.717 1e+08 a2 b2
+3   2.837 1e+08 a3 b2
+4 326.500 1e+08 a1 b1
+5   3.653 1e+08 a3 b2
+6      NA 1e+08 a1 b1
+scale 2^ 0 
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  system is computationally singular: reciprocal condition number = 4.41307e-32
+B = b1:
+ model term   df1 df2 F.ratio p.value note
+ x              1  NA      NA      NA  d  
+ (confounded)   1  NA      NA      NA     
+
+B = b2:
+ model term   df1 df2 F.ratio p.value note
+ A              2   1   5.087  0.2992     
+ x              1  NA      NA      NA  d  
+ (confounded)   1  NA      NA      NA     
+
+d: df1 reduced due to linear dependence 
+scale 2^ 20 
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Error in solve.default(zcov, z) : 
+  system is computationally singular: reciprocal condition number = 4.41307e-32
+B = b1:
+ model term   df1 df2 F.ratio p.value note
+ x              1  NA      NA      NA  d  
+ (confounded)   1  NA      NA      NA     
+
+B = b2:
+ model term   df1 df2 F.ratio p.value note
+ A              2   1   5.087  0.2992     
+ x              1  NA      NA      NA  d  
+ (confounded)   1  NA      NA      NA     
+
+d: df1 reduced due to linear dependence 
+scale 2^ 40 
+NOTE: A nesting structure was detected in the fitted model:
+    A %in% x, B %in% x
+Error in `levels<-`(`*tmp*`, value = as.character(levels)) : 
+  factor level [2] is duplicated
+Calls: print ... .nested_emm -> emmeans -> .std.order -> lapply -> FUN -> factor
+Execution halted

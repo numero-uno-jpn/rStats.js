@@ -1,0 +1,316 @@
+[
+{
+"function": "tsFilter",
+"file": "functions/timeseries/ts-filter.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], f: readonly number[], options?: TsFilterOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Input time-series observations."
+},
+{
+"id": "f",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Filter coefficients, applied in the order described by the selected filtering method."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TsFilterOptions",
+"required": false,
+"description": "Convolution or recursive method, one-sided/centered alignment, circular boundaries, and recursive initial values.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"convolution\" | \"recursive\"",
+"description": "Filtering method: finite convolution or recursive filtering."
+},
+{
+"id": "sides",
+"type": "number",
+"tsType": "1 | 2",
+"description": "For convolution, 1 is one-sided and 2 is centered."
+},
+{
+"id": "circular",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether convolution wraps values around the ends of the series."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Initial past outputs for recursive filtering, most recent value first."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tsSmooth",
+"file": "functions/timeseries/ts-smooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: StructTSResult): Record<string, number[]>",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "StructTSResult",
+"required": true,
+"description": "Result returned by {@link structTS}."
+}
+]
+}
+]
+},
+{
+"function": "tsclean",
+"file": "functions/timeseries/tsclean.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: TscleanOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to clean."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TscleanOptions",
+"required": false,
+"description": "See {@link TscleanOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period used for outlier detection and interpolation. Default 1."
+},
+{
+"id": "replaceMissing",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpolate remaining missing values after replacing outliers. Default true."
+},
+{
+"id": "iterate",
+"type": "number",
+"tsType": "number",
+"description": "Number of outlier-detection iterations."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tsdiag",
+"file": "functions/timeseries/tsdiag.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ArimaResult | StructTSResult, options?: { gofLag?: number; }): TsdiagResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ArimaResult | StructTSResult",
+"required": true,
+"description": "Result returned by {@link structTS} or an ARIMA fitting function."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ gofLag?: number; }",
+"required": false,
+"description": "Optional goodness-of-fit diagnostic lag (`gofLag`).",
+"options": [
+{
+"id": "gofLag",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tslm",
+"file": "functions/timeseries/tslm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: TslmOptions): TslmResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations; missing values are omitted from the regression fit."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TslmOptions",
+"required": false,
+"description": "See {@link TslmOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period. Default 1."
+},
+{
+"id": "trend",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a linear time trend. Default true."
+},
+{
+"id": "season",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tsoutliers",
+"file": "functions/timeseries/tsoutliers.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: { frequency?: number; iterate?: number; }): { index: number[]; replacements: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to inspect for outliers."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ frequency?: number; iterate?: number; }",
+"required": false,
+"description": "Seasonal frequency and number of detection passes; `iterate` defaults to 2.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "iterate",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "whiteTest",
+"file": "functions/timeseries/white-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: WhiteTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Time-series observations tested for neglected nonlinear structure."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "WhiteTestOptions",
+"required": false,
+"description": "Lag order, hidden-unit and principal-component counts, weight initialization range, statistic type, scaling, and optional random seed.",
+"options": [
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"description": "Number of autoregressive lags included in the null model."
+},
+{
+"id": "qstar",
+"type": "number",
+"tsType": "number",
+"description": "Number of principal components of the hidden-unit outputs retained in the auxiliary model."
+},
+{
+"id": "q",
+"type": "number",
+"tsType": "number",
+"description": "Number of logistic hidden units generated for the auxiliary model."
+},
+{
+"id": "range",
+"type": "number",
+"tsType": "number",
+"description": "Width of the uniform interval used to initialize hidden-unit weights."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"Chisq\" | \"F\"",
+"description": "Reference statistic: chi-squared or F."
+},
+{
+"id": "scale",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether the input series is centered and standardized before constructing the test."
+},
+{
+"id": "seed",
+"type": "number",
+"tsType": "number",
+"description": "Optional seed for reproducible hidden-unit weights."
+}
+]
+}
+]
+}
+]
+}
+]

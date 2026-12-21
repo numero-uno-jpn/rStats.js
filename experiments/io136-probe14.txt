@@ -1,0 +1,28 @@
+-- empty
+-- fileEncoding  
+header only                    0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows2             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+skip all colnames              0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+blank                          2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows2                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows5                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+NA                             2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+text                           2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]
+-- fileEncoding UTF-8 
+header only                    0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows2             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+skip all colnames              0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+blank                          2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows2                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows5                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+NA                             2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+text                           2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]
+-- fileEncoding CP932 
+header only                    0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows2             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+skip all colnames              0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+blank                          2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows2                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows5                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+NA                             2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+text                           2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]

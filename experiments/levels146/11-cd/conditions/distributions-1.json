@@ -1,0 +1,2484 @@
+[
+{
+"function": "darcsine",
+"file": "functions/distributions/darcsine.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for darcsine.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dbeta",
+"file": "functions/distributions/dbeta.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dbeta.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dbinom",
+"file": "functions/distributions/dbinom.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dbinom.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dcauchy",
+"file": "functions/distributions/dcauchy.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dcauchy.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dchisq",
+"file": "functions/distributions/dchisq.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the documented option set",
+"message": "An unknown-option TypeError is raised for dchisq.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dexp",
+"file": "functions/distributions/dexp.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dexp.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "df",
+"file": "functions/distributions/df.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for df.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dgamma",
+"file": "functions/distributions/dgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+"message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dinvgamma",
+"file": "functions/distributions/dinvgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dinvgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "distSummary",
+"file": "functions/distributions/dist-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
+"message": "unknown option 'ncp' for distSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"chisq\",{\"ncp\":1}]}",
+"observedMessage": "unknown option 'ncp' for distSummary (known: df)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the distribution name is not in the supported catalog",
+"message": "unknown distribution 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"foo\"]}",
+"observedMessage": "unknown distribution 'foo'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dkumar",
+"file": "functions/distributions/dkumar.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dkumar.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dlaplace",
+"file": "functions/distributions/dlaplace.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dlaplace.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dlnorm",
+"file": "functions/distributions/dlnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dlnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dlogis",
+"file": "functions/distributions/dlogis.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dlogis.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dmultinom",
+"file": "functions/distributions/dmultinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and prob have different lengths",
+"message": "x and prob must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0.2,0.5,0.3]]}",
+"observedMessage": "x and prob must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a prob element is negative",
+"message": "probabilities must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[-0.5,1]]}",
+"observedMessage": "probabilities must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a prob element is non-finite",
+"message": "probabilities must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[{\"$num\":\"NaN\"},1]]}",
+"observedMessage": "probabilities must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "all prob elements are 0",
+"message": "probabilities must not all be 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],[0,0]]}",
+"observedMessage": "probabilities must not all be 0",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an x element is negative",
+"message": "x must be non-negative integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[-1,2],[0.5,0.5]]}",
+"observedMessage": "x must be non-negative integers",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an x element is not an integer",
+"message": "x must be non-negative integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.5,2],[0.5,0.5]]}",
+"observedMessage": "x must be non-negative integers",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "options.size differs from the sum of x",
+"message": "size must equal the sum of x",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,1],[0.2,0.5,0.3],{\"size\":5}]}",
+"observedMessage": "size must equal the sum of x",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dnbinom",
+"file": "functions/distributions/dnbinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither `prob` nor `mu` is given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[3,5,{}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "both `prob` and `mu` are given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[3,5,{\"prob\":0.5,\"mu\":4}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dnorm",
+"file": "functions/distributions/dnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than mean, sd, or log",
+"message": "An unknown-option error is raised for dnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dpareto",
+"file": "functions/distributions/dpareto.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dpareto.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dpois",
+"file": "functions/distributions/dpois.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dpois.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dt",
+"file": "functions/distributions/dt.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than log or ncp",
+"message": "An unknown-option TypeError is raised for dt.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dtriang",
+"file": "functions/distributions/dtriang.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dtriang.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dunif",
+"file": "functions/distributions/dunif.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for dunif.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dweibull",
+"file": "functions/distributions/dweibull.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for dweibull.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "dwilcox",
+"file": "functions/distributions/dwilcox.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised",
+"message": "unknown option 'bogus' for dwilcox",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,4,6,{\"bogus\":true}]}",
+"observedMessage": "unknown option 'bogus' for dwilcox (known: log)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mvrnorm",
+"file": "functions/distributions/mvrnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
+"message": "incompatible arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,[0,0],[[1,0,0],[0,1,0]]]}",
+"observedMessage": "incompatible arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
+"message": "'Sigma' is not positive definite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,[0,0],[[1,2],[2,1]]]}",
+"observedMessage": "'Sigma' is not positive definite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "n is 0",
+"message": "non-conformable arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,[0,0],[[1,0],[0,1]]]}",
+"observedMessage": "non-conformable arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "n is negative",
+"message": "invalid arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1,[0,0],[[1,0],[0,1]]]}",
+"observedMessage": "invalid arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an element of Sigma is not finite (infinite)",
+"message": "'Sigma' must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,[0,0],[[{\"$num\":\"Infinity\"},0],[0,1]]]}",
+"observedMessage": "'Sigma' must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "rows of Sigma have different lengths",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[2,[0,0],[[1,0],[0]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "options.tol is NaN or null",
+"message": "missing value where TRUE/FALSE needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,[0,0],[[1,0],[0,1]],{\"tol\":{\"$num\":\"NaN\"}}]}",
+"observedMessage": "missing value where TRUE/FALSE needed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nextRNGStream",
+"file": "functions/distributions/next-rng-stream.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven",
+"message": "valid L'Ecuyer-CMRG state",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10407,1234,5678,9012,3456,7890]]}",
+"observedMessage": "the random seed state of L'Ecuyer-CMRG must have 7 integers",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nextRNGSubStream",
+"file": "functions/distributions/next-rng-sub-stream.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers",
+"message": "valid L'Ecuyer-CMRG state",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3]]}",
+"observedMessage": "the state must be a .Random.seed of L'Ecuyer-CMRG (kind code 10407 or 407)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "parcsine",
+"file": "functions/distributions/parcsine.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for parcsine.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pbeta",
+"file": "functions/distributions/pbeta.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for pbeta.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pbinom",
+"file": "functions/distributions/pbinom.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for pbinom.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pbirthday",
+"file": "functions/distributions/pbirthday.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "classes is less than 1",
+"message": "'classes' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[23,{\"classes\":0}]}",
+"observedMessage": "pbirthday: 'classes' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "classes is infinite",
+"message": "'classes' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[23,{\"classes\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "pbirthday: 'classes' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "coincident is less than 1",
+"message": "'coincident' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[23,{\"coincident\":0}]}",
+"observedMessage": "pbirthday: 'coincident' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "coincident is not an integer",
+"message": "'coincident' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[23,{\"coincident\":2.5}]}",
+"observedMessage": "pbirthday: 'coincident' must be a positive integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pbvnorm",
+"file": "functions/distributions/pbvnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "rho is greater than 1",
+"message": "'rho' must be in [-1, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],[1,1],1.5]}",
+"observedMessage": "'rho' must be in [-1, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "rho is NaN",
+"message": "'rho' must be in [-1, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],[1,1],{\"$num\":\"NaN\"}]}",
+"observedMessage": "'rho' must be in [-1, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "lower does not have exactly two elements",
+"message": "'lower' and 'upper' must have length 2",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[0],[1,1],0]}",
+"observedMessage": "'lower' and 'upper' must have length 2",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "upper does not have exactly two elements",
+"message": "'lower' and 'upper' must have length 2",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[0,0],[1,1,1],0]}",
+"observedMessage": "'lower' and 'upper' must have length 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pcauchy",
+"file": "functions/distributions/pcauchy.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for pcauchy.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pchisq",
+"file": "functions/distributions/pchisq.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the documented option set",
+"message": "An unknown-option TypeError is raised for pchisq.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pexp",
+"file": "functions/distributions/pexp.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for pexp.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pf",
+"file": "functions/distributions/pf.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for pf.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pgamma",
+"file": "functions/distributions/pgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+"message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for pgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pgeom",
+"file": "functions/distributions/pgeom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name not in the known set is passed",
+"message": "unknown option 'foo' for pgeom",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,0.3,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for pgeom (known: lowerTail, logP)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pinvgamma",
+"file": "functions/distributions/pinvgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for pinvgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pkumar",
+"file": "functions/distributions/pkumar.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for pkumar.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "plaplace",
+"file": "functions/distributions/plaplace.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for plaplace.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "plnorm",
+"file": "functions/distributions/plnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for plnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "plogis",
+"file": "functions/distributions/plogis.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for plogis.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pmvnorm",
+"file": "functions/distributions/pmvnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known pmvnorm options",
+"message": "unknown option 'foo' for pmvnorm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],[1,1],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for pmvnorm (known: corr, sigma, abseps, maxpts)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pmvt",
+"file": "functions/distributions/pmvt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "df is negative or NaN (null is converted to NaN)",
+"message": "pmvt: 'df' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[-1,-1],[1,1],-1]}",
+"observedMessage": "pmvt: 'df' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for pmvt",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[-1,-1],[1,1],5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for pmvt (known: corr, sigma, abseps, maxpts)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pnbinom",
+"file": "functions/distributions/pnbinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither options.prob nor options.mu is given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[3,5,{}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "both options.prob and options.mu are given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[3,5,{\"prob\":0.5,\"mu\":4}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pnorm",
+"file": "functions/distributions/pnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than mean, sd, lowerTail, or logP",
+"message": "An unknown-option TypeError is raised for pnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ppareto",
+"file": "functions/distributions/ppareto.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for ppareto.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ppois",
+"file": "functions/distributions/ppois.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for ppois.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "psmirnov",
+"file": "functions/distributions/psmirnov.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "sizes does not have exactly two elements",
+"message": "'sizes' must be two sample sizes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7,9]]}",
+"observedMessage": "psmirnov: 'sizes' must be two sample sizes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a sample size is not a positive integer",
+"message": "the sample sizes must be positive integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5.5,7]]}",
+"observedMessage": "psmirnov: the sample sizes must be positive integers",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a sample size is zero",
+"message": "the sample sizes must be positive integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[0,7]]}",
+"observedMessage": "psmirnov: the sample sizes must be positive integers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the three allowed strings",
+"message": "'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7],{\"alternative\":\"both\"}]}",
+"observedMessage": "psmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "z is given but its length is not m + n",
+"message": "'z' must have m + n values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7],{\"z\":[1,2,3]}]}",
+"observedMessage": "psmirnov: 'z' must have m + n values",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for psmirnov",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for psmirnov (known: z, alternative, exact, lowerTail, logP)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pt",
+"file": "functions/distributions/pt.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than lowerTail, logP, or ncp",
+"message": "An unknown-option TypeError is raised for pt.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ptriang",
+"file": "functions/distributions/ptriang.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for ptriang.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ptukey",
+"file": "functions/distributions/ptukey.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options nranges, lowerTail and logP",
+"message": "unknown option 'foo' for ptukey",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3.5,3,12,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for ptukey (known: nranges, lowerTail, logP)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "punif",
+"file": "functions/distributions/punif.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for punif.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "pweibull",
+"file": "functions/distributions/pweibull.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for pweibull.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qarcsine",
+"file": "functions/distributions/qarcsine.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qarcsine.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qbeta",
+"file": "functions/distributions/qbeta.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qbeta.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qbinom",
+"file": "functions/distributions/qbinom.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qbinom.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qbirthday",
+"file": "functions/distributions/qbirthday.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "prob is below 0, above 1, or NaN",
+"message": "'prob' must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1.5]}",
+"observedMessage": "qbirthday: 'prob' must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "classes is less than 1",
+"message": "'classes' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,{\"classes\":0.5}]}",
+"observedMessage": "qbirthday: 'classes' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "classes is infinite",
+"message": "'classes' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,{\"classes\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "qbirthday: 'classes' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "coincident is not a positive integer",
+"message": "'coincident' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,{\"coincident\":2.5}]}",
+"observedMessage": "qbirthday: 'coincident' must be a positive integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qcauchy",
+"file": "functions/distributions/qcauchy.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qcauchy.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qchisq",
+"file": "functions/distributions/qchisq.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the documented option set",
+"message": "An unknown-option TypeError is raised for qchisq.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qexp",
+"file": "functions/distributions/qexp.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qexp.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qf",
+"file": "functions/distributions/qf.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qf.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qgamma",
+"file": "functions/distributions/qgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+"message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qhyper",
+"file": "functions/distributions/qhyper.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of lowerTail or logP",
+"message": "unknown option 'foo' for qhyper",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,10,7,8,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for qhyper (known: lowerTail, logP)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
+"message": "has a standard deviation of about",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,100000000000000,100000000000000,100000000000000]}",
+"observedMessage": "qhyper: m = 100000000000000, n = 100000000000000, k = 100000000000000 has a standard deviation of about 3.54e+6 (at most 2^21)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qinvgamma",
+"file": "functions/distributions/qinvgamma.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qinvgamma.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qkumar",
+"file": "functions/distributions/qkumar.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qkumar.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qlaplace",
+"file": "functions/distributions/qlaplace.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qlaplace.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qlnorm",
+"file": "functions/distributions/qlnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qlnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qlogis",
+"file": "functions/distributions/qlogis.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qlogis.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qmvnorm",
+"file": "functions/distributions/qmvnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither corr nor sigma is given",
+"message": "qmvnorm: give 'corr' or 'sigma'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.95,{}]}",
+"observedMessage": "qmvnorm: give 'corr' or 'sigma'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qmvt",
+"file": "functions/distributions/qmvt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "df is NaN",
+"message": "qmvt: 'df' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.95,{\"$num\":\"NaN\"}]}",
+"observedMessage": "qmvt: 'df' must be positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qnbinom",
+"file": "functions/distributions/qnbinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "both prob and mu are given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[0.5,5,{\"prob\":0.5,\"mu\":4}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "neither prob nor mu is given",
+"message": "exactly one of",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[0.5,5,{}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qnorm",
+"file": "functions/distributions/qnorm.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than mean, sd, lowerTail, or logP",
+"message": "An unknown-option TypeError is raised for qnorm.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qpareto",
+"file": "functions/distributions/qpareto.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qpareto.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qpois",
+"file": "functions/distributions/qpois.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qpois.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qsignrank",
+"file": "functions/distributions/qsignrank.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known keys of qsignrank",
+"message": "unknown option 'foo' for qsignrank",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,10,{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for qsignrank (known: lowerTail, logP)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qsmirnov",
+"file": "functions/distributions/qsmirnov.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "sizes does not contain exactly two sample sizes",
+"message": "'sizes' must be two sample sizes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7,3]]}",
+"observedMessage": "qsmirnov: 'sizes' must be two sample sizes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a sample size is less than 1",
+"message": "the sample sizes must be positive integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[0,7]]}",
+"observedMessage": "qsmirnov: the sample sizes must be positive integers",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a sample size is not an integer",
+"message": "the sample sizes must be positive integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5.5,7]]}",
+"observedMessage": "qsmirnov: the sample sizes must be positive integers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the three allowed names",
+"message": "'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7],{\"alternative\":\"two-sided\"}]}",
+"observedMessage": "qsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "z is given with a length other than m + n",
+"message": "'z' must have m + n values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,[5,7],{\"z\":[1,2,3]}]}",
+"observedMessage": "qsmirnov: 'z' must have m + n values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qt",
+"file": "functions/distributions/qt.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than lowerTail, logP, or ncp",
+"message": "An unknown-option TypeError is raised for qt.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qtriang",
+"file": "functions/distributions/qtriang.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qtriang.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qunif",
+"file": "functions/distributions/qunif.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key outside the function's documented option set",
+"message": "An unknown-option TypeError is raised for qunif.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qweibull",
+"file": "functions/distributions/qweibull.json",
+"overloads": [
+"vectorized"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for qweibull.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "qwilcox",
+"file": "functions/distributions/qwilcox.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "m and n are so large that the required table would take more than 2^29 steps to build",
+"message": "qwilcox",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,1100,1100]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "the table would lose accuracy near the centre for m = n = 550 or larger",
+"message": "qwilcox",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,550,550]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "lowerTail is given as null",
+"message": "lowerTail",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[0.5,4,6,{\"lowerTail\":null}]}",
+"observedMessage": "missing value where TRUE/FALSE needed: 'lowerTail' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rWishart",
+"file": "functions/distributions/r-wishart.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "sigma is an empty matrix, so the dimension p is 0",
+"message": "'scal' must be a square, real matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,4,[]]}",
+"observedMessage": "'scal' must be a square, real matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row of sigma has a length different from p, so sigma is not square",
+"message": "'scal' must be a square, real matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,4,[[1,2],[3]]]}",
+"observedMessage": "'scal' must be a square, real matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "n is negative",
+"message": "rWishart: 'n' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1,4,[[1,0],[0,1]]]}",
+"observedMessage": "rWishart: 'n' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "df is smaller than the matrix dimension p",
+"message": "inconsistent degrees of freedom and dimension",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,1,[[1,0],[0,1]]]}",
+"observedMessage": "inconsistent degrees of freedom and dimension",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "r2dtable",
+"file": "functions/distributions/r2dtable.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
+"message": "invalid argument 'n'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2147483648,[3,2],[2,3]]}",
+"observedMessage": "invalid argument 'n'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the sum of r differs from the sum of c",
+"message": "arguments 'r' and 'c' must have the same sums",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,[3,2],[2,2]]}",
+"observedMessage": "arguments 'r' and 'c' must have the same sums",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the grand total is above 2147483647",
+"message": "the sum of 'r' must be at most 2147483647",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,[2147483648,1],[2147483648,1]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "n is at least 1 and the grand total is above 2^24 (16777216)",
+"message": "the sum of 'r' must be at most 16777216 (2^24) to generate tables",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,[16777216,1],[16777216,1]]}",
+"observedMessage": "the sum of 'r' must be at most 16777216 (2^24) to generate tables",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rarcsine",
+"file": "functions/distributions/rarcsine.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known keys of rarcsine",
+"message": "unknown option 'foo' for rarcsine",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rarcsine (known: a, b)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rbeta",
+"file": "functions/distributions/rbeta.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the options object contains a key that rbeta does not define",
+"message": "unknown option 'foo' for rbeta",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,2,3,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rbeta (known: ncp)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rexp",
+"file": "functions/distributions/rexp.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name other than rate is supplied in options",
+"message": "unknown option 'foo' for rexp",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rexp (known: rate)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rf",
+"file": "functions/distributions/rf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name other than ncp is given in the options object",
+"message": "unknown option 'foo' for rf",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,3,10,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rf (known: ncp)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rgamma",
+"file": "functions/distributions/rgamma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the options object contains a key other than rate or scale",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rgamma (known: rate, scale)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rlaplace",
+"file": "functions/distributions/rlaplace.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key other than mu or sigma",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,{\"shape\":1}]}",
+"observedMessage": "unknown option 'shape' for rlaplace (known: mu, sigma)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rlogis",
+"file": "functions/distributions/rlogis.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known keys of rlogis",
+"message": "unknown option 'foo' for rlogis",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rlogis (known: location, scale)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rmultinom",
+"file": "functions/distributions/rmultinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "size is negative (truncated value below zero, here size at or below -1 before truncation)",
+"message": "size must be non-negative, truncated to an integer up to 2147483647",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,-1,[0.2,0.3,0.5]]}",
+"observedMessage": "size must be non-negative, truncated to an integer up to 2147483647",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "size is 2^31 or more",
+"message": "size must be non-negative, truncated to an integer up to 2147483647",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,2147483648,[0.2,0.3,0.5]]}",
+"observedMessage": "size must be non-negative, truncated to an integer up to 2147483647",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a prob element is negative",
+"message": "prob must contain non-negative finite numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,5,[0.5,-0.1]]}",
+"observedMessage": "prob must contain non-negative finite numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a prob element is non-finite",
+"message": "prob must contain non-negative finite numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,5,[0.5,{\"$num\":\"Infinity\"}]]}",
+"observedMessage": "prob must contain non-negative finite numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "prob has no positive value (all weights zero)",
+"message": "prob must contain at least one positive value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,5,[0,0]]}",
+"observedMessage": "prob must contain at least one positive value",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "n is negative (at or below -1 before truncation)",
+"message": "n must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1,5,[0.2,0.3,0.5]]}",
+"observedMessage": "n must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "n is non-finite",
+"message": "n must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"},5,[0.2,0.3,0.5]]}",
+"observedMessage": "n must be a non-negative finite number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "RNGkind",
+"file": "functions/distributions/rn-gkind.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the requested kind is not supported; nothing is changed",
+"message": "unsupported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"kind\":\"Wichmann-Hill\"}]}",
+"observedMessage": "unsupported RNG kind \"Wichmann-Hill\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rnbinom",
+"file": "functions/distributions/rnbinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither prob nor mu is given",
+"message": "specify exactly one of prob and mu",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,3,{}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "both prob and mu are given",
+"message": "specify exactly one of prob and mu",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,3,{\"prob\":0.5,\"mu\":2}]}",
+"observedMessage": "specify exactly one of prob and mu",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rnorm",
+"file": "functions/distributions/rnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name in options is not one of the known rnorm options",
+"message": "unknown option 'foo' for rnorm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rnorm (known: mean, sd)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rsignrank",
+"file": "functions/distributions/rsignrank.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the sample size n is 2^27 or larger",
+"message": "n must be less than 2^27",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,134217728]}",
+"observedMessage": "n must be less than 2^27 (134217728)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rsmirnov",
+"file": "functions/distributions/rsmirnov.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "sizes does not have exactly two entries",
+"message": "'sizes' must be two sample sizes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,[5,7,2]]}",
+"observedMessage": "rsmirnov: 'sizes' must be two sample sizes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a sample size is zero, negative or not an integer",
+"message": "the sample sizes must be positive integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,[0,7]]}",
+"observedMessage": "rsmirnov: the sample sizes must be positive integers",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "z does not have m + n values",
+"message": "'z' must have m + n values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,[5,7],{\"z\":[1,2,3]}]}",
+"observedMessage": "rsmirnov: 'z' must have m + n values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the three allowed strings",
+"message": "'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,[5,7],{\"z\":[1,2,3,4,5,6,7,8,9,10,11,12],\"alternative\":\"both\"}]}",
+"observedMessage": "rsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rt",
+"file": "functions/distributions/rt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the options object contains a key other than ncp",
+"message": "unknown option 'foo' for rt",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rt (known: ncp)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rtriang",
+"file": "functions/distributions/rtriang.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of a, b, c",
+"message": "unknown option 'foo' for rtriang",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rtriang (known: a, b, c)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rweibull",
+"file": "functions/distributions/rweibull.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name other than scale is passed in the options object",
+"message": "unknown option 'foo' for rweibull",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2,2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rweibull (known: scale)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rwilcox",
+"file": "functions/distributions/rwilcox.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the sum m + n exceeds 2147483647",
+"message": "m + n must be at most 2147483647",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,2147483647,1]}",
+"observedMessage": "m + n must be at most 2147483647",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the second sample size n exceeds 2^24 (16777216)",
+"message": "n must be at most 2^24 (16777216)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,1,16777217]}",
+"observedMessage": "n must be at most 2^24 (16777216)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sampleInt",
+"file": "functions/distributions/sample-int.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is negative, not finite, or above 4.5e15",
+"message": "n must be a non-negative number up to 4.5e15",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1]}",
+"observedMessage": "n must be a non-negative number up to 4.5e15",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "n is NaN",
+"message": "n must be a non-negative number up to 4.5e15",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"}]}",
+"observedMessage": "n must be a non-negative number up to 4.5e15",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "replace is given as null",
+"message": "invalid 'replace' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,{\"replace\":null}]}",
+"observedMessage": "invalid 'replace' argument",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "size is at or below -1",
+"message": "size must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,{\"size\":-2}]}",
+"observedMessage": "size must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a positive size is requested from an empty population (n = 0)",
+"message": "cannot take a sample from an empty population",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,{\"size\":1}]}",
+"observedMessage": "cannot take a sample from an empty population",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "size is 2^31 or more together with prob",
+"message": "size must be less than 2^31 with prob",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"size\":2147483648,\"replace\":true,\"prob\":[1,1,1]}]}",
+"observedMessage": "size must be less than 2^31 with prob",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "prob has a length different from n",
+"message": "prob must have length n",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[3,{\"prob\":[1,2]}]}",
+"observedMessage": "prob must have length n",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "size exceeds n when sampling without replacement",
+"message": "cannot take a sample larger than the population when replace is false",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"size\":5,\"replace\":false}]}",
+"observedMessage": "cannot take a sample larger than the population when replace is false",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sample",
+"file": "functions/distributions/sample.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.size is larger than the number of candidates while options.replace is false",
+"message": "cannot take a sample larger than the population when replace is false",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"size\":5}]}",
+"observedMessage": "cannot take a sample larger than the population when replace is false",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.size is negative (at or below -1)",
+"message": "size must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"size\":-1}]}",
+"observedMessage": "size must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.size is not a finite number",
+"message": "size must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"size\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "options.replace is null",
+"message": "invalid 'replace' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"replace\":null}]}",
+"observedMessage": "invalid 'replace' argument",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options.prob has a different length from x",
+"message": "prob must have length n",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"replace\":true,\"prob\":[0.5,0.5]}]}",
+"observedMessage": "prob must have length n",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "x is empty and a positive sample size is requested",
+"message": "cannot take a sample from an empty population",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],{\"size\":1}]}",
+"observedMessage": "cannot take a sample from an empty population",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "options.size is 2^31 or more while options.prob is given",
+"message": "size must be less than 2^31 with prob",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"size\":2147483648,\"replace\":true,\"prob\":[0.5,0.3,0.2]}]}",
+"observedMessage": "size must be less than 2^31 with prob",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "setRandomSeed",
+"file": "functions/distributions/set-random-seed.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the kind code is not one of 10403, 403, 10407 or 407",
+"message": "unsupported RNG kind code",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10404,1,2,3,4,5,6]]}",
+"observedMessage": "unsupported RNG kind code 10404 (supported: 10403, 403, 10407, 407)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the L'Ecuyer-CMRG state does not have 7 integers",
+"message": "the random seed state of L'Ecuyer-CMRG must have 7 integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10407,1,2,3]]}",
+"observedMessage": "the random seed state of L'Ecuyer-CMRG must have 7 integers",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a state element is not a 32-bit integer",
+"message": "the random seed state must hold 32-bit integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10407,1.5,2,3,4,5,6]]}",
+"observedMessage": "the random seed state must hold 32-bit integers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
+"message": "invalid L'Ecuyer-CMRG state",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10407,0,0,0,1,2,3]]}",
+"observedMessage": "invalid L'Ecuyer-CMRG state: the first three seeds must be below 4294967087 and not all zero, the last three below 4294944443",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "setSeed",
+"file": "functions/distributions/set-seed.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "seed is NaN (or NA, which is converted to NaN)",
+"message": "seed must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"}]}",
+"observedMessage": "seed must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "seed is positive or negative infinity",
+"message": "seed must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"Infinity\"}]}",
+"observedMessage": "seed must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "seed is finite but its absolute value exceeds 2147483647",
+"message": "seed must be a 32-bit integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[2147483648]}",
+"observedMessage": "seed must be a 32-bit integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "setWarningHandler",
+"file": "functions/distributions/set-warning-handler.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "handler is neither a function nor null",
+"message": "handler must be a function or null",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"warn\"]}",
+"observedMessage": "handler must be a function or null",
+"triggerStatus": "verified"
+}
+]
+}
+]

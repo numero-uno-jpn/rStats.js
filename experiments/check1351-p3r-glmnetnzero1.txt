@@ -1,0 +1,106 @@
+Warning message:
+In .resolve_control(control = control, nvars = nvars, deprecated = list(thresh = if (!missing(thresh)) thresh,  :
+  Passing 'thresh' to glmnet() is deprecated. Use control = list(thresh = ...) instead.
+Warning messages:
+1: In lognet(x, is.sparse, y, weights, offset, alpha, nobs, nvars,  :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+2: In lognet(x, is.sparse, y, weights, offset, alpha, nobs, nvars,  :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+== probe6 m_mae 
+fit$df: 0 1 1 2 3 
+fit$dfmat:
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    0    1    1    2    2
+[2,]    0    0    0    0    0
+[3,]    0    1    1    1    2
+cv$nzero: 0 1 1 1 2 
+class a nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4]  [,5]
+[1,] FALSE  TRUE  TRUE  TRUE  TRUE
+[2,] FALSE FALSE FALSE FALSE FALSE
+[3,] FALSE FALSE FALSE  TRUE  TRUE
+class b nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4]  [,5]
+[1,] FALSE FALSE FALSE FALSE FALSE
+[2,] FALSE FALSE FALSE FALSE FALSE
+[3,] FALSE FALSE FALSE FALSE FALSE
+class c nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4]  [,5]
+[1,] FALSE  TRUE  TRUE  TRUE  TRUE
+[2,] FALSE FALSE FALSE FALSE  TRUE
+[3,] FALSE FALSE FALSE FALSE FALSE
+Warning messages:
+1: In lognet(x, is.sparse, y, weights, offset, alpha, nobs, nvars,  :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+2: In lognet(x, is.sparse, y, weights, offset, alpha, nobs, nvars,  :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+== probe6 grouped 
+fit$df: 1 1 1 2 3 
+fit$dfmat:
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    1    1    1    2    3
+[2,]    1    1    1    2    3
+[3,]    1    1    1    2    3
+cv$nzero: 2 2 2 3 4 
+class a nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4] [,5]
+[1,]  TRUE  TRUE  TRUE  TRUE TRUE
+[2,] FALSE FALSE FALSE FALSE TRUE
+[3,] FALSE FALSE FALSE  TRUE TRUE
+class b nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4] [,5]
+[1,]  TRUE  TRUE  TRUE  TRUE TRUE
+[2,] FALSE FALSE FALSE FALSE TRUE
+[3,] FALSE FALSE FALSE  TRUE TRUE
+class c nonzero by lambda (columns):
+      [,1]  [,2]  [,3]  [,4] [,5]
+[1,]  TRUE  TRUE  TRUE  TRUE TRUE
+[2,] FALSE FALSE FALSE FALSE TRUE
+[3,] FALSE FALSE FALSE  TRUE TRUE
+== case 437 
+fit$df: 0 0 2 
+fit$dfmat:
+     [,1] [,2] [,3]
+[1,]    0    0    1
+[2,]    0    0    0
+[3,]    0    0    2
+cv$nzero: 0 0 1 
+class a nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,] FALSE FALSE  TRUE
+[3,] FALSE FALSE FALSE
+class b nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,] FALSE FALSE FALSE
+[3,] FALSE FALSE FALSE
+class c nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,] FALSE FALSE  TRUE
+[3,] FALSE FALSE  TRUE
+== case 537 
+fit$df: 2 2 2 
+fit$dfmat:
+     [,1] [,2] [,3]
+[1,]    2    2    2
+[2,]    1    1    1
+[3,]    0    0    1
+cv$nzero: 2 2 2 
+class a nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,]  TRUE  TRUE  TRUE
+[3,]  TRUE  TRUE  TRUE
+class b nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,]  TRUE  TRUE  TRUE
+[3,] FALSE FALSE FALSE
+class c nonzero by lambda (columns):
+      [,1]  [,2]  [,3]
+[1,] FALSE FALSE FALSE
+[2,] FALSE FALSE FALSE
+[3,] FALSE FALSE  TRUE
+There were 18 warnings (use warnings() to see them)

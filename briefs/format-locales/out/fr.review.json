@@ -1,0 +1,122 @@
+{
+ "l:lower": {
+  "en": "lower",
+  "before": "inférieure",
+  "after": "borne inférieure",
+  "why": "« inférieure » seul n'est pas un libellé clair; jamovi utilise « borne »",
+  "jamovi": [
+   [
+    "lower",
+    "Borne inf"
+   ]
+  ]
+ },
+ "l:upper": {
+  "en": "upper",
+  "before": "supérieure",
+  "after": "borne supérieure",
+  "why": "cohérence avec « borne inférieure »",
+  "jamovi": null
+ },
+ "l:standard deviation": {
+  "en": "standard deviation",
+  "before": "écart type",
+  "after": "écart-type",
+  "why": "graphie française standard avec trait d'union",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Déviation standard"
+   ]
+  ]
+ },
+ "l:null value": {
+  "en": "null value",
+  "before": "valeur nulle",
+  "after": "valeur de l'hypothèse nulle",
+  "why": "« valeur nulle » peut se lire comme zéro; c'est la valeur testée sous H0",
+  "jamovi": null
+ },
+ "l:level": {
+  "en": "level",
+  "before": "niveau",
+  "after": "modalité",
+  "why": "« level » d'un facteur se traduit par « modalité », comme le fait jamovi",
+  "jamovi": [
+   [
+    "level",
+    "Modalité"
+   ]
+  ]
+ },
+ "l:levels": {
+  "en": "levels",
+  "before": "niveaux",
+  "after": "modalités",
+  "why": "cohérence avec « modalité »",
+  "jamovi": null
+ },
+ "l:SE of fit": {
+  "en": "SE of fit",
+  "before": "ES de l'ajustement",
+  "after": "erreur type de l'ajustement",
+  "why": "ES non standard; cohérent avec « erreur type » ailleurs",
+  "jamovi": null
+ },
+ "l:ACF": {
+  "en": "ACF",
+  "before": "ACF",
+  "after": "FAC",
+  "why": "fonction d'autocorrélation, abréviation française usuelle",
+  "jamovi": null
+ },
+ "l:standard deviations": {
+  "en": "standard deviations",
+  "before": "écarts types",
+  "after": "écarts-types",
+  "why": "orthographe avec trait d'union",
+  "jamovi": null
+ },
+ "l:weights (common)": {
+  "en": "weights (common)",
+  "before": "poids (communs)",
+  "after": "poids (effet commun)",
+  "why": "« communs » ne désigne pas le modèle à effet commun",
+  "jamovi": null
+ },
+ "l:weights (random)": {
+  "en": "weights (random)",
+  "before": "poids (aléatoires)",
+  "after": "poids (effets aléatoires)",
+  "why": "terme standard, cohérent avec « effets fixes »",
+  "jamovi": null
+ },
+ "l:seasonal": {
+  "en": "seasonal",
+  "before": "saisonnier",
+  "after": "composante saisonnière",
+  "why": "« saisonnier » seul est ambigu ; « composante saisonnière » désigne la série décomposée",
+  "jamovi": null
+ },
+ "t:Mood two-sample test of scale": {
+  "en": "Mood two-sample test of scale",
+  "before": "test de Mood à deux échantillons sur l'échelle",
+  "after": "test de Mood de dispersion à deux échantillons",
+  "why": "« scale » désigne la dispersion, pas l'échelle de mesure",
+  "jamovi": null
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "en": "One-way analysis of means (not assuming equal variances)",
+  "before": "analyse à un facteur des moyennes (sans supposer des variances égales)",
+  "after": "analyse à un facteur des moyennes (sans hypothèse de variances égales)",
+  "why": "tournure plus naturelle et cohérente avec « hypothèse » en français",
+  "jamovi": null
+ },
+ "e:htest.parameter": {
+  "en": "Parameter of the null distribution of the statistic, such as degrees of freedom.",
+  "before": "Paramètre de la distribution nulle de la statistique, comme les degrés de liberté.",
+  "after": "Paramètre de la distribution nulle de la statistique, tel que les degrés de liberté.",
+  "why": "« comme » remplacé par « tel que » (formulation plus naturelle)",
+  "jamovi": null
+ }
+}

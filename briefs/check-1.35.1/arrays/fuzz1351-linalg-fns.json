@@ -1,0 +1,1039 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-linalg-fns.R (1.35.1 P2: the linear algebra). Extra factors: shape (square, tall or wide), y (crossprod with a second matrix), rhs (a vector or a matrix right-hand side), lapack (the qr.* with qr(x, LAPACK = TRUE)), matrix (eigen of a general or a symmetric matrix), x and y (the operands: a matrix, a vector of length nrow, a scalar, a vector of length 2 that is recycled), parts (cbind/rbind: vectors, a matrix and a vector, a vector and a scalar, vectors of different lengths), data (matrix: a vector that fills it, a shorter one that divides its length, one that does not), from and to (seq). dvec, fun, center and scale are set by the experiment (a vector or a function given the same way to both).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003
+ ],
+ "functions": {
+  "crossprod": {
+   "export": "crossprod",
+   "factors": [
+    "shape",
+    "y",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "y": [
+     "default",
+     "given"
+    ]
+   }
+  },
+  "tcrossprod": {
+   "export": "tcrossprod",
+   "factors": [
+    "shape",
+    "y",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "y": [
+     "default",
+     "given"
+    ]
+   }
+  },
+  "backsolve": {
+   "export": "backsolve",
+   "factors": [
+    "k",
+    "upperTri",
+    "transpose",
+    "rhs",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "rhs": [
+     "default",
+     "matrix"
+    ]
+   },
+   "r": {
+    "upperTri": "upper.tri"
+   }
+  },
+  "forwardsolve": {
+   "export": "forwardsolve",
+   "factors": [
+    "k",
+    "upperTri",
+    "transpose",
+    "rhs",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "rhs": [
+     "default",
+     "matrix"
+    ]
+   },
+   "r": {
+    "upperTri": "upper.tri"
+   }
+  },
+  "norm": {
+   "export": "norm",
+   "factors": [
+    "type",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "chol": {
+   "export": "chol",
+   "factors": [
+    "pivot",
+    "tol",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "chol2inv": {
+   "export": "chol2inv",
+   "factors": [
+    "size",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "qr": {
+   "export": "qr",
+   "factors": [
+    "tol",
+    "lapack",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   },
+   "r": {
+    "lapack": "LAPACK"
+   }
+  },
+  "qr.Q": {
+   "export": "qrQ",
+   "factors": [
+    "complete",
+    "dvec",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   },
+   "r": {
+    "dvec": "Dvec"
+   },
+   "custom": [
+    "dvec"
+   ]
+  },
+  "qr.R": {
+   "export": "qrR",
+   "factors": [
+    "complete",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "qr.X": {
+   "export": "qrX",
+   "factors": [
+    "complete",
+    "ncol",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "qr.coef": {
+   "export": "qrCoef",
+   "factors": [
+    "shape",
+    "rhs",
+    "lapack",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ],
+    "lapack": [
+     "default",
+     "true"
+    ]
+   }
+  },
+  "qr.qy": {
+   "export": "qrQy",
+   "factors": [
+    "shape",
+    "rhs",
+    "lapack",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ],
+    "lapack": [
+     "default",
+     "true"
+    ]
+   }
+  },
+  "qr.qty": {
+   "export": "qrQty",
+   "factors": [
+    "shape",
+    "rhs",
+    "lapack",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ],
+    "lapack": [
+     "default",
+     "true"
+    ]
+   }
+  },
+  "qr.resid": {
+   "export": "qrResid",
+   "factors": [
+    "shape",
+    "rhs",
+    "lapack",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ],
+    "lapack": [
+     "default",
+     "true"
+    ]
+   }
+  },
+  "qr.fitted": {
+   "export": "qrFitted",
+   "factors": [
+    "k",
+    "shape",
+    "rhs",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ]
+   }
+  },
+  "qr.solve": {
+   "export": "qrSolve",
+   "factors": [
+    "tol",
+    "shape",
+    "rhs",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ],
+    "rhs": [
+     "default",
+     "matrix"
+    ]
+   }
+  },
+  "solve": {
+   "export": "solve",
+   "factors": [
+    "tol",
+    "rhs",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "rhs": [
+     "default",
+     "vector",
+     "matrix"
+    ]
+   }
+  },
+  "det": {
+   "export": "det",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "determinant": {
+   "export": "determinant",
+   "factors": [
+    "logarithm",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "rcond": {
+   "export": "rcond",
+   "factors": [
+    "norm",
+    "triangular",
+    "uplo",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "svd": {
+   "export": "svd",
+   "factors": [
+    "nu",
+    "nv",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "kappa": {
+   "export": "kappa",
+   "factors": [
+    "exact",
+    "norm",
+    "method",
+    "triangular",
+    "uplo",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "ginv": {
+   "export": "ginv",
+   "factors": [
+    "tol",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   }
+  },
+  "eigen": {
+   "export": "eigen",
+   "factors": [
+    "symmetric",
+    "onlyValues",
+    "matrix",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "matrix": [
+     "default",
+     "sym"
+    ]
+   },
+   "r": {
+    "onlyValues": "only.values"
+   }
+  },
+  "Schur": {
+   "export": "schur",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "expm": {
+   "export": "expm",
+   "factors": [
+    "method",
+    "order",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "lu": {
+   "export": "lu",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ]
+  },
+  "%*%": {
+   "export": "matMul",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector"
+    ],
+    "y": [
+     "default",
+     "vector"
+    ]
+   }
+  },
+  "+": {
+   "export": "add",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ],
+    "y": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "-": {
+   "export": "subtract",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ],
+    "y": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "*": {
+   "export": "multiply",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ],
+    "y": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "/": {
+   "export": "divide",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ],
+    "y": [
+     "default",
+     "vector",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "outer": {
+   "export": "outer",
+   "factors": [
+    "fun",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "r": {
+    "fun": "FUN"
+   },
+   "custom": [
+    "fun"
+   ]
+  },
+  "t": {
+   "export": "t",
+   "factors": [
+    "x",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector"
+    ]
+   }
+  },
+  "diag": {
+   "export": "diag",
+   "factors": [
+    "nrow",
+    "ncol",
+    "x",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector",
+     "scalar",
+     "none"
+    ]
+   }
+  },
+  "cbind": {
+   "export": "cbind",
+   "factors": [
+    "parts",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "parts": [
+     "default",
+     "mixed",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "rbind": {
+   "export": "rbind",
+   "factors": [
+    "parts",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "parts": [
+     "default",
+     "mixed",
+     "scalar",
+     "short"
+    ]
+   }
+  },
+  "matrix": {
+   "export": "matrix",
+   "factors": [
+    "nrow",
+    "ncol",
+    "byrow",
+    "data",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "data": [
+     "default",
+     "short",
+     "nondiv"
+    ]
+   }
+  },
+  "kronecker": {
+   "export": "kronecker",
+   "factors": [
+    "x",
+    "y",
+    "@na",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "extra": {
+    "x": [
+     "default",
+     "vector"
+    ],
+    "y": [
+     "default",
+     "vector"
+    ]
+   }
+  },
+  "seq": {
+   "export": "seq",
+   "factors": [
+    "by",
+    "lengthOut",
+    "from",
+    "to"
+   ],
+   "extra": {
+    "from": [
+     "default",
+     "negative",
+     "fraction"
+    ],
+    "to": [
+     "default",
+     "below",
+     "equal",
+     "none"
+    ]
+   },
+   "r": {
+    "lengthOut": "length.out"
+   }
+  },
+  "prcomp": {
+   "export": "prcomp",
+   "factors": [
+    "center",
+    "scale",
+    "rank",
+    "tol",
+    "shape",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@outlier",
+    "@singular"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "tall",
+     "wide"
+    ]
+   },
+   "r": {
+    "scale": "scale.",
+    "rank": "rank."
+   },
+   "custom": [
+    "center",
+    "scale"
+   ]
+  }
+ }
+}

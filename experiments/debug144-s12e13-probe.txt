@@ -1,0 +1,178 @@
+== S12 1/2 
+   time status x tstart
+1     4      0 1      0
+2     5      1 1      4
+3     4      0 2      0
+4     7      0 2      4
+5    12      0 2      7
+6     4      0 3      0
+7     7      0 3      4
+8    20      1 3      7
+9     3      1 4      0
+10    4      0 5      0
+11    7      0 5      4
+12    9      0 5      7
+13    4      0 6      0
+14    6     NA 6      4
+== S12 1/2 class 
+[1] "numeric"
+== S12 0/1 
+   time status x tstart
+1     4      0 1      0
+2     5      1 1      4
+3     4      0 2      0
+4     7      0 2      4
+5    12      0 2      7
+6     4      0 3      0
+7     7      0 3      4
+8    20      1 3      7
+9     3      1 4      0
+10    4      0 5      0
+11    7      0 5      4
+12    9      0 5      7
+13    4      0 6      0
+14    6     NA 6      4
+== S12 all 1 (0/1 coding: events) 
+   time status x tstart
+1     4      0 1      0
+2     5      1 1      4
+3     4      0 2      0
+4     7      0 2      4
+5    12      1 2      7
+6     4      0 3      0
+7     7      0 3      4
+8    20      1 3      7
+9     3      1 4      0
+10    4      0 5      0
+11    7      0 5      4
+12    9      1 5      7
+13    4      0 6      0
+14    6     NA 6      4
+== S12 logical 
+   time status x tstart
+1     4      0 1      0
+2     5      1 1      4
+3     4      0 2      0
+4     7      0 2      4
+5    12      0 2      7
+6     4      0 3      0
+7     7      0 3      4
+8    20      1 3      7
+9     3      1 4      0
+10    4      0 5      0
+11    7      0 5      4
+12    9      0 5      7
+13    4      0 6      0
+14    6     NA 6      4
+== S12 logical class 
+[1] "numeric"
+== S12 counting 1/2 
+  t0 time status
+1  0    4      0
+2  4    5      1
+3  1    4      0
+4  4    7      0
+5  7   12      0
+6  2    4      0
+7  4    7      0
+8  7   20      1
+== S12 1/2 with event name 
+   time status x tstart ev
+1     4      2 1      0  0
+2     5      2 1      4  1
+3     4      1 2      0  0
+4     7      1 2      4  0
+5    12      1 2      7  0
+6     4      2 3      0  0
+7     7      2 3      4  0
+8    20      2 3      7  1
+9     3      2 4      0  1
+10    4      1 5      0  0
+11    7      1 5      4  0
+12    9      1 5      7  0
+13    4     NA 6      0  0
+14    6     NA 6      4 NA
+== S12 expression status == 2 
+   time status x tstart event
+1     4      2 1      0     0
+2     5      2 1      4     1
+3     4      1 2      0     0
+4     7      1 2      4     0
+5    12      1 2      7     0
+6     4      2 3      0     0
+7     7      2 3      4     0
+8    20      2 3      7     1
+9     3      2 4      0     1
+10    4      1 5      0     0
+11    7      1 5      4     0
+12    9      1 5      7     0
+13    4     NA 6      0     0
+14    6     NA 6      4    NA
+== E13 nuisance B, emmeans A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: 0 nuisance factors, B, C 
+Confidence level used: 0.95 
+== E13 nuisance B, emmeans A, by C 
+C = c1:
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.0775 0.356 17   -0.675    0.830
+ a2 -0.2458 0.356 17   -0.998    0.506
+
+C = c2:
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.5442 0.356 17   -0.208    1.296
+ a2  0.2208 0.356 17   -0.531    0.973
+
+Results are averaged over the levels of: 0 nuisance factors, B 
+Confidence level used: 0.95 
+== E13 nuisance C (no interaction), emmeans A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: 1 nuisance factors, B 
+Confidence level used: 0.95 
+== E13 nuisance B, emmeans C 
+ C   emmean    SE df lower.CL upper.CL
+ c1 -0.0842 0.291 17   -0.698    0.530
+ c2  0.3825 0.291 17   -0.232    0.997
+
+Results are averaged over the levels of: 0 nuisance factors, A, B 
+Confidence level used: 0.95 
+== E13 plain emmeans A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: B, C 
+Confidence level used: 0.95 
+== E13 nuisance B and C, emmeans A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: 1 nuisance factors, B 
+Confidence level used: 0.95 
+== E13 emmeans of emmeans (A, B) then A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: C, B 
+Confidence level used: 0.95 
+== E13 emmeans of emmeans (A, C) then A 
+NOTE: Results may be misleading due to involvement in interactions
+ A   emmean    SE df lower.CL upper.CL
+ a1  0.3108 0.291 17   -0.303    0.925
+ a2 -0.0125 0.291 17   -0.627    0.602
+
+Results are averaged over the levels of: B, C 
+Confidence level used: 0.95 

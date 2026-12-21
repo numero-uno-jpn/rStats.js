@@ -1,0 +1,176 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bss.R (1.35.1 P3v, the tests area's group B: sample sizes). epiR's epi.ssequb, ssequc, ssninfb, ssninfc, sssupb, sssupc on their options with an extra factor scenario (the expected values: default, near, far, zero difference); n left at its default is n = NA (solved for; power NA where it is at its default too), a given n gives the power. clinfun's ph2simon with an extra factor design (pu, pa, ep1, ep2). epi.ssequb, ssequc, ssninfb and ssninfc have no sided.test (exempt).",
+  "seeds": [
+    1352301,
+    1352302,
+    1352303,
+    1352304,
+    1352305
+  ],
+  "functions": {
+    "epi.ssequb": {
+      "export": "epiSsequb",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "type",
+        "nfractional",
+        "alpha",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {},
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "epi.ssequc": {
+      "export": "epiSsequc",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "type",
+        "nfractional",
+        "alpha",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {},
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "epi.ssninfb": {
+      "export": "epiSsninfb",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "nfractional",
+        "alpha",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {},
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "epi.ssninfc": {
+      "export": "epiSsninfc",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "nfractional",
+        "alpha",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {},
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "epi.sssupb": {
+      "export": "epiSssupb",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "nfractional",
+        "alpha",
+        "sidedTest",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {
+        "sidedTest": "sided.test"
+      },
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "epi.sssupc": {
+      "export": "epiSssupc",
+      "factors": [
+        "n",
+        "power",
+        "r",
+        "nfractional",
+        "alpha",
+        "sidedTest",
+        "scenario"
+      ],
+      "custom": [
+        "n"
+      ],
+      "r": {
+        "sidedTest": "sided.test"
+      },
+      "extra": {
+        "scenario": [
+          "default",
+          "near",
+          "far",
+          "zero"
+        ]
+      }
+    },
+    "ph2simon": {
+      "export": "ph2simon",
+      "factors": [
+        "nmax",
+        "design"
+      ],
+      "custom": [
+        "nmax"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "low",
+          "high",
+          "wide"
+        ]
+      }
+    }
+  }
+}

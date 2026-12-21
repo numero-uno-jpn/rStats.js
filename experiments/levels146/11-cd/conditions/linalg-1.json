@@ -1,0 +1,1076 @@
+[
+{
+"function": "backsolve",
+"file": "functions/linalg/backsolve.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a diagonal element of the used triangle is exactly zero",
+"message": "zero",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[0,1],[0,4]],[1,2]]}",
+"observedMessage": "singular matrix: diagonal element 1 is zero",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cbind",
+"file": "functions/linalg/cbind.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "data frames given to cbind have differing numbers of rows",
+"message": "arguments imply differing number of rows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"x\":[1,2]},{\"y\":[1,2,3]}]}",
+"observedMessage": "arguments imply differing number of rows: 2, 3",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "chol",
+"file": "functions/linalg/chol.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not square",
+"message": "must be square (got 2 x 3)",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has zero dimension",
+"message": "the matrix has zero dimension",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "the matrix has zero dimension",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.tol is NaN",
+"message": "'tol' must not be NaN",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,0],[0,1]],{\"pivot\":true,\"tol\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "x is not positive definite and pivot is not requested (a leading minor is not positive)",
+"message": "the matrix is not positive definite: the leading minor of order 2 is not positive",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[1,2],[2,1]]]}",
+"observedMessage": "the matrix is not positive definite: the leading minor of order 2 is not positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "chol2inv",
+"file": "functions/linalg/chol2inv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "size is zero, negative, or not an integer",
+"message": "size must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,1],[0,1]],{\"size\":0}]}",
+"observedMessage": "size must be a positive integer (got 0)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "size exceeds the number of columns of x",
+"message": "size cannot exceed the number of columns (2)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,1],[0,1]],{\"size\":3}]}",
+"observedMessage": "size cannot exceed the number of columns (2)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "size exceeds the number of rows of x while not exceeding its columns",
+"message": "size cannot exceed the number of rows (1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,1]],{\"size\":2}]}",
+"observedMessage": "size cannot exceed the number of rows (1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "crossprod",
+"file": "functions/linalg/crossprod.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y do not have the same number of rows",
+"message": "non-conformable arguments",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],[[1],[2],[3]]]}",
+"observedMessage": "non-conformable arguments (2 and 3 rows)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "det",
+"file": "functions/linalg/det.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix is not square (rows and columns differ)",
+"message": "must be square",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "determinant",
+"file": "functions/linalg/determinant.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the input matrix is not square (number of rows differs from number of columns)",
+"message": "must be square",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "diag",
+"file": "functions/linalg/diag.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is a matrix and options.nrow or options.ncol is given",
+"message": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"nrow\":2}]}",
+"observedMessage": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.nrow is negative",
+"message": "invalid 'nrow' value (< 0)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"nrow\":-1}]}",
+"observedMessage": "invalid 'nrow' value",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x is an empty vector and options.nrow is positive",
+"message": "'x' must have positive length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],{\"nrow\":2}]}",
+"observedMessage": "'x' must have positive length",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x is a matrix whose rows have different lengths",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "eigen",
+"file": "functions/linalg/eigen.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not square (rows and columns differ)",
+"message": "must be square",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has zero dimension (an empty matrix)",
+"message": "the matrix has zero dimension",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "the matrix has zero dimension",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains a NaN entry",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},1],[1,2]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x contains an infinite entry",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"Infinity\"},1],[1,2]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "expm",
+"file": "functions/linalg/expm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is not one of the six listed method names",
+"message": "unknown method: Foo",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[0,0]],{\"method\":\"Foo\"}]}",
+"observedMessage": "unknown method: Foo",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "order is used by the method but is not a positive integer up to 2147483647",
+"message": "order must be a positive integer at most 2147483647",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[0,0]],{\"method\":\"Taylor\",\"order\":0}]}",
+"observedMessage": "order must be a positive integer at most 2147483647",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x is not a square matrix",
+"message": "must be square (got 2 x 3)",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix",
+"message": "is too large for a 2 x 2 matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[0,0]],{\"method\":\"Pade\",\"order\":2147483647}]}",
+"observedMessage": "order = 2147483647 is too large for a 2 x 2 matrix: order * (n^3 + 64) must be at most 2^31",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x contains a NaN or infinite element",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,{\"$num\":\"NaN\"}],[0,0]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "forwardsolve",
+"file": "functions/linalg/forwardsolve.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options",
+"message": "unknown option 'foo' for forwardsolve",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,0],[1,4]],[4,10],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for forwardsolve (known: k, upperTri, transpose)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a diagonal element of the used triangle is exactly zero",
+"message": "diagonal",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[0,0],[1,4]],[4,10]]}",
+"observedMessage": "singular matrix: diagonal element 1 is zero",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ginv",
+"file": "functions/linalg/ginv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that ginv does not recognise",
+"message": "unknown option 'foo' for ginv",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for ginv (known: tol)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kappa",
+"file": "functions/linalg/kappa.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is \"direct\" without triangular on a square matrix and norm is neither \"1\", \"O\" nor \"I\" (in either case)",
+"message": "must be one of '1','O', or 'I'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"method\":\"direct\",\"norm\":\"2\"}]}",
+"observedMessage": "argument type[1]='2' must be one of '1','O', or 'I'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a field name that kappa does not know",
+"message": "unknown option 'foo' for kappa",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for kappa (known: exact, norm, method, triangular, uplo)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lu",
+"file": "functions/linalg/lu.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a row of the matrix has a different length from the first row",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an element of the matrix is NaN or infinite",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,{\"$num\":\"NaN\"}]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "matMul",
+"file": "functions/linalg/mat-mul.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the inner dimensions of x and y do not agree",
+"message": "non-conformable arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],[[5,6,7]]]}",
+"observedMessage": "non-conformable arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the two vectors have different lengths, so no product is defined",
+"message": "non-conformable arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5]]}",
+"observedMessage": "non-conformable arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a matrix operand has rows of different lengths",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]],[[1],[2]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "matrix",
+"file": "functions/linalg/matrix.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nrow is 0, data is non-empty, and ncol is left out",
+"message": "data is too long",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"nrow\":0}]}",
+"observedMessage": "data is too long",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ncol is 0, data is non-empty, and nrow is left out",
+"message": "data is too long",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"ncol\":0}]}",
+"observedMessage": "data is too long",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "norm",
+"file": "functions/linalg/norm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is a string whose length is not exactly one character",
+"message": "type must be a single character",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,-2],[3,4]],{\"type\":\"OO\"}]}",
+"observedMessage": "type must be a single character (got \"OO\")",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "type is a single character that is not one of the accepted norm letters",
+"message": "type must be one of \"O\", \"I\", \"F\", \"M\" and \"2\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,-2],[3,4]],{\"type\":\"X\"}]}",
+"observedMessage": "type must be one of \"O\", \"I\", \"F\", \"M\" and \"2\" (got \"X\")",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is \"2\" and the matrix contains an infinite element",
+"message": "the matrix contains infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"Infinity\"},1],[2,3]],{\"type\":\"2\"}]}",
+"observedMessage": "the matrix contains infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "outer",
+"file": "functions/linalg/outer.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fun is a name that does not resolve to an operation or function",
+"message": "of mode 'function' was not found",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2,3],\"max\"]}",
+"observedMessage": "object 'max' of mode 'function' was not found",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "prcomp",
+"file": "functions/linalg/prcomp.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "rank is not finite (for example Infinity)",
+"message": "is.finite(rank.) is not TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,1],[3,4]],{\"rank\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "is.finite(rank.) is not TRUE",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the truncated rank is not positive",
+"message": "as.integer(rank.) > 0 is not TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,1],[3,4]],{\"rank\":0.5}]}",
+"observedMessage": "as.integer(rank.) > 0 is not TRUE",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x has no rows or no columns",
+"message": "a dimension is zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "a dimension is zero",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "center is an array whose length differs from the number of columns of x",
+"message": "length of 'center' must equal the number of columns of 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,1],[3,4]],{\"center\":[1]}]}",
+"observedMessage": "length of 'center' must equal the number of columns of 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x contains a NaN or infinite value",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,1],[3,4]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "scale is true and a column is constant (zero variance after centring)",
+"message": "cannot rescale a constant/zero column to unit variance",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,5],[2,5],[3,5]],{\"scale\":true}]}",
+"observedMessage": "cannot rescale a constant/zero column to unit variance",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qrFitted",
+"file": "functions/linalg/qr-fitted.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the QR decomposition was computed with lapack: true",
+"message": "lapack",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[1,1],[1,2],[1,3]],{\"lapack\":true}]},[2.1,3.9,6.2]]}",
+"observedMessage": "not supported for a QR decomposition computed with lapack: true",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qrQ",
+"file": "functions/linalg/qr-q.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "dvec has a length different from the number of returned columns",
+"message": "dvec must have length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[3,0],[4,5]]]},{\"dvec\":[1]}]}",
+"observedMessage": "dvec must have length 2",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known option of qrQ",
+"message": "unknown option 'foo' for qrQ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[3,0],[4,5]]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for qrQ (known: complete, dvec)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qrR",
+"file": "functions/linalg/qr-r.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the options object contains a key that is not a known option of qrR",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[3,0],[4,5]]]},{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for qrR (known: complete)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qrSolve",
+"file": "functions/linalg/qr-solve.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix is rank deficient (rank is less than min(nrow, ncol))",
+"message": "singular matrix in qrSolve",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[1,2],[2,4]],[1,1]]}",
+"observedMessage": "singular matrix in qrSolve",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "b is omitted and a is not square",
+"message": "only square matrices can be inverted",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,1],[1,2],[1,3]]]}",
+"observedMessage": "only square matrices can be inverted",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
+"message": "singular matrix in qrSolve",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[1,2],[2,4]],{\"lapack\":true}]},[1,1]]}",
+"observedMessage": "singular matrix in qrSolve",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qrX",
+"file": "functions/linalg/qr-x.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ncol is not an integer or is negative",
+"message": "invalid ncol",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[3,0],[4,5]]]},{\"ncol\":-1}]}",
+"observedMessage": "invalid ncol (got -1)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ncol is larger than max(nrow, ncol of x)",
+"message": "ncol must be at most max(nrow, ncol of x)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qr\",\"args\":[[[3,0],[4,5]]]},{\"ncol\":3}]}",
+"observedMessage": "ncol must be at most max(nrow, ncol of x) = 2 (got 3)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qr",
+"file": "functions/linalg/qr.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "tol is negative",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"tol\":-1}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "tol is infinite",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"tol\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rbind",
+"file": "functions/linalg/rbind.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a data frame after the first does not have the same column names as the first frame",
+"message": "names do not match previous names",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"a\":[1,2],\"b\":[3,4]},{\"a\":[5],\"c\":[6]}]}",
+"observedMessage": "names do not match previous names",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rcond",
+"file": "functions/linalg/rcond.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "norm is not one of \"O\", \"I\" or \"1\"",
+"message": "norm must be \"O\", \"I\" or \"1\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"norm\":\"X\"}]}",
+"observedMessage": "norm must be \"O\", \"I\" or \"1\" (got \"X\")",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "uplo is not \"U\" or \"L\"",
+"message": "'uplo' must be \"U\" or \"L\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"triangular\":true,\"uplo\":\"X\"}]}",
+"observedMessage": "'uplo' must be \"U\" or \"L\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options contains a name that rcond does not know",
+"message": "unknown option 'foo' for rcond",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rcond (known: norm, triangular, uplo)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "schur",
+"file": "functions/linalg/schur.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix is not square",
+"message": "must be square",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the matrix has zero dimension (empty array)",
+"message": "the matrix has zero dimension",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "the matrix has zero dimension",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an entry is NaN",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},0],[0,1]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an entry is infinite",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"Infinity\"},0],[0,1]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "seq",
+"file": "functions/linalg/seq.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "from is null",
+"message": "'from' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1]}",
+"observedMessage": "'from' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "to is null",
+"message": "'to' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,null]}",
+"observedMessage": "'to' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "from is omitted and to is infinite",
+"message": "'to' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$undefined\":true},{\"$num\":\"Infinity\"}]}",
+"observedMessage": "'to' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "from is infinite",
+"message": "'from' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"-Infinity\"},1,{\"by\":0.25}]}",
+"observedMessage": "'from' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "to is infinite when by is given",
+"message": "'to' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,{\"$num\":\"Infinity\"},{\"by\":1}]}",
+"observedMessage": "'to' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "by has the wrong sign for the direction from from to to",
+"message": "wrong sign in 'by' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,1,{\"by\":-0.25}]}",
+"observedMessage": "wrong sign in 'by' argument",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "lengthOut is negative",
+"message": "'length.out' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,1,{\"lengthOut\":-1}]}",
+"observedMessage": "'length.out' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "the number of steps implied by by exceeds 2^31",
+"message": "'by' argument is much too small",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,10000000000,{\"by\":1}]}",
+"observedMessage": "'by' argument is much too small",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "solve",
+"file": "functions/linalg/solve.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03",
+"sig-04"
+],
+"conditions": [
+{
+"index": 0,
+"when": "b is null (R's NA)",
+"message": "'b' is null (R's NA)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,1],[1,3]],null]}",
+"observedMessage": "'b' is null (R's NA); leave it out for the inverse",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a is not square",
+"message": "must be square",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "the matrix must be square (got 2 x 3)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "b has a row count different from the order of a",
+"message": "is not compatible with a",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[2,1],[1,3]],[1,2,3]]}",
+"observedMessage": "b (3 x 1) is not compatible with a (2 x 2)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a is exactly singular",
+"message": "the system is exactly singular",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[1,2],[2,4]],[1,1]]}",
+"observedMessage": "the system is exactly singular: U[2, 2] = 0",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "tol is NaN",
+"message": "'tol' must not be NaN",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[2,1],[1,3]],{\"$undefined\":true},{\"tol\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "svd",
+"file": "functions/linalg/svd.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a matrix element is NaN",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[0,1]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a matrix element is infinite",
+"message": "the matrix contains NaN or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[0,1]]]}",
+"observedMessage": "the matrix contains NaN or infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an option name is not recognised",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,0],[0,1]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for svd (known: nu, nv)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "t",
+"file": "functions/linalg/t.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the input is a matrix whose rows have different lengths",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tcrossprod",
+"file": "functions/linalg/tcrossprod.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have a different number of columns",
+"message": "non-conformable arguments",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],[[1,2,3]]]}",
+"observedMessage": "non-conformable arguments (2 and 3 columns)",
+"triggerStatus": "verified"
+}
+]
+}
+]

@@ -1,0 +1,5354 @@
+[
+{
+"overlay": "causal-1.json",
+"function": "balTab",
+"index": 4,
+"when": "a covariate column does not have the length of tr"
+},
+{
+"overlay": "causal-1.json",
+"function": "balTab",
+"index": 7,
+"when": "a numeric covariate contains NaN or an infinite value"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "cor",
+"index": 3,
+"when": "use is all.obs and any input contains NaN"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "cov",
+"index": 3,
+"when": "use is all.obs and any input contains NaN"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "cut",
+"index": 1,
+"when": "fewer than 2 break points remain after NaN values are dropped"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "density",
+"index": 1,
+"when": "fewer than 2 values are given and the bandwidth is automatic"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "density",
+"index": 5,
+"when": "a weight is negative"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "diff",
+"index": 1,
+"when": "options contains a key other than lag or differences"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "findInterval",
+"index": 1,
+"when": "vec contains a NaN element"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "IQR",
+"index": 1,
+"when": "x contains NaN and naRm is false"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "mad",
+"index": 1,
+"when": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "medianChart",
+"index": 2,
+"when": "the subgroup size is 1 (below 2)"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "medianChart",
+"index": 3,
+"when": "the subgroup size is 11 (above 10)"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "mqcc",
+"index": 0,
+"when": "the data is an empty list"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "pivotLonger",
+"index": 2,
+"when": "namesTo contains \".value\" more than once"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "pivotWider",
+"index": 0,
+"when": "a column named in data is missing from the data frame"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "processCapability",
+"index": 2,
+"when": "both specification limits are NaN"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "qcc",
+"index": 7,
+"when": "nsigmas is not positive and neither confidenceLevel nor limits is given"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "qqline",
+"index": 0,
+"when": "y contains no value that is not missing"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "qqline",
+"index": 2,
+"when": "a probability in probs lies outside [0, 1]"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "qqnorm",
+"index": 0,
+"when": "y contains no value that is not missing, for example when every element is NaN"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "quantile",
+"index": 1,
+"when": "a probability is outside [0, 1] by more than 100 machine epsilons"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "quantile",
+"index": 2,
+"when": "x contains NaN and naRm is false"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "scale",
+"index": 1,
+"when": "options.center is an array whose length differs from the number of columns of x"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "scale",
+"index": 2,
+"when": "options.scale is an array whose length differs from the number of columns of x"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "split",
+"index": 0,
+"when": "x is neither an array nor a data frame (a non-object or null value)"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "subset",
+"index": 0,
+"when": "keep is a mask whose length differs from the number of rows in data"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "table",
+"index": 0,
+"when": "useNA is given as null"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "tabulate",
+"index": 0,
+"when": "nbins is null"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "tabulate",
+"index": 1,
+"when": "nbins is NaN"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "tabulate",
+"index": 2,
+"when": "nbins truncated towards 0 is negative"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "xtabs",
+"index": 0,
+"when": "the formula has more than one '~' so it does not split into a left side and a right side"
+},
+{
+"overlay": "descriptive-1.json",
+"function": "xtabs",
+"index": 1,
+"when": "the right-hand side has an empty term, such as two '+' signs in a row"
+},
+{
+"overlay": "distributions-1.json",
+"function": "dmultinom",
+"index": 1,
+"when": "a prob element is negative"
+},
+{
+"overlay": "distributions-1.json",
+"function": "dmultinom",
+"index": 2,
+"when": "a prob element is non-finite"
+},
+{
+"overlay": "distributions-1.json",
+"function": "dmultinom",
+"index": 4,
+"when": "an x element is negative"
+},
+{
+"overlay": "distributions-1.json",
+"function": "dmultinom",
+"index": 5,
+"when": "an x element is not an integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "dmultinom",
+"index": 6,
+"when": "options.size differs from the sum of x"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 0,
+"when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 1,
+"when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 2,
+"when": "n is 0"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 3,
+"when": "n is negative"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 4,
+"when": "an element of Sigma is not finite (infinite)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 5,
+"when": "rows of Sigma have different lengths"
+},
+{
+"overlay": "distributions-1.json",
+"function": "mvrnorm",
+"index": 6,
+"when": "options.tol is NaN or null"
+},
+{
+"overlay": "distributions-1.json",
+"function": "nextRNGSubStream",
+"index": 0,
+"when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pbirthday",
+"index": 0,
+"when": "classes is less than 1"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pbirthday",
+"index": 2,
+"when": "coincident is less than 1"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pbirthday",
+"index": 3,
+"when": "coincident is not an integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pbvnorm",
+"index": 0,
+"when": "rho is greater than 1"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pbvnorm",
+"index": 1,
+"when": "rho is NaN"
+},
+{
+"overlay": "distributions-1.json",
+"function": "pmvt",
+"index": 0,
+"when": "df is negative or NaN (null is converted to NaN)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "psmirnov",
+"index": 1,
+"when": "a sample size is not a positive integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "psmirnov",
+"index": 2,
+"when": "a sample size is zero"
+},
+{
+"overlay": "distributions-1.json",
+"function": "psmirnov",
+"index": 4,
+"when": "z is given but its length is not m + n"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qbirthday",
+"index": 0,
+"when": "prob is below 0, above 1, or NaN"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qbirthday",
+"index": 1,
+"when": "classes is less than 1"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qbirthday",
+"index": 3,
+"when": "coincident is not a positive integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qhyper",
+"index": 1,
+"when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qmvt",
+"index": 0,
+"when": "df is NaN"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qsmirnov",
+"index": 1,
+"when": "a sample size is less than 1"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qsmirnov",
+"index": 2,
+"when": "a sample size is not an integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qsmirnov",
+"index": 4,
+"when": "z is given with a length other than m + n"
+},
+{
+"overlay": "distributions-1.json",
+"function": "qwilcox",
+"index": 2,
+"when": "lowerTail is given as null"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rWishart",
+"index": 0,
+"when": "sigma is an empty matrix, so the dimension p is 0"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rWishart",
+"index": 1,
+"when": "a row of sigma has a length different from p, so sigma is not square"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rWishart",
+"index": 2,
+"when": "n is negative"
+},
+{
+"overlay": "distributions-1.json",
+"function": "r2dtable",
+"index": 0,
+"when": "n is NaN, infinite, not greater than -1, or not less than 2^31"
+},
+{
+"overlay": "distributions-1.json",
+"function": "r2dtable",
+"index": 1,
+"when": "the sum of r differs from the sum of c"
+},
+{
+"overlay": "distributions-1.json",
+"function": "r2dtable",
+"index": 3,
+"when": "n is at least 1 and the grand total is above 2^24 (16777216)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 0,
+"when": "size is negative (truncated value below zero, here size at or below -1 before truncation)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 2,
+"when": "a prob element is negative"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 3,
+"when": "a prob element is non-finite"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 4,
+"when": "prob has no positive value (all weights zero)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 5,
+"when": "n is negative (at or below -1 before truncation)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rmultinom",
+"index": 6,
+"when": "n is non-finite"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rsmirnov",
+"index": 1,
+"when": "a sample size is zero, negative or not an integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rwilcox",
+"index": 0,
+"when": "the sum m + n exceeds 2147483647"
+},
+{
+"overlay": "distributions-1.json",
+"function": "rwilcox",
+"index": 1,
+"when": "the second sample size n exceeds 2^24 (16777216)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 0,
+"when": "n is negative, not finite, or above 4.5e15"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 1,
+"when": "n is NaN"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 2,
+"when": "replace is given as null"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 4,
+"when": "a positive size is requested from an empty population (n = 0)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 6,
+"when": "prob has a length different from n"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sampleInt",
+"index": 7,
+"when": "size exceeds n when sampling without replacement"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sample",
+"index": 1,
+"when": "options.size is negative (at or below -1)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "sample",
+"index": 5,
+"when": "x is empty and a positive sample size is requested"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setRandomSeed",
+"index": 1,
+"when": "the L'Ecuyer-CMRG state does not have 7 integers"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setRandomSeed",
+"index": 2,
+"when": "a state element is not a 32-bit integer"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setRandomSeed",
+"index": 3,
+"when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setSeed",
+"index": 0,
+"when": "seed is NaN (or NA, which is converted to NaN)"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setSeed",
+"index": 1,
+"when": "seed is positive or negative infinity"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setSeed",
+"index": 2,
+"when": "seed is finite but its absolute value exceeds 2147483647"
+},
+{
+"overlay": "distributions-1.json",
+"function": "setWarningHandler",
+"index": 0,
+"when": "handler is neither a function nor null"
+},
+{
+"overlay": "emmeans-1.json",
+"function": "contrast",
+"index": 5,
+"when": "interaction gives a number of methods different from the number of variables"
+},
+{
+"overlay": "emmeans-1.json",
+"function": "emtrends",
+"index": 1,
+"when": "options.var involves more than one variable"
+},
+{
+"overlay": "emmeans-1.json",
+"function": "emtrends",
+"index": 4,
+"when": "options.deltaVar is zero"
+},
+{
+"overlay": "emmeans-1.json",
+"function": "emtrends",
+"index": 5,
+"when": "options.maxDegree is outside the integers 1 to 5"
+},
+{
+"overlay": "format-1.json",
+"function": "format",
+"index": 0,
+"when": "digits is not a whole number from 1 to 22 (here 0)"
+},
+{
+"overlay": "format-1.json",
+"function": "format",
+"index": 1,
+"when": "digits is not a whole number from 1 to 22 (here a fraction)"
+},
+{
+"overlay": "format-1.json",
+"function": "print",
+"index": 0,
+"when": "digits is not a whole number from 1 to 22"
+},
+{
+"overlay": "format-1.json",
+"function": "print",
+"index": 1,
+"when": "digits is NaN"
+},
+{
+"overlay": "format-1.json",
+"function": "toBlocks",
+"index": 0,
+"when": "digits is a non-integer or outside 1 to 22"
+},
+{
+"overlay": "format-1.json",
+"function": "toBlocks",
+"index": 1,
+"when": "digits is NaN"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "Anova",
+"index": 3,
+"when": "the residual sum of squares is 0 or within rounding error of 0"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 0,
+"when": "x has no non-NaN values"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 1,
+"when": "y has no non-NaN values"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 5,
+"when": "a formula variable has a missing value and naAction is \"fail\""
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 2,
+"when": "naAction is \"fail\" and a model variable has a missing value"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 0,
+"when": "neither between nor within is given"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 2,
+"when": "the same factor appears in both between and within"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 6,
+"when": "the response contains a non-finite value"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 7,
+"when": "a within-subjects or between-subjects factor has only one level"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 1,
+"when": "a limit of partialAuc lies outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 4,
+"when": "focus is given as null"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bartlettTest",
+"index": 2,
+"when": "a formula is used with naAction \"fail\" and a formula variable has a missing value"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomCI",
+"index": 3,
+"when": "x is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffCI",
+"index": 3,
+"when": "x1 is not a number (for example a string)"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 4,
+"when": "a count is not an integer or is negative"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 5,
+"when": "a count is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 7,
+"when": "a number of trials is zero"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomRatioCI",
+"index": 3,
+"when": "x1 is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 1,
+"when": "x is a two-element pair whose length is not 2"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 2,
+"when": "x or either count in the pair is negative or non-integer"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 6,
+"when": "p is outside the closed interval [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 8,
+"when": "confLevel is not finite or is outside the open interval (0, 1)"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bootTTOST",
+"index": 4,
+"when": "bootCi is null"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 0,
+"when": "table does not have two rows each of length two"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 1,
+"when": "a count is negative"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 2,
+"when": "a count is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 0,
+"when": "a count is negative or non-finite"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 3,
+"when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 4,
+"when": "B is not a positive integer when simulatePValue is true"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "clogit",
+"index": 4,
+"when": "the covariate rows do not all have the same positive number of finite values"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cochranQTest",
+"index": 0,
+"when": "an entry of y is neither 0, 1, nor NaN"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coefci",
+"index": 0,
+"when": "level is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cohenES",
+"index": 0,
+"when": "size is given as null"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cohenES",
+"index": 3,
+"when": "test is an empty string"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 0,
+"when": "x is an empty array"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 1,
+"when": "a threshold in x is NaN"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 2,
+"when": "bestWeights is not a numeric array of length 2"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 4,
+"when": "the cost bestWeights[0] is not a positive finite number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 6,
+"when": "bestMethod is null"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "covRoc",
+"index": 1,
+"when": "bootN is not an integer from 1 to 2^24 for the bootstrap method"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxZph",
+"index": 5,
+"when": "a terms group is empty"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 3,
+"when": "x contains a missing value (NaN)"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cuminc",
+"index": 0,
+"when": "a follow-up time is negative"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cvmTest",
+"index": 1,
+"when": "a NaN value is present so that only 7 values remain after it is dropped"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 1,
+"when": "a count is not a number"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 2,
+"when": "a count is negative or not an integer"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 3,
+"when": "a row or column total of the table is zero"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "discomb",
+"index": 0,
+"when": "no direct comparisons are supplied, so TE is empty"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestb",
+"index": 1,
+"when": "error is relative and Py is zero"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestb",
+"index": 4,
+"when": "se + sp is not greater than 1"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestc",
+"index": 4,
+"when": "error is relative and xbar is zero"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 0,
+"when": "a correlation is greater than 1 or less than -1"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 1,
+"when": "a required argument of the measure is missing"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 3,
+"when": "a group size is not greater than 1, or a standard deviation is negative"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 4,
+"when": "a person-time is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 5,
+"when": "the required single-group argument xi is missing for PLO"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esH",
+"index": 0,
+"when": "p1 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esH",
+"index": 1,
+"when": "p2 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW1",
+"index": 1,
+"when": "any element of p0 or p1 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW2",
+"index": 1,
+"when": "a row of the matrix has a different length from the first row"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW2",
+"index": 2,
+"when": "a cell lies outside the interval [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "extractAIC",
+"index": 0,
+"when": "k is not a number (including NaN)"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "extractAIC",
+"index": 2,
+"when": "scale is not a number (including NaN)"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "extractAIC",
+"index": 3,
+"when": "scale is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 3,
+"when": "the requested number of factors leaves negative degrees of freedom"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 6,
+"when": "a diagonal element of options.covmat is not positive"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "fisherTest",
+"index": 1,
+"when": "a count is negative, non-finite, non-numeric, or too large for the supported integer range"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "flignerTest",
+"index": 2,
+"when": "the formula form is used with naAction \"fail\" and a missing value is present in a formula variable"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "free1way",
+"index": 3,
+"when": "a case weight is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "friedmanTest",
+"index": 1,
+"when": "a formula variable has a missing value and naAction is \"fail\""
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 0,
+"when": "a count is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 4,
+"when": "an entry of a vector x is not a number"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 6,
+"when": "correct is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 2,
+"when": "a probability is outside (0, 1)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 4,
+"when": "an option is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 0,
+"when": "x is not a matrix (an empty array, or elements that are not arrays)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 1,
+"when": "x contains a missing rating while lmer is false"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 6,
+"when": "alpha is outside (0, 1)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 0,
+"when": "the ratings matrix contains a missing value (NaN)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 6,
+"when": "model is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappa2",
+"index": 3,
+"when": "the weight option is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappamFleiss",
+"index": 1,
+"when": "ratings contain a missing value (NaN)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kruskalTest",
+"index": 0,
+"when": "a formula is used with naAction \"fail\" and a variable of the formula has a missing value"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ksTest",
+"index": 0,
+"when": "the supplied CDF returns values outside [0,1] or invalid non-monotone probabilities"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsDunnTest",
+"index": 1,
+"when": "options.pAdjustMethod is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsNemenyiTest",
+"index": 0,
+"when": "options.dist is null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsNemenyiTest",
+"index": 2,
+"when": "options.dist is the empty string"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwManyOneDunnTest",
+"index": 3,
+"when": "pAdjustMethod is given as null"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lblTest",
+"index": 0,
+"when": "the total of the table is at most 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lblTest",
+"index": 1,
+"when": "the column scores do not vary over the observations (all counts lie in one column, so the variance of the statistic is 0)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 3,
+"when": "the weights array has a different length from the response"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 4,
+"when": "a weight is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 5,
+"when": "naAction is \"fail\" and a model variable has a missing value"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 0,
+"when": "y is missing"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 1,
+"when": "a value of x is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 2,
+"when": "an equivalence bound is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 4,
+"when": "null is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 5,
+"when": "alpha is outside (0, 0.5)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 0,
+"when": "the strata list is empty"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 3,
+"when": "an entry is negative or not finite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 6,
+"when": "the confidence level is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 7,
+"when": "the exact test is requested with a non-integer count"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "manyOneUTest",
+"index": 4,
+"when": "pAdjustMethod is null, which is not permitted"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 1,
+"when": "a row of y has a different length from the first row"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarSampleSize",
+"index": 2,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 1,
+"when": "a count in x is negative or not finite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 2,
+"when": "a count in x is NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 5,
+"when": "Passing-Bablok (default method) with a negative value"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 6,
+"when": "Deming regression whose x-y covariance is 0"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabias",
+"index": 2,
+"when": "a counts vector has a different length from the number of studies in m"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabin",
+"index": 2,
+"when": "A group total is zero"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacont",
+"index": 0,
+"when": "an sd1 or sd2 value is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacont",
+"index": 1,
+"when": "a mean m1 or m2 is not finite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 0,
+"when": "a correlation lies outside [-1, 1]"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 2,
+"when": "a sample size is NaN with sm = \"ZCOR\""
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 5,
+"when": "a correlation is NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 1,
+"when": "TE is empty"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 2,
+"when": "a TE value is not finite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 3,
+"when": "a seTE value is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 4,
+"when": "every seTE is 0, so no study has a usable standard error"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metainc",
+"index": 0,
+"when": "an event count in e1 or e2 is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metainc",
+"index": 1,
+"when": "an event count in e1 or e2 is infinite or NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 0,
+"when": "a standard deviation is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 2,
+"when": "a standard deviation is NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 3,
+"when": "a mean is missing (NaN, null) or infinite (1.46.0; meta leaves the study out, D1425)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metapropGlmm",
+"index": 1,
+"when": "a level option is not a number strictly between 0 and 1 (shown here for levelMa)"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metarate",
+"index": 0,
+"when": "an event count is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metarate",
+"index": 2,
+"when": "an event count is NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metareg",
+"index": 0,
+"when": "the number of rows in `mods` differs from the number of studies in `m`"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "moodTest",
+"index": 3,
+"when": "one sample is empty after NaN removal"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "moodTest",
+"index": 4,
+"when": "formula form with naAction \"fail\" and a missing value in a formula variable"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 0,
+"when": "digits is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 1,
+"when": "digits is NaN"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 2,
+"when": "digits is not a whole number"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 0,
+"when": "a standard error is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 1,
+"when": "a treatment effect is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 6,
+"when": "tau2 is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 7,
+"when": "a confidence level is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netposet",
+"index": 0,
+"when": "a non-missing element of P is smaller than 0 or larger than 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 0,
+"when": "power is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 1,
+"when": "power is not a number"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 2,
+"when": "theta is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 3,
+"when": "p is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 4,
+"when": "rho2 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 5,
+"when": "options.alpha is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 1,
+"when": "an entry of the table is negative"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 2,
+"when": "an entry of the table is not an integer"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 3,
+"when": "all entries of the table are zero"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 5,
+"when": "the method is given as null"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 1,
+"when": "x is null and no covmat is supplied"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 5,
+"when": "covmat contains a non-finite value"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 6,
+"when": "a diagonal element of covmat is not positive"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 4,
+"when": "a formula variable has a missing value and naAction is \"fail\""
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pAdjust",
+"index": 2,
+"when": "n is smaller than the number of non-NaN p-values"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pageTest",
+"index": 0,
+"when": "the observation, treatment and block vectors differ in length"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pageTest",
+"index": 2,
+"when": "a treatment or block label is NaN"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pageTest",
+"index": 5,
+"when": "the matrix contains a missing (NaN) value"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pairwiseTTest",
+"index": 2,
+"when": "the alternative option is null"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pairwiseTTest",
+"index": 5,
+"when": "the pooled within-group sum of squares is zero"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "partialR",
+"index": 0,
+"when": "x contains a missing value (NaN)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pearsonTest",
+"index": 0,
+"when": "nClasses is not an integer, or the degrees of freedom nClasses - 1 - (adjust ? 2 : 0) are not positive"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pgrubbs",
+"index": 0,
+"when": "type is 11, which is not supported"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pgrubbs",
+"index": 2,
+"when": "type is NaN, so the type check fails"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2simon",
+"index": 1,
+"when": "nmax is 0, which is below the allowed minimum of 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 4,
+"when": "nsoln is not a positive integer"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 5,
+"when": "nmax is not an integer from 1 to 2^20"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 6,
+"when": "no design has n at most nmax"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 1,
+"when": "a count in x is not a nonnegative integer"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 2,
+"when": "T has a different length from x"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 3,
+"when": "a time base in T is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 4,
+"when": "r is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 1,
+"when": "a count in the table is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 1,
+"when": "groups is given as less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 2,
+"when": "n is given as less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 3,
+"when": "power is given outside the range 0 to 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 4,
+"when": "withinVar is given as 0 (not positive)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 5,
+"when": "betweenVar is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 6,
+"when": "betweenVar is 0 and groups is the unknown to be solved for"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerCT",
+"index": 3,
+"when": "nE is not a number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerCT",
+"index": 4,
+"when": "nE is NaN"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerEpi",
+"index": 6,
+"when": "n is not a number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 1,
+"when": "n is NaN"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 2,
+"when": "sigLevel is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 4,
+"when": "n is null and power is missing (or delta is missing)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 5,
+"when": "power is not strictly between sigLevel and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 6,
+"when": "the target power cannot be reached (for example, a zero shift)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPaired2x2",
+"index": 1,
+"when": "pb is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPaired2x2",
+"index": 2,
+"when": "pb + pc is greater than 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPaired2x2",
+"index": 5,
+"when": "sigLevel is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPaired2x2",
+"index": 6,
+"when": "nullOddsRatio is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 2,
+"when": "p2 is 0 and p1 is the unknown"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 4,
+"when": "n is given but not positive"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 5,
+"when": "tol is not a positive finite number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerStratify",
+"index": 0,
+"when": "n is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerStratify",
+"index": 1,
+"when": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 2,
+"when": "sd is not a positive finite number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 3,
+"when": "n is less than 2 when given"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 4,
+"when": "n is to be solved for but delta is 0"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 5,
+"when": "tol is not a positive finite number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 4,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 2,
+"when": "an element of x is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 3,
+"when": "an element of x is greater than the corresponding element of n"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 4,
+"when": "an element of p is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 5,
+"when": "the confidence level is not a single number strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 0,
+"when": "the score vector has a different length from x and n"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 1,
+"when": "an element of n is zero"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 5,
+"when": "a non-missing score is infinite"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 7,
+"when": "every score is NaN, so no group remains for the regression"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrAnovaTest",
+"index": 1,
+"when": "effect size f is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrAnovaTest",
+"index": 2,
+"when": "number of groups k is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrAnovaTest",
+"index": 3,
+"when": "number of observations per group n is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 1,
+"when": "df is missing"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 2,
+"when": "df is zero, negative, NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 3,
+"when": "w is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 4,
+"when": "N is less than 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrF2Test",
+"index": 1,
+"when": "f2 is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrF2Test",
+"index": 2,
+"when": "numerator degrees of freedom u is less than 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrF2Test",
+"index": 3,
+"when": "denominator degrees of freedom v is less than 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrRTest",
+"index": 2,
+"when": "correlation r has absolute value greater than 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrTTest",
+"index": 1,
+"when": "number of observations is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrTTest",
+"index": 4,
+"when": "type is given as null"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrT2nTest",
+"index": 1,
+"when": "n1 is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrT2nTest",
+"index": 2,
+"when": "n2 is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwr2p2nTest",
+"index": 1,
+"when": "the first group size is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwr2p2nTest",
+"index": 2,
+"when": "the second group size is less than 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "qgrubbs",
+"index": 0,
+"when": "type is 11, which is not supported"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "quadeTest",
+"index": 1,
+"when": "naAction is \"fail\" and a formula variable has a missing value"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ranktest",
+"index": 0,
+"when": "the number of estimates differs from the number of variances"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "regtest",
+"index": 1,
+"when": "a study effect estimate is NA, NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rfree1way",
+"index": 0,
+"when": "n is not a positive integer"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rfree1way",
+"index": 1,
+"when": "a group size ratio (allocRatio) is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMh",
+"index": 1,
+"when": "the number of studies k is zero, for example when all input arrays are empty"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 1,
+"when": "level is not between 0 and 100 (exclusive)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 4,
+"when": "a sampling variance is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaPeto",
+"index": 0,
+"when": "no tables remain (k is zero), for example when all input arrays are empty"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaPeto",
+"index": 1,
+"when": "one of the two outcomes never occurred in any table, so the summed variance is zero"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 1,
+"when": "an effect estimate is NA, NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 2,
+"when": "a sampling variance is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 3,
+"when": "a sampling variance is zero and the estimator is not EE or FE (REML is the default)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 5,
+"when": "the weights vector length differs from the number of estimates"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 7,
+"when": "level is not strictly between 0 and 100"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 1,
+"when": "tau is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 4,
+"when": "a follow-up time is negative"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 7,
+"when": "confLevel is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 5,
+"when": "confLevel is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 3,
+"when": "a response or predictor value is missing and naRm is false"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 0,
+"when": "the confidence level is 1 (not strictly between 0 and 1)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 1,
+"when": "the confidence level is NaN"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 3,
+"when": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows)"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffeTest",
+"index": 0,
+"when": "a value in `x` is positive or negative infinity"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "seSpPPVNPV",
+"index": 0,
+"when": "cutpoint is NaN or not a number"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 0,
+"when": "p is outside [0, 1), for example p = 1"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 1,
+"when": "D is not positive"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 3,
+"when": "k is not an integer of at least 2"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 5,
+"when": "n is given but is not a positive integer below 2^24"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shapiroTest",
+"index": 0,
+"when": "The number of non-NaN observations is less than 3 or greater than 5000"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shirleyWilliamsTest",
+"index": 0,
+"when": "nperm is not an integer in the range 1 to 2^24"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "smoothRoc",
+"index": 0,
+"when": "The binormal method is used and fewer than two curve points lie strictly inside the unit square"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "smoothRoc",
+"index": 2,
+"when": "n is not an integer"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "smoothRoc",
+"index": 3,
+"when": "bw is a number that is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 0,
+"when": "power is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 1,
+"when": "k is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 2,
+"when": "pE is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 3,
+"when": "pC is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 4,
+"when": "RR is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 5,
+"when": "options.alpha is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeCT",
+"index": 6,
+"when": "power is not a number"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpiInt",
+"index": 0,
+"when": "power is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpiInt",
+"index": 1,
+"when": "power is NaN"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpiInt",
+"index": 2,
+"when": "theta is not positive"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpi",
+"index": 0,
+"when": "power is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpi",
+"index": 1,
+"when": "theta is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpi",
+"index": 2,
+"when": "p is not a number"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpi",
+"index": 3,
+"when": "alpha is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeEpi",
+"index": 4,
+"when": "power is outside [0, 1] in the pilot-data form"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizePaired2x2",
+"index": 0,
+"when": "the target power is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizePaired2x2",
+"index": 1,
+"when": "nmax is not a positive integer"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizePaired2x2",
+"index": 2,
+"when": "the target power is not reached with at most nmax pairs"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "ssizeStratify",
+"index": 0,
+"when": "power is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "stuartMaxwellTest",
+"index": 0,
+"when": "fewer than 2 categories remain after the categories with no off-diagonal counts are removed"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survSplit",
+"index": 2,
+"when": "a cut point is not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survSplit",
+"index": 5,
+"when": "for Surv(time, status) data, an observed time is not greater than zero"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survfitCoxph",
+"index": 1,
+"when": "confInt is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survfitCoxph",
+"index": 2,
+"when": "times contains a missing value"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survfit",
+"index": 3,
+"when": "confInt is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survfit",
+"index": 4,
+"when": "a case weight is negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survivalROC",
+"index": 2,
+"when": "span is negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survivalROC",
+"index": 3,
+"when": "lambda is zero and span is not given"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survivalROC",
+"index": 7,
+"when": "no subjects remain after removing NA"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survreg",
+"index": 0,
+"when": "the event vector length differs from the time vector length"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survreg",
+"index": 5,
+"when": "a case weight is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "survreg",
+"index": 7,
+"when": "a fixed scale is given together with more than one stratum"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "svyglm",
+"index": 0,
+"when": "the family is negative.binomial"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "svyglm",
+"index": 3,
+"when": "the weights vector length differs from the length of y"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "svyglm",
+"index": 4,
+"when": "a weight is 0"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tTOST",
+"index": 0,
+"when": "alpha is outside the open interval (0, 0.5)"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tTOST",
+"index": 3,
+"when": "a sample has fewer than 2 observations"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tamhaneT2Test",
+"index": 1,
+"when": "options.welch is given as null"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "timeROCCompare",
+"index": 1,
+"when": "the adjusted option is given as null"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tmerge",
+"index": 2,
+"when": "delay is negative or not a number"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tmerge",
+"index": 3,
+"when": "the first call's data1 has more than one row for a subject"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tost",
+"index": 0,
+"when": "epsilon is zero, negative, or not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tost",
+"index": 1,
+"when": "confLevel is 0.5 or less"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tost",
+"index": 2,
+"when": "confLevel is 1 or greater"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "tost",
+"index": 3,
+"when": "alpha is 0.5 or greater (or not in (0, 0.5))"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "trimfill",
+"index": 0,
+"when": "fewer than three studies with weight are in the meta-analysis"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "TukeyHSD",
+"index": 0,
+"when": "confLevel is outside [0, 1] or not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "TukeyHSD",
+"index": 3,
+"when": "fewer than two groups are supplied"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquality",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquality",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquality",
+"index": 2,
+"when": "sigma is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquality",
+"index": 3,
+"when": "k is not positive and finite (here NaN)"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquality",
+"index": 4,
+"when": "margin is not a finite number (here Infinity)"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 2,
+"when": "sigma is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 3,
+"when": "k is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 4,
+"when": "delta is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanEquivalence",
+"index": 5,
+"when": "margin is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 2,
+"when": "sigma is not positive or is infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 3,
+"when": "k is not positive or is infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 4,
+"when": "delta is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleMeanNis",
+"index": 5,
+"when": "margin is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquality",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquality",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquality",
+"index": 2,
+"when": "p1 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquality",
+"index": 3,
+"when": "p2 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquality",
+"index": 4,
+"when": "k is zero, negative, or not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 2,
+"when": "p1 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 3,
+"when": "p2 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 4,
+"when": "k is not positive"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 5,
+"when": "delta is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionEquivalence",
+"index": 6,
+"when": "margin is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 2,
+"when": "p1 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 3,
+"when": "p2 is outside [0, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 4,
+"when": "k is not positive and finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 5,
+"when": "delta is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleProportionNis",
+"index": 6,
+"when": "margin is NaN or infinite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 2,
+"when": "lam1 is zero, negative, or not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 3,
+"when": "taccrual is greater than ttotal"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 4,
+"when": "k is zero, negative, or not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquality",
+"index": 5,
+"when": "gamma is infinite or NaN"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 2,
+"when": "taccrual exceeds ttotal"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 3,
+"when": "lam1 is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 4,
+"when": "k is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalEquivalence",
+"index": 5,
+"when": "margin is NaN"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalNis",
+"index": 0,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalNis",
+"index": 1,
+"when": "beta is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalNis",
+"index": 2,
+"when": "lam1 is not positive"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalNis",
+"index": 3,
+"when": "taccrual exceeds ttotal"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "twoSampleSurvivalNis",
+"index": 4,
+"when": "gamma is NaN"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "varRoc",
+"index": 0,
+"when": "the curve has fewer than 2 controls or fewer than 2 cases"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "varTest",
+"index": 0,
+"when": "ratio is not a finite positive number"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "varTest",
+"index": 3,
+"when": "confLevel is not a finite number strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "varTest",
+"index": 4,
+"when": "x has fewer than two non-NaN observations"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "varTest",
+"index": 6,
+"when": "formula with naAction 'fail' and a missing value in a formula variable"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "vcalc",
+"index": 2,
+"when": "a correlation rho is outside [-1, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "vcovCL",
+"index": 1,
+"when": "cluster has a different number of labels than the observations used by the fit"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "vcovHC",
+"index": 3,
+"when": "omega has a length different from the number of observations"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "vcovHC",
+"index": 4,
+"when": "omega contains a non-finite value"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wilcoxTOST",
+"index": 1,
+"when": "mu is not finite"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "williamsTest",
+"index": 0,
+"when": "a response value is positive or negative infinity"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "williamsTest",
+"index": 3,
+"when": "there are more than 10 dose levels (11 doses after the control)"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 0,
+"when": "not exactly one of n, r, power and alpha is left out or null"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 1,
+"when": "p is negative or not an integer"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 2,
+"when": "rho0 is not strictly between -1 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 3,
+"when": "alpha is given but not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 4,
+"when": "power is given but not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpCorrelation",
+"index": 6,
+"when": "r is outside [-1, 1]"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpRmanova",
+"index": 1,
+"when": "the number of measurements nm is less than 2"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpRmanova",
+"index": 2,
+"when": "the between-effect test (type 0) is requested with only one group"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpRmanova",
+"index": 4,
+"when": "alpha is not strictly between 0 and 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpRmanova",
+"index": 5,
+"when": "the given sample size n does not exceed the number of groups ng"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "wpRmanova",
+"index": 6,
+"when": "the sample size is to be solved for but f is 0, so the power is alpha at every n"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "zTest",
+"index": 2,
+"when": "a known standard deviation is zero or negative"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "zTest",
+"index": 5,
+"when": "confLevel lies outside the interval from 0 to 1"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "zTest",
+"index": 6,
+"when": "x has fewer than 3 non-missing values"
+},
+{
+"overlay": "hypothesis-tests-4.json",
+"function": "zTest",
+"index": 7,
+"when": "y has fewer than 3 non-missing values"
+},
+{
+"overlay": "io-1.json",
+"function": "readXlsx",
+"index": 0,
+"when": "skip is negative, fractional, or Infinity"
+},
+{
+"overlay": "io-1.json",
+"function": "readXlsx",
+"index": 1,
+"when": "nMax is negative or fractional"
+},
+{
+"overlay": "io-1.json",
+"function": "readXlsx",
+"index": 2,
+"when": "guessMax is negative or fractional"
+},
+{
+"overlay": "io-1.json",
+"function": "readXlsx",
+"index": 7,
+"when": "the cells to read exceed 2^27 cells and no smaller range is given"
+},
+{
+"overlay": "linalg-1.json",
+"function": "backsolve",
+"index": 0,
+"when": "a diagonal element of the used triangle is exactly zero"
+},
+{
+"overlay": "linalg-1.json",
+"function": "chol",
+"index": 1,
+"when": "x has zero dimension"
+},
+{
+"overlay": "linalg-1.json",
+"function": "chol2inv",
+"index": 0,
+"when": "size is zero, negative, or not an integer"
+},
+{
+"overlay": "linalg-1.json",
+"function": "diag",
+"index": 1,
+"when": "options.nrow is negative"
+},
+{
+"overlay": "linalg-1.json",
+"function": "diag",
+"index": 2,
+"when": "x is an empty vector and options.nrow is positive"
+},
+{
+"overlay": "linalg-1.json",
+"function": "diag",
+"index": 3,
+"when": "x is a matrix whose rows have different lengths"
+},
+{
+"overlay": "linalg-1.json",
+"function": "eigen",
+"index": 1,
+"when": "x has zero dimension (an empty matrix)"
+},
+{
+"overlay": "linalg-1.json",
+"function": "eigen",
+"index": 2,
+"when": "x contains a NaN entry"
+},
+{
+"overlay": "linalg-1.json",
+"function": "expm",
+"index": 1,
+"when": "order is used by the method but is not a positive integer up to 2147483647"
+},
+{
+"overlay": "linalg-1.json",
+"function": "expm",
+"index": 3,
+"when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix"
+},
+{
+"overlay": "linalg-1.json",
+"function": "expm",
+"index": 4,
+"when": "x contains a NaN or infinite element"
+},
+{
+"overlay": "linalg-1.json",
+"function": "forwardsolve",
+"index": 1,
+"when": "a diagonal element of the used triangle is exactly zero"
+},
+{
+"overlay": "linalg-1.json",
+"function": "lu",
+"index": 0,
+"when": "a row of the matrix has a different length from the first row"
+},
+{
+"overlay": "linalg-1.json",
+"function": "lu",
+"index": 1,
+"when": "an element of the matrix is NaN or infinite"
+},
+{
+"overlay": "linalg-1.json",
+"function": "matMul",
+"index": 1,
+"when": "the two vectors have different lengths, so no product is defined"
+},
+{
+"overlay": "linalg-1.json",
+"function": "matMul",
+"index": 2,
+"when": "a matrix operand has rows of different lengths"
+},
+{
+"overlay": "linalg-1.json",
+"function": "matrix",
+"index": 0,
+"when": "nrow is 0, data is non-empty, and ncol is left out"
+},
+{
+"overlay": "linalg-1.json",
+"function": "matrix",
+"index": 1,
+"when": "ncol is 0, data is non-empty, and nrow is left out"
+},
+{
+"overlay": "linalg-1.json",
+"function": "norm",
+"index": 0,
+"when": "type is a string whose length is not exactly one character"
+},
+{
+"overlay": "linalg-1.json",
+"function": "prcomp",
+"index": 4,
+"when": "x contains a NaN or infinite value"
+},
+{
+"overlay": "linalg-1.json",
+"function": "qrSolve",
+"index": 2,
+"when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|"
+},
+{
+"overlay": "linalg-1.json",
+"function": "qrX",
+"index": 0,
+"when": "ncol is not an integer or is negative"
+},
+{
+"overlay": "linalg-1.json",
+"function": "qr",
+"index": 0,
+"when": "the default method (lapack not true) is given a matrix containing NaN or infinite values"
+},
+{
+"overlay": "linalg-1.json",
+"function": "qr",
+"index": 1,
+"when": "tol is negative"
+},
+{
+"overlay": "linalg-1.json",
+"function": "schur",
+"index": 1,
+"when": "the matrix has zero dimension (empty array)"
+},
+{
+"overlay": "linalg-1.json",
+"function": "schur",
+"index": 2,
+"when": "an entry is NaN"
+},
+{
+"overlay": "linalg-1.json",
+"function": "seq",
+"index": 6,
+"when": "lengthOut is negative"
+},
+{
+"overlay": "linalg-1.json",
+"function": "seq",
+"index": 7,
+"when": "the number of steps implied by by exceeds 2^31"
+},
+{
+"overlay": "linalg-1.json",
+"function": "solve",
+"index": 2,
+"when": "b has a row count different from the order of a"
+},
+{
+"overlay": "linalg-1.json",
+"function": "svd",
+"index": 0,
+"when": "a matrix element is NaN"
+},
+{
+"overlay": "linalg-1.json",
+"function": "t",
+"index": 0,
+"when": "the input is a matrix whose rows have different lengths"
+},
+{
+"overlay": "mixed-1.json",
+"function": "clmmAnova",
+"index": 0,
+"when": "fewer than two fits are passed"
+},
+{
+"overlay": "mixed-1.json",
+"function": "clmm",
+"index": 3,
+"when": "a case weight is negative"
+},
+{
+"overlay": "mixed-1.json",
+"function": "confintGlmer",
+"index": 0,
+"when": "level is not a number"
+},
+{
+"overlay": "mixed-1.json",
+"function": "confintLmer",
+"index": 0,
+"when": "level is not a number"
+},
+{
+"overlay": "mixed-1.json",
+"function": "coxme",
+"index": 4,
+"when": "a case weight is zero, negative, or not finite"
+},
+{
+"overlay": "mixed-1.json",
+"function": "coxme",
+"index": 6,
+"when": "sparse is neither false nor a pair of non-negative numbers"
+},
+{
+"overlay": "mixed-1.json",
+"function": "coxme",
+"index": 7,
+"when": "control.iterMax is negative"
+},
+{
+"overlay": "mixed-1.json",
+"function": "glmerPredict",
+"index": 0,
+"when": "options is given but is not a plain object (null or an array)"
+},
+{
+"overlay": "mixed-1.json",
+"function": "glmerSummary",
+"index": 1,
+"when": "options is given as null"
+},
+{
+"overlay": "mixed-1.json",
+"function": "glmer",
+"index": 3,
+"when": "poisson response with a non-integer count and nAGQ <= 1"
+},
+{
+"overlay": "models-1.json",
+"function": "betaregConfint",
+"index": 0,
+"when": "the confidence level is not strictly between 0 and 1 (here equal to 1)"
+},
+{
+"overlay": "models-1.json",
+"function": "betaregConfint",
+"index": 1,
+"when": "the confidence level is not strictly between 0 and 1 (here equal to 0)"
+},
+{
+"overlay": "models-1.json",
+"function": "betareg",
+"index": 0,
+"when": "a response value lies outside the closed interval [0, 1]"
+},
+{
+"overlay": "models-1.json",
+"function": "betareg",
+"index": 3,
+"when": "maxit is not a finite number"
+},
+{
+"overlay": "models-1.json",
+"function": "betareg",
+"index": 6,
+"when": "the response is constant, so the precision has no finite estimate"
+},
+{
+"overlay": "models-1.json",
+"function": "btm",
+"index": 2,
+"when": "a player in the contests is missing from the given levels"
+},
+{
+"overlay": "models-1.json",
+"function": "clmAnova",
+"index": 0,
+"when": "more than one options object is given"
+},
+{
+"overlay": "models-1.json",
+"function": "clmConfint",
+"index": 1,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "clmPredict",
+"index": 1,
+"when": "level is 1"
+},
+{
+"overlay": "models-1.json",
+"function": "clmPredict",
+"index": 2,
+"when": "level is 0"
+},
+{
+"overlay": "models-1.json",
+"function": "clm",
+"index": 2,
+"when": "maxIter is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "clm",
+"index": 5,
+"when": "a case weight is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "clm",
+"index": 7,
+"when": "a variable has a missing value and naAction is \"fail\""
+},
+{
+"overlay": "models-1.json",
+"function": "countsToBinomial",
+"index": 0,
+"when": "the table has a row count different from the number of levels"
+},
+{
+"overlay": "models-1.json",
+"function": "countsToBinomial",
+"index": 1,
+"when": "a row of the table has a length different from the number of levels"
+},
+{
+"overlay": "models-1.json",
+"function": "cvGlmnet",
+"index": 3,
+"when": "foldid length differs from the length of a multinomial response"
+},
+{
+"overlay": "models-1.json",
+"function": "cvGlmnet",
+"index": 4,
+"when": "foldid defines fewer than three folds"
+},
+{
+"overlay": "models-1.json",
+"function": "geePredict",
+"index": 1,
+"when": "newoffset length differs from the number of retained rows"
+},
+{
+"overlay": "models-1.json",
+"function": "geeglm",
+"index": 1,
+"when": "the family is negative.binomial"
+},
+{
+"overlay": "models-1.json",
+"function": "geeglm",
+"index": 2,
+"when": "epsilon is not a positive finite number"
+},
+{
+"overlay": "models-1.json",
+"function": "getInitial",
+"index": 1,
+"when": "the response y is constant over more than one row"
+},
+{
+"overlay": "models-1.json",
+"function": "glmNbAnova",
+"index": 0,
+"when": "fewer than two fits are given"
+},
+{
+"overlay": "models-1.json",
+"function": "glmNb",
+"index": 0,
+"when": "maxit is zero or negative"
+},
+{
+"overlay": "models-1.json",
+"function": "glmNb",
+"index": 1,
+"when": "initTheta is zero, negative or infinite"
+},
+{
+"overlay": "models-1.json",
+"function": "glmNb",
+"index": 2,
+"when": "all responses are zero"
+},
+{
+"overlay": "models-1.json",
+"function": "glmNb",
+"index": 3,
+"when": "a response is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnetCoef",
+"index": 0,
+"when": "s contains a zero or negative value"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnetCoef",
+"index": 1,
+"when": "s contains NaN"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnetCoef",
+"index": 2,
+"when": "s contains positive infinity"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnetPredict",
+"index": 1,
+"when": "a penalty value s is zero"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnetPredict",
+"index": 3,
+"when": "the offset length differs from the number of rows of newx"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnet",
+"index": 0,
+"when": "alpha lies outside the closed interval from 0 to 1"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnet",
+"index": 2,
+"when": "a predictor or numeric response value is not finite"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnet",
+"index": 3,
+"when": "a binomial response value lies outside [0, 1]"
+},
+{
+"overlay": "models-1.json",
+"function": "glmnet",
+"index": 6,
+"when": "a poisson response is all zero, so the intercept has no finite estimate"
+},
+{
+"overlay": "models-1.json",
+"function": "line",
+"index": 0,
+"when": "fewer than two usable pairs remain"
+},
+{
+"overlay": "models-1.json",
+"function": "line",
+"index": 2,
+"when": "iter is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "loglin",
+"index": 0,
+"when": "a count in the table is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "loglin",
+"index": 1,
+"when": "the starting table has a different length from the table counts"
+},
+{
+"overlay": "models-1.json",
+"function": "loglin",
+"index": 2,
+"when": "eps is zero or negative"
+},
+{
+"overlay": "models-1.json",
+"function": "loglin",
+"index": 3,
+"when": "iter is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "loglm",
+"index": 0,
+"when": "a starting table is given whose length differs from the number of table cells"
+},
+{
+"overlay": "models-1.json",
+"function": "multinomAnova",
+"index": 0,
+"when": "fewer than two fits are given"
+},
+{
+"overlay": "models-1.json",
+"function": "multinomConfint",
+"index": 0,
+"when": "options.level is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "multinom",
+"index": 0,
+"when": "decay is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "multinom",
+"index": 1,
+"when": "maxit is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "multinom",
+"index": 5,
+"when": "the response has fewer than two classes"
+},
+{
+"overlay": "models-1.json",
+"function": "negativeBinomial",
+"index": 0,
+"when": "theta is not positive"
+},
+{
+"overlay": "models-1.json",
+"function": "negativeBinomial",
+"index": 1,
+"when": "theta is NaN"
+},
+{
+"overlay": "models-1.json",
+"function": "nlsAnova",
+"index": 1,
+"when": "fits have different responses, rows or weights"
+},
+{
+"overlay": "models-1.json",
+"function": "nlsConfint",
+"index": 0,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "nls",
+"index": 1,
+"when": "the formula contains more than one '~'"
+},
+{
+"overlay": "models-1.json",
+"function": "nls",
+"index": 6,
+"when": "control.maxiter is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "polrConfint",
+"index": 1,
+"when": "level is 1, which is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "polrPredict",
+"index": 2,
+"when": "a variable used in the formula is missing from newdata"
+},
+{
+"overlay": "models-1.json",
+"function": "polrPredict",
+"index": 3,
+"when": "rowNames length differs from the number of rows in newdata"
+},
+{
+"overlay": "models-1.json",
+"function": "polr",
+"index": 0,
+"when": "options.maxit is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "polr",
+"index": 4,
+"when": "the response factor has fewer than three levels"
+},
+{
+"overlay": "models-1.json",
+"function": "psiBisquare",
+"index": 0,
+"when": "the tuning constant c is zero or negative"
+},
+{
+"overlay": "models-1.json",
+"function": "psiHampel",
+"index": 1,
+"when": "a corner is not finite (for example c is Infinity)"
+},
+{
+"overlay": "models-1.json",
+"function": "psiHuber",
+"index": 0,
+"when": "the tuning constant k is zero"
+},
+{
+"overlay": "models-1.json",
+"function": "psiHuber",
+"index": 1,
+"when": "the tuning constant k is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "qvcalc",
+"index": 0,
+"when": "the object has fewer than 3 levels"
+},
+{
+"overlay": "models-1.json",
+"function": "rlm",
+"index": 1,
+"when": "maxit is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "rqAnova",
+"index": 0,
+"when": "the two fits do not both have exactly one tau, or their taus differ"
+},
+{
+"overlay": "models-1.json",
+"function": "rqPredictInterval",
+"index": 0,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "rqPredictInterval",
+"index": 2,
+"when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval"
+},
+{
+"overlay": "models-1.json",
+"function": "rqSummary",
+"index": 3,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "rq",
+"index": 0,
+"when": "tau contains a value that is not strictly between 0 and 1"
+},
+{
+"overlay": "models-1.json",
+"function": "rq",
+"index": 2,
+"when": "maxit is not a positive integer"
+},
+{
+"overlay": "models-1.json",
+"function": "rq",
+"index": 3,
+"when": "eps is not positive and finite"
+},
+{
+"overlay": "models-1.json",
+"function": "seContrast",
+"index": 0,
+"when": "contrast is an empty list"
+},
+{
+"overlay": "models-1.json",
+"function": "seContrast",
+"index": 1,
+"when": "options.coef has a different number of values from the number of groups"
+},
+{
+"overlay": "models-1.json",
+"function": "thetaMd",
+"index": 0,
+"when": "the lengths of y and mu differ"
+},
+{
+"overlay": "models-1.json",
+"function": "thetaMd",
+"index": 1,
+"when": "a prior weight is negative"
+},
+{
+"overlay": "models-1.json",
+"function": "thetaMl",
+"index": 1,
+"when": "all counts in y are zero"
+},
+{
+"overlay": "models-1.json",
+"function": "thetaMl",
+"index": 3,
+"when": "a mean in mu is not positive"
+},
+{
+"overlay": "models-1.json",
+"function": "thetaMl",
+"index": 4,
+"when": "a prior weight is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "asDist",
+"index": 0,
+"when": "the matrix is not square (a row length differs from the number of rows)"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "asDist",
+"index": 1,
+"when": "the matrix is empty"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "asDist",
+"index": 2,
+"when": "labels is given with a length different from the number of rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "caCoord",
+"index": 1,
+"when": "a dim entry is outside the range of retained dimensions"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cancor",
+"index": 0,
+"when": "x and y have different numbers of rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cancor",
+"index": 1,
+"when": "x has fewer than two rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cancor",
+"index": 2,
+"when": "x contains NaN, NA or infinite values"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cancor",
+"index": 3,
+"when": "tol is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ckmeans",
+"index": 1,
+"when": "x is empty"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ckmeans",
+"index": 2,
+"when": "x contains a non-finite value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ckmeans",
+"index": 5,
+"when": "y has a number of weights different from the number of values and is not a single number"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ckmeans",
+"index": 6,
+"when": "a weight is negative or not finite"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ckmeans",
+"index": 7,
+"when": "k is not a whole number"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "classIntervals",
+"index": 3,
+"when": "x has no finite values"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "classIntervals",
+"index": 4,
+"when": "x has exactly one finite value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "classIntervals",
+"index": 5,
+"when": "n is not a whole number of at least 1"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "classIntervals",
+"index": 6,
+"when": "style is \"fixed\" and fixedBreaks has fewer than two values"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cmdscale",
+"index": 0,
+"when": "k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cmdscale",
+"index": 1,
+"when": "k is a non-integer value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cmdscale",
+"index": 3,
+"when": "the input has fewer than two objects"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "covWt",
+"index": 0,
+"when": "a value of x is NaN or infinite"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "covWt",
+"index": 1,
+"when": "a weight is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "covWt",
+"index": 2,
+"when": "all weights are zero so their sum is not positive"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "covWt",
+"index": 3,
+"when": "the number of weights differs from the number of rows of x"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cov2cor",
+"index": 0,
+"when": "V is not square, so some row length differs from the number of rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "cutree",
+"index": 2,
+"when": "k is 0, below the minimum of 1"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "dist",
+"index": 0,
+"when": "method is minkowski and p is not finite or not positive"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "dist",
+"index": 2,
+"when": "labels is given with a length different from the number of rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "hclust",
+"index": 1,
+"when": "the dist object has fewer than 2 objects"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "hclust",
+"index": 2,
+"when": "the length of d.values does not equal n(n-1)/2"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "hclust",
+"index": 3,
+"when": "a dissimilarity value is NaN or infinite"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "hclust",
+"index": 4,
+"when": "options.members has a length different from n"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "hclust",
+"index": 5,
+"when": "an entry of options.members is zero or negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "isoMDS",
+"index": 0,
+"when": "k is not an integer, is below 1, or is not less than the number of objects n"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "isoMDS",
+"index": 1,
+"when": "p is not finite or is not positive"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "isoMDS",
+"index": 2,
+"when": "maxit is not an integer or is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "isoMDS",
+"index": 3,
+"when": "tol is not finite or is not positive"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "kmeans",
+"index": 0,
+"when": "x contains a NaN or infinite value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "kmeans",
+"index": 2,
+"when": "centersInput is NaN"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "ldaPredict",
+"index": 3,
+"when": "dimen is 0"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "lda",
+"index": 4,
+"when": "a grouping label is NaN"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "manovaSummary",
+"index": 0,
+"when": "options.tol is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "manova",
+"index": 0,
+"when": "tol is negative or not finite"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "manova",
+"index": 2,
+"when": "a response value is infinite (after missing-value handling)"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "naiveBayes",
+"index": 5,
+"when": "laplace is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "naiveBayes",
+"index": 6,
+"when": "laplace is not a finite number"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "princomp",
+"index": 1,
+"when": "covmat has a row whose length differs from the number of rows"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "promax",
+"index": 0,
+"when": "the loadings matrix contains NaN or an infinite value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "promax",
+"index": 1,
+"when": "options.m is not greater than 1"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "sammon",
+"index": 0,
+"when": "k is not an integer, is less than 1, or is not less than the number of objects n"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "sammon",
+"index": 1,
+"when": "niter is not an integer or is negative"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "sammon",
+"index": 2,
+"when": "magic is not finite or lies outside (0, 0.5]"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "sammon",
+"index": 3,
+"when": "tol is not finite or is not positive"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "sammon",
+"index": 5,
+"when": "the initial configuration contains a non-finite value"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "silhouette",
+"index": 2,
+"when": "the number of clusters entries differs from the number of observations in d"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "silhouette",
+"index": 3,
+"when": "a cluster code is missing (NaN)"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "silhouette",
+"index": 4,
+"when": "a cluster code is not an integer"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "varimax",
+"index": 0,
+"when": "a loading is NaN or infinite"
+},
+{
+"overlay": "multivariate-1.json",
+"function": "varimax",
+"index": 1,
+"when": "eps is zero, negative or NaN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "approx",
+"index": 0,
+"when": "method is linear and fewer than two non-NA pairs remain"
+},
+{
+"overlay": "numerics-1.json",
+"function": "approx",
+"index": 1,
+"when": "method is constant and no non-NA points remain"
+},
+{
+"overlay": "numerics-1.json",
+"function": "approx",
+"index": 2,
+"when": "method is constant and f lies outside [0, 1]"
+},
+{
+"overlay": "numerics-1.json",
+"function": "approx",
+"index": 4,
+"when": "n is not greater than zero"
+},
+{
+"overlay": "numerics-1.json",
+"function": "approx",
+"index": 6,
+"when": "rule is a value other than 1 or 2, or the pair has more or fewer than two elements"
+},
+{
+"overlay": "numerics-1.json",
+"function": "barylag",
+"index": 1,
+"when": "an evaluation point lies outside the range of the nodes"
+},
+{
+"overlay": "numerics-1.json",
+"function": "constrOptim",
+"index": 0,
+"when": "the starting value is not strictly inside the feasible region"
+},
+{
+"overlay": "numerics-1.json",
+"function": "constrOptim",
+"index": 1,
+"when": "a row of ui has a different length from theta"
+},
+{
+"overlay": "numerics-1.json",
+"function": "constrOptim",
+"index": 4,
+"when": "outerIterations is less than 1"
+},
+{
+"overlay": "numerics-1.json",
+"function": "hermiteInterp",
+"index": 0,
+"when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 0,
+"when": "lower is NaN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 1,
+"when": "upper is NaN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 2,
+"when": "subdivisions is less than 1"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 3,
+"when": "relTol is negative"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 4,
+"when": "absTol is zero and relTol is below the minimum attainable tolerance"
+},
+{
+"overlay": "numerics-1.json",
+"function": "integrate",
+"index": 5,
+"when": "absTol is negative"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlm",
+"index": 0,
+"when": "the parameter vector p is empty"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlm",
+"index": 1,
+"when": "a starting value in p is NaN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlm",
+"index": 3,
+"when": "iterlim is less than 1"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlm",
+"index": 4,
+"when": "gradtol is negative"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlminb",
+"index": 0,
+"when": "start is empty"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlminb",
+"index": 1,
+"when": "scale is zero, negative, or not finite"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlminb",
+"index": 2,
+"when": "a start value is NaN (missing)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "nlminb",
+"index": 3,
+"when": "a lower bound is greater than the matching upper bound"
+},
+{
+"overlay": "numerics-1.json",
+"function": "ode",
+"index": 2,
+"when": "times contains a non-finite value"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optim",
+"index": 1,
+"when": "maxit is infinite or beyond the integer range"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optim",
+"index": 2,
+"when": "reltol is negative"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optim",
+"index": 3,
+"when": "tmax is less than 1 for SANN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optim",
+"index": 4,
+"when": "temp is not positive for SANN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optim",
+"index": 5,
+"when": "method Brent is used with more than one parameter"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optimize",
+"index": 0,
+"when": "lower is not finite (including NaN)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optimize",
+"index": 1,
+"when": "upper is not finite (including NaN)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optimize",
+"index": 2,
+"when": "lower is not less than upper"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optimize",
+"index": 3,
+"when": "options.tol is not a positive finite number"
+},
+{
+"overlay": "numerics-1.json",
+"function": "optimize",
+"index": 4,
+"when": "lower is NaN"
+},
+{
+"overlay": "numerics-1.json",
+"function": "spline",
+"index": 0,
+"when": "n is zero or negative"
+},
+{
+"overlay": "numerics-1.json",
+"function": "spline",
+"index": 1,
+"when": "n is not finite (for example Infinity)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "spline",
+"index": 4,
+"when": "no pair of x and y is free of NA"
+},
+{
+"overlay": "numerics-1.json",
+"function": "splinefunH",
+"index": 1,
+"when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)"
+},
+{
+"overlay": "numerics-1.json",
+"function": "splinefun",
+"index": 0,
+"when": "no non-NA points remain after removing NA values from x and y"
+},
+{
+"overlay": "numerics-1.json",
+"function": "uniroot",
+"index": 0,
+"when": "tol is zero, negative, NaN or infinite"
+},
+{
+"overlay": "numerics-1.json",
+"function": "uniroot",
+"index": 1,
+"when": "lower is not less than upper"
+},
+{
+"overlay": "numerics-1.json",
+"function": "uniroot",
+"index": 4,
+"when": "maxiter is less than 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "coefPlotData",
+"index": 0,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "emmPlotData",
+"index": 1,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "emmipData",
+"index": 0,
+"when": "The level is not strictly between 0 and 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "forecastPlotData",
+"index": 0,
+"when": "frequency is not a positive number"
+},
+{
+"overlay": "plot-1.json",
+"function": "forestPlotData",
+"index": 0,
+"when": "the number of labels differs from the number of studies"
+},
+{
+"overlay": "plot-1.json",
+"function": "funnelPlotData",
+"index": 0,
+"when": "n is not an integer, or is less than 2"
+},
+{
+"overlay": "plot-1.json",
+"function": "funnelPlotData",
+"index": 1,
+"when": "n is a non-integer number"
+},
+{
+"overlay": "plot-1.json",
+"function": "ordinalProbData",
+"index": 2,
+"when": "level is not strictly between 0 and 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "ordinalProbData",
+"index": 3,
+"when": "n is not an integer of 2 or more"
+},
+{
+"overlay": "plot-1.json",
+"function": "ordinalProbData",
+"index": 5,
+"when": "from or to is not finite, or from is not less than to"
+},
+{
+"overlay": "plot-1.json",
+"function": "predictionBandData",
+"index": 0,
+"when": "level is 0, which is not strictly greater than 0"
+},
+{
+"overlay": "plot-1.json",
+"function": "predictionBandData",
+"index": 1,
+"when": "level is 1, which is not strictly less than 1"
+},
+{
+"overlay": "plot-1.json",
+"function": "predictionBandData",
+"index": 2,
+"when": "level is 1.5, which lies outside the open interval (0, 1)"
+},
+{
+"overlay": "plot-1.json",
+"function": "survTableData",
+"index": 0,
+"when": "options.times contains a non-finite value such as NaN"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "anovaLoess",
+"index": 0,
+"when": "fewer than two loess fits are passed"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "backSpline",
+"index": 1,
+"when": "the spline is not strictly monotone (it has an interior turning point)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "interpSpline",
+"index": 0,
+"when": "fewer than 4 points are given in x and y"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "isoreg",
+"index": 1,
+"when": "x contains a missing value (NaN)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "isoreg",
+"index": 2,
+"when": "y contains a missing value (NaN)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ksmooth",
+"index": 1,
+"when": "rangeX is decreasing"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ksmooth",
+"index": 2,
+"when": "nPoints is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ksmooth",
+"index": 4,
+"when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loessSmooth",
+"index": 0,
+"when": "options.evaluation is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loessSmooth",
+"index": 2,
+"when": "fewer than two usable x values remain"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loess",
+"index": 1,
+"when": "the lengths of x and y differ"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loess",
+"index": 2,
+"when": "a predictor or the response is NaN or infinite"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loess",
+"index": 3,
+"when": "more than four predictors are given"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "loess",
+"index": 5,
+"when": "span is zero"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "periodicSpline",
+"index": 2,
+"when": "the range of x is not below the period"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "periodicSpline",
+"index": 3,
+"when": "the period is not strictly positive"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 0,
+"when": "nterms is zero"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 2,
+"when": "a predictor value is missing (NaN)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 3,
+"when": "the number of rows of x differs from the length of y"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 4,
+"when": "weights have a different length from the number of cases"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 5,
+"when": "a weight is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "ppr",
+"index": 6,
+"when": "all weights are zero"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "predictSmoothSpline",
+"index": 0,
+"when": "deriv is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "predictSmoothSpline",
+"index": 1,
+"when": "deriv is not an integer"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "predictSpline",
+"index": 0,
+"when": "options.deriv is not an integer or lies outside 0..3"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "predictSpline",
+"index": 1,
+"when": "x contains a missing value (NaN)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "runmed",
+"index": 0,
+"when": "k is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "runmed",
+"index": 1,
+"when": "a missing value is present and naAction is \"fail\""
+},
+{
+"overlay": "smoothing-1.json",
+"function": "runmed",
+"index": 2,
+"when": "k is NaN"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothEnds",
+"index": 1,
+"when": "k is less than 1"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothSpline",
+"index": 1,
+"when": "x has fewer than four unique values"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothSpline",
+"index": 2,
+"when": "an x or y value is infinite or missing"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothSpline",
+"index": 4,
+"when": "a weight is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothSpline",
+"index": 5,
+"when": "all weights are zero"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "smoothSpline",
+"index": 6,
+"when": "controlSpar.maxit is not positive"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 0,
+"when": "a knot or an x value is missing (NaN)"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 1,
+"when": "ord is not a positive integer"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 2,
+"when": "there are fewer than 2*ord - 1 knots"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 4,
+"when": "a derivs value is not less than ord"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 5,
+"when": "a derivs value is negative"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 6,
+"when": "x lies outside the inner knots and outerOk is not true"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "splineDesign",
+"index": 7,
+"when": "derivs is an empty array"
+},
+{
+"overlay": "smoothing-1.json",
+"function": "tukeySmooth",
+"index": 1,
+"when": "x contains a NaN value"
+},
+{
+"overlay": "special-1.json",
+"function": "besselJ",
+"index": 0,
+"when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms"
+},
+{
+"overlay": "special-1.json",
+"function": "besselJ",
+"index": 1,
+"when": "x is just below nu so that the recurrence needs more than 2^31 steps"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "accuracy",
+"index": 0,
+"when": "frequency is below 1 (rounding is not applied before this check), including NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "acf2Ar",
+"index": 0,
+"when": "the sequence has fewer than two values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "acf2Ar",
+"index": 1,
+"when": "a value of the sequence is missing or infinite"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "acf2Ar",
+"index": 2,
+"when": "acf[0] is not strictly positive"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "adfTest",
+"index": 0,
+"when": "k is not an integer or is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "adfTest",
+"index": 1,
+"when": "the number of observations minus k is less than 4"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arimaSim",
+"index": 0,
+"when": "n is not a positive integer"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arimaSim",
+"index": 4,
+"when": "the burn-in length is shorter than p + q"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arimaSim",
+"index": 5,
+"when": "innov has fewer than n values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arimaSim",
+"index": 6,
+"when": "startInnov has fewer than nStart values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arima",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arima",
+"index": 1,
+"when": "too few non-missing observations remain after differencing"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "arima0",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "armaAcf",
+"index": 0,
+"when": "both ar and ma are empty"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "armaAcf",
+"index": 3,
+"when": "options.lagMax is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "autoArima",
+"index": 0,
+"when": "the series has fewer than two observations"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "autoArima",
+"index": 1,
+"when": "D is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "boxCoxLambda",
+"index": 0,
+"when": "frequency is zero or negative (or NaN, since it fails the positivity test)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "boxCoxLambda",
+"index": 1,
+"when": "lower is greater than upper"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "boxTest",
+"index": 0,
+"when": "lag is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ccf",
+"index": 2,
+"when": "ci is not strictly between 0 and 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ccf",
+"index": 4,
+"when": "naAction is \"fail\" and xInput contains a missing value"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "checkresiduals",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "checkresiduals",
+"index": 1,
+"when": "df is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "convolve",
+"index": 1,
+"when": "y is empty and type is \"open\""
+},
+{
+"overlay": "timeseries-1.json",
+"function": "convolve",
+"index": 3,
+"when": "y is empty and type is \"filter\""
+},
+{
+"overlay": "timeseries-1.json",
+"function": "cpgram",
+"index": 0,
+"when": "fewer than 4 values remain after missing values are dropped"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "cpgram",
+"index": 1,
+"when": "options.frequency is zero, negative or NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "cpgram",
+"index": 2,
+"when": "x contains a missing value leaving fewer than 4 values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "croston",
+"index": 1,
+"when": "alpha is outside the closed interval [0, 1]"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "croston",
+"index": 2,
+"when": "y has fewer than two non-zero values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "decompose",
+"index": 0,
+"when": "frequency is not greater than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "decompose",
+"index": 1,
+"when": "x has fewer than two complete periods (length less than 2 * frequency)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "diffinv",
+"index": 1,
+"when": "differences is below 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "diffinv",
+"index": 2,
+"when": "xi has a length different from lag * differences"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "dmTest",
+"index": 0,
+"when": "h is less than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "dmTest",
+"index": 4,
+"when": "the loss differential has a missing value between its first and last valid times"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ets",
+"index": 2,
+"when": "frequency is not positive"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ets",
+"index": 3,
+"when": "nmse is outside the range 1 to 30"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "forecastEts",
+"index": 0,
+"when": "the forecast horizon h is 0 (below 1)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "forecastFromArima",
+"index": 0,
+"when": "the horizon h is less than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "fourier",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "fourier",
+"index": 4,
+"when": "K is greater than frequency / 2"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "holtWinters",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "holtWinters",
+"index": 3,
+"when": "alpha is 0"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "holtWinters",
+"index": 4,
+"when": "alpha, beta or gamma is outside the unit interval"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "holt",
+"index": 0,
+"when": "fewer than two observations are supplied"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "holt",
+"index": 1,
+"when": "the series is empty"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "hw",
+"index": 0,
+"when": "y has fewer than frequency + 3 observations"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kalmanForecast",
+"index": 0,
+"when": "nAhead is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kalmanForecast",
+"index": 1,
+"when": "nAhead is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kalmanForecast",
+"index": 2,
+"when": "the state vector a is empty"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kernel",
+"index": 2,
+"when": "m is not an integer"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kernel",
+"index": 5,
+"when": "r is less than 1 for the Fejer kernel"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kpssStatistic",
+"index": 0,
+"when": "lag is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kpssStatistic",
+"index": 1,
+"when": "lag is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "kpssStatistic",
+"index": 2,
+"when": "lag is not an integer"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ma",
+"index": 0,
+"when": "order is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ma",
+"index": 1,
+"when": "order is not an integer"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ma",
+"index": 2,
+"when": "order is less than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "meanf",
+"index": 0,
+"when": "the series is empty after missing values are removed"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "mstl",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "mstl",
+"index": 1,
+"when": "seasonal series has at most two periods"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "mstl",
+"index": 2,
+"when": "x contains missing values and fewer than two observed values remain"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "naInterp",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "naInterp",
+"index": 1,
+"when": "fewer than two non-missing values are present"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "nextn",
+"index": 0,
+"when": "n is negative or not an integer (including NaN, Infinity, or null)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "nextn",
+"index": 1,
+"when": "n is a non-integer number"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "nextn",
+"index": 2,
+"when": "factors is an empty array"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "nextn",
+"index": 3,
+"when": "a factor is not an integer or is less than 2"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "nsdiffs",
+"index": 0,
+"when": "frequency is zero or negative (or NaN)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ocsbTest",
+"index": 0,
+"when": "frequency is not greater than 1, so the data are not seasonal"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "ppTest",
+"index": 0,
+"when": "the computed statistic is not finite, because the series has too few values for the regression"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "predictAr",
+"index": 0,
+"when": "nAhead is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "predictArima",
+"index": 0,
+"when": "nAhead is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "runsTest",
+"index": 0,
+"when": "x contains a missing value (null, undefined or NaN)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "runsTest",
+"index": 1,
+"when": "x contains a NaN number"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "rwf",
+"index": 1,
+"when": "the series has fewer than lag + 1 values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "rwf",
+"index": 2,
+"when": "drift is true but the series has no non-missing steps"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "seasonaldummy",
+"index": 0,
+"when": "frequency is 1 or less, or NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "seasonaldummy",
+"index": 1,
+"when": "n is less than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "seasonaldummy",
+"index": 2,
+"when": "h is given and is less than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specAr",
+"index": 1,
+"when": "order is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specAr",
+"index": 2,
+"when": "order is not below the length of x"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specAr",
+"index": 3,
+"when": "frequency is 0 or below"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specPgram",
+"index": 0,
+"when": "the series has fewer than 2 values"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specPgram",
+"index": 2,
+"when": "the series is empty"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specPgram",
+"index": 3,
+"when": "taper is outside 0 to 0.5"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specPgram",
+"index": 4,
+"when": "frequency is not positive"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specPgram",
+"index": 5,
+"when": "the series contains missing values and naAction is \"fail\""
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specTaper",
+"index": 0,
+"when": "p is greater than 0.5"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specTaper",
+"index": 1,
+"when": "p is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "specTaper",
+"index": 2,
+"when": "p is NaN"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "stl",
+"index": 0,
+"when": "the frequency is below 2 or the series length is not greater than 2 * frequency"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "stlf",
+"index": 0,
+"when": "the frequency is not greater than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "stlf",
+"index": 1,
+"when": "the series has two periods or fewer (length not greater than twice the frequency)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "stlm",
+"index": 0,
+"when": "frequency is not greater than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "stlm",
+"index": 1,
+"when": "the series has two periods or fewer (length not greater than 2 * frequency)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "structTS",
+"index": 0,
+"when": "frequency is not positive"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "structTS",
+"index": 2,
+"when": "type is BSM and frequency is not an integer of at least 2"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "structTS",
+"index": 3,
+"when": "the first value of the series is missing"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "structTS",
+"index": 5,
+"when": "fewer than 2 observed values are given"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "supsmu",
+"index": 0,
+"when": "span is a string other than \"cv\", or a number outside [0, 1]"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "supsmu",
+"index": 1,
+"when": "span is a number greater than 1"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "supsmu",
+"index": 2,
+"when": "the weights vector length differs from the number of observations"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "supsmu",
+"index": 3,
+"when": "periodic is true and some finite x lies outside [0, 1]"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "supsmu",
+"index": 4,
+"when": "every observation has a missing or infinite value, so none is left"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "thetaf",
+"index": 0,
+"when": "frequency is zero"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "thetaf",
+"index": 1,
+"when": "fewer than two observations are given"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tsCV",
+"index": 0,
+"when": "options.h is below 1 (or is NaN, which fails the same comparison)"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tsdiag",
+"index": 0,
+"when": "gofLag is zero"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tsdiag",
+"index": 1,
+"when": "gofLag is negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tslm",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tslm",
+"index": 1,
+"when": "season is true while frequency is 1 or below"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tsoutliers",
+"index": 0,
+"when": "frequency is zero or negative"
+},
+{
+"overlay": "timeseries-1.json",
+"function": "tsoutliers",
+"index": 1,
+"when": "x contains missing values and fewer than two observed values remain"
+}
+]

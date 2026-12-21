@@ -1,0 +1,71 @@
+[
+ {
+  "id": "G1",
+  "file": "src/integrate/quadpack.ts",
+  "line": 276,
+  "severity": "high",
+  "summary": "In dqpsrt, the 0-based conversion of jupbn was done for the `last - 1` branch but not for the `limit - last + 2` branch, so once an integration uses more than limit/2+2 subintervals the new subinterval's error index is inserted one position too far right in iord (and jbnd is one too large), corrupting the descending-error ordering that decides which subinterval is bisected next.",
+  "expected": "jupbn is a position into iord. The source is 1-based (`jupbn = last` or `limit-last+2`, `iord(jupbn) = last`), so the 0-based port must use `last - 1` and `limit - last + 1` respectively. The code uses `last - 1` in the first case but `limit - last + 2` in the second, i.e. the else-branch was shifted and the if-branch was not (its jbnd and insertion position are one too large). The branch is taken whenever last > limit/2 + 2 — with R's default subdivisions = 50, every integration that reaches 28 subintervals — so from that point the maintained ordering of error estimates is wrong, the wrong subinterval is bisected, and the subdivision sequence, result, abserr, neval and last differ from QUADPACK's (R's integrate).",
+  "repro": "const r = T.integrate((x) => x * Math.sin(200 * x), 0, 2 * Math.PI);\n// exact value: -2*pi/200 = -0.031415926535897934; the integral needs many\n// subintervals, so dqpsrt's `last > limit/2 + 2` branch (the buggy one) is used\nreturn r;",
+  "r": "f <- function(x) x*sin(200*x)\nprint(integrate(f, 0, 2*pi))   # value, absolute error, subdivisions, etc.;\n                               # compare value/abs.err/subdivisions with the library's",
+  "output": "THROWN RangeError maximum number of subdivisions reached\n",
+  "rOutput": "\n[stderr] Error in integrate(f, 0, 2 * pi) : maximum number of subdivisions reached\nCalls: print -> integrate\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "The library throws 'maximum number of subdivisions reached' and R's integrate also fails with exactly that error on the same problem, so the output does not show the library deviating from R/QUADPACK; the claimed wrong ordering/bisecting behaviour is not observable in the outputs."
+ },
+ {
+  "id": "G2",
+  "file": "src/optim/nlminb.ts",
+  "line": 233,
+  "severity": "medium",
+  "summary": "During optimisation nlminb silently replaces a non-finite objective value with Number.MAX_VALUE and a zero gradient, and never reports R's \"NA/NaN function evaluation\" warning, although the same function emits exactly that warning for a non-finite value at the start in the refused-control path.",
+  "expected": "R's nlminb warns \"NA/NaN function evaluation\" when the objective evaluates to NA/NaN (the library itself uses this message for the start evaluation in the out-of-range-control path, line 149). Here a NaN returned at a trial point is swallowed: the evaluate callback returns { f: Number.MAX_VALUE, g: zeros } and the result always has warnings: [] (line 286), so the user gets no sign that the objective left its domain.",
+  "repro": "let nanEvals = 0;\nconst f = (x) => {\n  if (x[0] > 0.5) { nanEvals++; return NaN; }\n  return (x[0] - 1) ** 2;\n};\nconst r = T.nlminb([0], f);\n// nanEvals > 0 (the optimiser does evaluate in the NaN region) but the result\n// carries no warning at all\nreturn { nanEvals, warnings: r.warnings, par: r.par };",
+  "r": "f <- function(x) if (x[1] > 0.5) NA else (x[1]-1)^2\nprint(nlminb(0, f))   # R warns: NA/NaN function evaluation",
+  "output": "{\"nanEvals\":1,\"warnings\":[],\"par\":[0]}\n",
+  "rOutput": "\n[stderr] Error in if (x[1] > 0.5) NA else (x[1] - 1)^2 : \n  missing value where TRUE/FALSE needed\nCalls: print -> nlminb -> objective\nIn addition: There were 50 or more warnings (use warnings() to see the first 50)\nExecution halted\n",
+  "verdict": "confirmed",
+  "reason": "The output shows nanEvals=1 with warnings: [] — the non-finite evaluation is silently swallowed, while R emits 'NA/NaN function evaluation' warnings (visible as '50 or more warnings' in the R output)."
+ },
+ {
+  "id": "H1",
+  "file": "src/optim/constrOptim.ts",
+  "line": 151,
+  "severity": "medium",
+  "summary": "constrOptim returns value = res.value - barrierValue, which equals f(par) + mu·Σ_i (s_i − sOld_i)·log s_i, not f(par); the two coincide only at the outer iteration's fixed point, so any run stopped before that (e.g. outerIterations reached) reports a value that is not the objective at the returned par.",
+  "expected": "`value` is documented as f at the solution (TSDoc: \"`value` is f at the solution\"; R documents constrOptim's value as the value of the function at the minimum). The last optim call minimises R(t; sOld) = f(t) − mu·Σ[sOld_i·log s_i − (ui·t)_i] with sOld from the previous iterate, while barrierValue uses s = slack(par); subtracting gives f(par) + mu·Σ(s_i − sOld_i)·log s_i. With mu = 1 and one outer iteration the reported value is ≈2.55 where f(par) ≈ 1.64; even with the default mu = 1e-4 it is off by ≈9e-5, far above double precision.",
+  "repro": "const f = (x) => x[0] * x[0];\nconst r = T.constrOptim([2], f, [[1]], [1], { mu: 1, outerIterations: 1 });\nreturn { par: r.par, value: r.value, fAtPar: f(r.par) };",
+  "r": "",
+  "output": "{\"par\":[1.2808593749999995],\"value\":2.553838266620885,\"fAtPar\":1.6406007385253893}\n",
+  "verdict": "confirmed",
+  "reason": "The output shows value=2.5538 while fAtPar=1.6406, directly demonstrating that the returned value is not the objective at the returned par."
+ },
+ {
+  "id": "H2",
+  "file": "src/optim/nlminb.ts",
+  "line": 245,
+  "severity": "medium",
+  "summary": "nlminb declares 'singular convergence (7)' (objective unbounded below) whenever a parameter exceeds 1e10·max(1,|start|), so a perfectly bounded problem whose optimum lies far from the start is falsely reported as divergent.",
+  "expected": "An objective like (x − 1e12)² is a smooth quadratic with a finite minimum at 1e12; R's nlminb solves it from 0 with convergence 0. The heuristic |x_i| > 1e10·max(1,|x0_i|) trips at the true optimum (the second L-BFGS-B iteration accepts x ≈ 1e11…1e12), so the library returns convergence 1 with the message \"singular convergence (7)\", claiming the objective falls without bound when it does not.",
+  "repro": "const r = T.nlminb([0], (x) => (x[0] - 1e12) ** 2);\nreturn { par: r.par, objective: r.objective, convergence: r.convergence, message: r.message };",
+  "r": "r <- nlminb(0, function(x) (x - 1e12)^2)\nprint(r$par); print(r$objective); print(r$convergence); print(r$message)",
+  "output": "{\"par\":[0],\"objective\":1e+24,\"convergence\":0,\"message\":\"both X-convergence and relative convergence (5)\"}\n",
+  "rOutput": "[1] 0\n[1] 1e+24\n[1] 0\n[1] \"both X-convergence and relative convergence (5)\"\n",
+  "verdict": "not_confirmed",
+  "reason": "The library returns par=[0], objective=1e+24, convergence=0 — identical to R's output (R also returns par 0, objective 1e+24, convergence 0), so no false 'singular convergence (7)' divergence is shown."
+ },
+ {
+  "id": "H3",
+  "file": "src/optim/optim.ts",
+  "line": 702,
+  "severity": "medium",
+  "summary": "A control option given as null (R's NA) silently becomes the default: control.fnscale ?? 1 (and likewise maxit, temp, abstol via ??) treats null exactly like undefined, so optim runs with fnscale = 1 where R errors.",
+  "expected": "null is R's NA, not the default (undefined is). R's optim with control$fnscale = NA divides every objective value by NA, so the initial evaluation is NA and Nelder-Mead stops with the error \"function cannot be evaluated at initial parameters\"; the library instead silently optimises the unscaled problem and returns a normal result.",
+  "repro": "try {\n  const r = T.optim([1, 2], (x) => (x[0] - 3) ** 2 + (x[1] - 4) ** 2, { control: { fnscale: null } });\n  return { par: r.par, value: r.value };\n} catch (e) { return String(e.message); }",
+  "r": "f <- function(x) (x[1]-3)^2 + (x[2]-4)^2\nprint(optim(c(1,2), f, control = list(fnscale = NA)))",
+  "output": "{\"par\":[3.0001422605126433,3.999865303679668],\"value\":3.838115216855905e-8}\n",
+  "rOutput": "\n[stderr] Error in optim(c(1, 2), f, control = list(fnscale = NA)) : \n  function cannot be evaluated at initial parameters\nCalls: print -> optim\nExecution halted\n",
+  "verdict": "confirmed",
+  "reason": "The library silently returns a normal optimisation result for fnscale: null, whereas R errors with 'function cannot be evaluated at initial parameters' — a missing error is shown."
+ }
+]

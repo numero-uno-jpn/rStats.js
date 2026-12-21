@@ -1,0 +1,22 @@
+boundary (singular) fit: see help('isSingular')
+rhs 0 
+  one row F: 490.3663  the row twice F: 490.3663  NumDF: 1 
+  by hand (b1 - r)^2 / V11: 490.3663 
+  (sqrt(2) b1 - r)^2 / (2 V11): 490.3663 
+rhs 2 
+  one row F: 179.3867  the row twice F: 254.6114  NumDF: 1 
+  by hand (b1 - r)^2 / V11: 179.3867 
+  (sqrt(2) b1 - r)^2 / (2 V11): 254.6114 
+Warning message:
+In contestMD.lmerModLmerTest(model, l, ddf = ddf, rhs = rhs, ...) :
+  Contrast is rank deficient and test may be affected
+full rank, two rows, rhs c(1, 2):
+  F: 162.2002  by hand: 162.2002 
+joint = FALSE with two rows and two rhs:
+Error in contest1D.lmerModLmerTest(model, ll, rhs = rhs, ddf = ddf, confint = confint,  : 
+  length(rhs) == 1L is not TRUE
+[1] "Error in contest1D.lmerModLmerTest(model, ll, rhs = rhs, ddf = ddf, confint = confint,  : \n  length(rhs) == 1L is not TRUE\n"
+attr(,"class")
+[1] "try-error"
+attr(,"condition")
+<simpleError in contest1D.lmerModLmerTest(model, ll, rhs = rhs, ddf = ddf, confint = confint,     level = level): length(rhs) == 1L is not TRUE>

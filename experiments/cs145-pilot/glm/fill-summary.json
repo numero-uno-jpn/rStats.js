@@ -1,0 +1,328 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "functions": 20,
+ "wallMs": 51165,
+ "cost": 0.0109957685,
+ "items": [
+  {
+   "name": "aov",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0005813,
+   "ms": 8985,
+   "written": {
+    "labels": 8,
+    "applies": 4,
+    "constraints": 0,
+    "choices": 3,
+    "details": 5,
+    "errors": 6
+   },
+   "rejected": 0
+  },
+  {
+   "name": "betaregConfint",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000323246,
+   "ms": 6131,
+   "written": {
+    "labels": 2,
+    "applies": 1,
+    "constraints": 1,
+    "choices": 0,
+    "details": 3,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "boxplotStats",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0002801175,
+   "ms": 2073,
+   "written": {
+    "labels": 4,
+    "applies": 3,
+    "constraints": 1,
+    "choices": 0,
+    "details": 3,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "clmm",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00178254,
+   "ms": 43702,
+   "written": {
+    "labels": 10,
+    "applies": 8,
+    "constraints": 3,
+    "choices": 12,
+    "details": 5,
+    "errors": 8
+   },
+   "rejected": 0
+  },
+  {
+   "name": "clmVcov",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000161345,
+   "ms": 1081,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "coxph",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.001018784,
+   "ms": 15217,
+   "written": {
+    "labels": 24,
+    "applies": 19,
+    "constraints": 7,
+    "choices": 5,
+    "details": 5,
+    "errors": 8
+   },
+   "rejected": 0
+  },
+  {
+   "name": "cummax",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0002055375,
+   "ms": 2802,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 2,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "discomb",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00051544,
+   "ms": 3125,
+   "written": {
+    "labels": 7,
+    "applies": 2,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "emmeans",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00102405,
+   "ms": 16816,
+   "written": {
+    "labels": 23,
+    "applies": 21,
+    "constraints": 0,
+    "choices": 21,
+    "details": 5,
+    "errors": 5
+   },
+   "rejected": 0
+  },
+  {
+   "name": "getRandomSeed",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000208675,
+   "ms": 5830,
+   "written": {
+    "labels": 0,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 5,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "glmResiduals",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00041594,
+   "ms": 2694,
+   "written": {
+    "labels": 3,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 8,
+    "details": 3,
+    "errors": 2
+   },
+   "rejected": 1
+  },
+  {
+   "name": "kalmanLike",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00066247,
+   "ms": 2925,
+   "written": {
+    "labels": 4,
+    "applies": 2,
+    "constraints": 2,
+    "choices": 0,
+    "details": 4,
+    "errors": 2
+   },
+   "rejected": 0
+  },
+  {
+   "name": "kernelCoefficients",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000340244,
+   "ms": 5059,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 3,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "lmer",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000660098,
+   "ms": 13708,
+   "written": {
+    "labels": 6,
+    "applies": 4,
+    "constraints": 1,
+    "choices": 3,
+    "details": 5,
+    "errors": 7
+   },
+   "rejected": 0
+  },
+  {
+   "name": "mvrnorm",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00085375,
+   "ms": 4450,
+   "written": {
+    "labels": 4,
+    "applies": 1,
+    "constraints": 2,
+    "choices": 0,
+    "details": 4,
+    "errors": 7
+   },
+   "rejected": 0
+  },
+  {
+   "name": "netcomb",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0004558,
+   "ms": 2795,
+   "written": {
+    "labels": 3,
+    "applies": 2,
+    "constraints": 0,
+    "choices": 0,
+    "details": 3,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "pairs",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00043362,
+   "ms": 5655,
+   "written": {
+    "labels": 8,
+    "applies": 7,
+    "constraints": 6,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "princomp",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0005082375,
+   "ms": 7862,
+   "written": {
+    "labels": 4,
+    "applies": 3,
+    "constraints": 2,
+    "choices": 0,
+    "details": 3,
+    "errors": 5
+   },
+   "rejected": 0
+  },
+  {
+   "name": "princompPredict",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00013394,
+   "ms": 2564,
+   "written": {
+    "labels": 2,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "timeROCConfint",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000430634,
+   "ms": 4494,
+   "written": {
+    "labels": 3,
+    "applies": 2,
+    "constraints": 3,
+    "choices": 0,
+    "details": 4,
+    "errors": 2
+   },
+   "rejected": 0
+  }
+ ]
+}

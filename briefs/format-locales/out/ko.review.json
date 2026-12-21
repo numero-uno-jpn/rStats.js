@@ -1,0 +1,137 @@
+{
+ "l:rank": {
+  "en": "rank",
+  "before": "순위",
+  "after": "랭크",
+  "why": "행렬 계수(rank)를 뜻하며 순위와 혼동되고 '계수'와도 겹침",
+  "jamovi": null
+ },
+ "l:sampling variances": {
+  "en": "sampling variances",
+  "before": "표본분산",
+  "after": "표본추출 분산",
+  "why": "표본분산(sample variance)과 혼동되므로 sampling variance의 표준 용어로 수정",
+  "jamovi": null
+ },
+ "l:p-value of QM": {
+  "en": "p-value of QM",
+  "before": "QM의 p-값",
+  "after": "QM의 p 값",
+  "why": "다른 항목과 같이 'p 값' 표기로 통일",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ "l:p-value of QE": {
+  "en": "p-value of QE",
+  "before": "QE의 p-값",
+  "after": "QE의 p 값",
+  "why": "다른 항목과 같이 'p 값' 표기로 통일",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ "l:p-value of Q": {
+  "en": "p-value of Q",
+  "before": "Q의 p-값",
+  "after": "Q의 p 값",
+  "why": "다른 항목과 같이 'p 값' 표기로 통일",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ "l:pseudo R-squared": {
+  "en": "pseudo R-squared",
+  "before": "유사 R²",
+  "after": "의사 R²",
+  "why": "pseudo R²의 표준 번역어는 '의사 R²'",
+  "jamovi": null
+ },
+ "l:SE of cumulative hazard": {
+  "en": "SE of cumulative hazard",
+  "before": "누적 위험의 표준오차",
+  "after": "누적위험함수의 표준오차",
+  "why": "생존분석 표준 용어 '누적위험함수'로 명확히",
+  "jamovi": null
+ },
+ "l:lower CL": {
+  "en": "lower CL",
+  "before": "하측 CL",
+  "after": "하한 CL",
+  "why": "신뢰구간 경계는 '하한/상한'이 표준 용어",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ]
+ },
+ "l:upper CL": {
+  "en": "upper CL",
+  "before": "상측 CL",
+  "after": "상한 CL",
+  "why": "신뢰구간 경계는 '하한/상한'이 표준 용어",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ]
+ },
+ "l:score": {
+  "en": "score",
+  "before": "스코어",
+  "after": "점수",
+  "why": "통계 표준 용어(점수 검정 등)와 일치",
+  "jamovi": null
+ },
+ "t:Exact Poisson test": {
+  "en": "Exact Poisson test",
+  "before": "정확 Poisson 검정",
+  "after": "정확 포아송 검정",
+  "why": "Poisson은 표준 한국어 용어 '포아송'으로 통일",
+  "jamovi": null
+ },
+ "t:Comparison of Poisson rates": {
+  "en": "Comparison of Poisson rates",
+  "before": "Poisson 비율의 비교",
+  "after": "포아송 비율의 비교",
+  "why": "Poisson 표기를 '포아송'으로 통일",
+  "jamovi": null
+ },
+ "t:poisson": {
+  "en": "poisson",
+  "before": "Poisson",
+  "after": "포아송",
+  "why": "Korean distribution name; match 정규/이항/역가우스 style",
+  "jamovi": null
+ },
+ "t:quasipoisson": {
+  "en": "quasipoisson",
+  "before": "준 Poisson",
+  "after": "준포아송",
+  "why": "consistent with 포아송 and 준이항 pattern",
+  "jamovi": null
+ },
+ "t:Gamma": {
+  "en": "Gamma",
+  "before": "Gamma",
+  "after": "감마",
+  "why": "Korean distribution name; jamovi also uses 감마",
+  "jamovi": [
+   [
+    "gamma",
+    "감마"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-io-haven.R (1.36.0, Issue #586; the readers of /io): haven's read_sav, read_por, read_sas, read_xpt and as_factor on their options and the file read (extra factor dataset: the files of test/fixtures/io/ that oracle/io-haven.R and oracle/io-por.mjs wrote, and haven's own examples).",
+  "seeds": [
+    1351001,
+    1351002
+  ],
+  "functions": {
+    "read_sav": {
+      "export": "readSav",
+      "factors": [
+        "colSelect",
+        "skip",
+        "nMax",
+        "userNa",
+        "encoding",
+        "dataset"
+      ],
+      "r": {
+        "colSelect": "col_select",
+        "nMax": "n_max",
+        "userNa": "user_na"
+      },
+      "extra": {
+        "dataset": [
+          "default",
+          "basic-none",
+          "basic-z",
+          "labels",
+          "labels-none",
+          "labels-z",
+          "unicode",
+          "long",
+          "many",
+          "many-z",
+          "empty0",
+          "one",
+          "allna",
+          "spssfmt",
+          "haven-iris"
+        ]
+      },
+      "custom": [
+        "colSelect",
+        "encoding"
+      ]
+    },
+    "read_por": {
+      "export": "readPor",
+      "factors": [
+        "colSelect",
+        "skip",
+        "nMax",
+        "userNa",
+        "dataset"
+      ],
+      "r": {
+        "colSelect": "col_select",
+        "nMax": "n_max",
+        "userNa": "user_na"
+      },
+      "extra": {
+        "dataset": [
+          "default",
+          "labels",
+          "empty",
+          "one",
+          "numbers"
+        ]
+      },
+      "custom": [
+        "colSelect"
+      ]
+    },
+    "read_sas": {
+      "export": "readSas",
+      "factors": [
+        "colSelect",
+        "skip",
+        "nMax",
+        "encoding",
+        "dataset"
+      ],
+      "r": {
+        "colSelect": "col_select",
+        "nMax": "n_max"
+      },
+      "extra": {
+        "dataset": [
+          "default",
+          "many",
+          "empty0",
+          "one",
+          "allna",
+          "blankend",
+          "sasfmt",
+          "long32",
+          "haven-iris"
+        ]
+      },
+      "custom": [
+        "colSelect",
+        "encoding"
+      ]
+    },
+    "read_xpt": {
+      "export": "readXpt",
+      "factors": [
+        "colSelect",
+        "skip",
+        "nMax",
+        "dataset"
+      ],
+      "r": {
+        "colSelect": "col_select",
+        "nMax": "n_max"
+      },
+      "extra": {
+        "dataset": [
+          "default",
+          "basic-v5",
+          "many",
+          "many-v5",
+          "empty0",
+          "one",
+          "one-v5",
+          "allna",
+          "blankend",
+          "blankend-v5",
+          "sasfmt",
+          "sasfmt-v5",
+          "long32"
+        ]
+      },
+      "custom": [
+        "colSelect"
+      ]
+    },
+    "as_factor": {
+      "export": "asFactor",
+      "factors": [
+        "levels",
+        "columns",
+        "dataset"
+      ],
+      "extra": {
+        "dataset": [
+          "default",
+          "labels-user",
+          "unicode",
+          "many",
+          "haven-iris",
+          "por-labels",
+          "por-labels-user"
+        ]
+      },
+      "custom": [
+        "columns"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-acf.R (1.35.1 P2, time series: autocorrelation, the Box test and the ARMA tools). Extra factors: ccf's side (the axes on x, on y or on both); armaAcf's and armaToMa's p and q (the orders) and root (the AR part well inside, near the unit circle, non-stationary); armaToMa's lagMax (a required argument); acf2Ar's kind (a sample acf, an ARMA model's acf, a sequence not positive definite) and len. largeN: one case per series function outside the arrays.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "acf": {
+      "export": "acf",
+      "factors": ["type", "lagMax", "demean", "naAction", "ci", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": { "lagMax": "lag.max", "naAction": "na.action" },
+      "custom": ["naAction"]
+    },
+    "pacf": {
+      "export": "pacf",
+      "factors": ["lagMax", "naAction", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": { "lagMax": "lag.max", "naAction": "na.action" },
+      "custom": ["naAction"]
+    },
+    "ccf": {
+      "export": "ccf",
+      "factors": ["type", "lagMax", "demean", "naAction", "ci", "side", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": { "lagMax": "lag.max", "naAction": "na.action" },
+      "custom": ["naAction"],
+      "extra": { "side": ["default", "y", "both"] }
+    },
+    "Box.test": {
+      "export": "boxTest",
+      "factors": ["lag", "type", "fitdf", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]
+    },
+    "ARMAacf": {
+      "export": "armaAcf",
+      "factors": ["lagMax", "pacf", "p", "q", "root"],
+      "r": { "lagMax": "lag.max" },
+      "extra": { "p": ["default", "0", "2", "3"], "q": ["default", "1", "2"], "root": ["default", "near", "nonstat"] },
+      "forbidden": [
+        { "levels": { "p": "0", "root": "near" }, "reason": "no AR part to put near the unit circle" },
+        { "levels": { "p": "0", "root": "nonstat" }, "reason": "no AR part to make non-stationary" }
+      ]
+    },
+    "ARMAtoMA": {
+      "export": "armaToMa",
+      "factors": ["p", "q", "root", "lagMax"],
+      "extra": { "p": ["default", "0", "2", "3"], "q": ["default", "1", "2"], "root": ["default", "near", "nonstat"], "lagMax": ["default", "1", "0", "frac", "big"] },
+      "forbidden": [
+        { "levels": { "p": "0", "root": "near" }, "reason": "no AR part to put near the unit circle" },
+        { "levels": { "p": "0", "root": "nonstat" }, "reason": "no AR part to make non-stationary" }
+      ]
+    },
+    "acf2AR": {
+      "export": "acf2Ar",
+      "factors": ["kind", "len"],
+      "extra": { "kind": ["default", "arma", "nonpd"], "len": ["default", "2", "10"] }
+    }
+  }
+}

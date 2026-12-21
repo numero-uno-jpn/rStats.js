@@ -1,0 +1,11 @@
+corr FALSE : -1.485e-02 -1.118e-02 9.968e-02 -1.574e-02 -1.625e-02 -8.463e-02 -2.316e-02 -1.321e-02 
+corr TRUE : -4.516e-04 -4.265e-04 1.084e-02 -1.102e-03 -3.013e-04 -6.465e-03 -3.440e-04 7.289e-04 
+type 0 ng 3 ns 1 : one 0.00e+00 ns 0.00e+00 nm 1.52e+00 nmns 1.52e+00 nm1ns 1.27e+00 nm1 1.27e+00 
+type 0 ng 3 ns 0.7 : one 3.73e-01 ns 0.00e+00 nm 2.46e+00 nmns 2.01e+00 nm1ns 1.52e+00 nm1 2.11e+00 
+type 1 ng 3 ns 1 : one 0.00e+00 ns 0.00e+00 nm 1.74e+00 nmns 1.74e+00 nm1ns 1.42e+00 nm1 1.42e+00 
+type 1 ng 3 ns 0.7 : one 3.76e-01 ns -2.22e-16 nm 2.40e+00 nmns 1.98e+00 nm1ns 1.52e+00 nm1 2.08e+00 
+type 2 ng 3 ns 1 : one 0.00e+00 ns 0.00e+00 nm 2.38e+00 nmns 2.38e+00 nm1ns 1.80e+00 nm1 1.80e+00 
+type 2 ng 3 ns 0.7 : one 3.86e-01 ns 0.00e+00 nm 3.27e+00 nmns 2.48e+00 nm1ns 1.78e+00 nm1 2.65e+00 
+type 1 ng 1 ns 1 : one 0.00e+00 ns 0.00e+00 nm 1.73e+00 nmns 1.73e+00 nm1ns 1.42e+00 nm1 1.42e+00 
+type 0 ng 2 ns 1 : one 0.00e+00 ns 0.00e+00 nm 1.25e+00 nmns 1.25e+00 nm1ns 7.37e-01 nm1 7.37e-01 
+type 1 ng 2 ns 1 : one 0.00e+00 ns 0.00e+00 nm 1.53e+00 nmns 1.53e+00 nm1ns 8.44e-01 nm1 8.44e-01 

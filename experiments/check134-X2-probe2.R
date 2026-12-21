@@ -1,0 +1,25 @@
+# 1.34.0 X2 probe 2: (a) forecast.ets's simulated intervals with one and two paths (what draws they use, from the
+# values: with one path the interval ends are the simulated value itself); (b) regtest with test = "knha", with
+# predictor = "ninv" with and without sample sizes. Public calls only.
+suppressPackageStartupMessages({ library(forecast); library(metafor); library(jsonlite) })
+out <- list()
+set.seed(21)
+ym <- as.numeric(100 * exp(cumsum(rnorm(40, 0.02, 0.03))))
+fe <- ets(ym, model = "MMN")
+out$par <- as.list(fe$par); out$sigma2 <- fe$sigma2; out$states_last <- as.numeric(fe$states[nrow(fe$states), ])
+one <- function(n, h, seed) { set.seed(seed); f <- forecast(fe, h = h, npaths = n, level = 80); list(n = n, h = h, seed = seed, lower = as.numeric(f$lower), upper = as.numeric(f$upper), mean = as.numeric(f$mean)) }
+out$sim <- list(one(1, 3, 1), one(2, 3, 1), one(3, 2, 1), one(1, 1, 1))
+set.seed(1); out$rnorm6 <- rnorm(6); set.seed(1); out$runif6 <- runif(6)
+e <- escalc(measure = "RR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+r <- function(x) list(zval = x$zval, pval = x$pval, dfs = x$dfs, est = x$est, ci.lb = x$ci.lb, ci.ub = x$ci.ub, fit_test = x$fit$test, fit_method = x$fit$method, fit_ddf = x$fit$ddf)
+cap <- function(expr) tryCatch(expr, error = function(err) list(error = conditionMessage(err)))
+out$knha <- cap(r(regtest(rma(yi, vi, data = e, test = "knha"), ret.fit = TRUE)))
+out$knha_lm <- cap(r(regtest(rma(yi, vi, data = e, test = "knha"), model = "lm")))
+out$ninv_plain <- cap(r(regtest(as.vector(e$yi), as.vector(e$vi), predictor = "ninv")))
+out$ninv_ni <- cap(r(regtest(as.vector(e$yi), as.vector(e$vi), ni = with(dat.bcg, tpos + tneg + cpos + cneg), predictor = "ninv")))
+out$ninv_fit <- cap(r(regtest(rma(yi, vi, data = e), predictor = "ninv")))
+out$ninv_attr <- as.vector(attr(e$yi, "ni"))
+out$sqrtninv <- cap(r(regtest(as.vector(e$yi), as.vector(e$vi), ni = with(dat.bcg, tpos + tneg + cpos + cneg), predictor = "sqrtninv")))
+out$dl_lm <- cap(r(regtest(rma(yi, vi, data = e, method = "DL"), model = "lm")))
+out$ninv_lm <- cap(r(regtest(as.vector(e$yi), as.vector(e$vi), ni = with(dat.bcg, tpos + tneg + cpos + cneg), predictor = "ninv", model = "lm")))
+cat(toJSON(out, digits = NA, auto_unbox = TRUE, null = "null", na = "string"))

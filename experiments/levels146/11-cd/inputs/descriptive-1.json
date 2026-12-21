@@ -1,0 +1,3426 @@
+[
+{
+"function": "addmargins",
+"file": "functions/descriptive/addmargins.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: TableInput, options?: AddmarginsOptions): ContingencyTable",
+"arguments": [
+{
+"id": "table",
+"type": "typescript-type",
+"tsType": "TableInput",
+"required": true,
+"description": "Contingency table to augment with marginal totals."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AddmarginsOptions",
+"required": false,
+"description": "See {@link AddmarginsOptions}; selects the margins and summary functions.",
+"options": [
+{
+"id": "margin",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "The dimensions to add a margin to, in order (names or 1-based numbers). Default: all of them."
+},
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "(values: number[]) => number",
+"description": "The function of each margin, of the values along the dimension. Default: the sum."
+},
+{
+"id": "name",
+"type": "string",
+"tsType": "string",
+"description": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "aggregate",
+"file": "functions/descriptive/aggregate.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": ""
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": ""
+},
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "(values: number[]) => AggregateValue",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AggregateOptions | undefined",
+"required": false,
+"description": "See {@link AggregateOptions} (the order of the groups).",
+"options": [
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a grouping column",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
+"arguments": [
+{
+"id": "x",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": ""
+},
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, GroupingLabels>>",
+"required": true,
+"description": ""
+},
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "(values: number[]) => AggregateValue",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AggregateOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups …",
+"keys": [
+{
+"keysFrom": "by",
+"appliesTo": "a grouping entry of by",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "boxplotStats",
+"file": "functions/descriptive/boxplot-stats.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: BoxplotStatsOptions): BoxplotStatsResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample for the boxplot summary."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BoxplotStatsOptions",
+"required": false,
+"description": "See {@link BoxplotStatsOptions}; controls the whisker coefficient and confidence interval.",
+"options": [
+{
+"id": "coef",
+"type": "number",
+"tsType": "number",
+"description": "How far the whiskers reach, in hinge spreads. Default `1.5`; `0` puts them at the extremes (no outliers)."
+},
+{
+"id": "doConf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute the notch interval `conf`. Default `true`."
+},
+{
+"id": "doOut",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the outliers `out`. Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "bwNrd",
+"file": "functions/descriptive/bw-nrd.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample used to estimate the normal-reference bandwidth."
+}
+]
+}
+]
+},
+{
+"function": "bwNrd0",
+"file": "functions/descriptive/bw-nrd0.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample used to estimate the normal-reference bandwidth."
+}
+]
+}
+]
+},
+{
+"function": "completeCases",
+"file": "functions/descriptive/complete-cases.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...args: (DataFrame | MissingVector)[]): boolean[]",
+"arguments": [
+{
+"id": "args",
+"type": "typescript-type",
+"tsType": "(DataFrame | MissingVector)[]",
+"required": true,
+"description": "Data frames (objects of equal-length columns) or arrays, all with the same number of rows."
+}
+]
+}
+]
+},
+{
+"function": "cor",
+"file": "functions/descriptive/cor.json",
+"overloads": [
+{
+"overload": "two-vectors",
+"tsSignature": "(x: Sample, y: Sample, options?: CovOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric vector."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric vector; must have the same length as x."
+},
+{
+"id": "options",
+"type": "cor-options",
+"tsType": "CovOptions | undefined",
+"required": false,
+"description": "Association method and missing-value policy.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Association method."
+},
+{
+"id": "use",
+"type": "string",
+"tsType": "(string & {}) | CorUse",
+"description": "Missing-observation policy."
+}
+]
+}
+]
+},
+{
+"overload": "matrix-or-mixed",
+"tsSignature": "(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[]",
+"required": true,
+"description": "First vector or matrix-like input; matrix rows are observations and columns are variables."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[] | undefined",
+"required": false,
+"description": "Optional second vector or matrix-like input."
+},
+{
+"id": "options",
+"type": "cor-options",
+"tsType": "CovOptions | undefined",
+"required": false,
+"description": "Association method and missing-value policy.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Association method."
+},
+{
+"id": "use",
+"type": "string",
+"tsType": "(string & {}) | CorUse",
+"description": "Missing-observation policy."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cov",
+"file": "functions/descriptive/cov.json",
+"overloads": [
+{
+"overload": "two-vectors",
+"tsSignature": "(x: Sample, y: Sample, options?: CovOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric vector."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric vector; must have the same length as x."
+},
+{
+"id": "options",
+"type": "cor-options",
+"tsType": "CovOptions | undefined",
+"required": false,
+"description": "Association method and missing-value policy.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Association method."
+},
+{
+"id": "use",
+"type": "string",
+"tsType": "(string & {}) | CorUse",
+"description": "Missing-observation policy."
+}
+]
+}
+]
+},
+{
+"overload": "matrix-or-mixed",
+"tsSignature": "(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[]",
+"required": true,
+"description": "First vector or matrix-like input; matrix rows are observations and columns are variables."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[] | undefined",
+"required": false,
+"description": "Optional second vector or matrix-like input."
+},
+{
+"id": "options",
+"type": "cor-options",
+"tsType": "CovOptions | undefined",
+"required": false,
+"description": "Association method and missing-value policy.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "(string & {}) | CorMethod",
+"description": "Association method."
+},
+{
+"id": "use",
+"type": "string",
+"tsType": "(string & {}) | CorUse",
+"description": "Missing-observation policy."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cummax",
+"file": "functions/descriptive/cummax.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose cumulative maxima are returned."
+}
+]
+}
+]
+},
+{
+"function": "cummin",
+"file": "functions/descriptive/cummin.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose cumulative minima are returned."
+}
+]
+}
+]
+},
+{
+"function": "cumprod",
+"file": "functions/descriptive/cumprod.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose cumulative product is returned."
+}
+]
+}
+]
+},
+{
+"function": "cumsum",
+"file": "functions/descriptive/cumsum.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+}
+]
+}
+]
+},
+{
+"function": "cusum",
+"file": "functions/descriptive/cusum.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: QccData, options?: CusumOptions): CusumResult",
+"arguments": [
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "QccData",
+"required": true,
+"description": "one row per group, or individual values"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CusumOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "sizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc)."
+},
+{
+"id": "center",
+"type": "number",
+"tsType": "number",
+"description": "The target (default: the center of the xbar or xbar.one chart of the data)."
+},
+{
+"id": "stdDev",
+"type": "string-or-number",
+"tsType": "QccStdDevMethod | number",
+"description": "The process standard deviation or the method that estimates it (as {@link qcc})."
+},
+{
+"id": "headStart",
+"type": "number",
+"tsType": "number",
+"description": "The initial cumulative sums, in standard errors (default 0; must be in [0, decisionInterval))."
+},
+{
+"id": "decisionInterval",
+"type": "number",
+"tsType": "number",
+"description": "The number of standard errors at which a cumulative sum signals (default 5)."
+},
+{
+"id": "seShift",
+"type": "number",
+"tsType": "number",
+"description": "The shift to detect, in standard errors (default 1); the reference value is half of it."
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "QccData",
+"description": "Further groups whose sums continue those of `data`."
+},
+{
+"id": "newsizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The sizes of the groups of `newdata`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cut",
+"file": "functions/descriptive/cut.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, breaks: number | readonly number[], options?: CutOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "breaks",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "The break points (NaN among them is dropped, as R does; fewer than 2 left are an error), or a\nnumber of intervals (at least 2): then equal intervals over the range of `x`, widened by 1/1000 of the range at\neach end, as R does. That range must be finite."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CutOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "right",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Intervals closed on the right, (a, b] (default `true`); otherwise [a, b)."
+},
+{
+"id": "includeLowest",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Close the first interval on the left (or the last on the right when `right` is false). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cv",
+"file": "functions/descriptive/cv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: CvOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CvOptions",
+"required": false,
+"description": "See {@link CvOptions}; controls the coefficient-of-variation definition and missing values.",
+"options": [
+{
+"id": "unbiased",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Small-sample correction. Default `false`."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop `NaN` (R's `NA`) before computing. Default `false`: a `NaN` gives `NaN`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "density",
+"file": "functions/descriptive/density.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: KernelDensityOptions): KernelDensityResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample for kernel density estimation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KernelDensityOptions",
+"required": false,
+"description": "See {@link KernelDensityOptions}; controls bandwidth, kernel, evaluation grid, and weights.",
+"options": [
+{
+"id": "bw",
+"type": "string-or-number",
+"tsType": "number | string",
+"description": "The bandwidth (the kernel's standard deviation): a positive number, or the rule `\"nrd0\"` (default, {@link bwNrd0})\nor `\"nrd\"` ({@link bwNrd}), in any case (as R). R's `\"ucv\"`, `\"bcv\"` and `\"SJ\"` are n…"
+},
+{
+"id": "adjust",
+"type": "number",
+"tsType": "number",
+"description": "The bandwidth is `adjust * bw`. Default `1`."
+},
+{
+"id": "kernel",
+"type": "string",
+"tsType": "string",
+"description": "The kernel; a unique prefix is accepted (as R). Default `\"gaussian\"`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Weights of the observations, non-negative and finite, one per value of `x` (before missing values are removed).\nDefault: 1 / n each. As in R, weights that do not sum to 1 are used as given (with a war…"
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "The number of equally spaced output points. Default `512`."
+},
+{
+"id": "from",
+"type": "number",
+"tsType": "number",
+"description": "The first output point. Default: the smallest value minus `cut * bw`."
+},
+{
+"id": "to",
+"type": "number",
+"tsType": "number",
+"description": "The last output point. Default: the largest value plus `cut * bw`."
+},
+{
+"id": "cut",
+"type": "number",
+"tsType": "number",
+"description": "How many bandwidths beyond the data the default `from` and `to` reach. Default `3`."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove missing values (NaN) first. Default `false`: a missing value is an error (as R)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "diff",
+"file": "functions/descriptive/diff.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: DiffOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+},
+{
+"id": "options",
+"type": "diff-options",
+"tsType": "DiffOptions",
+"required": false,
+"description": "Lag and number of differencing passes.",
+"options": [
+{
+"id": "lag",
+"type": "integer",
+"tsType": "number",
+"description": "Positive integer lag."
+},
+{
+"id": "differences",
+"type": "integer",
+"tsType": "number",
+"description": "Positive integer number of passes."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ecdf",
+"file": "functions/descriptive/ecdf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): (q: number) => number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample defining the empirical distribution function."
+}
+]
+}
+]
+},
+{
+"function": "ewmaSmooth",
+"file": "functions/descriptive/ewma-smooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: EwmaSmoothOptions): EwmaSmoothResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Time or observation-order values."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Measurements to smooth, parallel to `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EwmaSmoothOptions",
+"required": false,
+"description": "See {@link EwmaSmoothOptions}; controls the smoothing weight and initial value.",
+"options": [
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"description": "The smoothing parameter (default 0.2)."
+},
+{
+"id": "start",
+"type": "number",
+"tsType": "number",
+"description": "The starting value (default: the first y in the order of x)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ewma",
+"file": "functions/descriptive/ewma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: QccData, options?: EwmaOptions): EwmaResult",
+"arguments": [
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "QccData",
+"required": true,
+"description": "one row per group, or individual values"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EwmaOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "sizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc)."
+},
+{
+"id": "center",
+"type": "number",
+"tsType": "number",
+"description": "The target and starting value (default: the center of the xbar or xbar.one chart of the data)."
+},
+{
+"id": "stdDev",
+"type": "string-or-number",
+"tsType": "QccStdDevMethod | number",
+"description": "The process standard deviation or the method that estimates it (as {@link qcc})."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"description": "The smoothing parameter in [0, 1] (default 0.2)."
+},
+{
+"id": "nsigmas",
+"type": "number",
+"tsType": "number",
+"description": "The number of standard deviations of the limits (default 3)."
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "QccData",
+"description": "Further groups smoothed on from `data`."
+},
+{
+"id": "newsizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The sizes of the groups of `newdata`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "findInterval",
+"file": "functions/descriptive/find-interval.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, vec: readonly number[], options?: FindIntervalOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values to locate in the intervals."
+},
+{
+"id": "vec",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Non-decreasing numeric interval boundaries."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FindIntervalOptions",
+"required": false,
+"description": "See {@link FindIntervalOptions}; controls interval closure and handling of out-of-range values.",
+"options": [
+{
+"id": "rightmostClosed",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Treat the last interval as closed on the right (with `leftOpen`, the first as closed on the left)."
+},
+{
+"id": "allInside",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Give 1 instead of 0 left of the first point and N - 1 instead of N at or right of the last (N = `vec.length`)."
+},
+{
+"id": "leftOpen",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Intervals (v_i, v_(i+1)] instead of [v_i, v_(i+1))."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "fivenum",
+"file": "functions/descriptive/fivenum.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample): [number, number, number, number, number]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric observations; NaN values are always omitted."
+}
+]
+}
+]
+},
+{
+"function": "fromRows",
+"file": "functions/descriptive/from-rows.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(rows: readonly Readonly<Record<string, unknown>>[], options?: FromRowsOptions): DataFrame",
+"arguments": [
+{
+"id": "rows",
+"type": "typescript-type",
+"tsType": "readonly Readonly<Record<string, unknown>>[]",
+"required": true,
+"description": "Records to convert into column-oriented data-frame storage."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FromRowsOptions",
+"required": false,
+"description": "See {@link FromRowsOptions}; controls column discovery and missing-value filling.",
+"options": [
+{
+"id": "columns",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ftable",
+"file": "functions/descriptive/ftable.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: TableInput, options?: FtableOptions): FlatTable",
+"arguments": [
+{
+"id": "table",
+"type": "typescript-type",
+"tsType": "TableInput",
+"required": true,
+"description": "Contingency table to flatten for display."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FtableOptions",
+"required": false,
+"description": "See {@link FtableOptions}; controls the displayed margins and row / column arrangement.",
+"options": [
+{
+"id": "rowVars",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"description": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones."
+},
+{
+"id": "colVars",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"description": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "geometricMean",
+"file": "functions/descriptive/geometricMean.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric observations."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Missing-value handling.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN observations before computing."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "hist",
+"file": "functions/descriptive/hist.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: HistOptions): HistResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample to bin."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HistOptions",
+"required": false,
+"description": "See {@link HistOptions}; controls breaks, inclusion rules, labels, and frequency / density output.",
+"options": [
+{
+"id": "breaks",
+"type": "typescript-type",
+"tsType": "\"FD\" | \"Freedman-Diaconis\" | \"Scott\" | \"Sturges\" | number | readonly number[]",
+"description": "Break points (finite: an infinite or NaN one is an error), a number of cells (a suggestion for pretty), or a\nrule: `\"Sturges\"` (default), `\"Scott\"` or `\"FD\"` (Freedman-Diaconis)."
+},
+{
+"id": "right",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Cells closed on the right, (a, b] (default `true`)."
+},
+{
+"id": "includeLowest",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Close the first cell on the left (the last on the right when `right` is false). Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "IQR",
+"file": "functions/descriptive/iqr.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: QuantileOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+},
+{
+"id": "options",
+"type": "quantile-options",
+"tsType": "QuantileOptions",
+"required": false,
+"description": "Quantile definition and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "number",
+"tsType": "number",
+"description": "Hyndman-Fan quantile definition, integer 1 through 9."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN observations before computing."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kurtosis",
+"file": "functions/descriptive/kurtosis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: MomentOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MomentOptions",
+"required": false,
+"description": "See {@link MomentOptions}; selects the kurtosis estimator and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "number",
+"tsType": "1 | 2 | 3",
+"description": "e1071's type: 1, 2 or 3. Default `3`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "lowess",
+"file": "functions/descriptive/lowess.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: LowessOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric predictor values."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric response values corresponding to `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LowessOptions",
+"required": false,
+"description": "See {@link LowessOptions}; controls span, robustness iterations, and interpolation step.",
+"options": [
+{
+"id": "f",
+"type": "number",
+"tsType": "number",
+"description": "The smoother span: the fraction of the points that influence each fit. Default `2/3`; must be positive."
+},
+{
+"id": "iter",
+"type": "number",
+"tsType": "number",
+"description": "The number of robustifying iterations. Default `3`; truncated to an integer (as R)."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"description": "Points closer than `delta` to the last fitted one are interpolated instead of fitted. Default 1% of the range\nof `x`; must be finite and non-negative."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mad",
+"file": "functions/descriptive/mad.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: MadOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MadOptions",
+"required": false,
+"description": "See {@link MadOptions}; controls the center and scaling constant.",
+"options": [
+{
+"id": "center",
+"type": "number",
+"tsType": "number",
+"description": "Centre. Default: the median (`NaN` if `x` has a missing value and `naRm` is not set)."
+},
+{
+"id": "constant",
+"type": "number",
+"tsType": "number",
+"description": "Scale factor. Default `1.4826` (consistent for the normal standard deviation)."
+},
+{
+"id": "low",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For an even count n, take the lower of the two middle absolute deviations (the \"lo-median\"): the (n / 2)-th\nsmallest. As in R, n counts the missing values unless `naRm` removed them, the k-th smallest…"
+},
+{
+"id": "high",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For an even count n, take the higher one (the \"hi-median\"): the (n / 2 + 1)-th smallest, as for `low`. Both `low` and `high` is an error for an even count."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop `NaN` (R's `NA`) before computing. Default `false`: a `NaN` gives `NaN`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "marginTable",
+"file": "functions/descriptive/margin-table.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: TableInput, margin?: number | readonly (number | string)[] | string): ContingencyTable",
+"arguments": [
+{
+"id": "table",
+"type": "typescript-type",
+"tsType": "TableInput",
+"required": true,
+"description": "Contingency table to aggregate."
+},
+{
+"id": "margin",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string | undefined",
+"required": false,
+"description": "Margins to retain, by dimension name or index; omitted to sum over all dimensions."
+}
+]
+}
+]
+},
+{
+"function": "mean",
+"file": "functions/descriptive/mean.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: MeanOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "mean-options",
+"tsType": "MeanOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "trim",
+"type": "number",
+"tsType": "number",
+"description": "Fraction trimmed from each tail before computing the mean."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "meanAD",
+"file": "functions/descriptive/meanAD.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: MeanADOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric observations."
+},
+{
+"id": "options",
+"type": "mean-ad-options",
+"tsType": "MeanADOptions",
+"required": false,
+"description": "Center used for the absolute deviations.",
+"options": [
+{
+"id": "center",
+"type": "mean-ad-center",
+"tsType": "\"mean\" | \"median\" | number",
+"description": "Use the mean, median, or an explicit numeric center."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "medianChart",
+"file": "functions/descriptive/median-chart.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(values: readonly number[], groups: readonly (number | string)[]): MedianChartResult",
+"arguments": [
+{
+"id": "values",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "the observations"
+},
+{
+"id": "groups",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"required": true,
+"description": "the subgroup of each observation (groups in order of first appearance)"
+}
+]
+}
+]
+},
+{
+"function": "median",
+"file": "functions/descriptive/median.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "medpolish",
+"file": "functions/descriptive/medpolish.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], options?: MedpolishOptions): MedpolishResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Numeric two-way table to decompose into row effects, column effects, and residuals."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MedpolishOptions",
+"required": false,
+"description": "See {@link MedpolishOptions}; controls missing-value handling and the iteration limit.",
+"options": [
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "The relative tolerance on the sum of absolute residuals. Default `0.01`."
+},
+{
+"id": "maxiter",
+"type": "number",
+"tsType": "number",
+"description": "The largest number of iterations. Default `10`."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore missing values in the medians (their residuals stay NaN). Default `false`: an error."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "merge",
+"file": "functions/descriptive/merge.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: DataFrame, y: DataFrame, options?: MergeOptions): DataFrame",
+"arguments": [
+{
+"id": "x",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "First data frame."
+},
+{
+"id": "y",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Second data frame."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MergeOptions",
+"required": false,
+"description": "See {@link MergeOptions}; specifies join keys and join type.",
+"options": [
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The key columns, in both frames. Default: the column names common to both, in x's order."
+},
+{
+"id": "byX",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The key columns of x. Default `by`."
+},
+{
+"id": "byY",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The key columns of y (as many as `byX`, matched in order). Default `by`."
+},
+{
+"id": "all",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep the rows of both frames that have no match. Default `false`."
+},
+{
+"id": "allX",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep the rows of x that have no match in y (y's columns missing). Default `all`."
+},
+{
+"id": "allY",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep the rows of y that have no match in x (x's columns missing). Default `all`."
+},
+{
+"id": "sort",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Order the rows by the key. Default `true`."
+},
+{
+"id": "suffixes",
+"type": "typescript-type",
+"tsType": "readonly [string, string]",
+"description": "Appended to the names of the non-key columns that occur in both frames. Default `[\".x\", \".y\"]`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "modes",
+"file": "functions/descriptive/modes.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample): { value: number[]; frequency: number; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric observations."
+}
+]
+}
+]
+},
+{
+"function": "mqcc",
+"file": "functions/descriptive/mqcc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: readonly (readonly (readonly number[])[])[] | readonly (readonly number[])[], options?: MqccOptions): MqccResult",
+"arguments": [
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "readonly (readonly (readonly number[])[])[] | readonly (readonly number[])[]",
+"required": true,
+"description": "Matrix or array of subgroup matrices containing the multivariate quality-control observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MqccOptions",
+"required": false,
+"description": "See {@link MqccOptions}; selects the chart type, subgroup structure, and control-limit settings.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"T2\" | \"T2.single\"",
+"description": "`\"T2\"` (subgrouped data, default when data is a list of matrices) or `\"T2.single\"` (one row per observation)."
+},
+{
+"id": "center",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The center of the variables (default estimated); for `\"T2.single\"` the covariance estimated is about it."
+},
+{
+"id": "cov",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The covariance matrix of the variables (default estimated)."
+},
+{
+"id": "predLimits",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute the prediction (phase II) limits too (default false)."
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "readonly (readonly (readonly number[])[])[] | readonly (readonly number[])[]",
+"description": "Further groups (rows) charted with the phase I center and covariance."
+},
+{
+"id": "confidenceLevel",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level of the limits, in (0, 1) (default (1 - 0.0027)^p)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "naOmit",
+"file": "functions/descriptive/na-omit.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Float64Array | readonly number[]): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "Numeric or categorical vector from which missing values are omitted."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "<T extends boolean | number | string>(x: readonly (T | null)[]): T[]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly (T | null)[]",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "<D extends DataFrame>(x: D): D",
+"arguments": [
+{
+"id": "x",
+"type": "data-frame",
+"tsType": "D",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "ocCurves",
+"file": "functions/descriptive/oc-curves.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(chart: QccResult, options?: OcCurvesOptions): OcCurvesResult",
+"arguments": [
+{
+"id": "chart",
+"type": "typescript-type",
+"tsType": "QccResult",
+"required": true,
+"description": "a result of {@link qcc }"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OcCurvesOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "n",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Group sizes of the curves (xbar, R, S; default the chart's size and 1 or 2, 5, 10, 15, 20)."
+},
+{
+"id": "c",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Shifts of the mean in sigma units (xbar) or ratios of the new sigma (R, S)."
+},
+{
+"id": "nsigmas",
+"type": "number",
+"tsType": "number",
+"description": "The number of sigmas of the limits (default the chart's; probability limits when the chart has them)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "paretoChart",
+"file": "functions/descriptive/pareto-chart.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: Readonly<Record<string, number>> | readonly number[], names?: readonly string[]): ParetoChartResult",
+"arguments": [
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, number>> | readonly number[]",
+"required": true,
+"description": "Category frequencies, as a numeric vector or a name-to-frequency record."
+},
+{
+"id": "names",
+"type": "string-vector",
+"tsType": "readonly string[] | undefined",
+"required": false,
+"description": "Optional category labels corresponding to the values."
+}
+]
+}
+]
+},
+{
+"function": "pivotLonger",
+"file": "functions/descriptive/pivot-longer.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: DataFrame, options: PivotLongerOptions): DataFrame",
+"arguments": [
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Wide data frame to reshape into longer form."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PivotLongerOptions",
+"required": true,
+"description": "See {@link PivotLongerOptions}; selects columns to pivot and the names of the output columns.",
+"options": [
+{
+"id": "cols",
+"type": "typescript-type",
+"tsType": "((name: string) => boolean) | readonly string[]",
+"description": "The columns to pivot: their names, in this order, or a test of the name (selecting in the data's order)."
+},
+{
+"id": "namesTo",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The columns to make from the names, one per part of the names. `\".value\"` marks the part that names the value\ncolumns. With `[]`, no columns are made from the names (namesSep and namesPattern are not …"
+},
+{
+"id": "namesPrefix",
+"type": "string",
+"tsType": "string",
+"description": "A regular expression whose match at the start of the names is removed."
+},
+{
+"id": "namesSep",
+"type": "string",
+"tsType": "string",
+"description": "A regular expression at whose matches the names are split into the parts."
+},
+{
+"id": "namesPattern",
+"type": "string",
+"tsType": "string",
+"description": "A regular expression whose capture groups are the parts of the names."
+},
+{
+"id": "namesTransform",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, (part: string) => DataValue>>",
+"description": "Functions applied to the parts, by `namesTo` column (the part as a string; missing parts stay missing). Own\nproperties only: a `namesTo` column named toString has no transform unless one is given. The…"
+},
+{
+"id": "valuesTo",
+"type": "string",
+"tsType": "string",
+"description": "The name of the value column (without `\".value\"` in `namesTo`). Default `\"value\"`."
+},
+{
+"id": "valuesDropNa",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the rows where every value column is missing. Default `false`."
+},
+{
+"id": "colsVary",
+"type": "string",
+"tsType": "\"fastest\" | \"slowest\"",
+"description": "`\"fastest\"` (default): the pivoted columns vary within each input row; `\"slowest\"`: all rows for each column in\nturn. Any other value is an error, as in tidyr."
+},
+{
+"id": "onWarning",
+"type": "typescript-type",
+"tsType": "(message: string) => void",
+"description": "Called with each of tidyr's warnings, once per distinct warning, in order. Default: the warnings go to the handler\nof {@link setWarningHandler } (none by default)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pivotWider",
+"file": "functions/descriptive/pivot-wider.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: DataFrame, options?: PivotWiderOptions): DataFrame",
+"arguments": [
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Long data frame to reshape into wider form."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PivotWiderOptions",
+"required": false,
+"description": "See {@link PivotWiderOptions}; selects identifier, name, and value columns.",
+"options": [
+{
+"id": "namesFrom",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The column (or columns) whose values name the new columns (at least one). Default `\"name\"`."
+},
+{
+"id": "valuesFrom",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The column (or columns) whose values fill the new columns (at least one). Default `\"value\"`."
+},
+{
+"id": "idCols",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The columns that identify a row of the result. Default: every column not in `namesFrom` or `valuesFrom`, in the\ndata's order; when given, the other columns are dropped (a column of `namesFrom` or `val…"
+},
+{
+"id": "namesPrefix",
+"type": "string",
+"tsType": "string",
+"description": "Put before each new name. Default `\"\"`."
+},
+{
+"id": "namesSep",
+"type": "string",
+"tsType": "string",
+"description": "Joins the values of several `namesFrom` columns, and a value column's name to the name. Default `\"_\"`."
+},
+{
+"id": "namesSort",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Sort the names (by the first `namesFrom` column, then the next) instead of taking them in order of appearance."
+},
+{
+"id": "namesVary",
+"type": "string",
+"tsType": "\"fastest\" | \"slowest\"",
+"description": "With several `valuesFrom`: `\"fastest\"` (default) all names for each value column; `\"slowest\"` each value column\nfor each name. Any other value is an error, as in tidyr."
+},
+{
+"id": "valuesFill",
+"type": "typescript-type",
+"tsType": "DataValue | Readonly<Record<string, DataValue>>",
+"description": "The value of a cell that no row fills, or such values by value column. Default: missing. As in tidyr, it is cast\nto the type of the value column: a boolean becomes 0 or 1 in a numeric column, 0 and 1 …"
+},
+{
+"id": "valuesFn",
+"type": "typescript-type",
+"tsType": "PivotSummary | Readonly<Record<string, PivotSummary>>",
+"description": "Summarises the values of each filled cell, or such functions by value column. As in tidyr, the results for one\nvalue column take one common type: booleans become 0 and 1 if any result is a number; str…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ppoints",
+"file": "functions/descriptive/ppoints.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: Sample | number, options?: PpointsOptions): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "numeric-scalar-or-vector",
+"tsType": "Sample | number",
+"required": true,
+"description": "Number of plotting positions, or a sample whose length determines the number of positions."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PpointsOptions",
+"required": false,
+"description": "See {@link PpointsOptions}; controls the offset used in the plotting-position formula.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "The offset, in [0, 1] in practice (R does not check it). Default `3/8` for n <= 10, else `1/2`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pretty",
+"file": "functions/descriptive/pretty.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: PrettyOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose range determines the pretty break sequence."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PrettyOptions",
+"required": false,
+"description": "See {@link PrettyOptions}; controls the target number of intervals and endpoint expansion.",
+"options": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Desired number of intervals. Default `5`. Truncated towards 0 to an integer (as in R); `NaN`, a negative value\nor one of 2^31 or more in absolute value is an error (unless `x` has no finite values)."
+},
+{
+"id": "minN",
+"type": "number",
+"tsType": "number",
+"description": "Minimal number of intervals. Default `n / 3` rounded down (computed from `n` before it is truncated). Truncated\ntowards 0 to an integer (as in R); `NaN`, a negative value or one greater than `n` is an…"
+},
+{
+"id": "shrinkSml",
+"type": "number",
+"tsType": "number",
+"description": "Factor applied to the cell when the range is very small. Default `0.75`. Must be finite and positive (as in R)."
+},
+{
+"id": "highUBias",
+"type": "number",
+"tsType": "number",
+"description": "Bias towards larger units. Default `1.5`. Must be finite and non-negative (as in R)."
+},
+{
+"id": "u5Bias",
+"type": "number",
+"tsType": "number",
+"description": "Bias towards 5 over 2 times a power of 10. Default `0.5 + 1.5 * highUBias`. Must be finite and non-negative (as\nin R)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "processCapability",
+"file": "functions/descriptive/process-capability.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(chart: QccResult, specLimits: readonly [number, number] | readonly number[], options?: ProcessCapabilityOptions): ProcessCapabilityResult",
+"arguments": [
+{
+"id": "chart",
+"type": "typescript-type",
+"tsType": "QccResult",
+"required": true,
+"description": "an xbar or xbar.one chart ({@link qcc })"
+},
+{
+"id": "specLimits",
+"type": "typescript-type",
+"tsType": "readonly [number, number] | readonly number[]",
+"required": true,
+"description": "[LSL, USL]; NaN for a one-sided specification"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ProcessCapabilityOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "target",
+"type": "number",
+"tsType": "number",
+"description": "The target (default the middle of the specification limits)."
+},
+{
+"id": "stdDev",
+"type": "number",
+"tsType": "number",
+"description": "The within-group standard deviation (default the chart's)."
+},
+{
+"id": "nsigmas",
+"type": "number",
+"tsType": "number",
+"description": "The number of sigmas (default the chart's)."
+},
+{
+"id": "confidenceLevel",
+"type": "number",
+"tsType": "number",
+"description": "The level of the confidence intervals, in (0, 1) (default 0.95)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "prod",
+"file": "functions/descriptive/prod.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional missing-value handling.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computing."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "propTable",
+"file": "functions/descriptive/prop-table.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: TableInput, margin?: number | readonly (number | string)[] | string): ContingencyTable",
+"arguments": [
+{
+"id": "table",
+"type": "typescript-type",
+"tsType": "TableInput",
+"required": true,
+"description": "Contingency table to convert to proportions."
+},
+{
+"id": "margin",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string | undefined",
+"required": false,
+"description": "Margins over which proportions are computed, by dimension name or index."
+}
+]
+}
+]
+},
+{
+"function": "qccGroups",
+"file": "functions/descriptive/qcc-groups.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: readonly number[], sample: readonly (number | string)[]): QccGroupsResult",
+"arguments": [
+{
+"id": "data",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Individual observations to group into samples."
+},
+{
+"id": "sample",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"required": true,
+"description": "Sample identifier for each observation in `data`."
+}
+]
+}
+]
+},
+{
+"function": "qccOverdispersionTest",
+"file": "functions/descriptive/qcc-overdispersion-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: QccOverdispersionTestOptions): QccOverdispersionTestResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Observed counts or proportions used by the overdispersion test."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QccOverdispersionTestOptions",
+"required": false,
+"description": "See {@link QccOverdispersionTestOptions}; supplies the sample sizes and test settings.",
+"options": [
+{
+"id": "size",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The sample sizes (binomial data)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"binomial\" | \"poisson\"",
+"description": "`\"binomial\"` (default when sizes are given) or `\"poisson\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qcc",
+"file": "functions/descriptive/qcc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: QccData, options?: QccOptions): QccResult",
+"arguments": [
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "QccData",
+"required": true,
+"description": "one value per group, or one row per group"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QccOptions",
+"required": false,
+"description": "the chart `type` and the options of qcc",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "QccType",
+"description": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\"."
+},
+{
+"id": "sizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are use…"
+},
+{
+"id": "center",
+"type": "number",
+"tsType": "number",
+"description": "The center (target) of the statistic; estimated from the data when not given."
+},
+{
+"id": "stdDev",
+"type": "string-or-number",
+"tsType": "QccStdDevMethod | number",
+"description": "The process standard deviation, or the method that estimates it. Defaults: `\"UWAVE-R\"` for xbar (`\"RMSDF\"` when a\ngroup is larger than 25, as qcc) and R, `\"UWAVE-SD\"` for S, `\"MR\"` for xbar.one."
+},
+{
+"id": "limits",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Control limits `[LCL, UCL]` to use instead of computing them."
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "QccData",
+"description": "Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`)."
+},
+{
+"id": "newsizes",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows)."
+},
+{
+"id": "labels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Labels of the groups (and of the groups of `newdata`, `newlabels`)."
+},
+{
+"id": "newlabels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Labels of the groups of `newdata`."
+},
+{
+"id": "nsigmas",
+"type": "number",
+"tsType": "number",
+"description": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven."
+},
+{
+"id": "confidenceLevel",
+"type": "number",
+"tsType": "number",
+"description": "A probability in (0, 1): probability limits at this level instead of `nsigmas`."
+},
+{
+"id": "runLength",
+"type": "number",
+"tsType": "number",
+"description": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption)."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qqline",
+"file": "functions/descriptive/qqline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: Sample, options?: QqlineOptions): { intercept: number; slope: number; }",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample used to calculate the reference line."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QqlineOptions",
+"required": false,
+"description": "See {@link QqlineOptions}; selects the quantile pair used to define the line.",
+"options": [
+{
+"id": "probs",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "The two probabilities the line passes through. Default `[0.25, 0.75]`."
+},
+{
+"id": "qtype",
+"type": "number",
+"tsType": "number",
+"description": "The quantile type of `y` (as {@link quantile}). Default `7`."
+},
+{
+"id": "distribution",
+"type": "typescript-type",
+"tsType": "(p: number) => number",
+"description": "The quantile function of the reference distribution. Default the standard normal's."
+},
+{
+"id": "datax",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Swap the axes: the line for a plot with the data on the x axis. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qqnorm",
+"file": "functions/descriptive/qqnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: Sample): QqnormResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample whose normal quantiles are compared with theoretical normal scores."
+}
+]
+}
+]
+},
+{
+"function": "quantile",
+"file": "functions/descriptive/quantile.json",
+"overloads": [
+{
+"overload": "single-probability",
+"tsSignature": "(x: Sample, probs: number, options?: QuantileOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+},
+{
+"id": "probs",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability in [0, 1]."
+},
+{
+"id": "options",
+"type": "quantile-options",
+"tsType": "QuantileOptions | undefined",
+"required": false,
+"description": "Quantile definition and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "number",
+"tsType": "number",
+"description": "Hyndman-Fan quantile definition (integer 1 through 9)."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN observations before computing."
+}
+]
+}
+]
+},
+{
+"overload": "probability-vector",
+"tsSignature": "(x: Sample, probs?: readonly number[], options?: QuantileOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations."
+},
+{
+"id": "probs",
+"type": "numeric-vector",
+"tsType": "readonly number[] | undefined",
+"required": false,
+"description": "Probabilities in [0, 1]."
+},
+{
+"id": "options",
+"type": "quantile-options",
+"tsType": "QuantileOptions | undefined",
+"required": false,
+"description": "Quantile definition and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "number",
+"tsType": "number",
+"description": "Hyndman-Fan quantile definition (integer 1 through 9)."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN observations before computing."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "range",
+"file": "functions/descriptive/range.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): [number, number]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rank",
+"file": "functions/descriptive/rank.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: RankOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric observations to rank; NaN values are handled according to naLast."
+},
+{
+"id": "options",
+"type": "rank-options",
+"tsType": "RankOptions",
+"required": false,
+"description": "Tie-ranking and NaN-placement options.",
+"options": [
+{
+"id": "tiesMethod",
+"type": "rank-ties-method",
+"tsType": "TiesMethod",
+"description": "How equal observations share or receive ranks."
+},
+{
+"id": "naLast",
+"type": "rank-na-last",
+"tsType": "\"first\" | \"keep\" | \"last\"",
+"description": "Where NaN observations appear in the result."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "scale",
+"file": "functions/descriptive/scale.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample | readonly (readonly number[])[], options?: ScaleOptions): { scaled: number[][]; center?: number[]; scale?: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[]",
+"required": true,
+"description": "Numeric vector or matrix to center and / or scale."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ScaleOptions",
+"required": false,
+"description": "See {@link ScaleOptions}; controls centering, scaling, and returned transformation parameters.",
+"options": [
+{
+"id": "center",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Subtract the column means (`true`, default), nothing (`false`) or the given values."
+},
+{
+"id": "scale",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Divide by the root mean square of each (centred) column, sqrt(sum v^2 / (n - 1)) (`true`, default: the standard\ndeviation when centred), by nothing (`false`) or by the given values."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "sd",
+"file": "functions/descriptive/sd.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "shewhartRules",
+"file": "functions/descriptive/shewhart-rules.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(statistics: readonly number[], center: number | readonly number[], limits: { lcl: readonly number[]; ucl: readonly number[]; }, options?: { runLength?: number; }): QccViolations",
+"arguments": [
+{
+"id": "statistics",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Statistics plotted in time order."
+},
+{
+"id": "center",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Center line, as one value or one value per statistic."
+},
+{
+"id": "limits",
+"type": "typescript-type",
+"tsType": "{ lcl: readonly number[]; ucl: readonly number[]; }",
+"required": true,
+"description": "Lower and upper control limits, each as one value per statistic."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ runLength?: number; }",
+"required": false,
+"description": "Set `runLength` to the length of a run on one side of the center.",
+"options": [
+{
+"id": "runLength",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "skewness",
+"file": "functions/descriptive/skewness.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: MomentOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MomentOptions",
+"required": false,
+"description": "See {@link MomentOptions}; selects the skewness estimator and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "number",
+"tsType": "1 | 2 | 3",
+"description": "e1071's type: 1, 2 or 3. Default `3`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "split",
+"file": "functions/descriptive/split.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>",
+"arguments": [
+{
+"id": "x",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": ""
+},
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "GroupingLabels | readonly GroupingLabels[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplitOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "drop",
+"type": "boolean",
+"tsType": "boolean",
+"description": "With several factors, leave out the combinations without a row. Default `false`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is…",
+"keys": [
+{
+"key": "f",
+"appliesTo": "one factor",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "f"
+}
+},
+{
+"keysFrom": "f",
+"appliesTo": "several factors (the keys f[0], f[1], ... by position)",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator of the levels in the names of combinations. Default `\".\"`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike>",
+"required": true,
+"description": ""
+},
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "GroupingLabels | readonly GroupingLabels[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplitOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "drop",
+"type": "boolean",
+"tsType": "boolean",
+"description": "With several factors, leave out the combinations without a row. Default `false`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is…",
+"keys": [
+{
+"key": "f",
+"appliesTo": "one factor",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "f"
+}
+},
+{
+"keysFrom": "f",
+"appliesTo": "several factors (the keys f[0], f[1], ... by position)",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator of the levels in the names of combinations. Default `\".\"`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "<T>(x: readonly T[], f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, T[]>",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly T[]",
+"required": true,
+"description": ""
+},
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "GroupingLabels | readonly GroupingLabels[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplitOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "drop",
+"type": "boolean",
+"tsType": "boolean",
+"description": "With several factors, leave out the combinations without a row. Default `false`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is…",
+"keys": [
+{
+"key": "f",
+"appliesTo": "one factor",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "f"
+}
+},
+{
+"keysFrom": "f",
+"appliesTo": "several factors (the keys f[0], f[1], ... by position)",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator of the levels in the names of combinations. Default `\".\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "subset",
+"file": "functions/descriptive/subset.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: DataFrame, keep: ((row: DataRow) => boolean | null | undefined) | readonly (boolean | null)[], options?: SubsetOptions): DataFrame",
+"arguments": [
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Source data frame."
+},
+{
+"id": "keep",
+"type": "typescript-type",
+"tsType": "((row: DataRow) => boolean | null | undefined) | readonly (boolean | null)[]",
+"required": true,
+"description": "Row-selection mask or predicate applied to each row."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SubsetOptions",
+"required": false,
+"description": "See {@link SubsetOptions}; selects columns to retain.",
+"options": [
+{
+"id": "select",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to keep, in this order. Default: all, in their order."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "sum",
+"file": "functions/descriptive/sum.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "table",
+"file": "functions/descriptive/table.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: TableOptions): { values: number[]; counts: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose frequencies are tabulated."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TableOptions",
+"required": false,
+"description": "See {@link TableOptions}; controls whether missing values are counted.",
+"options": [
+{
+"id": "useNA",
+"type": "string",
+"tsType": "\"always\" | \"ifany\" | \"no\"",
+"description": "Count missing values: `\"no\"` (default), `\"ifany\"` (when there are some) or `\"always\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tabulate",
+"file": "functions/descriptive/tabulate.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bin: Sample, nbins?: number): number[]",
+"arguments": [
+{
+"id": "bin",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Values whose integer frequencies are counted."
+},
+{
+"id": "nbins",
+"type": "number",
+"tsType": "number | undefined",
+"required": false,
+"description": "Optional number of bins; values outside 1..nbins are not counted."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(bin: Sample, options: TabulateOptions): number[]",
+"arguments": [
+{
+"id": "bin",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Values whose integer frequencies are counted."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TabulateOptions",
+"required": true,
+"description": "See {@link TabulateOptions}; sets the number of bins.",
+"options": [
+{
+"id": "nbins",
+"type": "number",
+"tsType": "number",
+"description": "Number of bins. Default max(1, bin); truncated towards 0, as R does."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tapply",
+"file": "functions/descriptive/tapply.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T, R>(x: Float64Array | readonly T[], index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options?: TapplyOptions): TapplyResult<R>",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Float64Array<ArrayBufferLike> | readonly T[]",
+"required": true,
+"description": ""
+},
+{
+"id": "index",
+"type": "typescript-type",
+"tsType": "GroupingLabels | readonly GroupingLabels[]",
+"required": true,
+"description": ""
+},
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "(values: T[]) => R",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TapplyOptions",
+"required": false,
+"description": "See {@link TapplyOptions} (the order of the groups).",
+"options": [
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of the grouping factor in order, `{ index: [...] }` (with several factors `\"index[0]\"`, `\"index[1]\"`,\n...), as R's `factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` …",
+"keys": [
+{
+"key": "index",
+"appliesTo": "one factor",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "index"
+}
+},
+{
+"keysFrom": "index",
+"appliesTo": "several factors (the keys index[0], index[1], ... by position)",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "toRows",
+"file": "functions/descriptive/to-rows.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: DataFrame): DataRow[]",
+"arguments": [
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Column-oriented data frame to convert into row records."
+}
+]
+}
+]
+},
+{
+"function": "unique",
+"file": "functions/descriptive/unique.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values whose distinct values are returned in first-occurrence order."
+}
+]
+}
+]
+},
+{
+"function": "variance",
+"file": "functions/descriptive/variance.json",
+"overloads": [
+{
+"overload": "vector",
+"tsSignature": "(x: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "Optional summary settings.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove NaN values before computation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "weightedMean",
+"file": "functions/descriptive/weighted-mean.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, w: Sample, options?: NaRmOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Numeric values to average."
+},
+{
+"id": "w",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Nonnegative weights corresponding to `x`."
+},
+{
+"id": "options",
+"type": "na-rm-options",
+"tsType": "NaRmOptions",
+"required": false,
+"description": "See {@link NaRmOptions}; controls removal of missing values.",
+"options": [
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop `NaN` (R's `NA`) before computing. Default `false`: a `NaN` gives `NaN`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "xtabs",
+"file": "functions/descriptive/xtabs.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: XtabsOptions): ContingencyTable",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula specifying the table dimensions and optional frequency weights."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the variables named in `formula`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "XtabsOptions",
+"required": false,
+"description": "See {@link XtabsOptions}; controls sparse output, missing values, and weighting.",
+"options": [
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Weights to sum instead of counting rows (as a left-hand side): an array parallel to the rows, or a column's name."
+},
+{
+"id": "addNA",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Count missing values as a level `\"NA\"`, the last (R's `addNA = TRUE`). Default `false`: such rows are left out."
+},
+{
+"id": "dropUnusedLevels",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Leave out the levels with no row (R's `drop.unused.levels`; a row left out for a missing value in another factor still counts, as in R). Default `false`."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing.",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a factor of the formula",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of its rows, columns or layers."
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]

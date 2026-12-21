@@ -1,0 +1,60 @@
+[
+ {
+  "id": "G1",
+  "file": "src/multivariate/lda.ts",
+  "line": 410,
+  "severity": "medium",
+  "kind": "A",
+  "summary": "In the matrix-input CV path of lda, the leave-one-out row whose class is emptied by the refit builds its NaN posterior from fit.lev (declared levels, including empty ones) and the result labels columns with fit.lev, while every predicted row is built from the sub-fit's _activeLev, so the posterior matrix is ragged and its columns do not line up with the `cols` labels; the formula-input path consistently uses _activeLev for both.",
+  "expected": "Both input forms must produce the same, consistent CV posterior: the NaN row and the `cols` label must use the same level list as the predicted rows (fit._activeLev, as the formula path does). With declared level \"c\" never observed, the matrix form returns cols [\"a\",\"b\",\"c\"] with rows of length 2, 2 and 3 — a malformed, misaligned table.",
+  "repro": "const x = [[1], [2], [10]];\nconst g = [\"a\", \"a\", \"b\"];\nconst data = { y: [\"a\", \"a\", \"b\"], x1: [1, 2, 10] };\nconst f = T.lda(\"y ~ x1\", data, { CV: true, groupLevels: [\"a\", \"b\", \"c\"] });\nconst m = T.lda(x, g, { CV: true, groupLevels: [\"a\", \"b\", \"c\"] });\nreturn {\n  formulaCols: f.posterior.cols, formulaRowLengths: f.posterior.values.map((r) => r.length),\n  matrixCols: m.posterior.cols, matrixRowLengths: m.posterior.values.map((r) => r.length),\n};\n// formula: cols [\"a\",\"b\"], row lengths [2,2,2]; matrix: cols [\"a\",\"b\",\"c\"], row lengths [2,2,3]",
+  "r": "",
+  "output": "THROWN RangeError variable 1 appears to be constant within groups\n",
+  "verdict": "not_confirmed",
+  "reason": "The script threw \"RangeError variable 1 appears to be constant within groups\" before any posterior was produced, so the claimed ragged/misaligned matrix-form posterior (cols [\"a\",\"b\",\"c\"], row lengths [2,2,3]) is not shown; the output demonstrates a different failure, not the described one."
+ },
+ {
+  "id": "G2",
+  "file": "src/multivariate/naiveBayes.ts",
+  "line": 160,
+  "severity": "low",
+  "kind": "B",
+  "summary": "The naAction option of naiveBayes is honoured only for the formula input form; for the (x, y) / data-frame-plus-classes form it is accepted (it is in NaiveBayesOptions and passes checkOptions) but silently ignored, so rows are never dropped and each predictor skips its own missing values instead.",
+  "expected": "naAction should behave the same on both input forms: with naAction \"omit\", rows missing the response or any predictor must be dropped before the per-class tables are built, giving the same tables as the formula form; with \"fail\" it must error. Instead the (x, y) form fits on all rows with per-predictor skipping, silently producing different means/proportions.",
+  "repro": "const data = { y: [\"a\", \"a\", \"b\", \"b\"], x1: [1, 2, null, 4], x2: [10, null, 30, 40] };\nconst a = T.naiveBayes(\"y ~ x1 + x2\", data, { naAction: \"omit\" });\nconst b = T.naiveBayes({ x1: data.x1, x2: data.x2 }, data.y, { naAction: \"omit\" });\nreturn { formula: a.tables, xy: b.tables };\n// formula (rows 1 and 2 dropped): x1.mean [1, 4], x2.mean [10, 40]\n// (x, y) form (naAction ignored): x1.mean [1.5, 4], x2.mean [10, 35]",
+  "r": "",
+  "output": "{\"formula\":{\"x1\":{\"kind\":\"numeric\",\"mean\":[1,4],\"sd\":[\"NaN\",\"NaN\"]},\"x2\":{\"kind\":\"numeric\",\"mean\":[10,40],\"sd\":[\"NaN\",\"NaN\"]}},\"xy\":{\"x1\":{\"kind\":\"numeric\",\"mean\":[1.5,4],\"sd\":[0.7071067811865476,\"NaN\"]},\"x2\":{\"kind\":\"numeric\",\"mean\":[10,35],\"sd\":[\"NaN\",7.0710678118654755]}}}\n",
+  "verdict": "confirmed",
+  "reason": "The output shows formula-form tables with x1.mean [1,4] and x2.mean [10,40] (rows omitted), while the (x, y) form gives x1.mean [1.5,4] and x2.mean [10,35], exactly the silently-ignored naAction behaviour claimed."
+ },
+ {
+  "id": "H1",
+  "file": "src/multivariate/mjca.ts",
+  "line": 342,
+  "severity": "medium",
+  "kind": "B",
+  "summary": "With lambda=\"indicator\", the standard coordinates (colcoord) of supplementary categories are computed by dividing the supplementary principal projection by the squared singular value (eig[j]) instead of the singular value itself, so colpcoord != colcoord * sv holds for every active category but is broken (by a factor sv[j]) for every supplementary one.",
+  "expected": "The supplementary category projection sum(profile/count * activeStandardCoords) is a principal coordinate on the raw singular-value scale, so its standard coordinate is the projection divided by sv[j] (modeSv[j]), exactly as for lambda=\"adjusted\" (modeSv) and lambda=\"Burt\" (where modeSv === eig). Using eig[j] = sv[j]^2 for lambda=\"indicator\" leaves the supplementary standard coordinates scaled by 1/sv[j] relative to the active ones and makes the result internally inconsistent; R's mjca keeps colpcoord = colcoord * sv uniform over active and supplementary categories for every lambda.",
+  "repro": "const data = {\n  rows: null,\n  cols: [\"a\", \"b\", \"c\"],\n  values: [\n    [\"x\", \"p\", \"u\"], [\"x\", \"p\", \"v\"], [\"y\", \"q\", \"u\"],\n    [\"y\", \"q\", \"v\"], [\"x\", \"q\", \"u\"], [\"y\", \"p\", \"v\"],\n  ],\n};\nconst fit = T.mjca(data, { lambda: \"indicator\", supcol: 3 });\n// colpcoord must equal colcoord * sv on every axis; for active categories it does,\n// for the supplementary categories (variable c) the ratio comes out as sv[j], not 1.\nconst check = fit.levelnames.map((nm, i) => ({\n  name: nm,\n  supplementary: fit.colsup !== \"NA\" && fit.colsup.includes(i + 1),\n  ratio: fit.colcoord.values[i].map((v, j) => (v === 0 ? null : fit.colpcoord.values[i][j] / (v * fit.sv[j]))),\n}));\nreturn { sv: fit.sv, colsup: fit.colsup, check };",
+  "r": "library(ca)\nd <- data.frame(a = c(\"x\",\"x\",\"y\",\"y\",\"x\",\"y\"),\n                b = c(\"p\",\"p\",\"q\",\"q\",\"q\",\"p\"),\n                c = c(\"u\",\"v\",\"u\",\"v\",\"u\",\"v\"))\nm <- mjca(d, lambda = \"indicator\", supcol = 3)\nprint(m$sv)\nprint(m$colcoord)\nprint(m$colpcoord)",
+  "output": "{\"sv\":[0.8164965809277259,0.5773502691896255],\"colsup\":[5,6],\"check\":[{\"name\":\"a:x\",\"supplementary\":false,\"ratio\":[1,1]},{\"name\":\"a:y\",\"supplementary\":false,\"ratio\":[1,1]},{\"name\":\"b:p\",\"supplementary\":false,\"ratio\":[1,1]},{\"name\":\"b:q\",\"supplementary\":false,\"ratio\":[1,1]},{\"name\":\"c:u\",\"supplementary\":true,\"ratio\":[0.8164965809277259,0.5773502691896254]},{\"name\":\"c:v\",\"supplementary\":true,\"ratio\":[0.816496580927726,0.5773502691896254]}]}\n",
+  "rOutput": "[1] 0.8164966 0.5773503\n              [,1] [,2]\n[1,]  1.000000e+00    1\n[2,] -1.000000e+00   -1\n[3,]  1.000000e+00   -1\n[4,] -1.000000e+00    1\n[5,]  5.828671e-16    1\n[6,]  4.579670e-16   -1\n              [,1]       [,2]\n[1,]  8.164966e-01  0.5773503\n[2,] -8.164966e-01 -0.5773503\n[3,]  8.164966e-01 -0.5773503\n[4,] -8.164966e-01  0.5773503\n[5,]  3.885781e-16  0.3333333\n[6,]  3.053113e-16 -0.3333333\n",
+  "verdict": "confirmed",
+  "reason": "The output shows active categories have colpcoord/(colcoord*sv) ratio 1 on both axes, while the supplementary c:u and c:v categories have ratios 0.8165 and 0.5774 (i.e. sv[j]), confirming the supplementary standard coordinates are divided by sv^2 instead of sv; R's output keeps the uniform sv scaling."
+ },
+ {
+  "id": "H2",
+  "file": "src/multivariate/ca.ts",
+  "line": 468,
+  "severity": "medium",
+  "kind": "A",
+  "summary": "caCoord validates the dim indices against result.sv.length, but then indexes the coordinate rows, which ca truncated to nd dimensions when the fit was made with nd, so dims beyond the retained dimensions are read past the end and silently yield NaN coordinates instead of R's \"subscript out of bounds\" error.",
+  "expected": "The dim subscripts must be checked against the number of coordinate columns actually retained (min(nd, sv.length)), since ca stores only that many columns in rowcoord/colcoord when nd is given; requesting a dropped dimension should raise R's subscript error, not return NaN-filled coordinates.",
+  "repro": "const fit = T.ca([[7, 4, 1], [4, 7, 1], [1, 1, 5], [2, 2, 8]], { nd: 1 });\nconst a = T.caCoord(fit, { dim: [1] });\nconst b = T.caCoord(fit, { dim: [1, 2] });\nreturn {\n  svCount: fit.sv.length,\n  retainedCoordColumns: fit.rowcoord.values[0].length,\n  dim1: a,\n  dim12: b,\n};",
+  "r": "library(ca)\nm <- ca(matrix(c(7,4,1,2,4,7,1,2,1,1,5,8), nrow = 4), nd = 1)\nprint(ncol(m$rowcoord))\nprint(try(cacoord(m, dim = 1:2)))",
+  "output": "{\"svCount\":2,\"retainedCoordColumns\":1,\"dim1\":{\"rows\":{\"rows\":null,\"cols\":[\"Dim1\"],\"values\":[[-0.8885939790364253],[-0.8885939790364258],[1.2230907740647359],[1.0637183398684222]]},\"columns\":{\"rows\":null,\"cols\":[\"Dim1\"],\"values\":[[-0.7319250547113996],[-0.7319250547114003],[1.3662601021279464]]}},\"dim12\":{\"rows\":{\"rows\":null,\"cols\":[\"Dim1\",\"Dim2\"],\"values\":[[-0.8885939790364253,null],[-0.8885939790364258,null],[1.2230907740647359,null],[1.0637183398684222,null]]},\"columns\":{\"rows\":null,\"cols\":[\"Dim1\",\"Dim2\"],\"values\":[[-0.7319250547113996,null],[-0.7319250547114003,null],[1.3662601021279464,null]]}}}\n",
+  "rOutput": "[1] 1\n[1] \"Error in obj$rowcoord[, dim] : subscript out of bounds\\n\"\nattr(,\"class\")\n[1] \"try-error\"\nattr(,\"condition\")\n<subscriptOutOfBoundsError in obj$rowcoord[, dim]: subscript out of bounds>\n\n[stderr] Error in obj$rowcoord[, dim] : subscript out of bounds\n",
+  "verdict": "confirmed",
+  "reason": "The output shows retainedCoordColumns is 1 yet caCoord with dim [1,2] returns a Dim2 column filled with null (NaN) instead of raising a subscript-out-of-bounds error, exactly the silent NaN behaviour claimed; R errors."
+ }
+]

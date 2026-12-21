@@ -1,0 +1,40 @@
+dunnettTest stat                   2.63050065453114 3.23753926711525 -0.168621836828919
+dunnettTest p                      0.045954294698709 0.0139247182957172 1
+dunnettTest names                  lo mid hi
+kwManyOneDunnTest p                0.120639610057988 0.0495211289518356 0.997094267763589
+manyOneUTest stat                  2.40227165218863 1.98448527789496 -0.313339780720256
+kwManyOneConoverTest stat          2.67372868206072 3.17956924353167 -0.216788812058977
+dunnettTest empty first            2.63050065453114 3.23753926711525 -0.168621836828919
+dunnettTest empty first names      lo mid hi
+dunnettTest empty middle names     lo mid hi
+tukeyTest stat                     3.72008970146925 4.57857194026984 -0.23846728855572 NA 0.858482238800594 -3.95855699002497 NA NA -4.81703922882556
+tukeyTest rows                     lo mid hi
+kwAllPairsDunnTest p               0.143876441793271 0.0933892464874622 1 NA 1 0.130037778582878 NA NA 0.0719772847482237
+gamesHowellTest stat               4.61022217161123 4.32911426275043 -0.257427761425513 NA 0.803379316819412 -4.21640421640633 NA NA -4.14757288988357
+pairwise.t.test p                  0.0545324213389522 0.0257719367247861 1 NA 1 0.0514585271625991 NA NA 0.0216773293519668
+pairwise.t.test rows               lo mid hi
+TukeyHSD diff                      1.56 1.92 -0.0999999999999996 0.360000000000001 -1.66 -2.02
+TukeyHSD names                     lo-ctl mid-ctl hi-ctl mid-lo hi-lo hi-mid
+williamsTest stat                  -1.81268474591088 -1.81268474591088 -1.81268474591088
+frdManyOneNemenyiTest stat         1.22474487139159 1.46969384566991 -0.244948974278318
+pageTest stat                      -0.232379000772445
+t.test b first                     -0.397227991487705
+wilcox.test b first                45
+var.test b first                   0.766155467103723
+chisq.test rows                    12.7195767195767 1 2 6 4 1 1 1 4 0  [W] Chi-squared approximation may be incorrect
+chisq.test empty level             NaN  [W] Chi-squared approximation may be incorrect
+mcnemar.test order                 2
+kappa2 equal                       0.526627218934911
+kappa2 equal sorted                0.526627218934911
+kappa2 equal unused                0.526627218934911
+kappa2 squared num                 0.384615384615385
+kappa2 squared num order           0.384615384615385
+naiveBayes levels                  v e s
+naiveBayes apriori                 8 4 8
+lda lev                            v e s
+lda scaling                        0.730157098238951 0.231382367947759 0.21071492208171 0.61388052838057
+lda means                          5.525 6.075 5.75 3.125 3 2.875
+cuminc names                       B 1 A 1 B 2 A 2 Tests
+cuminc test                        0.138561923164917 0.113878325914598 0.709714861206223 0.735771194609813 1 1
+cuminc causes order                A 2 B 2 A 1 B 1 Tests
+tableone smd                       0.177645758306443

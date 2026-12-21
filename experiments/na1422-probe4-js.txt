@@ -1,0 +1,12 @@
+z1 bartlett no NA : ERROR: there must be at least 2 observations in each group
+z2 bartlett x NA : ERROR: there must be at least 2 observations in each group
+z3 median all NA na.rm : "NaN"
+z4 cor one complete pair : "NaN"
+z5 wilcox all NA : ERROR: not enough (non-missing) 'x' observations
+z6 kruskal all NA : ERROR: all observations are in the same group
+z7 shapiro two values : ERROR: sample size must be between 3 and 5000
+z8 table all NA : 0
+z9 acf all NA pass : {"acf":["NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN"]}
+z10 var two values : 2
+z11 cumsum all NA : ["NaN","NaN"]
+z12 lm predict factor NA : {"fit":[6.633333,"NaN"]}

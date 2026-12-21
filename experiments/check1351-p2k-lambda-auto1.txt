@@ -1,0 +1,12 @@
+x BoxCox.lambda -0.9999242 
+x BoxCox.lambda lower 0 4.102259e-05 
+x BoxCox.lambda lower -0.9 -0.8999268 
+x auto.arima auto -0.8999268 
+x auto.arima auto stationary -0.8999268 
+x Arima auto -0.8999268 
+z BoxCox.lambda 1.999924 
+z BoxCox.lambda lower 0 1.999959 
+z BoxCox.lambda lower -0.9 1.999927 
+z auto.arima auto 1.999927 
+z auto.arima auto stationary 1.999927 
+z Arima auto 1.999927 

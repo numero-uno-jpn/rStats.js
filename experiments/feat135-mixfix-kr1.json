@@ -1,0 +1,84 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "arch": "x86_64",
+  "pbkrtest": "0.5.5",
+  "emmeans": "2.0.4",
+  "c829": {
+    "1": {
+      "theta": ["0.24896788105159007", "8847.1975362455687"],
+      "crit": ["20.367023438437435"],
+      "emmean": ["4.8472048187236423", "5.1701738956918764"],
+      "SE": ["0.16627287372287522", "0.15589700690469574"],
+      "df": ["5.1954724549937197", "6.9161513668299497"],
+      "warnings": ["Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.", "convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error occurs in NEWUOA if one tries to achieve a tolerance too close to machine precision.)", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+    },
+    "100": {
+      "theta": ["0.24896725955276203", "88.472115813526216"],
+      "crit": ["29.577363810402389"],
+      "emmean": ["4.8472047881420357", "5.1701739074817592"],
+      "SE": ["0.1732429369960343", "0.15965201134229742"],
+      "df": ["5.1909188296542634", "6.8817780918903004"],
+      "warnings": []
+    },
+    "10000": {
+      "theta": ["0.24896725791811147", "0.88472113147151654"],
+      "crit": ["38.787704182378576"],
+      "emmean": ["4.8472047901575674", "5.170173908657441"],
+      "SE": ["0.17324293726931328", "0.15965201150732558"],
+      "df": ["5.1909188385377671", "6.8817781319539897"],
+      "warnings": []
+    },
+    "1e+06": {
+      "theta": ["0.24896720240371414", "0.0088472102543974696"],
+      "crit": ["47.998044554354749"],
+      "emmean": ["4.8472048034083199", "5.1701739184390245"],
+      "SE": ["0.17324293546897074", "0.15965200908997781"],
+      "df": ["5.1909187961705729", "6.8817785012116133"],
+      "warnings": []
+    }
+  },
+  "c830": {
+    "1": {
+      "error": "error in evaluating the argument 'object' in selecting a method for function 'summary': error in evaluating the argument 'x' in selecting a method for function 'forceSymmetric': system is computationally singular: reciprocal condition number = 2.15317e-18",
+      "warnings": []
+    },
+    "0.001": {
+      "theta": ["5.6328137016988118e-07", "0"],
+      "crit": ["415.92276976950012"],
+      "emmean": ["5.0819903626932614", "5.6965660972949097", "4.7545956619568628"],
+      "SE": ["0.17077378885172315", "0.15675849427914773", "0.13530547781464819"],
+      "df": ["75.78175993075493", "71.564413970098158", "57.705436436156639"],
+      "warnings": []
+    },
+    "1e-06": {
+      "theta": ["0", "0.0001128839964328734"],
+      "crit": ["402.10725921177175"],
+      "emmean": ["5.0819903626833707", "5.6965660972884118", "4.7545956619684437"],
+      "SE": ["0.1686925735147852", "0.15425546519525596", "0.13414023370366263"],
+      "df": ["76.538326714674398", "71.657605448494238", "58.232197323087959"],
+      "warnings": ["Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability."]
+    }
+  },
+  "c840": {
+    "1": {
+      "error": "error in evaluating the argument 'object' in selecting a method for function 'summary': error in evaluating the argument 'x' in selecting a method for function 'forceSymmetric': system is computationally singular: reciprocal condition number = 2.35712e-18",
+      "warnings": []
+    },
+    "0.001": {
+      "theta": ["1.3740624238587652e-11", "3.1392074928786003e-07"],
+      "crit": ["581.76161418599918"],
+      "emmean": ["5.8293192178072104", "5.8646900011379959"],
+      "SE": ["0.40487270971719685", "0.44752717088580624"],
+      "df": ["23.228829574971943", "25.488411387685804"],
+      "warnings": []
+    },
+    "1e-06": {
+      "theta": ["0", "4.2147102597229447e-05"],
+      "crit": ["567.94610362881542"],
+      "emmean": ["5.8293192178209665", "5.8646900011218026"],
+      "SE": ["0.39678236287790364", "0.44022526869768136"],
+      "df": ["23.252310948527633", "25.64119878184723"],
+      "warnings": ["Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability."]
+    }
+  }
+}

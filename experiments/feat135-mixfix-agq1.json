@@ -1,0 +1,119 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "arch": "x86_64",
+  "lme4": "2.0.6",
+  "fit": {
+    "agq0": {
+      "theta": ["0.052201128323223038"],
+      "fixef": ["0.11354697089061015"],
+      "logLik": ["-21.808064915633842"],
+      "deviance": ["6.7492317595673645"],
+      "warnings": []
+    },
+    "agq1": {
+      "theta": ["0.052542081707710381"],
+      "fixef": ["0.12014052484505292"],
+      "logLik": ["-21.783149727001724"],
+      "deviance": ["6.7244329151136659"],
+      "warnings": []
+    },
+    "agq7": {
+      "theta": ["0.052201128323223038"],
+      "fixef": ["0.11354697089061015"],
+      "logLik": ["-Inf"],
+      "deviance": ["6.7497866808720506"],
+      "warnings": []
+    }
+  },
+  "theta": ["0.001", "0.0050000000000000001", "0.01", "0.02", "0.040000000000000001", "0.080000000000000002"],
+  "at7": [
+    {
+      "par": ["0.021000000000000001", "0.12"],
+      "logLik": ["-8.1486072279981894"],
+      "deviance": ["13.767094415991492"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.025000000000000001", "0.12"],
+      "logLik": ["-7.9946560189874623"],
+      "deviance": ["12.691628178515451"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.029999999999999999", "0.12"],
+      "logLik": ["-Inf"],
+      "deviance": ["11.353941391130451"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.040000000000000001", "0.12"],
+      "logLik": ["-Inf"],
+      "deviance": ["8.9308908348316312"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.059999999999999998", "0.12"],
+      "logLik": ["-Inf"],
+      "deviance": ["5.8698105814422696"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.080000000000000002", "0.12"],
+      "logLik": ["-Inf"],
+      "deviance": ["4.6392250805116042"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    }
+  ],
+  "at1": [
+    {
+      "par": ["0.041000000000000009", "0.12"],
+      "logLik": ["-21.87823511760757"],
+      "deviance": ["8.7183037072105414"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.045000000000000005", "0.12"],
+      "logLik": ["-21.822755574925079"],
+      "deviance": ["7.9282271053062798"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.050000000000000003", "0.12"],
+      "logLik": ["-21.78715115677015"],
+      "deviance": ["7.0888875102586111"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.060000000000000005", "0.12"],
+      "logLik": ["-21.81783557081835"],
+      "deviance": ["5.8706725217913291"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.059999999999999998", "0.12"],
+      "logLik": ["-21.818306483223957"],
+      "deviance": ["5.8698105814422696"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    },
+    {
+      "par": ["0.080000000000000002", "0.12"],
+      "logLik": ["-22.158354192228131"],
+      "deviance": ["4.6392250805116042"],
+      "warnings": ["failure to converge in 1 evaluations", "convergence code 4 from Nelder_Mead: failure to converge in 1 evaluations"]
+    }
+  ],
+  "pr0": {
+    "theta": ["0.028565488248811912"],
+    "fixef": ["0.01632362661586342"],
+    "logLik": ["-78.162037748726092"],
+    "deviance": ["0.86733023647604857"],
+    "warnings": []
+  },
+  "pr7": {
+    "theta": ["0.028565488248811912"],
+    "fixef": ["0.01632362661586342"],
+    "logLik": ["-Inf"],
+    "deviance": ["0.86735308905948405"],
+    "warnings": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "name": "cummax",
+ "spec": "functions/descriptive/cummax.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 670,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1697,
+  "completion_tokens": 545,
+  "total_tokens": 2242,
+  "cost": 0.00031683,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00031683,
+   "upstream_inference_prompt_cost": 0.00004433,
+   "upstream_inference_completions_cost": 0.0002725
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 330,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00031683,
+ "ms": 3000,
+ "written": {
+  "labels": 1,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 0
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "x",
+    "label": {
+     "en": "Values",
+     "ja": "値"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   }
+  ],
+  "details": [
+   "The input is passed through naNumbers before the running maximum is computed.",
+   "The result has one element per input element, and each element is the maximum of the input up to and including that position.",
+   "From the first NaN onward, every element of the result is NaN."
+  ],
+  "errors": []
+ }
+}

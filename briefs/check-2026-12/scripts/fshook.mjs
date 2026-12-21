@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+import { appendFileSync } from "node:fs";
+const LOG = "/Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/scripts/fsread.log";
+const want = (p) => { const s = String(p instanceof URL ? p.pathname : p); return /\/(test\/fixtures|experiments)\/[^/]+\.json/.test(s) ? s : null; };
+const rec = (p) => { const s = want(p); if (s) try { appendFileSync(LOG, s.replace(/^.*?\/(test\/fixtures|experiments)\//, "$1/") + "\n"); } catch {} };
+const origSync = fs.readFileSync; fs.readFileSync = function (p, ...a) { rec(p); return origSync.call(this, p, ...a); };
+const origRead = fs.readFile; fs.readFile = function (p, ...a) { rec(p); return origRead.call(this, p, ...a); };
+const origP = fs.promises.readFile; fs.promises.readFile = function (p, ...a) { rec(p); return origP.call(this, p, ...a); };
+syncBuiltinESMExports();

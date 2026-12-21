@@ -1,0 +1,232 @@
+{
+ "name": "glmResiduals",
+ "spec": "functions/hypothesis-tests/glm-residuals.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 2244,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1782,
+  "completion_tokens": 574,
+  "total_tokens": 2356,
+  "cost": 0.00041594,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00041594,
+   "upstream_inference_prompt_cost": 0.00024948,
+   "upstream_inference_completions_cost": 0.00016646
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00041594,
+ "ms": 2694,
+ "written": {
+  "labels": 3,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 8,
+  "details": 3,
+  "errors": 2
+ },
+ "rejected": [
+  {
+   "item": "options.type",
+   "why": "applies: unexpected token \"-\"",
+   "value": "overload == sig-02"
+  }
+ ],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted GLM",
+     "ja": "GLMモデル"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "type",
+    "label": {
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "pearson",
+      "deviance",
+      "working",
+      "response"
+     ]
+    },
+    "choices": [
+     {
+      "value": "pearson",
+      "en": "Pearson residuals",
+      "ja": "ピアソン残差"
+     },
+     {
+      "value": "deviance",
+      "en": "Deviance residuals (default)",
+      "ja": "デビアンス残差（既定）"
+     },
+     {
+      "value": "working",
+      "en": "Working residuals",
+      "ja": "ワーキング残差"
+     },
+     {
+      "value": "response",
+      "en": "Response residuals",
+      "ja": "応答残差"
+     }
+    ]
+   },
+   {
+    "path": "options.type",
+    "label": {
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    "applies": "overload == sig-02",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "pearson",
+      "deviance",
+      "working",
+      "response"
+     ]
+    },
+    "testValue": "pearson",
+    "choices": [
+     {
+      "value": "pearson",
+      "en": "Pearson residuals",
+      "ja": "ピアソン残差"
+     },
+     {
+      "value": "deviance",
+      "en": "Deviance residuals (default)",
+      "ja": "デビアンス残差（既定）"
+     },
+     {
+      "value": "working",
+      "en": "Working residuals",
+      "ja": "ワーキング残差"
+     },
+     {
+      "value": "response",
+      "en": "Response residuals",
+      "ja": "応答残差"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "The residual kind may be given either as the second positional argument or via the options object; supplying both is an error.",
+   "The default kind is \"deviance\".",
+   "One residual value is returned per row of the model data."
+  ],
+  "errors": [
+   {
+    "when": "both a positional type and options.type are given",
+    "message": "giving both is a RangeError",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "glm",
+      "args": [
+       "y ~ dose",
+       {
+        "y": [
+         0,
+         0,
+         1,
+         0,
+         1,
+         1
+        ],
+        "dose": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       }
+      ]
+     },
+     "pearson",
+     {
+      "type": "pearson"
+     }
+    ]
+   },
+   {
+    "when": "type is not one of the allowed kinds",
+    "message": "unknown option 'type' for glmResiduals (known: type)",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "glm",
+      "args": [
+       "y ~ dose",
+       {
+        "y": [
+         0,
+         0,
+         1,
+         0,
+         1,
+         1
+        ],
+        "dose": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       }
+      ]
+     },
+     {
+      "type": "spearson"
+     }
+    ]
+   }
+  ]
+ }
+}

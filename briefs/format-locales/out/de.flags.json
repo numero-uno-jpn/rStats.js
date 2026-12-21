@@ -1,0 +1,1006 @@
+[
+ {
+  "id": "l:statistic",
+  "kind": "label",
+  "en": "statistic",
+  "current": "Prüfgröße",
+  "jamovi": [
+   [
+    "statistic",
+    "Statistik"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimate",
+  "kind": "label",
+  "en": "estimate",
+  "current": "Schätzwert",
+  "jamovi": [
+   [
+    "estimate",
+    "Schätzung"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimates",
+  "kind": "label",
+  "en": "estimates",
+  "current": "Schätzwerte",
+  "jamovi": [
+   [
+    "estimates",
+    "Schätzungen"
+   ]
+  ]
+ },
+ {
+  "id": "l:mode",
+  "kind": "label",
+  "en": "mode",
+  "current": "Modus",
+  "jamovi": [
+   [
+    "mode",
+    "Modalwert"
+   ]
+  ]
+ },
+ {
+  "id": "l:fitted values",
+  "kind": "label",
+  "en": "fitted values",
+  "current": "angepasste Werte",
+  "jamovi": [
+   [
+    "fitted",
+    "Angepasst (fitted)"
+   ]
+  ]
+ },
+ {
+  "id": "l:deviance",
+  "kind": "label",
+  "en": "deviance",
+  "current": "Devianz",
+  "jamovi": [
+   [
+    "deviance",
+    "Abweichung"
+   ]
+  ]
+ },
+ {
+  "id": "l:null deviance",
+  "kind": "label",
+  "en": "null deviance",
+  "current": "Nulldevianz",
+  "jamovi": [
+   [
+    "deviance",
+    "Abweichung"
+   ]
+  ]
+ },
+ {
+  "id": "l:log-likelihood",
+  "kind": "label",
+  "en": "log-likelihood",
+  "current": "Log-Likelihood",
+  "jamovi": [
+   [
+    "likelihood",
+    "Wahrscheinlichkeit"
+   ]
+  ]
+ },
+ {
+  "id": "l:intercept",
+  "kind": "label",
+  "en": "intercept",
+  "current": "Achsenabschnitt",
+  "jamovi": [
+   [
+    "intercept",
+    "Interzept"
+   ]
+  ]
+ },
+ {
+  "id": "l:significance level",
+  "kind": "label",
+  "en": "significance level",
+  "current": "Signifikanzniveau",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ]
+ },
+ {
+  "id": "l:counts",
+  "kind": "label",
+  "en": "counts",
+  "current": "Häufigkeiten",
+  "jamovi": [
+   [
+    "counts",
+    "Anzahl"
+   ]
+  ]
+ },
+ {
+  "id": "l:Mean Sq",
+  "kind": "label",
+  "en": "Mean Sq",
+  "current": "Mittleres Quadrat",
+  "jamovi": [
+   [
+    "mean",
+    "Mittelwert"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI lower",
+  "kind": "label",
+  "en": "CI lower",
+  "current": "KI untere Grenze",
+  "jamovi": [
+   [
+    "ci lower",
+    "untere Grenze (des CI)"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI upper",
+  "kind": "label",
+  "en": "CI upper",
+  "current": "KI obere Grenze",
+  "jamovi": [
+   [
+    "ci upper",
+    "obere Grenze (des CI)"
+   ]
+  ]
+ },
+ {
+  "id": "l:likelihood ratio test",
+  "kind": "label",
+  "en": "likelihood ratio test",
+  "current": "Likelihood-Quotienten-Test",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "l:mean square",
+  "kind": "label",
+  "en": "mean square",
+  "current": "mittleres Quadrat",
+  "jamovi": [
+   [
+    "mean square",
+    "Mittlere quad. Abw"
+   ]
+  ]
+ },
+ {
+  "id": "l:difference",
+  "kind": "label",
+  "en": "difference",
+  "current": "Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum R-squared",
+  "kind": "label",
+  "en": "maximum R-squared",
+  "current": "maximales R²",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ]
+ },
+ {
+  "id": "l:total sum of squares",
+  "kind": "label",
+  "en": "total sum of squares",
+  "current": "Gesamtquadratsumme",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "Gesamtquadratsumme innerhalb",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ]
+ },
+ {
+  "id": "l:positive likelihood ratio",
+  "kind": "label",
+  "en": "positive likelihood ratio",
+  "current": "positives Likelihood-Ratio",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "l:negative likelihood ratio",
+  "kind": "label",
+  "en": "negative likelihood ratio",
+  "current": "negatives Likelihood-Ratio",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "l:prior weights",
+  "kind": "label",
+  "en": "prior weights",
+  "current": "a-priori-Gewichte",
+  "jamovi": [
+   [
+    "prior",
+    "Vorannahme (prior)"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum n",
+  "kind": "label",
+  "en": "maximum n",
+  "current": "maximales n",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ]
+ },
+ {
+  "id": "l:summary measure",
+  "kind": "label",
+  "en": "summary measure",
+  "current": "Summenmaß",
+  "jamovi": [
+   [
+    "measure",
+    "Messung"
+   ],
+   [
+    "summary",
+    "Zusammenfassung"
+   ]
+  ]
+ },
+ {
+  "id": "l:t ratio",
+  "kind": "label",
+  "en": "t ratio",
+  "current": "t-Quotient",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "l:z ratio",
+  "kind": "label",
+  "en": "z ratio",
+  "current": "z-Quotient",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "l:measure",
+  "kind": "label",
+  "en": "measure",
+  "current": "Maß",
+  "jamovi": [
+   [
+    "measure",
+    "Messung"
+   ]
+  ]
+ },
+ {
+  "id": "l:range",
+  "kind": "label",
+  "en": "range",
+  "current": "Bereich",
+  "jamovi": [
+   [
+    "range",
+    "Spannweite (<i>range</i>)"
+   ]
+  ]
+ },
+ {
+  "id": "l:dispersion",
+  "kind": "label",
+  "en": "dispersion",
+  "current": "Dispersion",
+  "jamovi": [
+   [
+    "dispersion",
+    "Streuung"
+   ]
+  ]
+ },
+ {
+  "id": "l:total",
+  "kind": "label",
+  "en": "total",
+  "current": "Gesamt",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "Alternativhypothese: wahres {name} ist ungleich {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "Alternativhypothese: wahres {name} ist kleiner als {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "Alternativhypothese: wahres {name} ist größer als {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "{level} Prozent-Konfidenzintervall:",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "REML-Kriterium bei Konvergenz: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "Likelihood-Quotienten-Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ],
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Wald-Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "Score-(Log-Rank-)Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "Chi-Quadrat = {value} bei {df} Freiheitsgraden, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:rmaRandom",
+  "kind": "message",
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "current": "Modell mit Zufallseffekten (k = {k}; tau²-Schätzer: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Methode"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "Test auf Heterogenität: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "Test der Moderatoren: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ]
+ },
+ {
+  "id": "m:arimaFit",
+  "kind": "message",
+  "en": "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
+  "current": "sigma² = {sigma2}, Log-Likelihood = {loglik}, AIC = {aic}",
+  "jamovi": [
+   [
+    "likelihood",
+    "Wahrscheinlichkeit"
+   ]
+  ]
+ },
+ {
+  "id": "t:One Sample t-test",
+  "kind": "term",
+  "en": "One Sample t-test",
+  "current": "t-Test für eine Stichprobe",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "t-Test mit einer Stichprobe"
+   ]
+  ]
+ },
+ {
+  "id": "t:F test to compare two variances",
+  "kind": "term",
+  "en": "F test to compare two variances",
+  "current": "F-Test zum Vergleich zweier Varianzen",
+  "jamovi": [
+   [
+    "compare",
+    "Vergleichen"
+   ]
+  ]
+ },
+ {
+  "id": "t:Bartlett test of homogeneity of variances",
+  "kind": "term",
+  "en": "Bartlett test of homogeneity of variances",
+  "current": "Bartlett-Test auf Varianzhomogenität",
+  "jamovi": [
+   [
+    "variances",
+    "Varianzen"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mood two-sample test of scale",
+  "kind": "term",
+  "en": "Mood two-sample test of scale",
+  "current": "Mood-Zweistichprobentest auf Skalenparameter",
+  "jamovi": [
+   [
+    "scale",
+    "Skala"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "current": "Wilcoxon-Vorzeichen-Rang-Test mit Stetigkeitskorrektur",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Wilcoxon-Rang-Vorzeichentest"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test",
+  "current": "Wilcoxon-Vorzeichen-Rang-Test",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Wilcoxon-Rang-Vorzeichentest"
+   ]
+  ]
+ },
+ {
+  "id": "t:Shapiro-Wilk normality test",
+  "kind": "term",
+  "en": "Shapiro-Wilk normality test",
+  "current": "Shapiro-Wilk-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Shapiro-Francia normality test",
+  "kind": "term",
+  "en": "Shapiro-Francia normality test",
+  "current": "Shapiro-Francia-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Anderson-Darling normality test",
+  "kind": "term",
+  "en": "Anderson-Darling normality test",
+  "current": "Anderson-Darling-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Cramer-von Mises normality test",
+  "kind": "term",
+  "en": "Cramer-von Mises normality test",
+  "current": "Cramer-von-Mises-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Lilliefors (Kolmogorov-Smirnov) normality test",
+  "kind": "term",
+  "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
+  "current": "Lilliefors-(Kolmogorov-Smirnov)-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson chi-square normality test",
+  "kind": "term",
+  "en": "Pearson chi-square normality test",
+  "current": "Pearson-Chi-Quadrat-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ]
+ },
+ {
+  "id": "t:Fisher's Exact Test for Count Data",
+  "kind": "term",
+  "en": "Fisher's Exact Test for Count Data",
+  "current": "Fisher-Exakttest für Häufigkeitsdaten",
+  "jamovi": [
+   [
+    "count",
+    "Anzahl"
+   ],
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ]
+ },
+ {
+  "id": "t:Central Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "current": "Zentraler Fisher-Exakttest (Mid-p-Version)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ]
+ },
+ {
+  "id": "t:One-sided Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "current": "Einseitiger Fisher-Exakttest (Mid-p-Version)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) goodness of fit test",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) goodness of fit test",
+  "current": "Anpassungstest mit Log-Likelihood-Quotient (G-Test)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence without correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "current": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) ohne Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "current": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Williams-Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "current": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Yates-Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry",
+  "current": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (based on sample size)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "current": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (auf Basis der Stichprobengröße)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ],
+   [
+    "sample size",
+    "Stichprobenumfang"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (efficient score)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+  "current": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Efficient Score)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (methods of moment)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+  "current": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Momentenmethode)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ]
+ },
+ {
+  "id": "t:Rank correlation test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "current": "Rangkorrelationstest auf Asymmetrie des Funnel-Plots",
+  "jamovi": [
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ]
+ },
+ {
+  "id": "t:KPSS Test for Level Stationarity",
+  "kind": "term",
+  "en": "KPSS Test for Level Stationarity",
+  "current": "KPSS-Test auf Niveaustationarität",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in means",
+  "kind": "term",
+  "en": "difference in means",
+  "current": "Mittelwertdifferenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference",
+  "kind": "term",
+  "en": "mean difference",
+  "current": "Mittelwertdifferenz",
+  "jamovi": [
+   [
+    "mean difference",
+    "Mittlere Differenz"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference (x - y)",
+  "kind": "term",
+  "en": "mean difference (x - y)",
+  "current": "Mittelwertdifferenz (x - y)",
+  "jamovi": [
+   [
+    "mean difference",
+    "Mittlere Differenz"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in (pseudo)median",
+  "kind": "term",
+  "en": "difference in (pseudo)median",
+  "current": "Differenz der (Pseudo-)Mediane",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "t:ratio of variances",
+  "kind": "term",
+  "en": "ratio of variances",
+  "current": "Varianzverhältnis",
+  "jamovi": [
+   [
+    "variances",
+    "Varianzen"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in proportions",
+  "kind": "term",
+  "en": "difference in proportions",
+  "current": "Anteilsdifferenz",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "Unterschiede in den Proportionen"
+   ]
+  ]
+ },
+ {
+  "id": "t:AUC difference",
+  "kind": "term",
+  "en": "AUC difference",
+  "current": "AUC-Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in AUC",
+  "kind": "term",
+  "en": "difference in AUC",
+  "current": "AUC-Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.estimate",
+  "kind": "explain",
+  "en": "Estimate(s) of the parameter being tested.",
+  "current": "Schätzwert(e) des getesteten Parameters.",
+  "jamovi": [
+   [
+    "estimate",
+    "Schätzung"
+   ]
+  ]
+ }
+]

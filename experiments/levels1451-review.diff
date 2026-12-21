@@ -1,0 +1,1124 @@
+diff --git a/src/causal/weightit.ts b/src/causal/weightit.ts
+index a7aac2b92..1085eb8ff 100644
+--- a/src/causal/weightit.ts
++++ b/src/causal/weightit.ts
+@@ -86,11 +86,11 @@ export type CovariateColumn = readonly number[] | readonly string[];
+ 
+ const EPS = Number.EPSILON;
+ 
+-function treatment(tr: readonly (number | boolean)[]): number[] {
++function treatment(tr: readonly (number | boolean)[], name = "tr"): number[] {
+   return tr.map((t, i) => {
+     if (t === true || t === 1) return 1;
+     if (t === false || t === 0) return 0;
+-    throw new RangeError(`'tr' must be 0 or 1 (element ${i + 1})`);
++    throw new RangeError(`'${name}' must be 0 or 1 (element ${i + 1})`);
+   });
+ }
+ 
+@@ -417,7 +417,8 @@ export interface TrimWeightsOptions {
+   at: number;
+   /** Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false. */
+   lower?: boolean;
+-  /** For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not). */
++  /** For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal
++   * group, which a vector has not). */
+   treat?: readonly (number | boolean)[];
+ }
+ 
+@@ -476,10 +477,12 @@ export function trimWeights(w: WeightitResult | readonly number[], options: Trim
+   if (Array.isArray(w) || ArrayBuffer.isView(w)) {
+     const v = Array.from(w as readonly number[]);
+     if (options.treat !== undefined && options.treat.length !== v.length) throw new RangeError("'treat' must have the length of 'w'");
++    // 0/1 or booleans as weightit's tr (1.45.1: any other value, 2 or a missing one too, was silently a control)
++    const treated = options.treat === undefined ? undefined : treatment(options.treat, "treat");
+     // (R's warning for weights all equal, which are returned as they are; 1.34.0, experiments/check134-X3b-log.md)
+     // with a treatment: the same within each group (R's other text)
+     const groups = options.treat === undefined ? [v.map((_, i) => i)]
+-      : [true, false].map((g) => v.flatMap((_, i) => ((options.treat![i] === true || options.treat![i] === 1) === g ? [i] : [])));
++      : [1, 0].map((g) => v.flatMap((_, i) => (treated![i] === g ? [i] : [])));
+     if (v.length > 0 && groups.every((rows) => rows.every((i) => v[i] === v[rows[0]!]))) {
+       reportWarnings("trimWeights", [options.treat === undefined ? ALL_SAME : ALL_SAME_GROUPS]);
+       return v;
+diff --git a/src/format/generic.ts b/src/format/generic.ts
+index a14eecb5e..aa1dd04e7 100644
+--- a/src/format/generic.ts
++++ b/src/format/generic.ts
+@@ -207,6 +207,20 @@ function explicitNames(x: Obj, key: string, n: number): string[] | undefined {
+   return isStrArray(v) && v.length === n ? v : undefined;
+ }
+ 
++// Analysis-of-variance and model-comparison tables (R's class "anova": anova, drop1, step, the comparisons of fits):
++// R's print.anova leaves a missing cell empty (the first model's test, drop1's "<none>" row, the residuals' F), where
++// rStats.js printed NaN or NA (1.45.1). They are recognised by their columns: two rows or more, a degrees-of-freedom
++// column beside a p-value or AIC column, and no estimate column (a coefficient table with df, as lmerTest's, keeps
++// its NaN; so do the one-row fit summaries with AIC and df).
++const DF_COLUMN = /^\s*(?:Df|df|Res\.Df|Resid\. Df|Resid\. df|residDf|dfResidual|npar|no\.par|enp)\s*$/;
++const ESTIMATE_COLUMN = /^(?:estimate|Estimate|TE|coef|stdError|se|seTE|Std\. Error)$/;
++export function anovaColumns(keys: readonly string[], rows: number): boolean {
++  return rows >= 2 && keys.some((k) => DF_COLUMN.test(k)) && keys.some((k) => isPName(k) || k === "AIC" || k === "aic") &&
++    !keys.some((k) => ESTIMATE_COLUMN.test(k));
++}
++/** A missing cell of an analysis-of-variance table: NaN, null, undefined or the string "NA" (nlsAnova, polrAnova) */
++const missingCell = (v: unknown): boolean => v === null || v === undefined || v === "NA" || (typeof v === "number" && Number.isNaN(v));
++
+ function cell(v: unknown, ctx: Ctx, p: boolean): Text {
+   if (typeof v === "number") return p && !Number.isNaN(v) ? ctx.pval(v) : ctx.num(v);
+   return scalarText(v, ctx);
+@@ -223,12 +237,13 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
+   // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
+   const data = isMarkedData(x);
+   const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) && probabilities(x[k]) }));
++  const blank = !data && anovaColumns(keys, n);
+   return {
+     type: "table",
+     ...(title !== undefined && { title }),
+     columns: keys.map((k): Text => (data ? k : { label: k })),
+     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
+-    cells: Array.from({ length: n }, (_, i) => cols.map((c) => cell(c.v[i], ctx, c.p))),
++    cells: Array.from({ length: n }, (_, i) => cols.map((c) => (blank && missingCell(c.v[i]) ? "" : cell(c.v[i], ctx, c.p)))),
+   };
+ }
+ 
+@@ -236,13 +251,15 @@ export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly
+   const c = v[0]!.length;
+   // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
+   const p = title !== undefined && isPName(title) && v.every(probabilities);
++  // (an analysis-of-variance table as a named matrix, clmAnova's: its missing cells empty, as R's print.anova)
++  const blank = colNames !== undefined && anovaColumns(colNames, v.length);
+   return {
+     type: "table",
+     ...(title !== undefined && { title: { label: title } }),
+     columns: colNames !== undefined ? colNames.map((s) => s) : Array.from({ length: c }, (_, j) => `[,${j + 1}]`),
+     rowNames: rowNames !== undefined ? [...rowNames] : v.map((_, i) => `[${i + 1},]`),
+     // (a matrix of p-values leaves the cells not computed blank, as R's pairwise tests print "-")
+-    cells: v.map((r) => Array.from(r, (y) => (p && Number.isNaN(y) ? "-" : p ? ctx.pval(y) : ctx.num(y)))),
++    cells: v.map((r) => Array.from(r, (y) => (blank && Number.isNaN(y) ? "" : p && Number.isNaN(y) ? "-" : p ? ctx.pval(y) : ctx.num(y)))),
+   };
+ }
+ 
+@@ -283,11 +300,12 @@ export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): Table
+   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
+   const data = isMarkedData(rows);
+   const ps = keys.map((k) => !data && isPName(k) && rows.every((r) => probabilities([r[k]])));
++  const blank = !data && anovaColumns(keys, rows.length);
+   return {
+     type: "table",
+     ...(title !== undefined && { title: { label: title } }),
+     columns: keys.map((k): Text => (data ? k : { label: k })),
+-    cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined ? "" : cell(r[k], ctx, ps[j]!)))),
++    cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined || (blank && missingCell(r[k])) ? "" : cell(r[k], ctx, ps[j]!)))),
+   };
+ }
+ 
+diff --git a/src/htest/timeROC.ts b/src/htest/timeROC.ts
+index 6844e1ef8..8c969657b 100644
+--- a/src/htest/timeROC.ts
++++ b/src/htest/timeROC.ts
+@@ -21,6 +21,7 @@ import { normRand } from "../random/rng.js";
+ import { survfitCoxph } from "../models/survfitCoxph.js";
+ import { reported, unreported } from "../internal/warnings.js";
+ import { maxOf, minOf } from "../internal/extremes.js";
++import { eventStatus } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const TIME_ROC_KEYS = ["times", "cause", "weighting", "otherMarkers", "iid", "roc"] as const;
+@@ -1620,12 +1621,14 @@ function nneSurvivals(time: readonly number[], status: readonly number[], marker
+  * ```
+  *
+  * @param time observed times
+- * @param status 1 event, 0 censored
++ * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
++ *   the largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as
++ *   the event whatever the coding, so its 1/2 results differ.)
+  * @param marker the marker
+  * @param options `predictTime` (required), `cutValues`, `method`, `span`, `lambda` and `window`
+  * @category Survival analysis
+  */
+-export function survivalROC(time: readonly number[], status: readonly number[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult {
++export function survivalROC(time: readonly number[], status: readonly (number | boolean)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult {
+   checkOptions(options, SURVIVAL_ROC_KEYS, "survivalROC"); // generated: option-keys.mjs
+   time = naNumbers(time); // generated: na-normalize.mjs
+   status = naNumbers(status); // generated: na-normalize.mjs
+@@ -1643,13 +1646,15 @@ export function survivalROC(time: readonly number[], status: readonly number[],
+     if (options.span === undefined && (typeof options.lambda !== "number" || !Number.isFinite(options.lambda) || options.lambda <= 0)) throw new RangeError("'lambda' must be a positive finite number");
+     if (options.window !== undefined && options.window !== "symmetric" && options.window !== "asymmetric") throw new RangeError(`'window' must be "symmetric" or "asymmetric"`);
+   }
+-  const keep = completeCases(time, status, marker);
++  // Surv()'s codings 0/1, 1/2 and logical (1.45.1; R's survivalROC takes 0/1 only and reads a 2 as a censoring,
++  // experiments/levels/03-functions.txt, a deliberate difference)
++  const events = eventStatus(status, "status");
++  const keep = completeCases(time, events, marker);
+   const t = keep.map((i) => time[i]!);
+-  const st = keep.map((i) => status[i]!);
++  const st = keep.map((i) => events[i]!);
+   const m = keep.map((i) => marker[i]!);
+   const n = t.length;
+   if (n === 0) throw new RangeError("no subjects (without NA)");
+-  for (const e of st) if (e !== 0 && e !== 1) throw new RangeError("'status' must be 0 or 1");
+   const pt = options.predictTime;
+   if (typeof pt !== "number" || !Number.isFinite(pt)) throw new RangeError("'predictTime' must be a finite number");
+   // R sorts given thresholds and, from two given thresholds on, sets the last point to (0, 0) even when markers lie
+diff --git a/src/internal/eventCode.ts b/src/internal/eventCode.ts
+new file mode 100644
+index 000000000..15246cf1c
+--- /dev/null
++++ b/src/internal/eventCode.ts
+@@ -0,0 +1,94 @@
++// The event indicator of a survival response, read as R's Surv() reads it, shared by the Surv() of the formulas
++// (survivalFormula.ts, survSplit) and the array forms of survfit, survdiff, coxph, survfitCoxph, clogit's y,
++// survivalROC, survreg and rmst2 (rStats.js 1.45.1, briefs/levels/audit.md). The rules were taken from Surv()'s
++// printed results (experiments/levels/01-surv-codes.txt, 02-surv-rule.txt):
++// - logical: true is an event, false censored;
++// - numbers: the 1/2 coding (1 censored, 2 event) when the largest non-missing value is 2, else the 0/1 coding;
++//   any other value (0 or 1.5 in a 1/2 coding, 2, 3, 0.5, -1 or Infinity in a 0/1 coding) is invalid. R makes an
++//   invalid value NA with the warning "Invalid status value, converted to NA"; the formulas keep that, the array forms
++//   stop with an error naming the values found (rStats.js's rule for inputs with no defined meaning; differences/).
++// - missing values (null, undefined, NaN) stay NaN.
++//
++// Written for rStats.js, no ported code.
++
++/** R's warning for a status that no coding defines */
++export const INVALID_STATUS = "Invalid status value, converted to NA";
++
++/** The error of Surv() for an event that is neither numbers nor booleans (R: "Invalid status value, must be logical or numeric") */
++export const SURV_EVENT_TYPE = "Surv(): the event must be numeric or logical";
++
++/** The reading of an event indicator: 0 censored, 1 event, NaN missing or invalid */
++export interface EventReading {
++  status: number[];
++  /** Whether some non-missing value was invalid under the coding (made NaN) */
++  invalid: boolean;
++}
++
++const isMissing = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
++
++/** The distinct non-missing values of `values`, sorted, as text: the first `max` and their number when there are more */
++export function foundValues(values: ArrayLike<unknown>, max = 6): string {
++  const seen = new Map<string, unknown>();
++  for (let i = 0; i < values.length; i++) {
++    const v = values[i];
++    if (isMissing(v)) continue;
++    const key = typeof v === "string" ? JSON.stringify(v) : String(v);
++    if (!seen.has(key)) seen.set(key, v);
++  }
++  const rank = (v: unknown): number => (typeof v === "boolean" ? 0 : typeof v === "number" ? 1 : 2);
++  const sorted = [...seen.entries()].sort(([ka, a], [kb, b]) =>
++    rank(a) !== rank(b) ? rank(a) - rank(b) : typeof a === "number" && typeof b === "number" ? a - b : ka < kb ? -1 : ka > kb ? 1 : 0);
++  const shown = sorted.slice(0, max).map(([k]) => k).join(", ");
++  return sorted.length > max ? `${shown}, ... (${sorted.length} distinct values)` : shown;
++}
++
++/**
++ * Surv()'s reading of numbers or booleans (one kind, not both; see the file's head). Throws a TypeError with
++ * `typeMessage` for any other kind of value (R: "Invalid status value, must be logical or numeric").
++ */
++export function readEvent(values: ArrayLike<unknown>, typeMessage: string): EventReading {
++  const n = values.length;
++  let numbers = false, booleans = false, max = -Infinity;
++  for (let i = 0; i < n; i++) {
++    const v = values[i];
++    if (isMissing(v)) continue;
++    if (typeof v === "boolean") booleans = true;
++    else if (typeof v === "number") {
++      numbers = true;
++      if (v > max) max = v;
++    } else throw new TypeError(typeMessage);
++  }
++  // (a JavaScript array can mix the two; R's c() would turn TRUE into 1 and so a TRUE beside a 2 into a censoring)
++  if (numbers && booleans) throw new TypeError(typeMessage);
++  const shift = max === 2 ? 1 : 0;
++  const status = new Array<number>(n);
++  let invalid = false;
++  for (let i = 0; i < n; i++) {
++    const v = values[i];
++    if (isMissing(v)) status[i] = NaN;
++    else if (typeof v === "boolean") status[i] = v ? 1 : 0;
++    else {
++      const s = (v as number) - shift;
++      if (s === 0 || s === 1) status[i] = s;
++      else {
++        status[i] = NaN;
++        invalid = true;
++      }
++    }
++  }
++  return { status, invalid };
++}
++
++/**
++ * The event indicator of an array form as 0/1 (NaN missing), with Surv()'s codings: 0/1, 1/2 or booleans. A value no
++ * coding defines is an error naming the values found (R's Surv() makes it NA with a warning).
++ *
++ * @param name The argument's name in the messages (`status`, `y`).
++ * @param noun What 1 means (`event`, `case`).
++ */
++export function eventStatus(values: ArrayLike<unknown>, name: string, noun = "event"): number[] {
++  const codings = `0/1 (1 = ${noun}), 1/2 (2 = ${noun}) or true/false (true = ${noun})`;
++  const r = readEvent(values, `'${name}' must contain numbers or booleans, one kind, coded ${codings}; found ${foundValues(values)}`);
++  if (r.invalid) throw new RangeError(`'${name}' must be coded ${codings}; found ${foundValues(values)}`);
++  return r.status;
++}
+diff --git a/src/models/bradleyterry.ts b/src/models/bradleyterry.ts
+index ec624c142..2d799afc7 100644
+--- a/src/models/bradleyterry.ts
++++ b/src/models/bradleyterry.ts
+@@ -14,6 +14,7 @@ import { eigen } from "../linalg/eigen.js";
+ import type { DataFrame } from "./modelFrame.js";
+ import { reported, Warnings, unreported } from "../internal/warnings.js";
+ import { maxOf, minOf } from "../internal/extremes.js";
++import { foundValues } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const BTM_KEYS = /* @__PURE__ */ new Set([
+@@ -204,12 +205,21 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
+   if (i1.some((i) => i === undefined) || i2.some((i) => i === undefined)) throw new RangeError("a player is not among the levels");
+   const K = p1.length, q = levels.length;
+   let win1: number[], win2: number[];
++  // an outcome of strings was silently missing (Number("won") is NaN; 1.45.1): numbers or booleans only, as Surv()'s
++  // event (R's BTm stops on a character outcome, experiments/levels/04-more.txt)
++  const outcomeColumn = (name: string): number[] => {
++    const c = column(contests, name);
++    if (c.some((v) => v !== null && v !== undefined && typeof v !== "number" && typeof v !== "boolean")) {
++      throw new TypeError(`btm: the outcome '${name}' must be numeric or logical; found ${foundValues(c)}`);
++    }
++    return c.map(numberOf);
++  };
+   if (typeof options.outcome === "string") {
+-    const y = column(contests, options.outcome).map(numberOf);
++    const y = outcomeColumn(options.outcome);
+     win1 = y; win2 = y.map((v) => 1 - v);
+   } else {
+-    win1 = column(contests, options.outcome[0]).map(numberOf);
+-    win2 = column(contests, options.outcome[1]).map(numberOf);
++    win1 = outcomeColumn(options.outcome[0]);
++    win2 = outcomeColumn(options.outcome[1]);
+   }
+   win1 = win1.map((v, k) => (lost[k] ? NaN : v)); win2 = win2.map((v, k) => (lost[k] ? NaN : v));
+   const refcat = options.refcat ?? levels[0]!;
+diff --git a/src/models/clogit.ts b/src/models/clogit.ts
+index f03977f9f..c172073e7 100644
+--- a/src/models/clogit.ts
++++ b/src/models/clogit.ts
+@@ -5,6 +5,7 @@
+ // 2000, chapter 3). Written for rStats.js from the documentation and the published output (no ported code).
+ // generated: na-normalize.mjs (import)
+ import { naNumbers } from "../internal/missing.js";
++import { eventStatus } from "../internal/eventCode.js";
+ import { pchisq } from "../distributions/chisq.js";
+ import { qnorm } from "../distributions/normal.js";
+ import { cholFactor, cholInverse, cholSolve, coxph, type CoxphTest } from "./coxph.js";
+@@ -159,7 +160,8 @@ function test(statistic: number, df: number): CoxphTest {
+  * set with as many members as it has cases; `"approximate"` is Breslow's approximation, the same as {@link coxph}
+  * with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`
+  * or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
+- * @param y Binary case/control outcome, with 1 for cases and 0 for controls.
++ * @param y The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding
++ *   when the largest value is 2) or true/false (true a case). Any other value is an error.
+  * @param x Numeric covariate matrix, one row per observation.
+  * @param strata Matched-set label for each observation.
+  * @param options See {@link ClogitOptions}; selects exact or approximate conditional likelihood.
+@@ -172,7 +174,7 @@ function test(statistic: number, df: number): CoxphTest {
+  * fit.coefficients; // [0.6931471805599454] (log 2: two discordant pairs for x, one against)
+  * ```
+  */
+-export function clogit(y: readonly number[], x: readonly (readonly number[])[], strata: readonly Label[],
++export function clogit(y: readonly (number | boolean)[], x: readonly (readonly number[])[], strata: readonly Label[],
+   options: ClogitOptions = {}): ClogitResult {
+     checkOptions(options, CLOGIT_KEYS, "clogit"); // generated: option-keys.mjs
+     checkOptions(nestedOptions(options, "control"), CLOGIT_CONTROL_KEYS, "clogit", "control"); // generated: option-keys.mjs
+@@ -181,15 +183,17 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[],
+   const { method = "exact", confLevel = 0.95, control = {} } = options;
+   const { eps = 1e-9, iterMax = 20 } = control;
+   if (y.length !== x.length || strata.length !== y.length) throw new RangeError("'y', 'x' and 'strata' must have the same length");
++  // R's clogit reads the case as the event of a Surv(): 0/1, 1/2 or logical, on the whole vector (1.45.1,
++  // experiments/levels/03-functions.txt)
++  const cases = eventStatus(y, "y", "case");
+   if (method !== "exact" && method !== "approximate" && method !== "breslow") throw new RangeError(`invalid 'method': ${String(method)}`);
+   // R: "Invalid value for iterations"
+   if (!(Number.isInteger(iterMax) && iterMax >= 0)) throw new RangeError("'iterMax' must be a non-negative integer");
+   // rows with a missing response, covariate or matched set are dropped, as R's model frame (na.omit) and coxph
+   const isNa = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+-  const keep = y.map((_, i) => i).filter((i) => !isNa(y[i]) && !isNa(strata[i]) && !(x[i] ?? []).some((v) => Number.isNaN(v)));
+-  if (keep.length < y.length) return clogit(keep.map((i) => y[i]!), keep.map((i) => x[i]!), keep.map((i) => strata[i]!), options);
+-  const n = y.length;
+-  y.forEach((v, i) => { if (v !== 0 && v !== 1) throw new RangeError(`'y' must be 0 or 1 (element ${i + 1})`); });
++  const keep = cases.map((_, i) => i).filter((i) => !isNa(cases[i]) && !isNa(strata[i]) && !(x[i] ?? []).some((v) => Number.isNaN(v)));
++  if (keep.length < cases.length) return clogit(keep.map((i) => cases[i]!), keep.map((i) => x[i]!), keep.map((i) => strata[i]!), options);
++  const n = cases.length;
+   const p = x[0]?.length ?? 0;
+   if (p === 0 || x.some((row) => row.length !== p || row.some((v) => !Number.isFinite(v)))) {
+     throw new RangeError("'x' must have the same positive number of finite covariates in every row");
+@@ -202,7 +206,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[],
+     // the tests' degrees of freedom: the coefficients not aliased (R's NA), as R's summary
+     const df = coefficients.filter((c) => !Number.isNaN(c)).length;
+     return reported("clogit", {
+-      coefficients, var: variance, loglik, score, wald, iter, n, nevent: y.reduce((s, v) => s + v, 0), method: m, se, z,
++      coefficients, var: variance, loglik, score, wald, iter, n, nevent: cases.reduce((s, v) => s + v, 0), method: m, se, z,
+       p: z.map((v) => pchisq(v * v, 1, { lowerTail: false })),
+       lower: coefficients.map((c, i) => Math.exp(c - zq * se[i]!)), upper: coefficients.map((c, i) => Math.exp(c + zq * se[i]!)),
+       logtest: test(2 * (loglik[1] - loglik[0]), df), sctest: test(score, df), waldtest: test(wald, df), warnings,
+@@ -210,7 +214,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[],
+   };
+ 
+   if (method !== "exact") {
+-    const fit = unreported(() => coxph(new Array<number>(n).fill(1), y, x, { ties: "breslow", strata, confLevel, control: { eps, iterMax } }));
++    const fit = unreported(() => coxph(new Array<number>(n).fill(1), cases, x, { ties: "breslow", strata, confLevel, control: { eps, iterMax } }));
+     return finish(fit.coefficients, fit.var, fit.loglik, fit.score, fit.wald, fit.iter, "breslow", fit.warnings);
+   }
+ 
+@@ -220,7 +224,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[],
+   for (let i = 0; i < n; i++) {
+     let g = groups.get(strata[i]!);
+     if (g === undefined) { g = { cases: [], controls: [] }; groups.set(strata[i]!, g); }
+-    (y[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => v - means[j]!));
++    (cases[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => v - means[j]!));
+   }
+   const sets = [...groups.values()].map((g) => ({ x: [...g.cases, ...g.controls], cases: g.cases.length }));
+ 
+diff --git a/src/models/coxph.ts b/src/models/coxph.ts
+index 26e7e4f38..14c0cae92 100644
+--- a/src/models/coxph.ts
++++ b/src/models/coxph.ts
+@@ -38,6 +38,7 @@ import { fitFrailty, frailtySpec, type CoxphFrailty } from "./frailty.js";
+ import { type NaActionOptions, type NaActionResult, withNaAction } from "./naAction.js";
+ import { failBeforeFit } from "./naFail.js";
+ import { withoutNaAction } from "./naAction.js";
++import { eventStatus } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
+ import { isOptionsObject } from "../internal/optionalArgs.js";
+@@ -786,7 +787,8 @@ function zeroEventResult(rows: readonly (readonly number[])[], p: number, warnin
+  * `nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.
+  *
+  * @param time Follow-up/stop times; with `start`, these are the stop times.
+- * @param status 1 for an event, 0 for a censored time (other counting-process values are dropped with a warning).
++ * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
++ *   the largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.
+  * @param x The covariate matrix, one row per observation (at least one column).
+  * @param options See {@link CoxphOptions}.
+  * @throws TypeError if `robust` or `control.timefix` is not a boolean. RangeError for invalid arguments, among them
+@@ -803,7 +805,7 @@ function zeroEventResult(rows: readonly (readonly number[])[], p: number, warnin
+  */
+ export function coxph(
+   time: readonly number[],
+-  status: readonly number[],
++  status: readonly (number | boolean)[],
+   x: readonly (readonly number[])[],
+   options?: CoxphOptions,
+ ): CoxphResult;
+@@ -831,7 +833,7 @@ export function coxph(
+ export function coxph(formula: string, data: DataFrame, options?: CoxphFormulaOptions): CoxphFormulaResult;
+ export function coxph(
+   time: readonly number[] | string,
+-  status: readonly number[] | DataFrame,
++  status: readonly (number | boolean)[] | DataFrame,
+   x?: readonly (readonly number[])[] | CoxphFormulaOptions,
+   options: CoxphOptions = {},
+ ): CoxphResult | CoxphFormulaResult {
+@@ -845,10 +847,12 @@ export function coxph(
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
+   if (typeof time === "string") return coxphFormula(time, status as DataFrame, (x ?? {}) as CoxphFormulaOptions);
+-  const fit = fitCoxph(time, status as readonly number[], x as readonly (readonly number[])[], options).result;
++  // Surv()'s codings 0/1, 1/2 and logical, also with start (counting process): 1/2 data took 1 as the event (1.45.1)
++  const events = eventStatus(status as readonly (number | boolean)[], "status");
++  const fit = fitCoxph(time, events, x as readonly (readonly number[])[], options).result;
+   fit.residualInputs = {
+     time: time.slice(),
+-    status: (status as readonly number[]).slice(),
++    status: events,
+     x: (x as readonly (readonly number[])[]).map((r) => r.slice()),
+     options: { ...options },
+     nInput: time.length,
+@@ -1208,6 +1212,8 @@ export function fitCoxph(
+   if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be between 0 and 1");
+   const nIn = time.length;
+   if (status.length !== nIn || x.length !== nIn) throw new RangeError("'time', 'status' and 'x' must have the same length");
++  // (the callers give 0/1; read again for the internal ones, which is the identity on 0/1)
++  status = eventStatus(status, "status");
+   if (weights !== undefined && weights.length !== nIn) throw new RangeError("'weights' must have the same length as 'time'");
+   if (strata !== undefined && strata.length !== nIn) throw new RangeError("'strata' must have the same length as 'time'");
+   if (cluster !== undefined && cluster.length !== nIn) throw new RangeError("'cluster' must have the same length as 'time'");
+@@ -1238,11 +1244,6 @@ export function fitCoxph(
+       throw new RangeError("stop time must be > start time");
+     }
+     const s = status[i]!;
+-    if (s !== 0 && s !== 1) {
+-      if (start === undefined) throw new RangeError("'status' must be 0 (censored) or 1 (event)");
+-      warnings.add("Invalid status value, converted to NA");
+-      continue;
+-    }
+     // a subject censored at Infinity is at risk throughout (R stops on any infinite time); an event cannot happen at an
+     // infinite time, nor anything at -Infinity (as survdiff and survfit)
+     if (time[i] === -Infinity || (time[i] === Infinity && s === 1)) throw new RangeError("event times must be finite");
+diff --git a/src/models/emmeans.ts b/src/models/emmeans.ts
+index f1b98ad26..e58d15615 100644
+--- a/src/models/emmeans.ts
++++ b/src/models/emmeans.ts
+@@ -471,7 +471,8 @@ export interface ContrastOptions {
+   by?: string | readonly string[] | null;
+   /** The default adjustment of the summaries (default: the method's). */
+   adjust?: string;
+-  /** The reference level of trt.vs.ctrl (1-based position or a label). Default 1. */
++  /** The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it
++   * overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last). */
+   ref?: number | string;
+   /** Reverse the order of pairwise differences (pairs and pairwise only). */
+   reverse?: boolean;
+@@ -564,7 +565,9 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string,
+     case "trt.vs.ctrlk":
+     case "dunnett": {
+       let ref = method === "trt.vs.ctrlk" ? k - 1 : 0;
+-      if (opts.ref !== undefined && method !== "trt.vs.ctrl1" && method !== "trt.vs.ctrlk") {
++      // a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans (1.45.1: it was ignored
++      // silently there; experiments/levels/06-order.txt)
++      if (opts.ref !== undefined) {
+         ref = typeof opts.ref === "number" ? opts.ref - 1 : labels.indexOf(opts.ref);
+         // 1.45.0 (LB5): a fractional position is an error, as emmeans' ("'ref' levels are out of range"); it gave
+         // contrasts against an undefined level
+@@ -785,7 +788,8 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string,
+         // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
+         let ref: number | string | undefined = options.ref;
+         const all = labels.length;
+-        const refAll = method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl1" || (ref === undefined && (method === "trt.vs.ctrl" || method === "dunnett")) ? 0 : typeof ref === "number" ? ref - 1 : ref === undefined ? -1 : labels.indexOf(ref);
++        // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
++        const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
+         if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
+           if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
+           if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
+diff --git a/src/models/glmnet.ts b/src/models/glmnet.ts
+index 4b9231fb7..9f294eac4 100644
+--- a/src/models/glmnet.ts
++++ b/src/models/glmnet.ts
+@@ -986,14 +986,16 @@ function fitMultinomialOne(
+ }
+ 
+ function glmnetMultinomial(
+-  x: readonly (readonly number[])[], labels: readonly string[], options: GlmnetOptions,
++  x: readonly (readonly number[])[], labels: readonly string[], options: GlmnetOptions, numericClasses = false,
+ ): GlmnetMultinomialResult {
+   const n = labels.length, p = x[0]?.length ?? 0;
+   const multiType = options.typeMultinomial ?? "ungrouped";
+   if (multiType !== "ungrouped" && multiType !== "grouped") throw new RangeError("typeMultinomial must be ungrouped or grouped");
+   if (n < 2 || p < 2 || x.length !== n || x.some(row => row.length !== p)) throw new RangeError("x must be a rectangular matrix with at least two columns and two rows");
+   if (x.some(row => row.some(v => !Number.isFinite(v)))) throw new RangeError("x must contain only finite values");
+-  const classes = Array.from(new Set(labels)).sort();
++  // numeric classes in numeric order, as R's factor of a numeric y (1, 2, 10; experiments/levels/06-order.txt; before
++  // 1.45.1 they were sorted as text, 1, 10, 2); others in code-point order
++  const classes = Array.from(new Set(labels)).sort(numericClasses ? (a, b) => Number(a) - Number(b) : undefined);
+   if (classes.length < 2) throw new RangeError("multinomial y must contain at least two classes");
+   const classIndex = new Map(classes.map((value, index) => [value, index]));
+   const y = labels.map(value => classIndex.get(value)!);
+@@ -1133,7 +1135,7 @@ function glmnetMultinomial(
+  */
+ export function glmnet(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: "gaussian" | "binomial" | "poisson" }): GlmnetScalarResult;
+ export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "binomial" }): GlmnetScalarResult;
+-export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
++export function glmnet(x: readonly (readonly number[])[], y: readonly (string | number)[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
+ export function glmnet(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions = {}): GlmnetResult {
+   checkOptions(options, GLMNET_KEYS, "glmnet"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+@@ -1141,7 +1143,7 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (number |
+   const family = options.family ?? "gaussian";
+   // (a missing label is an error, as R's; 1.44.3: String() made null, undefined and NaN a class of their own)
+   if ((family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
+-  if (family === "multinomial") return reported("glmnet", glmnetMultinomial(x, y.map(String), options));
++  if (family === "multinomial") return reported("glmnet", glmnetMultinomial(x, y.map(String), options, y.every((v) => typeof v === "number")));
+   if (y.some(v => typeof v !== "number")) {
+     if (family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
+     const classes = Array.from(new Set(y.map(String))).sort();
+@@ -1286,13 +1288,13 @@ export function glmnetPredict(
+  * @category Regression
+  */
+ function cvGlmnetMultinomial(
+-  x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions,
++  x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions, numericClasses = false,
+ ): CvGlmnetResult {
+   if (!options.foldid || options.foldid.length !== y.length) throw new RangeError("foldid is required and must match y");
+   const foldid = Array.from(options.foldid), folds = Array.from(new Set(foldid)).sort((a, b) => a - b);
+   if (foldid.some(Number.isNaN)) throw new RangeError(MISSING_FOLD); // (1.44.3, as cvGlmnet)
+   if (folds.length < 3) throw new RangeError("at least three folds are required");
+-  const fit = glmnetMultinomial(x, y, options), classes = fit.model.classes;
++  const fit = glmnetMultinomial(x, y, options, numericClasses), classes = fit.model.classes;
+   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)
+   const warnings: string[] = fit.warnings.slice();
+   // "auc": R's warning (after the fit's, before the folds') and the deviance instead (1.35.1 P3, p3p: an error;
+@@ -1312,7 +1314,7 @@ function cvGlmnetMultinomial(
+     const test = y.map((_, i) => i).filter(i => foldid[i] === fold);
+     const subOptions: GlmnetOptions = { ...options,
+       ...(options.weights === undefined ? {} : { weights: train.map(i => options.weights![i]!) }) };
+-    const sub = glmnetMultinomial(train.map(i => x[i]!), train.map(i => y[i]!), subOptions);
++    const sub = glmnetMultinomial(train.map(i => x[i]!), train.map(i => y[i]!), subOptions, numericClasses);
+     for (const w of sub.warnings) if (!warnings.includes(w)) warnings.push(w);
+     foldFits.push({ test, fit: sub });
+   }
+@@ -1409,7 +1411,7 @@ export function cvGlmnet(
+   options = naOptions(options, ["foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
+   // (a missing label is an error, as glmnet's; 1.44.3)
+   if ((options.family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
+-  if (options.family === "multinomial") return reported("cvGlmnet", cvGlmnetMultinomial(x, y.map(String), options));
++  if (options.family === "multinomial") return reported("cvGlmnet", cvGlmnetMultinomial(x, y.map(String), options, y.every((v) => typeof v === "number")));
+   if (y.some(v => typeof v !== "number")) {
+     if (options.family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
+     const classes = Array.from(new Set(y.map(String))).sort();
+diff --git a/src/models/rmst2.ts b/src/models/rmst2.ts
+index ee66cbcd5..0f4fbad54 100644
+--- a/src/models/rmst2.ts
++++ b/src/models/rmst2.ts
+@@ -15,6 +15,7 @@ import { lm } from "./lm.js";
+ import { survfit } from "./survival.js";
+ import { kaplanMeierUnmerged } from "./kaplanMeierUnmerged.js";
+ import { maxOf, minOf } from "../internal/extremes.js";
++import { INVALID_STATUS, readEvent } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const RMST2_KEYS = ["tau", "covariates", "covariateNames", "confLevel"] as const;
+@@ -327,7 +328,10 @@ function adjustedFit(
+  * Equivalent to `survRM2::rmst2()` in R.
+  *
+  * @param time Follow-up times.
+- * @param status Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.
++ * @param status The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;
++ *   the coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted
++ *   with a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event
++ *   there, also in a 1/2-coded arm).
+  * @param arm Treatment indicator (0 or 1; booleans are also accepted).
+  * @param options Restriction time, covariates, optional matrix column names and confidence level.
+  * @returns Per-arm RMST/RMTL estimates and between-arm contrasts; adjusted contrasts and coefficient tables are added
+@@ -348,7 +352,7 @@ function adjustedFit(
+  */
+ export function rmst2(
+   time: readonly number[],
+-  status: readonly number[],
++  status: readonly (number | boolean)[],
+   arm: readonly (number | boolean)[],
+   options: Rmst2Options = {},
+ ): Rmst2Result {
+@@ -376,12 +380,17 @@ export function rmst2(
+   const timeScale = scalePreservesInputs ? proposedTimeScale : 1;
+   const toWorkingTime = (t: number) => t / timeScale;
+   const raw = Array.from(status);
+-  // Surv objects are constructed within each arm. A 1/2-coded arm can therefore coexist with a 0/1-coded arm;
+-  // in a 1/2-coded arm, zero is an invalid status and is omitted (while it remains part of the raw tau rule).
+-  const status12Arms = new Set<number>();
+-  for (let i = 0; i < raw.length; i++) {
+-    const a = arm[i] === true ? 1 : arm[i] === false ? 0 : arm[i];
+-    if ((a === 0 || a === 1) && raw[i] === 2) status12Arms.add(a);
++  // Surv objects are constructed within each arm, so a 1/2-coded arm can coexist with a 0/1-coded arm: Surv()'s rule
++  // (src/internal/eventCode.ts) is applied to each arm's values; a value no coding defines is NaN here, omitted below
++  // with R's warning (experiments/levels/03-functions.txt)
++  const statusType = "'status' must contain numbers or booleans, one kind";
++  readEvent(raw, statusType);
++  const armOf = (i: number) => (arm[i] === true ? 1 : arm[i] === false ? 0 : arm[i]);
++  const coded = new Array<number>(raw.length).fill(NaN);
++  for (const a of [0, 1]) {
++    const rowsOfArm = raw.flatMap((_, i) => (armOf(i) === a ? [i] : []));
++    const r = readEvent(rowsOfArm.map((i) => raw[i]), statusType);
++    rowsOfArm.forEach((i, k) => (coded[i] = r.status[k]!));
+   }
+   const firstCovariate = options.covariates?.[0];
+   const vectorCovariate = options.covariates !== undefined && typeof firstCovariate === "number";
+@@ -415,7 +424,7 @@ export function rmst2(
+       time[i] == null ||
+       Number.isNaN(time[i]!) ||
+       raw[i] == null ||
+-      Number.isNaN(raw[i]!) ||
++      Number.isNaN(raw[i]) ||
+       arm[i] == null ||
+       Number.isNaN(arm[i] as number)
+     ) {
+@@ -432,26 +441,16 @@ export function rmst2(
+       extraArmTimes.push(toWorkingTime(time[i]!));
+       continue;
+     }
+-    if (typeof raw[i] !== "number") throw new TypeError("'status' must contain numbers");
+-    const rawD = raw[i]!;
+-    // The default-tau rule uses the original 0/1 status convention, independently of
+-    // the per-arm Surv coding used for the Kaplan-Meier curves below.
+-    const tauStatus = rawD === 1 ? 1 : 0;
++    const d = coded[i]!;
++    // The default-tau rule reads the events with the arm's coding (1.45.1). survRM2 counts a raw 1 as an event there,
++    // so in a 1/2-coded arm its censorings: a deliberate difference (differences/). A value no coding defines counts
++    // as a censoring there, as before (its row stays part of the tau rule, as in survRM2).
++    const tauStatus = d === 1 ? 1 : 0;
+     const x = X ? X[i]! : [];
+     if (x.some((v) => !Number.isFinite(v))) continue;
+     tauCandidates.push({ time: toWorkingTime(time[i]!), status: tauStatus, arm: a as number, x, index: i });
+-    let d = rawD;
+-    if (status12Arms.has(a as number)) {
+-      if (rawD === 2) d = 1;
+-      else if (rawD === 1) d = 0;
+-      else {
+-        if (!warnings.includes("Invalid status value, converted to NA"))
+-          warnings.push("Invalid status value, converted to NA");
+-        continue;
+-      }
+-    } else if (d !== 0 && d !== 1) {
+-      if (!warnings.includes("Invalid status value, converted to NA"))
+-        warnings.push("Invalid status value, converted to NA");
++    if (Number.isNaN(d)) {
++      if (!warnings.includes(INVALID_STATUS)) warnings.push(INVALID_STATUS);
+       continue;
+     }
+     rows.push({ time: toWorkingTime(time[i]!), status: d, arm: a as number, x, index: i });
+diff --git a/src/models/survSplit.ts b/src/models/survSplit.ts
+index 3ad5c7269..dc1025fff 100644
+--- a/src/models/survSplit.ts
++++ b/src/models/survSplit.ts
+@@ -12,6 +12,8 @@ import { parseFormula } from "./formula.js";
+ import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
+ import type { DataFrame } from "./modelFrame.js";
+ import { maxOf } from "../internal/extremes.js";
++import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
++import { reportWarnings } from "../internal/warnings.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const SURV_SPLIT_KEYS = ["cut", "start", "end", "event", "episode", "id", "zero"] as const;
+@@ -70,11 +72,12 @@ const simpleName = (e: Expr): string | undefined => (e.t === "name" ? e.v : unde
+  * Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval
+  * (start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),
+  * the other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as
+- * 1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's
+- * left side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or
+- * `Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or
+- * start are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing
+- * is split as the others.
++ * 1/0 and a 1/2 coding (the coding when the largest value is 2) as 0/1; a missing status is NaN on the last piece,
++ * and so is a value no coding defines (with R's warning "Invalid status value, converted to NA"). A status of strings
++ * is a TypeError. The formula's left side is `Surv(time, status)` (the start variable `start` is created, starting at
++ * `zero`) or `Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing
++ * time or start are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status
++ * missing is split as the others.
+  * The columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event
+  * variables when not among them, then the episode. No cut points: the data with the start variable (R fails).
+  *
+@@ -150,12 +153,13 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
+   if (episode !== undefined) order.push(episode);
+   const out: Record<string, Cell[]> = Object.fromEntries(order.map((c) => [c, [] as Cell[]]));
+   // The event as Surv reads the status, as R writes it (experiments/debug144-s12e13-probe.txt, the user's decision S12
+-  // 2026-12-12): TRUE/FALSE as 1/0, a 1/2 coding (every value 1 or 2 and some 2, as survivalFormula.ts) as 0/1, a
+-  // missing value as NaN. (R's status on a row with a missing time is not stable; this one writes the row's own.)
+-  const statusNum = statusRaw.map((v) => (isMissing(v) ? NaN : typeof v === "boolean" ? (v ? 1 : 0) : Number(v)));
+-  const statusOk = statusNum.filter((v) => !Number.isNaN(v));
+-  const oneTwo = statusOk.length > 0 && statusOk.every((v) => v === 1 || v === 2) && statusOk.includes(2);
+-  const status = oneTwo ? statusNum.map((v) => v - 1) : statusNum;
++  // 2026-12-12): TRUE/FALSE as 1/0, a 1/2 coding (the largest value 2) as 0/1, a missing value as NaN; with
++  // src/internal/eventCode.ts since 1.45.1 (experiments/levels/03-functions.txt): a value no coding defines is NaN with
++  // R's warning (before: copied), and a status of strings is Surv's TypeError (before: silently NaN). (R's status on a
++  // row with a missing time is not stable; this one writes the row's own.)
++  const reading = readEvent(statusRaw, SURV_EVENT_TYPE);
++  if (reading.invalid) reportWarnings("survSplit", [INVALID_STATUS]);
++  const status = reading.status;
+   for (let i = 0; i < n; i++) {
+     const t = time[i]!;
+     const s = status[i]!;
+diff --git a/src/models/survfitCoxph.ts b/src/models/survfitCoxph.ts
+index 3c34384c0..a1c3dd45d 100644
+--- a/src/models/survfitCoxph.ts
++++ b/src/models/survfitCoxph.ts
+@@ -13,6 +13,7 @@ import { qnorm } from "../distributions/normal.js";
+ import { mergeTiedTimes } from "./tiedTimes.js";
+ import { ldexp } from "../internal/summary.js";
+ import { reported, unreported } from "../internal/warnings.js";
++import { eventStatus } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
+ import { isOptionsObject } from "../internal/optionalArgs.js";
+@@ -113,7 +114,8 @@ export interface SurvfitCoxphAt {
+  * that of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit
+  * uses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.
+  * @param time Follow-up times for the Cox model.
+- * @param status Event indicator for each observation (1 for event, 0 for censoring).
++ * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
++ *   the largest value is 2) or true/false (true an event). Any other value is an error.
+  * @param x Numeric covariate matrix, one row per observation.
+  * @param options See {@link SurvfitCoxphOptions}; `newdata` supplies covariate profiles for the predicted curves.
+  * @category Survival analysis
+@@ -123,7 +125,7 @@ export interface SurvfitCoxphAt {
+  * s.surv[1]; // [0.7165313106444244, 0.43459820864631604, 0.15987974627276413, 0, 0, 0] (the profile x = 1)
+  * ```
+  */
+-export function survfitCoxph(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[],
++export function survfitCoxph(time: readonly number[], status: readonly (number | boolean)[], x: readonly (readonly number[])[],
+   options?: SurvfitCoxphOptions): SurvfitCoxphResult;
+ /**
+  * Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data
+@@ -139,7 +141,7 @@ export function survfitCoxph(time: readonly number[], status: readonly number[],
+  * @param options See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.
+  */
+ export function survfitCoxph(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
+-export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, status?: readonly number[] | SurvfitCoxphFitOptions, x?: readonly (readonly number[])[],
++export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, status?: readonly (number | boolean)[] | SurvfitCoxphFitOptions, x?: readonly (readonly number[])[],
+   options: SurvfitCoxphOptions = {}): SurvfitCoxphResult {
+     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_COXPH_KEYS_1, "survfitCoxph"); // generated: option-keys.mjs
+     checkOptions(options, SURVFIT_COXPH_KEYS_3, "survfitCoxph"); // generated: option-keys.mjs
+@@ -150,7 +152,7 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
+     x = naNumbers(x); // generated: na-normalize.mjs
+     options = naOptions(options, ["newdata", "times", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
+   if (!Array.isArray(time)) return survfitCoxphFit(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions);
+-  return survfitCoxphArrays(time as readonly number[], status as readonly number[], x!, options);
++  return survfitCoxphArrays(time as readonly number[], status as readonly (number | boolean)[], x!, options);
+ }
+ 
+ /**
+@@ -195,7 +197,7 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
+   return reported("survfitCoxph", unreported(() => survfitCoxphArrays(time, status, x, out)), fit);
+ }
+ 
+-function survfitCoxphArrays(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[],
++function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number | boolean)[], x: readonly (readonly number[])[],
+   options: SurvfitCoxphOptions = {}): SurvfitCoxphResult {
+   const { newdata, confType = "log", confInt = 0.95, times, ...coxOptions } = options;
+   if (!["log", "log-log", "plain", "none"].includes(confType)) throw new RangeError(`invalid 'confType': ${String(confType)}`);
+@@ -204,6 +206,8 @@ function survfitCoxphArrays(time: readonly number[], status: readonly number[],
+   if (times !== undefined && Array.from(times).some((t) => t == null || Number.isNaN(t))) {
+     throw new RangeError("missing values are not allowed in times");
+   }
++  // Surv()'s codings 0/1, 1/2 and logical, as coxph (1.45.1; the event counts below read 1)
++  const status = eventStatus(statusIn, "status");
+   const fit = unreported(() => coxph(time, status, x, coxOptions));
+   const { ties = "efron", weights } = coxOptions;
+   // the rows the fit used (no missing value), in time order
+diff --git a/src/models/survival.ts b/src/models/survival.ts
+index fef33b765..395d640cf 100644
+--- a/src/models/survival.ts
++++ b/src/models/survival.ts
+@@ -24,6 +24,7 @@ import { survfitGroups } from "./survivalFormula.js";
+ import type { CoxphFormulaResult } from "./coxph.js";
+ import { survfitCoxph, type SurvfitCoxphFitOptions, type SurvfitCoxphResult } from "./survfitCoxph.js";
+ import { type NaActionOptions, type NaActionResult, finishNaAction, frameRows, naActionOption, withNaAction } from "./naAction.js";
++import { eventStatus } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ import { isOptionsObject } from "../internal/optionalArgs.js";
+@@ -210,18 +211,19 @@ const isMissing = (v: GroupLabel | null | undefined): boolean =>
+ /** Observations with no missing value, the sorted labels and the group index of each */
+ function prepare(
+   time: readonly number[],
+-  status: readonly number[],
++  statusIn: readonly (number | boolean)[],
+   group: readonly (GroupLabel | null)[] | undefined,
+ ): { obs: Obs[]; labels: string[] } {
+-  if (time.length !== status.length) throw new RangeError("'time' and 'status' must have the same length");
++  if (time.length !== statusIn.length) throw new RangeError("'time' and 'status' must have the same length");
+   if (group !== undefined && group.length !== time.length) throw new RangeError("'group' must have the same length as 'time'");
++  // Surv()'s codings 0/1, 1/2 and logical, read on the whole vector as R does before dropping rows (1.45.1)
++  const status = eventStatus(statusIn, "status");
+   const keep: number[] = [];
+   for (let i = 0; i < time.length; i++) {
+     // null and undefined are missing as NaN is (experiments/debug144-log.md S1)
+     if (time[i] == null || status[i] == null || Number.isNaN(time[i]!) || Number.isNaN(status[i]!) ||
+         (group !== undefined && isMissing(group[i]))) continue;
+     const s = status[i]!;
+-    if (s !== 0 && s !== 1) throw new RangeError("'status' must be 0 (censored) or 1 (event)");
+     // a subject censored at Infinity is at risk throughout (R stops on any infinite time); an event cannot happen at an
+     // infinite time, nor anything at -Infinity
+     if (time[i] === -Infinity || (time[i] === Infinity && s === 1)) throw new RangeError("event times must be finite");
+@@ -257,7 +259,8 @@ function prepare(
+  * Rows with a missing time, status or group are dropped.
+  *
+  * @param time Follow-up times, or stop times when `options.start` is supplied.
+- * @param status 1 for an event, 0 for a censored time.
++ * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
++ *   the largest value is 2) or true/false (true an event). Any other value is an error.
+  * @param group Group labels, one per observation.
+  * @param options See {@link SurvdiffOptions}.
+  *
+@@ -272,7 +275,7 @@ function prepare(
+  */
+ export function survdiff(
+   time: readonly number[],
+-  status: readonly number[],
++  status: readonly (number | boolean)[],
+   group: readonly (GroupLabel | null)[],
+   options: SurvdiffOptions = {},
+ ): SurvdiffResult {
+@@ -398,7 +401,8 @@ export function curveMedian(time: readonly number[], curve: readonly number[]):
+  * followed by another row for the same subject at the same boundary is not a censoring.
+  *
+  * @param time Follow-up times, or stop times when `options.start` is supplied.
+- * @param status 1 for an event, 0 for a censored time.
++ * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
++ *   the largest value is 2) or true/false (true an event). Any other value is an error.
+  * @param options See {@link SurvfitOptions}.
+  * @returns Time-row estimates, pointwise limits, per-stratum medians and restricted-mean summaries.
+  *
+@@ -409,7 +413,7 @@ export function curveMedian(time: readonly number[], curve: readonly number[]):
+  *
+  * @category Survival analysis
+  */
+-export function survfit(time: readonly number[], status: readonly number[], options?: SurvfitOptions): SurvfitResult;
++export function survfit(time: readonly number[], status: readonly (number | boolean)[], options?: SurvfitOptions): SurvfitResult;
+ /**
+  * Kaplan-Meier curves from a formula. The call followed is `survfit(Surv(time, status) ~ g, data)`: one curve per
+  * combination of the right-hand side's variables present (columns or calls such as `factor(g)`, `strata(g)`), named
+@@ -433,7 +437,7 @@ export function survfit(formula: string, data: DataFrame, options?: SurvfitFormu
+  * `survfit(coxph(...), newdata)`).
+  */
+ export function survfit(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
+-export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly number[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {
++export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly (number | boolean)[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {
+   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_KEYS_1, "survfit"); // generated: option-keys.mjs
+   checkOptions(options, SURVFIT_KEYS_2, "survfit"); // generated: option-keys.mjs
+   time = naNumbers(time); // generated: na-normalize.mjs
+@@ -443,7 +447,7 @@ export function survfit(time: readonly number[] | string | CoxphFormulaResult, s
+     return reported("survfit", unreported(() => survfitCoxph(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions)), time);
+   }
+   if (typeof time === "string") return survfitFormula(time, status as DataFrame, options as SurvfitFormulaOptions);
+-  return survfitArrays(time as readonly number[], status as readonly number[], options as SurvfitOptions);
++  return survfitArrays(time as readonly number[], status as readonly (number | boolean)[], options as SurvfitOptions);
+ }
+ 
+ /**
+@@ -502,7 +506,7 @@ const INFINITE_RMEAN = "the restricted mean is NaN: the largest time is infinite
+ /** Above this number of rows in a curve, survfit's counting-process risk set is kept up with any weights (S9) */
+ const RISK_SCAN_ROWS = 2000;
+ 
+-function survfitArrays(time: readonly number[], status: readonly number[], options: SurvfitOptions = {}): SurvfitResult {
++function survfitArrays(time: readonly number[], statusIn: readonly (number | boolean)[], options: SurvfitOptions = {}): SurvfitResult {
+   const { group, start: startTimes, id, weights, ctype = 1, stype = 1, rmean = "common",
+     confType: confTypeInput = "log", confInt = 0.95, scale = 1 } = options;
+   if (typeof scale !== "number") throw new TypeError("'scale' must be a number");
+@@ -524,7 +528,9 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
+   }
+   if (typeof confInt !== "number") throw new TypeError("confInt must be a number");
+   if (!(confInt > 0 && confInt < 1)) throw new RangeError("confidence intervals must be between 0 and 1");
+-  if (time.length !== status.length) throw new RangeError("'time' and 'status' must have the same length");
++  if (time.length !== statusIn.length) throw new RangeError("'time' and 'status' must have the same length");
++  // Surv()'s codings 0/1, 1/2 and logical, read on the whole vector as R does before dropping rows (1.45.1)
++  const status = eventStatus(statusIn, "status");
+   if (group !== undefined && group.length !== time.length) throw new RangeError("'group' must have the same length as 'time'");
+   if (startTimes !== undefined && startTimes.length !== time.length) throw new RangeError("'start' must have the same length as 'time'");
+   if (id !== undefined && id.length !== time.length) throw new RangeError("'id' must have the same length as 'time'");
+@@ -553,7 +559,6 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
+     if (!Number.isFinite(w)) throw new RangeError("weights must be finite");
+     if (w < 0) throw new RangeError("weights must be non-negative");
+     if (time[i] != null && typeof time[i] !== "number") throw new TypeError("'time' must contain numbers");
+-    if (status[i] != null && typeof status[i] !== "number") throw new TypeError("'status' must contain numbers");
+     if (startTimes !== undefined && startTimes[i] != null && typeof startTimes[i] !== "number") {
+       throw new TypeError("'start' must contain numbers");
+     }
+@@ -561,7 +566,6 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
+         (startTimes !== undefined && (startTimes[i] == null || Number.isNaN(startTimes[i]!))) ||
+         (group !== undefined && isMissing(group[i])) || (id !== undefined && isMissing(id[i]))) continue;
+     if (startTimes !== undefined && !(startTimes[i]! < time[i]!)) throw new RangeError("stop time must be > start time");
+-    if (status[i] !== 0 && status[i] !== 1) throw new RangeError("'status' must be 0 (censored) or 1 (event)");
+     if (time[i] === -Infinity || (time[i] === Infinity && status[i] === 1)) throw new RangeError("event times must be finite");
+     keep.push(i);
+   }
+diff --git a/src/models/survivalFormula.ts b/src/models/survivalFormula.ts
+index ff8c946bd..84778f18d 100644
+--- a/src/models/survivalFormula.ts
++++ b/src/models/survivalFormula.ts
+@@ -11,6 +11,7 @@
+ 
+ import { formatR } from "../htest/core/simulate.js";
+ import { numberLevels } from "../internal/levels.js";
++import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
+ import { dotColumns, expandDot, formulaVariables, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+ import { evalExpr, deparseExpr, type Expr, type Value } from "./formulaExpr.js";
+ import type { DataFrame } from "./modelFrame.js";
+@@ -120,15 +121,12 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
+   let status: number[];
+   if (ev.k === "lgl") status = ev.v.map((b) => (b === null ? NaN : b ? 1 : 0));
+   else if (ev.k === "num") {
+-    const ok = ev.v.filter((v) => !Number.isNaN(v));
+-    // 1/2 coding (2 the event) when every value is 1 or 2 and some is 2
+-    if (ok.length > 0 && ok.every((v) => v === 1 || v === 2) && ok.includes(2)) status = ev.v.map((v) => (Number.isNaN(v) ? NaN : v - 1));
+-    else {
+-      // other values are missing, with R's warning (log 5)
+-      if (ok.some((v) => v !== 0 && v !== 1)) warnings.push("Invalid status value, converted to NA");
+-      status = ev.v.map((v) => (v === 0 || v === 1 ? v : NaN));
+-    }
+-  } else throw new TypeError("Surv(): the event must be numeric or logical");
++    // the 1/2 coding (2 the event) when the largest value is 2, else 0/1; other values are missing with R's warning
++    // (log 5; the rule of src/internal/eventCode.ts, experiments/levels-log.md)
++    const r = readEvent(ev.v, SURV_EVENT_TYPE);
++    if (r.invalid) warnings.push(INVALID_STATUS);
++    status = r.status;
++  } else throw new TypeError(SURV_EVENT_TYPE);
+   if (named.time2 !== undefined) return { start: time, time: num(named.time2, "stop time"), status };
+   return { time, status };
+ }
+diff --git a/src/models/survreg.ts b/src/models/survreg.ts
+index 4ed905644..ccb371272 100644
+--- a/src/models/survreg.ts
++++ b/src/models/survreg.ts
+@@ -21,6 +21,7 @@ import { maxOf, midpoint, minOf } from "../internal/extremes.js";
+ import { type NaActionOptions, type NaActionResult, padOut, padPrediction, withNaAction } from "./naAction.js";
+ import { failBeforeFit } from "./naFail.js";
+ import { withoutNaAction } from "./naAction.js";
++import { eventStatus } from "../internal/eventCode.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
+ import { isOptionsObject } from "../internal/optionalArgs.js";
+@@ -847,7 +848,9 @@ function fitCore(
+  * extreme-value, logistic, Gaussian and t families (including their log-time forms).
+  *
+  * @param time Observed time or lower interval endpoint.
+- * @param event Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.
++ * @param event The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an
++ *   event; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval
++ *   data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.
+  * @param x Predictor matrix (one row per observation); the intercept is added by default.
+  * @param options Distribution, censoring, weights, strata, scale, starting values and iteration controls.
+  * @returns The fitted coefficients, covariance, likelihoods, score, summary table and data needed for predictions/residuals.
+@@ -1101,7 +1104,14 @@ function survregArraysAsIs(
+     nu = options.df ?? options.parms ?? 4,
+     intercept = options.intercept ?? true;
+   const n0 = time.length,
+-    events = event === undefined ? Array(n0).fill(1) : Array.from(event, Number);
++    // right and left censoring: Surv()'s codings 0/1, 1/2 and logical, any other value an error (1.45.1; before, 1/2
++    // whenever a 2 was present and other values dropped with a warning); the interval codes 0-3 are read as numbers
++    events =
++      event === undefined
++        ? Array(n0).fill(1)
++        : type === "right" || type === "left"
++          ? eventStatus(event, "event")
++          : Array.from(event, Number);
+   if (events.length !== n0 || (x.length !== 0 && x.length !== n0)) throw new RangeError("variable lengths differ");
+   if ((type as string) === "counting") throw new Error("start-stop type Surv objects are not supported");
+   if (!["right", "left", "interval", "interval2"].includes(type)) throw new TypeError("invalid survival type");
+@@ -1156,9 +1166,6 @@ function survregArraysAsIs(
+     oo: number[] = [],
+     xx: number[][] = [],
+     dataWarnings: string[] = [];
+-  // Surv accepts both 0/1 and 1/2 event coding for right/left censoring.
+-  // If 2 occurs, 1/2 is the coding (1=censored, 2=event) and 0 is invalid (fixture #93).
+-  const oneTwoStatus = (type === "right" || type === "left") && events.some((v) => Number(v) === 2);
+   const addWarning = (s: string) => {
+     if (!dataWarnings.includes(s)) dataWarnings.push(s);
+   };
+@@ -1186,38 +1193,12 @@ function survregArraysAsIs(
+     let l = time[i]!,
+       u = time[i]!,
+       s = Number(events[i]);
++    // (right and left: s is 0 or 1, read by eventStatus above)
+     if (type === "right") {
+-      if (oneTwoStatus) {
+-        if (s !== 1 && s !== 2) {
+-          addWarning("Invalid status value, converted to NA");
+-          continue;
+-        }
+-        if (s === 1) u = Infinity;
+-        s = s === 2 ? 1 : 0;
+-      } else {
+-        if (s !== 0 && s !== 1) {
+-          addWarning("Invalid status value, converted to NA");
+-          continue;
+-        }
+-        if (s === 0) u = Infinity;
+-        s = s === 1 ? 1 : 0;
+-      }
++      if (s === 0) u = Infinity;
+     } else if (type === "left") {
+-      if (oneTwoStatus) {
+-        if (s !== 1 && s !== 2) {
+-          addWarning("Invalid status value, converted to NA");
+-          continue;
+-        }
+-        if (s === 1) l = -Infinity;
+-        s = s === 2 ? 1 : 2;
+-      } else {
+-        if (s !== 0 && s !== 1) {
+-          addWarning("Invalid status value, converted to NA");
+-          continue;
+-        }
+-        if (s === 0) l = -Infinity;
+-        s = s === 1 ? 1 : 2;
+-      }
++      if (s === 0) l = -Infinity;
++      s = s === 1 ? 1 : 2;
+     } else if (type === "interval") {
+       u = time2![i]!;
+       if (s === 0) {
+diff --git a/src/multivariate/lda.ts b/src/multivariate/lda.ts
+index 03eac3c78..7207ce0bf 100644
+--- a/src/multivariate/lda.ts
++++ b/src/multivariate/lda.ts
+@@ -37,7 +37,9 @@ export interface LdaOptions extends NaActionOptions {
+   CV?: boolean;
+   /** Names for predictor columns in matrix input. */
+   xNames?: readonly string[];
+-  /** Declared class levels; unused levels remain in `lev` and produce warnings. */
++  /** Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose
++   * class is not among them is missing (its row is dropped, or an error with `naAction: "fail"`), as R's
++   * `factor(g, levels =)` makes it NA. */
+   groupLevels?: readonly GroupLabel[];
+   /** Explicit factor levels for formula variables. */
+   levels?: Record<string, readonly string[]>;
+@@ -172,6 +174,22 @@ function normalisePrior(prior: readonly number[] | undefined, counts: readonly n
+   return scaled.map((v) => v / scaledSum);
+ }
+ function matrixInput(x: VectorOrMatrix): number[][] { return fromMat(toMatOrColumn(x)); }
++/**
++ * The groups with those not among `groupLevels` as missing (null), as R's factor(g, levels =) makes them NA: R's lda
++ * of a formula then drops their rows (experiments/levels/06-order.txt). Before 1.45.1 they were left out of the class
++ * means but counted in n (a wrong within-class covariance, silently).
++ */
++function unlistedAsMissing(groups: GroupLabel[], levels: readonly GroupLabel[] | undefined): GroupLabel[] {
++  if (levels === undefined) return groups;
++  const listed = new Set(levels.map(String));
++  const labels = factorLabels(groups);
++  return groups.map((g, i) => {
++    const l = labels[i]!;
++    // (null, as a missing label given by a caller: NaN would be R's error "missing value where TRUE/FALSE needed")
++    return (typeof l === "number" && Number.isNaN(l)) || listed.has(String(l)) ? g : (null as unknown as GroupLabel);
++  });
++}
++
+ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions, xNames: string[], declaredLevels?: readonly GroupLabel[]): LdaFit {
+   if (x0.length !== g0.length) throw new RangeError("x and grouping factor must have the same length");
+   const keep = x0.map((r, i) => ({ r, g: g0[i]! })).filter(({ r, g }) => !r.some(Number.isNaN) && g !== null && g !== undefined && !(typeof g === "number" && Number.isNaN(g)));
+@@ -344,15 +362,19 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[]
+       extraVariables: [response], dropUnusedLevels: false, ...(options.levels === undefined ? {} : { levels: options.levels }),
+     });
+     const offset = d.terms.intercept ? 1 : 0;
+-    const values = d.x.map((row) => row.slice(offset));
+     const responseValues = Array.from(gdata[response] as readonly GroupLabel[]);
+-    const groups = d.frame.rows.map((row) => responseValues[row]!);
++    // (a group not among groupLevels is missing: its row is dropped, or an error with naAction "fail"; 1.45.1)
++    const listedGroups = unlistedAsMissing(d.frame.rows.map((row) => responseValues[row]!), options.groupLevels);
++    const used = d.frame.rows.flatMap((row, k) => (listedGroups[k] === null ? [] : [{ row, k }]));
++    const usedRows = used.map((u) => u.row);
++    const values = used.map((u) => d.x[u.k]!.slice(offset));
++    const groups = used.map((u) => listedGroups[u.k]!);
+     names = d.colNames.slice(offset);
+     const responseVariable = d.frame.variables[d.terms.variables.length];
+     const declared = options.groupLevels ?? (responseVariable?.kind === "factor" ? responseVariable.levels : undefined);
+-    naFail(naActionOption(options.naAction, "lda"), d.frame.rows.length, frameRows(gdata));
++    naFail(naActionOption(options.naAction, "lda"), usedRows.length, frameRows(gdata));
+     const fit = fitCore(values, groups, options, names, declared);
+-    if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), d.frame.rows, frameRows(gdata));
++    if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), usedRows, frameRows(gdata));
+     const classes: (string | null)[] = [];
+     const posterior: number[][] = [];
+     const fullPrior = fit.prior;
+@@ -381,7 +403,8 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[]
+     return reported("lda", { class: classes, posterior: { rows: null, cols: fit._activeLev, values: posterior }, warnings: fit.warnings.slice() });
+   } else {
+     values = matrixInput(x);
+-    groups = Array.from(grouping as readonly GroupLabel[]);
++    // (a group not among groupLevels is missing, as a null one: dropped, or an error with naAction "fail"; 1.45.1)
++    groups = unlistedAsMissing(Array.from(grouping as readonly GroupLabel[]), options.groupLevels);
+     names = options.xNames ? Array.from(options.xNames) : Array.from({ length: values[0]?.length ?? 0 }, (_, i) => `x${i + 1}`);
+     // naAction given: as the formula form, the rows with a missing value in x or in the grouping ("fail": R's error;
+     // 1.43.0 review: it was ignored). Without it, a missing value in x is R's error, as R's default. R's
+diff --git a/src/multivariate/naiveBayes.ts b/src/multivariate/naiveBayes.ts
+index 5bb31c76c..9d842229a 100644
+--- a/src/multivariate/naiveBayes.ts
++++ b/src/multivariate/naiveBayes.ts
+@@ -190,7 +190,11 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
+   if (!(typeof laplace === "number" && laplace >= 0 && Number.isFinite(laplace))) throw new RangeError("laplace must be a nonnegative number");
+   const levelsOpt = rest.levels ?? {};
+   const yl = Array.from(yCol, asLevel);
+-  const classes = levelsOpt[response] ? [...levelsOpt[response]!] : [...new Set(yl.filter((v): v is string => v !== null))].sort();
++  // numeric classes in numeric order, as R's factor of a numeric class vector (1, 2, 10; experiments/levels/06-order.txt;
++  // before 1.45.1 they were sorted as text, 1, 10, 2); others in code-point order
++  const numericClasses = Array.from(yCol).every((v) => v === null || v === undefined || typeof v === "number");
++  const classes = levelsOpt[response] ? [...levelsOpt[response]!]
++    : [...new Set(yl.filter((v): v is string => v !== null))].sort(numericClasses ? (a, b) => Number(a) - Number(b) : undefined);
+   const ci = new Map(classes.map((c, i) => [c, i]));
+   const apriori = classes.map(() => 0);
+   for (const v of yl) if (v !== null && ci.has(v)) apriori[ci.get(v)!]!++;

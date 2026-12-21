@@ -1,0 +1,18 @@
+# R-devel for checking whether a suspected error of R found on R 4.6.2 is still there before it is reported
+# (differences/reports.json, experiments/issue579-log.md). Not used for fixtures: R-devel changes from day to day, so
+# every run prints R.version$svn rev with its results.
+#
+#   docker build --pull --platform linux/amd64 -f oracle/Dockerfile.rdevel -t rstats-rdevel-amd64 oracle
+#   docker run --rm --network none --platform linux/amd64 -v "$PWD/experiments:/e:ro" rstats-rdevel-amd64 \
+#     RD -q -f /e/<name>.R
+#
+# rocker/r-devel builds R-devel from the Subversion trunk; its R is `RD` (R and Rscript are the release of Debian).
+# jsonlite is installed from source for the experiments' output (there are no binaries for R-devel).
+
+FROM rocker/r-devel:latest
+
+# gcc under x86_64 emulation on Apple silicon crashed compiling jsonlite at -O2 inside docker build (it compiled in a
+# plain docker run); jsonlite is compiled without optimisation, and the step fails when the package did not install.
+RUN mkdir -p /root/.R && printf 'CFLAGS = -O0 -g0\n' > /root/.R/Makevars \
+    && RD -q -e 'install.packages("jsonlite", repos = "https://cloud.r-project.org"); quit(status = !requireNamespace("jsonlite", quietly = TRUE))'
+RUN RD -q -e 'library(jsonlite); cat(R.version.string, "svn", R.version[["svn rev"]], "\n")'

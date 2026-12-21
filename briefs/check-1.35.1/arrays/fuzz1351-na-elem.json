@@ -1,0 +1,2354 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-na-elem.R (1.43.0 stage 3, briefs/na-143.ja.md section 3), written by node experiments/na143-arrays.mjs: per function the place of the missing values (extra factor naPlace, or naArg: the argument that gets one), their kind (naKind: default R's NA, or NaN; group labels and data frame columns: null, NaN or undefined in rStats.js) and the option naAction where the function has one.",
+  "seeds": [
+    1431001
+  ],
+  "functions": {
+    "dnorm": {
+      "export": "dnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mean",
+          "sd"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pnorm": {
+      "export": "pnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mean",
+          "sd"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qnorm": {
+      "export": "qnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mean",
+          "sd"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rnorm": {
+      "export": "rnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mean",
+          "sd"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dlnorm": {
+      "export": "dlnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "meanlog",
+          "sdlog"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "plnorm": {
+      "export": "plnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "meanlog",
+          "sdlog"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qlnorm": {
+      "export": "qlnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "meanlog",
+          "sdlog"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rlnorm": {
+      "export": "rlnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "meanlog",
+          "sdlog"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dunif": {
+      "export": "dunif",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "min",
+          "max"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "punif": {
+      "export": "punif",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "min",
+          "max"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qunif": {
+      "export": "qunif",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "min",
+          "max"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "runif": {
+      "export": "runif",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "min",
+          "max"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dexp": {
+      "export": "dexp",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pexp": {
+      "export": "pexp",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qexp": {
+      "export": "qexp",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rexp": {
+      "export": "rexp",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dlogis": {
+      "export": "dlogis",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "plogis": {
+      "export": "plogis",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qlogis": {
+      "export": "qlogis",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rlogis": {
+      "export": "rlogis",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dcauchy": {
+      "export": "dcauchy",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pcauchy": {
+      "export": "pcauchy",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qcauchy": {
+      "export": "qcauchy",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rcauchy": {
+      "export": "rcauchy",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "location",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dweibull": {
+      "export": "dweibull",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pweibull": {
+      "export": "pweibull",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qweibull": {
+      "export": "qweibull",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rweibull": {
+      "export": "rweibull",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "scale"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dgamma": {
+      "export": "dgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pgamma": {
+      "export": "pgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qgamma": {
+      "export": "qgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rgamma": {
+      "export": "rgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape",
+          "rate"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dchisq": {
+      "export": "dchisq",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pchisq": {
+      "export": "pchisq",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qchisq": {
+      "export": "qchisq",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rchisq": {
+      "export": "rchisq",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dt": {
+      "export": "dt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pt": {
+      "export": "pt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qt": {
+      "export": "qt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rt": {
+      "export": "rt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "df": {
+      "export": "df",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df1",
+          "df2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pf": {
+      "export": "pf",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df1",
+          "df2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qf": {
+      "export": "qf",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df1",
+          "df2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rf": {
+      "export": "rf",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df1",
+          "df2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dbeta": {
+      "export": "dbeta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape1",
+          "shape2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pbeta": {
+      "export": "pbeta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape1",
+          "shape2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qbeta": {
+      "export": "qbeta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape1",
+          "shape2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rbeta": {
+      "export": "rbeta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "shape1",
+          "shape2"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dbinom": {
+      "export": "dbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pbinom": {
+      "export": "pbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qbinom": {
+      "export": "qbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rbinom": {
+      "export": "rbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dpois": {
+      "export": "dpois",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "lambda"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ppois": {
+      "export": "ppois",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "lambda"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qpois": {
+      "export": "qpois",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "lambda"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rpois": {
+      "export": "rpois",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "lambda"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dgeom": {
+      "export": "dgeom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pgeom": {
+      "export": "pgeom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qgeom": {
+      "export": "qgeom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rgeom": {
+      "export": "rgeom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dnbinom": {
+      "export": "dnbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pnbinom": {
+      "export": "pnbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qnbinom": {
+      "export": "qnbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rnbinom": {
+      "export": "rnbinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dhyper": {
+      "export": "dhyper",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "phyper": {
+      "export": "phyper",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qhyper": {
+      "export": "qhyper",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dsignrank": {
+      "export": "dsignrank",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "psignrank": {
+      "export": "psignrank",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qsignrank": {
+      "export": "qsignrank",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dwilcox": {
+      "export": "dwilcox",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pwilcox": {
+      "export": "pwilcox",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qwilcox": {
+      "export": "qwilcox",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dinvgamma": {
+      "export": "dinvgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "alpha",
+          "beta"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pinvgamma": {
+      "export": "pinvgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "alpha",
+          "beta"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qinvgamma": {
+      "export": "qinvgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "alpha",
+          "beta"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rinvgamma": {
+      "export": "rinvgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "alpha",
+          "beta"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dkumar": {
+      "export": "dkumar",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pkumar": {
+      "export": "pkumar",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qkumar": {
+      "export": "qkumar",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rkumar": {
+      "export": "rkumar",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dpareto": {
+      "export": "dpareto",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ppareto": {
+      "export": "ppareto",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qpareto": {
+      "export": "qpareto",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rpareto": {
+      "export": "rpareto",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dtriang": {
+      "export": "dtriang",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b",
+          "c"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ptriang": {
+      "export": "ptriang",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b",
+          "c"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qtriang": {
+      "export": "qtriang",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b",
+          "c"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rtriang": {
+      "export": "rtriang",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a",
+          "b",
+          "c"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dlaplace": {
+      "export": "dlaplace",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mu",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "plaplace": {
+      "export": "plaplace",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mu",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qlaplace": {
+      "export": "qlaplace",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mu",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rlaplace": {
+      "export": "rlaplace",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mu",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ptukey": {
+      "export": "ptukey",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nmeans",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qtukey": {
+      "export": "qtukey",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nmeans",
+          "df"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rsignrank": {
+      "export": "rsignrank",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rwilcox": {
+      "export": "rwilcox",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rhyper": {
+      "export": "rhyper",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "m",
+          "n",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dmultinom": {
+      "export": "dmultinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rmultinom": {
+      "export": "rmultinom",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size",
+          "prob"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "sample": {
+      "export": "sample",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "sample.int": {
+      "export": "sampleInt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "size"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "r2dtable": {
+      "export": "r2dtable",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "r",
+          "c"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "mvrnorm": {
+      "export": "mvrnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "mu",
+          "Sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rWishart": {
+      "export": "rWishart",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df",
+          "Sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "psmirnov": {
+      "export": "psmirnov",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "sizes"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qsmirnov": {
+      "export": "qsmirnov",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "sizes"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rsmirnov": {
+      "export": "rsmirnov",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "sizes"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pbirthday": {
+      "export": "pbirthday",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "classes",
+          "coincident"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qbirthday": {
+      "export": "qbirthday",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "classes",
+          "coincident"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pmvnorm": {
+      "export": "pmvnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "upper",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qmvnorm": {
+      "export": "qmvnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pmvt": {
+      "export": "pmvt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "upper",
+          "df",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "qmvt": {
+      "export": "qmvt",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "df",
+          "sigma"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pbvnorm": {
+      "export": "pbvnorm",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "upper",
+          "rho"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "gamma": {
+      "export": "gamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "lgamma": {
+      "export": "lgamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "factorial": {
+      "export": "factorial",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "lfactorial": {
+      "export": "lfactorial",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "digamma": {
+      "export": "digamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "trigamma": {
+      "export": "trigamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "psigamma": {
+      "export": "psigamma",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "deriv"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "beta": {
+      "export": "beta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "lbeta": {
+      "export": "lbeta",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "b"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "choose": {
+      "export": "choose",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "lchoose": {
+      "export": "lchoose",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "k"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "besselI": {
+      "export": "besselI",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nu"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "besselK": {
+      "export": "besselK",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nu"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "besselJ": {
+      "export": "besselJ",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nu"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "besselY": {
+      "export": "besselY",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "nu"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "gammainc": {
+      "export": "gammainc",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default",
+          "a"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "erfinv": {
+      "export": "erfinv",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "erfcinv": {
+      "export": "erfcinv",
+      "factors": [
+        "naArg",
+        "naKind"
+      ],
+      "extra": {
+        "naArg": [
+          "default"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    }
+  }
+}

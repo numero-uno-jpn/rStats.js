@@ -1,0 +1,199 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Ctdroc.R (1.35.1 P3u, tests group C, time-dependent ROC): timeROC's timeROC, SeSpPPVNPV, confint, compare and plotAUCcurve (timeROCAucCurve: the values of confint that it draws). Extra factors: cr (competing risks: delta 0, 1, 2), timeTies (times rounded to integers). times: single (one time, R adds the time 0: D0787) or several (three quantiles); its default (missing) is an error. The cause's default passes cause = 1 to R (R's timeROC has no default; rStats.js's is 1). confint, compare and plotAUCcurve use marginal weights with iid at three times; the simulations set.seed right before the call.",
+  "seeds": [
+    1351711,
+    1351712,
+    1351713
+  ],
+  "functions": {
+    "timeROC": {
+      "export": "timeROC",
+      "factors": [
+        "times",
+        "cause",
+        "weighting",
+        "otherMarkers",
+        "iid",
+        "roc",
+        "cr",
+        "timeTies",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "times",
+        "cause",
+        "otherMarkers"
+      ],
+      "r": {
+        "otherMarkers": "other_markers",
+        "roc": "ROC"
+      },
+      "extra": {
+        "cr": [
+          "default",
+          "yes"
+        ],
+        "timeTies": [
+          "default",
+          "yes"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "cause": "2",
+            "cr": "default"
+          },
+          "reason": "cause 2 needs competing risks (delta 2)"
+        }
+      ]
+    },
+    "SeSpPPVNPV": {
+      "export": "seSpPPVNPV",
+      "factors": [
+        "times",
+        "cause",
+        "weighting",
+        "otherMarkers",
+        "iid",
+        "cr",
+        "timeTies",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "times",
+        "cause",
+        "otherMarkers"
+      ],
+      "r": {
+        "otherMarkers": "other_markers"
+      },
+      "extra": {
+        "cr": [
+          "default",
+          "yes"
+        ],
+        "timeTies": [
+          "default",
+          "yes"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "cause": "2",
+            "cr": "default"
+          },
+          "reason": "cause 2 needs competing risks (delta 2)"
+        }
+      ]
+    },
+    "confint.timeROC": {
+      "export": "timeROCConfint",
+      "factors": [
+        "level",
+        "nSim",
+        "cr",
+        "timeTies",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "nSim": "n.sim"
+      },
+      "extra": {
+        "cr": [
+          "default",
+          "yes"
+        ],
+        "timeTies": [
+          "default",
+          "yes"
+        ]
+      }
+    },
+    "compare.timeROC": {
+      "export": "timeROCCompare",
+      "factors": [
+        "adjusted",
+        "cr",
+        "timeTies",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "cr": [
+          "default",
+          "yes"
+        ],
+        "timeTies": [
+          "default",
+          "yes"
+        ]
+      }
+    },
+    "plotAUCcurve": {
+      "export": "timeROCAucCurve",
+      "factors": [
+        "fp",
+        "level",
+        "nSim",
+        "cr",
+        "timeTies",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "fp": "FP",
+        "nSim": "n.sim"
+      },
+      "extra": {
+        "cr": [
+          "default",
+          "yes"
+        ],
+        "timeTies": [
+          "default",
+          "yes"
+        ]
+      }
+    }
+  }
+}

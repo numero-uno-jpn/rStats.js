@@ -1,0 +1,10 @@
+survivalROC KM 12              0.878685999404856
+survivalROC KM 1-s (flip)      0.878685999404856
+survivalROC KM 2*s             NaN
+survivalROC NNE 12             0.896712565414345
+survivalROC NNE flip           0.896712565414345
+survfit formula 012 surv       1 0.818181818181818 0.818181818181818 0.715909090909091 0.715909090909091 0.596590909090909 0.596590909090909 0.447443181818182 0.447443181818182 0.223721590909091 0.223721590909091  [W] Invalid status value, converted to NA
+survfit formula 012 n          12  [W] Invalid status value, converted to NA
+coxph formula 012              -0.741940642170135  [W] Invalid status value, converted to NA
+BTm numeric                    -1.51261522523131 -0.756307612615656
+BTm character                  ERROR: non-numeric argument to binary operator

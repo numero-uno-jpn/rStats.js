@@ -1,0 +1,348 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-na-newdata.R (1.43.0 stage 3, briefs/na-143.ja.md section 3), written by node experiments/na143-arrays.mjs: per function the place of the missing values (extra factor naPlace, or naArg: the argument that gets one), their kind (naKind: default R's NA, or NaN; group labels and data frame columns: null, NaN or undefined in rStats.js) and the option naAction where the function has one.",
+  "seeds": [
+    1431005
+  ],
+  "functions": {
+    "predict.lm": {
+      "export": "predict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.glm": {
+      "export": "glmPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.nls": {
+      "export": "nlsPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.loess": {
+      "export": "predictLoess",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.rq": {
+      "export": "rqPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.betareg": {
+      "export": "betaregPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.survreg": {
+      "export": "survregPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.polr": {
+      "export": "polrPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.clm": {
+      "export": "clmPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.multinom": {
+      "export": "multinomPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.lda": {
+      "export": "ldaPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.naiveBayes": {
+      "export": "naiveBayesPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.merMod": {
+      "export": "lmerPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.glmerMod": {
+      "export": "glmerPredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.geeglm": {
+      "export": "geePredict",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.smooth.spline": {
+      "export": "predictSmoothSpline",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "predict.basis": {
+      "export": "predictBasis",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "all"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    }
+  }
+}

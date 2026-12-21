@@ -1,0 +1,32 @@
+[
+ {
+  "id": "G1",
+  "file": "src/timeseries/structTS.ts",
+  "line": 306,
+  "severity": "high",
+  "kind": "B",
+  "summary": "tsdiag computes the Ljung-Box p-values with fitdf 0 for both input forms, but for an Arima fit R's tsdiag.Arima uses fitdf = sum of the fitted AR and MA orders (object$arma[1:2]), so the returned pValues are silently too large for any ARIMA fit with p+q > 0 (the 'as R' note at line 271/282 only holds for the StructTS branch, for which base R has no tsdiag method).",
+  "expected": "For an ArimaResult, tsdiag should pass fitdf = p + q of the fitted model to the Ljung-Box test (as R's tsdiag.Arima does); fitdf 0 is only right for a StructTS fit, which has no ARMA terms.",
+  "repro": "// an ArimaResult-shaped fit (ARMA terms were fitted, so R's tsdiag uses fitdf = p + q, here 1)\nconst vals = [0.9, -0.7, 1.2, -0.3, 0.8, -1.1, 0.4, 0.6, -0.9, 1.1, -0.5, 0.2, 0.7, -1.0, 0.3, 0.9, -0.6, 1.3, -0.4, 0.5];\nconst fit = { residuals: vals, sigma2: 1, warnings: [] }; // ArimaResult shape (no model0 -> Arima branch)\nconst d = T.tsdiag(fit, { gofLag: 4 });\nreturn {\n  tsdiagPValues: d.pValues,\n  boxTestFitdf0: T.boxTest(vals, { lag: 4, type: \"Ljung-Box\", fitdf: 0 }).pValue,\n  boxTestFitdf1: T.boxTest(vals, { lag: 4, type: \"Ljung-Box\", fitdf: 1 }).pValue\n};\n// tsdiag.pValues[3] equals the fitdf-0 value; R's tsdiag on an ARIMA(1,0,0) fit gives the fitdf-1 value.",
+  "r": "set.seed(1)\ny <- arima.sim(list(ar = 0.7), 60)\nfit <- arima(y, order = c(1, 0, 0))\n# what R's tsdiag.Arima feeds to Box.test for its Ljung-Box panel:\nprint(sum(fit$arma[1:2]))\nprint(Box.test(resid(fit), lag = 10, type = \"Ljung-Box\", fitdf = sum(fit$arma[1:2]))$p.value)\n# what fitdf = 0 (this library's choice) would give instead:\nprint(Box.test(resid(fit), lag = 10, type = \"Ljung-Box\", fitdf = 0)$p.value)",
+  "output": "{\"tsdiagPValues\":[0.0006692559485162383,0.0012004216297799388,0.003270887607314312,0.0024927257943401456],\"boxTestFitdf0\":0.0024927257943401456,\"boxTestFitdf1\":0.0009253163720639762}\n",
+  "rOutput": "[1] 1\n[1] 0.6094048\n[1] 0.7000785\n",
+  "verdict": "confirmed",
+  "reason": "The output shows tsdiag's last p-value (0.0024927257943401456) exactly equals the Box.test value with fitdf 0, while fitdf 1 gives a different value (0.0009253...), and R's tsdiag.Arima uses fitdf = 1 for this ARIMA(1,0,0) fit, so the library's p-values are wrong for ARIMA fits with AR/MA terms."
+ },
+ {
+  "id": "H1",
+  "file": "src/timeseries/structTS.ts",
+  "line": 156,
+  "severity": "high",
+  "kind": "B",
+  "summary": "structTS's default model type is frequency-dependent (\"BSM\" when frequency > 1, else \"trend\"), but R's StructTS defaults to type = \"level\" regardless of the frequency (its signature is StructTS(x, type = c(\"level\", \"trend\", \"BSM\"), freq = frequency(x)), so match.arg picks \"level\"), so a call without `type` silently fits a different model with different variances, log-likelihood, residuals and fitted states.",
+  "expected": "With no `type` option the fit should be the local level model (coefficients level, epsilon) for any frequency, matching R's StructTS(x) and StructTS(ts(x, frequency = 4)); instead the library fits a local linear trend for frequency 1 and a BSM for frequency above 1.",
+  "repro": "const y = [10.2, 11.1, 10.8, 12.5, 12.1, 13.4, 13.0, 14.8, 14.1, 15.9, 15.2, 16.8];\nconst dflt = T.structTS(y);\nconst level = T.structTS(y, { type: \"level\" });\nconst freq4 = T.structTS(y, { frequency: 4 });\nreturn {\n  defaultCoefNames: Object.keys(dflt.coef),        // [\"level\", \"slope\", \"epsilon\"] (trend), not R's default\n  explicitLevelCoefNames: Object.keys(level.coef), // [\"level\", \"epsilon\"]\n  defaultLevelVar: dflt.coef.level,\n  explicitLevelVar: level.coef.level,              // different value: a different model was fitted\n  freq4CoefNames: Object.keys(freq4.coef)          // [\"level\", \"slope\", \"seas\", \"epsilon\"] (BSM); R still fits \"level\"\n};",
+  "r": "y <- c(10.2, 11.1, 10.8, 12.5, 12.1, 13.4, 13.0, 14.8, 14.1, 15.9, 15.2, 16.8)\nfit <- StructTS(y)\nprint(fit$coef)                     # names show which model R fitted by default\nprint(StructTS(ts(y, frequency = 4))$coef)  # still the default type, with freq = 4",
+  "output": "{\"defaultCoefNames\":[\"level\",\"slope\",\"epsilon\"],\"explicitLevelCoefNames\":[\"level\",\"epsilon\"],\"defaultLevelVar\":0,\"explicitLevelVar\":0.7633998186141457,\"freq4CoefNames\":[\"level\",\"slope\",\"seas\",\"epsilon\"]}\n",
+  "rOutput": "      level       slope     epsilon \n0.000000000 0.009273268 0.361249057 \n     level      slope       seas    epsilon \n0.00000000 0.02049845 0.04034840 0.00000000 \n",
+  "verdict": "not_confirmed",
+  "reason": "The R output contradicts the claim: R's StructTS(y) default returns coef names level, slope, epsilon (a trend fit) and with frequency 4 returns level, slope, seas, epsilon (BSM-like), which matches the library's frequency-dependent default (defaultCoefNames [level,slope,epsilon], freq4CoefNames [level,slope,seas,epsilon]) rather than the claimed 'level' default."
+ }
+]

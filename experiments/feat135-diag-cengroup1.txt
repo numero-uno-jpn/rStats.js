@@ -1,0 +1,60 @@
+== random  coef -0.387410269468  (no groups -0.377648988169 )
+q 1 pi 1 haz 1: max rel diff 0.00551
+q 1 pi 1 haz 0: max rel diff 0.0079
+q 1 pi 0 haz 1: max rel diff 0.000826
+q 1 pi 0 haz 0: max rel diff 0.00153
+q 0 pi 1 haz 1: max rel diff 0.00679
+q 0 pi 1 haz 0: max rel diff 0.0109
+q 0 pi 0 haz 1: max rel diff 0.00105
+q 0 pi 0 haz 0: max rel diff 0.00217
+pooled check (no groups): 1.4310394555e-16 
+== group 2 uncensored  coef -0.37947379949  (no groups -0.365939395381 )
+q 1 pi 1 haz 1: max rel diff 0.00278
+q 1 pi 1 haz 0: max rel diff 0.00221
+q 1 pi 0 haz 1: max rel diff 0.000371
+q 1 pi 0 haz 0: max rel diff 8.59e-05
+q 0 pi 1 haz 1: max rel diff 0.00326
+q 0 pi 1 haz 0: max rel diff 0.00448
+q 0 pi 0 haz 1: max rel diff 0.000438
+q 0 pi 0 haz 0: max rel diff 0.000587
+pooled check (no groups): 2.54209747134e-16 
+== group 2 no competing  coef -0.427337305162  (no groups -0.42268302766 )
+q 1 pi 1 haz 1: max rel diff 0.0107
+q 1 pi 1 haz 0: max rel diff 0.0164
+q 1 pi 0 haz 1: max rel diff 0.00198
+q 1 pi 0 haz 0: max rel diff 0.0042
+q 0 pi 1 haz 1: max rel diff 0.00106
+q 0 pi 1 haz 0: max rel diff 0.00614
+q 0 pi 0 haz 1: max rel diff 0.0041
+q 0 pi 0 haz 0: max rel diff 0.00226
+pooled check (no groups): 1.61020040468e-16 
+== one group  coef -0.377648988169  (no groups -0.377648988169 )
+q 1 pi 1 haz 1: max rel diff 1.43e-16
+q 1 pi 1 haz 0: max rel diff 1.43e-16
+q 1 pi 0 haz 1: max rel diff 1.43e-16
+q 1 pi 0 haz 0: max rel diff 1.43e-16
+q 0 pi 1 haz 1: max rel diff 1.43e-16
+q 0 pi 1 haz 0: max rel diff 1.43e-16
+q 0 pi 0 haz 1: max rel diff 1.43e-16
+q 0 pi 0 haz 0: max rel diff 1.43e-16
+pooled check (no groups): 1.4310394555e-16 
+== group 2 later  coef -0.303742274307  (no groups -0.229083076169 )
+q 1 pi 1 haz 1: max rel diff 2.31e-16
+q 1 pi 1 haz 0: max rel diff 0.000355
+q 1 pi 0 haz 1: max rel diff 0.00057
+q 1 pi 0 haz 0: max rel diff 0.00067
+q 0 pi 1 haz 1: max rel diff 2.31e-16
+q 0 pi 1 haz 0: max rel diff 0.00035
+q 0 pi 0 haz 1: max rel diff 0.00057
+q 0 pi 0 haz 0: max rel diff 0.000666
+pooled check (no groups): 1.24159545883e-16 
+== group 1 later  coef -0.359301034904  (no groups -0.346615271913 )
+q 1 pi 1 haz 1: max rel diff 4.17e-16
+q 1 pi 1 haz 0: max rel diff 1.17e-05
+q 1 pi 0 haz 1: max rel diff 3.04e-05
+q 1 pi 0 haz 0: max rel diff 2.89e-05
+q 0 pi 1 haz 1: max rel diff 4.17e-16
+q 0 pi 1 haz 0: max rel diff 1.07e-05
+q 0 pi 0 haz 1: max rel diff 3.04e-05
+q 0 pi 0 haz 0: max rel diff 2.97e-05
+pooled check (no groups): 1.91814083571e-16 

@@ -1,0 +1,4 @@
+{"experiment":"fuzz1351-distributions-misc","fn":"psmirnov","index":478,"property":"null-vs-nan","opts":{"alternative":"two.sided","exact":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-misc","fn":"psmirnov","index":505,"property":"null-vs-nan","opts":{"alternative":"less","lower.tail":false},"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-misc","fn":"psmirnov","index":603,"property":"null-vs-nan","opts":{"alternative":"greater","exact":true,"lower.tail":true},"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-misc","fn":"qsmirnov","index":638,"property":"null-vs-nan","opts":{"alternative":"two.sided"},"detail":["v[4]: NaN -> 0"]}

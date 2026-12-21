@@ -1,0 +1,1013 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "backsolve",
+      "file": "functions/linalg/backsolve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a diagonal element of the used triangle is exactly zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "backsolve condition 0 (a diagonal element of the used triangle is exactly zero): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cbind",
+      "file": "functions/linalg/cbind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "data frames given to cbind have differing numbers of rows",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "cbind condition 0 (data frames given to cbind have differing numbers of rows): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "chol",
+      "file": "functions/linalg/chol.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "A square-matrix check requires comparing the outer row count with every row's length. The DSL has no matrix-dimension or all-row-length predicate."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has zero dimension",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "chol condition 1 (x has zero dimension): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.tol is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "chol condition 2 (options.tol is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is not positive definite and pivot is not requested (a leading minor is not positive)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "chol condition 3 (x is not positive definite and pivot is not requested (a leading minor is not positive)): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "chol2inv",
+      "file": "functions/linalg/chol2inv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is zero, negative, or not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.size) and options.size > 0)",
+            "requires": [
+              "options.size"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "size exceeds the number of columns of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "chol2inv condition 1 (size exceeds the number of columns of x): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "size exceeds the number of rows of x while not exceeding its columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "chol2inv condition 2 (size exceeds the number of rows of x while not exceeding its columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "crossprod",
+      "file": "functions/linalg/crossprod.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y do not have the same number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "crossprod condition 0 (x and y do not have the same number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "det",
+      "file": "functions/linalg/det.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is not square (rows and columns differ)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "det condition 0 (the matrix is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "determinant",
+      "file": "functions/linalg/determinant.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the input matrix is not square (number of rows differs from number of columns)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "determinant condition 0 (the input matrix is not square (number of rows differs from number of columns)): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "diag",
+      "file": "functions/linalg/diag.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is a matrix and options.nrow or options.ncol is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "diag condition 0 (x is a matrix and options.nrow or options.ncol is given): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.nrow is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nrow < 0",
+            "requires": [
+              "options.nrow"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is an empty vector and options.nrow is positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "diag condition 2 (x is an empty vector and options.nrow is positive): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is a matrix whose rows have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "diag condition 3 (x is a matrix whose rows have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "eigen",
+      "file": "functions/linalg/eigen.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is not square (rows and columns differ)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "eigen condition 0 (x is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has zero dimension (an empty matrix)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "eigen condition 1 (x has zero dimension (an empty matrix)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains a NaN entry",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x contains an infinite entry",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "eigen condition 3 examines whether the matrix contains an infinite entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "function": "expm",
+      "file": "functions/linalg/expm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is not one of the six listed method names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "order is used by the method but is not a positive integer up to 2147483647",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.method == \"Pade\" or options.method == \"Taylor\" or options.method == \"PadeO\" or options.method == \"TaylorO\") and not (isInteger(options.order) and options.order >= 1 and options.order <= 2147483647)",
+            "requires": [
+              "options.method",
+              "options.order"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is not a square matrix",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "expm condition 2 (x is not a square matrix): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "expm condition 3 (order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains a NaN or infinite element",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "forwardsolve",
+      "file": "functions/linalg/forwardsolve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a diagonal element of the used triangle is exactly zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "forwardsolve condition 1 (a diagonal element of the used triangle is exactly zero): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ginv",
+      "file": "functions/linalg/ginv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that ginv does not recognise",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kappa",
+      "file": "functions/linalg/kappa.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is \"direct\" without triangular on a square matrix and norm is neither \"1\", \"O\" nor \"I\" (in either case)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a field name that kappa does not know",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "lu",
+      "file": "functions/linalg/lu.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a row of the matrix has a different length from the first row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "lu condition 0 (a row of the matrix has a different length from the first row): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an element of the matrix is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "matMul",
+      "file": "functions/linalg/mat-mul.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the inner dimensions of x and y do not agree",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "matMul condition 0 (the inner dimensions of x and y do not agree): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the two vectors have different lengths, so no product is defined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "matMul condition 1 (the two vectors have different lengths, so no product is defined): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a matrix operand has rows of different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "matMul condition 2 (a matrix operand has rows of different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "matrix",
+      "file": "functions/linalg/matrix.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nrow is 0, data is non-empty, and ncol is left out",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "matrix condition 0 (nrow is 0, data is non-empty, and ncol is left out): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ncol is 0, data is non-empty, and nrow is left out",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "matrix condition 1 (ncol is 0, data is non-empty, and nrow is left out): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "norm",
+      "file": "functions/linalg/norm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is a string whose length is not exactly one character",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is a single character that is not one of the accepted norm letters",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"2\" and the matrix contains an infinite element",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "norm condition 2 applies only to type \"2\" and an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur, so a safe exact guard is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "function": "outer",
+      "file": "functions/linalg/outer.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fun is a name that does not resolve to an operation or function",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "outer condition 0 (fun is a name that does not resolve to an operation or function): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "prcomp",
+      "file": "functions/linalg/prcomp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rank is not finite (for example Infinity)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.rank)",
+            "requires": [
+              "options.rank"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the truncated rank is not positive",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "prcomp condition 1 (the truncated rank is not positive): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x has no rows or no columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "prcomp condition 2 (x has no rows or no columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "center is an array whose length differs from the number of columns of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "prcomp condition 3 (center is an array whose length differs from the number of columns of x): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains a NaN or infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "scale is true and a column is constant (zero variance after centring)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "prcomp condition 5 (scale is true and a column is constant (zero variance after centring)): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrFitted",
+      "file": "functions/linalg/qr-fitted.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the QR decomposition was computed with lapack: true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The `lapack` flag is stored in the QR decomposition object. The condition depends on that fitted object's construction metadata, not a scalar call argument."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrQ",
+      "file": "functions/linalg/qr-q.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "dvec has a length different from the number of returned columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "qrQ condition 0 (dvec has a length different from the number of returned columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known option of qrQ",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrR",
+      "file": "functions/linalg/qr-r.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key that is not a known option of qrR",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrSolve",
+      "file": "functions/linalg/qr-solve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is rank deficient (rank is less than min(nrow, ncol))",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "qrSolve condition 0 (the matrix is rank deficient (rank is less than min(nrow, ncol))): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 1,
+          "when": "b is omitted and a is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "This condition combines an omitted right-hand side `b` with a non-square matrix `a`. The DSL can test whether `b` is omitted, but cannot determine whether a nested matrix is square."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check inspects each diagonal element of the stored R factor and compares its absolute magnitude with `tol * |R[0][0]|`. It requires QR-object access, matrix indexing, and an element-wise threshold scan."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrX",
+      "file": "functions/linalg/qr-x.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "ncol is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.ncol) and options.ncol >= 0)",
+            "requires": [
+              "options.ncol"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "ncol is larger than max(nrow, ncol of x)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "qrX condition 1 (ncol is larger than max(nrow, ncol of x)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qr",
+      "file": "functions/linalg/qr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.lapack == null or options.lapack != true) and not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "tol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tol < 0",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "tol is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "rbind",
+      "file": "functions/linalg/rbind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a data frame after the first does not have the same column names as the first frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "rbind condition 0 (a data frame after the first does not have the same column names as the first frame): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rcond",
+      "file": "functions/linalg/rcond.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "norm is not one of \"O\", \"I\" or \"1\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "uplo is not \"U\" or \"L\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `uplo` field accepts only \"U\" or \"L\"; reject any other value with the ordinary form choice validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a name that rcond does not know",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "schur",
+      "file": "functions/linalg/schur.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "schur condition 0 (the matrix is not square): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the matrix has zero dimension (empty array)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "schur condition 1 (the matrix has zero dimension (empty array)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an entry is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "an entry is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "schur condition 3 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "function": "seq",
+      "file": "functions/linalg/seq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "from is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "to is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "from is omitted and to is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "seq condition 2 (from is omitted and to is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 3,
+          "when": "from is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(from) and not anyMissing(from)",
+            "requires": [
+              "from"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "to is infinite when by is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(to) and not anyMissing(to) and options.by != null",
+            "requires": [
+              "to",
+              "options.by"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "by has the wrong sign for the direction from from to to",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(from < to and options.by < 0) or (from > to and options.by > 0)",
+            "requires": [
+              "from",
+              "to",
+              "options.by"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "lengthOut is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lengthOut < 0",
+            "requires": [
+              "options.lengthOut"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "the number of steps implied by by exceeds 2^31",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The sequence length is derived from the quotient of the endpoints and step, including direction and floating-point endpoint rounding. The restricted DSL has no sequence-length operation that reproduces those generation semantics safely."
+          }
+        }
+      ]
+    },
+    {
+      "function": "solve",
+      "file": "functions/linalg/solve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "b is null (R's NA)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Determining whether `a` is square requires comparing its row count with every nested row length; no matrix-shape predicate is available."
+          }
+        },
+        {
+          "index": 2,
+          "when": "b has a row count different from the order of a",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "solve condition 2 (b has a row count different from the order of a): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a is exactly singular",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "solve condition 3 (a is exactly singular): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 4,
+          "when": "tol is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "solve condition 4 (tol is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "svd",
+      "file": "functions/linalg/svd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a matrix element is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix element is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "svd condition 1 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "t",
+      "file": "functions/linalg/t.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the input is a matrix whose rows have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "t condition 0 (the input is a matrix whose rows have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tcrossprod",
+      "file": "functions/linalg/tcrossprod.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have a different number of columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tcrossprod condition 0 (x and y have a different number of columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    }
+  ]
+}

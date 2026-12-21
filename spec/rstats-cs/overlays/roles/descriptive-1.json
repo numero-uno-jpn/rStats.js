@@ -1,0 +1,814 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "aggregate",
+      "file": "functions/descriptive/aggregate.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "The levels option describes the grouping columns and keys their levels by column names."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a grouping column",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxplotStats",
+      "file": "functions/descriptive/boxplot-stats.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample for the boxplot summary."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "bwNrd",
+      "file": "functions/descriptive/bw-nrd.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample used to estimate the normal-reference bandwidth."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "bwNrd0",
+      "file": "functions/descriptive/bw-nrd0.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample used to estimate the normal-reference bandwidth."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cummax",
+      "file": "functions/descriptive/cummax.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric values whose cumulative maxima are returned."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cummin",
+      "file": "functions/descriptive/cummin.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric values whose cumulative minima are returned."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cumprod",
+      "file": "functions/descriptive/cumprod.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric values whose cumulative product is returned."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cumsum",
+      "file": "functions/descriptive/cumsum.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cv",
+      "file": "functions/descriptive/cv.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "density",
+      "file": "functions/descriptive/density.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample for kernel density estimation."
+            }
+          },
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The option description identifies non-negative finite weights, one per observation of x."
+            }
+          },
+          "keys": {}
+        }
+      ]
+    },
+    {
+      "function": "diff",
+      "file": "functions/descriptive/diff.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ecdf",
+      "file": "functions/descriptive/ecdf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample defining the empirical distribution function."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "fivenum",
+      "file": "functions/descriptive/fivenum.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations; NaN values are always omitted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "geometricMean",
+      "file": "functions/descriptive/geometricMean.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "hist",
+      "file": "functions/descriptive/hist.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample to bin."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "IQR",
+      "file": "functions/descriptive/iqr.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kurtosis",
+      "file": "functions/descriptive/kurtosis.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lowess",
+      "file": "functions/descriptive/lowess.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies x as numeric predictor values."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies y as numeric response values corresponding to x."
+            }
+          },
+          "options": {},
+          "keys": {}
+        }
+      ]
+    },
+    {
+      "function": "mad",
+      "file": "functions/descriptive/mad.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "mean",
+      "file": "functions/descriptive/mean.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "meanAD",
+      "file": "functions/descriptive/meanAD.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "median",
+      "file": "functions/descriptive/median.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "medianChart",
+      "file": "functions/descriptive/median-chart.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "values": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies values as the observations."
+            },
+            "groups": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "The argument description identifies groups as the subgroup of each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "modes",
+      "file": "functions/descriptive/modes.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "paretoChart",
+      "file": "functions/descriptive/pareto-chart.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "data": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The argument description identifies data as category frequencies."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "prod",
+      "file": "functions/descriptive/prod.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qccGroups",
+      "file": "functions/descriptive/qcc-groups.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "sample": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "The argument description identifies sample as the sample identifier for each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qccOverdispersionTest",
+      "file": "functions/descriptive/qcc-overdispersion-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count",
+                "continuous"
+              ],
+              "evidence": "The argument description identifies x as observed counts or proportions."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qqline",
+      "file": "functions/descriptive/qqline.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample used to calculate the reference line."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qqnorm",
+      "file": "functions/descriptive/qqnorm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample whose normal quantiles are compared with theoretical normal scores."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "quantile",
+      "file": "functions/descriptive/quantile.json",
+      "overloads": [
+        {
+          "overload": "probability-vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        },
+        {
+          "overload": "single-probability",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "range",
+      "file": "functions/descriptive/range.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "rank",
+      "file": "functions/descriptive/rank.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations to rank; NaN values are handled according to naLast."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "sd",
+      "file": "functions/descriptive/sd.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "skewness",
+      "file": "functions/descriptive/skewness.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "sum",
+      "file": "functions/descriptive/sum.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tabulate",
+      "file": "functions/descriptive/tabulate.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "bin": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "The argument description identifies bin as values whose integer frequencies are counted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "variance",
+      "file": "functions/descriptive/variance.json",
+      "overloads": [
+        {
+          "overload": "vector",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "weightedMean",
+      "file": "functions/descriptive/weighted-mean.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies numeric values to average."
+            },
+            "w": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies non-negative weights corresponding to x."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "xtabs",
+      "file": "functions/descriptive/xtabs.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Formula specifying the table dimensions and optional frequency weights."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Data frame containing the variables named in `formula`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor of the formula",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

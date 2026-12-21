@@ -1,0 +1,375 @@
+{
+ "rows": [
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "functions": 20,
+   "ok": 20,
+   "parseFailures": 0,
+   "unparsableTries": 1,
+   "truncations": 0,
+   "otherFailures": [],
+   "calls": 21,
+   "retries": 1,
+   "promptTokens": 48740,
+   "completionTokens": 28627,
+   "reasoningTokens": 10652,
+   "cachedTokens": 1864,
+   "cost": 0.011375998499999998,
+   "fillWallMs": 51165,
+   "verifyWallMs": 8749,
+   "rejectedItems": 1,
+   "errorThrewOther": 10,
+   "constraintValidThrew": 0,
+   "totals": {
+    "label": {
+     "verified": 118,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "choice": {
+     "verified": 52,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "constraint": {
+     "verified": 9,
+     "refuted": 3,
+     "unverifiable": 6
+    },
+    "applies": {
+     "verified": 3,
+     "refuted": 0,
+     "unverifiable": 76
+    },
+    "error": {
+     "verified": 45,
+     "refuted": 2,
+     "unverifiable": 12
+    },
+    "details": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 20
+    },
+    "constraint-none": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 89
+    }
+   }
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "functions": 20,
+   "ok": 20,
+   "parseFailures": 0,
+   "unparsableTries": 0,
+   "truncations": 0,
+   "otherFailures": [],
+   "calls": 20,
+   "retries": 0,
+   "promptTokens": 46665,
+   "completionTokens": 85581,
+   "reasoningTokens": 68668,
+   "cachedTokens": 6528,
+   "cost": 0.024106913999999997,
+   "fillWallMs": 117732,
+   "verifyWallMs": 8876,
+   "rejectedItems": 0,
+   "errorThrewOther": 6,
+   "constraintValidThrew": 0,
+   "totals": {
+    "label": {
+     "verified": 118,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "choice": {
+     "verified": 52,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "constraint": {
+     "verified": 11,
+     "refuted": 1,
+     "unverifiable": 7
+    },
+    "applies": {
+     "verified": 6,
+     "refuted": 1,
+     "unverifiable": 73
+    },
+    "error": {
+     "verified": 46,
+     "refuted": 1,
+     "unverifiable": 8
+    },
+    "details": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 20
+    },
+    "constraint-none": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 99
+    }
+   }
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "functions": 20,
+   "ok": 20,
+   "parseFailures": 0,
+   "unparsableTries": 0,
+   "truncations": 0,
+   "otherFailures": [],
+   "calls": 20,
+   "retries": 0,
+   "promptTokens": 64088,
+   "completionTokens": 63442,
+   "reasoningTokens": 36247,
+   "cachedTokens": 23681,
+   "cost": 0.036102985,
+   "fillWallMs": 85279,
+   "verifyWallMs": 8753,
+   "rejectedItems": 0,
+   "errorThrewOther": 3,
+   "constraintValidThrew": 0,
+   "totals": {
+    "label": {
+     "verified": 118,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "choice": {
+     "verified": 52,
+     "refuted": 0,
+     "unverifiable": 0
+    },
+    "constraint": {
+     "verified": 11,
+     "refuted": 1,
+     "unverifiable": 8
+    },
+    "applies": {
+     "verified": 6,
+     "refuted": 0,
+     "unverifiable": 74
+    },
+    "error": {
+     "verified": 49,
+     "refuted": 0,
+     "unverifiable": 8
+    },
+    "details": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 20
+    },
+    "constraint-none": {
+     "verified": 0,
+     "refuted": 0,
+     "unverifiable": 98
+    }
+   }
+  }
+ ],
+ "labels": [
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "pairs": [
+    {
+     "fn": "betaregConfint",
+     "path": "fit",
+     "en": "Fitted model",
+     "ja": "当てはめ結果"
+    },
+    {
+     "fn": "discomb",
+     "path": "seTE",
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.adjust",
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.multName",
+     "en": "Multivariate factor name",
+     "ja": "多変量の因子の名前"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.nuisance",
+     "en": "Nuisance factors",
+     "ja": "除く因子"
+    },
+    {
+     "fn": "glmResiduals",
+     "path": "type",
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    {
+     "fn": "kalmanLike",
+     "path": "options.nit",
+     "en": "Initialization mode",
+     "ja": "初期化モード"
+    },
+    {
+     "fn": "mvrnorm",
+     "path": "options.tol",
+     "en": "Positive-definiteness tolerance",
+     "ja": "正定値性の許容値"
+    },
+    {
+     "fn": "pairs",
+     "path": "options.reverse",
+     "en": "Reverse order",
+     "ja": "順序を逆にする"
+    },
+    {
+     "fn": "timeROCConfint",
+     "path": "fit",
+     "en": "Fitted timeROC model",
+     "ja": "timeROC の適合結果"
+    }
+   ]
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "pairs": [
+    {
+     "fn": "betaregConfint",
+     "path": "fit",
+     "en": "Beta regression fit",
+     "ja": "ベータ回帰の当てはめ"
+    },
+    {
+     "fn": "discomb",
+     "path": "seTE",
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.adjust",
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.multName",
+     "en": "Multivariate factor name",
+     "ja": "多変量因子名"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.nuisance",
+     "en": "Nuisance factors",
+     "ja": "除外因子"
+    },
+    {
+     "fn": "glmResiduals",
+     "path": "type",
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    {
+     "fn": "kalmanLike",
+     "path": "options.nit",
+     "en": "Prediction mode",
+     "ja": "予測モード"
+    },
+    {
+     "fn": "mvrnorm",
+     "path": "options.tol",
+     "en": "Tolerance",
+     "ja": "許容値"
+    },
+    {
+     "fn": "pairs",
+     "path": "options.reverse",
+     "en": "Reverse differences",
+     "ja": "差の順序を逆にする"
+    },
+    {
+     "fn": "timeROCConfint",
+     "path": "fit",
+     "en": "Time-dependent ROC fit",
+     "ja": "時間依存 ROC の結果"
+    }
+   ]
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "pairs": [
+    {
+     "fn": "betaregConfint",
+     "path": "fit",
+     "en": "Fitted model",
+     "ja": "当てはめ結果"
+    },
+    {
+     "fn": "discomb",
+     "path": "seTE",
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.adjust",
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.multName",
+     "en": "Multivariate factor name",
+     "ja": "多変量因子の名前"
+    },
+    {
+     "fn": "emmeans",
+     "path": "options.nuisance",
+     "en": "Nuisance factors",
+     "ja": "除外する因子"
+    },
+    {
+     "fn": "glmResiduals",
+     "path": "type",
+     "en": "Residual kind",
+     "ja": "残差の種類"
+    },
+    {
+     "fn": "kalmanLike",
+     "path": "options.nit",
+     "en": "Prediction timing",
+     "ja": "予測のタイミング"
+    },
+    {
+     "fn": "mvrnorm",
+     "path": "options.tol",
+     "en": "Positive-definiteness tolerance",
+     "ja": "正定値性の許容値"
+    },
+    {
+     "fn": "pairs",
+     "path": "options.reverse",
+     "en": "Reverse differences",
+     "ja": "差の順序を逆にする"
+    },
+    {
+     "fn": "timeROCConfint",
+     "path": "fit",
+     "en": "Time-dependent ROC result",
+     "ja": "時間依存 ROC の結果"
+    }
+   ]
+  }
+ ]
+}

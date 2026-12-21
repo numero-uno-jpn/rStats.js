@@ -1,0 +1,24 @@
+p 1 n 2 : -0.6264538107  0.1836433242 
+p 1 n 2.4 : -0.6264538107  0.1836433242 
+p 1 n 2.5 : -0.6264538107  0.1836433242 
+p 1 n 2.7 : -0.6264538107  0.1836433242 
+p 2 n 2 :  0.8356286124 -1.5952808021 -0.6264538107  0.1836433242 
+p 2 n 2.4 :  0.8356286124 -1.5952808021 -0.6264538107  0.1836433242 
+p 2 n 2.5 : ERROR non-conformable arguments 
+p 2 n 2.7 : ERROR non-conformable arguments 
+p 3 n 2 :  0.3295077718 -0.8204683841 -0.8356286124  1.5952808021 -0.6264538107  0.1836433242 
+p 3 n 2.4 : ERROR non-conformable arguments 
+p 3 n 2.5 : ERROR non-conformable arguments 
+p 3 n 2.7 : ERROR non-conformable arguments 
+Warning messages:
+1: In matrix(rnorm(p * n), n) :
+  data length [5] is not a sub-multiple or multiple of the number of rows [2]
+2: In matrix(rnorm(p * n), n) :
+  data length [5] is not a sub-multiple or multiple of the number of rows [2]
+3: In matrix(rnorm(p * n), n) :
+  data length [7] is not a sub-multiple or multiple of the number of rows [2]
+4: In matrix(rnorm(p * n), n) :
+  data length [7] is not a sub-multiple or multiple of the number of rows [2]
+p 1 n 2 again, rnorm draws : -0.6264538107  0.1836433242 
+p 2 n 2 again, rnorm draws : -0.6264538107  0.1836433242 -0.8356286124  1.5952808021 
+p 3 n 2 again, rnorm draws : -0.6264538107  0.1836433242 -0.8356286124  1.5952808021  0.3295077718 -0.8204683841 

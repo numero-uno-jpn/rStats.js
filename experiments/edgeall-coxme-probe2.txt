@@ -1,0 +1,15 @@
+m=52 eps=1e-08 coef 0.58090378911749774 IPL -292.08947287406534 penalized -284.17683555574388
+m=52 eps=1e-12 coef 0.58090300833385788 IPL -292.08947467569959 penalized -284.1768355520129
+m=52 eps=1e-14 coef 0.58090299005512624 IPL -292.08947471783029 penalized -284.17683555201035
+m=399 eps=1e-08 coef 0.48183446017269654 IPL -3597.4709433650823 penalized -3533.3071914247685
+m=399 eps=1e-12 coef 0.48183325249784009 IPL -3597.471063207628 penalized -3533.3071905057359
+m=399 eps=1e-14 coef 0.48183323933433042 IPL -3597.4710645197292 penalized -3533.3071905056208
+Warning messages:
+1: In coxme.control(eps = eps, iter.max = 200) :
+  For numerical accuracy, tolerance should be < eps
+2: In coxme.control(eps = eps, iter.max = 200) :
+  For numerical accuracy, tolerance should be < eps
+3: In coxme.control(eps = eps, iter.max = 200) :
+  For numerical accuracy, tolerance should be < eps
+4: In coxme.control(eps = eps, iter.max = 200) :
+  For numerical accuracy, tolerance should be < eps

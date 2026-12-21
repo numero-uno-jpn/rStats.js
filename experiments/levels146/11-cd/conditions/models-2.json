@@ -1,0 +1,73 @@
+[
+{
+"function": "tobit",
+"file": "functions/models/tobit.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the lower limit is not below the upper limit",
+"message": "all(left < right) is not TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0,1,2],\"x\":[1,2,3]},{\"left\":1,\"right\":1}]}",
+"observedMessage": "all(left < right) is not TRUE",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the left limit is NaN",
+"message": "all(left < right) is not TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0,1,2],\"x\":[1,2,3]},{\"left\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the formula has no response on its left-hand side",
+"message": "the formula must have a response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ x\",{\"x\":[1,2,3]}]}",
+"observedMessage": "the formula must have a response",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the formula contains an offset() term",
+"message": "offset() terms are not supported by tobit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x + offset(z)\",{\"y\":[1,2,3],\"x\":[1,2,3],\"z\":[0,0,0]}]}",
+"observedMessage": "offset() terms are not supported by tobit",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the response column is not numeric",
+"message": "the response must be numeric",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"g ~ x\",{\"g\":[\"a\",\"b\",\"c\"],\"x\":[1,2,3]}]}",
+"observedMessage": "the response must be numeric",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for tobit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3],\"x\":[1,2,3]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for tobit (known: naAction, left, right, dist, df, parms, weights, contrasts, control)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,{\"$num\":\"NaN\"},3],\"x\":[1,2,3]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+}
+]

@@ -1,0 +1,2121 @@
+{
+  "section": {
+    "en": "Tobit, beta regression and log-linear models (1.17.0)",
+    "ja": "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)"
+  },
+  "entries": [
+    {
+      "id": "D0761",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- It takes a formula and a data frame (`tobit(formula, data, { left, right, dist, df, weights })`); the t distribution's degrees of freedom are `parms`, as R, or `df` (one of the two; so also in `survreg`; `df =` is an error in R). The result is `survreg`'s with the formula's coefficient names and the censoring counts.",
+        "ja": "- 式とデータフレームを受け取ります (`tobit(formula, data, { left, right, dist, df, weights })`)。t 分布の自由度は R と同じ `parms` か `df` で受けます (どちらか一方。`survreg` も同じです。R では `df =` はエラーになります)。結果は `survreg` のものに、式の係数名と打ち切りの件数を加えたものです。"
+      },
+      "functions": [
+        "df",
+        "survreg",
+        "tobit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": "\"df = is an error in R\" is an interface difference, not a bug"
+      },
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions",
+          "area:survival-analysis"
+        ]
+      },
+      "tags": [
+        "area:regression",
+        "topic:interface",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0762",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- As R (kept on purpose): the Wald test of `tobitSummary` uses p − 1 degrees of freedom, so without an intercept it tests all p coefficients on one degree of freedom too few.",
+        "ja": "- R と同じにしたところ: `tobitSummary` の Wald 検定の自由度は p − 1 なので、切片がないと p 個の係数を 1 つ少ない自由度で検定します。"
+      },
+      "functions": [
+        "tobitSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
+    },
+    {
+      "id": "D0763",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- (1.18.0) A covariate with a large common value (x + 1e8) is fitted as R fits it (rStats.js refits with centred\n  covariates when the Cholesky tolerance finds it collinear with the intercept; it gave NaN before). Standard errors\n  and the Wald test stay exact for covariates near 1e±300, where R reports aliased coefficients or stops iterating.",
+        "ja": "- (1.18.0) `tobit` と `survreg` は、共通の大きな値を持つ共変量 (x + 1e8) も R と同じく当てはめます (Cholesky の許容誤差で\n  切片と共線と判定されたときは、共変量を中心化して当てはめ直します。以前は NaN でした)。共変量が 1e±300 程度でも標準誤差と\n  `tobitSummary` の Wald 検定は正確です (R は係数が別名になる、または反復が収束しないと報告します)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0764",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- A response far from 1 in size (beyond 2^±30) with a location-scale distribution is fitted divided by a power of 2 and scaled back exactly: for a response near 1e-150 R's fit is right and `survreg`'s iterations were not (R's own result there is 2e-7 from its scaled unscaled fit). Near 1e150 both fail. Since 1.34.1 `survreg` itself fits a gaussian, logistic, t or extreme-value response whose spread is beyond 2^±10 divided by a power of 2 (its iterations stopped by R's rule on the response's own log-likelihood): from about 2e4 its fit had failed, and R drops coefficients from 1e5 (D1015). A gaussian `tobit` whose response is beyond 2^±31 (about 2e9, or below 5e-10) already gets no summary from R (\"This model has zero rank\"; experiments/scalesilent-probe2-tobit).",
+        "ja": "- 位置・尺度の分布で、応答の大きさが 1 から遠い (2^±30 を超える) ときは、2 の冪で割って当てはめ、厳密に戻します。応答が 1e-150 程度のとき R の当てはめは正しく、`survreg` の反復は正しくありませんでした (R 自身の結果も、尺度をそろえた当てはめと 2e-7 ずれます)。1e150 程度では両方とも失敗します。 1.34.1 からは `survreg` 自身も、gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 の冪で割って当てはめます (反復は応答自身の対数尤度に対する R の規則で止めます)。約 2e4 からそれまでの当てはめは失敗しており、R は 1e5 から係数を落とします (D1015)。 gaussian の `tobit` で応答が 2^±31 (約 2e9、または 5e-10 未満) を超えると、R はもう要約を出しません (\"This model has zero rank\"。experiments/scalesilent-probe2-tobit)。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/scalesilent-probe2-tobit.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
+      "tagEdits": {
+        "add": [
+          "area:regression"
+        ],
+        "remove": [
+          "area:survival-analysis"
+        ]
+      },
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1300",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survreg's floor on a row's log-likelihood** (`survreg`, `tobit`; 1.35.1): R puts −200 for the log-likelihood of a row whose probability underflows (a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere (its reported log-likelihood is not the true one at its own estimates); rStats.js keeps the true likelihood.",
+        "ja": "- **survreg の 1 行の対数尤度の下限** (`survreg`、`tobit`; 1.35.1): 確率がアンダーフローする行の対数尤度を R は −200 とします (開始値の尺度を小さくする 1e8 の重み、外れ値、極端な単位の x)。そのため R の反復はモデルのものではない尤度を登って別の場所で止まります (報告される対数尤度は、R 自身の推定値での真の値ではありません)。rStats.js は真の尤度を保ちます。"
+      },
+      "functions": [
+        "survreg",
+        "tobit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3m-survprobe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "area:survival-analysis",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1301",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The summary of a tobit fit with an aliased coefficient or no residual df** (`tobitSummary`, 1.35.1): AER's summary.tobit fails in its Wald test (\"there are aliased coefficients in the model\", \"residual df = 0\"); rStats.js gives the table and the Wald test of the estimable coefficients.",
+        "ja": "- **別名の係数または残差の自由度がない tobit の当てはめの summary** (`tobitSummary`, 1.35.1): AER の summary.tobit は Wald 検定で失敗します (\"there are aliased coefficients in the model\"、\"residual df = 0\")。rStats.js は推定可能な係数の表と Wald 検定を返します。"
+      },
+      "functions": [
+        "tobitSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-tobit.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:AER",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1303",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survreg's toler.chol and responses near 1e8 on a log scale** (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points.",
+        "ja": "- **survreg の toler.chol と、対数尺度で 1e8 付近の応答** (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列の最大の対角成分の toler.chol 倍を下回る Cholesky のピボット。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。"
+      },
+      "functions": [
+        "survreg",
+        "tobit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-tobit.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "area:survival-analysis",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0765",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- The likelihood is maximised by Fisher scoring to convergence; R's BFGS and scoring stop earlier, up to about 1e-7 relative from the maximum, so estimates and what is built on them agree with R's to about 1e-6. The iteration counts are rStats.js's.",
+        "ja": "- 尤度は Fisher scoring で収束するまで最大化します。R の BFGS と scoring はその手前 (最大点から相対で 1e-7 程度) で止まるので、推定値とそれから求める値は R と 1e-6 程度で一致します。反復回数は rStats.js のものです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0766",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- Responses of 0 or 1 are an error: R switches to the extended-support beta distribution (\"xbetax\", Kosmidis and Zeileis 2026), which rStats.js does not offer. Offsets, `phi = FALSE` (precision as a nuisance parameter) and `hessian = TRUE` are not offered.",
+        "ja": "- 応答の 0 や 1 はエラーです。R は台を拡張したベータ分布 (\"xbetax\"、Kosmidis と Zeileis 2026) に切り替えますが、rStats.js にはありません。オフセット、`phi = FALSE` (精度を局外母数として扱う)、`hessian = TRUE` もありません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
+    },
+    {
+      "id": "D0767",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- The columns are centred and divided by a power of 2 for the fit, and the coefficients, covariance and bias taken back exactly: a covariate times 1e±150 or 1e±300, or with a common value of 1e8, gives the unscaled fit (R stops: \"missing value where TRUE/FALSE needed\", \"non-finite value supplied by optim\"). Where R's starting precision is not positive (weights summing to less than the number of coefficients, responses near 0 or 1) rStats.js starts from the moments of the response and reaches R's fit. Fewer observations than coefficients is an error (R: \"missing value where TRUE/FALSE needed\").",
+        "ja": "- 当てはめでは列を中心化して 2 の冪で割り、係数・共分散・バイアスを厳密に戻します。共変量を 1e±150 や 1e±300 倍しても、1e8 の共通の値を足しても、尺度をそろえた当てはめと同じになります (R は \"missing value where TRUE/FALSE needed\" や \"non-finite value supplied by optim\" で止まります)。R の精度の初期値が正にならないとき (重みの和が係数の数より小さい、応答が 0 や 1 に近い) は、応答のモーメントから始めて R と同じ当てはめに達します。観測数が係数の数より少ないとエラーです (R は \"missing value where TRUE/FALSE needed\")。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0768",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- As R (kept on purpose): for the cloglog and loglog links the bias terms of BC and BR use the second derivative of the inverse link floored at about 2.2e-16 where it is negative (the exact derivative would move the estimates by about 1e-4); the deviance residuals take the absolute value of the log-likelihood difference (the saturated term at mean y is not always the larger); the residuals other than `\"response\"` are multiplied by the square root of the case weight.",
+        "ja": "- R と同じにしたところ: cloglog と loglog のリンクでは、BC と BR のバイアスの項で、逆リンクの 2 階微分が負になるところを 2.2e-16 程度に切り上げます (正確な微分だと推定値が 1e-4 程度変わります)。deviance 残差は対数尤度の差の絶対値をとります (平均 y での飽和の項が大きいとは限らないため)。`\"response\"` 以外の残差にはケースの重みの平方根を掛けます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:large",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0769",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- `betaregSummary` returns the tables, the AIC and the five-number summary of the quantile residuals, not R's printout.",
+        "ja": "- `betaregSummary` は表・AIC・quantile 残差の 5 数要約を返します。R の表示そのものではありません。"
+      },
+      "functions": [
+        "betaregSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0770",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- (1.18.0) The standard errors (summary, confint) come from the scaled covariance, so they stay exact for a covariate\n  near 1e±300, where R stops (\"missing value where TRUE/FALSE needed\"). A response of 1e-300 is an error (\"the\n  expected information is singular\"; R gives NaN with \"NaNs produced\").",
+        "ja": "- (1.18.0) `betaregSummary`・`betaregConfint` の標準誤差は尺度を合わせた共分散から求めるので、共変量が 1e±300 程度でも正確です\n  (R は \"missing value where TRUE/FALSE needed\" で止まります)。応答が 1e-300 ならエラーです (R は \"NaNs produced\" で NaN)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1299",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Contrasts and absent levels in betareg and tobit** (`betareg`, `tobit`; 1.35.1): R's betareg and tobit have no contrasts argument (passed on and ignored), where rStats.js applies them, and rStats.js's factor levels are those of the rows used, where R keeps the declared levels (with the baseline absent, R's other levels are aliased with the intercept): the same fit in another parameterization (the log-likelihoods and scales agree).",
+        "ja": "- **betareg と tobit での対比と存在しない水準** (`betareg`、`tobit`; 1.35.1): R の betareg と tobit には contrasts 引数がありません (渡されても無視されます)が、rStats.js はそれを適用します。また rStats.js の因子の水準は使った行のものですが、R は宣言された水準を保ちます (基準が存在しないと、R のほかの水準は切片と別名になります)。同じ当てはめを別のパラメータ化にしたものです (対数尤度と尺度は一致します)。"
+      },
+      "functions": [
+        "betareg",
+        "tobit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-tobit.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:betareg",
+        "topic:degenerate",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1302",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **betareg on x of extreme units or of 1e8 + x** (`betareg`, 1.35.1): R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift.",
+        "ja": "- **極端な単位の x または 1e8 + x での betareg** (`betareg`, 1.35.1): R の開始値の optim は失敗する (\"non-finite value supplied by optim\"、\"missing value where TRUE/FALSE needed\") か、その共分散が正定値になりません (\"the leading minor of order 2 is not positive\")。rStats.js は x の単位にもシフトにも依存しません。"
+      },
+      "functions": [
+        "betareg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-tobit.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:betareg",
+        "topic:convergence",
+        "topic:missing",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0771",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- Tables are `{ counts, dim, names, levels }` with the counts in R's order (or nested arrays); margins are names or 1-based numbers. The fit and the parameters are always returned; the parameters' names are in `paramNames` (an object would put names that are numbers first). `iter` must be at least 1 (R: \"incorrect specification of 'table' or 'start'\" for 0).",
+        "ja": "- 表は `{ counts, dim, names, levels }` (counts は R の順) か入れ子の配列です。周辺は名前か 1 始まりの番号で指定します。当てはめとパラメータは常に返します。パラメータの名前は `paramNames` にあります (オブジェクトでは数字の名前が先に並んでしまうため)。`iter` は 1 以上です (R は 0 のとき \"incorrect specification of 'table' or 'start'\")。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0772",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- The iterations are R's (the start scaled to the total, the deviation of a cycle taken before each adjustment, R's loose default `eps = 0.1`), so the fits agree with R's to rounding. For counts near 1e300 the statistics are computed without overflow (R's are NaN).",
+        "ja": "- 反復は R と同じ (start を合計に合わせる、各周期の偏差は各調整の前にとる、R の緩い既定値 `eps = 0.1`) なので、当てはめは丸めの範囲で R と一致します。度数が 1e300 程度でも統計量を溢れずに計算します (R は NaN)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D0773",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- `loglm` with a data frame sorts the levels of each factor unless `levels` gives their order (R uses the factors' levels).",
+        "ja": "- データフレームを渡した `loglm` は、`levels` で順序を指定しない限り各因子の水準を並べ替えます (R は因子の水準の順)。"
+      },
+      "functions": [
+        "loglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1459",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- `loglm` with a data frame refuses a negative frequency, with `loglin`'s error \"the counts must be non-negative\n  numbers\" (1.44.3). R's `loglm` fits it (with the frequency -3 in a 3 × 2 × 2 table, LR 20.038 on 7 df), where R's\n  `loglin` refuses a negative count.",
+        "ja": "- データフレームを渡した `loglm` は、負の度数を `loglin` と同じエラー \"the counts must be non-negative numbers\" で拒みます\n  (1.44.3)。R の `loglm` はそのまま当てはめます (3 × 2 × 2 の表に度数 -3 があると LR 20.038、自由度 7)。R の `loglin` は負の\n  度数を拒みます。"
+      },
+      "functions": [
+        "loglin",
+        "loglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0774",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.17.0",
+      "text": {
+        "en": "- As R (kept on purpose): `loglmAnova`'s p-values are `1 - pchisq()`, so a p-value below about 1e-16 is 0 and small ones lose digits; a sampling zero fitted as 0 makes Pearson's statistic NaN.",
+        "ja": "- R と同じにしたところ: `loglmAnova` の p 値は `1 - pchisq()` なので、1e-16 程度より小さい p は 0 になり、小さい p は桁を失います。標本ゼロが 0 と当てはめられると Pearson の統計量は NaN になります。"
+      },
+      "functions": [
+        "loglmAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:cancellation",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1276",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **loglm residuals of a table with a missing count or counts near 1e300** (`loglmResiduals`, 1.35.1): MASS stops (\"NAs are not allowed in subscripted assignments\"); rStats.js gives the residuals (NaN with a missing count).",
+        "ja": "- **欠測の度数または 1e300 付近の度数がある表の loglm の残差** (`loglmResiduals`, 1.35.1): MASS は停止します (\"NAs are not allowed in subscripted assignments\")。rStats.js は残差を返します (欠測の度数では NaN)。"
+      },
+      "functions": [
+        "loglmResiduals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-loglin.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:missing",
+        "topic:overflow",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1277",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **loglin on counts near 1e300** (`loglin`, 1.35.1): the absolute eps 0.1 is below their rounding, so rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed).",
+        "ja": "- **1e300 付近の度数での loglin** (`loglin`, 1.35.1): 絶対の eps 0.1 はその丸めより小さいので、rStats.js の反復比例尺度法は \"algorithm did not converge\" と警告します。R は警告しません (その偏差がオーバーフローしたため)。"
+      },
+      "functions": [
+        "loglin"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-loglin.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1278",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **loglin's parameters with a fitted 0 or of a table of one level in every dimension** (`loglin`, 1.35.1): a fitted value of 0 leaves log(fit) without a finite zero-sum parameterisation, and rStats.js reports every parameter NaN (R's NA) where R gives some −Inf, Inf or NaN; of a table with one level in every dimension R's parameters are the intercept only, where rStats.js lists every term with its single parameter 0.",
+        "ja": "- **当てはめ値が 0、またはすべての次元で水準が 1 つの表の loglin のパラメータ** (`loglin`, 1.35.1): 当てはめ値が 0 だと log(fit) には和が 0 の有限なパラメータ化がなく、rStats.js はすべてのパラメータを NaN (R の NA) と報告しますが、R は −Inf、Inf、NaN をいくつか返します。すべての次元で水準が 1 つの表では、R のパラメータは切片だけですが、rStats.js はすべての項を、その唯一のパラメータ 0 とともに列挙します。"
+      },
+      "functions": [
+        "loglin"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-loglin.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1406",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **theta.ml's Newton steps leave the maximum of the likelihood** (`thetaMl`, `glmNb`, 1.42.0): MASS's theta.ml starts\n  at n / sum w (y/mu - 1)^2 and takes Newton steps with no check of the likelihood (a step past the maximum is kept, a\n  negative theta replaced by its absolute value). Where the likelihood of theta has an inner maximum and a second one at\n  the Poisson limit (means that differ widely), the steps can jump to the far side and climb to the limit: for the\n  poisson fit of y = 1, NA, 0, 3, 14 on x = 1.519, -0.933, 0.44, 1.394, 0.27, `theta.ml(fit)` returns 3.36e8 without a\n  warning (log-likelihood -13.359; at the maximum 0.904, -9.647); glm.nb on zero-heavy data returns 344446 (the Poisson\n  fit) where the maximum is 0.113; elsewhere 1e-20 or 1e250 with \"iteration limit reached\", and one count of 1e6 among\n  zeros 2.3e20 for the root 0.006626. rStats.js finds every local maximum on a grid of log(theta) and returns the one of\n  the largest likelihood (glmNb: also from the moment estimate, and against the Poisson fit). Also `theta.ml(fit, limit\n  = 1)` fails with \"object 'i' not found\".",
+        "ja": "- **尤度の最大点から離れる theta.ml の Newton 法** (`thetaMl`・`glmNb`、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から\n  始め、尤度を確かめずに Newton 法の一歩を重ねます (最大点を越えた一歩もそのまま使い、負の theta は絶対値に置き換えます)。theta の\n  尤度が内側の極大と Poisson 極限の 2 つの極大を持つとき (平均が大きく散らばるデータ)、一歩で反対側へ飛び、極限へ登り続けることが\n  あります。y = 1, NA, 0, 3, 14、x = 1.519, −0.933, 0.44, 1.394, 0.27 の poisson の当てはめでは、`theta.ml(fit)` は警告なしに 3.36e8 を\n  返します (対数尤度 −13.359。最大点 0.904 では −9.647)。0 の多いデータで glm.nb は 344446 (Poisson の当てはめ) を返し、最大点は\n  0.113 です。ほかに \"iteration limit reached\" つきの 1e-20 や 1e250、0 の中に 1 つだけ 1e6 がある計数で根 0.006626 に対して 2.3e20\n  もあります。rStats.js は log(theta) の格子で極大をすべて求め、尤度の最も高いものを返します (glmNb はモーメント推定からも始め、\n  Poisson の当てはめとも比べます)。また `theta.ml(fit, limit = 1)` は \"object 'i' not found\" で失敗します。"
+      },
+      "functions": [
+        "glmNb",
+        "thetaMl"
+      ],
+      "rFunctions": [
+        "theta.ml"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the outside reader's account of the method (experiments/glmnb142-chatgpt-answer2.md, from MASS 7.3-66 in words and formulas) reproduces R's iterates to 1e-14 (probe 6); the likelihoods at both values computed"
+      },
+      "reports": [
+        "R071",
+        "R074"
+      ],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt",
+        "experiments/glmnb142-probe2.R",
+        "experiments/glmnb142-probe2.txt",
+        "experiments/glmnb142-probe4.R",
+        "experiments/glmnb142-probe4.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:large",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:regression"
+        ]
+      }
+    },
+    {
+      "id": "D1407",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1** (`thetaMl`, `thetaMd`, `thetaMm`, 1.42.0):\n  given a fit, MASS takes its responses and fitted means but not its prior weights (the argument `weights` defaults to\n  1), while glm.nb's own estimate uses the prior weights; so `theta.ml(fit)` of a weighted glm.nb fit is not its theta\n  (0.294826 for 0.264773). rStats.js's thetaMl(fit), thetaMd(fit) and thetaMm(fit) use the fit's prior weights: the\n  same as the data form with the weights, and thetaMl of a glmNb fit is its theta (Choice 16).",
+        "ja": "- **重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm** (`thetaMl`・`thetaMd`・`thetaMm`、1.42.0):\n  fit を渡すと、MASS はその応答と当てはめた平均を使い、prior weights は使いません (引数 `weights` の既定は 1)。一方 glm.nb 自身の\n  推定は prior weights を使うので、重みつきの glm.nb の fit に `theta.ml(fit)` をかけても、その theta になりません (0.264773 に対して\n  0.294826)。rStats.js の thetaMl(fit)・thetaMd(fit)・thetaMm(fit) は fit の事前の重みを使います。重みを渡したデータの形と同じで、\n  glmNb の fit の thetaMl はその theta です (Choice 16)。"
+      },
+      "functions": [
+        "thetaMd",
+        "thetaMl",
+        "thetaMm"
+      ],
+      "rFunctions": [
+        "theta.ml"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer2.md): the fit's prior weights are not taken, probably an oversight; probe 6 and 10 cases of the covering arrays to 1e-14"
+      },
+      "reports": [
+        "R072"
+      ],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:interface",
+        "topic:r-version",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:regression"
+        ]
+      }
+    },
+    {
+      "id": "D1408",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **theta.md returns 0 where the deviance stays below dfr** (`thetaMd`, 1.42.0): with no overdispersion (the deviance\n  at the Poisson limit below dfr) the equation deviance = dfr has no root and its Newton steps go up (1.49, 7.33, 30.9,\n  ..., 4.4e12 for 40 responses of 3 with dfr 38); near 1e12 the deviance's terms cancel, the step changes its sign, and\n  R returns 0 with \"estimate truncated at zero\", the opposite end. R's theta.md is also 6e-3 off at means of 1e12 and\n  wrong from 1e16 (0.00208 for 0.01167). rStats.js returns Infinity there (as theta.mm, and with the warning of no\n  overdispersion), and the root to the last digits elsewhere.",
+        "ja": "- **逸脱度が dfr に届かないとき 0 を返す theta.md** (`thetaMd`、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と\n  方程式「逸脱度 = dfr」に根はなく、Newton 法の一歩は上へ進みます (応答がすべて 3 の 40 行、dfr 38 で 1.49, 7.33, 30.9, …, 4.4e12)。\n  1e12 付近で逸脱度の項が桁落ちして一歩の符号が変わり、R は反対の端の 0 を \"estimate truncated at zero\" とともに返します。R の\n  theta.md は平均 1e12 で 6e-3 ずれ、1e16 からは誤ります (0.01167 に対して 0.00208)。rStats.js はそこで Infinity を返し (theta.mm と同じ。\n  過分散がない旨の警告つき)、ほかでは根を最後の桁まで求めます。"
+      },
+      "functions": [
+        "thetaMd"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "probe 6: R's path follows the outside reader's account of the method to 1e-14 up to 1e12, where the signs are lost in cancellation; the deviance is increasing in theta with no root"
+      },
+      "reports": [
+        "R073"
+      ],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt",
+        "oracle/glmnb142edge.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:output",
+        "topic:r-version"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1409",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **The negative binomial deviance of responses between 0 and 1** (`negativeBinomial`, `glmNb`, 1.42.0): MASS's\n  deviance takes y log(max(1, y)/mu) for the saturated term, which is not y log(y/mu) for 0 < y < 1: a perfect fit of\n  y = 0.5 has deviance 0.693, and a fit can have a negative deviance (-7.65 in fuzz1351-regression-glmnb case 9).\n  rStats.js uses y log(y/mu) (0 at y = 0): its deviance and null deviance differ there; the fit, theta and the\n  likelihood agree (the owner's decision of 2026-12-10).",
+        "ja": "- **0 と 1 の間の応答の負の二項の逸脱度** (`negativeBinomial`・`glmNb`、1.42.0): MASS の逸脱度は飽和モデルの項に\n  y log(max(1, y)/mu) を使い、0 < y < 1 では y log(y/mu) になりません。y = 0.5 の完全な当てはめの逸脱度は 0.693 で、負の逸脱度も\n  出ます (fuzz1351-regression-glmnb の case 9 で −7.65)。rStats.js は y log(y/mu) (y = 0 では 0) を使うので、そこでの逸脱度と null\n  逸脱度が違います。当てはめ・theta・尤度は一致します (2026-12-10 のユーザーの決定)。"
+      },
+      "functions": [
+        "glmNb",
+        "negativeBinomial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer3.md: the deviance takes y log(max(1, y)/mu), no earlier report, unchanged in 7.3-66) and probe 8: the unit deviance at mu = y is 0.693 at y = 0.5, a saturated fit has deviance 2.03"
+      },
+      "reports": [
+        "R075"
+      ],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-chatgpt-answer3.md",
+        "experiments/glmnb142-probe8.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:regression"
+        ]
+      }
+    },
+    {
+      "id": "D1410",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **No overdispersion** (`thetaMl`, `thetaMd`, `glmNb`, `glmNbAnova`, 1.42.0): where the likelihood of theta rises to\n  the Poisson limit (constant or nearly Poisson responses, few rows), R's theta.ml steps to a negative or NaN theta and\n  stops with \"missing value where TRUE/FALSE needed\" (theta.md too; glm.nb and anova of negbin fits through it), or a\n  saturated or underdispersed fit returns the theta where its iteration limit stopped (1005, 126795, 440692, 2.3e8).\n  rStats.js returns theta = Infinity, the Poisson fit, with the warning \"no overdispersion: the likelihood increases to\n  the Poisson limit, and the estimate of theta is infinite\".",
+        "ja": "- **過分散がない場合** (`thetaMl`・`thetaMd`・`glmNb`・`glmNbAnova`、1.42.0): theta の尤度が Poisson 極限へ増え続けるとき (定数や\n  Poisson に近い応答、少ない行)、R の theta.ml は負や NaN の theta へ進み、\"missing value where TRUE/FALSE needed\" で止まります\n  (theta.md も。glm.nb と negbin の anova もそれを通して)。飽和モデルや過小分散では、反復の上限で止まった所の theta を返します\n  (1005、126795、440692、2.3e8)。rStats.js は theta = Infinity (Poisson の当てはめ) を、警告 \"no overdispersion: the likelihood\n  increases to the Poisson limit, and the estimate of theta is infinite\" とともに返します。"
+      },
+      "functions": [
+        "glmNb",
+        "glmNbAnova",
+        "thetaMd",
+        "thetaMl"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glmnb142-probe1.txt",
+        "experiments/glmnb142-probe4.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1411",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **theta far out, and R's digits at large theta** (`glmNb`, `glmNbAnova`, `negativeBinomial`, 1.42.0): where the\n  likelihood rises to the Poisson limit R's glm.nb stops at a theta of 1e7 to 1e17 (\"NaNs produced\"), where its\n  deviance and twologlik lose their digits (lgamma(theta + y) - lgamma(theta) and log((y + theta)/(mu + theta)) at\n  theta 1e12: 0.3 in 2 log-likelihood; -512, 0, 24 or 3648 at 1e15 to 1e17); the family at theta = 1e100 has aic 2 rank\n  (log-likelihood 0), at theta = 1e-12 a deviance 1e-4 off; twologlik is 1.6e-6 off for counts near 1e7. With its\n  default eps (an update below 1.2e-4) theta is about 1e-7 from the root and SE.theta is that of the previous step\n  (2e-5). rStats.js computes the densities and the deviance in forms that keep their digits, and theta to the root.",
+        "ja": "- **遠くの theta と、大きな theta での R の桁** (`glmNb`・`glmNbAnova`・`negativeBinomial`、1.42.0): 尤度が Poisson 極限へ増えるとき、\n  R の glm.nb は theta 1e7〜1e17 で止まり (\"NaNs produced\")、そこでは逸脱度と twologlik が桁を失います (theta 1e12 での\n  lgamma(theta + y) − lgamma(theta) と log((y + theta)/(mu + theta)): 2 × 対数尤度で 0.3。1e15〜1e17 では −512・0・24・3648)。\n  theta = 1e100 の family の aic は 2 × 階数 (対数尤度 0)、theta = 1e-12 では逸脱度が 1e-4 ずれ、計数 1e7 付近で twologlik が 1.6e-6\n  ずれます。既定の eps (更新幅 1.2e-4 未満) では theta は根から約 1e-7 離れ、SE.theta は一歩前の値です (2e-5)。rStats.js は密度と\n  逸脱度を桁を保つ形で計算し、theta を根まで求めます。"
+      },
+      "functions": [
+        "glmNb",
+        "glmNbAnova",
+        "negativeBinomial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glmnb142-chatgpt-answer.md",
+        "experiments/glmnb142-probe3.txt",
+        "oracle/glmnb142edge.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:cancellation",
+        "topic:convergence"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS",
+          "topic:cancellation"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1412",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **Extreme data** (`glmNb`, `negativeBinomial`, `thetaMl`, `thetaMd`, `thetaMm`, `glmNbAnova`, 1.42.0): counts times\n  1e12 give NaN in R's glm.nb; under glm, counts near 1e150 return after one iteration with deviance 0 and near 1e200\n  fail (\"NA/NaN/Inf in 'x'\"); responses and means near 1e300 overflow in theta.* (\"missing value where TRUE/FALSE\n  needed\"); weights times 1e-100 stop glm.nb at its first iteration (theta 0.983 for 1.129); x in units of 1e-300 or\n  1e300 loses its standard error in summary (Inf or 0, z 0, p 1 or 0) or stops R's first step (\"object of type 'closure'\n  is not subsettable\", \"NA/NaN/Inf in 'x'\", \"names() applied to a non-vector\" in anova). rStats.js fits counts up to\n  1e153 (an error beyond: the variance overflows), scales the sums and the columns, and its z statistics are those of\n  the same fit with x in other units.",
+        "ja": "- **極端なデータ** (`glmNb`・`negativeBinomial`・`thetaMl`・`thetaMd`・`thetaMm`・`glmNbAnova`、1.42.0): 計数を 1e12 倍すると R の glm.nb\n  は NaN、glm では 1e150 付近の計数で 1 回の反復の後に逸脱度 0 を返し、1e200 付近で失敗します (\"NA/NaN/Inf in 'x'\")。1e300 付近の応答と\n  平均では theta.* が溢れます (\"missing value where TRUE/FALSE needed\")。重みを 1e-100 倍すると glm.nb は最初の反復で止まります\n  (1.129 に対して theta 0.983)。x が 1e-300 や 1e300 の単位だと、summary で標準誤差を失う (Inf か 0、z は 0、p は 1 か 0) か、R の最初の\n  一歩で止まります (\"object of type 'closure' is not subsettable\"、\"NA/NaN/Inf in 'x'\"、anova では \"names() applied to a non-vector\")。\n  rStats.js は計数 1e153 まで当てはめ (その先は分散が溢れるのでエラー)、和と列の尺度を調整し、z 統計量は x の単位を変えた同じ当て\n  はめと同じです。"
+      },
+      "functions": [
+        "glmNb",
+        "glmNbAnova",
+        "negativeBinomial",
+        "thetaMd",
+        "thetaMl",
+        "thetaMm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "oracle/glmnb142edge.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:missing",
+        "topic:overflow",
+        "topic:r-version",
+        "topic:scale",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1413",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **Refits inside glm.nb** (`glmNb`, 1.42.0): with the identity, sqrt or power links, a start given, or x in extreme\n  units, a refit at a new theta can have no valid first step from where the previous fit stopped (\"no valid set of\n  coefficients has been found: please supply starting values\"; D1013's kind), and on some extreme data R does not\n  return within 30 s. rStats.js halves an invalid step, starts a failed refit again from the family's start, and\n  returns its fit (with glm's warnings, or \"alternation limit reached\", where it does not converge).",
+        "ja": "- **glm.nb の中の当てはめ直し** (`glmNb`、1.42.0): identity・sqrt・power の link、start を渡したとき、x が極端な単位のとき、新しい\n  theta での当てはめ直しが、前の当てはめの止まった所から有効な最初の一歩を持たないことがあり (\"no valid set of coefficients has been\n  found: please supply starting values\"。D1013 の型)、極端なデータでは R が 30 秒以内に返らないこともあります。rStats.js は無効な一歩を\n  半分にし、失敗した当てはめ直しを family の初期値からやり直して、当てはめを返します (収束しないときは glm の警告か\n  \"alternation limit reached\" つき)。"
+      },
+      "functions": [
+        "glmNb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:output",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression"
+        ]
+      }
+    },
+    {
+      "id": "D1414",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **The rank tolerance of glmNb** (`glmNb`, 1.42.0): R's glm.fit checks the rank with the tolerance min(1e-7,\n  epsilon/1000), so glm.nb's aliased columns depend on `control`: under epsilon 1e-13 or below R does not find an exactly\n  aliased column, and under 1e-12 it keeps a column nearly collinear with the intercept (x = 1e8 + x in units of\n  1e-300 with a weight of 1e8, whose weighted residual is about 1e-12 of its norm; with the default control R's glm.nb\n  fails on that case). glmNb has no epsilon: its tolerance is glm's default 1e-11, and such a column is aliased.",
+        "ja": "- **glmNb の階数の許容値** (`glmNb`、1.42.0): R の glm.fit は階数を許容値 min(1e-7, epsilon/1000) で調べるので、glm.nb の別名の列は\n  `control` しだいです。epsilon 1e-13 以下では完全に別名の列を見つけられず、1e-12 では切片とほぼ同じ列を残します (重み 1e8 の下での、\n  1e-300 の単位の x = 1e8 + x。重みつきの残差はその大きさの約 1e-12。R の既定の control では、この場合 glm.nb が失敗します)。glmNb に\n  epsilon はなく、許容値は glm の既定の 1e-11 で、そのような列は別名になります。"
+      },
+      "functions": [
+        "glmNb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-probe5.txt",
+        "experiments/glmnb142-probe6.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1415",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **Arguments of thetaMl, thetaMd and thetaMm** (`thetaMl`, `thetaMd`, `thetaMm`, `glmNb`, 1.42.0): a missing value,\n  a negative weight, y and mu of different lengths and dfr <= 0 are errors (R: an error, a silent use, a value, and\n  values of its Newton path: 0, 92.3, 1.4e114 at dfr 0); a fit with no residual degrees of freedom has no moment\n  estimate. An estimate below 1e-300 is 0 with R's warning \"estimate truncated at zero\" (glmNb: an error), counts above\n  1e153 an error, and theta.ml's `limit` and `eps` are not options (the root is found to the last digits).",
+        "ja": "- **thetaMl・thetaMd・thetaMm の引数** (`thetaMl`・`thetaMd`・`thetaMm`・`glmNb`、1.42.0): 欠測値、負の重み、長さの違う y と mu、\n  dfr <= 0 はエラーです (R はそれぞれエラー、黙って使う、値を返す、Newton 法の道筋の値: dfr 0 で 0・92.3・1.4e114)。残差の自由度が\n  0 の fit にはモーメント推定がありません。1e-300 未満の推定値は R の警告 \"estimate truncated at zero\" とともに 0 (glmNb はエラー)、\n  1e153 を超える計数はエラーで、theta.ml の `limit` と `eps` は選択肢にありません (根を最後の桁まで求めます)。"
+      },
+      "functions": [
+        "glmNb",
+        "thetaMd",
+        "thetaMl",
+        "thetaMm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-probe5.txt",
+        "experiments/fuzz1351-regression-glmnb.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:missing",
+        "topic:output",
+        "topic:overflow",
+        "topic:validation",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1416",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **anova of negbin fits on different rows** (`glmNbAnova`, 1.42.0): R's anova of glm.nb fits of 40 and 39 rows returns\n  a table with no warning; glmNbAnova stops with an error (the likelihood-ratio test needs the same data). One fit gives\n  R's sequential table of glm with its warning \"tests made without re-estimating 'theta'\".",
+        "ja": "- **行の違う negbin の anova** (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。\n  glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 \"tests made without\n  re-estimating 'theta'\" つきの glm の逐次の表です。"
+      },
+      "functions": [
+        "glmNbAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-probe5.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "pkg:base-r",
+        "topic:output",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS",
+          "topic:validation"
+        ],
+        "remove": [
+          "area:regression"
+        ]
+      }
+    },
+    {
+      "id": "D1417",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **The family at theta = Inf** (`negativeBinomial`, 1.42.0): R's `negative.binomial(Inf)` under glm has no valid first\n  step (\"no valid set of coefficients has been found\"); rStats.js's family at theta = Infinity is the Poisson family\n  (variance mu; the deviance and the working weights in the Poisson form, so that counts near 1e200 fit as with\n  poisson). theta <= 0 is an error in both.",
+        "ja": "- **theta = Inf の family** (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません\n  (\"no valid set of coefficients has been found\")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と\n  作業用の重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。"
+      },
+      "functions": [
+        "negativeBinomial"
+      ],
+      "rFunctions": [
+        "negative.binomial"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-probe5.txt",
+        "experiments/fuzz1351-regression-glmnb.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:validation",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models",
+          "pkg:MASS"
+        ],
+        "remove": [
+          "area:regression",
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1418",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors); rStats.js's svyglm refuses the family (\"the\n  negative.binomial family is not available in svyglm\"). geeglm refuses it as geepack does (\"variance invalid.\").",
+        "ja": "- **negative.binomial の family の svyglm** (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受けます (重みつきの\n  glm の係数とデザインの標準誤差)。rStats.js の svyglm はこの family を断ります (\"the negative.binomial family is not available in\n  svyglm\")。geeglm は geepack と同じく断ります (\"variance invalid.\")。"
+      },
+      "functions": [
+        "svyglm"
+      ],
+      "rFunctions": [
+        "negative.binomial"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-probe7.R",
+        "experiments/glmnb142-probe7.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "pkg:geepack",
+        "pkg:survey",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1419",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.0",
+      "text": {
+        "en": "- **R's deviance of a row of weight 1e8 fitted to within 1e-8** (`glm`, `negativeBinomial`, 1.42.0, rewritten in\n  1.42.1): on an ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset;\n  fuzz1351-regression-glmnb case 545) R reports a deviance of 8.4667e-5, 3e-4 (relative) below rStats.js's 8.46954e-5.\n  The difference is R's rounding, not a better fit: the row of weight 1e8 has a mean within 1e-8 of its response, and\n  the textbook formula 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) in doubles gives it -2.8e-8 (below\n  0) and R's deviance to the last digit; at R's own fitted values rStats.js's contributions give 8.46955e-5, above\n  rStats.js's fit (experiments/glm1421-log.md). Found as \"glm's halving reports convergence short of the minimum\" in\n  1.42.0; the coefficients agree within 2e-4.",
+        "ja": "- **応答から 1e-8 以内に当てはまった重み 1e8 の行の R の逸脱度** (`glm`・`negativeBinomial`、1.42.0、1.42.1 で書き直し): 悪条件の当てはめ\n  (定数の応答 5 行、重み 1e8、1e-300 付近の x、offset。fuzz1351-regression-glmnb の case 545) で、R の逸脱度は 8.4667e-5 で、\n  rStats.js の 8.46954e-5 より相対 3e-4 低くなります。これは R の丸めで、よりよい当てはめではありません。重み 1e8 の行は平均が応答から\n  1e-8 以内にあり、教科書の式 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) を倍精度で計算すると、その行は\n  -2.8e-8 (0 未満) になり、R の逸脱度が最後の桁まで再現されます。R 自身の当てはめ値で rStats.js の寄与を足すと 8.46955e-5 で、\n  rStats.js の当てはめより上です (experiments/glm1421-log.md)。1.42.0 では「glm の半減が最小の手前で収束と報告する」として\n  記録しました。係数は 2e-4 以内で一致します。"
+      },
+      "functions": [
+        "glm",
+        "negativeBinomial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glm1421-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:cancellation"
+        ],
+        "remove": [
+          "topic:convergence"
+        ]
+      }
+    },
+    {
+      "id": "D1420",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.1",
+      "text": {
+        "en": "- **The two exits of glm's halving** (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance\n  below the previous iterate's (\"inner loop 3; cannot correct step size\": a fit at the noise floor of an\n  ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved\n  coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619\n  quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one\n  (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it\n  accepts the step as R does (rStats.js stopped, \"converged\", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693).\n  R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of\n  oracle/glm1421-behaviour.md.",
+        "ja": "- **glm の半減の二つの出口** (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき\n  (\"inner loop 3; cannot correct step size\"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を\n  返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の\n  #1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業用の重みが\n  アンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で\n  「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。\n  experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glm1421-log.md",
+        "experiments/glm1421-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:weights"
+      ]
+    }
+  ]
+}

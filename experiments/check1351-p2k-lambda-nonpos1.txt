@@ -1,0 +1,8 @@
+nonpositive lower -1 : 4.102259e-05 | warnings: Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data. 
+nonpositive lower -0.9 : 4.102259e-05 | warnings: Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data. 
+nonpositive lower 0 : 4.102259e-05 | warnings: Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data. 
+nonpositive lower 0.5 : 0.5000585 | warnings: Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data. 
+plus1 lower -1 : -0.9999242  
+plus1 lower -0.9 : -0.8999268  
+plus1 lower 0 : 4.102259e-05  
+plus1 lower 0.5 : 0.5000585  

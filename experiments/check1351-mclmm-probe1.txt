@@ -1,0 +1,23 @@
+written out, 1 vs x : NA 17.258714 
+written out, (1 | S) alone vs x : NA 17.258714 
+global formulas : NA 17.258714 
+global formulas, fits named : NA 17.258714 
+global link : NA 17.524555 
+clm vs clmm : NA 3.441197 
+inside a function : error Unable to evaluate models. 
+inside a function, control : error Unable to evaluate models. 
+There were 50 or more warnings (use warnings() to see the first 50)
+There were 50 or more warnings (use warnings() to see the first 50)
+inside a function, global control : error Unable to evaluate models. 
+inside a function, the fits global, global control : NA 17.25876 
+There were 50 or more warnings (use warnings() to see the first 50)
+[1] "GM0" "GM1"
+There were 50 or more warnings (use warnings() to see the first 50)
+nAGQ 1 : logLik -41.45158453 sd 1.0899181 nAGQ 1 
+nAGQ 0.5 : logLik -41.45158453 sd 1.0899181 nAGQ 0 
+nAGQ 0 : logLik -41.45158453 sd 1.0899181 nAGQ 0 
+nAGQ -1 : logLik -45.94479493 sd 1 nAGQ -1 
+nAGQ 1.7 : logLik -41.43482148 sd 1.0954585 nAGQ 2 
+nAGQ 2 : logLik -41.43482148 sd 1.0954585 nAGQ 2 
+nAGQ -2 : logLik -41.70270009 sd 1.7324784 nAGQ -2 
+There were 50 or more warnings (use warnings() to see the first 50)

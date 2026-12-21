@@ -1,0 +1,30 @@
+1 lm nobs: 5 df.residual: 3 naprint: 3 observations deleted due to missingness omitted: 3 4 5 n residuals: 7 n fitted: 7 
+1 lm exclude naprint: 3 observations deleted due to missingness n residuals: 10 class: exclude 
+2 glm gaussian nobs: 5 df.residual: 3 df.null: 4 omitted: 3 4 5 
+2 glm poisson nobs: 5 df.residual: 3 df.null: 4 
+3 nls nobs: 7 df.residual: 5 n residuals: 8 
+4 paired t df: 3 two-sample df (var.equal): 9 
+5 cor.test df: 2 
+6 friedman matrix: 0.4 complete rows: 0.4 
+6 quade matrix: 0.1724138 complete rows: 0.1666667 
+6 friedman long: 0.4 
+6 friedman long, NA block label in row 5: ERROR: NAs are not allowed in 'groups' or 'blocks' 
+6 quade drop NA cells only (blocks of 2): ERROR: not an unreplicated complete block design 
+6 friedman long, block 3 complete, block label NA in row 5: ERROR: NAs are not allowed in 'groups' or 'blocks' drop block 2: 1.5 
+7 kruskal formula statistic: 0.125 df: 2 complete: 0.125 
+7 t.test formula, f with c not a level (omit): df 4 
+7 t.test formula na.fail: ERROR: missing values in object 
+7 t.test formula na.fail, only not-a-level rows: ERROR: missing values in object 
+7 lm na.fail, only not-a-level rows: ERROR: missing values in object 
+7 kruskal na.fail, only not-a-level rows: ERROR: missing values in object 
+8 chisq x, y sum(observed): 7 
+9 rma k: 4 k.all: 6 warnings: 2 studies with NAs omitted from model fitting. 
+9 rma mods k: 3 k.all: 6 warnings: 3 studies with NAs omitted from model fitting. 
+Warning message:
+In agreg.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Ran out of iterations and did not converge
+10 coxph n: 7 nevent: 2 n.id: 5 nobs: 2 omitted: 4 7 
+10 survfit n: 9 n.id: 6 
+boundary (singular) fit: see help('isSingular')
+11 lmer nobs: 9 ngrps: 4 omitted: 8 9 12 
+12 wilcox paired V: 17.5 

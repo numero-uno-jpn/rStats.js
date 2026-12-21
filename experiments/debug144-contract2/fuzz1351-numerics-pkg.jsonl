@@ -1,0 +1,8 @@
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":0,"property":"null-vs-nan","opts":[],"detail":{"nan":"value","null":{"name":"RangeError","message":"Some interpolation points outside the nodes.","at":"src/numerics/interp.ts:933"}}}
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":7,"property":"null-vs-nan","opts":[],"detail":["value[3]: NaN -> 4.78e-301"]}
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":10,"property":"null-vs-nan","opts":[],"detail":["value[0]: NaN -> 6.103604030783008","value[1]: NaN -> 6.490070611082039","value[2]: NaN -> 42.803015248878935"]}
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":17,"property":"null-vs-nan","opts":[],"detail":{"nan":"value","null":{"name":"RangeError","message":"Some interpolation points outside the nodes.","at":"src/numerics/interp.ts:933"}}}
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":21,"property":"null-vs-nan","opts":[],"detail":{"nan":"value","null":{"name":"RangeError","message":"Some interpolation points outside the nodes.","at":"src/numerics/interp.ts:933"}}}
+{"experiment":"fuzz1351-numerics-pkg","fn":"barylag","index":28,"property":"null-vs-nan","opts":[],"detail":{"nan":"value","null":{"name":"RangeError","message":"Some interpolation points outside the nodes.","at":"src/numerics/interp.ts:933"}}}
+{"experiment":"fuzz1351-numerics-pkg","fn":"ode","index":61,"property":"na-row","opts":{"method":"euler"},"detail":["value: length 8 -> 10"]}
+{"experiment":"fuzz1351-numerics-pkg","fn":"ode","index":61,"property":"null-vs-nan","opts":{"method":"euler"},"detail":["value[8]: NaN -> 0","value[9]: NaN -> 0"]}

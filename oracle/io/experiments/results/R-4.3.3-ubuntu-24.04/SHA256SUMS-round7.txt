@@ -1,0 +1,1 @@
+7c4212264a059ffeffdbdd26f44ce732837611eda993b4e1420817826680e416  base-reader-compat-round7.txt

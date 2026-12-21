@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-tests-Bsvy","fn":"svyglm","index":334,"property":"null-vs-nan","opts":{"maxit":0.5},"detail":["se[0]: 0.42116473184726494 -> 0.4205142839967944","se[1]: 0.11733178028308275 -> 0.11715057279226966","se[2]: 0.7640420976750754 -> 0.7628621091752739","tValue[0]: 11.77767328006806 -> 11.795890883036863","tValue[1]: 7.669394008310338 -> 7.681256960502361"]}
+{"experiment":"fuzz1351-tests-Bsvy","fn":"svyglm","index":334,"property":"length-mismatch-silent","opts":{"maxit":0.5},"detail":{"short":"data.y"}}

@@ -1,0 +1,148 @@
+eval.max -1 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 0 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 1e-300 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 1e-10 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 0.5 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 1 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 1.0000000000000002 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 1.5 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max 2 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 2 evals 2 4 msg function evaluation limit reached without convergence (9) 
+eval.max 1.0000000000000001e+300 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max Inf : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max NaN : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+eval.max NA : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 1 2 msg function evaluation limit reached without convergence (9) 
+iter.max -1 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max 0 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max 1e-300 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max 1e-10 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max 0.5 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max 1 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg iteration limit reached without convergence (10) 
+iter.max 1.0000000000000002 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg iteration limit reached without convergence (10) 
+iter.max 1.5 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg iteration limit reached without convergence (10) 
+iter.max 2 : par 1 2 obj 3 conv 1 iter 2 evals 3 6 msg iteration limit reached without convergence (10) 
+iter.max 1.0000000000000001e+300 : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max Inf : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max NaN : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+iter.max NA : par 0.5 0.5 obj 5.5 conv 1 iter 0 evals 1 2 msg iteration limit reached without convergence (10) 
+abs.tol -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'abs.tol' = -1, is out of range 
+abs.tol 0 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1e-300 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1e-10 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 0.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1.0000000000000002 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 2 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+abs.tol 1.0000000000000001e+300 : par 0.816228 1.44868 obj 3.33772 conv 0 iter 1 evals 2 4 msg absolute function convergence (6) 
+abs.tol Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'abs.tol' = Inf, is out of range 
+abs.tol NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'abs.tol' = NaN, is out of range 
+abs.tol NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'abs.tol' = NA, is out of range 
+rel.tol -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = -1, is out of range 
+rel.tol 0 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 0, is out of range 
+rel.tol 1e-300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 1e-300, is out of range 
+rel.tol 1e-10 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+rel.tol 0.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 0.5, is out of range 
+rel.tol 1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 1, is out of range 
+rel.tol 1.0000000000000002 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 1, is out of range 
+rel.tol 1.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 1.5, is out of range 
+rel.tol 2 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 2, is out of range 
+rel.tol 1.0000000000000001e+300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = 1e+300, is out of range 
+rel.tol Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = Inf, is out of range 
+rel.tol NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = NaN, is out of range 
+rel.tol NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'rel.tol' = NA, is out of range 
+x.tol -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = -1, is out of range 
+x.tol 0 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+x.tol 1e-300 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+x.tol 1e-10 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+x.tol 0.5 : par 1 2 obj 3 conv 0 iter 2 evals 3 6 msg X-convergence (3) 
+x.tol 1 : par 1 2 obj 3 conv 0 iter 2 evals 3 6 msg X-convergence (3) 
+x.tol 1.0000000000000002 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = 1, is out of range 
+x.tol 1.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = 1.5, is out of range 
+x.tol 2 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = 2, is out of range 
+x.tol 1.0000000000000001e+300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = 1e+300, is out of range 
+x.tol Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = Inf, is out of range 
+x.tol NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = NaN, is out of range 
+x.tol NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'x.tol' = NA, is out of range 
+xf.tol -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = -1, is out of range 
+xf.tol 0 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+xf.tol 1e-300 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+xf.tol 1e-10 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+xf.tol 0.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+xf.tol 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+xf.tol 1.0000000000000002 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = 1, is out of range 
+xf.tol 1.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = 1.5, is out of range 
+xf.tol 2 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = 2, is out of range 
+xf.tol 1.0000000000000001e+300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = 1e+300, is out of range 
+xf.tol Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = Inf, is out of range 
+xf.tol NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = NaN, is out of range 
+xf.tol NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'xf.tol' = NA, is out of range 
+step.min -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.min' = -1, is out of range 
+step.min 0 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.min' = 0, is out of range 
+step.min 1e-300 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 2 2 msg false convergence (8) 
+step.min 1e-10 : par 0.999999 2 obj 3 conv 0 iter 4 evals 21 8 msg relative convergence (4) 
+step.min 0.5 : par 1 2 obj 3 conv 0 iter 2 evals 4 4 msg relative convergence (4) 
+step.min 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.min 1.0000000000000002 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.min 1.5 : par 1 2 obj 3 conv 0 iter 4 evals 5 10 msg relative convergence (4) 
+step.min 2 : par 1 2 obj 3 conv 0 iter 3 evals 4 6 msg relative convergence (4) 
+step.min 1.0000000000000001e+300 : par 1 2 obj 3 conv 0 iter 2 evals 4 4 msg relative convergence (4) 
+step.min Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.min' = Inf, is out of range 
+step.min NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.min' = NaN, is out of range 
+step.min NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.min' = NA, is out of range 
+step.max -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.max' = -1, is out of range 
+step.max 0 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.max' = 0, is out of range 
+step.max 1e-300 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg singular convergence (7) 
+step.max 1e-10 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg singular convergence (7) 
+step.max 0.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max 1.0000000000000002 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max 1.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max 2 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max 1.0000000000000001e+300 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+step.max Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.max' = Inf, is out of range 
+step.max NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.max' = NaN, is out of range 
+step.max NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'step.max' = NA, is out of range 
+sing.tol -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = -1, is out of range 
+sing.tol 0 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+sing.tol 1e-300 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+sing.tol 1e-10 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+sing.tol 0.5 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg singular convergence (7) 
+sing.tol 1 : par 0.816228 1.44868 obj 3.33772 conv 1 iter 1 evals 2 4 msg singular convergence (7) 
+sing.tol 1.0000000000000002 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = 1, is out of range 
+sing.tol 1.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = 1.5, is out of range 
+sing.tol 2 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = 2, is out of range 
+sing.tol 1.0000000000000001e+300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = 1e+300, is out of range 
+sing.tol Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = Inf, is out of range 
+sing.tol NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = NaN, is out of range 
+sing.tol NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'sing.tol' = NA, is out of range 
+scale.init -1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+scale.init 0 : par 0.5 0.5 obj 5.5 conv 0 iter 1 evals 2 2 msg X-convergence (3) 
+scale.init 1e-300 : par 0.5 0.5 obj 5.5 conv 0 iter 1 evals 2 2 msg X-convergence (3) 
+scale.init 1e-10 : par 0.5 0.5 obj 5.5 conv 1 iter 1 evals 57 2 msg false convergence (8) 
+scale.init 0.5 : par 1 2 obj 3 conv 0 iter 4 evals 6 14 msg relative convergence (4) 
+scale.init 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+scale.init 1.0000000000000002 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg relative convergence (4) 
+scale.init 1.5 : par 1 2 obj 3 conv 0 iter 4 evals 6 14 msg relative convergence (4) 
+scale.init 2 : par 1 2 obj 3 conv 0 iter 4 evals 5 10 msg relative convergence (4) 
+scale.init 1.0000000000000001e+300 : par 0.5 0.5 obj 5.5 conv 0 iter 1 evals 1 2 msg both X-convergence and relative convergence (5) 
+scale.init Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'scale.init' = Inf, is out of range 
+scale.init NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'scale.init' = NaN, is out of range 
+scale.init NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'scale.init' = NA, is out of range 
+diff.g -1 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = -1, is out of range 
+diff.g 0 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 0, is out of range 
+diff.g 1e-300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 1e-300, is out of range 
+diff.g 1e-10 : par 1 2 obj 3 conv 0 iter 5 evals 6 18 msg relative convergence (4) 
+diff.g 0.5 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg both X-convergence and relative convergence (5) 
+diff.g 1 : par 1 2 obj 3 conv 0 iter 3 evals 4 10 msg both X-convergence and relative convergence (5) 
+diff.g 1.0000000000000002 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 1, is out of range 
+diff.g 1.5 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 1.5, is out of range 
+diff.g 2 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 2, is out of range 
+diff.g 1.0000000000000001e+300 : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = 1e+300, is out of range 
+diff.g Inf : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = Inf, is out of range 
+diff.g NaN : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = NaN, is out of range 
+diff.g NA : par 0.5 0.5 obj 0 conv 1 iter 0 evals 0 0 msg 'control' component 'diff.g' = NA, is out of range 
+multi : conv 1 msg 'control' component 'diff.g' = 2, is out of range obj 0 iter 0 evals 0 0 
+multi2 : conv 1 msg 'control' component 'diff.g' = 2, is out of range 
+bounds : par 5 5 obj 0 conv 1 msg 'control' component 'diff.g' = 2, is out of range 
+grad : par 0.5 0.5 obj 0 conv 1 msg 'control' component 'step.min' = 0, is out of range iter 0 evals 0 0 
+scale : par 0.5 0.5 obj 0 conv 1 msg 'control' component 'sing.tol' = 2, is out of range 

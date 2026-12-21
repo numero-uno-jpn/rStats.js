@@ -1,0 +1,391 @@
+{
+ "name": "lmer",
+ "spec": "functions/mixed/lmer.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 8305,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 3945,
+  "completion_tokens": 2687,
+  "total_tokens": 6632,
+  "cost": 0.000660098,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000660098,
+   "upstream_inference_prompt_cost": 0.00016569,
+   "upstream_inference_completions_cost": 0.000494408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1028,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000660098,
+ "ms": 13708,
+ "written": {
+  "labels": 6,
+  "applies": 4,
+  "constraints": 1,
+  "choices": 3,
+  "details": 5,
+  "errors": 7
+ },
+ "rejected": [],
+ "testValues": {
+  "options.REML": false,
+  "options.contrasts": {
+   "B": "contr.sum"
+  },
+  "options.levels": {
+   "A": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.REML",
+    "label": {
+     "en": "REML estimation",
+     "ja": "REML 推定"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": false
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "contr.treatment",
+      "contr.sum",
+      "contr.helmert",
+      "contr.poly"
+     ]
+    },
+    "testValue": {
+     "B": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor levels",
+     "ja": "因子の水準の順序"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "A": [
+      "c",
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing values",
+     "ja": "欠測値の処理"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "fail",
+      "en": "Throw an error on missing values",
+      "ja": "欠測値があればエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop rows, pad per-row outputs with NaN",
+      "ja": "行を除き、行ごとの出力を NaN で詰める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "The estimate is the exact minimiser of the profiled criterion, so lme4's values typically differ in the 5th to 9th significant digit; boundary elements of θ are exactly 0 and make the fit singular, while elements on which the criterion does not depend stay at their start values (1 on the diagonal, 0 off it).",
+   "Aliased columns of the fixed-effects part are dropped with a message, and rows with a missing value in a formula variable are dropped; the rows used are listed in the result's `rows`.",
+   "Random-effects terms always use treatment contrasts regardless of `contrasts`.",
+   "The computation uses a sparse Cholesky factorisation, so models with many groups are handled quickly.",
+   "Functions such as lmerSummary, lmerAnova and lmerContest need the object returned by lmer itself; a copy (structuredClone, spread, JSON, postMessage) lacks the internal values they use and raises a TypeError, though the copy's fields keep their values."
+  ],
+  "errors": [
+   {
+    "when": "options is not an object (null or an array included)",
+    "message": "options must be an object",
+    "kind": "TypeError",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       9.8,
+       10.4,
+       10.1,
+       12.3,
+       12.9,
+       12,
+       8.1,
+       7.6,
+       8.4
+      ],
+      "g": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c"
+      ]
+     },
+     null
+    ]
+   },
+   {
+    "when": "an unsupported option is given",
+    "message": "lmer: argument 'x' is not supported",
+    "kind": "Error",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       9.8,
+       10.4,
+       10.1,
+       12.3,
+       12.9,
+       12,
+       8.1,
+       7.6,
+       8.4
+      ],
+      "g": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "weights": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the formula contains an offset() term",
+    "message": "offset() terms are not supported by lmer",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + offset(z) + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "z": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the response contains NA, NaN or Infinity",
+    "message": "NA/NaN/Inf in 'y'",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       null,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the fixed and random effects fit the response exactly (the criterion decreases without bound and the residual variance tends to 0)",
+    "message": "exact fit",
+    "kind": "Error",
+    "call": [
+     "y ~ x + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a column of a random-effects term exceeds 2^±500 in size so its estimate cannot be evaluated in the units of the data",
+    "message": "rescale",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (x | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1e+308,
+       -1e+308,
+       1e+308,
+       -1e+308
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is \"fail\" and a variable of the model has a missing value",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ x + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       null,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

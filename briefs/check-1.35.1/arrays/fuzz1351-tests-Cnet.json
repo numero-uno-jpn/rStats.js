@@ -1,0 +1,220 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Cnet.R (1.35.1 P3, the tests area's group C: netmeta's netmeta, netcomb, discomb, netconnection, netleague, netmeasures, netposet, netrank, netsplit and decomp.design). Networks of treatments A to E from m two-arm studies (and with the extra factor design multi one three-arm study, its three contrasts consistent), TE and seTE drawn; the axes on TE (scaleHuge, scaleTiny and pow2 scale seTE too; na: one TE missing). netmeta's tau2 is R's tau.preset = sqrt(tau2) (a negative tau2 gives R NaN). netcomb and discomb: treatments P, A, B, C, A+B, A+C, B+C (components joined by \"+\", with sep given by \"&\"); inactive given \"P\"; discomb's network has two subnetworks joined only by their components. netconnection: labels only (single: one comparison; extra design disconnected). netposet: a matrix of ranking scores (treatments by 3 outcomes) in [0, 1] (the axes on it). largeN is not used.",
+  "seeds": [
+    1353301,
+    1353302,
+    1353303
+  ],
+  "functions": {
+    "netmeta": {
+      "export": "netmeta",
+      "factors": [
+        "referenceGroup",
+        "level",
+        "levelMa",
+        "levelPredict",
+        "tau2",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "design"
+      ],
+      "r": {
+        "referenceGroup": "reference.group",
+        "levelMa": "level.ma",
+        "levelPredict": "level.predict"
+      },
+      "custom": [
+        "tau2"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "multi"
+        ]
+      }
+    },
+    "netcomb": {
+      "export": "netcomb",
+      "factors": [
+        "inactive",
+        "sep",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "sep": "sep.comps"
+      },
+      "custom": [
+        "inactive",
+        "sep"
+      ]
+    },
+    "discomb": {
+      "export": "discomb",
+      "factors": [
+        "inactive",
+        "sep",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "sep": "sep.comps"
+      },
+      "custom": [
+        "inactive",
+        "sep"
+      ]
+    },
+    "netconnection": {
+      "export": "netconnection",
+      "factors": [
+        "@single",
+        "@smallN",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "disconnected"
+        ]
+      }
+    },
+    "netleague": {
+      "export": "netleague",
+      "factors": [
+        "random",
+        "digits",
+        "bracket",
+        "separator",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "separator"
+      ]
+    },
+    "netmeasures": {
+      "export": "netmeasures",
+      "factors": [
+        "random",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "netposet": {
+      "export": "netposet",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "netrank": {
+      "export": "netrank",
+      "factors": [
+        "random",
+        "smallValues",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "smallValues": "small.values"
+      }
+    },
+    "netsplit": {
+      "export": "netsplit",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "multi"
+        ]
+      }
+    },
+    "decomp.design": {
+      "export": "decompDesign",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "multi"
+        ]
+      }
+    }
+  }
+}

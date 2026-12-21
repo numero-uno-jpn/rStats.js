@@ -1,0 +1,332 @@
+== A without id 
+  coef                                   0.314159005566552
+  var                                    0.0882526754186098
+  naive.var (NULL: none)                 NULL
+  n, nevent                              11 6
+  n.id (NULL: none)                      NULL
+  loglik                                 -7.27239839257005 -6.67641159665672
+  score, wald                            1.17703183380758 1.11833301721925
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   0.314159005566552 1.36910741494106 0.297073518541471 1.05751265581989 0.2902776817707
+  summary conf.int                       1.36910741494106 0.730402880801758 0.764835583690491 2.45079485528375
+  waldtest                               1.12 1 0.2902776817707
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = A)
+    
+                coef      exp(coef)       se(coef)       z       p
+    x 0.314159005567 1.369107414941 0.297073518541 1.05751 0.29028
+    
+    Likelihood ratio test=1.19  on 1 df, p=0.274931820639
+    n= 11, number of events= 6 
+== A with id 
+  coef                                   0.314159005566552
+  var                                    0.0882526754186098
+  naive.var (NULL: none)                 NULL
+  n, nevent                              11 6
+  n.id (NULL: none)                      8
+  loglik                                 -7.27239839257005 -6.67641159665672
+  score, wald                            1.17703183380758 1.11833301721925
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   0.314159005566552 1.36910741494106 0.297073518541471 1.05751265581989 0.2902776817707
+  summary conf.int                       1.36910741494106 0.730402880801758 0.764835583690491 2.45079485528375
+  waldtest                               1.12 1 0.2902776817707
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = A, id = id)
+    
+                coef      exp(coef)       se(coef)       z       p
+    x 0.314159005567 1.369107414941 0.297073518541 1.05751 0.29028
+    
+    Likelihood ratio test=1.19  on 1 df, p=0.274931820639
+    n= 11, unique id= 8, number of events= 6 
+== A with cluster(id) (no id) 
+  coef                                   0.314159005566552
+  var                                    0.0635011471998704
+  naive.var (NULL: none)                 0.0882526754186098
+  n, nevent                              11 6
+  n.id (NULL: none)                      NULL
+  loglik                                 -7.27239839257005 -6.67641159665672
+  score, wald                            1.17703183380758 1.55423775995603
+  robscore (NULL: none)                  1.10049395905172
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   0.314159005566552 1.36910741494106 0.297073518541471 0.251994339618711 1.24669072345792 0.212510921547704
+  summary conf.int                       1.36910741494106 0.730402880801758 0.835486721130231 2.24354866000847
+  waldtest                               1.55 1 0.212510921547704
+  robscore in summary (NULL: none)       1.10049395905172 1 0.294157726504825
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = A, cluster = id)
+    
+                coef      exp(coef)       se(coef)      robust se       z       p
+    x 0.314159005567 1.369107414941 0.297073518541 0.251994339619 1.24669 0.21251
+    
+    Likelihood ratio test=1.19  on 1 df, p=0.274931820639
+    n= 11, number of events= 6 
+== A with id, robust = TRUE 
+  coef                                   0.314159005566552
+  var                                    0.0635011471998704
+  naive.var (NULL: none)                 0.0882526754186098
+  n, nevent                              11 6
+  n.id (NULL: none)                      8
+  loglik                                 -7.27239839257005 -6.67641159665672
+  score, wald                            1.17703183380758 1.55423775995603
+  robscore (NULL: none)                  1.10049395905172
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   0.314159005566552 1.36910741494106 0.297073518541471 0.251994339618711 1.24669072345792 0.212510921547704
+  summary conf.int                       1.36910741494106 0.730402880801758 0.835486721130231 2.24354866000847
+  waldtest                               1.55 1 0.212510921547704
+  robscore in summary (NULL: none)       1.10049395905172 1 0.294157726504825
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = A, robust = TRUE, 
+        id = id)
+    
+                coef      exp(coef)       se(coef)      robust se       z       p
+    x 0.314159005567 1.369107414941 0.297073518541 0.251994339619 1.24669 0.21251
+    
+    Likelihood ratio test=1.19  on 1 df, p=0.274931820639
+    n= 11, unique id= 8, number of events= 6 
+== A robust = TRUE, no id 
+ERROR: one of cluster or id is needed 
+== B without id 
+  coef                                   0.199860692521301
+  var                                    0.0632310901442913
+  naive.var (NULL: none)                 NULL
+  n, nevent                              11 7
+  n.id (NULL: none)                      NULL
+  loglik                                 -8.88183630500415 -8.55904869041743
+  score, wald                            0.645684134345382 0.631719243238454
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   0.199860692521301 1.22123261947253 0.251457929173632 0.794807676886965 0.426725384675664
+  summary conf.int                       1.22123261947253 0.818844816339674 0.746031247977712 1.99912418535622
+  waldtest                               0.63 1 0.426725384675664
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = B)
+    
+                coef      exp(coef)       se(coef)       z       p
+    x 0.199860692521 1.221232619473 0.251457929174 0.79481 0.42673
+    
+    Likelihood ratio test=0.65  on 1 df, p=0.421699107052
+    n= 11, number of events= 7 
+== B with id 
+  coef                                   0.199860692521301
+  var                                    0.04066487482079
+  naive.var (NULL: none)                 0.0632310901442913
+  n, nevent                              11 7
+  n.id (NULL: none)                      8
+  loglik                                 -8.88183630500415 -8.55904869041743
+  score, wald                            0.645684134345382 0.982280078104964
+  robscore (NULL: none)                  0.668501985530958
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   0.199860692521301 1.22123261947253 0.251457929173632 0.201655336702974 0.991100437950142 0.32163653917855
+  summary conf.int                       1.22123261947253 0.818844816339674 0.822524915247792 1.81320843079195
+  waldtest                               0.98 1 0.32163653917855
+  robscore in summary (NULL: none)       0.668501985530958 1 0.413574371023781
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = B, id = id)
+    
+                coef      exp(coef)       se(coef)      robust se      z       p
+    x 0.199860692521 1.221232619473 0.251457929174 0.201655336703 0.9911 0.32164
+    
+    Likelihood ratio test=0.65  on 1 df, p=0.421699107052
+    n= 11, unique id= 8, number of events= 7 
+== B with cluster(id) 
+  coef                                   0.199860692521301
+  var                                    0.04066487482079
+  naive.var (NULL: none)                 0.0632310901442913
+  n, nevent                              11 7
+  n.id (NULL: none)                      NULL
+  loglik                                 -8.88183630500415 -8.55904869041743
+  score, wald                            0.645684134345382 0.982280078104964
+  robscore (NULL: none)                  0.668501985530958
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   0.199860692521301 1.22123261947253 0.251457929173632 0.201655336702974 0.991100437950142 0.32163653917855
+  summary conf.int                       1.22123261947253 0.818844816339674 0.822524915247792 1.81320843079195
+  waldtest                               0.98 1 0.32163653917855
+  robscore in summary (NULL: none)       0.668501985530958 1 0.413574371023781
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = B, cluster = id)
+    
+                coef      exp(coef)       se(coef)      robust se      z       p
+    x 0.199860692521 1.221232619473 0.251457929174 0.201655336703 0.9911 0.32164
+    
+    Likelihood ratio test=0.65  on 1 df, p=0.421699107052
+    n= 11, number of events= 7 
+== B with id, robust = FALSE 
+  coef                                   0.199860692521301
+  var                                    0.0632310901442913
+  naive.var (NULL: none)                 NULL
+  n, nevent                              11 7
+  n.id (NULL: none)                      8
+  loglik                                 -8.88183630500415 -8.55904869041743
+  score, wald                            0.645684134345382 0.631719243238454
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   0.199860692521301 1.22123261947253 0.251457929173632 0.794807676886965 0.426725384675664
+  summary conf.int                       1.22123261947253 0.818844816339674 0.746031247977712 1.99912418535622
+  waldtest                               0.63 1 0.426725384675664
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = B, robust = FALSE, 
+        id = id)
+    
+                coef      exp(coef)       se(coef)       z       p
+    x 0.199860692521 1.221232619473 0.251457929174 0.79481 0.42673
+    
+    Likelihood ratio test=0.65  on 1 df, p=0.421699107052
+    n= 11, unique id= 8, number of events= 7 
+== B with id and cluster(cl) 
+  coef                                   0.199860692521301
+  var                                    0.0205514056641357
+  naive.var (NULL: none)                 0.0632310901442913
+  n, nevent                              11 7
+  n.id (NULL: none)                      8
+  loglik                                 -8.88183630500415 -8.55904869041743
+  score, wald                            0.645684134345382 1.94362843437035
+  robscore (NULL: none)                  0.548623821881585
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   0.199860692521301 1.22123261947253 0.251457929173632 0.143357614601164 1.3941407512767 0.163275105375797
+  summary conf.int                       1.22123261947253 0.818844816339674 0.922087581637777 1.61742673967558
+  waldtest                               1.94 1 0.163275105375797
+  robscore in summary (NULL: none)       0.548623821881585 1 0.458880545551668
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = B, id = id, 
+        cluster = cl)
+    
+                coef      exp(coef)       se(coef)      robust se       z       p
+    x 0.199860692521 1.221232619473 0.251457929174 0.143357614601 1.39414 0.16328
+    
+    Likelihood ratio test=0.65  on 1 df, p=0.421699107052
+    n= 11, unique id= 8, number of events= 7 
+== C without id 
+  coef                                   1.37580652728076
+  var                                    0.783039766513205
+  naive.var (NULL: none)                 NULL
+  n, nevent                              8 5
+  n.id (NULL: none)                      NULL
+  loglik                                 -8.52516136106541 -6.98875691555759
+  score, wald                            2.8340154745936 2.41730200873063
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   1.37580652728076 3.95826788690251 0.884895342124257 1.55476750954303 0.120001449746168
+  summary conf.int                       3.95826788690251 0.252635755985312 0.698684167674897 22.4248457162322
+  waldtest                               2.42 1 0.120001449746168
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(time, ev) ~ x, data = C)
+    
+                coef      exp(coef)       se(coef)       z    p
+    x 1.375806527281 3.958267886903 0.884895342124 1.55477 0.12
+    
+    Likelihood ratio test=3.07  on 1 df, p=0.0796118048706
+    n= 8, number of events= 5 
+== C with id 
+  coef                                   1.37580652728076
+  var                                    0.783039766513205
+  naive.var (NULL: none)                 NULL
+  n, nevent                              8 5
+  n.id (NULL: none)                      8
+  loglik                                 -8.52516136106541 -6.98875691555759
+  score, wald                            2.8340154745936 2.41730200873063
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   1.37580652728076 3.95826788690251 0.884895342124257 1.55476750954303 0.120001449746168
+  summary conf.int                       3.95826788690251 0.252635755985312 0.698684167674897 22.4248457162322
+  waldtest                               2.42 1 0.120001449746168
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(time, ev) ~ x, data = C, id = id)
+    
+                coef      exp(coef)       se(coef)       z    p
+    x 1.375806527281 3.958267886903 0.884895342124 1.55477 0.12
+    
+    Likelihood ratio test=3.07  on 1 df, p=0.0796118048706
+    n= 8, unique id= 8, number of events= 5 
+== D with a shared id (no start) 
+  coef                                   1.37580652728076
+  var                                    0.466752940070207
+  naive.var (NULL: none)                 0.783039766513205
+  n, nevent                              8 5
+  n.id (NULL: none)                      4
+  loglik                                 -8.52516136106541 -6.98875691555759
+  score, wald                            2.8340154745936 4.05534371186525
+  robscore (NULL: none)                  1.18239844569928
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   1.37580652728076 3.95826788690251 0.884895342124257 0.68319319381139 2.01378839798655 0.0440317543377063
+  summary conf.int                       3.95826788690251 0.252635755985312 1.03745694444092 15.102202311564
+  waldtest                               4.06 1 0.0440317543377063
+  robscore in summary (NULL: none)       1.18239844569928 1 0.276868260070004
+  print:
+    Call:
+    coxph(formula = Surv(time, ev) ~ x, data = D, id = id)
+    
+                coef      exp(coef)       se(coef)      robust se       z        p
+    x 1.375806527281 3.958267886903 0.884895342124 0.683193193811 2.01379 0.044032
+    
+    Likelihood ratio test=3.07  on 1 df, p=0.0796118048706
+    n= 8, unique id= 4, number of events= 5 
+== D with cluster(id) (no start) 
+  coef                                   1.37580652728076
+  var                                    0.466752940070207
+  naive.var (NULL: none)                 0.783039766513205
+  n, nevent                              8 5
+  n.id (NULL: none)                      NULL
+  loglik                                 -8.52516136106541 -6.98875691555759
+  score, wald                            2.8340154745936 4.05534371186525
+  robscore (NULL: none)                  1.18239844569928
+  summary columns: coef exp(coef) se(coef) robust se z Pr(>|z|) 
+  summary coefficients                   1.37580652728076 3.95826788690251 0.884895342124257 0.68319319381139 2.01378839798655 0.0440317543377063
+  summary conf.int                       3.95826788690251 0.252635755985312 1.03745694444092 15.102202311564
+  waldtest                               4.06 1 0.0440317543377063
+  robscore in summary (NULL: none)       1.18239844569928 1 0.276868260070004
+  print:
+    Call:
+    coxph(formula = Surv(time, ev) ~ x, data = D, cluster = id)
+    
+                coef      exp(coef)       se(coef)      robust se       z        p
+    x 1.375806527281 3.958267886903 0.884895342124 0.683193193811 2.01379 0.044032
+    
+    Likelihood ratio test=3.07  on 1 df, p=0.0796118048706
+    n= 8, number of events= 5 
+== E missing id 
+  coef                                   0.235932366900196
+  var                                    0.08481041695764
+  naive.var (NULL: none)                 NULL
+  n, nevent                              10 5
+  n.id (NULL: none)                      8
+  loglik                                 -5.76832099579377 -5.43188619903652
+  score, wald                            0.684452293672669 0.65633543316891
+  robscore (NULL: none)                  NULL
+  summary columns: coef exp(coef) se(coef) z Pr(>|z|) 
+  summary coefficients                   0.235932366900196 1.26608867776922 0.29122228101167 0.810145316081572 0.417856662014475
+  summary conf.int                       1.26608867776922 0.789834091054309 0.715443380866878 2.24054143604365
+  waldtest                               0.66 1 0.417856662014475
+  robscore in summary (NULL: none)       NULL
+  print:
+    Call:
+    coxph(formula = Surv(start, stop, ev) ~ x, data = E, id = id)
+    
+                coef      exp(coef)       se(coef)       z       p
+    x 0.235932366900 1.266088677769 0.291222281012 0.81015 0.41786
+    
+    Likelihood ratio test=0.67  on 1 df, p=0.412052921617
+    n= 10, unique id= 8, number of events= 5 
+       (1 observation deleted due to missingness)
+E missing id, na.fail                    ERROR: missing values in object
+E missing id, na.action length           1
+F n, n.id                                10 7
+G character id coef, n.id                0.314159005566552 8

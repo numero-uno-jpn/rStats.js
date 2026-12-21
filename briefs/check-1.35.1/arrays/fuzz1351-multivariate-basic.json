@@ -1,0 +1,259 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-basic.R (1.35.1 P2d: dist, as.dist, hclust, cutree, mahalanobis, cov.wt, cov2cor, princomp with its predict and summary, varimax, promax, cancor of /multivariate). The axes act on the data matrix (varimax and promax: on the loadings). Vectors and matrices given (labels, members, wt, center, covmat, the centres and names of cancor, cutree's k and h given) are set by the maker. cancor's tol is rStats.js's own (R's cancor has none): not in the arrays (briefs/check-1.35.1/exempt.json).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003,
+  1351004
+ ],
+ "functions": {
+  "dist": {
+   "export": "dist",
+   "factors": [
+    "method",
+    "p",
+    "diag",
+    "upper",
+    "labels",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "labels"
+   ]
+  },
+  "as.dist": {
+   "export": "asDist",
+   "factors": [
+    "labels",
+    "diag",
+    "upper",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "labels"
+   ]
+  },
+  "hclust": {
+   "export": "hclust",
+   "factors": [
+    "method",
+    "members",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "members"
+   ]
+  },
+  "cutree": {
+   "export": "cutree",
+   "factors": [
+    "k",
+    "h",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "k",
+    "h"
+   ]
+  },
+  "mahalanobis": {
+   "export": "mahalanobis",
+   "factors": [
+    "inverted",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "cov.wt": {
+   "export": "covWt",
+   "factors": [
+    "wt",
+    "cor",
+    "center",
+    "method",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "wt",
+    "center"
+   ]
+  },
+  "cov2cor": {
+   "export": "cov2cor",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "princomp": {
+   "export": "princomp",
+   "factors": [
+    "cor",
+    "covmat",
+    "scores",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "covmat"
+   ]
+  },
+  "predict.princomp": {
+   "export": "princompPredict",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "summary.princomp": {
+   "export": "princompSummary",
+   "factors": [
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "varimax": {
+   "export": "varimax",
+   "factors": [
+    "normalize",
+    "eps",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "promax": {
+   "export": "promax",
+   "factors": [
+    "m",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  },
+  "cancor": {
+   "export": "cancor",
+   "factors": [
+    "xcenter",
+    "ycenter",
+    "xNames",
+    "yNames",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "xcenter",
+    "ycenter",
+    "xNames",
+    "yNames"
+   ]
+  }
+ }
+}

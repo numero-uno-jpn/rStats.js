@@ -1,0 +1,14 @@
+escalc OR zero cell default : -3.04452243772 
+escalc OR zero cell add 1/2 : -3.04452243772 
+escalc OR zero cell add 1 : -2.3978952728 
+forwardsolve(L, 1:2) default : 0.5 0.5 
+forwardsolve upper.tri FALSE : 0.5 0.5 
+forwardsolve(U) upper.tri TRUE : 0.166666666667 0.666666666667 
+kappa default : 3.1662231113 
+kappa norm 1 : 3.1662231113 
+kappa norm O : 3.1662231113 
+kappa exact default : 2.95976334699 
+kappa exact norm 2 : 2.95976334699 
+predict.survreg default : 6.19484640225 4.25297008613 
+predict.survreg lp : 1.82371772095 1.44761758265 
+predict.survreg response : 6.19484640225 4.25297008613 

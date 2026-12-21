@@ -1,0 +1,221 @@
+{
+ "name": "kalmanLike",
+ "spec": "functions/timeseries/kalman-like.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 2064,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2354,
+  "completion_tokens": 1889,
+  "total_tokens": 4243,
+  "cost": 0.00105453,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00105453,
+   "upstream_inference_prompt_cost": 0.00011003,
+   "upstream_inference_completions_cost": 0.0009445
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1059,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00105453,
+ "ms": 8350,
+ "written": {
+  "labels": 4,
+  "applies": 2,
+  "constraints": 2,
+  "choices": 0,
+  "details": 4,
+  "errors": 2
+ },
+ "rejected": [],
+ "testValues": {
+  "options.nit": -1,
+  "options.update": true
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "y",
+    "label": {
+     "en": "Observed series",
+     "ja": "観測系列"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "mod",
+    "label": {
+     "en": "State-space model",
+     "ja": "状態空間モデル"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.nit",
+    "label": {
+     "en": "Prediction timing",
+     "ja": "予測のタイミング"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": [
+      -1,
+      0
+     ]
+    },
+    "testValue": -1
+   },
+   {
+    "path": "options.update",
+    "label": {
+     "en": "Return advanced model",
+     "ja": "更新後のモデルを返す"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      true,
+      false
+     ]
+    },
+    "testValue": true
+   }
+  ],
+  "details": [
+   "The series is passed through naNumbers, so missing values are skipped by the filter and do not contribute to the likelihood.",
+   "With nit = 0 (default) the first observation is filtered from the model's own a and Pn, as in arima; with nit = -1 the filter predicts before every observation, as in StructTS.",
+   "The result contains Lik and s2; when update is true the model advanced to the end of the series is also returned.",
+   "Model shape consistency between T, Z, V, P, a and Pn is checked, and an inconsistent model throws."
+  ],
+  "errors": [
+   {
+    "when": "nit is neither -1 nor 0",
+    "message": "nit",
+    "kind": "RangeError",
+    "call": [
+     [
+      1.2,
+      0.8,
+      1.9,
+      2.2,
+      1.7,
+      2.6,
+      3.1,
+      2.8
+     ],
+     {
+      "T": [
+       [
+        1
+       ]
+      ],
+      "Z": [
+       1
+      ],
+      "h": 0.5,
+      "V": [
+       [
+        0.3
+       ]
+      ],
+      "a": [
+       1.2
+      ],
+      "P": [
+       [
+        2
+       ]
+      ],
+      "Pn": [
+       [
+        2
+       ]
+      ]
+     },
+     {
+      "nit": 1
+     }
+    ]
+   },
+   {
+    "when": "the model has inconsistent matrix or vector shapes (Z has two elements while T is 1x1)",
+    "message": "inconsistent",
+    "kind": "RangeError",
+    "call": [
+     [
+      1.2,
+      0.8,
+      1.9
+     ],
+     {
+      "T": [
+       [
+        1
+       ]
+      ],
+      "Z": [
+       1,
+       2
+      ],
+      "h": 0.5,
+      "V": [
+       [
+        0.3
+       ]
+      ],
+      "a": [
+       1.2
+      ],
+      "P": [
+       [
+        2
+       ]
+      ],
+      "Pn": [
+       [
+        2
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

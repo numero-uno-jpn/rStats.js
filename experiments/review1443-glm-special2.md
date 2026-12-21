@@ -1,0 +1,10 @@
+# Review 1.44.3 (GLM-5.3 Flash): special2
+
+special functions, 2 of 2. Model z-ai/glm-5.3-flash via OpenRouter; scripts run by scripts/glm-review.mjs (confined), R in the oracle image after the checker. Work files: /Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/glm/special2.
+
+| id | file:line | summary | severity | verdict |
+|---|---|---|---|---|
+
+## Confirmed by the model (to be checked before fixing)
+
+Confirmed by the model: 0 of 0

@@ -1,0 +1,2858 @@
+[
+{
+"function": "accuracy",
+"file": "functions/timeseries/accuracy.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is below 1 (rounding is not applied before this check), including NaN",
+"message": "'frequency' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2,3],\"fitted\":[1,2,3]},{\"frequency\":0.5}]}",
+"observedMessage": "accuracy: 'frequency' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "frequency is NaN",
+"message": "'frequency' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2,3],\"fitted\":[1,2,3]},{\"frequency\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the options object contains a name that is not a known option",
+"message": "unknown option 'bogus'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2,3],\"fitted\":[1,2,3]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for accuracy (known: frequency, test)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the test set object contains a name that is not a known field",
+"message": "unknown option 'bogus'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2,3],\"fitted\":[1,2,3]},{\"test\":{\"y\":[4],\"fitted\":[4],\"bogus\":1}}]}",
+"observedMessage": "unknown option 'test.fitted' for accuracy (known: y, forecast)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "acf",
+"file": "functions/timeseries/acf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that is not one of the known acf options",
+"message": "unknown option 'foo' for acf",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for acf (known: type, lagMax, demean, naAction, ci)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "type is not 'correlation', 'covariance' or 'partial'",
+"message": "'type' must be 'correlation', 'covariance' or 'partial'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"type\":\"median\"}]}",
+"observedMessage": "'type' must be 'correlation', 'covariance' or 'partial'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "acf2Ar",
+"file": "functions/timeseries/acf2-ar.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the sequence has fewer than two values",
+"message": "'acf' must be of length two or more",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "'acf' must be of length two or more",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a value of the sequence is missing or infinite",
+"message": "missing or infinite values in 'acf'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},0.2]]}",
+"observedMessage": "missing or infinite values in 'acf'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "acf[0] is not strictly positive",
+"message": "'acf' is not positive definite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0.5,0.2]]}",
+"observedMessage": "'acf' is not positive definite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite",
+"message": "'acf' is not positive definite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1]]}",
+"observedMessage": "'acf' is not positive definite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "adfTest",
+"file": "functions/timeseries/adf-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not an integer or is negative",
+"message": "adfTest: k must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"k\":-1}]}",
+"observedMessage": "adfTest: k must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the number of observations minus k is less than 4",
+"message": "adfTest: the series is too short for k lags",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"k\":2}]}",
+"observedMessage": "adfTest: the series is too short for k lags",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ar",
+"file": "functions/timeseries/ar.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the series is constant (zero variance) under yule-walker or burg",
+"message": "zero-variance series",
+"kind": "Error",
+"trigger": "{\"arguments\":[[1,1,1,1,1]]}",
+"observedMessage": "zero-variance series",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "orderMax is below 1 under yule-walker or burg",
+"message": "'order.max' must be >= 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,3,7],{\"method\":\"yule-walker\",\"orderMax\":0}]}",
+"observedMessage": "'order.max' must be >= 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the truncated orderMax is not smaller than the number of values",
+"message": "'order.max' must be < 'n.used'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5],{\"orderMax\":4}]}",
+"observedMessage": "'order.max' must be < 'n.used'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "arimaSim",
+"file": "functions/timeseries/arima-sim.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is not a positive integer",
+"message": "'n' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[0.7]},0]}",
+"observedMessage": "'n' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the AR part is not stationary",
+"message": "'ar' part of model is not stationary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[1.5]},3]}",
+"observedMessage": "'ar' part of model is not stationary",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the model has an unknown field",
+"message": "unknown model element 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[0.7],\"foo\":1},3]}",
+"observedMessage": "unknown model element 'foo' (ar, ma, order)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an AR coefficient is not finite",
+"message": "invalid polynomial coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[{\"$num\":\"NaN\"}]},3]}",
+"observedMessage": "invalid polynomial coefficient",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the burn-in length is shorter than p + q",
+"message": "burn-in 'n.start' must be as long as 'ar + ma'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ma\":[0.5]},3,{\"nStart\":0}]}",
+"observedMessage": "burn-in 'n.start' must be as long as 'ar + ma'",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "innov has fewer than n values",
+"message": "'innov' is too short: need 3 values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[0.7]},3,{\"innov\":[1,2]}]}",
+"observedMessage": "'innov' is too short: need 3 values",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "startInnov has fewer than nStart values",
+"message": "'start.innov' is too short",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"ar\":[0.7]},3,{\"nStart\":5,\"startInnov\":[1,2]}]}",
+"observedMessage": "'start.innov' is too short: need 5 points",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "arima",
+"file": "functions/timeseries/arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2.4,2.4,2.2,2.1,1.5,2.3],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "too few non-missing observations remain after differencing",
+"message": "too few non-missing observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"}],{\"order\":[0,1,0]}]}",
+"observedMessage": "too few non-missing observations",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a regressor column length differs from the series length",
+"message": "lengths of 'x' and 'xreg' do not match",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"xreg\":[[1,2,3]]}]}",
+"observedMessage": "lengths of 'x' and 'xreg' do not match",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the number of xregNames differs from the number of xreg columns",
+"message": "'xregNames' must have one name per column of 'xreg'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"xreg\":[[1,2,3,4]],\"xregNames\":[\"a\",\"b\"]}]}",
+"observedMessage": "'xregNames' must have one name per column of 'xreg' (2 names, 1 columns)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "fixed has a length different from the number of coefficients",
+"message": "wrong length for 'fixed'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2.4,2.4,2.2,2.1,1.5,2.3,2.3,2.5],{\"order\":[1,0,0],\"fixed\":[1]}]}",
+"observedMessage": "wrong length for 'fixed' (1 instead of 2)",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "method is not one of CSS-ML, ML or CSS",
+"message": "'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2.4,2.4,2.2,2.1,1.5,2.3,2.3,2.5],{\"method\":\"XYZ\"}]}",
+"observedMessage": "'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "arima0",
+"file": "functions/timeseries/arima0.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "frequency is NaN",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for arima0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for arima0 (known: order, seasonal, frequency, includeMean, delta)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "armaAcf",
+"file": "functions/timeseries/arma-acf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "both ar and ma are empty",
+"message": "empty model supplied",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[]]}",
+"observedMessage": "empty model supplied",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a coefficient is NaN or infinite",
+"message": "missing or infinite coefficients",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[1]]}",
+"observedMessage": "missing or infinite coefficients",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the AR part has a root inside or on the unit circle",
+"message": "'ar' part of model is not stationary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1],[]]}",
+"observedMessage": "'ar' part of model is not stationary",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.lagMax is negative",
+"message": "'lagMax' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5],[],{\"lagMax\":-1}]}",
+"observedMessage": "'lagMax' must be non-negative",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "armaToMa",
+"file": "functions/timeseries/arma-to-ma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lagMax is below 1",
+"message": "invalid value of lag.max",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,-0.25],[1],0]}",
+"observedMessage": "invalid value of lag.max",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "autoArima",
+"file": "functions/timeseries/auto-arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the series has fewer than two observations",
+"message": "Not enough data to proceed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "Not enough data to proceed",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "D is negative",
+"message": "'D' must not be negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"D\":-1}]}",
+"observedMessage": "'D' must not be negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "nmodels is negative",
+"message": "invalid 'nrow' value (< 0)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"nmodels\":-1}]}",
+"observedMessage": "invalid 'nrow' value (< 0)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "no observation of the series or the regressors is finite",
+"message": "0 (non-NA) cases",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},{\"$num\":\"NaN\"},{\"$num\":\"NaN\"},{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "bandwidthKernel",
+"file": "functions/timeseries/bandwidth-kernel.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the kernel object has a property name that is not a known bandwidth-kernel key",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"coef\":[0.5,0.25],\"m\":1,\"name\":\"x\",\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for bandwidthKernel (known: coef, m, name)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "bizdays",
+"file": "functions/timeseries/bizdays.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "An option name is not one of the known options for bizdays",
+"message": "unknown option 'foo' for bizdays",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"startYear\":2024,\"n\":3,\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for bizdays (known: startYear, startPeriod, n, frequency, finCenter)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "boxCoxLambda",
+"file": "functions/timeseries/box-cox-lambda.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative (or NaN, since it fails the positivity test)",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":0}]}",
+"observedMessage": "boxCoxLambda: 'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lower is greater than upper",
+"message": "'lower' must not exceed 'upper'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"lower\":2,\"upper\":1}]}",
+"observedMessage": "boxCoxLambda: 'lower' must not exceed 'upper'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "boxTest",
+"file": "functions/timeseries/box-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lag is negative",
+"message": "'lag.max' must be at least 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"lag\":-1}]}",
+"observedMessage": "'lag.max' must be at least 0",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lag is NaN, so the check that lag is at least 0 fails",
+"message": "'lag.max' must be at least 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"lag\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "ccf",
+"file": "functions/timeseries/ccf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is neither \"correlation\" nor \"covariance\"",
+"message": "'type' must be 'correlation' or 'covariance'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[2,1,4,3,5],{\"type\":\"foo\"}]}",
+"observedMessage": "'type' must be 'correlation' or 'covariance'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "xInput and yInput have different lengths",
+"message": "time series must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3]]}",
+"observedMessage": "time series must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "ci is not strictly between 0 and 1",
+"message": "'ci' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[2,1,4,3,5],{\"ci\":1}]}",
+"observedMessage": "'ci' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "naAction is neither \"fail\" nor \"pass\"",
+"message": "'naAction' must be 'fail' or 'pass'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[2,1,4,3,5],{\"naAction\":\"omit\"}]}",
+"observedMessage": "'naAction' must be 'fail' or 'pass'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "naAction is \"fail\" and xInput contains a missing value",
+"message": "missing values in object",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3,4,5],[1,2,3,4,5]]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "checkresiduals",
+"file": "functions/timeseries/checkresiduals.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "checkresiduals: 'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8,7,9],{\"frequency\":0}]}",
+"observedMessage": "checkresiduals: 'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "df is negative",
+"message": "checkresiduals: 'df' must be at least 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8,7,9],{\"df\":-1}]}",
+"observedMessage": "checkresiduals: 'df' must be at least 0",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the residual series has no observations",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "convolve",
+"file": "functions/timeseries/convolve.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is \"circular\" and x and y have different lengths",
+"message": "length mismatch in convolution",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "length mismatch in convolution",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "y is empty and type is \"open\"",
+"message": "'y' must not be empty",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[],{\"type\":\"open\"}]}",
+"observedMessage": "'y' must not be empty",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is \"filter\" and y is longer than x",
+"message": "'y' must not be longer than 'x' for type \"filter\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2,3],{\"type\":\"filter\"}]}",
+"observedMessage": "'y' must not be longer than 'x' for type \"filter\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "y is empty and type is \"filter\"",
+"message": "'y' must not be empty",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[],{\"type\":\"filter\"}]}",
+"observedMessage": "'y' must not be empty",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "type is not one of \"circular\", \"open\", \"filter\"",
+"message": "'type' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"type\":\"same\"}]}",
+"observedMessage": "'type' should be one of \"circular\", \"open\", \"filter\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cpgram",
+"file": "functions/timeseries/cpgram.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than 4 values remain after missing values are dropped",
+"message": "cpgram needs at least 4 values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2]]}",
+"observedMessage": "cpgram needs at least 4 values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.frequency is zero, negative or NaN",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains a missing value leaving fewer than 4 values",
+"message": "cpgram needs at least 4 values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3,2]]}",
+"observedMessage": "cpgram needs at least 4 values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "croston",
+"file": "functions/timeseries/croston.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not one of \"croston\", \"sba\", \"sbj\"",
+"message": "'arg' should be one of \"croston\", \"sba\", \"sbj\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,2,0,3],{\"type\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of \"croston\", \"sba\", \"sbj\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "alpha is outside the closed interval [0, 1]",
+"message": "alpha must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,2,0,3],{\"alpha\":1.5}]}",
+"observedMessage": "alpha must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "y has fewer than two non-zero values",
+"message": "croston: at least two non-zero values are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0,5,0]]}",
+"observedMessage": "croston: at least two non-zero values are needed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "decompose",
+"file": "functions/timeseries/decompose.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is not greater than 1",
+"message": "time series has no or less than 2 periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"frequency\":1}]}",
+"observedMessage": "time series has no or less than 2 periods",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has fewer than two complete periods (length less than 2 * frequency)",
+"message": "time series has no or less than 2 periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":4}]}",
+"observedMessage": "time series has no or less than 2 periods",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dfKernel",
+"file": "functions/timeseries/df-kernel.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the kernel argument carries a property that is not a known kernel option field",
+"message": "unknown option 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"coef\":[1],\"m\":0,\"name\":\"x\",\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for dfKernel (known: coef, m, name)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "diffinv",
+"file": "functions/timeseries/diffinv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lag is below 1",
+"message": "bad value for 'lag' or 'differences'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"lag\":0}]}",
+"observedMessage": "bad value for 'lag' or 'differences'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "differences is below 1",
+"message": "bad value for 'lag' or 'differences'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"differences\":0}]}",
+"observedMessage": "bad value for 'lag' or 'differences'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "xi has a length different from lag * differences",
+"message": "'xi' does not have the right length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"lag\":1,\"differences\":2,\"xi\":[1]}]}",
+"observedMessage": "'xi' does not have the right length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dmTest",
+"file": "functions/timeseries/dm-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "h is less than 1",
+"message": "h must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"h\":0}]}",
+"observedMessage": "h must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "h is larger than the number of forecast errors",
+"message": "h cannot be longer than the number of forecast errors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"h\":4}]}",
+"observedMessage": "h cannot be longer than the number of forecast errors",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "e1 and e2 have different lengths",
+"message": "e1 and e2 must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "dmTest: e1 and e2 must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the allowed values",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"alternative\":\"up\"}]}",
+"observedMessage": "'arg' should be one of \"two.sided\", \"less\", \"greater\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the loss differential has a missing value between its first and last valid times",
+"message": "time series contains internal NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,null,3,4,5],[2,2,3,4,6]]}",
+"observedMessage": "time series contains internal NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "all times contain a missing value",
+"message": "all times contain an NA",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[null,null,null],[null,null,null]]}",
+"observedMessage": "all times contain an NA",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the variance of the DM statistic is zero at horizon 1",
+"message": "Variance of DM statistic is zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[1,2,3,4,5]]}",
+"observedMessage": "Variance of DM statistic is zero",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "easter",
+"file": "functions/timeseries/easter.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known easter options",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"startYear\":2020,\"n\":3,\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for easter (known: startYear, startPeriod, n, frequency, easterMon)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ets",
+"file": "functions/timeseries/ets.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "model string does not match the three-letter pattern of A, M, N and Z",
+"message": "ets: invalid model",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"model\":\"XAN\"}]}",
+"observedMessage": "ets: invalid model 'XAN'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ic is not aic, aicc or bic",
+"message": "'arg' should be one of \"aicc\", \"aic\", \"bic\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"ic\":\"hqc\"}]}",
+"observedMessage": "'arg' should be one of \"aicc\", \"aic\", \"bic\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "frequency is not positive",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "nmse is outside the range 1 to 30",
+"message": "nmse out of range",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"nmse\":0}]}",
+"observedMessage": "nmse out of range",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "damped is true for a model without trend (N trend letter)",
+"message": "Forbidden",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"model\":\"ANN\",\"damped\":true}]}",
+"observedMessage": "Forbidden model combination",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a seasonal component is requested with frequency 1 or less",
+"message": "Nonseasonal data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"model\":\"AAA\"}]}",
+"observedMessage": "Nonseasonal data",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a multiplicative trend or season is requested for data that are not all positive",
+"message": "a multiplicative component needs positive data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2,3,4,5,6,7],{\"model\":\"MAN\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "a seasonal model is requested on fewer than two full seasonal periods of values",
+"message": "needs at least",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7],{\"model\":\"AAA\",\"frequency\":4}]}",
+"observedMessage": "ets: AAA on 7 values needs at least 8 (two seasonal periods)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "fft",
+"file": "functions/timeseries/fft.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an unknown option name is passed in the options object",
+"message": "unknown option 'foo' for fft",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for fft (known: inverse)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "forecastArima",
+"file": "functions/timeseries/forecast-arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option key is not one of the known forecastArima options",
+"message": "unknown option 'foo' for forecastArima",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for forecastArima (known: order, seasonal, frequency, xreg, xregNames, includeMean, includeDrift, includeConstant, lambda, biasadj, method)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "forecastEts",
+"file": "functions/timeseries/forecast-ets.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the forecast horizon h is 0 (below 1)",
+"message": "Forecast horizon out of bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ets\",\"args\":[[1,2,3,4,5,6,7,8,9,10]]},{\"h\":0}]}",
+"observedMessage": "Forecast horizon out of bounds",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a name that is not a known forecastEts option",
+"message": "unknown option 'foo' for forecastEts",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ets\",\"args\":[[1,2,3,4,5,6,7,8,9,10]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for forecastEts (known: h, level, npaths, seed, biasadj)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "forecastFromArima",
+"file": "functions/timeseries/forecast-from-arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the horizon h is less than 1",
+"message": "'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"forecastArima\",\"args\":[[1,3,2,4,3,5,4,6,5,7,6,8]]},{\"h\":0}]}",
+"observedMessage": "forecastFromArima: 'h' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the horizon h is NaN",
+"message": "'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"forecastArima\",\"args\":[[1,3,2,4,3,5,4,6,5,7,6,8]]},{\"h\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the options object contains a name that is not a known option",
+"message": "unknown option 'hh' for forecastFromArima",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"forecastArima\",\"args\":[[1,3,2,4,3,5,4,6,5,7,6,8]]},{\"hh\":3}]}",
+"observedMessage": "unknown option 'hh' for forecastFromArima (known: h, level, xreg, biasadj)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "forecastStlm",
+"file": "functions/timeseries/forecast-stlm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the accepted forecastStlm options",
+"message": "unknown option 'foo' for forecastStlm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"stlm\",\"args\":[[1,2,3,4,2,3,4,5,3,4,5,6],{\"period\":4}]},{\"foo\":1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "forecast",
+"file": "functions/timeseries/forecast.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "h is below 1 for a forecast from an arima fit",
+"message": "forecastFromArima: 'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"arima\",\"args\":[[1,3,2,5,4,6,5,7,6,8,7,9],{\"order\":[1,0,0]}]},{\"h\":0}]}",
+"observedMessage": "forecastFromArima: 'h' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "h is below 1 for a raw series forecast with ets",
+"message": "Forecast horizon out of bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10,11,12],{\"h\":0}]}",
+"observedMessage": "Forecast horizon out of bounds",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the object is neither a supported model nor a numeric series",
+"message": "forecast: unsupported object",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"foo\":1}]}",
+"observedMessage": "forecast: unsupported object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "fourier",
+"file": "functions/timeseries/fourier.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":-1,\"K\":1,\"n\":4}]}",
+"observedMessage": "fourier: 'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "K is below 1",
+"message": "'K' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":12,\"K\":0,\"n\":24}]}",
+"observedMessage": "fourier: 'K' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "n is below 1",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":12,\"K\":1,\"n\":0}]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "h is given and below 1",
+"message": "'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":12,\"K\":1,\"n\":24,\"h\":0}]}",
+"observedMessage": "fourier: 'h' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "K is greater than frequency / 2",
+"message": "K must be not be greater than period/2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":12,\"K\":7,\"n\":24}]}",
+"observedMessage": "K must be not be greater than period/2",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an option name is not recognised",
+"message": "unknown option 'bogus' for fourier",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":12,\"K\":2,\"n\":24,\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for fourier (known: frequency, K, n, h)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "holtWinters",
+"file": "functions/timeseries/holt-winters.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency",
+"message": "time series has no or less than 2 periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8]]}",
+"observedMessage": "time series has no or less than 2 periods",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "gamma is false and the series has too few observations for the chosen model",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"gamma\":false}]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alpha is 0",
+"message": "cannot fit models without level ('alpha' must not be 0 or FALSE)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":4,\"alpha\":0}]}",
+"observedMessage": "cannot fit models without level ('alpha' must not be 0 or FALSE)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "alpha, beta or gamma is outside the unit interval",
+"message": "'alpha', 'beta' and 'gamma' must be within the unit interval",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":4,\"alpha\":1.5}]}",
+"observedMessage": "'alpha', 'beta' and 'gamma' must be within the unit interval",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "holt",
+"file": "functions/timeseries/holt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two observations are supplied",
+"message": "I need at least two observations to estimate trend.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "I need at least two observations to estimate trend.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series is empty",
+"message": "I need at least two observations to estimate trend.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "I need at least two observations to estimate trend.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "hw",
+"file": "functions/timeseries/hw.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y has fewer than frequency + 3 observations",
+"message": "hw: at least 7 observations are needed to estimate seasonality",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":4,\"h\":2}]}",
+"observedMessage": "hw: at least 7 observations are needed to estimate seasonality (got 6)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known hw option",
+"message": "unknown option 'foo' for hw",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":4,\"h\":2,\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for hw (known: frequency, h, level, seasonal, damped, initial)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "invBoxCox",
+"file": "functions/timeseries/inv-box-cox.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "biasadj is true and fvar is not provided",
+"message": "fvar must be provided when biasadj=TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],0.5,{\"biasadj\":true}]}",
+"observedMessage": "fvar must be provided when biasadj=TRUE",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kalmanForecast",
+"file": "functions/timeseries/kalman-forecast.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nAhead is negative",
+"message": "'nAhead' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1,{\"$call\":\"makeArima\",\"args\":[[0.6],[0.3],[]]}]}",
+"observedMessage": "'nAhead' must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "nAhead is NaN",
+"message": "'nAhead' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"},{\"$call\":\"makeArima\",\"args\":[[0.6],[0.3],[]]}]}",
+"observedMessage": "'nAhead' must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the state vector a is empty",
+"message": "the model needs a state 'a' of length 1 or more",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"T\":[],\"Z\":[],\"h\":0.5,\"V\":[],\"a\":[],\"P\":[],\"Pn\":[]}]}",
+"observedMessage": "the model needs a state 'a' of length 1 or more",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "Z does not have the same length as the state a",
+"message": "'Z' must have length 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"T\":[[1]],\"Z\":[1,2],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]}]}",
+"observedMessage": "'Z' must have length 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "h is NaN",
+"message": "'h' must be a number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[3,{\"T\":[[1]],\"Z\":[1],\"h\":{\"$num\":\"NaN\"},\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "kalmanLike",
+"file": "functions/timeseries/kalman-like.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)",
+"message": "inconsistent",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8,1.9],{\"T\":[[1]],\"Z\":[1,0],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "options.nit is neither -1 nor 0",
+"message": "nit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8,1.9],{\"T\":[[1]],\"Z\":[1],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]},{\"nit\":1}]}",
+"observedMessage": "'nit' must be -1 or 0",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kalmanRun",
+"file": "functions/timeseries/kalman-run.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nit is neither -1 nor 0",
+"message": "nit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8,1.9],{\"T\":[[1]],\"Z\":[1],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]},{\"nit\":2}]}",
+"observedMessage": "'nit' must be -1 or 0",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)",
+"message": "shape",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8,1.9],{\"T\":[[1,0],[0,1]],\"Z\":[1],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "kalmanSmooth",
+"file": "functions/timeseries/kalman-smooth.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.nit is given a value other than -1 or 0",
+"message": "nit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8,1.9,2.2],{\"T\":[[1]],\"Z\":[1],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]},{\"nit\":1}]}",
+"observedMessage": "'nit' must be -1 or 0",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the model matrices and vectors have inconsistent shapes",
+"message": "inconsistent",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,0.8],{\"T\":[[1]],\"Z\":[1,2],\"h\":0.5,\"V\":[[0.3]],\"a\":[1.2],\"P\":[[2]],\"Pn\":[[2]]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "kernapply",
+"file": "functions/timeseries/kernapply.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the series is shorter than the kernel window 2m + 1",
+"message": "'x' is shorter than kernel 'k'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"$call\":\"kernel\",\"args\":[\"daniell\",{\"m\":1}]}]}",
+"observedMessage": "'x' is shorter than kernel 'k'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series is shorter than the kernel window 2m + 1 when circular is true",
+"message": "'x' is shorter than kernel 'k'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"$call\":\"kernel\",\"args\":[\"daniell\",{\"m\":1}]},{\"circular\":true}]}",
+"observedMessage": "'x' is shorter than kernel 'k'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kernelValue",
+"file": "functions/timeseries/kernel-value.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the kernel argument carries a key that is not a known kernel field, as checked by checkOptions",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"coef\":[0.5,0.25],\"m\":1,\"name\":\"unknown\",\"bogus\":1},0]}",
+"observedMessage": "unknown option 'bogus' for kernelValue (known: coef, m, name)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kernel",
+"file": "functions/timeseries/kernel.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a coefficient is NaN",
+"message": "missing value in the coefficients",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,{\"$num\":\"NaN\"},0.5]]}",
+"observedMessage": "missing value in the coefficients",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the name is not one of the known kernels",
+"message": "unknown named kernel",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"foo\",{\"r\":1}]}",
+"observedMessage": "unknown named kernel",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "m is not an integer",
+"message": "'m' must be numeric with non-negative integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"daniell\",{\"m\":1.5}]}",
+"observedMessage": "'m' must be numeric with non-negative integers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "m is a vector for the Dirichlet kernel",
+"message": "'m' must be a single number for the Dirichlet and Fejer kernels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"dirichlet\",{\"m\":[1,2],\"r\":1}]}",
+"observedMessage": "'m' must be a single number for the Dirichlet and Fejer kernels",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "r is omitted for the Dirichlet kernel",
+"message": "argument \"r\" is missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"dirichlet\"]}",
+"observedMessage": "argument \"r\" is missing, with no default",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "r is less than 1 for the Fejer kernel",
+"message": "'r' is less than 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"fejer\",{\"r\":0}]}",
+"observedMessage": "'r' is less than 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kpssStatistic",
+"file": "functions/timeseries/kpss-statistic.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lag is NaN",
+"message": "argument 'lag' is NaN",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],\"level\",{\"$num\":\"NaN\"}]}",
+"observedMessage": "argument 'lag' is NaN (R's NA)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lag is negative",
+"message": "'lag' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],\"level\",-1]}",
+"observedMessage": "'lag' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "lag is not an integer",
+"message": "'lag' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],\"level\",1.5]}",
+"observedMessage": "'lag' must be a non-negative integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ma",
+"file": "functions/timeseries/ma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "order is NaN",
+"message": "argument 'order' is NaN (R's NA)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"$num\":\"NaN\"}]}",
+"observedMessage": "argument 'order' is NaN (R's NA)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "order is not an integer",
+"message": "order must be an integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],2.5]}",
+"observedMessage": "order must be an integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "order is less than 1",
+"message": "'order' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],0]}",
+"observedMessage": "'order' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "order is longer than the time series",
+"message": "'filter' is longer than time series",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],5]}",
+"observedMessage": "'filter' is longer than time series",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "makeArima",
+"file": "functions/timeseries/make-arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ssInit is neither Gardner1980 nor Rossignol2011",
+"message": "unknown 'ssInit'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.6],[0.3],[],{\"ssInit\":\"foo\"}]}",
+"observedMessage": "unknown 'ssInit' \"foo\" (\"Gardner1980\", \"Rossignol2011\")",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the AR polynomial has a root inside or on the unit circle",
+"message": "non-stationary AR part",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.5],[],[]]}",
+"observedMessage": "non-stationary AR part",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an AR coefficient is missing (NaN)",
+"message": "missing or infinite coefficients",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[],[]]}",
+"observedMessage": "missing or infinite coefficients",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a moving-average coefficient is infinite",
+"message": "missing or infinite coefficients",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.6],[{\"$num\":\"Infinity\"}],[]]}",
+"observedMessage": "missing or infinite coefficients",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "meanf",
+"file": "functions/timeseries/meanf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the series is empty after missing values are removed",
+"message": "meanf: the series is empty",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "meanf: the series is empty",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mstl",
+"file": "functions/timeseries/mstl.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "seasonal series has at most two periods",
+"message": "series is not periodic or has less than two periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":4}]}",
+"observedMessage": "series is not periodic or has less than two periods",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains missing values and fewer than two observed values remain",
+"message": "need at least two non-NA values to interpolate",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},1,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "need at least two non-NA values to interpolate",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mvfft",
+"file": "functions/timeseries/mvfft.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the columns differ in length",
+"message": "the columns must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[1,2]]]}",
+"observedMessage": "the columns must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "naInterp",
+"file": "functions/timeseries/na-interp.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than two non-missing values are present",
+"message": "need at least two non-NA values to interpolate",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"observedMessage": "need at least two non-NA values to interpolate",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "naive",
+"file": "functions/timeseries/naive.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name that naive does not recognise is supplied",
+"message": "unknown option 'foo' for naive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for naive (known: h, level)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ndiffs",
+"file": "functions/timeseries/ndiffs.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "test is not one of \"kpss\", \"adf\", \"pp\"",
+"message": "'arg' should be one of \"kpss\", \"adf\", \"pp\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,8,7,9,10],{\"test\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of \"kpss\", \"adf\", \"pp\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known ndiffs option",
+"message": "unknown option 'foo' for ndiffs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,8,7,9,10],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for ndiffs (known: alpha, test, type, maxD)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nextn",
+"file": "functions/timeseries/nextn.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is negative or not an integer (including NaN, Infinity, or null)",
+"message": "'n' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1]}",
+"observedMessage": "'n' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "n is a non-integer number",
+"message": "'n' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[7.5]}",
+"observedMessage": "'n' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "factors is an empty array",
+"message": "no factors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[7,[]]}",
+"observedMessage": "no factors",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a factor is not an integer or is less than 2",
+"message": "invalid factors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[7,[1]]}",
+"observedMessage": "invalid factors",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nsdiffs",
+"file": "functions/timeseries/nsdiffs.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative (or NaN)",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8],{\"frequency\":0}]}",
+"observedMessage": "nsdiffs: 'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "frequency is exactly 1",
+"message": "Non seasonal data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8],{\"frequency\":1}]}",
+"observedMessage": "Non seasonal data",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ocsbTest",
+"file": "functions/timeseries/ocsb-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is not greater than 1, so the data are not seasonal",
+"message": "Data must be seasonal to use `ocsb.test`",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"frequency\":1}]}",
+"observedMessage": "Data must be seasonal to use `ocsb.test`. Check your ts frequency.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pacf",
+"file": "functions/timeseries/pacf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by pacf",
+"message": "unknown option 'foo' for pacf",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for pacf (known: lagMax, naAction)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "poTest",
+"file": "functions/timeseries/po-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has fewer than 2 or more than 6 columns",
+"message": "poTest: x must have 2 to 6 columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4]]]}",
+"observedMessage": "poTest: x must have 2 to 6 columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly",
+"message": "poTest: the columns are collinear",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,4],[3,6],[4,8]]]}",
+"observedMessage": "poTest: the columns are collinear (the cointegrating regression fits exactly)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an unknown option name is given",
+"message": "unknown option 'foo' for poTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[3,5],[4,4]],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for poTest (known: demean, lshort)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ppTest",
+"file": "functions/timeseries/pp-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the computed statistic is not finite, because the series has too few values for the regression",
+"message": "the series is too short",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3]]}",
+"observedMessage": "ppTest: the series is too short (3 values)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "predictAr",
+"file": "functions/timeseries/predict-ar.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nAhead is NaN",
+"message": "'n.ahead' is NA",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ar\",\"args\":[[1,3,2,5,4,6,5,7,6,8]]},{\"$num\":\"NaN\"}]}",
+"observedMessage": "'n.ahead' is NA",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "nAhead is null (NA), which is not documented as nullable",
+"message": "'n.ahead' is NA",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ar\",\"args\":[[1,3,2,5,4,6,5,7,6,8]]},null]}",
+"observedMessage": "'n.ahead' is NA",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "predictArima",
+"file": "functions/timeseries/predict-arima.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nAhead is NaN",
+"message": "'n.ahead' is NA",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"arima\",\"args\":[[1.2,0.8,1.9,1.1,2.3,1.7,2.8,2.1,3,2.4,3.5,2.9],{\"order\":[1,0,0]}]},{\"$num\":\"NaN\"}]}",
+"observedMessage": "'n.ahead' is NA",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the fitted model has regressors but newxreg has a different number of columns",
+"message": "'xreg' and 'newxreg' have different numbers of columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"arima\",\"args\":[[1.2,0.8,1.9,1.1,2.3,1.7,2.8,2.1,3,2.4,3.5,2.9],{\"order\":[1,0,0],\"xreg\":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12]]}]},2,{\"newxreg\":[[1,2],[3,4]]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "predictHoltWinters",
+"file": "functions/timeseries/predict-holt-winters.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nAhead is less than 1",
+"message": "'n.ahead' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"holtWinters\",\"args\":[[1,3,2,4,3,5,4,6,5,7]]},{\"nAhead\":0}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "nAhead is NaN, which fails the check that it is at least 1",
+"message": "'n.ahead' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"holtWinters\",\"args\":[[1,3,2,4,3,5,4,6,5,7]]},{\"nAhead\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options contains a name that is not a known option of predictHoltWinters",
+"message": "unknown option 'foo' for predictHoltWinters",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"holtWinters\",\"args\":[[1,3,2,4,3,5,4,6,5,7]]},{\"foo\":1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "runsTest",
+"file": "functions/timeseries/runs-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x contains a missing value (null, undefined or NaN)",
+"message": "NAs in x",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[true,null,false,true]]}",
+"observedMessage": "NAs in x",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a NaN number",
+"message": "NAs in x",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},2,1]]}",
+"observedMessage": "NAs in x",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x takes three or more distinct values, or only one value",
+"message": "runsTest: x must take exactly two values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"c\",\"a\"]]}",
+"observedMessage": "runsTest: x must take exactly two values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options contains a key that is not a known option of runsTest",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[true,false,true,false],{\"alternatif\":\"less\"}]}",
+"observedMessage": "unknown option 'alternatif' for runsTest (known: alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rwf",
+"file": "functions/timeseries/rwf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lag is below 1",
+"message": "'lag' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"lag\":0}]}",
+"observedMessage": "'lag' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series has fewer than lag + 1 values",
+"message": "rwf: at least 2 values are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "rwf: at least 2 values are needed (got 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "drift is true but the series has no non-missing steps",
+"message": "0 (non-NA) cases",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[3,{\"$num\":\"NaN\"}],{\"drift\":true}]}",
+"observedMessage": "0 (non-NA) cases",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "seasonaldummy",
+"file": "functions/timeseries/seasonaldummy.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is 1 or less, or NaN",
+"message": "Non-seasonal time series",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":1,\"n\":4}]}",
+"observedMessage": "Non-seasonal time series",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "n is less than 1",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":4,\"n\":0}]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "h is given and is less than 1",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"frequency\":4,\"n\":8,\"h\":0}]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "snaive",
+"file": "functions/timeseries/snaive.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.frequency is undefined (omitted from the options object)",
+"message": "snaive: 'frequency' is required",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{}]}",
+"observedMessage": "snaive: 'frequency' is required",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "specAr",
+"file": "functions/timeseries/spec-ar.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nFreq is below 1",
+"message": "'nFreq' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,7,6,8],{\"nFreq\":0}]}",
+"observedMessage": "'nFreq' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "order is negative",
+"message": "'order.max' must be >= 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,7,6,8],{\"order\":-1}]}",
+"observedMessage": "'order.max' must be >= 0",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "order is not below the length of x",
+"message": "'order.max' must be < 'n.obs'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,7,6,8],{\"order\":10}]}",
+"observedMessage": "'order.max' must be < 'n.obs'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "frequency is 0 or below",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,7,6,8],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "specPgram",
+"file": "functions/timeseries/spec-pgram.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the series has fewer than 2 values",
+"message": "spec.pgram needs at least 2 observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "spec.pgram needs at least 2 observations",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the columns of a matrix of series have unequal lengths",
+"message": "the series must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[1,2]]]}",
+"observedMessage": "the series must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the series is empty",
+"message": "'ts' object must have one or more observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'ts' object must have one or more observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "taper is outside 0 to 0.5",
+"message": "'p' must be between 0 and 0.5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"taper\":0.6}]}",
+"observedMessage": "'p' must be between 0 and 0.5",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "frequency is not positive",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the series contains missing values and naAction is \"fail\"",
+"message": "missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3,4]]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "specTaper",
+"file": "functions/timeseries/spec-taper.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "p is greater than 0.5",
+"message": "'p' must be between 0 and 0.5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1,1,1,1,1,1,1,1],0.6]}",
+"observedMessage": "'p' must be between 0 and 0.5",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "p is negative",
+"message": "'p' must be between 0 and 0.5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1,1,1,1,1,1,1,1],-0.1]}",
+"observedMessage": "'p' must be between 0 and 0.5",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "p is NaN",
+"message": "'p' must be between 0 and 0.5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1,1,1,1,1,1,1,1],{\"$num\":\"NaN\"}]}",
+"observedMessage": "'p' must be between 0 and 0.5",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "spectrum",
+"file": "functions/timeseries/spectrum.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.kernel contains an unknown field",
+"message": "unknown option 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8],{\"kernel\":{\"foo\":1}}]}",
+"observedMessage": "unknown option 'kernel.foo' for spectrum (known: coef, m, name)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains an unknown field",
+"message": "unknown option 'foo' for spectrum",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,3,2,5,4,6,5,8],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for spectrum (known: method, nFreq, order, arMethod, spans, kernel, taper, pad, fast, demean, detrend, frequency, naAction)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "stl",
+"file": "functions/timeseries/stl.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the frequency is below 2 or the series length is not greater than 2 * frequency",
+"message": "stl: series is not periodic or has less than two periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"frequency\":1,\"sWindow\":7}]}",
+"observedMessage": "stl: series is not periodic or has less than two periods",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "sWindow is not given",
+"message": "argument \"s.window\" is missing, with no default",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],{\"frequency\":4}]}",
+"observedMessage": "argument \"s.window\" is missing, with no default",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "stlf",
+"file": "functions/timeseries/stlf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the frequency is not greater than 1",
+"message": "y is not a seasonal ts object",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"frequency\":1}]}",
+"observedMessage": "y is not a seasonal ts object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series has two periods or fewer (length not greater than twice the frequency)",
+"message": "series is not periodic or has less than two periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":3}]}",
+"observedMessage": "series is not periodic or has less than two periods",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "stlm",
+"file": "functions/timeseries/stlm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is not greater than 1",
+"message": "y is not a seasonal ts object",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"frequency\":1}]}",
+"observedMessage": "y is not a seasonal ts object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series has two periods or fewer (length not greater than 2 * frequency)",
+"message": "series is not periodic or has less than two periods",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],{\"frequency\":3}]}",
+"observedMessage": "series is not periodic or has less than two periods",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an option name is not one of the known stlm options",
+"message": "unknown option 'foo' for stlm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"frequency\":2,\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for stlm (known: frequency, method, etsModel, sWindow, robust, lambda, biasadj)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "structTS",
+"file": "functions/timeseries/struct-ts.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is not positive",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,2,4,3],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "type is not one of the allowed names",
+"message": "'type' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,2,4,3],{\"type\":\"seasonal\"}]}",
+"observedMessage": "'type' should be one of \"level\", \"trend\", \"BSM\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is BSM and frequency is not an integer of at least 2",
+"message": "frequency must be a positive integer >= 2 for BSM",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,2,4,3],{\"type\":\"BSM\",\"frequency\":2.5}]}",
+"observedMessage": "frequency must be a positive integer >= 2 for BSM",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the first value of the series is missing",
+"message": "the first value of the time series must not be missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},1,2,3]]}",
+"observedMessage": "the first value of the time series must not be missing",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the series contains an infinite value",
+"message": "infinite values in the series",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3,2]]}",
+"observedMessage": "infinite values in the series",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "fewer than 2 observed values are given",
+"message": "StructTS needs at least 2 observed values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "StructTS needs at least 2 observed values",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the series is constant",
+"message": "the series is constant",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2,2,2,2]]}",
+"observedMessage": "the series is constant: the variances cannot be estimated",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "fixed does not have one entry per variance of the chosen type",
+"message": "'fixed' must have",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,2,4,3],{\"type\":\"level\",\"fixed\":[0.5]}]}",
+"observedMessage": "'fixed' must have 2 values (level, epsilon)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "supsmu",
+"file": "functions/timeseries/supsmu.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "span is a string other than \"cv\", or a number outside [0, 1]",
+"message": "'span' must be between 0 and 1.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,3,2,5],{\"span\":\"auto\"}]}",
+"observedMessage": "'span' must be between 0 and 1.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "span is a number greater than 1",
+"message": "'span' must be between 0 and 1.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,3,2,5],{\"span\":2}]}",
+"observedMessage": "'span' must be between 0 and 1.",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the weights vector length differs from the number of observations",
+"message": "number of weights must match number of observations.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,3,2,5],{\"wt\":[1,1]}]}",
+"observedMessage": "number of weights must match number of observations.",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "periodic is true and some finite x lies outside [0, 1]",
+"message": "'x' must be between 0 and 1 for periodic smooth",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0.5,1.5,0.8],[1,3,2,5],{\"periodic\":true}]}",
+"observedMessage": "'x' must be between 0 and 1 for periodic smooth",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "every observation has a missing or infinite value, so none is left",
+"message": "no finite observations",
+"kind": "Error",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},{\"$num\":\"Infinity\"}],[1,2],{}]}",
+"observedMessage": "no finite observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "terasvirtaTest",
+"file": "functions/timeseries/terasvirta-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the lag is below 1",
+"message": "minimum lag is 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10],{\"lag\":0}]}",
+"observedMessage": "minimum lag is 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the series is too short for the requested lag, so no regression rows remain",
+"message": "Teraesvirta Neural Network Test: the series is too short",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"lag\":5}]}",
+"observedMessage": "Teraesvirta Neural Network Test: the series is too short (3 values for lag 5)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "thetaf",
+"file": "functions/timeseries/thetaf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than two observations are given",
+"message": "thetaf: at least two values are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "thetaf: at least two values are needed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tsCV",
+"file": "functions/timeseries/ts-cv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.h is below 1 (or is NaN, which fails the same comparison)",
+"message": "tsCV: 'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],\"(y, h) => [y[y.length - 1]]\",{\"h\":0}]}",
+"observedMessage": "tsCV: 'h' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.h is NaN",
+"message": "tsCV: 'h' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],\"(y, h) => [y[y.length - 1]]\",{\"h\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "tsFilter",
+"file": "functions/timeseries/ts-filter.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the method is convolution and the filter f is longer than the series x",
+"message": "the filter is longer than the series",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,1,1]]}",
+"observedMessage": "tsFilter: the filter is longer than the series",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known tsFilter option",
+"message": "unknown option 'foo' for tsFilter",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for tsFilter (known: method, sides, circular, init)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tsclean",
+"file": "functions/timeseries/tsclean.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known tsclean options",
+"message": "unknown option 'foo' for tsclean",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for tsclean (known: frequency, replaceMissing, iterate)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tsdiag",
+"file": "functions/timeseries/tsdiag.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "gofLag is zero",
+"message": "'gofLag' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"structTS\",\"args\":[[10.2,11.1,10.8,12.5,12.1,13.4,13,14.8,14.1,15.9,15.2,16.8],{\"type\":\"level\"}]},{\"gofLag\":0}]}",
+"observedMessage": "'gofLag' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "gofLag is negative",
+"message": "'gofLag' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"structTS\",\"args\":[[10.2,11.1,10.8,12.5,12.1,13.4,13,14.8,14.1,15.9,15.2,16.8],{\"type\":\"level\"}]},{\"gofLag\":-2}]}",
+"observedMessage": "'gofLag' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "gofLag is NaN",
+"message": "'gofLag' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"structTS\",\"args\":[[10.2,11.1,10.8,12.5,12.1,13.4,13,14.8,14.1,15.9,15.2,16.8],{\"type\":\"level\"}]},{\"gofLag\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "tslm",
+"file": "functions/timeseries/tslm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "season is true while frequency is 1 or below",
+"message": "Non-seasonal data cannot be modelled using a seasonal factor",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"season\":true}]}",
+"observedMessage": "Non-seasonal data cannot be modelled using a seasonal factor",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tsoutliers",
+"file": "functions/timeseries/tsoutliers.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "frequency is zero or negative",
+"message": "'frequency' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8],{\"frequency\":0}]}",
+"observedMessage": "'frequency' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains missing values and fewer than two observed values remain",
+"message": "need at least two non-NA values to interpolate",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}],{}]}",
+"observedMessage": "need at least two non-NA values to interpolate",
+"triggerStatus": "verified"
+}
+]
+}
+]

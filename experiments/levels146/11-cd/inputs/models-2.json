@@ -1,0 +1,1206 @@
+[
+{
+"function": "rlm",
+"file": "functions/models/rlm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: RlmOptions): RlmResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"y ~ x1 + x2\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Columns of equal-length observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RlmOptions",
+"required": false,
+"description": "Psi, scale, initial values, observation weights and iteration controls.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"M\" | \"MM\"",
+"description": "Estimation method. \"MM\" uses a deterministic S start and a fixed-scale redescending M step. Default \"M\"."
+},
+{
+"id": "psi",
+"type": "string",
+"tsType": "RlmPsi",
+"description": "Score function. Default \"huber\"."
+},
+{
+"id": "scaleEst",
+"type": "string",
+"tsType": "\"Huber\" | \"MAD\" | \"proposal 2\"",
+"description": "Scale estimator. \"Huber\" and \"proposal 2\" are equivalent. Default \"MAD\"."
+},
+{
+"id": "init",
+"type": "typescript-type",
+"tsType": "\"ls\" | \"lts\" | Sample",
+"description": "Least-squares start, deterministic LTS start, or initial coefficients. Default \"ls\"."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Non-negative observation weights, or a column name."
+},
+{
+"id": "wtMethod",
+"type": "string",
+"tsType": "\"case\" | \"inv\"",
+"description": "Meaning of weights. \"inv\" uses inverse-variance weights; \"case\" uses frequency weights."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Huber tuning constant. Default 1.345."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Hampel first corner. Default 2."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Hampel second corner. Default 4."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. With method \"MM\" a value below the S\nstart's 1.548 is ignored with a warning (the default 4.685 is used), as MASS."
+},
+{
+"id": "k2",
+"type": "number",
+"tsType": "number",
+"description": "Proposal 2 scale tuning constant. Default 1.345."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of IRLS iterations. Default 1000, allowing the estimating equations to reach their solution."
+},
+{
+"id": "acc",
+"type": "number",
+"tsType": "number",
+"description": "Dimensionless estimating-equation and scale fixed-point tolerance. Default 1e-10."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rqAnova",
+"file": "functions/models/rq-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RqResult): RqWaldResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: RqResult, joint: true): RqWaldResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "joint",
+"type": "boolean",
+"tsType": "true",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(fit: RqResult, joint: false): RqWaldResult[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "joint",
+"type": "boolean",
+"tsType": "false",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-04",
+"tsSignature": "(fit: RqResult, joint: boolean): RqWaldResult | RqWaldResult[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "joint",
+"type": "boolean",
+"tsType": "boolean",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-05",
+"tsSignature": "(fit: RqResult, reduced: RqResult): RqWaldResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "reduced",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "rqPredictInterval",
+"file": "functions/models/rq-predict-interval.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RqResult, newdata: DataFrame, options?: RqPredictOptions): RqPredictResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RqPredictOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "interval",
+"type": "string",
+"tsType": "\"confidence\" | \"none\"",
+"description": "Whether prediction output includes confidence intervals."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"direct\" | \"none\" | \"percentile\"",
+"description": "Prediction scale or confidence-interval construction method."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the intervals (default 0.95). With `type: \"none\"` it sets the t quantile only: the nid\ncovariance is that of {@link rqSummary} (its bandwidth that of level 0.95), as R's."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rqPredict",
+"file": "functions/models/rq-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RqResult, newdata: DataFrame): number[] | number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "rqSummary",
+"file": "functions/models/rq-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RqResult, options?: RqSummaryOptions): RqSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RqResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RqSummaryOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "se",
+"type": "string",
+"tsType": "\"nid\" | \"rank\"",
+"description": "Standard-error or interval method used for the summary."
+},
+{
+"id": "covariance",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Estimated coefficient covariance matrix or matrices."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the rank intervals (`se: \"rank\"`, default 0.9). The `\"nid\"` standard errors do not depend on it:\ntheir bandwidth is that of level 0.95, as R's (whose `alpha` changes the rank inter…"
+},
+{
+"id": "iid",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported with `se: \"rank\"`; `\"nid\"` does not use it."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rq",
+"file": "functions/models/rq.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: RqOptions): RqResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `y ~ x`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "A data frame of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RqOptions",
+"required": false,
+"description": "Quantile, algorithm, and prior weights.",
+"options": [
+{
+"id": "tau",
+"type": "numeric-scalar-or-vector",
+"tsType": "Sample | number",
+"description": "Quantile probability or probabilities to fit."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "RqMethod",
+"description": "Quantile-regression optimization method."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, DesignContrast>",
+"description": "Contrast coding specifications for factor predictors."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Explicit level order for factor predictors.",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of optimization iterations."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the optimization."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "SSasympOff",
+"file": "functions/models/s-sasymp-off.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, lrc: number, c0: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Horizontal asymptote as the predictor increases."
+},
+{
+"id": "lrc",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log rate constant controlling the approach to the asymptote."
+},
+{
+"id": "c0",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Horizontal offset of the predictor."
+}
+]
+}
+]
+},
+{
+"function": "SSasympOrig",
+"file": "functions/models/s-sasymp-orig.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, lrc: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values at which the original asymptotic curve is evaluated."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Horizontal asymptote."
+},
+{
+"id": "lrc",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Natural logarithm of the rate constant."
+}
+]
+}
+]
+},
+{
+"function": "SSasymp",
+"file": "functions/models/s-sasymp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, R0: number, lrc: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Horizontal asymptote as the predictor increases."
+},
+{
+"id": "R0",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Model response at input equal to zero."
+},
+{
+"id": "lrc",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log rate constant controlling the approach to the asymptote."
+}
+]
+}
+]
+},
+{
+"function": "SSbiexp",
+"file": "functions/models/s-sbiexp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], A1: number, lrc1: number, A2: number, lrc2: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values, typically time."
+},
+{
+"id": "A1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Amplitude of the first exponential component."
+},
+{
+"id": "lrc1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log rate constant of the first exponential component."
+},
+{
+"id": "A2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Amplitude of the second exponential component."
+},
+{
+"id": "lrc2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log rate constant of the second exponential component."
+}
+]
+}
+]
+},
+{
+"function": "SSfol",
+"file": "functions/models/s-sfol.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(Dose: number | readonly number[], input: number | readonly number[], lKe: number, lKa: number, lCl: number): SelfStartValue",
+"arguments": [
+{
+"id": "Dose",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Administered dose, as a scalar or one value per observation."
+},
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Time since dose for each observation."
+},
+{
+"id": "lKe",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log elimination rate constant."
+},
+{
+"id": "lKa",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log absorption rate constant."
+},
+{
+"id": "lCl",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log clearance parameter."
+}
+]
+}
+]
+},
+{
+"function": "SSfpl",
+"file": "functions/models/s-sfpl.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], A: number, B: number, xmid: number, scal: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values."
+},
+{
+"id": "A",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Lower asymptote."
+},
+{
+"id": "B",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Upper asymptote."
+},
+{
+"id": "xmid",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Midpoint of the transition."
+},
+{
+"id": "scal",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Scale parameter controlling the transition width."
+}
+]
+}
+]
+},
+{
+"function": "SSgompertz",
+"file": "functions/models/s-sgompertz.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, b2: number, b3: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Upper asymptote of the response."
+},
+{
+"id": "b2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Scale parameter inside the outer exponential."
+},
+{
+"id": "b3",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Base parameter raised to the predictor; controls the growth shape."
+}
+]
+}
+]
+},
+{
+"function": "SSlogis",
+"file": "functions/models/s-slogis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, xmid: number, scal: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Upper asymptote of the response."
+},
+{
+"id": "xmid",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Midpoint of the logistic transition."
+},
+{
+"id": "scal",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Scale parameter controlling the transition width."
+}
+]
+}
+]
+},
+{
+"function": "SSmicmen",
+"file": "functions/models/s-smicmen.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Vm: number, K: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values at which the Michaelis–Menten curve is evaluated."
+},
+{
+"id": "Vm",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Maximum response (asymptote)."
+},
+{
+"id": "K",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Michaelis constant."
+}
+]
+}
+]
+},
+{
+"function": "SSweibull",
+"file": "functions/models/s-sweibull.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: number | readonly number[], Asym: number, Drop: number, lrc: number, pwr: number): SelfStartValue",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"required": true,
+"description": "Predictor values, typically time or dose."
+},
+{
+"id": "Asym",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Upper asymptote of the response."
+},
+{
+"id": "Drop",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Difference between the upper asymptote and the lower starting level."
+},
+{
+"id": "lrc",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Log rate parameter in the exponential term."
+},
+{
+"id": "pwr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Power applied to the predictor."
+}
+]
+}
+]
+},
+{
+"function": "seContrast",
+"file": "functions/models/se-contrast.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: AovStrataFit | LmFormulaResult, contrast: readonly (readonly boolean[])[] | readonly (readonly number[])[], options?: SeContrastOptions): number | number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "AovStrataFit | LmFormulaResult",
+"required": true,
+"description": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted."
+},
+{
+"id": "contrast",
+"type": "typescript-type",
+"tsType": "readonly (readonly boolean[])[] | readonly (readonly number[])[]",
+"required": true,
+"description": "One or more coefficient-contrast vectors or indicator rows."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SeContrastOptions",
+"required": false,
+"description": "See {@link SeContrastOptions}; controls the contrast covariance and standard-error calculation.",
+"options": [
+{
+"id": "coef",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "thetaMd",
+"file": "functions/models/theta-md.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GlmResult): ThetaResult",
+"arguments": [
+{
+"id": "fit",
+"type": "glm-result",
+"tsType": "GlmResult",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "mu",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "dfr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ThetaOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Prior weights, one per observation (non-negative). Default: 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "thetaMl",
+"file": "functions/models/theta-ml.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GlmResult): ThetaMlResult",
+"arguments": [
+{
+"id": "fit",
+"type": "glm-result",
+"tsType": "GlmResult",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "mu",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ThetaOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Prior weights, one per observation (non-negative). Default: 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "thetaMm",
+"file": "functions/models/theta-mm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GlmResult): ThetaResult",
+"arguments": [
+{
+"id": "fit",
+"type": "glm-result",
+"tsType": "GlmResult",
+"required": true,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "mu",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "dfr",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ThetaOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Prior weights, one per observation (non-negative). Default: 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tobitSummary",
+"file": "functions/models/tobit-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: TobitResult): TobitSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "TobitResult",
+"required": true,
+"description": "Result returned by {@link tobit}."
+}
+]
+}
+]
+},
+{
+"function": "tobit",
+"file": "functions/models/tobit.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: TobitOptions): TobitResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Regression formula for the latent response and predictors."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the response and predictor columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TobitOptions",
+"required": false,
+"description": "See {@link TobitOptions}; specifies censoring limits, error distribution, weights, contrasts, and fit controls.",
+"options": [
+{
+"id": "left",
+"type": "number",
+"tsType": "number",
+"description": "Left limit: responses at or below it are left censored at it (default 0; `-Infinity` for none)."
+},
+{
+"id": "right",
+"type": "number",
+"tsType": "number",
+"description": "Right limit: responses at or above it are right censored at it (default `Infinity`, none)."
+},
+{
+"id": "dist",
+"type": "string",
+"tsType": "SurvregDistribution",
+"description": "The error distribution (survreg's): `\"gaussian\"` (default, the classical tobit model), `\"logistic\"`, `\"t\"`,\n`\"extreme\"`, or one for positive responses (`\"weibull\"`, `\"exponential\"`, `\"rayleigh\"`, `\"lo…"
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same (give one)."
+},
+{
+"id": "parms",
+"type": "number",
+"tsType": "number",
+"description": "R's name for `df` (tobit and survreg take the degrees of freedom of the t distribution as `parms`)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Case weights, one per row of `data` (positive), or the name of a column of `data`."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, DesignContrast>",
+"description": "A contrast per factor of the formula (default treatment contrasts)."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "SurvregControl",
+"description": "Iteration control, as {@link survreg}'s."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "worstErrors",
+"file": "functions/models/worst-errors.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(qv: QvcalcResult): [number, number]",
+"arguments": [
+{
+"id": "qv",
+"type": "typescript-type",
+"tsType": "QvcalcResult",
+"required": true,
+"description": "Quasi-variance result returned by {@link qvcalc}."
+}
+]
+}
+]
+}
+]

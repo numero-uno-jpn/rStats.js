@@ -1,0 +1,3409 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "add1",
+      "file": "functions/hypothesis-tests/add1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.scope is not given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isGiven(options.scope)",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.k is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.k is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.scale is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale < 0",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.scale is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "adTest",
+      "file": "functions/hypothesis-tests/ad-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sample has fewer than 8 observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 8",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 8 non-NaN observations remain after NaN values are dropped",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countFinite(x) < 8",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "anova",
+      "file": "functions/hypothesis-tests/anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not an object carrying an effects array, for example a plain number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The anova check requires first, argument, object, carrying as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"anova() needs fits from lm() or aov() with a formula\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "two fits were made on datasets of different sizes",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The anova check requires two, fits, were, made as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted to the same size of dataset\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The anova check requires two, fits, same, size as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted to the same rows of the data\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "Anova",
+      "file": "functions/hypothesis-tests/anova-upper.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not an object with an effects array, for example not produced by lm() with a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The Anova check requires fit, object, effects, array as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Anova() needs a fit from lm() with a formula\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the type option is a value other than 2, 3, \"II\" or \"III\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "the type option is a value other than 2, 3, \"II\" or \"III\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the residual degrees of freedom of the fit are 0",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The Anova check requires residual, degrees, freedom, fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"residual df = 0\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the residual sum of squares is 0 or within rounding error of 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The Anova check requires residual, sum, squares, within as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"residual sum of squares is 0 (within rounding error)\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "type is 3 and the model has aliased (linearly dependent) coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The Anova check requires type, model, aliased, linearly as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"there are aliased coefficients in the model\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ansariTest",
+      "file": "functions/hypothesis-tests/ansari-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has no non-NaN values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The ansariTest condition is based on the retained set after x, no, non, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "y has no non-NaN values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The ansariTest condition is based on the retained set after y, no, non, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'y' observations\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x consists only of NaN values, so no observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The ansariTest condition is based on the retained set after x, consists, NaN, values are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the allowed values or their unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "alternative is given as null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a formula variable has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For ansariTest, formula, variable, missing, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aov",
+      "file": "functions/hypothesis-tests/aov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula has more than one Error() term",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For aov, formula, more, one, Error must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"there are 2 Error terms: only 1 is allowed\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "weights are given for a formula with an Error() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aov, weights, given, formula, Error must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"weights are not supported in a multistratum aov() fit\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The aov check requires naAction, fail, model, variable as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"missing values in object\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response of an Error() formula is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aov, response, Error, formula, infinite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"NA/NaN/Inf in 'y'\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula with an Error() term has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aov, formula, Error, term, no must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the formula has no response\"."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a factor for which contrasts apply has fewer than 2 levels",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For aov, factor, which, contrasts, apply must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"contrasts can be applied only to factors with 2 or more levels\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aovEz",
+      "file": "functions/hypothesis-tests/aov-ez.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither between nor within is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The aovEz condition concerns neither, between, nor, within, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Either between or within need to be non-NULL!\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a factor name is repeated within the same factor list",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyDuplicated(options.within)` has no demonstrated safe separation for \"a factor name is repeated within the same factor list\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the same factor appears in both between and within",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, same, factor, appears, both must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"factors in both 'between' and 'within': W\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "type is neither 2 nor 3",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "correction is not GG, HF or none",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The aovEz condition concerns correction, GG, HF, none in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"invalid 'correction': Foo\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the response column is not numeric",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, response, column, numeric must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the response 'y' must be numeric\"."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the response contains a non-finite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, response, contains, non, finite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"must be finite\"."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a within-subjects or between-subjects factor has only one level",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, within, subjects, between, factor must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Factor \"W\" consists of one level only. Remove factor from model?\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aovSummary",
+      "file": "functions/hypothesis-tests/aov-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is null",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The aovSummary check requires fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"aovSummary() needs a fit from aov() with a formula\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The aovSummary check requires fit, object, without, effects as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"aovSummary() needs a fit from aov() with a formula\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "auc",
+      "file": "functions/hypothesis-tests/auc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "partialAuc is not an array of exactly two numbers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The auc condition concerns partialAuc, array, exactly, two in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"partialAuc must be a numeric vector of length 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a limit of partialAuc lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The auc condition depends on the derived quantity limit, partialAuc, lies, outside after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the limits of partialAuc must be within [0, 1]\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the two limits of partialAuc are equal",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The auc condition depends on the derived quantity two, limits, partialAuc, equal after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the limits of partialAuc must differ\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 3,
+          "when": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "focus is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The auc condition concerns focus, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'focus' is null\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bartlettTest",
+      "file": "functions/hypothesis-tests/bartlett-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two samples are given",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The bartlettTest condition depends on the derived quantity fewer, two, samples, given after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' must be a list with at least 2 elements\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The bartlettTest condition depends on the derived quantity sample, fewer, two, observations after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"there must be at least 2 observations in each group\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a formula is used with naAction \"fail\" and a formula variable has a missing value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For bartlettTest, formula, used, naAction, fail must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an unknown option name is given with a formula",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unknown option name is given with a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomCI",
+      "file": "functions/hypothesis-tests/binom-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == 0",
+            "requires": [
+              "n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is greater than n",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x > n",
+            "requires": [
+              "x",
+              "n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x < 0 or not isInteger(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomCI check must distinguish the invalid type/value combination in x, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x' must be a number\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 4,
+          "when": "n is greater than 2^53",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n > 9007199254740992",
+            "requires": [
+              "n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "method is not one of the listed methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 6,
+          "when": "confLevel is outside (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffCI",
+      "file": "functions/hypothesis-tests/binom-diff-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x1 is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 < 0 or not isInteger(x1)",
+            "requires": [
+              "x1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x1 is greater than n1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 > n1",
+            "requires": [
+              "x1",
+              "n1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "n1 is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n1 == 0",
+            "requires": [
+              "n1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x1 is not a number (for example a string)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomDiffCI check must distinguish the invalid type/value combination in x1, number, example, string from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x1' must be a number\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed methods or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "sides is not one of the listed values or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffEquivalenceTest",
+      "file": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the option margin is omitted",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isGiven(options.margin)",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the margin is not in (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.margin <= 0 or options.margin >= 1",
+            "requires": [
+              "options.margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "alpha is not in (0, 0.5)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the method is not one of the listed statistics or an unambiguous abbreviation of one",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a count is not an integer or is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomDiffEquivalenceTest condition depends on the derived quantity count, integer, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x1' must be a nonnegative integer\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomDiffEquivalenceTest check must distinguish the invalid type/value combination in count, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x1' must be a number\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the number of successes in a group exceeds its number of trials",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For binomDiffEquivalenceTest, number, successes, group, exceeds must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x1' must not be greater than 'n1'\"."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a number of trials is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomDiffEquivalenceTest condition depends on the derived quantity number, trials, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'n1' must be positive\" from the raw arguments alone."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomRatioCI",
+      "file": "functions/hypothesis-tests/binom-ratio-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x1 is negative or not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 < 0 or not isInteger(x1)",
+            "requires": [
+              "x1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n1 is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n1 == 0",
+            "requires": [
+              "n1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x1 is greater than n1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 > n1",
+            "requires": [
+              "x1",
+              "n1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x1 is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomRatioCI check must distinguish the invalid type/value combination in x1, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x1' must be a number\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed methods (or an unambiguous abbreviation of one)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "sides is not one of the listed sides (or an unambiguous abbreviation of one)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomTest",
+      "file": "functions/hypothesis-tests/binom-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is a string or contains string-valued counts",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomTest check must distinguish the invalid type/value combination in x, string, contains, valued from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"A TypeError reports a non-numeric argument.\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is a two-element pair whose length is not 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomTest condition is based on the retained set after x, two, element, pair are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that x has an incorrect length.\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x or either count in the pair is negative or non-integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines a scalar-or-pair union with element-wise nonnegativity and integer checks. The current scalar comparison `x < 0` cannot inspect both counts in the pair or detect fractional values, so it is not a faithful guard."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is scalar and n is absent or is not numeric",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomTest condition concerns x, scalar, n, absent, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"A TypeError states that n is required when x is a single number.\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines the scalar n bound, the success-count comparison, pair-total handling, and overflow protection. The expression only checked positivity/integer-ness of n and missed the x-versus-n and pair-overflow branches; no single fixed-path expression captures the union."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 6,
+          "when": "p is outside the closed interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomTest condition concerns p, outside, closed, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"A RangeError states that p must be between 0 and 1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 7,
+          "when": "alternative is empty, invalid, or ambiguously abbreviated",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is empty, invalid, or ambiguously abbreviated: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 8,
+          "when": "confLevel is not finite or is outside the open interval (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For binomTest, confLevel, finite, outside, open must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A RangeError states that confLevel must be strictly between 0 and 1.\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltman",
+      "file": "functions/hypothesis-tests/bland-altman.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "two is zero (not positive)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.two <= 0",
+            "requires": [
+              "options.two"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "mode is neither 1 nor 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.mode != 1 and options.mode != 2",
+            "requires": [
+              "options.mode"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "ciMethod is not one of the known methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "x contains an infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "fewer than 2 complete pairs remain after dropping NaN pairs",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The blandAltman condition is based on the retained set after fewer, complete, pairs, remain are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"fewer than 2 complete pairs\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltmanRegression",
+      "file": "functions/hypothesis-tests/bland-altman-regression.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 3 complete pairs remain after dropping missing values",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The blandAltmanRegression condition is based on the retained set after fewer, complete, pairs, remain are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"at least 3 complete pairs are needed\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "all pair means are equal, so the bias has no slope",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The blandAltmanRegression condition is based on the retained set after all, pair, means, equal are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the means of the pairs are all equal: the bias has no slope\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a value of x or y is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltmanRepeated",
+      "file": "functions/hypothesis-tests/bland-altman-repeated.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "subject does not have the length of x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(subject) != length(x)",
+            "requires": [
+              "subject",
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x and y (as pairs) have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.ySubject is given with the default trueValue \"varying\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For blandAltmanRepeated, options.ySubject, given, default, trueValue must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'ySubject' is for trueValue \"constant\" only\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "fewer than 2 subjects are given",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For blandAltmanRepeated, fewer, subjects, given must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"at least 2 subjects are needed\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For blandAltmanRepeated, no, subject, replicates, trueValue must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"no subject has replicates: the within-subject variance is not defined\"."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.trueValue is not one of \"varying\" or \"constant\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.method is not \"anova\" or \"zou\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.method is not \"anova\" or \"zou\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bootTTOST",
+      "file": "functions/hypothesis-tests/boot-ttost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "R is 1, below the minimum of 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.R < 2",
+            "requires": [
+              "options.R"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "R is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.R)",
+            "requires": [
+              "options.R"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "R exceeds 2^24",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.R > 16777216",
+            "requires": [
+              "options.R"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bootCi is not one of \"stud\", \"basic\", \"perc\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "bootCi is null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The bootTTOST condition concerns bootCi, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boschlooTest",
+      "file": "functions/hypothesis-tests/boschloo-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "table does not have two rows each of length two",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The boschlooTest condition compares table, does, two, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table' must be a 2 x 2 table\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a count is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The boschlooTest condition depends on the derived quantity count, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'table[0][0]' must be a nonnegative integer\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The boschlooTest check must distinguish the invalid type/value combination in count, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'table[0][0]' must be a number\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a row has zero total observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The boschlooTest condition compares row, zero, total, observations across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"each row (group) of 'table' must have at least one observation\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the table has more than 2^24 possible outcomes, (n1 + 1)(n2 + 1) > 2^24",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The boschlooTest condition compares table, more, possible, outcomes across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"Boschloo's test of these group sizes has 16781312 possible tables, more than 2^24\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 5,
+          "when": "alternative is not one of the allowed values or an unambiguous abbreviation",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 6,
+          "when": "alternative is given as null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "tsmethod is not \"square\" or \"central\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "tsmethod is not \"square\" or \"central\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "brunnerMunzelTest",
+      "file": "functions/hypothesis-tests/brunner-munzel-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "after NaN removal, the first sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The brunnerMunzelTest condition is based on the retained set after NaN, removal, first, sample are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "after NaN removal, the second sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The brunnerMunzelTest condition is based on the retained set after NaN, removal, second, sample are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'y' observations\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.alternative is not one of the allowed names or unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.confLevel is outside the interval from 0 to 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "chisqTest",
+      "file": "functions/hypothesis-tests/chisq-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a count is negative or non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The chisqTest condition is based on the retained set after count, negative, non, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError is raised.\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix is not rectangular or has invalid dimensions",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The chisqTest condition compares matrix, rectangular, invalid, dimensions across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"A TypeError or RangeError is raised.\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x and y factor vectors have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For chisqTest, x, y, factor, vectors must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A length-mismatch error is raised.\"."
+          }
+        },
+        {
+          "index": 3,
+          "when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The chisqTest condition is based on the retained set after p, invalid, length, negative are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError is raised.\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "B is not a positive integer when simulatePValue is true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The chisqTest condition depends on the derived quantity B, positive, integer, simulatePValue after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError is raised.\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 5,
+          "when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The chisqTest check requires nMinus1, used, goodness, fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"A RangeError is raised.\"."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ciAuc",
+      "file": "functions/hypothesis-tests/ci-auc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "DeLong's interval is requested and the curve has fewer than 2 controls or fewer than 2 cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The ciAuc condition depends on the derived quantity DeLong, s, interval, requested after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"DeLong's interval needs at least 2 controls and 2 cases\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a partial AUC is requested with method \"delong\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The ciAuc condition concerns partial, AUC, requested, method in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"DeLong method is not supported for partial AUC. Use method=\"bootstrap\" instead.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 2,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bootN is not an integer from 1 to 2^24",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.bootN < 1 or options.bootN > 16777216 or not isInteger(options.bootN)",
+            "requires": [
+              "options.bootN"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the choices, or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The ciAuc condition depends on the derived quantity bootstrap, stratified, curve, fewer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"a stratified bootstrap needs at least 2 controls and 2 cases\" from the raw arguments alone."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ciCoords",
+      "file": "functions/hypothesis-tests/ci-coords.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a coordinate name in ret is not a known coordinate",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "a coordinate name in ret is not a known coordinate: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ret is an empty array",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.ret) == 0",
+            "requires": [
+              "options.ret"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is a string other than \"best\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `x` selector accepts the literal \"best\" or numeric coordinates; reject other string values in the ordinary choice/type validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "bestPolicy is not one of stop, omit or random",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "bootN is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.bootN < 1 or not isInteger(options.bootN)",
+            "requires": [
+              "options.bootN"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "bootStratified is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The ciCoords condition depends on the derived quantity stratified, bootstrap, requested, but after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"a stratified bootstrap needs at least 2 controls and 2 cases\" from the raw arguments alone."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clogit",
+      "file": "functions/hypothesis-tests/clogit.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The clogit check requires value, fits, none, Surv as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "y, x and strata do not have the same length",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) != length(x) or length(y) != length(strata)",
+            "requires": [
+              "y",
+              "x",
+              "strata"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the method option is not exact, approximate or breslow",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "control.iterMax is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.control.iterMax < 0",
+            "requires": [
+              "options.control"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the covariate rows do not all have the same positive number of finite values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The clogit condition compares covariate, rows, do, all across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must have the same positive number of finite covariates in every row\" therefore remains in the function validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cochranQTest",
+      "file": "functions/hypothesis-tests/cochran-q-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an entry of y is neither 0, 1, nor NaN",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coefci",
+      "file": "functions/hypothesis-tests/coefci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For coefci, level, number must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'level' must be a number\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level < 0 or options.level > 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a parm index is not an integer or is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for coefci#2 evaluates false under `not allInteger(options.parm) or not allNonNegativeFinite(options.parm)`, so the expression misses the observed condition \"a parm index is not an integer or is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a parm index is at or beyond the number of coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Whether a parameter index is at or beyond the coefficient count requires inspecting the fitted model's coefficient vector."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cohenES",
+      "file": "functions/hypothesis-tests/cohen-es.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cohenES condition concerns size, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "size is a string that is not one of small, medium or large",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "test is a string that is not one of the listed test families",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "test is an empty string",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cohenES check must distinguish the invalid type/value combination in test, empty, string from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”\" remains a type-specific function check."
+          }
+        }
+      ]
+    },
+    {
+      "function": "confint",
+      "file": "functions/hypothesis-tests/confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the level is not strictly between 0 and 1 (here it equals 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the level is not strictly between 0 and 1 (here it equals 0)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the options object contains a key that is not a known confint option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "confintRma",
+      "file": "functions/hypothesis-tests/confint-rma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of 'QP', 'GENQ' or 'PL'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The confintRma check requires options.type, GENQ, but, model as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coords",
+      "file": "functions/hypothesis-tests/coords.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is an empty array",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a threshold in x is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coords condition is based on the retained set after threshold, x, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the thresholds must be numbers (not NaN)\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "bestWeights is not a numeric array of length 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coords check must distinguish the invalid type/value combination in bestWeights, numeric, array, length from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'best.weights' must be a numeric vector of length 2\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coords condition concerns prevalence, bestWeights, open, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"prevalence ('best.weights[2]') must be in the interval ]0,1[.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the cost bestWeights[0] is not a positive finite number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coords condition is based on the retained set after cost, bestWeights, positive, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the cost ('bestWeights[0]') must be a positive finite number\"."
+          }
+        },
+        {
+          "index": 5,
+          "when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 6,
+          "when": "bestMethod is null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coords condition concerns bestMethod, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'bestMethod' is null\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "corTest",
+      "file": "functions/hypothesis-tests/cor-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for corTest#0 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"x and y have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the number of complete paired observations is below the method-specific minimum",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The corTest condition is based on the retained set after number, complete, paired, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"An insufficient-observations error is raised.\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is not a supported correlation method",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not a supported correlation method: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not supported",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "confLevel is outside [0, 1] or is non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for corTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or is non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 5,
+          "when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The corTest condition depends on the derived quantity exact, requested, rank, method after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError is raised for unsupported exact computation.\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 6,
+          "when": "formula does not identify exactly two variables",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For corTest, formula, does, identify, exactly must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A formula validation error is raised.\"."
+          }
+        },
+        {
+          "index": 7,
+          "when": "naAction is not omit or fail",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "covRoc",
+      "file": "functions/hypothesis-tests/cov-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "roc1 or roc2 is not a curve returned by roc()",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The covRoc condition concerns roc1, roc2, curve, returned in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"roc1 and roc2 must be curves from roc()\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 1,
+          "when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The covRoc check must distinguish the invalid type/value combination in bootN, integer, bootstrap, method from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"bootN must be an integer from 1 to 2^24\" remains a type-specific function check."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxEquality",
+      "file": "functions/hypothesis-tests/cox-equality.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is not a finite number (NaN or infinite)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is 0 (not a probability in (0, 1])",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0",
+            "requires": [
+              "d"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "d is greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxEquivalence",
+      "file": "functions/hypothesis-tests/cox-equivalence.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is not a probability in (0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0 or d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxNis",
+      "file": "functions/hypothesis-tests/cox-nis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is not a probability in (0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0 or d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxph",
+      "file": "functions/hypothesis-tests/coxph.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "robust is not a boolean",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "control.timefix is not a boolean",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "ties is neither efron nor breslow",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a counting-process interval has start not less than stop",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "判定には各行の start と stop の対応比較が必要で、初版 DSL の配列要素単位の比較では表現できない。"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a case weight is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "counting-process data use the robust variance without cluster or id",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The coxph check requires counting, process, data, use as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"one of cluster or id is needed\"."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the robust variance is requested with fewer than two clusters",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The coxph check requires robust, variance, requested, fewer as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"at least two clusters are needed for the robust variance\"."
+          }
+        },
+        {
+          "index": 7,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphResiduals",
+      "file": "functions/hypothesis-tests/coxph-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not \"score\", \"dfbeta\" or \"dfbetas\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `type` option accepts only \"score\", \"dfbeta\", or \"dfbetas\"; validate this finite set with the ordinary form choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "weighted is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "fit is null or not an object returned by coxph",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "A null check only covers one branch. The condition also rejects arbitrary objects that are not coxph results; the fit's provenance/shape cannot be established from a safe scalar input path, so the full guard must remain at fit validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "collapse is true but the fit has no cluster or id",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The coxphResiduals check requires collapse, but, fit, no as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'collapse' is true but the fit has no cluster or id\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "collapse is a string, which is neither true, false nor an array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The coxphResiduals condition compares collapse, array, contains, NaN across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'collapse' contains missing labels\" therefore remains in the function validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxZph",
+      "file": "functions/hypothesis-tests/cox-zph.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fitted model has no events",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The coxZph check requires fitted, model, no, events as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"the proportional-hazards test requires events\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the fit argument is not a CoxphResult with retained rows",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The coxZph check requires fit, argument, CoxphResult, retained as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"coxZph requires a CoxphResult returned by coxph\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "global is not a boolean",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "collapseTerms is not a boolean",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "terms is neither an array nor false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a terms group is empty",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For coxZph, terms, group, empty must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"each terms group must be a non-empty array\"."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a terms column index is outside the fitted coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The coxZph check requires terms, column, index, outside as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"terms column indices must be zero-based and within x\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cronbachAlpha",
+      "file": "functions/hypothesis-tests/cronbach-alpha.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has fewer than two items (columns)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For cronbachAlpha, x, fewer, two, items must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x' needs at least two items\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has fewer than two subjects (rows)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For cronbachAlpha, x, fewer, two, subjects must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x' needs at least two subjects\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "fewer than two items remain after constant items are removed",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The cronbachAlpha condition depends on the derived quantity fewer, two, items, remain after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' needs at least two items that are not constant\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x contains a missing value (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains an infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) and not anyMissing(x)",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "crr",
+      "file": "functions/hypothesis-tests/crr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "time and status have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(time) != length(status)",
+            "requires": [
+              "time",
+              "status"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "cov2 is supplied without tf",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The crr condition concerns cov2, supplied, without, tf in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'tf' is required when 'cov2' is supplied\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 2,
+          "when": "failcode equals cencode",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The crr condition depends on the derived quantity failcode, equals, cencode after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'failcode' and 'cencode' must differ\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 3,
+          "when": "gtol is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gtol <= 0",
+            "requires": [
+              "options.gtol"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "maxiter is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.maxiter)",
+            "requires": [
+              "options.maxiter"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "init does not have one value per coefficient",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The crr check requires init, does, one, value as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'init' must have one value per coefficient\"."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a follow-up time is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(time)",
+            "requires": [
+              "time"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "cuminc",
+      "file": "functions/hypothesis-tests/cuminc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a follow-up time is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cuminc condition depends on the derived quantity follow, up, time, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'time' must be non-negative\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 1,
+          "when": "time and status have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(time) != length(status)",
+            "requires": [
+              "time",
+              "status"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.group has a different length from time",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.group) != length(time)",
+            "requires": [
+              "options.group",
+              "time"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.strata has a different length from time",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.strata) != length(time)",
+            "requires": [
+              "options.strata",
+              "time"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "no observation is complete",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The cuminc condition is based on the retained set after no, observation, complete are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"no complete observations\"."
+          }
+        },
+        {
+          "index": 5,
+          "when": "rho is not finite and Gray's test is requested with two or more groups",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.rho)",
+            "requires": [
+              "options.rho"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "there are no events of any cause",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The cuminc condition concerns there, no, events, any in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"there are no events of any cause\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvmTest",
+      "file": "functions/hypothesis-tests/cvm-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than 8 values remain after NaN values are removed",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The cvmTest condition is based on the retained set after fewer, values, remain, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be greater than 7\"."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a NaN value is present so that only 7 values remain after it is dropped",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cvmTest condition is based on the retained set after NaN, value, present, so are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be greater than 7\"."
+          }
+        }
+      ]
+    },
+    {
+      "function": "diagnosticTests",
+      "file": "functions/hypothesis-tests/diagnostic-tests.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the table does not have two rows of two cells each",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The diagnosticTests condition compares table, does, two, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table' must be a 2 x 2 table (an array of two rows of two counts)\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The diagnosticTests check must distinguish the invalid type/value combination in count, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"the counts must be numbers\" remains a type-specific function check."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count is negative or not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The diagnosticTests condition depends on the derived quantity count, negative, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the counts must be nonnegative integers\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a row or column total of the table is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For diagnosticTests, row, column, total, table must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"every row and column total of the table must be positive\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed interval names or an unambiguous abbreviation of one",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "prevalence is given but is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prevalence <= 0 or options.prevalence >= 1",
+            "requires": [
+              "options.prevalence"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "discomb",
+      "file": "functions/hypothesis-tests/discomb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no direct comparisons are supplied, so TE is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(TE) == 0",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "drop1",
+      "file": "functions/hypothesis-tests/drop1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not a number (for example a string)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The primitive type of k is an ordinary form-field validation; isFinite deliberately does not coerce strings."
+          }
+        },
+        {
+          "index": 1,
+          "when": "scale is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale < 0",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "scale is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "scope names a term that is not a term label of the model",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The drop1 check requires scope, names, term, that as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"scope is not a subset of term labels\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an option name is not known to drop1",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnettTest",
+      "file": "functions/hypothesis-tests/dunnett-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.alternative is not a valid or unique alternative name",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is not a valid or unique alternative name: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnTest",
+      "file": "functions/hypothesis-tests/dunn-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not one of the known option names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequb",
+      "file": "functions/hypothesis-tests/epi-ssequb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not among the known options of epiSsequb",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequc",
+      "file": "functions/hypothesis-tests/epi-ssequc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfb",
+      "file": "functions/hypothesis-tests/epi-ssninfb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known option of epiSsninfb",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfc",
+      "file": "functions/hypothesis-tests/epi-ssninfc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssimpleestb",
+      "file": "functions/hypothesis-tests/epi-sssimpleestb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "Py is not a probability (outside [0, 1])",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "Py < 0 or Py > 1",
+            "requires": [
+              "Py"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "error is relative and Py is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The epiSssimpleestb condition depends on the derived quantity error, relative, Py, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"epiSssimpleestb: a relative error needs a positive 'Py'\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "epsilon <= 0",
+            "requires": [
+              "epsilon"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "error is neither \"relative\" nor \"absolute\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "se + sp is not greater than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The epiSssimpleestb condition concerns se, sp, greater in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"epiSssimpleestb: 'se' and 'sp' must be probabilities with se + sp > 1\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "N is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.N <= 0",
+            "requires": [
+              "options.N"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssimpleestc",
+      "file": "functions/hypothesis-tests/epi-sssimpleestc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "xbar is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(xbar)",
+            "requires": [
+              "xbar"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "sigma is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "sigma <= 0",
+            "requires": [
+              "sigma"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "epsilon <= 0",
+            "requires": [
+              "epsilon"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "error is neither 'relative' nor 'absolute'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "error is relative and xbar is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The epiSssimpleestc condition depends on the derived quantity error, relative, xbar, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"epiSssimpleestc: a relative error needs a non-zero 'xbar'\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is 1 or outside (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "N is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.N <= 0",
+            "requires": [
+              "options.N"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssupb",
+      "file": "functions/hypothesis-tests/epi-sssupb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known epiSssupb options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 1,
+          "when": "sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssupc",
+      "file": "functions/hypothesis-tests/epi-sssupc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by epiSssupc",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epsilonSquared",
+      "file": "functions/hypothesis-tests/epsilon-squared.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known epsilonSquared options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "escalc",
+      "file": "functions/hypothesis-tests/escalc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a correlation is greater than 1 or less than -1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The escalc condition concerns correlation, greater, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"One or more correlations are > 1 or < -1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a required argument of the measure is missing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The escalc condition is based on the retained set after required, argument, measure, missing are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"missing required arguments for measure RR\"."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the input vectors for the measure have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The escalc condition depends on the derived quantity input, vectors, measure, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"variable lengths differ\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a group size is not greater than 1, or a standard deviation is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For escalc, group, size, greater, standard must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"invalid means, standard deviations, or sample sizes\"."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a person-time is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The escalc condition depends on the derived quantity person, time, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"One or more person-times are not positive.\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the required single-group argument xi is missing for PLO",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For escalc, required, single, group, argument must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing required arguments for measure PLO (xi)\"."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "esH",
+      "file": "functions/hypothesis-tests/es-h.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "p1 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "p2 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "esW1",
+      "file": "functions/hypothesis-tests/es-w1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "p0 and p1 have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The esW1 condition depends on the derived quantity p0, p1, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'P0' and 'P1' must have the same length\" from the raw arguments alone."
+          }
+        },
+        {
+          "index": 1,
+          "when": "any element of p0 or p1 is outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The esW1 condition concerns any, element, p0, p1 in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'P0' and 'P1' must be probabilities in [0, 1]\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        }
+      ]
+    },
+    {
+      "function": "esW2",
+      "file": "functions/hypothesis-tests/es-w2.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is empty, has an empty first row, or has rows of unequal length",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The esW2 condition compares matrix, empty, first, row across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'P' must be a non-empty matrix (rows of the same length)\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of the matrix has a different length from the first row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The esW2 condition compares row, matrix, different, length across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'P' must be a non-empty matrix (rows of the same length)\" therefore remains in the function validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a cell lies outside the interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The esW2 condition concerns cell, lies, outside, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'P' must contain probabilities in [0, 1]\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+          }
+        }
+      ]
+    },
+    {
+      "function": "etaSquared",
+      "file": "functions/hypothesis-tests/eta-squared.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known etaSquared options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "extractAIC",
+      "file": "functions/hypothesis-tests/extract-aic.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not a number (including NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs."
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing positive or negative infinity from NaN; the current DSL exposes finiteness but not an infinity-only predicate."
+          }
+        },
+        {
+          "index": 2,
+          "when": "scale is not a number (including NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs."
+          }
+        },
+        {
+          "index": 3,
+          "when": "scale is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for extractAIC#3 evaluates false under `scale < 0`, so the expression misses the observed condition \"scale is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        }
+      ]
+    }
+  ]
+}

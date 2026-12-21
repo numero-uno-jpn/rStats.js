@@ -1,0 +1,7 @@
+{"experiment":"fuzz1351-timeseries-acf","fn":"pacf","index":103,"property":"na-row","opts":{"na.action":"pass"},"detail":["n.used: 50 -> 51"]}
+{"experiment":"fuzz1351-timeseries-acf","fn":"pacf","index":103,"property":"null-vs-nan","opts":{"na.action":"pass"},"detail":{"nan":"value","null":{"name":"TypeError","message":"'x' must be numeric","at":"src/timeseries/acf.ts:107"}}}
+{"experiment":"fuzz1351-timeseries-acf","fn":"pacf","index":142,"property":"na-row","opts":{"na.action":"pass"},"detail":["n.used: 3 -> 4"]}
+{"experiment":"fuzz1351-timeseries-acf","fn":"pacf","index":142,"property":"null-vs-nan","opts":{"na.action":"pass"},"detail":{"nan":"value","null":{"name":"TypeError","message":"'x' must be numeric","at":"src/timeseries/acf.ts:107"}}}
+{"experiment":"fuzz1351-timeseries-acf","fn":"Box.test","index":275,"property":"null-vs-nan","opts":[],"detail":["statistic: NaN -> 0.012499999999999994","p: NaN -> 0.910979292510634"]}
+{"experiment":"fuzz1351-timeseries-acf","fn":"Box.test","index":295,"property":"null-vs-nan","opts":{"type":"Box-Pierce","fitdf":0.5},"detail":["statistic: 0.20663265306122452 -> 0.17361111111111097","p: 0.3870713057681674 -> 0.4113040089525991"]}
+{"experiment":"fuzz1351-timeseries-acf","fn":"Box.test","index":306,"property":"null-vs-nan","opts":{"fitdf":-1},"detail":["statistic: 0.000015022107802285415 -> 0.0002742758867248737","p: 0.9999924889743067 -> 0.9998628714596155"]}

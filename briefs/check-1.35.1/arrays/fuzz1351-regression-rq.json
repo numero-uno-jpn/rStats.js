@@ -1,0 +1,11 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-regression-rq.R (1.35.1 P3b continued: quantreg's rq, summary.rq, predict.rq (rqPredict and rqPredictInterval) and anova.rq). rq fits y ~ x1 + g (g a factor a, b, c; singular adds x3 = 2 x1) with t(3) noise; the axes act on y and x1 as rlm's (offset on y; outlier one y far out; constant a constant y; na one missing y or x1); smallN is 5 to 7 rows; single, largeN, scaleHuge and scaleTiny are one case each outside the arrays (in the arrays the scales with other axes gave R's NA, NaN or a singular backsolve on most rows). tau 'given' is c(0.25, 0.5, 0.75); weights (given or a column name), contrasts (g: contr.sum) and levels (g: c, a, b) are set by the maker. maxit is rStats.js's own limit of its iterations (R's fitting functions take none): R is called without it. The follow-up functions take a default fit; predict's newdata is six new rows; anova.rq's form is the joint test of the slopes of tau 0.25, 0.5, 0.75 (default), the separate tests (joint FALSE) or the nested comparison of y ~ x1 + g with y ~ x1 at tau 0.5. The follow-up functions also record the fit's rho (R's objective: where R warns that the solution may be nonunique, the two may give different points of the same minimum).",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "rq": {"export": "rq", "factors": ["tau", "method", "weights", "contrasts", "levels", "maxit", "eps", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"], "custom": ["tau", "weights", "contrasts", "levels", "maxit"]},
+  "summary.rq": {"export": "rqSummary", "factors": ["se", "covariance", "level", "iid", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["level"]},
+  "predict.rq": {"export": "rqPredict", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "predict.rq.interval": {"export": "rqPredictInterval", "factors": ["interval", "type", "level", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "anova.rq": {"export": "rqAnova", "factors": ["form", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "extra": {"form": ["default", "separate", "nested"]}}
+ }
+}

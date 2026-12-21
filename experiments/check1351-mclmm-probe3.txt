@@ -1,0 +1,4 @@
+cloglog  clmm at sd 1e-4: -36.54461490   the formula at the same coefficients: -42.76023248   clm's maximum: -34.92166041  at 1.36513 2.36986 3.24522 0.49564; the formula there: -34.92166041
+loglog   clmm at sd 1e-4: -42.76023190   the formula at the same coefficients: -36.54461491   clm's maximum: -36.41875266  at 1.24159 2.00259 2.95744 0.28926; the formula there: -36.41875266
+logit    clmm at sd 1e-4: -37.89427100   the formula at the same coefficients: -37.89427100   clm's maximum: -35.75253827  at 1.74442 3.01521 4.31871 0.54233; the formula there: -35.75253827
+probit   clmm at sd 1e-4: -37.18960762   the formula at the same coefficients: -37.18960770   clm's maximum: -35.68022432  at 1.10265 1.86941 2.65801 0.33205; the formula there: -35.68022432

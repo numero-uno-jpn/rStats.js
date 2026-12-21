@@ -1,0 +1,505 @@
+{"id": "match#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 599, "output_tokens": 22}}
+{"id": "balTab#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 616, "output_tokens": 22}}
+{"id": "balTab#1", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 751, "output_tokens": 22}}
+{"id": "weightit#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 938, "output_tokens": 22}}
+{"id": "mediate#0", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "mediate#1", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 2070, "output_tokens": 22}}
+{"id": "mediate#2", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 2559, "output_tokens": 22}}
+{"id": "simSlopes#0", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "simSlopes#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 960, "output_tokens": 22}}
+{"id": "johnsonNeyman#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "johnsonNeyman#1", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 2255, "output_tokens": 22}}
+{"id": "sobelTest#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "sobelTest#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 631, "output_tokens": 22}}
+{"id": "mediationMonteCarlo#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "moderatedMediation#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 908, "output_tokens": 22}}
+{"id": "moderatedMediation#1", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 2272, "output_tokens": 22}}
+{"id": "moderatedMediation#2", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 1862, "output_tokens": 22}}
+{"id": "refGrid#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "refGrid#1", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 1174, "output_tokens": 22}}
+{"id": "refGrid#2", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 541, "output_tokens": 22}}
+{"id": "emmeans#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 609, "output_tokens": 22}}
+{"id": "emmeans#1", "answers": {"faithful": 0.52}, "usage": {"input_tokens": 1138, "output_tokens": 22}}
+{"id": "emmeans#2", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "emmeans#3", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "contrast#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "contrast#1", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 925, "output_tokens": 22}}
+{"id": "pairs#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "emtrends#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 578, "output_tokens": 22}}
+{"id": "emtrends#1", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 578, "output_tokens": 22}}
+{"id": "emtrends#2", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 578, "output_tokens": 22}}
+{"id": "kenwardRoger#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 737, "output_tokens": 22}}
+{"id": "kenwardRoger#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 794, "output_tokens": 22}}
+{"id": "asFactor#0", "answers": {"faithful": 0.4}, "usage": {"input_tokens": 571, "output_tokens": 22}}
+{"id": "asFactor#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 503, "output_tokens": 22}}
+{"id": "readTable#0", "answers": {"faithful": 0.97}, "usage": {"input_tokens": 566, "output_tokens": 22}}
+{"id": "readTable#1", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 500, "output_tokens": 22}}
+{"id": "readCsv#0", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 594, "output_tokens": 22}}
+{"id": "readCsv#1", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "silhouette#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 980, "output_tokens": 22}}
+{"id": "ckmeans#0", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 689, "output_tokens": 22}}
+{"id": "naiveBayes#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 585, "output_tokens": 22}}
+{"id": "naiveBayes#1", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 581, "output_tokens": 22}}
+{"id": "princomp#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 862, "output_tokens": 22}}
+{"id": "princompPredict#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 862, "output_tokens": 22}}
+{"id": "survPlotData#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 950, "output_tokens": 22}}
+{"id": "survPlotData#1", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "rocPlotData#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 918, "output_tokens": 22}}
+{"id": "survTableData#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 950, "output_tokens": 22}}
+{"id": "coxphForestData#0", "answers": {"faithful": 0.53}, "usage": {"input_tokens": 610, "output_tokens": 22}}
+{"id": "forestPlotData#0", "answers": {"faithful": 0.5}, "usage": {"input_tokens": 1296, "output_tokens": 22}}
+{"id": "netgraphData#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 2134, "output_tokens": 22}}
+{"id": "labbePlotData#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1444, "output_tokens": 22}}
+{"id": "lmDiagnosticsData#0", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 1827, "output_tokens": 22}}
+{"id": "predictionBandData#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 1252, "output_tokens": 22}}
+{"id": "forecastPlotData#0", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 896, "output_tokens": 22}}
+{"id": "dendrogramData#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 629, "output_tokens": 22}}
+{"id": "emmipData#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 609, "output_tokens": 22}}
+{"id": "emmPlotData#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "ordinalProbData#0", "answers": {"faithful": 0.58}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "ordinalProbData#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "qccPlotData#0", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 889, "output_tokens": 22}}
+{"id": "cusumPlotData#0", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 772, "output_tokens": 22}}
+{"id": "ewmaPlotData#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 976, "output_tokens": 22}}
+{"id": "rlm#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 511, "output_tokens": 22}}
+{"id": "rlmSummary#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 632, "output_tokens": 22}}
+{"id": "rlmVcov#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 602, "output_tokens": 22}}
+{"id": "multinom#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "multinom#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 2210, "output_tokens": 22}}
+{"id": "polr#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 1605, "output_tokens": 22}}
+{"id": "polr#1", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "polrPredict#0", "answers": {"faithful": 0.73}, "usage": {"input_tokens": 1605, "output_tokens": 22}}
+{"id": "polrConfint#0", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1605, "output_tokens": 22}}
+{"id": "polrConfint#1", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 541, "output_tokens": 22}}
+{"id": "polrAnova#0", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 930, "output_tokens": 22}}
+{"id": "polrAnova#1", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1732, "output_tokens": 22}}
+{"id": "polrAnova#2", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 1997, "output_tokens": 22}}
+{"id": "polrAnova#3", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 705, "output_tokens": 22}}
+{"id": "clm#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clm#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clm#2", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "clm#3", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 508, "output_tokens": 22}}
+{"id": "clm#4", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 514, "output_tokens": 22}}
+{"id": "clmSummary#0", "answers": {"faithful": 0.59}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmSummary#1", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmVcov#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmVcov#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmPredict#0", "answers": {"faithful": 0.61}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmPredict#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmPredict#2", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "clmAnova#0", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmAnova#1", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmAnova#2", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "clmConfint#0", "answers": {"faithful": 0.64}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmConfint#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmNominalTest#0", "answers": {"faithful": 0.6}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmNominalTest#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmScaleTest#0", "answers": {"faithful": 0.6}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "clmScaleTest#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "nls#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "nls#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1321, "output_tokens": 22}}
+{"id": "nls#2", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 510, "output_tokens": 22}}
+{"id": "nlsSummary#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "nlsSummary#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1321, "output_tokens": 22}}
+{"id": "nlsSummary#2", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 653, "output_tokens": 22}}
+{"id": "nlsVcov#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "nlsVcov#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 1321, "output_tokens": 22}}
+{"id": "nlsPredict#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "nlsPredict#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1321, "output_tokens": 22}}
+{"id": "nlsConfint#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "nlsConfint#1", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1321, "output_tokens": 22}}
+{"id": "nlsConfint#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 600, "output_tokens": 22}}
+{"id": "nlsAnova#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 537, "output_tokens": 22}}
+{"id": "nlsAnova#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1056, "output_tokens": 22}}
+{"id": "nlsAnova#2", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1105, "output_tokens": 22}}
+{"id": "nlsAnova#3", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 668, "output_tokens": 22}}
+{"id": "rq#0", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 820, "output_tokens": 22}}
+{"id": "tobit#0", "answers": {"faithful": 0.73}, "usage": {"input_tokens": 1511, "output_tokens": 22}}
+{"id": "tobit#1", "answers": {"faithful": 0.97}, "usage": {"input_tokens": 508, "output_tokens": 22}}
+{"id": "tobitSummary#0", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1511, "output_tokens": 22}}
+{"id": "tobitSummary#1", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 526, "output_tokens": 22}}
+{"id": "betareg#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betareg#1", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 524, "output_tokens": 22}}
+{"id": "betaregSummary#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betaregConfint#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betaregConfint#1", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 600, "output_tokens": 22}}
+{"id": "betaregPredict#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betaregResiduals#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "loglin#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 526, "output_tokens": 22}}
+{"id": "loglm#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 563, "output_tokens": 22}}
+{"id": "loglmResiduals#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 526, "output_tokens": 22}}
+{"id": "loglmAnova#0", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 563, "output_tokens": 22}}
+{"id": "getInitial#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "getInitial#1", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 530, "output_tokens": 22}}
+{"id": "proj#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "modelTables#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "seContrast#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "replications#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 497, "output_tokens": 22}}
+{"id": "alias#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "dummyCoef#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "dummyCoef#1", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 513, "output_tokens": 22}}
+{"id": "negativeBinomial#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1462, "output_tokens": 22}}
+{"id": "thetaMl#0", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 1636, "output_tokens": 22}}
+{"id": "thetaMl#1", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 514, "output_tokens": 22}}
+{"id": "glmNb#0", "answers": {"faithful": 0.5}, "usage": {"input_tokens": 604, "output_tokens": 22}}
+{"id": "glmNb#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1765, "output_tokens": 22}}
+{"id": "glmNb#2", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 2004, "output_tokens": 22}}
+{"id": "glmNbAnova#0", "answers": {"faithful": 0.52}, "usage": {"input_tokens": 604, "output_tokens": 22}}
+{"id": "ksmooth#0", "answers": {"faithful": 0.59}, "usage": {"input_tokens": 545, "output_tokens": 22}}
+{"id": "predictSmoothSpline#0", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 1510, "output_tokens": 22}}
+{"id": "loess#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1209, "output_tokens": 22}}
+{"id": "predictLoess#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1196, "output_tokens": 22}}
+{"id": "predictLoess#1", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "loessSmooth#0", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 605, "output_tokens": 22}}
+{"id": "backSpline#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 773, "output_tokens": 22}}
+{"id": "pprPredict#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1400, "output_tokens": 22}}
+{"id": "arima#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 949, "output_tokens": 22}}
+{"id": "specAr#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 583, "output_tokens": 22}}
+{"id": "fft#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 529, "output_tokens": 22}}
+{"id": "kernel#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 535, "output_tokens": 22}}
+{"id": "specPgram#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 925, "output_tokens": 22}}
+{"id": "kalmanLike#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanLike#1", "answers": {"faithful": 0.97}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "kalmanRun#0", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanSmooth#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanForecast#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanForecast#1", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 537, "output_tokens": 22}}
+{"id": "structTS#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 508, "output_tokens": 22}}
+{"id": "pnorm#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 510, "output_tokens": 22}}
+{"id": "distSummary#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 599, "output_tokens": 22}}
+{"id": "RNGkind#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "RNGkind#1", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "RNGkind#2", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 518, "output_tokens": 22}}
+{"id": "nextRNGStream#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 516, "output_tokens": 22}}
+{"id": "nextRNGStream#1", "answers": {"faithful": 0.17}, "usage": {"input_tokens": 606, "output_tokens": 22}}
+{"id": "nextRNGStream#2", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 600, "output_tokens": 22}}
+{"id": "nextRNGSubStream#0", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 518, "output_tokens": 22}}
+{"id": "tTest#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 696, "output_tokens": 22}}
+{"id": "chisqTest#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 736, "output_tokens": 22}}
+{"id": "fisherTest#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 632, "output_tokens": 22}}
+{"id": "fisherTest#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 637, "output_tokens": 22}}
+{"id": "wilcoxTest#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 564, "output_tokens": 22}}
+{"id": "corTest#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 672, "output_tokens": 22}}
+{"id": "corTest#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 593, "output_tokens": 22}}
+{"id": "oddsRatio#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 670, "output_tokens": 22}}
+{"id": "oddsRatio#1", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 561, "output_tokens": 22}}
+{"id": "tost#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 696, "output_tokens": 22}}
+{"id": "binomDiffEquivalenceTest#0", "answers": {"faithful": 0.43}, "usage": {"input_tokens": 714, "output_tokens": 22}}
+{"id": "tTOST#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 1000, "output_tokens": 22}}
+{"id": "tsumTOST#0", "answers": {"faithful": 0.55}, "usage": {"input_tokens": 997, "output_tokens": 22}}
+{"id": "bootTTOST#0", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 1244, "output_tokens": 22}}
+{"id": "logTOST#0", "answers": {"faithful": 0.38}, "usage": {"input_tokens": 1000, "output_tokens": 22}}
+{"id": "wilcoxTOST#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 795, "output_tokens": 22}}
+{"id": "boschlooTest#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 625, "output_tokens": 22}}
+{"id": "goodmanKruskalGamma#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 575, "output_tokens": 22}}
+{"id": "kruskalTest#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "friedmanTest#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 558, "output_tokens": 22}}
+{"id": "cochranQTest#0", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "quadeTest#0", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "flignerTest#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 589, "output_tokens": 22}}
+{"id": "moodTest#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 556, "output_tokens": 22}}
+{"id": "onewayTest#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 591, "output_tokens": 22}}
+{"id": "shapiroTest#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 544, "output_tokens": 22}}
+{"id": "mantelhaenTest#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 704, "output_tokens": 22}}
+{"id": "ansariTest#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 647, "output_tokens": 22}}
+{"id": "brunnerMunzelTest#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 702, "output_tokens": 22}}
+{"id": "aov#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 1854, "output_tokens": 22}}
+{"id": "aov#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 698, "output_tokens": 22}}
+{"id": "aov#2", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 1408, "output_tokens": 22}}
+{"id": "TukeyHSD#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 760, "output_tokens": 22}}
+{"id": "lm#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1479, "output_tokens": 22}}
+{"id": "lm#1", "answers": {"faithful": 0.73}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "confint#0", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "confint#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 541, "output_tokens": 22}}
+{"id": "predict#0", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "predict#1", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 544, "output_tokens": 22}}
+{"id": "predict#2", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 549, "output_tokens": 22}}
+{"id": "lmHatvalues#0", "answers": {"faithful": 0.68}, "usage": {"input_tokens": 1290, "output_tokens": 22}}
+{"id": "lmInfluence#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 916, "output_tokens": 22}}
+{"id": "lmInfluenceMeasures#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1097, "output_tokens": 22}}
+{"id": "glmInfluence#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmInfluenceMeasures#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 1244, "output_tokens": 22}}
+{"id": "glm#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 610, "output_tokens": 22}}
+{"id": "glm#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1691, "output_tokens": 22}}
+{"id": "glm#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmSummary#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmSummary#1", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 849, "output_tokens": 22}}
+{"id": "glmResiduals#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmResiduals#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmHatvalues#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmRstandard#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmCooksDistance#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmPredict#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmPredict#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 511, "output_tokens": 22}}
+{"id": "glmConfint#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmConfint#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 548, "output_tokens": 22}}
+{"id": "step#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 649, "output_tokens": 22}}
+{"id": "step#1", "answers": {"faithful": 0.61}, "usage": {"input_tokens": 1549, "output_tokens": 22}}
+{"id": "stepAIC#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 649, "output_tokens": 22}}
+{"id": "drop1#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 649, "output_tokens": 22}}
+{"id": "add1#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 649, "output_tokens": 22}}
+{"id": "extractAIC#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "svyglm#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1882, "output_tokens": 22}}
+{"id": "survfitCoxph#0", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 2428, "output_tokens": 22}}
+{"id": "survfitCoxph#1", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 1548, "output_tokens": 22}}
+{"id": "vcovHC#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1405, "output_tokens": 22}}
+{"id": "vcovCL#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 1529, "output_tokens": 22}}
+{"id": "coeftest#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1405, "output_tokens": 22}}
+{"id": "coeftest#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 703, "output_tokens": 22}}
+{"id": "coefci#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1405, "output_tokens": 22}}
+{"id": "coefci#1", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "glmAnova#0", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1163, "output_tokens": 22}}
+{"id": "glmAnova#1", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmAnova#2", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 628, "output_tokens": 22}}
+{"id": "modelMatrix#0", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 672, "output_tokens": 22}}
+{"id": "anova#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "anova#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 691, "output_tokens": 22}}
+{"id": "aovSummary#0", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1408, "output_tokens": 22}}
+{"id": "aovSummary#1", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 691, "output_tokens": 22}}
+{"id": "Anova#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 635, "output_tokens": 22}}
+{"id": "Anova#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 786, "output_tokens": 22}}
+{"id": "mauchlyTest#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 545, "output_tokens": 22}}
+{"id": "etaSquared#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "etaSquared#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 690, "output_tokens": 22}}
+{"id": "omegaSquared#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "epsilonSquared#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "aovEz#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 643, "output_tokens": 22}}
+{"id": "dunnTest#0", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 729, "output_tokens": 22}}
+{"id": "glhtDunnett#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 676, "output_tokens": 22}}
+{"id": "williamsTest#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 609, "output_tokens": 22}}
+{"id": "kendallW#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 589, "output_tokens": 22}}
+{"id": "survdiff#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 707, "output_tokens": 22}}
+{"id": "survfit#0", "answers": {"faithful": 0.61}, "usage": {"input_tokens": 578, "output_tokens": 22}}
+{"id": "rmst2#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 932, "output_tokens": 22}}
+{"id": "coxph#0", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1473, "output_tokens": 22}}
+{"id": "coxph#1", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "coxph#2", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1573, "output_tokens": 22}}
+{"id": "coxphResiduals#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1473, "output_tokens": 22}}
+{"id": "survSplit#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 521, "output_tokens": 22}}
+{"id": "survSplit#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 611, "output_tokens": 22}}
+{"id": "tmerge#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "tmerge#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "tmerge#2", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 523, "output_tokens": 22}}
+{"id": "tmerge#3", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 674, "output_tokens": 22}}
+{"id": "tmergeCounts#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "tmergeCounts#1", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "clogit#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 938, "output_tokens": 22}}
+{"id": "kappa2#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 531, "output_tokens": 22}}
+{"id": "roc#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 854, "output_tokens": 22}}
+{"id": "auc#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "coords#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "coords#1", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 743, "output_tokens": 22}}
+{"id": "smoothRoc#0", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "ciCoords#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1059, "output_tokens": 22}}
+{"id": "ciCoords#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 656, "output_tokens": 22}}
+{"id": "ciAuc#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "rocTest#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 1183, "output_tokens": 22}}
+{"id": "varRoc#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "covRoc#0", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 978, "output_tokens": 22}}
+{"id": "covRoc#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 970, "output_tokens": 22}}
+{"id": "diagnosticTests#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 1303, "output_tokens": 22}}
+{"id": "blandAltman#0", "answers": {"faithful": 0.58}, "usage": {"input_tokens": 1002, "output_tokens": 22}}
+{"id": "blandAltmanRegression#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1485, "output_tokens": 22}}
+{"id": "blandAltmanRepeated#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 708, "output_tokens": 22}}
+{"id": "mcreg#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 731, "output_tokens": 22}}
+{"id": "mcreg#1", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 738, "output_tokens": 22}}
+{"id": "mcreg#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 707, "output_tokens": 22}}
+{"id": "ICC#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1530, "output_tokens": 22}}
+{"id": "factanal#0", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 698, "output_tokens": 22}}
+{"id": "omega#0", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 2804, "output_tokens": 22}}
+{"id": "cuminc#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 814, "output_tokens": 22}}
+{"id": "timepoints#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 684, "output_tokens": 22}}
+{"id": "crr#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1106, "output_tokens": 22}}
+{"id": "predictCrr#0", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 1106, "output_tokens": 22}}
+{"id": "survreg#0", "answers": {"faithful": 0.58}, "usage": {"input_tokens": 1407, "output_tokens": 22}}
+{"id": "survreg#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 583, "output_tokens": 22}}
+{"id": "survregPredict#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 1362, "output_tokens": 22}}
+{"id": "survregResiduals#0", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 1169, "output_tokens": 22}}
+{"id": "ssizeCT#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 505, "output_tokens": 22}}
+{"id": "ssizeCT#1", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 643, "output_tokens": 22}}
+{"id": "ssizeCT#2", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1340, "output_tokens": 22}}
+{"id": "powerCT#0", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 643, "output_tokens": 22}}
+{"id": "ssizeEpi#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 534, "output_tokens": 22}}
+{"id": "powerEpi#0", "answers": {"faithful": 0.61}, "usage": {"input_tokens": 542, "output_tokens": 22}}
+{"id": "numDEpi#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 519, "output_tokens": 22}}
+{"id": "ph2single#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "powerEpiInt#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 599, "output_tokens": 22}}
+{"id": "ssizePaired2x2#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 503, "output_tokens": 22}}
+{"id": "gsdesignNormal#0", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 637, "output_tokens": 22}}
+{"id": "chol#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 535, "output_tokens": 22}}
+{"id": "qr#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrCoef#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrQy#0", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "qrQty#0", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "qrResid#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrFitted#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "determinant#0", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 513, "output_tokens": 22}}
+{"id": "determinant#1", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 501, "output_tokens": 22}}
+{"id": "svd#0", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 570, "output_tokens": 22}}
+{"id": "eigen#0", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 578, "output_tokens": 22}}
+{"id": "eigen#1", "answers": {"faithful": 0.56}, "usage": {"input_tokens": 656, "output_tokens": 22}}
+{"id": "schur#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 603, "output_tokens": 22}}
+{"id": "lu#0", "answers": {"faithful": 0.53}, "usage": {"input_tokens": 636, "output_tokens": 22}}
+{"id": "prcomp#0", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 692, "output_tokens": 22}}
+{"id": "table#0", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 513, "output_tokens": 22}}
+{"id": "xtabs#0", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 543, "output_tokens": 22}}
+{"id": "xtabs#1", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 543, "output_tokens": 22}}
+{"id": "ftable#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 547, "output_tokens": 22}}
+{"id": "addmargins#0", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 543, "output_tokens": 22}}
+{"id": "propTable#0", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 528, "output_tokens": 22}}
+{"id": "marginTable#0", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 528, "output_tokens": 22}}
+{"id": "naOmit#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 489, "output_tokens": 22}}
+{"id": "density#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 780, "output_tokens": 22}}
+{"id": "boxplotStats#0", "answers": {"faithful": 0.61}, "usage": {"input_tokens": 555, "output_tokens": 22}}
+{"id": "modes#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 491, "output_tokens": 22}}
+{"id": "scale#0", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 527, "output_tokens": 22}}
+{"id": "tapply#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 500, "output_tokens": 22}}
+{"id": "split#0", "answers": {"faithful": 0.15}, "usage": {"input_tokens": 481, "output_tokens": 22}}
+{"id": "aggregate#0", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 500, "output_tokens": 22}}
+{"id": "merge#0", "answers": {"faithful": 0.43}, "usage": {"input_tokens": 519, "output_tokens": 22}}
+{"id": "merge#1", "answers": {"faithful": 0.58}, "usage": {"input_tokens": 541, "output_tokens": 22}}
+{"id": "merge#2", "answers": {"faithful": 0.38}, "usage": {"input_tokens": 550, "output_tokens": 22}}
+{"id": "merge#3", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 586, "output_tokens": 22}}
+{"id": "subset#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 523, "output_tokens": 22}}
+{"id": "subset#1", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 500, "output_tokens": 22}}
+{"id": "subset#2", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 486, "output_tokens": 22}}
+{"id": "fromRows#0", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 498, "output_tokens": 22}}
+{"id": "pivotLonger#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 538, "output_tokens": 22}}
+{"id": "pivotLonger#1", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 575, "output_tokens": 22}}
+{"id": "pivotWider#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 552, "output_tokens": 22}}
+{"id": "pivotWider#1", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 532, "output_tokens": 22}}
+{"id": "medpolish#0", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 685, "output_tokens": 22}}
+{"id": "polyroot#0", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 503, "output_tokens": 22}}
+{"id": "lmer#0", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 1076, "output_tokens": 22}}
+{"id": "lmerContest#0", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 1219, "output_tokens": 22}}
+{"id": "lmerContest#1", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 624, "output_tokens": 22}}
+{"id": "lmerContest#2", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 605, "output_tokens": 22}}
+{"id": "lmerSummary#0", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 1219, "output_tokens": 22}}
+{"id": "lmerSummary#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 690, "output_tokens": 22}}
+{"id": "lmerAnova#0", "answers": {"faithful": 0.73}, "usage": {"input_tokens": 890, "output_tokens": 22}}
+{"id": "lmerAnova#1", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1510, "output_tokens": 22}}
+{"id": "lmerAnova#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 787, "output_tokens": 22}}
+{"id": "lmerAnova#3", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 762, "output_tokens": 22}}
+{"id": "glmer#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1733, "output_tokens": 22}}
+{"id": "glmerSummary#0", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1733, "output_tokens": 22}}
+{"id": "glmerSummary#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1111, "output_tokens": 22}}
+{"id": "glmerAnova#0", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 916, "output_tokens": 22}}
+{"id": "glmerAnova#1", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 1837, "output_tokens": 22}}
+{"id": "glmerAnova#2", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 581, "output_tokens": 22}}
+{"id": "glmerAnova#3", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 731, "output_tokens": 22}}
+{"id": "glmerPredict#0", "answers": {"faithful": 0.41}, "usage": {"input_tokens": 789, "output_tokens": 22}}
+{"id": "glmerPredict#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1733, "output_tokens": 22}}
+{"id": "lmerPredict#0", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 619, "output_tokens": 22}}
+{"id": "lmerPredict#1", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 1076, "output_tokens": 22}}
+{"id": "simulateLmer#0", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1078, "output_tokens": 22}}
+{"id": "simulateGlmer#0", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "simulateGlmer#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 1574, "output_tokens": 22}}
+{"id": "bootMerLmer#0", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 1081, "output_tokens": 22}}
+{"id": "bootMerLmer#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1228, "output_tokens": 22}}
+{"id": "bootMerGlmer#0", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "bootMerGlmer#1", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 1574, "output_tokens": 22}}
+{"id": "bootMerGlmer#2", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 798, "output_tokens": 22}}
+{"id": "clmm#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 850, "output_tokens": 22}}
+{"id": "clmm#1", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmm#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 2077, "output_tokens": 22}}
+{"id": "clmm#3", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 489, "output_tokens": 22}}
+{"id": "clmmSummary#0", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 850, "output_tokens": 22}}
+{"id": "clmmSummary#1", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmmVcov#0", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 850, "output_tokens": 22}}
+{"id": "clmmVcov#1", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmmPredict#0", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 850, "output_tokens": 22}}
+{"id": "clmmPredict#1", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "clmmPredict#2", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 2077, "output_tokens": 22}}
+{"id": "clmmAnova#0", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 850, "output_tokens": 22}}
+{"id": "clmmAnova#1", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 492, "output_tokens": 22}}
+{"id": "coxme#0", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 747, "output_tokens": 22}}
+{"id": "coxme#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1677, "output_tokens": 22}}
+{"id": "coxmePredict#0", "answers": {"faithful": 0.63}, "usage": {"input_tokens": 747, "output_tokens": 22}}
+{"id": "coxmePredict#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1677, "output_tokens": 22}}
+{"id": "coxmeAnova#0", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 747, "output_tokens": 22}}
+{"id": "coxmeAnova#1", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1677, "output_tokens": 22}}
+{"id": "edge:tTest one-sided less", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 683, "output_tokens": 22}}
+{"id": "edge:tTest one-sided greater paired", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 682, "output_tokens": 22}}
+{"id": "edge:tTest equal values (sd 0, error or NaN)", "answers": {"faithful": 0.41}, "usage": {"input_tokens": 697, "output_tokens": 22}}
+{"id": "edge:tTest tiny p", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 726, "output_tokens": 22}}
+{"id": "edge:tTest conf level 0.99 var.equal", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 705, "output_tokens": 22}}
+{"id": "edge:wilcoxTest ties warning", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 626, "output_tokens": 22}}
+{"id": "edge:wilcoxTest one sample conf int", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 630, "output_tokens": 22}}
+{"id": "edge:chisqTest small expected (warning)", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 729, "output_tokens": 22}}
+{"id": "edge:chisqTest goodness of fit", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 673, "output_tokens": 22}}
+{"id": "edge:chisqTest 4x5", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 1316, "output_tokens": 22}}
+{"id": "edge:fisherTest 2x2 zero cell", "answers": {"faithful": 0.73}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "edge:fisherTest less", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "edge:binomTest extreme", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 662, "output_tokens": 22}}
+{"id": "edge:binomTest greater", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 666, "output_tokens": 22}}
+{"id": "edge:propTest two groups", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 683, "output_tokens": 22}}
+{"id": "edge:propTest one group no correction", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 684, "output_tokens": 22}}
+{"id": "edge:corTest spearman ties", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 622, "output_tokens": 22}}
+{"id": "edge:corTest kendall less", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 590, "output_tokens": 22}}
+{"id": "edge:corTest perfect", "answers": {"faithful": 0.68}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "edge:shapiroTest", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 547, "output_tokens": 22}}
+{"id": "edge:kruskalTest", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "edge:pairwiseTTest holm", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 598, "output_tokens": 22}}
+{"id": "edge:fTest", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 679, "output_tokens": 22}}
+{"id": "edge:mcnemarTest", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "edge:ksTest", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 566, "output_tokens": 22}}
+{"id": "edge:bartlettTest", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "edge:oneway", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 592, "output_tokens": 22}}
+{"id": "edge:lm aliased coefficient", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 1519, "output_tokens": 22}}
+{"id": "edge:lm summary aliased", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 1519, "output_tokens": 22}}
+{"id": "edge:lm perfect fit summary (warning)", "answers": {"faithful": 0.57}, "usage": {"input_tokens": 1045, "output_tokens": 22}}
+{"id": "edge:lm long name and 12 levels", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 4191, "output_tokens": 22}}
+{"id": "edge:lm anova 12 levels", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 693, "output_tokens": 22}}
+{"id": "edge:lm no intercept", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1199, "output_tokens": 22}}
+{"id": "edge:lm with NA rows", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1285, "output_tokens": 22}}
+{"id": "edge:lm interaction", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 1813, "output_tokens": 22}}
+{"id": "edge:anova two models", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 640, "output_tokens": 22}}
+{"id": "edge:glm separation (warning)", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 923, "output_tokens": 22}}
+{"id": "edge:glm poisson", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 872, "output_tokens": 22}}
+{"id": "edge:glm gamma", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 917, "output_tokens": 22}}
+{"id": "edge:glm anova", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 687, "output_tokens": 22}}
+{"id": "edge:glm quasibinomial", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 881, "output_tokens": 22}}
+{"id": "edge:survfit all censored", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 798, "output_tokens": 22}}
+{"id": "edge:survfit one event", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 941, "output_tokens": 22}}
+{"id": "edge:survfit two groups", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1369, "output_tokens": 22}}
+{"id": "edge:survdiff", "answers": {"faithful": 0.59}, "usage": {"input_tokens": 706, "output_tokens": 22}}
+{"id": "edge:coxph", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 2061, "output_tokens": 22}}
+{"id": "edge:coxph no events in a group (warning)", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 1618, "output_tokens": 22}}
+{"id": "edge:emmeans 12 levels", "answers": {"faithful": 0.45}, "usage": {"input_tokens": 3002, "output_tokens": 22}}
+{"id": "edge:emmeans pairwise", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 1128, "output_tokens": 22}}
+{"id": "edge:emmeans a factor named df", "answers": {"faithful": 0.58}, "usage": {"input_tokens": 914, "output_tokens": 22}}
+{"id": "edge:metagen k = 2", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 1194, "output_tokens": 22}}
+{"id": "edge:metagen no heterogeneity", "answers": {"faithful": 0.34}, "usage": {"input_tokens": 1141, "output_tokens": 22}}
+{"id": "edge:metagen large heterogeneity", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 1411, "output_tokens": 22}}
+{"id": "edge:metabin zero cells", "answers": {"faithful": 0.51}, "usage": {"input_tokens": 1365, "output_tokens": 22}}
+{"id": "edge:rma REML", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 974, "output_tokens": 22}}
+{"id": "edge:prcomp one column", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 543, "output_tokens": 22}}
+{"id": "edge:prcomp scale", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 916, "output_tokens": 22}}
+{"id": "edge:kmeans 3", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 707, "output_tokens": 22}}
+{"id": "edge:hclust", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 661, "output_tokens": 22}}
+{"id": "edge:factanal one factor", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 824, "output_tokens": 22}}
+{"id": "edge:arima short series", "answers": {"faithful": 0.57}, "usage": {"input_tokens": 909, "output_tokens": 22}}
+{"id": "edge:arima with drift", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 983, "output_tokens": 22}}
+{"id": "edge:acf", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 718, "output_tokens": 22}}
+{"id": "edge:boxTest", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 540, "output_tokens": 22}}
+{"id": "edge:holtWinters no seasonal", "answers": {"faithful": 0.67}, "usage": {"input_tokens": 745, "output_tokens": 22}}
+{"id": "edge:boxplotStats with NaN", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 551, "output_tokens": 22}}
+{"id": "edge:quantile types", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 482, "output_tokens": 22}}
+{"id": "edge:table many levels", "answers": {"faithful": 0.97}, "usage": {"input_tokens": 608, "output_tokens": 22}}
+{"id": "edge:tapply", "answers": {"faithful": 0.38}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "edge:readCsv Japanese names", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 622, "output_tokens": 22}}
+{"id": "edge:readCsv empty", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 539, "output_tokens": 22}}
+{"id": "edge:readCsv all NA column", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 565, "output_tokens": 22}}
+{"id": "edge:readCsv long names", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 656, "output_tokens": 22}}
+{"id": "edge:readCsv warning (ragged)", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "edge:lmer", "answers": {"faithful": 0.82}, "usage": {"input_tokens": 1227, "output_tokens": 22}}
+{"id": "edge:lmer singular (warning)", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 1257, "output_tokens": 22}}
+{"id": "edge:powerTTest solve n", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 601, "output_tokens": 22}}
+{"id": "edge:powerTTest one sided", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 597, "output_tokens": 22}}
+{"id": "edge:powerPropTest", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 612, "output_tokens": 22}}
+{"id": "edge:roc", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 980, "output_tokens": 22}}
+{"id": "edge:roc perfect", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 750, "output_tokens": 22}}
+{"id": "edge:tukeyHSD", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 736, "output_tokens": 22}}
+{"id": "edge:friedmanTest", "answers": {"faithful": 0.95}, "usage": {"input_tokens": 558, "output_tokens": 22}}
+{"id": "edge:infinite input t", "answers": {"faithful": 0.59}, "usage": {"input_tokens": 637, "output_tokens": 22}}
+{"id": "edge:empty-ish two values", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 666, "output_tokens": 22}}

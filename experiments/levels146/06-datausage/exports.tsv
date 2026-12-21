@@ -1,0 +1,923 @@
+balTab	Causal inference	src/causal/balance.ts	./causal	BalTabResult
+matchWeights	Causal inference	src/causal/balance.ts	./causal	number[]
+tableOneSmd	Causal inference	src/causal/balance.ts	./causal	number
+match	Causal inference	src/causal/match.ts	./causal	MatchResult
+mediate	Causal inference	src/causal/mediate.ts	./causal	MediateResult
+mediationMonteCarlo	Causal inference	src/causal/mediationProcedures.ts	./causal	MediationMonteCarloResult
+moderatedMediation	Causal inference	src/causal/mediationProcedures.ts	./causal	ModeratedMediationResult
+sobelTest	Causal inference	src/causal/mediationProcedures.ts	./causal	SobelTestResult
+johnsonNeyman	Causal inference	src/causal/moderation.ts	./causal	JohnsonNeymanResult
+simSlopes	Causal inference	src/causal/moderation.ts	./causal	SimSlopesResult
+trimWeights	Causal inference	src/causal/weightit.ts	./causal	WeightitResult | number[]
+weightit	Causal inference	src/causal/weightit.ts	./causal	WeightitResult
+weightSummary	Causal inference	src/causal/weightit.ts	./causal	WeightSummaryResult
+aggregate	Data frames	src/data/grouping.ts	.,./descriptive	DataFrame
+split	Data frames	src/data/grouping.ts	.,./descriptive	Map<string, DataFrame> | Map<string, number[]> | Map<string, T[]>
+tapply	Data frames	src/data/grouping.ts	.,./descriptive	TapplyResult<R>
+cummax	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number[]
+cummin	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number[]
+cumprod	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number[]
+cumsum	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number[]
+diff	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number[]
+mean	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+median	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+prod	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+range	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	[number, number]
+sd	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+sum	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+variance	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+weightedMean	Descriptive statistics	src/descriptive/basic.ts	.,./descriptive	number
+boxplotStats	Descriptive statistics	src/descriptive/boxplotStats.ts	.,./descriptive	BoxplotStatsResult
+cor	Descriptive statistics	src/descriptive/cov.ts	.,./descriptive	number | number | number[][]
+cov	Descriptive statistics	src/descriptive/cov.ts	.,./descriptive	number | number | number[][]
+fromRows	Data frames	src/descriptive/dataFrames.ts	.,./descriptive	DataFrame
+merge	Data frames	src/descriptive/dataFrames.ts	.,./descriptive	DataFrame
+subset	Data frames	src/descriptive/dataFrames.ts	.,./descriptive	DataFrame
+toRows	Data frames	src/descriptive/dataFrames.ts	.,./descriptive	DataRow[]
+bwNrd	Descriptive statistics	src/descriptive/density.ts	.,./descriptive	number
+bwNrd0	Descriptive statistics	src/descriptive/density.ts	.,./descriptive	number
+density	Descriptive statistics	src/descriptive/density.ts	.,./descriptive	KernelDensityResult
+factanal	Agreement, reliability and factor analysis	src/descriptive/factanal.ts	.,./tests	FactanalResult
+ecdf	Descriptive statistics	src/descriptive/hist.ts	.,./descriptive	(q: number) => number
+hist	Descriptive statistics	src/descriptive/hist.ts	.,./descriptive	HistResult
+pretty	Descriptive statistics	src/descriptive/hist.ts	.,./descriptive	number[]
+lowess	Descriptive statistics	src/descriptive/lowess.ts	.,./descriptive,./smoothing	{ x: number[]; y: number[]; }
+completeCases	Data frames	src/descriptive/missing.ts	.,./descriptive	boolean[]
+naOmit	Data frames	src/descriptive/missing.ts	.,./descriptive	number[] | T[] | D
+cv	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	number
+geometricMean	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	number
+kurtosis	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	number
+meanAD	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	number
+modes	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	{ value: number[]; frequency: number; }
+scale	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	{ scaled: number[][]; center?: number[]; scale?: number[]; }
+skewness	Descriptive statistics	src/descriptive/moments.ts	.,./descriptive	number
+omega	Agreement, reliability and factor analysis	src/descriptive/omega.ts	.,./tests	OmegaResult
+pivotLonger	Data frames	src/descriptive/pivot.ts	.,./descriptive	DataFrame
+pivotWider	Data frames	src/descriptive/pivot.ts	.,./descriptive	DataFrame
+cusum	Descriptive statistics	src/descriptive/qcc.ts	.,./descriptive	CusumResult
+ewma	Descriptive statistics	src/descriptive/qcc.ts	.,./descriptive	EwmaResult
+ewmaSmooth	Descriptive statistics	src/descriptive/qcc.ts	.,./descriptive	EwmaSmoothResult
+qcc	Descriptive statistics	src/descriptive/qcc.ts	.,./descriptive	QccResult
+shewhartRules	Descriptive statistics	src/descriptive/qcc.ts	.,./descriptive	QccViolations
+medianChart	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	MedianChartResult
+mqcc	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	MqccResult
+ocCurves	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	OcCurvesResult
+paretoChart	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	ParetoChartResult
+processCapability	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	ProcessCapabilityResult
+qccGroups	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	QccGroupsResult
+qccOverdispersionTest	Descriptive statistics	src/descriptive/qccTools.ts	.,./descriptive	QccOverdispersionTestResult
+ppoints	Descriptive statistics	src/descriptive/qq.ts	.,./descriptive	number[]
+qqline	Descriptive statistics	src/descriptive/qq.ts	.,./descriptive	{ intercept: number; slope: number; }
+qqnorm	Descriptive statistics	src/descriptive/qq.ts	.,./descriptive	QqnormResult
+fivenum	Descriptive statistics	src/descriptive/quantile.ts	.,./descriptive	[number, number, number, number, number]
+IQR	Descriptive statistics	src/descriptive/quantile.ts	.,./descriptive	number
+mad	Descriptive statistics	src/descriptive/quantile.ts	.,./descriptive	number
+quantile	Descriptive statistics	src/descriptive/quantile.ts	.,./descriptive	number | number[]
+rank	Descriptive statistics	src/descriptive/rank.ts	.,./descriptive	number[]
+cut	Descriptive statistics	src/descriptive/table.ts	.,./descriptive	number[]
+findInterval	Descriptive statistics	src/descriptive/table.ts	.,./descriptive	number[]
+table	Descriptive statistics	src/descriptive/table.ts	.,./descriptive	{ values: number[]; counts: number[]; }
+tabulate	Descriptive statistics	src/descriptive/table.ts	.,./descriptive	number[]
+unique	Descriptive statistics	src/descriptive/table.ts	.,./descriptive	number[]
+addmargins	Descriptive statistics	src/descriptive/xtabs.ts	.,./descriptive	ContingencyTable
+ftable	Descriptive statistics	src/descriptive/xtabs.ts	.,./descriptive	FlatTable
+marginTable	Descriptive statistics	src/descriptive/xtabs.ts	.,./descriptive	ContingencyTable
+propTable	Descriptive statistics	src/descriptive/xtabs.ts	.,./descriptive	ContingencyTable
+xtabs	Descriptive statistics	src/descriptive/xtabs.ts	.,./descriptive	ContingencyTable
+darcsine	Distributions	src/distributions/arcsine.ts	.,./distributions	VectorResult<T>
+parcsine	Distributions	src/distributions/arcsine.ts	.,./distributions	VectorResult<T>
+qarcsine	Distributions	src/distributions/arcsine.ts	.,./distributions	VectorResult<T>
+dbeta	Distributions	src/distributions/beta.ts	.,./distributions	VectorResult<T>
+pbeta	Distributions	src/distributions/beta.ts	.,./distributions	VectorResult<T>
+qbeta	Distributions	src/distributions/beta.ts	.,./distributions	VectorResult<T>
+dbinom	Distributions	src/distributions/binomial.ts	.,./distributions	VectorResult<T>
+pbinom	Distributions	src/distributions/binomial.ts	.,./distributions	VectorResult<T>
+qbinom	Distributions	src/distributions/binomial.ts	.,./distributions	VectorResult<T>
+pbirthday	Distributions	src/distributions/birthday.ts	.,./distributions	number
+qbirthday	Distributions	src/distributions/birthday.ts	.,./distributions	number
+pbvnorm	Distributions	src/distributions/bvnorm.ts	.,./distributions	number
+dcauchy	Distributions	src/distributions/cauchy.ts	.,./distributions	VectorResult<T>
+pcauchy	Distributions	src/distributions/cauchy.ts	.,./distributions	VectorResult<T>
+qcauchy	Distributions	src/distributions/cauchy.ts	.,./distributions	VectorResult<T>
+dchisq	Distributions	src/distributions/chisq.ts	.,./distributions	VectorResult<T>
+pchisq	Distributions	src/distributions/chisq.ts	.,./distributions	VectorResult<T>
+qchisq	Distributions	src/distributions/chisq.ts	.,./distributions	VectorResult<T>
+dexp	Distributions	src/distributions/exponential.ts	.,./distributions	VectorResult<T>
+pexp	Distributions	src/distributions/exponential.ts	.,./distributions	VectorResult<T>
+qexp	Distributions	src/distributions/exponential.ts	.,./distributions	VectorResult<T>
+df	Distributions	src/distributions/f.ts	.,./distributions	VectorResult<T>
+pf	Distributions	src/distributions/f.ts	.,./distributions	VectorResult<T>
+qf	Distributions	src/distributions/f.ts	.,./distributions	VectorResult<T>
+dgamma	Distributions	src/distributions/gamma.ts	.,./distributions	VectorResult<T>
+pgamma	Distributions	src/distributions/gamma.ts	.,./distributions	VectorResult<T>
+qgamma	Distributions	src/distributions/gamma.ts	.,./distributions	VectorResult<T>
+dgeom	Distributions	src/distributions/geometric.ts	.,./distributions	VectorResult<T>
+pgeom	Distributions	src/distributions/geometric.ts	.,./distributions	VectorResult<T>
+qgeom	Distributions	src/distributions/geometric.ts	.,./distributions	VectorResult<T>
+dhyper	Distributions	src/distributions/hypergeometric.ts	.,./distributions	VectorResult<T>
+phyper	Distributions	src/distributions/hypergeometric.ts	.,./distributions	VectorResult<T>
+qhyper	Distributions	src/distributions/hypergeometric.ts	.,./distributions	VectorResult<T>
+dinvgamma	Distributions	src/distributions/invgamma.ts	.,./distributions	VectorResult<T>
+pinvgamma	Distributions	src/distributions/invgamma.ts	.,./distributions	VectorResult<T>
+qinvgamma	Distributions	src/distributions/invgamma.ts	.,./distributions	VectorResult<T>
+dkumar	Distributions	src/distributions/kumaraswamy.ts	.,./distributions	VectorResult<T>
+pkumar	Distributions	src/distributions/kumaraswamy.ts	.,./distributions	VectorResult<T>
+qkumar	Distributions	src/distributions/kumaraswamy.ts	.,./distributions	VectorResult<T>
+dlaplace	Distributions	src/distributions/laplace.ts	.,./distributions	VectorResult<T>
+plaplace	Distributions	src/distributions/laplace.ts	.,./distributions	VectorResult<T>
+qlaplace	Distributions	src/distributions/laplace.ts	.,./distributions	VectorResult<T>
+dlogis	Distributions	src/distributions/logistic.ts	.,./distributions	VectorResult<T>
+plogis	Distributions	src/distributions/logistic.ts	.,./distributions	VectorResult<T>
+qlogis	Distributions	src/distributions/logistic.ts	.,./distributions	VectorResult<T>
+dlnorm	Distributions	src/distributions/lognormal.ts	.,./distributions	VectorResult<T>
+plnorm	Distributions	src/distributions/lognormal.ts	.,./distributions	VectorResult<T>
+qlnorm	Distributions	src/distributions/lognormal.ts	.,./distributions	VectorResult<T>
+dmultinom	Distributions	src/distributions/multinomial.ts	.,./distributions	number
+pmvnorm	Distributions	src/distributions/mvt.ts	.,./distributions	MvtProbability
+pmvt	Distributions	src/distributions/mvt.ts	.,./distributions	MvtProbability
+qmvnorm	Distributions	src/distributions/mvt.ts	.,./distributions	number
+qmvt	Distributions	src/distributions/mvt.ts	.,./distributions	number
+dnbinom	Distributions	src/distributions/negbinomial.ts	.,./distributions	VectorResult<T>
+pnbinom	Distributions	src/distributions/negbinomial.ts	.,./distributions	VectorResult<T>
+qnbinom	Distributions	src/distributions/negbinomial.ts	.,./distributions	VectorResult<T>
+dnorm	Distributions	src/distributions/normal.ts	.,./distributions	VectorResult<T>
+pnorm	Distributions	src/distributions/normal.ts	.,./distributions	VectorResult<T>
+qnorm	Distributions	src/distributions/normal.ts	.,./distributions	VectorResult<T>
+dpareto	Distributions	src/distributions/pareto.ts	.,./distributions	VectorResult<T>
+ppareto	Distributions	src/distributions/pareto.ts	.,./distributions	VectorResult<T>
+qpareto	Distributions	src/distributions/pareto.ts	.,./distributions	VectorResult<T>
+dpois	Distributions	src/distributions/poisson.ts	.,./distributions	VectorResult<T>
+ppois	Distributions	src/distributions/poisson.ts	.,./distributions	VectorResult<T>
+qpois	Distributions	src/distributions/poisson.ts	.,./distributions	VectorResult<T>
+dsignrank	Distributions	src/distributions/signrank.ts	.,./distributions	VectorResult<T>
+psignrank	Distributions	src/distributions/signrank.ts	.,./distributions	VectorResult<T>
+qsignrank	Distributions	src/distributions/signrank.ts	.,./distributions	VectorResult<T>
+psmirnov	Distributions	src/distributions/smirnov.ts	.,./distributions	number | number[]
+qsmirnov	Distributions	src/distributions/smirnov.ts	.,./distributions	number | number[]
+rsmirnov	Random numbers	src/distributions/smirnov.ts	.,./distributions	number[]
+distSummary	Distributions	src/distributions/summary.ts	.,./distributions	DistSummary
+dt	Distributions	src/distributions/t.ts	.,./distributions	VectorResult<T>
+pt	Distributions	src/distributions/t.ts	.,./distributions	VectorResult<T>
+qt	Distributions	src/distributions/t.ts	.,./distributions	VectorResult<T>
+dtriang	Distributions	src/distributions/triangular.ts	.,./distributions	VectorResult<T>
+ptriang	Distributions	src/distributions/triangular.ts	.,./distributions	VectorResult<T>
+qtriang	Distributions	src/distributions/triangular.ts	.,./distributions	VectorResult<T>
+ptukey	Distributions	src/distributions/tukey.ts	.,./distributions	VectorResult<T>
+qtukey	Distributions	src/distributions/tukey.ts	.,./distributions	VectorResult<T>
+dunif	Distributions	src/distributions/uniform.ts	.,./distributions	VectorResult<T>
+punif	Distributions	src/distributions/uniform.ts	.,./distributions	VectorResult<T>
+qunif	Distributions	src/distributions/uniform.ts	.,./distributions	VectorResult<T>
+dweibull	Distributions	src/distributions/weibull.ts	.,./distributions	VectorResult<T>
+pweibull	Distributions	src/distributions/weibull.ts	.,./distributions	VectorResult<T>
+qweibull	Distributions	src/distributions/weibull.ts	.,./distributions	VectorResult<T>
+dwilcox	Distributions	src/distributions/wilcox.ts	.,./distributions	VectorResult<T>
+pwilcox	Distributions	src/distributions/wilcox.ts	.,./distributions	VectorResult<T>
+qwilcox	Distributions	src/distributions/wilcox.ts	.,./distributions	VectorResult<T>
+localeDe	Output	src/format/de.ts	./locales	FormatLocale
+localeEs	Output	src/format/es.ts	./locales	FormatLocale
+localeFr	Output	src/format/fr.ts	./locales	FormatLocale
+format	Output	src/format/index.ts	./format	string
+print	Output	src/format/index.ts	./format	void
+resolveText	Output	src/format/index.ts	./format	string
+toBlocks	Output	src/format/index.ts	./format	Block[]
+localeJa	Output	src/format/ja.ts	./format	FormatLocale
+localeKo	Output	src/format/ko.ts	./locales	FormatLocale
+localeEn	Output	src/format/locale.ts	./format	FormatLocale
+localePt	Output	src/format/pt.ts	./locales	FormatLocale
+localeZh	Output	src/format/zh.ts	./locales	FormatLocale
+cronbachAlpha	Agreement, reliability and factor analysis	src/htest/agreement.ts	.,./tests	CronbachAlphaResult
+icc	Agreement, reliability and factor analysis	src/htest/agreement.ts	.,./tests	IccResult
+kappa2	Agreement, reliability and factor analysis	src/htest/agreement.ts	.,./tests	Required<KappaResult>
+kappamFleiss	Agreement, reliability and factor analysis	src/htest/agreement.ts	.,./tests	KappaResult
+partialR	Agreement, reliability and factor analysis	src/htest/agreement.ts	.,./tests	number
+ansariTest	Hypothesis tests	src/htest/ansariTest.ts	.,./tests	HTest
+aov	Linear models and ANOVA	src/htest/aov.ts	.,./tests	LmFormulaResult | LmFormulaResult | AovStrataFit
+TukeyHSD	Multiple comparisons	src/htest/aov.ts	.,./tests	TukeyHSDResult
+zTest	Hypothesis tests	src/htest/aov.ts	.,./tests	HTest
+binomCI	Hypothesis tests	src/htest/binomCI.ts	.,./tests	BinomCIResult
+binomTest	Hypothesis tests	src/htest/binomTest.ts	.,./tests	BinomTestResult
+blandAltman	Agreement, reliability and factor analysis	src/htest/blandAltman.ts	.,./tests	BlandAltmanResult
+blandAltmanRegression	Agreement, reliability and factor analysis	src/htest/blandAltmanMore.ts	.,./tests	BlandAltmanRegressionResult
+blandAltmanRepeated	Agreement, reliability and factor analysis	src/htest/blandAltmanMore.ts	.,./tests	BlandAltmanRepeatedResult
+boschlooTest	Hypothesis tests	src/htest/boschlooTest.ts	.,./tests	BoschlooTestResult
+brunnerMunzelTest	Hypothesis tests	src/htest/brunnerMunzelTest.ts	.,./tests	HTest
+chisqTest	Hypothesis tests	src/htest/chisqTest.ts	.,./tests	ChisqTestResult | ChisqTestFactorsResult
+ciCoords	Hypothesis tests	src/htest/ciCoords.ts	.,./tests	CiCoordsResult
+frdAllPairsConoverTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+frdAllPairsNemenyiTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+frdManyOneNemenyiTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+kwAllPairsConoverTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+kwAllPairsNemenyiTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+kwManyOneConoverTest	Multiple comparisons	src/htest/conoverNemenyi.ts	.,./tests	PMCMRResult
+corTest	Hypothesis tests	src/htest/cor.ts	.,./tests	CorTestResult
+diagnosticTests	Hypothesis tests	src/htest/diagnosticTests.ts	.,./tests	DiagnosticTestsResult
+cohensD	Effect sizes and power	src/htest/effectSize.ts	.,./tests	CohensDResult
+epsilonSquared	Effect sizes and power	src/htest/effectSize.ts	.,./tests	AnovaEffectSizeTable
+etaSquared	Effect sizes and power	src/htest/effectSize.ts	.,./tests	AnovaEffectSizeTable
+hedgesG	Effect sizes and power	src/htest/effectSize.ts	.,./tests	CohensDResult
+omegaSquared	Effect sizes and power	src/htest/effectSize.ts	.,./tests	AnovaEffectSizeTable
+binomDiffEquivalenceTest	Hypothesis tests	src/htest/equivalence.ts	.,./tests	BinomDiffEquivalenceTestResult
+tost	Hypothesis tests	src/htest/equivalence.ts	.,./tests	TostResult
+fisherTest	Hypothesis tests	src/htest/fisherTest.ts	.,./tests	FisherTestResult
+free1way	Hypothesis tests	src/htest/free1way.ts	.,./tests	Free1wayResult
+free1wayConfint	Hypothesis tests	src/htest/free1way.ts	.,./tests	number[][]
+free1waySummary	Hypothesis tests	src/htest/free1way.ts	.,./tests	Free1waySummary
+powerFree1wayTest	Hypothesis tests	src/htest/free1way.ts	.,./tests	{ n: number; delta: number[]; mu: number[]; sigLevel: number; power: number; alternative: string; link: Free1wayLink; warnings: string[]; }
+rfree1way	Hypothesis tests	src/htest/free1way.ts	.,./tests	{ y: (number | string)[]; groups: string[]; blocks?: string[]; }
+grubbsTest	Hypothesis tests	src/htest/grubbs.ts	.,./tests	GrubbsTestResult
+pgrubbs	Distributions	src/htest/grubbs.ts	.,./tests	VectorResult<T>
+qgrubbs	Distributions	src/htest/grubbs.ts	.,./tests	VectorResult<T>
+gsdesignBinomial	Effect sizes and power	src/htest/gsdesign.ts	.,./tests	GsdesignResult
+gsdesignNormal	Effect sizes and power	src/htest/gsdesign.ts	.,./tests	GsdesignResult
+gsdesignSurvival	Effect sizes and power	src/htest/gsdesign.ts	.,./tests	GsdesignResult
+ICC	Agreement, reliability and factor analysis	src/htest/iccPsych.ts	.,./tests	ICCResult
+ksTest	Hypothesis tests	src/htest/ksTest.ts	.,./tests	KsTestResult
+leveneTest	Hypothesis tests	src/htest/leveneTest.ts	.,./tests	LeveneTestResult
+mantelhaenTest	Hypothesis tests	src/htest/mantelhaenTest.ts	.,./tests	MantelhaenTestResult
+mcnemarTest	Hypothesis tests	src/htest/mcnemarTest.ts	.,./tests	McnemarTestResult
+mcreg	Agreement, reliability and factor analysis	src/htest/mcreg.ts	.,./tests	McregResult
+multiclassRoc	Hypothesis tests	src/htest/multiclassRoc.ts	.,./tests	MulticlassRocResult
+dscfAllPairsTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+dunnettTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+dunnTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	DunnTestResult
+gamesHowellTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+glhtDunnett	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	GlhtDunnettResult
+kwAllPairsDunnTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+kwManyOneDunnTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+manyOneUTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+tamhaneT2Test	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+tukeyTest	Multiple comparisons	src/htest/multipleComparisons.ts	.,./tests	PMCMRResult
+adTest	Hypothesis tests	src/htest/normalityTests.ts	.,./tests	NormalityTestResult
+cvmTest	Hypothesis tests	src/htest/normalityTests.ts	.,./tests	CvmTestResult
+lillieTest	Hypothesis tests	src/htest/normalityTests.ts	.,./tests	NormalityTestResult
+pearsonTest	Hypothesis tests	src/htest/normalityTests.ts	.,./tests	NormalityTestResult
+sfTest	Hypothesis tests	src/htest/normalityTests.ts	.,./tests	NormalityTestResult
+onewayTest	Hypothesis tests	src/htest/onewayTest.ts	.,./tests	OnewayTestResult
+shapiroTest	Hypothesis tests	src/htest/onewayTest.ts	.,./tests	Omit<HTest, "alternative">
+pAdjust	Multiple comparisons	src/htest/pAdjust.ts	.,./tests	number[]
+pairwisePropTest	Multiple comparisons	src/htest/pairwise.ts	.,./tests	PairwiseResult
+pairwiseTTest	Multiple comparisons	src/htest/pairwise.ts	.,./tests	PairwiseResult
+pairwiseWilcoxTest	Multiple comparisons	src/htest/pairwise.ts	.,./tests	PairwiseResult
+poissonTest	Hypothesis tests	src/htest/poissonTest.ts	.,./tests	PoissonTestResult
+polychor	Agreement, reliability and factor analysis	src/htest/polycor.ts	.,./tests	PolychorStdErrResult | PolycorResult
+polyserial	Agreement, reliability and factor analysis	src/htest/polycor.ts	.,./tests	PolyserialStdErrResult | PolycorResult
+powerAnovaTest	Effect sizes and power	src/htest/power.ts	.,./tests	PowerAnovaTestResult
+powerPropTest	Effect sizes and power	src/htest/power.ts	.,./tests	PowerPropTestResult
+powerTTest	Effect sizes and power	src/htest/power.ts	.,./tests	PowerTTestResult
+propTest	Hypothesis tests	src/htest/propTest.ts	.,./tests	PropTestResult
+cohenES	Effect sizes and power	src/htest/pwr.ts	.,./tests	CohenESResult
+esH	Effect sizes and power	src/htest/pwr.ts	.,./tests	number
+esW1	Effect sizes and power	src/htest/pwr.ts	.,./tests	number
+esW2	Effect sizes and power	src/htest/pwr.ts	.,./tests	number
+pwr2p2nTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	Pwr2p2nTestResult
+pwr2pTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	Pwr2pTestResult
+pwrAnovaTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrAnovaTestResult
+pwrChisqTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrChisqTestResult
+pwrF2Test	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrF2TestResult
+pwrNormTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrNormTestResult
+pwrPTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	Pwr2pTestResult
+pwrRTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrRTestResult
+pwrT2nTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrT2nTestResult
+pwrTTest	Effect sizes and power	src/htest/pwr.ts	.,./tests	PwrTTestResult
+cochranQTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	ChisqStatTestResult
+flignerTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	ChisqStatTestResult
+friedmanTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	ChisqStatTestResult
+kruskalTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	ChisqStatTestResult
+moodTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	HTest
+pageTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	HTest
+quadeTest	Hypothesis tests	src/htest/rankTests.ts	.,./tests	QuadeTestResult
+auc	Hypothesis tests	src/htest/roc.ts	.,./tests	AucResult
+coords	Hypothesis tests	src/htest/roc.ts	.,./tests	CoordsResult
+roc	Hypothesis tests	src/htest/roc.ts	.,./tests	RocResult
+ciAuc	Hypothesis tests	src/htest/rocTest.ts	.,./tests	CiAucResult
+rocTest	Hypothesis tests	src/htest/rocTest.ts	.,./tests	RocTestResult
+covRoc	Hypothesis tests	src/htest/rocVar.ts	.,./tests	VarRocResult
+powerRocTest	Hypothesis tests	src/htest/rocVar.ts	.,./tests	PowerRocTestResult
+varRoc	Hypothesis tests	src/htest/rocVar.ts	.,./tests	VarRocResult
+epiSsequb	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+epiSsequc	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+epiSsninfb	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+epiSsninfc	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+epiSssupb	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+epiSssupc	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	EpiResult
+numDEpi	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	number | NumDEpiPilotResult
+ph2simon	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	SimonDesignResult
+ph2single	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	Ph2singleResult
+powerCT	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	number | PowerCTPilotResult
+powerEpi	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	number | PowerEpiPilotResult
+powerPaired2x2	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	PowerPaired2x2Result
+ssizeCT	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	SSizeCTResult | SSizeCTPilotResult
+ssizeEpi	Effect sizes and power	src/htest/sampleSize.ts	.,./tests	number | SSizeEpiPilotResult
+epiSssimpleestb	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	number
+epiSssimpleestc	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	number
+powerEpiInt	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	PowerEpiIntResult
+powerStratify	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	number
+ssizeEpiInt	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	SsizeEpiIntResult
+ssizePaired2x2	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	SsizePaired2x2Result
+ssizeStratify	Effect sizes and power	src/htest/sampleSizeExtra.ts	.,./tests	number
+kendallW	Agreement, reliability and factor analysis	src/htest/scheffe.ts	.,./tests	KendallWResult
+scheffePostHoc	Multiple comparisons	src/htest/scheffe.ts	.,./tests	ScheffePostHocResult
+scheffeTest	Multiple comparisons	src/htest/scheffe.ts	.,./tests	PMCMRResult
+selectionDesign	Effect sizes and power	src/htest/selectionDesign.ts	.,./tests	SelectionDesignResult
+smoothRoc	Hypothesis tests	src/htest/smoothRoc.ts	.,./tests	SmoothRocResult
+goodmanKruskalGamma	Hypothesis tests	src/htest/tableTests.ts	.,./tests	GoodmanKruskalGammaResult
+gTest	Hypothesis tests	src/htest/tableTests.ts	.,./tests	GTestResult
+lblTest	Hypothesis tests	src/htest/tableTests.ts	.,./tests	HTest
+stuartMaxwellTest	Hypothesis tests	src/htest/tableTests.ts	.,./tests	StuartMaxwellTestResult
+seSpPPVNPV	Survival analysis	src/htest/timeROC.ts	.,./tests	SeSpPPVNPVResult
+survivalROC	Survival analysis	src/htest/timeROC.ts	.,./tests	SurvivalROCResult
+timeROC	Survival analysis	src/htest/timeROC.ts	.,./tests	TimeROCResult
+timeROCAucCurve	Survival analysis	src/htest/timeROC.ts	.,./tests	TimeROCAucCurveResult
+timeROCAucDiff	Survival analysis	src/htest/timeROC.ts	.,./tests	TimeROCAucDiffResult
+timeROCCompare	Survival analysis	src/htest/timeROC.ts	.,./tests	TimeROCCompareResult
+timeROCConfint	Survival analysis	src/htest/timeROC.ts	.,./tests	TimeROCConfintResult
+bootTTOST	Hypothesis tests	src/htest/tostExtra.ts	.,./tests	BootTTOSTResult
+logTOST	Hypothesis tests	src/htest/tostExtra.ts	.,./tests	LogTOSTResult
+wilcoxTOST	Hypothesis tests	src/htest/tostExtra.ts	.,./tests	WilcoxTOSTResult
+jonckheereTest	Hypothesis tests	src/htest/trendTests.ts	.,./tests	JonckheereTestResult
+propTrendTest	Hypothesis tests	src/htest/trendTests.ts	.,./tests	PropTrendTestResult
+coxEquality	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+coxEquivalence	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+coxNis	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+mcnemarSampleSize	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleMeanEquality	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleMeanEquivalence	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleMeanNis	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleProportionEquality	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleProportionEquivalence	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleProportionNis	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleSurvivalEquality	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleSurvivalEquivalence	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+twoSampleSurvivalNis	Effect sizes and power	src/htest/trialSize.ts	.,./tests	number
+tTest	Hypothesis tests	src/htest/tTest.ts	.,./tests	TTestResult
+tsumTOST	Hypothesis tests	src/htest/tTOST.ts	.,./tests	TTOSTResult
+tTOST	Hypothesis tests	src/htest/tTOST.ts	.,./tests	TTOSTResult
+binomDiffCI	Hypothesis tests	src/htest/twoByTwo.ts	.,./tests	BinomDiffCIResult
+binomRatioCI	Hypothesis tests	src/htest/twoByTwo.ts	.,./tests	BinomRatioCIResult
+oddsRatio	Hypothesis tests	src/htest/twoByTwo.ts	.,./tests	OddsRatioResult
+bartlettTest	Hypothesis tests	src/htest/varTest.ts	.,./tests	BartlettTestResult
+varTest	Hypothesis tests	src/htest/varTest.ts	.,./tests	VarTestResult
+wpCorrelation	Effect sizes and power	src/htest/webPower.ts	.,./tests	WpCorrelationResult
+wpRmanova	Effect sizes and power	src/htest/webPower.ts	.,./tests	WpRmanovaResult
+wilcoxTest	Hypothesis tests	src/htest/wilcoxTest.ts	.,./tests	WilcoxTestResult
+shirleyWilliamsTest	Multiple comparisons	src/htest/williams.ts	.,./tests	WilliamsTestResult
+williamsTest	Multiple comparisons	src/htest/williams.ts	.,./tests	WilliamsTestResult
+setWarningHandler	Hypothesis tests	src/internal/warnings.ts	.,./distributions,./mixed,./tests	WarningHandler | null
+readCsv	Data files	src/io/delim.ts	./io	ReadTableResult
+readCsv2	Data files	src/io/delim.ts	./io	ReadTableResult
+readDelim	Data files	src/io/delim.ts	./io	ReadTableResult
+readDelim2	Data files	src/io/delim.ts	./io	ReadTableResult
+readTable	Data files	src/io/delim.ts	./io	ReadTableResult
+asFactor	Data files	src/io/haven.ts	./io	AsFactorResult
+readDta	Data files	src/io/haven.ts	./io	DataFileResult
+readPor	Data files	src/io/haven.ts	./io	DataFileResult
+readSas	Data files	src/io/haven.ts	./io	DataFileResult
+readSav	Data files	src/io/haven.ts	./io	DataFileResult
+readXpt	Data files	src/io/haven.ts	./io	DataFileResult
+excelSheets	Data files	src/io/readxl.ts	./io	string[]
+readXlsx	Data files	src/io/readxl.ts	./io	ReadXlsxResult
+backsolve	Linear algebra	src/linalg/basic.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+crossprod	Linear algebra	src/linalg/basic.ts	.,./linalg	number[][]
+forwardsolve	Linear algebra	src/linalg/basic.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+tcrossprod	Linear algebra	src/linalg/basic.ts	.,./linalg	number[][]
+chol	Linear algebra	src/linalg/chol.ts	.,./linalg	number[][] | CholPivotResult | number[][] | CholPivotResult
+chol2inv	Linear algebra	src/linalg/chol.ts	.,./linalg	number[][]
+eigen	Linear algebra	src/linalg/eigen.ts	.,./linalg	EigenResult
+expm	Linear algebra	src/linalg/expm.ts	.,./linalg	number[][]
+ginv	Linear algebra	src/linalg/kappa.ts	.,./linalg	number[][]
+kappa	Linear algebra	src/linalg/kappa.ts	.,./linalg	number
+lu	Linear algebra	src/linalg/lu.ts	.,./linalg	LuResult
+prcomp	Linear algebra	src/linalg/lu.ts	.,./linalg	PrcompResult
+norm	Linear algebra	src/linalg/norm.ts	.,./linalg	number
+add	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+cbind	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][] | DataFrame
+diag	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+divide	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+kronecker	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+matMul	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][]
+matrix	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][]
+multiply	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+outer	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][]
+rbind	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][] | DataFrame
+seq	Linear algebra	src/linalg/ops.ts	.,./linalg	number[]
+subtract	Linear algebra	src/linalg/ops.ts	.,./linalg	number[] | number[][]
+t	Linear algebra	src/linalg/ops.ts	.,./linalg	number[][]
+qr	Linear algebra	src/linalg/qr.ts	.,./linalg	QR
+qrCoef	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+qrFitted	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+qrQ	Linear algebra	src/linalg/qr.ts	.,./linalg	number[][]
+qrQty	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+qrQy	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+qrR	Linear algebra	src/linalg/qr.ts	.,./linalg	number[][]
+qrResid	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][] | number[] | number[][]
+qrSolve	Linear algebra	src/linalg/qr.ts	.,./linalg	number[] | number[][]
+qrX	Linear algebra	src/linalg/qr.ts	.,./linalg	number[][]
+schur	Linear algebra	src/linalg/schur.ts	.,./linalg	SchurResult
+det	Linear algebra	src/linalg/solve.ts	.,./linalg	number
+determinant	Linear algebra	src/linalg/solve.ts	.,./linalg	Determinant
+rcond	Linear algebra	src/linalg/solve.ts	.,./linalg	number
+solve	Linear algebra	src/linalg/solve.ts	.,./linalg	number[][] | number[] | number[] | number[][]
+svd	Linear algebra	src/linalg/svd.ts	.,./linalg	SvdResult
+genqInterval	Meta-analysis	src/meta/genq.ts	.,./tests	[number, number]
+pWeightedChisq	Meta-analysis	src/meta/genq.ts	.,./tests	number
+metabin	Meta-analysis	src/meta/metabin.ts	.,./tests	MetaResult
+baujat	Meta-analysis	src/meta/metaextra.ts	.,./tests	{ x: number[]; y: number[]; studlab: string[]; }
+metabias	Meta-analysis	src/meta/metaextra.ts	.,./tests	MetabiasResult
+metacum	Meta-analysis	src/meta/metaextra.ts	.,./tests	MetaInfluenceResult
+metainf	Meta-analysis	src/meta/metaextra.ts	.,./tests	MetaInfluenceResult
+metareg	Meta-analysis	src/meta/metaextra.ts	.,./tests	RmaResult
+metaSubgroup	Meta-analysis	src/meta/metaextra.ts	.,./tests	MetaSubgroupResult
+trimfill	Meta-analysis	src/meta/metaextra.ts	.,./tests	TrimfillResult
+heterogeneityIntervals	Meta-analysis	src/meta/metagen.ts	.,./tests	{ H: number; lH: number; uH: number; I2: number; lI2: number; uI2: number; }
+metagen	Meta-analysis	src/meta/metagen.ts	.,./tests	MetaResult
+metacont	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+metacor	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+metainc	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+metamean	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+metaprop	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+metapropGlmm	Meta-analysis	src/meta/metaother.ts	.,./tests	MetapropGlmmResult
+metarate	Meta-analysis	src/meta/metaother.ts	.,./tests	MetaResult
+decompDesign	Meta-analysis	src/meta/netmeta.ts	.,./tests	DecompDesignResult
+discomb	Meta-analysis	src/meta/netmeta.ts	.,./tests	NetcombResult
+netcomb	Meta-analysis	src/meta/netmeta.ts	.,./tests	NetcombResult
+netconnection	Meta-analysis	src/meta/netmeta.ts	.,./tests	{ "n.subnets": number; k: number; n: number; m: number; D: TreatmentMatrix; subnet: Record<string, number>; }
+netleague	Meta-analysis	src/meta/netmeta.ts	.,./tests	string[][]
+netmeasures	Meta-analysis	src/meta/netmeta.ts	.,./tests	{ proportion: Record<string, number>; warnings: string[]; }
+netmeta	Meta-analysis	src/meta/netmeta.ts	.,./tests	NetmetaResult
+netposet	Meta-analysis	src/meta/netmeta.ts	.,./tests	number[][]
+netrank	Meta-analysis	src/meta/netmeta.ts	.,./tests	Record<string, number>
+netsplit	Meta-analysis	src/meta/netmeta.ts	.,./tests	Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & { "prop.random": number[]; "prop.common": number[]; warnings: string[]; }
+pairwise	Meta-analysis	src/meta/netmeta.ts	.,./tests	{ TE: number[]; seTE: number[]; treat1: string[]; treat2: string[]; studlab: string[]; }
+ranktest	Meta-analysis	src/meta/ranktest.ts	.,./tests	RanktestResult
+rmaGlmm	Meta-analysis	src/meta/rmaGlmm.ts	.,./tests	RmaGlmmResult
+rmaMh	Meta-analysis	src/meta/rmaMh.ts	.,./tests	RmaMhResult
+rmaPeto	Meta-analysis	src/meta/rmaMh.ts	.,./tests	RmaMhResult
+rmaMv	Meta-analysis	src/meta/rmaMv.ts	.,./tests	RmaMvResult
+confintRmaMv	Meta-analysis	src/meta/rmaMvProfile.ts	.,./tests	ConfintRmaMvResult
+profileRmaMv	Meta-analysis	src/meta/rmaMvProfile.ts	.,./tests	ProfileRmaMvResult
+predictRmaMv	Meta-analysis	src/meta/rmaRobust.ts	.,./tests	{ pred: number[]; se: number[]; "ci.lb": number[]; "ci.ub": number[]; "pi.lb": number[]; "pi.ub": number[]; "tau2.level": (string | null)[]; "gamma2.level": (string | null)[]; warnings: string[]; }
+robustRma	Meta-analysis	src/meta/rmaRobust.ts	.,./tests	RobustRmaResult
+vcalc	Meta-analysis	src/meta/vcalc.ts	.,./tests	VcalcResult
+anova	Linear models and ANOVA	src/models/anovaSequential.ts	.,./tests	AnovaTable
+aovSummary	Linear models and ANOVA	src/models/anovaSequential.ts	.,./tests	AovStrataSummary | AnovaTable | AnovaTable | AovStrataSummary
+aovEz	Linear models and ANOVA	src/models/aovEz.ts	.,./tests	AovEzResult
+alias	Linear models and ANOVA	src/models/aovTables.ts	./regression	AliasResult
+dummyCoef	Linear models and ANOVA	src/models/aovTables.ts	./regression	Record<string, { names: string[]; values: number[]; }>
+modelTables	Linear models and ANOVA	src/models/aovTables.ts	./regression	ModelTablesResult
+proj	Linear models and ANOVA	src/models/aovTables.ts	./regression	ProjResult | ProjStrataResult
+replications	Linear models and ANOVA	src/models/aovTables.ts	./regression	ReplicationsResult
+seContrast	Linear models and ANOVA	src/models/aovTables.ts	./regression	number | number[]
+betareg	Regression	src/models/betareg.ts	./regression	BetaregResult
+betaregConfint	Regression	src/models/betareg.ts	./regression	BetaregConfintResult
+betaregPredict	Regression	src/models/betareg.ts	./regression	number[] | number[][]
+betaregResiduals	Regression	src/models/betareg.ts	./regression	number[]
+betaregSummary	Regression	src/models/betareg.ts	./regression	BetaregSummaryResult
+btAbilities	Regression	src/models/bradleyterry.ts	./regression	BtAbilitiesResult
+btm	Regression	src/models/bradleyterry.ts	./regression	BtmResult
+countsToBinomial	Regression	src/models/bradleyterry.ts	./regression	CountsToBinomialResult
+qvcalc	Regression	src/models/bradleyterry.ts	./regression	QvcalcResult
+worstErrors	Regression	src/models/bradleyterry.ts	./regression	[number, number]
+Anova	Linear models and ANOVA	src/models/carAnova.ts	.,./tests	AnovaTable
+clm	Regression	src/models/clm.ts	./regression	ClmResult
+clmAnova	Regression	src/models/clm.ts	./regression	ClmAnovaResult
+clmConfint	Regression	src/models/clm.ts	./regression	ClmConfintResult
+clmNominalTest	Regression	src/models/clm.ts	./regression	ClmTestResult
+clmPredict	Regression	src/models/clm.ts	./regression	ClmPredictResult
+clmScaleTest	Regression	src/models/clm.ts	./regression	ClmTestResult
+clmSummary	Regression	src/models/clm.ts	./regression	ClmSummaryResult
+clmVcov	Regression	src/models/clm.ts	./regression	ClmVcovResult
+clmm	Mixed models	src/models/clmm.ts	./mixed	ClmmResult
+clmmAnova	Mixed models	src/models/clmm.ts	./mixed	ClmAnovaResult
+clmmPredict	Mixed models	src/models/clmm.ts	./mixed	ClmmPredictResult
+clmmSummary	Mixed models	src/models/clmm.ts	./mixed	ClmmSummaryResult
+clmmVcov	Mixed models	src/models/clmm.ts	./mixed	ClmmVcovResult
+clogit	Survival analysis	src/models/clogit.ts	.,./tests	ClogitResult
+coefci	Linear models and ANOVA	src/models/coeftest.ts	.,./tests	CoefciResult
+coeftest	Linear models and ANOVA	src/models/coeftest.ts	.,./tests	CoeftestResult
+crr	Survival analysis	src/models/competingRisks.ts	.,./tests	CrrResult
+cuminc	Survival analysis	src/models/competingRisks.ts	.,./tests	CumincResult
+predictCrr	Survival analysis	src/models/competingRisks.ts	.,./tests	number[][]
+timepoints	Survival analysis	src/models/competingRisks.ts	.,./tests	TimepointsResult
+coxme	Mixed models	src/models/coxme.ts	./mixed	CoxmeResult
+coxmeAnova	Mixed models	src/models/coxme.ts	./mixed	CoxmeAnovaResult
+coxmePredict	Mixed models	src/models/coxme.ts	./mixed	number[]
+coxph	Survival analysis	src/models/coxph.ts	.,./tests	CoxphResult | CoxphFormulaResult
+coxphResiduals	Survival analysis	src/models/coxphResiduals.ts	.,./tests	number[][]
+coxZph	Survival analysis	src/models/coxZph.ts	.,./tests	CoxZphResult
+contrast	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmGrid
+emmConfint	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmSummary
+emmeans	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmGrid | EmmList
+emmSummary	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmSummary
+emmTest	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmSummary
+emtrends	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmGrid | EmtrendsList
+jointTests	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmSummary
+pairs	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmGrid
+regrid	Estimated marginal means	src/models/emmeans.ts	./emmeans	EmmGrid
+refGrid	Estimated marginal means	src/models/emmGrid.ts	./emmeans	EmmGrid
+emmprep	Estimated marginal means	src/models/emmRma.ts	./emmeans	EmmprepObject
+geeAnova	Regression	src/models/gee.ts	./regression	GeeAnovaResult
+geeglm	Regression	src/models/gee.ts	./regression	GeeResult
+geePredict	Regression	src/models/gee.ts	./regression	number[]
+geeQIC	Regression	src/models/gee.ts	./regression	GeeQICResult
+geeSummary	Regression	src/models/gee.ts	./regression	GeeSummaryResult
+geeVcov	Regression	src/models/gee.ts	./regression	GeeVcovResult
+glm	Generalized linear models	src/models/glm.ts	.,./tests	GlmFormulaResult | GlmResult
+glmCooksDistance	Generalized linear models	src/models/glm.ts	.,./tests	number[]
+glmHatvalues	Generalized linear models	src/models/glm.ts	.,./tests	number[]
+glmPredict	Generalized linear models	src/models/glm.ts	.,./tests	{ fit: number[]; seFit: number[]; nonEstimable?: number[]; warnings?: string[]; }
+glmResiduals	Generalized linear models	src/models/glm.ts	.,./tests	number[]
+glmRstandard	Generalized linear models	src/models/glm.ts	.,./tests	number[]
+glmSummary	Generalized linear models	src/models/glm.ts	.,./tests	GlmSummary
+glmAnova	Generalized linear models	src/models/glmAnova.ts	.,./tests	GlmAnovaResult
+glmConfint	Generalized linear models	src/models/glmConfint.ts	.,./tests	{ lower: number[]; upper: number[]; }
+glmer	Mixed models	src/models/glmer.ts	./mixed	GlmerResult
+glmerAnova	Mixed models	src/models/glmerAnova.ts	./mixed	GlmerAnovaTable | LmerCompareTable
+glmerSummary	Mixed models	src/models/glmerSummary.ts	./mixed	GlmerSummary
+glmNb	Generalized linear models	src/models/glmNb.ts	./regression	GlmNbFormulaResult | GlmNbResult
+glmNbAnova	Generalized linear models	src/models/glmNb.ts	./regression	GlmNbAnovaResult
+negativeBinomial	Generalized linear models	src/models/glmNb.ts	./regression	GlmFamilySpec
+thetaMd	Generalized linear models	src/models/glmNb.ts	./regression	ThetaResult
+thetaMl	Generalized linear models	src/models/glmNb.ts	./regression	ThetaMlResult
+thetaMm	Generalized linear models	src/models/glmNb.ts	./regression	ThetaResult
+cvGlmnet	Regression	src/models/glmnet.ts	./regression	CvGlmnetResult
+glmnet	Regression	src/models/glmnet.ts	./regression	GlmnetScalarResult | GlmnetMultinomialResult
+glmnetCoef	Regression	src/models/glmnet.ts	./regression	number[][] | Record<string, number[][]>
+glmnetPredict	Regression	src/models/glmnet.ts	./regression	number[][] | string[][] | number[][][]
+glmCovratio	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	number[]
+glmDfbeta	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	number[][]
+glmDfbetas	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	number[][]
+glmDffits	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	number[]
+glmInfluence	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	LmInfluence
+glmInfluenceMeasures	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	InfluenceMeasures
+glmRstudent	Generalized linear models	src/models/influenceMeasures.ts	.,./tests	number[]
+lmCovratio	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	number[]
+lmDfbeta	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	number[][]
+lmDfbetas	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	number[][]
+lmDffits	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	number[]
+lmInfluence	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	LmInfluence
+lmInfluenceMeasures	Linear models and ANOVA	src/models/influenceMeasures.ts	.,./tests	InfluenceMeasures
+kenwardRoger	Estimated marginal means	src/models/kenwardRoger.ts	./emmeans	KenwardRoger
+confint	Linear models and ANOVA	src/models/lm.ts	.,./tests	{ lower: number[]; upper: number[]; }
+lm	Linear models and ANOVA	src/models/lm.ts	.,./tests	LmFormulaResult | LmResult
+predict	Linear models and ANOVA	src/models/lm.ts	.,./tests	{ fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; }
+lmer	Mixed models	src/models/lmer.ts	./mixed	LmerResult
+lmerAnova	Mixed models	src/models/lmerAnova.ts	./mixed	LmerAnovaTable | LmerCompareTable
+lmerContest	Mixed models	src/models/lmerTest.ts	./mixed	LmerContestF | LmerContestT | LmerContestF | LmerContestT
+lmerSummary	Mixed models	src/models/lmerTest.ts	./mixed	LmerSummary
+lmCooksDistance	Linear models and ANOVA	src/models/lmInfluence.ts	.,./tests	number[]
+lmHatvalues	Linear models and ANOVA	src/models/lmInfluence.ts	.,./tests	number[]
+lmRstandard	Linear models and ANOVA	src/models/lmInfluence.ts	.,./tests	number[]
+lmRstudent	Linear models and ANOVA	src/models/lmInfluence.ts	.,./tests	number[]
+loglin	Regression	src/models/loglin.ts	./regression	LoglinResult
+loglm	Regression	src/models/loglin.ts	./regression	LoglmResult
+loglmAnova	Regression	src/models/loglin.ts	./regression	LoglmAnovaResult
+loglmResiduals	Regression	src/models/loglin.ts	./regression	number[]
+mauchlyTest	Linear models and ANOVA	src/models/mauchly.ts	.,./tests	MauchlyTestResult
+confintRma	Meta-analysis	src/models/metaAnalysis.ts	.,./tests	{ random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; "ci.lb": number; "ci.ub": number; }[]; }; digits: Record<string, string>; "ci.null": boolean; "lb.sign": string; "ub.sign": string; "tau2.min": string; warnings: string[]; }
+escalc	Meta-analysis	src/models/metaAnalysis.ts	.,./tests	EscalcResult
+predictRma	Meta-analysis	src/models/metaAnalysis.ts	.,./tests	{ pred: number | number[]; se: number | number[]; "ci.lb": number | number[]; "ci.ub": number | number[]; "pi.lb": number | number[]; "pi.ub": number | number[]; warnings: string[]; }
+regtest	Meta-analysis	src/models/metaAnalysis.ts	.,./tests	{ model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; "ci.lb": number; "ci.ub": number; warnings: string[]; fit?: RmaResult; }
+rma	Meta-analysis	src/models/metaAnalysis.ts	.,./tests	RmaResult
+bootMerGlmer	Mixed models	src/models/mixedBoot.ts	./mixed	MixedBootResult
+bootMerLmer	Mixed models	src/models/mixedBoot.ts	./mixed	MixedBootResult
+confintGlmer	Mixed models	src/models/mixedConfint.ts	./mixed	MixedConfintResult
+confintLmer	Mixed models	src/models/mixedConfint.ts	./mixed	MixedConfintResult
+glmerPredict	Mixed models	src/models/mixedPredict.ts	./mixed	MixedPrediction
+lmerPredict	Mixed models	src/models/mixedPredict.ts	./mixed	MixedPrediction
+simulateGlmer	Mixed models	src/models/mixedSimulate.ts	./mixed	MixedSimulations
+simulateLmer	Mixed models	src/models/mixedSimulate.ts	./mixed	MixedSimulations
+mle	Regression	src/models/mle.ts	./regression	MleFit
+mleConfint	Regression	src/models/mle.ts	./regression	{ names: string[]; lower: number[]; upper: number[]; warnings: string[]; }
+mleProfile	Regression	src/models/mle.ts	./regression	MleProfile[]
+mleSummary	Regression	src/models/mle.ts	./regression	{ names: string[]; estimate: number[]; stdError: number[]; m2logL: number; warnings: string[]; }
+modelMatrix	Linear models and ANOVA	src/models/modelMatrix.ts	.,./tests	ModelMatrixResult
+multinom	Regression	src/models/multinom.ts	./regression	MultinomResult
+multinomAnova	Regression	src/models/multinom.ts	./regression	MultinomAnovaResult
+multinomConfint	Regression	src/models/multinom.ts	./regression	MultinomConfintResult
+multinomPredict	Regression	src/models/multinom.ts	./regression	number[][] | (string | null)[]
+multinomSummary	Regression	src/models/multinom.ts	./regression	MultinomSummaryResult
+multinomVcov	Regression	src/models/multinom.ts	./regression	MultinomVcovResult
+naResid	Linear models and ANOVA	src/models/naAction.ts	.,./tests	(number | T | null)[]
+nls	Regression	src/models/nls.ts	./regression	NlsResult
+nlsAnova	Regression	src/models/nls.ts	./regression	NlsAnovaResult
+nlsConfint	Regression	src/models/nls.ts	./regression	NlsConfintResult
+nlsPredict	Regression	src/models/nls.ts	./regression	number[]
+nlsSummary	Regression	src/models/nls.ts	./regression	NlsSummaryResult
+nlsVcov	Regression	src/models/nls.ts	./regression	number[][]
+polr	Regression	src/models/polr.ts	./regression	PolrResult
+polrAnova	Regression	src/models/polr.ts	./regression	PolrAnovaResult
+polrConfint	Regression	src/models/polr.ts	./regression	PolrConfintResult
+polrPredict	Regression	src/models/polr.ts	./regression	PolrPredictResult
+polrSummary	Regression	src/models/polr.ts	./regression	PolrSummaryResult
+polrVcov	Regression	src/models/polr.ts	./regression	PolrVcovResult
+psiBisquare	Regression	src/models/rlm.ts	./regression	number | number[]
+psiHampel	Regression	src/models/rlm.ts	./regression	number | number[]
+psiHuber	Regression	src/models/rlm.ts	./regression	PsiResult
+rlm	Regression	src/models/rlm.ts	./regression	RlmResult
+rlmSummary	Regression	src/models/rlm.ts	./regression	RlmSummaryResult
+rlmVcov	Regression	src/models/rlm.ts	./regression	RlmVcovResult
+rmst2	Survival analysis	src/models/rmst2.ts	.,./tests	Rmst2Result
+rq	Regression	src/models/rq.ts	./regression	RqResult
+rqAnova	Regression	src/models/rq.ts	./regression	RqWaldResult | RqWaldResult[] | RqWaldResult | RqWaldResult[]
+rqPredict	Regression	src/models/rq.ts	./regression	number[] | number[][]
+rqPredictInterval	Regression	src/models/rq.ts	./regression	RqPredictResult
+rqSummary	Regression	src/models/rq.ts	./regression	RqSummaryResult
+vcovCL	Linear models and ANOVA	src/models/sandwich.ts	.,./tests	VcovResult
+vcovHC	Linear models and ANOVA	src/models/sandwich.ts	.,./tests	VcovResult
+getInitial	Regression	src/models/selfStart.ts	./regression	Record<string, number>
+SSasymp	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSasympOff	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSasympOrig	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSbiexp	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSfol	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSfpl	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSgompertz	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSlogis	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSmicmen	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+SSweibull	Regression	src/models/selfStart.ts	./regression	SelfStartValue
+backSpline	Smoothing	src/models/splines.ts	./smoothing	PolySpline
+bs	Smoothing	src/models/splines.ts	./smoothing	SplineBasis
+interpSpline	Smoothing	src/models/splines.ts	./smoothing	SplineObject
+ns	Smoothing	src/models/splines.ts	./smoothing	SplineBasis
+periodicSpline	Smoothing	src/models/splines.ts	./smoothing	BSpline
+polySpline	Smoothing	src/models/splines.ts	./smoothing	PolySpline
+predictBasis	Smoothing	src/models/splines.ts	./smoothing	SplineBasis
+predictSpline	Smoothing	src/models/splines.ts	./smoothing	{ x: number[]; y: number[]; }
+splineDesign	Smoothing	src/models/splines.ts	./smoothing	number[][]
+splineKnots	Smoothing	src/models/splines.ts	./smoothing	number[]
+splineOrder	Smoothing	src/models/splines.ts	./smoothing	number
+add1	Model selection	src/models/step.ts	.,./tests	AddDropTable
+drop1	Model selection	src/models/step.ts	.,./tests	AddDropTable
+extractAIC	Model selection	src/models/step.ts	.,./tests	[number, number]
+step	Model selection	src/models/step.ts	.,./tests	StepResult<F>
+stepAIC	Model selection	src/models/step.ts	.,./tests	StepResult<F>
+survfitCoxph	Survival analysis	src/models/survfitCoxph.ts	.,./tests	SurvfitCoxphResult
+survdiff	Survival analysis	src/models/survival.ts	.,./tests	SurvdiffResult
+survfit	Survival analysis	src/models/survival.ts	.,./tests	SurvfitResult | SurvfitCoxphResult
+survreg	Survival analysis	src/models/survreg.ts	.,./tests	SurvregResult
+survregPredict	Survival analysis	src/models/survreg.ts	.,./tests	number[] | number[][] | SurvregPredictionResult
+survregResiduals	Survival analysis	src/models/survreg.ts	.,./tests	number[] | number[][]
+survSplit	Survival analysis	src/models/survSplit.ts	.,./tests	DataFrame
+tmerge	Survival analysis	src/models/survSplit.ts	.,./tests	DataFrame
+tmergeCounts	Survival analysis	src/models/survSplit.ts	.,./tests	Record<string, Record<TmergeMatchType, number>>
+svyglm	Generalized linear models	src/models/svyglm.ts	.,./tests	SvyglmResult
+tobit	Regression	src/models/tobit.ts	./regression	TobitResult
+tobitSummary	Regression	src/models/tobit.ts	./regression	TobitSummaryResult
+line	Regression	src/models/tukeyEda.ts	./regression	LineResult
+medpolish	Descriptive statistics	src/models/tukeyEda.ts	.,./descriptive	MedpolishResult
+ca	Multivariate analysis	src/multivariate/ca.ts	./multivariate	CaFit
+caCoord	Multivariate analysis	src/multivariate/ca.ts	./multivariate	CaMatrix | CaCoordMaps
+caSummary	Multivariate analysis	src/multivariate/ca.ts	./multivariate	CaSummary
+cancor	Multivariate analysis	src/multivariate/cancor.ts	./multivariate	CancorResult
+ckmeans	Multivariate analysis	src/multivariate/ckmeans.ts	./multivariate	CkmeansFit
+classIntervals	Multivariate analysis	src/multivariate/classIntervals.ts	./multivariate	ClassIntervalsResult
+cmdscale	Multivariate analysis	src/multivariate/cmdscale.ts	./multivariate	CmdscaleResult
+asDist	Multivariate analysis	src/multivariate/dist.ts	./multivariate	DistResult
+dist	Multivariate analysis	src/multivariate/dist.ts	./multivariate	DistResult
+cutree	Multivariate analysis	src/multivariate/hclust.ts	./multivariate	CutreeResult
+hclust	Multivariate analysis	src/multivariate/hclust.ts	./multivariate	HclustFit
+isoMDS	Multivariate analysis	src/multivariate/isoMDS.ts	./multivariate	IsoMDSResult
+kmeans	Multivariate analysis	src/multivariate/kmeans.ts	./multivariate	KmeansFit
+lda	Multivariate analysis	src/multivariate/lda.ts	./multivariate	LdaFit | LdaCVResult
+ldaPredict	Multivariate analysis	src/multivariate/lda.ts	./multivariate	LdaPrediction
+manova	Multivariate analysis	src/multivariate/manova.ts	./multivariate	ManovaFit
+manovaSummary	Multivariate analysis	src/multivariate/manova.ts	./multivariate	ManovaSummary
+mjca	Multivariate analysis	src/multivariate/mjca.ts	./multivariate	MjcaFit
+naiveBayes	Multivariate analysis	src/multivariate/naiveBayes.ts	./multivariate	NaiveBayesFit
+naiveBayesPredict	Multivariate analysis	src/multivariate/naiveBayes.ts	./multivariate	number[][] | (string | null)[]
+cov2cor	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	number[][]
+covWt	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	CovWtResult
+mahalanobis	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	number[]
+princomp	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	PrincompResult
+princompPredict	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	number[][]
+princompSummary	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	{ sdev: number[]; proportion: number[]; cumulative: number[]; warnings: string[]; }
+promax	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	{ loadings: number[][]; rotmat: number[][]; }
+varimax	Multivariate analysis	src/multivariate/princomp.ts	./multivariate	{ loadings: number[][]; rotmat: number[][]; }
+sammon	Multivariate analysis	src/multivariate/sammon.ts	./multivariate	SammonResult
+silhouette	Multivariate analysis	src/multivariate/silhouette.ts	./multivariate	SilhouetteResult | null
+grad	Numerical methods	src/numerics/deriv.ts	.,./numerics	number[]
+hessian	Numerical methods	src/numerics/deriv.ts	.,./numerics	number[][]
+jacobian	Numerical methods	src/numerics/deriv.ts	.,./numerics	number[][]
+integrate	Numerical methods	src/numerics/integrate.ts	.,./numerics	IntegrateResult
+optimize	Numerical methods	src/numerics/integrate.ts	.,./numerics	{ optimum: number; objective: number; }
+uniroot	Numerical methods	src/numerics/integrate.ts	.,./numerics	UnirootResult
+approx	Numerical methods	src/numerics/interp.ts	.,./numerics	{ x: number[]; y: number[]; }
+barylag	Numerical methods	src/numerics/interp.ts	.,./numerics	number[]
+hermiteInterp	Numerical methods	src/numerics/interp.ts	.,./numerics	number[]
+spline	Numerical methods	src/numerics/interp.ts	.,./numerics	{ x: number[]; y: number[]; }
+splinefun	Numerical methods	src/numerics/interp.ts	.,./numerics	SplineFunction
+splinefunH	Numerical methods	src/numerics/interp.ts	.,./numerics	SplineFunction
+ode	Numerical methods	src/numerics/ode.ts	.,./numerics	number[][]
+polyroot	Numerical methods	src/numerics/polyroot.ts	.,./numerics	{ re: number[]; im: number[]; }
+constrOptim	Numerical methods	src/optim/constrOptim.ts	.,./numerics	ConstrOptimResult
+nlm	Numerical methods	src/optim/nlm.ts	.,./numerics	NlmResult
+nlminb	Numerical methods	src/optim/nlminb.ts	.,./numerics	NlminbResult
+optim	Numerical methods	src/optim/optim.ts	.,./numerics	OptimResult
+optimHess	Numerical methods	src/optim/optim.ts	.,./numerics	number[][]
+boxplotData	Plot data	src/plot/distribution.ts	./plot	{ layers: { boxes: { group: string; lower: number; q1: number; median: number; q3: number; upper: number; n: number; notchLower: number; notchUpper: number; }[]; outliers: { group: string; y: number; }[]; }; meta: {}; }
+densityPlotData	Plot data	src/plot/distribution.ts	./plot	{ layers: { curve: { x: number; y: number; }[]; rug: { x: number; }[]; }; meta: { xLabel: string; yLabel: string; bw: number; n: number; kernel: import("../descriptive/density.js").DensityKernel; warnings: string[]; }; }
+ecdfPlotData	Plot data	src/plot/distribution.ts	./plot	{ layers: { steps: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+histPlotData	Plot data	src/plot/distribution.ts	./plot	{ layers: { bars: { x0: number; x1: number; mid: number; count: number; density: number; }[]; }; meta: { yLabel: string; }; }
+qqPlotData	Plot data	src/plot/distribution.ts	./plot	{ layers: { points: { x: number; y: number; index: number; }[]; line: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; intercept: number; slope: number; }; }
+emmipData	Plot data	src/plot/emmeans.ts	./plot	{ layers: { lines: PlotRow[]; }; meta: { xLabel: string; yLabel: string; trace: string; warnings: string[]; }; }
+emmPlotData	Plot data	src/plot/emmeans.ts	./plot	{ layers: { means: PlotRow[]; }; meta: { xLabel: string; warnings: string[]; }; }
+baujatPlotData	Plot data	src/plot/meta.ts	./plot	{ layers: { studies: { x: number; y: number; id: number; label: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+forestPlotData	Plot data	src/plot/meta.ts	./plot	{ layers: { studies: { label: string; y: number; estimate: number; lower: number; upper: number; se: number; weight: number; }[]; pooled: { label: string; y: number; estimate: number; lower: number; upper: number; type: string; }[]; diamonds: { x: number; y: number; group: string; }[]; }; meta: { Q: number; pvalQ: number; xLabel: string; tau2?: never; I2?: never; } | { tau2: number; I2: number; Q: number; pvalQ: number; xLabel: string; } | { I2: number; Q: number; pvalQ: number; xLabel: string; tau2?: never; }; }
+funnelPlotData	Plot data	src/plot/meta.ts	./plot	{ layers: { studies: { x: number; y: number; }[]; region: { y: number; xmin: number; xmax: number; }[]; reference: { x: number; y: number; }[]; contours: { level: number; y: number; xmin: number; xmax: number; }[]; }; meta: { xLabel: string; yLabel: string; reference: number; }; }
+labbePlotData	Plot data	src/plot/meta.ts	./plot	{ layers: { studies: { x: number; y: number; size: number; id: number; label: string; }[]; identity: { x: number; y: number; }[]; pooled: { x: number; y: number; }[]; }; meta: { measure: "PETO" | import("../meta/rmaMh.js").RmaMhMeasure; estimate: number; xLabel: string; yLabel: string; }; }
+netgraphData	Plot data	src/plot/meta.ts	./plot	{ layers: { nodes: { x: number; y: number; label: string; }[]; edges: { from: string; to: string; x1: number; y1: number; x2: number; y2: number; studies: number; }[]; }; meta: { treatments: number; }; }
+acfPlotData	Plot data	src/plot/models.ts	./plot	{ layers: { bars: { lag: number; acf: number; }[]; band: { lag: number; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; clim: number; }; }
+coefPlotData	Plot data	src/plot/models.ts	./plot	{ layers: { coefficients: { term: string; estimate: number; lower: number; upper: number; y: number; }[]; }; meta: { xLabel: string; }; }
+forecastPlotData	Plot data	src/plot/models.ts	./plot	{ layers: { history: { x: number; y: number; }[]; mean: { x: number; y: number; }[]; intervals: { x: number; level: number; lower: number; upper: number; }[]; }; meta: { title: string; levels: number[]; }; }
+lmDiagnosticsData	Plot data	src/plot/models.ts	./plot	{ layers: { residualsFitted: { x: number; y: number; index: number; extreme: boolean; }[]; residualsFittedSmooth: { x: number; y: number; }[]; qq: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocation: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocationSmooth: { x: number; y: number; }[]; leverage: { x: number; y: number; cooks: number; index: number; extreme: boolean; }[]; leverageSmooth: { x: number; y: number; }[]; cookContours: { level: number; side: number; x: number; y: number; }[]; }; meta: { titles: string[]; rank: number; }; }
+predictionBandData	Plot data	src/plot/models.ts	./plot	{ layers: { band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }
+biplotData	Plot data	src/plot/multivariate.ts	./plot	{ layers: { observations: { x: number; y: number; index: number; }[]; variables: { x: number; y: number; variable: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+dendrogramData	Plot data	src/plot/multivariate.ts	./plot	{ layers: { segments: { x1: number; y1: number; x2: number; y2: number; merge: number; }[]; leaves: { x: number; y: number; label: string; index: number; }[]; nodes: { x: number; y: number; merge: number; }[]; }; meta: { yLabel: string; method: import("../multivariate/hclust.js").HclustMethod; }; }
+ordinalProbData	Plot data	src/plot/ordinal.ts	./plot	{ layers: { curves: OrdinalProbRow[]; }; meta: { xLabel: string; yLabel: string; level: number; }; }
+blandAltmanPlotData	Plot data	src/plot/quality.ts	./plot	{ layers: { points: { x: number; y: number; }[]; lines: { y: number; kind: string; }[]; intervals: { kind: string; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; n: number; confLevel: number; two: number; }; }
+cusumPlotData	Plot data	src/plot/quality.ts	./plot	{ layers: { sums: { x: number; y: number; side: string; phase: string; violation: boolean; }[]; boundaries: { y: number; side: string; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; center: number; stdDev: number; decisionInterval: number; seShift: number; }; }
+ewmaPlotData	Plot data	src/plot/quality.ts	./plot	{ layers: { points: { x: number; y: number; phase: string; }[]; smooth: { x: number; y: number; lcl: number; ucl: number; violation: boolean; }[]; center: { y: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; lambda: number; nsigmas: number; stdDev: number; }; }
+qccPlotData	Plot data	src/plot/quality.ts	./plot	{ layers: { points: { x: number; y: number; label: string; phase: string; size: number; status: string; }[]; limits: { x: number; center: number; lcl: number; ucl: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; nsigmas: number | null; confidenceLevel: number | null; stdDev: number | number[]; beyondLimits: number; violatingRuns: number; }; }
+coxphForestData	Plot data	src/plot/survival.ts	./plot	{ layers: { rows: Record<string, string | number | boolean>[]; }; meta: { xLabel: string; log: boolean; nevent: number; n: number; }; }
+cumincPlotData	Plot data	src/plot/survival.ts	./plot	{ layers: { steps: { x: number; y: number; se: number; group: string; cause: string; stratum: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+rocPlotData	Plot data	src/plot/survival.ts	./plot	{ layers: { curve: { x: number; y: number; specificity: number; threshold: number; }[]; diagonal: { x: number; y: number; }[]; best: { x: number; y: number; specificity: number; threshold: number; youden: number; }[]; }; meta: { xLabel: string; yLabel: string; auc: number; direction: import("../htest/roc.js").RocDirection; }; }
+survPlotData	Plot data	src/plot/survival.ts	./plot	{ layers: { steps: SurvStepRow[]; censor: Record<string, string | number>[]; riskTable: Record<string, string | number>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }
+survTableData	Plot data	src/plot/survival.ts	./plot	{ layers: { rows: Record<string, string | number>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }
+rbeta	Random numbers	src/random/beta.ts	.,./distributions	number[]
+rbinom	Random numbers	src/random/binomial.ts	.,./distributions	number[]
+rmultinom	Random numbers	src/random/binomial.ts	.,./distributions	number[][]
+rcauchy	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rexp	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rlnorm	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rlogis	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rnorm	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+runif	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rweibull	Random numbers	src/random/continuous.ts	.,./distributions	number[]
+rarcsine	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rinvgamma	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rkumar	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rlaplace	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rpareto	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rtriang	Random numbers	src/random/extra.ts	.,./distributions	number[]
+rchisq	Random numbers	src/random/gamma.ts	.,./distributions	number[]
+rf	Random numbers	src/random/gamma.ts	.,./distributions	number[]
+rgamma	Random numbers	src/random/gamma.ts	.,./distributions	number[]
+rt	Random numbers	src/random/gamma.ts	.,./distributions	number[]
+rhyper	Random numbers	src/random/hyper.ts	.,./distributions	number[]
+mvrnorm	Random numbers	src/random/mvrnorm.ts	.,./distributions	number[][]
+rgeom	Random numbers	src/random/poisson.ts	.,./distributions	number[]
+rnbinom	Random numbers	src/random/poisson.ts	.,./distributions	number[]
+rpois	Random numbers	src/random/poisson.ts	.,./distributions	number[]
+r2dtable	Random numbers	src/random/r2dtable.ts	.,./distributions	number[][][]
+rsignrank	Random numbers	src/random/rank.ts	.,./distributions	number[]
+rwilcox	Random numbers	src/random/rank.ts	.,./distributions	number[]
+getRandomSeed	Random numbers	src/random/rng.ts	.,./distributions	Int32Array<ArrayBufferLike>
+RNGkind	Random numbers	src/random/rng.ts	.,./distributions	RNGKinds
+setRandomSeed	Random numbers	src/random/rng.ts	.,./distributions	void
+setSeed	Random numbers	src/random/rng.ts	.,./distributions	void
+sample	Random numbers	src/random/sample.ts	.,./distributions	T[]
+sampleInt	Random numbers	src/random/sample.ts	.,./distributions	number[]
+nextRNGStream	Random numbers	src/random/streams.ts	.,./distributions	Int32Array<ArrayBufferLike>
+nextRNGSubStream	Random numbers	src/random/streams.ts	.,./distributions	Int32Array<ArrayBufferLike>
+rWishart	Random numbers	src/random/wishart.ts	.,./distributions	number[][][]
+isoreg	Smoothing	src/smoothing/ksmooth.ts	./smoothing	IsoregResult
+ksmooth	Smoothing	src/smoothing/ksmooth.ts	./smoothing	{ x: number[]; y: number[]; }
+anovaLoess	Smoothing	src/smoothing/loess.ts	./smoothing	AnovaLoessResult
+loess	Smoothing	src/smoothing/loess.ts	./smoothing	LoessResult
+loessSmooth	Smoothing	src/smoothing/loess.ts	./smoothing	{ x: number[]; y: number[]; }
+predictLoess	Smoothing	src/smoothing/loess.ts	./smoothing	{ fit: number[]; se?: number[]; residualScale?: number; df?: number; }
+ppr	Smoothing	src/smoothing/ppr.ts	./smoothing	PprResult
+pprPredict	Smoothing	src/smoothing/ppr.ts	./smoothing	number[]
+runmed	Smoothing	src/smoothing/runmed.ts	./smoothing	RunmedResult
+smoothEnds	Smoothing	src/smoothing/runmed.ts	./smoothing	number[]
+nknotsSmspl	Smoothing	src/smoothing/smoothSpline.ts	./smoothing	number
+predictSmoothSpline	Smoothing	src/smoothing/smoothSpline.ts	./smoothing	number[]
+smoothSpline	Smoothing	src/smoothing/smoothSpline.ts	./smoothing	SmoothSplineResult
+tukeySmooth	Smoothing	src/smoothing/tukeySmooth.ts	./smoothing	TukeySmoothResult
+besselI	Special functions	src/special/besselIK.ts	.,./special	number
+besselK	Special functions	src/special/besselIK.ts	.,./special	number
+besselJ	Special functions	src/special/besselJY.ts	.,./special	number
+besselY	Special functions	src/special/besselJY.ts	.,./special	number
+beta	Special functions	src/special/beta.ts	.,./special	number
+lbeta	Special functions	src/special/beta.ts	.,./special	number
+choose	Special functions	src/special/choose.ts	.,./special	number
+factorial	Special functions	src/special/choose.ts	.,./special	number
+lchoose	Special functions	src/special/choose.ts	.,./special	number
+lfactorial	Special functions	src/special/choose.ts	.,./special	number
+erf	Special functions	src/special/erf.ts	.,./special	number
+erfc	Special functions	src/special/erf.ts	.,./special	number
+erfcinv	Special functions	src/special/extra.ts	.,./special	number
+erfinv	Special functions	src/special/extra.ts	.,./special	number
+gammainc	Special functions	src/special/extra.ts	.,./special	GammaincResult
+perm	Special functions	src/special/extra.ts	.,./special	number
+gamma	Special functions	src/special/gamma.ts	.,./special	number
+lgamma	Special functions	src/special/gamma.ts	.,./special	number
+lgamma1p	Special functions	src/special/log1p.ts	.,./special	number
+log1mexp	Special functions	src/special/log1p.ts	.,./special	number
+log1pexp	Special functions	src/special/log1p.ts	.,./special	number
+log1pmx	Special functions	src/special/log1p.ts	.,./special	number
+digamma	Special functions	src/special/psigamma.ts	.,./special	number
+psigamma	Special functions	src/special/psigamma.ts	.,./special	number
+trigamma	Special functions	src/special/psigamma.ts	.,./special	number
+acf	Time series	src/timeseries/acf.ts	./timeseries	AcfResult
+ccf	Time series	src/timeseries/acf.ts	./timeseries	AcfResult
+pacf	Time series	src/timeseries/acf.ts	./timeseries	AcfResult
+arima	Time series	src/timeseries/arima.ts	./timeseries	ArimaResult
+minRootModulus	Time series	src/timeseries/arima.ts	./timeseries	number
+predictArima	Time series	src/timeseries/arima.ts	./timeseries	PredictArimaResult
+acf2Ar	Time series	src/timeseries/armaTools.ts	./timeseries	number[][]
+arimaSim	Time series	src/timeseries/armaTools.ts	./timeseries	number[]
+armaAcf	Time series	src/timeseries/armaTools.ts	./timeseries	number[]
+armaToMa	Time series	src/timeseries/armaTools.ts	./timeseries	number[]
+autoArima	Time series	src/timeseries/autoArima.ts	./timeseries	AutoArimaResult
+ets	Time series	src/timeseries/ets.ts	./timeseries	EtsResult
+forecastEts	Time series	src/timeseries/ets.ts	./timeseries	EtsForecast
+convolve	Time series	src/timeseries/fft.ts	./timeseries	number[]
+fft	Time series	src/timeseries/fft.ts	./timeseries	ComplexVector
+mvfft	Time series	src/timeseries/fft.ts	./timeseries	ComplexVector[]
+nextn	Time series	src/timeseries/fft.ts	./timeseries	number
+boxCox	Time series	src/timeseries/forecastArima.ts	./timeseries	number[]
+boxCoxLambda	Time series	src/timeseries/forecastArima.ts	./timeseries	number
+forecastArima	Time series	src/timeseries/forecastArima.ts	./timeseries	ForecastArimaResult
+forecastFromArima	Time series	src/timeseries/forecastArima.ts	./timeseries	ForecastResult
+invBoxCox	Time series	src/timeseries/forecastArima.ts	./timeseries	number[]
+kpssPValue	Time series	src/timeseries/forecastArima.ts	./timeseries	number
+kpssStatistic	Time series	src/timeseries/forecastArima.ts	./timeseries	number
+ndiffs	Time series	src/timeseries/forecastArima.ts	./timeseries	number
+forecast	Time series	src/timeseries/forecastDispatch.ts	./timeseries	ForecastOutput
+forecastStlm	Time series	src/timeseries/forecastDispatch.ts	./timeseries	ForecastOutput
+stlm	Time series	src/timeseries/forecastDispatch.ts	./timeseries	StlmResult
+croston	Time series	src/timeseries/forecastSimple.ts	./timeseries	{ mean: number[]; fitted: number[]; method: string; warnings: string[]; }
+holt	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+hw	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+meanf	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+naive	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+rwf	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+ses	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+snaive	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+stlf	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+thetaf	Time series	src/timeseries/forecastSimple.ts	./timeseries	SimpleForecast
+tslm	Time series	src/timeseries/forecastSimple.ts	./timeseries	TslmResult
+accuracy	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ training: AccuracyRow; test?: AccuracyRow; }
+arimaorder	Time series	src/timeseries/forecastUtils.ts	./timeseries	Record<string, number>
+bizdays	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+checkresiduals	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ statistic: number; parameter: number; pValue: number; lag: number; warnings: string[]; }
+cvLm	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ CV: number; AIC: number; AICc: number; BIC: number; AdjR2: number; }
+dmTest	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ statistic: number; parameter: number; pValue: number; warnings: string[]; }
+easter	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+easterSunday	Time series	src/timeseries/forecastUtils.ts	./timeseries	[number, number]
+findfrequency	Time series	src/timeseries/forecastUtils.ts	./timeseries	number
+fourier	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ names: string[]; columns: number[][]; }
+ma	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+monthdays	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+naInterp	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+remainder	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+seasonalComponent	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+seasonaldummy	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[][]
+specAr	Time series	src/timeseries/forecastUtils.ts	./timeseries	SpecArResult
+trendcycle	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+tsclean	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[]
+tsCV	Time series	src/timeseries/forecastUtils.ts	./timeseries	number[][]
+tsoutliers	Time series	src/timeseries/forecastUtils.ts	./timeseries	{ index: number[]; replacements: number[]; }
+holtWinters	Time series	src/timeseries/holtWinters.ts	./timeseries	HoltWintersResult
+predictHoltWinters	Time series	src/timeseries/holtWinters.ts	./timeseries	{ fit: number[]; upr?: number[]; lwr?: number[]; }
+kalmanForecast	Time series	src/timeseries/kalman.ts	./timeseries	KalmanForecastResult
+kalmanLike	Time series	src/timeseries/kalman.ts	./timeseries	KalmanLikeResult
+kalmanRun	Time series	src/timeseries/kalman.ts	./timeseries	KalmanRunResult
+kalmanSmooth	Time series	src/timeseries/kalman.ts	./timeseries	KalmanSmoothResult
+makeArima	Time series	src/timeseries/kalman.ts	./timeseries	StateSpaceModel
+bandwidthKernel	Time series	src/timeseries/kernel.ts	./timeseries	number
+dfKernel	Time series	src/timeseries/kernel.ts	./timeseries	number
+kernapply	Time series	src/timeseries/kernel.ts	./timeseries	number[] | number[][] | Kernel
+kernel	Time series	src/timeseries/kernel.ts	./timeseries	Kernel
+kernelCoefficients	Time series	src/timeseries/kernel.ts	./timeseries	number[]
+kernelValue	Time series	src/timeseries/kernel.ts	./timeseries	number
+cpgram	Time series	src/timeseries/spectrum.ts	./timeseries	CpgramResult
+specPgram	Time series	src/timeseries/spectrum.ts	./timeseries	SpecResult
+specTaper	Time series	src/timeseries/spectrum.ts	./timeseries	number[]
+spectrum	Time series	src/timeseries/spectrum.ts	./timeseries	SpecArResult | SpecResult
+ar	Time series	src/timeseries/statsTs.ts	./timeseries	ArResult
+arima0	Time series	src/timeseries/statsTs.ts	./timeseries	ArimaResult
+boxTest	Time series	src/timeseries/statsTs.ts	./timeseries	{ statistic: number; parameter: number; pValue: number; method: string; warnings: string[]; }
+decompose	Time series	src/timeseries/statsTs.ts	./timeseries	DecomposeResult
+diffinv	Time series	src/timeseries/statsTs.ts	./timeseries	number[]
+predictAr	Time series	src/timeseries/statsTs.ts	./timeseries	{ pred: number[]; se: number[]; }
+tsFilter	Time series	src/timeseries/statsTs.ts	./timeseries	number[]
+mstl	Time series	src/timeseries/stl.ts	./timeseries	MstlResult
+nsdiffs	Time series	src/timeseries/stl.ts	./timeseries	number
+ocsbCritical	Time series	src/timeseries/stl.ts	./timeseries	number
+ocsbTest	Time series	src/timeseries/stl.ts	./timeseries	{ statistic: number; critical: number; lagOrder: number; warnings: string[]; }
+seasadj	Time series	src/timeseries/stl.ts	./timeseries	number[]
+stl	Time series	src/timeseries/stl.ts	./timeseries	StlResult
+supsmu	Smoothing	src/timeseries/stl.ts	./smoothing,./timeseries	{ x: number[]; y: number[]; }
+structTS	Time series	src/timeseries/structTS.ts	./timeseries	StructTSResult
+tsdiag	Time series	src/timeseries/structTS.ts	./timeseries	TsdiagResult
+tsSmooth	Time series	src/timeseries/structTS.ts	./timeseries	Record<string, number[]>
+adfTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+jarqueBeraTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+kpssTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+poTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+ppTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+runsTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+terasvirtaTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest
+whiteTest	Time series	src/timeseries/tseries.ts	./timeseries	TseriesTest

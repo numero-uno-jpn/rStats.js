@@ -1,0 +1,1390 @@
+{
+  "section": {
+    "en": "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+    "ja": "自己相関・対応分析・非計量の尺度法 (1.11.0)"
+  },
+  "entries": [
+    {
+      "id": "D0694",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Lags are integer observation offsets. R time-series classes, calendar-time lag units and `frequency` metadata are not represented.",
+        "ja": "- ラグは整数の観測単位です。R の `ts` クラス、暦時間のラグ単位、`frequency` メタデータは表現しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:dates-calendar",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0695",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `ccf` accepts two equal-length numeric arrays; it does not align unequal `ts` ranges.",
+        "ja": "- `ccf` は同じ長さの数値配列を受け取り、長さの異なる `ts` の期間を自動整列しません。"
+      },
+      "functions": [
+        "ccf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series"
+      ]
+    },
+    {
+      "id": "D0696",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `naAction` supports only `\"fail\"` and pairwise `\"pass\"`; R's full set of missing-value policies is not exposed.",
+        "ja": "- `naAction` は `\"fail\"` とペア単位の `\"pass\"` のみです。R の欠測値処理の全選択肢は公開していません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D0697",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- PACF uses the ordinary double-precision Durbin–Levinson recursion. The `acf_long_partial_exact` fixture compares a 5,000-point random-walk series with an independent 200-bit reference: rStats.js's maximum absolute error is `1.9e-13`, versus `5.0e-12` for R 4.6.2.",
+        "ja": "- PACF は通常の double 精度による Durbin–Levinson 再帰を使います。`acf_long_partial_exact` fixture では 5,000 点のランダムウォーク系列を独立した 200 ビット参照値と照合し、rStats.js の最大絶対誤差は `1.9e-13`、R 4.6.2 は `5.0e-12` です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:r-version",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0698",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Correlations are evaluated after scale normalization for extreme magnitudes and large common offsets. Covariance results still obey IEEE-754 representability: a mathematically out-of-range covariance can be returned as zero or infinity.",
+        "ja": "- 極端な尺度や大きな共通オフセットでは、相関計算を正規化してから行います。共分散は IEEE-754 の表現範囲に従うため、数学的に表現範囲外の値は 0 または無限大になります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series"
+      ]
+    },
+    {
+      "id": "D1231",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **acf's ci** (`acf`, `ccf`; 1.35.1): rStats.js takes ci, the coverage of the band clim, which must be in (0, 1); R's ci is an argument of plot.acf, which acf without a plot ignores.",
+        "ja": "- **acf の ci** (`acf`、`ccf`; 1.35.1): rStats.js の ci は帯 clim の被覆率で、(0, 1) になければなりません。R の ci は plot.acf の引数で、プロットなしの acf はこれを無視します。"
+      },
+      "functions": [
+        "acf",
+        "ccf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-acf.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1232",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **acf of type \"partial\" with demean false** (`acf`, 1.35.1): rStats.js takes the partial autocorrelations of the covariances about 0; R's acf hands the partial type to pacf without demean (`acf(u, type = \"partial\", demean = FALSE)` is `pacf(u)`).",
+        "ja": "- **demean が false で type が \"partial\" の acf** (`acf`, 1.35.1): rStats.js は 0 まわりの共分散の偏自己相関を返します。R の acf は partial の type を demean なしで pacf に渡します (`acf(u, type = \"partial\", demean = FALSE)` は `pacf(u)` です)。"
+      },
+      "functions": [
+        "acf",
+        "pacf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-acf-probe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1233",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term unnormalised (`ccf(3, 5, lag.max = 0)` is 0, `acf(cbind(3, 5), demean = FALSE)` has the cross-correlation 15).",
+        "ja": "- **観測が 1 つのときの相互相関** (`ccf`、`acf`; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (`ccf(3, 5, lag.max = 0)` は 0、`acf(cbind(3, 5), demean = FALSE)` の相互相関は 15)。"
+      },
+      "functions": [
+        "acf",
+        "ccf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-acf-probe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series"
+      ]
+    },
+    {
+      "id": "D0699",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Supplementary row and column indices are one-based. `caCoord` is a convenience function for selecting the row/column map scaling; it is not a direct replacement for R's plotting method.",
+        "ja": "- 補助行・補助列のインデックスは 1 始まりです。`caCoord` は行・列の布置図の尺度を選ぶ補助関数で、R の描画メソッドそのものではありません。"
+      },
+      "functions": [
+        "caCoord"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0700",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Singular-vector signs are oriented deterministically. A valid R result may use the opposite sign on an axis while representing the same solution.",
+        "ja": "- 特異ベクトルの符号は決定的な規則でそろえます。同じ解でも、R が軸の符号を逆にして返す場合があります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0701",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- One-row, one-column and independent tables return a zero-inertia result with a zero singular value; summary tables remain available for these cases.",
+        "ja": "- 1 行、1 列、独立な表は、特異値 0 のゼロ慣性結果として返します。これらのケースでも要約表を取得できます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1211",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops (\"non-conformable arguments\"), where rStats.js returns the one column.",
+        "ja": "- **nd が [0, 1) の ca と 1 次元の caCoord** (`ca`、`caCoord`; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または 1)、補助点があると停止します (\"non-conformable arrays\")。rStats.js は次元を残しません (nd は 0 に切り捨てられます)。R の cacoord は、1 次元のスケーリングされた地図では座標をベクトルに落として停止します (\"non-conformable arguments\")。rStats.js は 1 列を返します。"
+      },
+      "functions": [
+        "ca",
+        "caCoord"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1212",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The summary of ca of a one-row table** (`caSummary`, 1.35.1): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension.",
+        "ja": "- **1 行の表の ca の summary** (`caSummary`, 1.35.1): R は停止します (\"subscript out of bounds\")。rStats.js は次元のない表を返します。"
+      },
+      "functions": [
+        "caSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca"
+      ]
+    },
+    {
+      "id": "D1471",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.44.4",
+      "text": {
+        "en": "- **The summary of ca with nd below the rank** (`caSummary`, 1.44.4): R's `summary(ca(x, nd = 2))` on a table of rank 3 stops (\"non-conformable arguments\"); `summary(ca(x))` shows two axes with qlt and cor as shares of each point's whole inertia (qlt 832 for the first row of experiments/hold1444/probe2.R). rStats.js gives the same table for both; before 1.44.4 it divided by the kept axes only, so with nd below the rank every active point had qlt and cor 1000. A supplementary point is measured on the solution's axes, as R (with nd below the rank, the nd axes).",
+        "ja": "- **nd が階数より小さい ca の要約** (`caSummary`, 1.44.4): 階数 3 の表で R の `summary(ca(x, nd = 2))` は止まります (\"non-conformable arguments\")。`summary(ca(x))` は 2 軸を示し、qlt と cor は各点の慣性全体に対する割合です (experiments/hold1444/probe2.R の 1 行目で qlt 832)。rStats.js はどちらも同じ表を返します。1.44.4 より前は保持した軸だけで割っていたので、nd が階数より小さいと能動の点の qlt と cor はすべて 1000 でした。補助の点は R と同じく解の軸で測ります (nd が階数より小さいときは nd 本の軸)。"
+      },
+      "functions": [
+        "caSummary",
+        "caSummary"
+      ],
+      "rFunctions": [
+        "summary",
+        "summary.ca"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/hold1444/probe2.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-14"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "area:regression",
+        "pkg:base-r",
+        "pkg:ca",
+        "pkg:stats4",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D0702",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- The implemented variants are adjusted, indicator and Burt analyses. JCA is explicitly unsupported.",
+        "ja": "- 実装している方式は adjusted、indicator、Burt です。JCA は明示的に未対応です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
+    },
+    {
+      "id": "D0703",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Input is a data frame of categorical columns, not a precomputed contingency table. Rows containing missing or non-string entries are omitted and counted in `omitted`.",
+        "ja": "- 入力はカテゴリ列からなるデータフレームで、計算済みの分割表ではありません。欠測値または文字列以外を含む行は除外し、件数を `omitted` に返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:interface",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D0704",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Supplementary variables and category subsets use one-based indices. Singular-axis signs are deterministic and may differ from R's orientation.",
+        "ja": "- 補助変数とカテゴリ部分集合のインデックスは 1 始まりです。特異軸の符号は決定的にそろえるため、R と向きが異なることがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1213",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mjca's lambda \"JCA\"** (`mjca`, 1.35.1): joint correspondence analysis (an iterative fit of the Burt matrix's off-diagonal blocks) is not available; the ca package fits it.",
+        "ja": "- **mjca の lambda が \"JCA\"** (`mjca`, 1.35.1): 同時対応分析 (Burt 行列の非対角ブロックの反復による当てはめ) は使えません。ca パッケージが当てはめます。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1214",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mjca with missing values** (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable.",
+        "ja": "- **欠測値のある mjca** (`mjca`, 1.35.1): rStats.js は欠測値のある行を除外します (`omitted` に列挙)。ca パッケージはそれらを残し、欠測のセルはその変数の 0 の指示行になります。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1215",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mjca on supplementary variables with a subset of categories, a variable of one level or a few rows** (`mjca`, 1.35.1): the ca package stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\"); rStats.js returns the fit.",
+        "ja": "- **カテゴリーの部分集合、水準が 1 つの変数、または行が少ない補助変数での mjca** (`mjca`, 1.35.1): ca パッケージは内部エラー (\"subscript out of bounds\"、\"non-conformable arguments\"、\"invalid 'nrow' value\"、\"dim(X) must have a positive length\") で停止します。rStats.js は当てはめを返します。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1216",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mjca's numerically zero dimensions** (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates.",
+        "ja": "- **mjca の数値的に 0 の次元** (`mjca`, 1.35.1): rStats.js は特異値が最大のものの 1e-12 を超える次元を残します。ca パッケージは J − Q 個を残し、数値的に 0 のもの (2.2e-16、5e-9) も任意の座標のまま含みます。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0705",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Both accept the package's `DistResult` representation; the default starting configuration is classical MDS (`cmdscale`).",
+        "ja": "- どちらもパッケージの `DistResult` を受け取り、既定の初期配置は古典的多次元尺度法 (`cmdscale`) です。"
+      },
+      "functions": [
+        "cmdscale"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis"
+      ]
+    },
+    {
+      "id": "D0706",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- For tied dissimilarities, pairs are sorted by increasing dissimilarity and ties retain the lower-triangle column order of R's condensed `dist` vector. Each pair remains a separate isotonic observation; tied dissimilarities are not pooled.",
+        "ja": "- 非類似度が同点の対は、非類似度の昇順に並べた後、R の `dist` の圧縮ベクトルに対応する下三角の列優先順を保ちます。各対を個別の観測として isotonic 回帰に渡し、同点の非類似度をまとめません。"
+      },
+      "functions": [
+        "dist"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D0707",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Sammon's trace records the initial value, periodic updates and final stopping reason. Extreme dissimilarity scales are normalized internally and restored in the returned coordinates.",
+        "ja": "- Sammon の trace は初期値、定期的な更新値、最終停止理由を記録します。極端な非類似度尺度は内部で正規化し、返却座標を元の尺度に戻します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
+    },
+    {
+      "id": "D0708",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `isoMDS` exposes the Minkowski power `p` and a stress trace. BFGS starts from the identity inverse Hessian in the original coordinates: neither the initial coordinates nor the inverse Hessian is normalized by scale. Its optimization path therefore depends on the starting scale, as R's does; no scale-equivariance guarantee is made. The optimizer was inferred from public R outputs, not translated from MASS source code.",
+        "ja": "- `isoMDS` は Minkowski 距離の指数 `p` と stress trace を公開します。BFGS は元の座標で単位行列から始め、初期座標も逆ヘッセ行列も尺度で正規化しません。そのため最適化の経路は R と同じく初期配置の尺度に依存し、尺度同変性は保証しません。最適化は R の公開出力から推定したもので、MASS のソースコードを移植したものではありません。"
+      },
+      "functions": [
+        "isoMDS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0709",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `isoMDS` follows R's iterates, but where R stops away from a minimum rStats.js goes on: on a 3 × 3 grid with tied\n  dissimilarities and on a small one-dimensional example R stops at a stress of 0.0038 and 0.0048 (percent) where\n  rStats.js reaches 0, a perfect monotone fit; on `eurodist` run to a tight tolerance R stops at 5.883548 in a flat valley\n  where rStats.js reaches 5.883535. The configurations then differ from R's. When a configuration distance is 0 (for\n  example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start\n  without moving, as R does.",
+        "ja": "- `isoMDS` は R と同じ反復をたどりますが、R が最小でない所で止まる場合は先へ進みます。同点の非類似度がある 3 × 3 の格子と\n  小さな 1 次元の例では、R は stress 0.0038 と 0.0048 (百分率) で止まり、rStats.js は 0 (完全に単調な当てはめ) に着きます。\n  `eurodist` を厳しい許容で回すと、R は平らな谷の途中の 5.883548 で止まり、rStats.js は 5.883535 に着きます。このとき配置は\n  R と違います。配置の距離が 0 のとき (例えば同じ値が 2 つある 1 次元の初期値) は勾配が定まらないので、R と同じく\n  動かずに初期値を返します。"
+      },
+      "functions": [
+        "isoMDS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D0710",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Coordinate signs are oriented deterministically. As with other SVD/MDS methods, sign differences alone do not indicate a different configuration.",
+        "ja": "- 座標軸の符号は決定的な規則でそろえます。SVD/MDS では符号だけの違いは別の配置を意味しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
+    },
+    {
+      "id": "D1202",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A perfect fit of sammon or isoMDS** (1.35.1): R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6.",
+        "ja": "- **sammon または isoMDS の完全な当てはめ** (1.35.1): R のストレスはその丸めです (rStats.js が 0 のところで 1e-14)。配置は 1e-6 まで一致します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-mds.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    }
+  ]
+}

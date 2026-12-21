@@ -1,0 +1,486 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "cost": 0.07437522,
+ "written": 915,
+ "rejected": [
+  {
+   "file": "mixed-models.json",
+   "key": "glmerAnova(1)#@param fits",
+   "en": "An array of at least two original results of glmer, lmer and glm, including at least one glmer or lmer fit. Mixed-model fits must share the data object, rows and response; all fits must share prior weights. A likelihood-ratio test is given only for nested models.",
+   "ja": "`glmer`、`lmer`、`glm` の元の結果からなる配列で、2 つ以上必要です。少なくとも 1 つは `glmer` または `lmer` の当てはめを含みます。混合モデルの当てはめは、データオブジェクト、行、応答を共有している必要があります。すべての当てはめは事前の重みを共有している必要があります。尤度比検定は、ネストしたモデルの場合にのみ行われます。",
+   "why": "placeholders, links or inline code differ"
+  }
+ ],
+ "newTerms": [
+  {
+   "en": "tail / log-probability convention",
+   "ja": "裾と対数確率の扱い",
+   "why": "用語集に無い。`TailOptions` の lower.tail と log.p に対応する説明として使った"
+  },
+  {
+   "en": "coincident birthdays",
+   "ja": "同日誕生",
+   "why": "用語集に無い。誕生日問題の一致事象を指す"
+  },
+  {
+   "en": "support endpoints",
+   "ja": "台の端点",
+   "why": "用語集に無い。分布の台の端を指す。「台」は support の訳として新規"
+  },
+  {
+   "en": "mode (of a distribution)",
+   "ja": "最頻値",
+   "why": "用語集の mode (statistical) の訳語を分布のパラメータの説明にも使った"
+  },
+  {
+   "en": "operating characteristics",
+   "ja": "動作特性",
+   "why": "selectionDesign の目標値を表す語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "estimated-marginal-means grid",
+   "ja": "推定周辺平均のグリッド",
+   "why": "emmeans の grid を表す語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "reference grid",
+   "ja": "参照グリッド",
+   "why": "emmeans の参照グリッドの構築を表す語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "marginal trend",
+   "ja": "周辺的な傾き",
+   "why": "emtrends の対象を表す語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "plotting position",
+   "ja": "プロット位置",
+   "why": "ppoints の中心的な概念で、用語集に無かった。"
+  },
+  {
+   "en": "control limits",
+   "ja": "管理限界",
+   "why": "管理図の用語。用語集に無かった。"
+  },
+  {
+   "en": "run (in control charts)",
+   "ja": "連",
+   "why": "shewhartRules の runLength の説明に使う。用語集に無かった。"
+  },
+  {
+   "en": "normal scores",
+   "ja": "正規スコア",
+   "why": "qqnorm の理論上の値の説明に使う。用語集に無かった。"
+  },
+  {
+   "en": "overdispersion",
+   "ja": "過分散",
+   "why": "qccOverdispersionTest の説明に使う。用語集に無かった。"
+  },
+  {
+   "en": "endpoint (of an interval)",
+   "ja": "端点",
+   "why": "pretty の説明に使う。区間の端の語として用語集の「下端、上端」と区別して使う。"
+  },
+  {
+   "en": "column-oriented",
+   "ja": "列指向",
+   "why": "新規。fromRows と toRows の列指向のデータフレーム形式を指す語"
+  },
+  {
+   "en": "records (rows)",
+   "ja": "記録",
+   "why": "新規。fromRows の rows を指す語。行のオブジェクトとは別に使用"
+  },
+  {
+   "en": "operand (scalar, vector, or matrix operand)",
+   "ja": "演算対象",
+   "why": "add, subtract, multiply, divide などの引数の説明に使う語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "conformable (dimensions)",
+   "ja": "整合",
+   "why": "matMul の次元の条件を表す語。線形代数の文脈での標準的な訳語として使った。"
+  },
+  {
+   "en": "fill value (scalar)",
+   "ja": "埋め値",
+   "why": "matrix の data 引数の説明に使う語。用語集に無かったため新規に決めた。"
+  },
+  {
+   "en": "study-level",
+   "ja": "研究単位",
+   "why": "Used for per-study effect estimates and sampling variances; not in the glossary."
+  },
+  {
+   "en": "person-time",
+   "ja": "人時",
+   "why": "Standard epidemiological term for person-time at risk in incidence-rate meta-analysis (metainc)."
+  },
+  {
+   "en": "inactive component",
+   "ja": "不活性成分",
+   "why": "Netmeta term for components not contributing to the combination treatment label (discomb)."
+  },
+  {
+   "en": "generalized Q statistic",
+   "ja": "一般化 Q 統計量",
+   "why": "Statistic name used in genqInterval; not in the glossary, translated literally with the standard term Q statistic."
+  },
+  {
+   "en": "Harbord/Peters test",
+   "ja": "Harbord/Peters の検定",
+   "why": "Named asymmetry tests in metabias; eponyms kept in Latin letters per rule 11."
+  },
+  {
+   "en": "design matrix",
+   "ja": "計画行列",
+   "why": "svyglm の x の説明で、説明変数の数値行列を指す。用語集の model matrix (モデル行列) とは別の語として使った"
+  },
+  {
+   "en": "trend (estimated trend, emtrends)",
+   "ja": "傾き",
+   "why": "emtrends で推定する値を指す。用語集の slope (傾き) を流用した"
+  },
+  {
+   "en": "pooled estimate",
+   "ja": "統合推定値",
+   "why": "メタ分析の統合された効果の推定値。用語集に無かった"
+  },
+  {
+   "en": "common effect(s)",
+   "ja": "共通効果",
+   "why": "メタ分析の固定効果モデルに当たる語。用語集に無かった"
+  },
+  {
+   "en": "heterogeneity",
+   "ja": "異質性",
+   "why": "メタ分析の研究間のばらつき。用語集に無かった"
+  },
+  {
+   "en": "outcome",
+   "ja": "アウトカム",
+   "why": "評価する結果の変数。用語集に無かった"
+  },
+  {
+   "en": "person-time",
+   "ja": "人時",
+   "why": "率の分母となる観察時間。用語集に無かった"
+  },
+  {
+   "en": "null proportion / null rate",
+   "ja": "帰無比率 / 帰無率",
+   "why": "帰無仮説の下での比率・率。用語集に無かった"
+  },
+  {
+   "en": "funnel plot",
+   "ja": "ファンネルプロット",
+   "why": "出版バイアス評価の図。用語集に無かった"
+  },
+  {
+   "en": "arm (of a study)",
+   "ja": "群",
+   "why": "研究内の処理群。用語集に無かった"
+  },
+  {
+   "en": "inactive treatments",
+   "ja": "使用されていない処理",
+   "why": "ネットワーク比較の表示に関する語。用語集に無かった"
+  },
+  {
+   "en": "fill (trim-and-fill)",
+   "ja": "補填",
+   "why": "trim-and-fill 法の補填の操作。用語集に無かった"
+  },
+  {
+   "en": "prespecified",
+   "ja": "事前に指定した",
+   "why": "分析前に指定される値。用語集に無かった"
+  },
+  {
+   "en": "Kaiser normalisation",
+   "ja": "Kaiser の正規化",
+   "why": "Kaiser 人名由来の手法名。英字の人名を残し、正規化を訳した"
+  },
+  {
+   "en": "dissimilarity",
+   "ja": "非類似度",
+   "why": "sammon の入力で使われる語。用語集に無かった"
+  },
+  {
+   "en": "labeled observation table",
+   "ja": "ラベル付きの観測値の表",
+   "why": "sammon の入力の説明。用語集に無かった"
+  },
+  {
+   "en": "stress (minimization)",
+   "ja": "ストレス",
+   "why": "Sammon 写像の目的関数の名称。用語集に無かった"
+  },
+  {
+   "en": "target pattern (promax)",
+   "ja": "目標パターン",
+   "why": "promax 回転の用語。用語集に無かった"
+  },
+  {
+   "en": "scale matrix",
+   "ja": "尺度行列",
+   "why": "Wishart 分布のパラメータ名。用語集に無かった"
+  },
+  {
+   "en": "support (interval endpoints)",
+   "ja": "台",
+   "why": "分布の台の意味で使う。用語集の「台」は別の文脈で使われていた"
+  },
+  {
+   "en": "horizontal asymptote",
+   "ja": "水平漸近線",
+   "why": "自己開始モデルの説明。用語集に無かった"
+  },
+  {
+   "en": "log rate constant",
+   "ja": "対数の率定数",
+   "why": "自己開始モデルのパラメータ名の説明。用語集に無かった"
+  },
+  {
+   "en": "amplitude",
+   "ja": "振幅",
+   "why": "指数成分の説明。用語集に無かった"
+  },
+  {
+   "en": "administered dose",
+   "ja": "投与量",
+   "why": "薬物動態モデルの説明。用語集に無かった"
+  },
+  {
+   "en": "clearance",
+   "ja": "クリアランス",
+   "why": "薬物動態の用語。用語集に無かった"
+  },
+  {
+   "en": "absorption rate constant",
+   "ja": "吸収速度定数",
+   "why": "薬物動態の用語。用語集に無かった"
+  },
+  {
+   "en": "elimination rate constant",
+   "ja": "消失速度定数",
+   "why": "薬物動態の用語。用語集に無かった"
+  },
+  {
+   "en": "transition (width, midpoint)",
+   "ja": "移行 (の幅、中点)",
+   "why": "4 パラメータロジスティックモデルの説明。用語集に無かった"
+  },
+  {
+   "en": "dissimilarity",
+   "ja": "非類似度",
+   "why": "dissimilarity matrix / result の訳語として新規に決めた。距離と区別して使う"
+  },
+  {
+   "en": "class (in discriminant analysis)",
+   "ja": "クラス",
+   "why": "lda の class label / class variable の訳語。群と区別するため"
+  },
+  {
+   "en": "supplementary points",
+   "ja": "補助点",
+   "why": "ca の supplementary points の訳語として新規に決めた"
+  },
+  {
+   "en": "additive correction",
+   "ja": "加法補正",
+   "why": "cmdscale の additive correction の訳語として新規に決めた"
+  },
+  {
+   "en": "cut height",
+   "ja": "カットの高さ",
+   "why": "cutree の cut height の訳語として新規に決めた"
+  },
+  {
+   "en": "linkage method",
+   "ja": "連結法",
+   "why": "hclust の linkage method の訳語として新規に決めた"
+  },
+  {
+   "en": "initial configuration",
+   "ja": "初期配置",
+   "why": "isoMDS の initial configuration の訳語として新規に決めた"
+  },
+  {
+   "en": "target dimension",
+   "ja": "目標の次元",
+   "why": "cmdscale と isoMDS の target dimension の訳語として新規に決めた"
+  },
+  {
+   "en": "labeled table",
+   "ja": "ラベル付きの表",
+   "why": "ca などの labeled table object の訳語として新規に決めた"
+  },
+  {
+   "en": "nonnegative contingency table",
+   "ja": "非負の分割表",
+   "why": "ca の入力の説明として新規に決めた。分割表は既存の訳語"
+  },
+  {
+   "en": "overload",
+   "ja": "オーバーロード",
+   "why": "lda(3)#summary の overload の訳語として新規に決めた。JavaScript の用語"
+  },
+  {
+   "en": "paired / unpaired (test)",
+   "ja": "対応のある / なしの検定",
+   "why": "pairwiseWilcoxTest の paired / unpaired の訳語として新規に決めた。対応のある標本の語を使う"
+  },
+  {
+   "en": "upper asymptote",
+   "ja": "上側漸近値",
+   "why": "成長曲線や非線形モデルの上限の値を表す語が用語集にないため。"
+  },
+  {
+   "en": "Michaelis constant",
+   "ja": "ミカエリス定数",
+   "why": "SSmicmen の K を表す標準的な訳語を新規に決めたため。Michaelis は人名のため英字を残す。"
+  },
+  {
+   "en": "transition (logistic)",
+   "ja": "遷移",
+   "why": "ロジスティック曲線の中心付近の変化の領域を表す語が用語集にないため。"
+  },
+  {
+   "en": "precision (parameter of beta regression)",
+   "ja": "精度パラメータ",
+   "why": "ベータ回帰の精度を表す語が用語集にないため。分散とは区別する。"
+  },
+  {
+   "en": "working correlation",
+   "ja": "作業相関",
+   "why": "GEE の作業相関行列を表す語が用語集にないため。作業重みの訳語に合わせた。"
+  },
+  {
+   "en": "wave (column)",
+   "ja": "ウェーブ",
+   "why": "縦断データの時点の列を表す語が用語集にないため。カタカナで統一した。"
+  },
+  {
+   "en": "log-linear model",
+   "ja": "対数線形モデル",
+   "why": "loglin と loglm の対象を表す語が用語集にないため。"
+  },
+  {
+   "en": "negative log-likelihood",
+   "ja": "負の対数尤度",
+   "why": "mle の minuslogl を表す語が用語集にないため。対数尤度の訳語に合わせた。"
+  },
+  {
+   "en": "fixed parameters (in mle)",
+   "ja": "固定パラメータ",
+   "why": "最尤推定で固定するパラメータを表す語が用語集にないため。"
+  },
+  {
+   "en": "quasi-variance",
+   "ja": "準分散",
+   "why": "qvcalc の結果を指す語で、用語集に無かったため。"
+  },
+  {
+   "en": "multinomial model",
+   "ja": "多項モデル",
+   "why": "multinom の当てはめ結果を指す語で、用語集の「多項分布」とは別の意味のため。"
+  },
+  {
+   "en": "latent response",
+   "ja": "潜在応答変数",
+   "why": "tobit の潜在的な応答を指す語。用語集の「潜在変数」を複合にしたため。"
+  },
+  {
+   "en": "innovations",
+   "ja": "撹乱項",
+   "why": "arimaSim の n の説明で使う。時系列の誤差項の標準的な訳語として採用"
+  },
+  {
+   "en": "burn-in",
+   "ja": "助走期間",
+   "why": "arimaSim の options の説明で、初期値の影響を除く期間の訳語として採用"
+  },
+  {
+   "en": "matched set",
+   "ja": "マッチした集合",
+   "why": "clogit の strata の説明。対応のある観測値の集合を指すため"
+  },
+  {
+   "en": "event indicator",
+   "ja": "イベント指示変数",
+   "why": "survfitCoxph の status の説明。用語集に該当がなかったため"
+  },
+  {
+   "en": "forecast horizon",
+   "ja": "予測期間",
+   "why": "用語集に該当語がなく、予測の対象となる将来の期間を表すため新規に決めた。"
+  },
+  {
+   "en": "diffuse initialization",
+   "ja": "拡散初期化",
+   "why": "状態空間モデルの初期化方法を表す語で、用語集に該当がないため新規に決めた。"
+  },
+  {
+   "en": "Box-Cox bias adjustment",
+   "ja": "Box-Cox のバイアス補正",
+   "why": "Box-Cox 変換後の予測値の補正を指す語で、用語集に該当がないため新規に決めた。"
+  },
+  {
+   "en": "seasonal period",
+   "ja": "季節周期",
+   "why": "季節性のある時系列の周期を表す語で、用語集に該当がないため新規に決めた。"
+  },
+  {
+   "en": "centered (moving average)",
+   "ja": "中心化された (移動平均)",
+   "why": "偶数次数の移動平均で中心を合わせる方式を指すため、用語集の「中心化」に合わせて新規に決めた。"
+  },
+  {
+   "en": "innovation (variance)",
+   "ja": "誤差項 (の分散)",
+   "why": "ARIMA の innovation の訳。用語集に無く、時系列の標準的な呼び方として採用"
+  },
+  {
+   "en": "runs test",
+   "ja": "連検定",
+   "why": "Wald-Wolfowitz の連の検定の標準的な訳。用語集に無い"
+  },
+  {
+   "en": "training prefix",
+   "ja": "訓練用の前半部分",
+   "why": "交差検証で当てはめに使う先頭部分。用語集に無い"
+  },
+  {
+   "en": "seasonal unit root",
+   "ja": "季節単位根",
+   "why": "単位根 (unit root) の季節版。用語集に無い"
+  },
+  {
+   "en": "unit root",
+   "ja": "単位根",
+   "why": "時系列の標準的な訳語。用語集に無い"
+  },
+  {
+   "en": "stationarity test",
+   "ja": "定常性検定",
+   "why": "時系列の標準的な訳語。用語集に無い"
+  },
+  {
+   "en": "seasonal adjustment",
+   "ja": "季節調整",
+   "why": "時系列の標準的な訳語。用語集に無い"
+  },
+  {
+   "en": "hidden unit",
+   "ja": "隠れユニット",
+   "why": "whiteTest の neural network の説明で使用。用語集に無かったため新規に決定"
+  },
+  {
+   "en": "seasonal frequency",
+   "ja": "季節周期",
+   "why": "tsoutliers の説明で使用。時系列の frequency に対応する訳語として新規に決定"
+  }
+ ]
+}

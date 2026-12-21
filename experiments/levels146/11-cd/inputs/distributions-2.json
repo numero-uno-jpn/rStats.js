@@ -1,0 +1,1195 @@
+[
+{
+"function": "rbeta",
+"file": "functions/distributions/rbeta.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, shape1: number, shape2: number, options?: { ncp?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "shape1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First shape parameter."
+},
+{
+"id": "shape2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second shape parameter."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ ncp?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rbinom",
+"file": "functions/distributions/rbinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, size: number, prob: number): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of trials."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability of success in each trial."
+}
+]
+}
+]
+},
+{
+"function": "rcauchy",
+"file": "functions/distributions/rcauchy.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { location?: number; scale?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ location?: number; scale?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rchisq",
+"file": "functions/distributions/rchisq.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, df: number, options?: { ncp?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ ncp?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rexp",
+"file": "functions/distributions/rexp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { rate?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ rate?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rf",
+"file": "functions/distributions/rf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, df1: number, df2: number, options?: { ncp?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "df1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Numerator degrees of freedom."
+},
+{
+"id": "df2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Denominator degrees of freedom."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ ncp?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rgamma",
+"file": "functions/distributions/rgamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, shape: number, options?: { rate?: number; scale?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ rate?: number; scale?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rgeom",
+"file": "functions/distributions/rgeom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, prob: number): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability of success in each trial, in (0, 1]."
+}
+]
+}
+]
+},
+{
+"function": "rhyper",
+"file": "functions/distributions/rhyper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(nn: number, m: number, n: number, k: number): number[]",
+"arguments": [
+{
+"id": "nn",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of white balls in the urn."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of black balls in the urn."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of balls drawn from the urn."
+}
+]
+}
+]
+},
+{
+"function": "rinvgamma",
+"file": "functions/distributions/rinvgamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, alpha: number, options?: { beta?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ beta?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rkumar",
+"file": "functions/distributions/rkumar.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, a: number, b: number): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random variates to generate."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First positive shape parameter of the Kumaraswamy distribution."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second positive shape parameter of the Kumaraswamy distribution."
+}
+]
+}
+]
+},
+{
+"function": "rlaplace",
+"file": "functions/distributions/rlaplace.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { mu?: number; sigma?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random values to generate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ mu?: number; sigma?: number; }",
+"required": false,
+"description": "Location `mu` and positive scale `sigma`.",
+"options": [
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rlnorm",
+"file": "functions/distributions/rlnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { meanlog?: number; sdlog?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ meanlog?: number; sdlog?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "meanlog",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "sdlog",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rlogis",
+"file": "functions/distributions/rlogis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { location?: number; scale?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ location?: number; scale?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rmultinom",
+"file": "functions/distributions/rmultinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, size: number, prob: readonly number[]): number[][]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of objects distributed into the K categories in each draw (fractions are truncated, as in R)."
+},
+{
+"id": "prob",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Category weights of length K. They need not sum to 1 (they are divided by their sum)."
+}
+]
+}
+]
+},
+{
+"function": "RNGkind",
+"file": "functions/distributions/rn-gkind.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options?: RNGKindOptions): RNGKinds",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RNGKindOptions",
+"required": false,
+"description": "The kinds to change; omitted entries are kept. Default: change nothing.",
+"options": [
+{
+"id": "kind",
+"type": "string",
+"tsType": "\"default\" | RNGKindName | undefined",
+"description": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, or `\"default\"`."
+},
+{
+"id": "sampleKind",
+"type": "string",
+"tsType": "\"default\" | SampleKindName | undefined",
+"description": "`\"Rejection\"` (R's default since 3.6.0), `\"Rounding\"` (the `sample` of R before 3.6.0, to\nreproduce older results), or `\"default\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rnbinom",
+"file": "functions/distributions/rnbinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, size: number, options: { prob?: number; mu?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Target number of successes (dispersion parameter; need not be an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ prob?: number; mu?: number; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rnorm",
+"file": "functions/distributions/rnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { mean?: number; sd?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ mean?: number; sd?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "mean",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "sd",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rpareto",
+"file": "functions/distributions/rpareto.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { a?: number; b?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random values to generate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ a?: number; b?: number; }",
+"required": false,
+"description": "Positive scale `a` and shape `b`.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rpois",
+"file": "functions/distributions/rpois.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, lambda: number): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Mean."
+}
+]
+}
+]
+},
+{
+"function": "rsignrank",
+"file": "functions/distributions/rsignrank.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(nn: number, n: number): number[]",
+"arguments": [
+{
+"id": "nn",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of observations in the sample."
+}
+]
+}
+]
+},
+{
+"function": "rsmirnov",
+"file": "functions/distributions/rsmirnov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, sizes: readonly number[], options?: RsmirnovOptions): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random statistics to generate."
+},
+{
+"id": "sizes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Sample sizes of the groups in the two-sample Smirnov statistic."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RsmirnovOptions",
+"required": false,
+"description": "See {@link RsmirnovOptions}; controls the sampling method and related settings.",
+"options": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The pooled data of both samples (length m + n), as in {@link psmirnov}."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "SmirnovAlternative",
+"description": "The statistic, as in {@link psmirnov}."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rt",
+"file": "functions/distributions/rt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, df: number, options?: { ncp?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom (may be `Infinity`)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ ncp?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rtriang",
+"file": "functions/distributions/rtriang.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { a?: number; b?: number; c?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random values to generate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ a?: number; b?: number; c?: number; }",
+"required": false,
+"description": "Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "runif",
+"file": "functions/distributions/runif.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { min?: number; max?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ min?: number; max?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "min",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "max",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rweibull",
+"file": "functions/distributions/rweibull.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, shape: number, options?: { scale?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate (fractions are truncated, as in R)."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter (required, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ scale?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rwilcox",
+"file": "functions/distributions/rwilcox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(nn: number, m: number, n: number): number[]",
+"arguments": [
+{
+"id": "nn",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of values to generate."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of observations in the first sample."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of observations in the second sample."
+}
+]
+}
+]
+},
+{
+"function": "sampleInt",
+"file": "functions/distributions/sample-int.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: SampleOptions): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of candidates: a non-negative number up to 4.5e15 (2^52, as R); below 2^31 with `prob`, and for\nsampling without replacement more than n / 2 of them."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SampleOptions",
+"required": false,
+"description": "See {@link SampleOptions}.",
+"options": [
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"description": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation)."
+},
+{
+"id": "replace",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Sample with replacement. Default `false`."
+},
+{
+"id": "prob",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Weights for the candidates (need not sum to 1). Default: equal probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "sample",
+"file": "functions/distributions/sample.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T>(x: readonly T[], options?: SampleOptions): T[]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly T[]",
+"required": true,
+"description": "Candidates."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SampleOptions",
+"required": false,
+"description": "See {@link SampleOptions}.",
+"options": [
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"description": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation)."
+},
+{
+"id": "replace",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Sample with replacement. Default `false`."
+},
+{
+"id": "prob",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Weights for the candidates (need not sum to 1). Default: equal probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "setRandomSeed",
+"file": "functions/distributions/set-random-seed.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(state: ArrayLike<number>): void",
+"arguments": [
+{
+"id": "state",
+"type": "typescript-type",
+"tsType": "ArrayLike<number>",
+"required": true,
+"description": "The integers returned by {@link getRandomSeed}, or copied from R's `.Random.seed`."
+}
+]
+}
+]
+},
+{
+"function": "setSeed",
+"file": "functions/distributions/set-seed.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(seed: number): void",
+"arguments": [
+{
+"id": "seed",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "A 32-bit integer. Fractions are truncated toward zero."
+}
+]
+}
+]
+},
+{
+"function": "setWarningHandler",
+"file": "functions/distributions/set-warning-handler.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(handler: WarningHandler | null): WarningHandler | null",
+"arguments": [
+{
+"id": "handler",
+"type": "typescript-type",
+"tsType": "WarningHandler | null",
+"required": true,
+"description": "The function that receives the warnings, or `null` to stop passing them."
+}
+]
+}
+]
+}
+]

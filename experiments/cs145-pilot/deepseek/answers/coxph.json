@@ -1,0 +1,747 @@
+{
+ "name": "coxph",
+ "spec": "functions/hypothesis-tests/coxph.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 15558,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 6071,
+  "completion_tokens": 21853,
+  "total_tokens": 27924,
+  "cost": 0.007011225,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007011225,
+   "upstream_inference_prompt_cost": 0.000455325,
+   "upstream_inference_completions_cost": 0.0065559
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 18970,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.007011225,
+ "ms": 69081,
+ "written": {
+  "labels": 24,
+  "applies": 19,
+  "constraints": 8,
+  "choices": 5,
+  "details": 4,
+  "errors": 8
+ },
+ "rejected": [],
+ "testValues": {
+  "options.start": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "options.id": [
+   "s1",
+   "s2",
+   "s1",
+   "s2",
+   "s1",
+   "s2"
+  ],
+  "options.ties": "breslow",
+  "options.weights": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "options.strata": [
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "b"
+  ],
+  "options.init": [
+   0.1
+  ],
+  "options.control": {
+   "iterMax": 10
+  },
+  "options.control.eps": 1e-8,
+  "options.control.iterMax": 10,
+  "options.control.tolerChol": 0.000001,
+  "options.control.tolerInf": 0.000001,
+  "options.control.timefix": false,
+  "options.nocenter": [
+   0,
+   1
+  ],
+  "options.confLevel": 0.9,
+  "options.robust": true,
+  "options.cluster": [
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "b"
+  ],
+  "options.tt": "(x, t) => x",
+  "options.contrasts": {
+   "g": "contr.treatment"
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "time",
+    "label": {
+     "en": "Follow-up time",
+     "ja": "追跡時間"
+    },
+    "constraint": null
+   },
+   {
+    "path": "status",
+    "label": {
+     "en": "Event status",
+     "ja": "イベント状態"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "path": "x",
+    "label": {
+     "en": "Covariate matrix",
+     "ja": "共変量行列"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.start",
+    "label": {
+     "en": "Start time",
+     "ja": "開始時刻"
+    },
+    "applies": "time != null",
+    "constraint": null,
+    "testValue": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "options.id",
+    "label": {
+     "en": "Subject ID",
+     "ja": "被験者ID"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "s1",
+     "s2",
+     "s1",
+     "s2",
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "path": "options.ties",
+    "label": {
+     "en": "Tie handling",
+     "ja": "同順位の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "efron",
+      "breslow"
+     ]
+    },
+    "testValue": "breslow",
+    "choices": [
+     {
+      "value": "efron",
+      "en": "Efron approximation for tied event times",
+      "ja": "同順位のイベント時刻にEfron近似を使用"
+     },
+     {
+      "value": "breslow",
+      "en": "Breslow approximation for tied event times",
+      "ja": "同順位のイベント時刻にBreslow近似を使用"
+     }
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Case weights",
+     "ja": "ケース重み"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "options.strata",
+    "label": {
+     "en": "Strata",
+     "ja": "層"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "a",
+     "b",
+     "a",
+     "b",
+     "a",
+     "b"
+    ]
+   },
+   {
+    "path": "options.init",
+    "label": {
+     "en": "Initial coefficients",
+     "ja": "初期係数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0.1
+    ]
+   },
+   {
+    "path": "options.control",
+    "label": {
+     "en": "Control options",
+     "ja": "制御オプション"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "iterMax": 10
+    }
+   },
+   {
+    "path": "options.control.eps",
+    "label": {
+     "en": "Convergence tolerance",
+     "ja": "収束許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 1e-8
+   },
+   {
+    "path": "options.control.iterMax",
+    "label": {
+     "en": "Max iterations",
+     "ja": "最大反復回数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 10
+   },
+   {
+    "path": "options.control.tolerChol",
+    "label": {
+     "en": "Cholesky tolerance",
+     "ja": "Cholesky許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.000001
+   },
+   {
+    "path": "options.control.tolerInf",
+    "label": {
+     "en": "Infinite coefficient tolerance",
+     "ja": "無限係数許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.000001
+   },
+   {
+    "path": "options.control.timefix",
+    "label": {
+     "en": "Merge event times",
+     "ja": "イベント時刻の統合"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": false
+   },
+   {
+    "path": "options.nocenter",
+    "label": {
+     "en": "No centering values",
+     "ja": "中心化しない値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0,
+     1
+    ]
+   },
+   {
+    "path": "options.confLevel",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   },
+   {
+    "path": "options.robust",
+    "label": {
+     "en": "Robust variance",
+     "ja": "ロバスト分散"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": true
+   },
+   {
+    "path": "options.cluster",
+    "label": {
+     "en": "Cluster labels",
+     "ja": "クラスターラベル"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "a",
+     "b",
+     "a",
+     "b",
+     "a",
+     "b"
+    ]
+   },
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.tt",
+    "label": {
+     "en": "Time transform",
+     "ja": "時間変換"
+    },
+    "applies": "formula != null",
+    "constraint": null,
+    "testValue": "(x, t) => x"
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "formula != null",
+    "constraint": null,
+    "testValue": {
+     "g": "contr.treatment"
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "formula != null",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values",
+      "ja": "欠測値のある行を除外"
+     },
+     {
+      "value": "fail",
+      "en": "Throw an error on missing values",
+      "ja": "欠測値があるとエラー"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop rows and pad outputs with NaN",
+      "ja": "行を除外し出力をNaNで埋める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "In the matrix overload, status must be 0 or 1 when start is absent; with start, other status values are dropped with a warning.",
+   "Weights must be positive and finite, and a non-integer weight enables the robust variance by default.",
+   "The control defaults are eps 1e-9, iterMax 20, timefix true, and tolerInf sqrt(eps).",
+   "The formula overload accepts status coded as 0/1, 1/2, logical, or an expression, and missing rows are handled according to naAction."
+  ],
+  "errors": [
+   {
+    "when": "robust is not a boolean",
+    "message": "'robust' must be true or false",
+    "kind": "TypeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "robust": "yes"
+     }
+    ]
+   },
+   {
+    "when": "control.timefix is not a boolean",
+    "message": "'timefix' must be a boolean",
+    "kind": "TypeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "control": {
+       "timefix": "yes"
+      }
+     }
+    ]
+   },
+   {
+    "when": "ties is neither efron nor breslow",
+    "message": "invalid 'ties':",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "ties": "exact"
+     }
+    ]
+   },
+   {
+    "when": "confLevel is not strictly between 0 and 1",
+    "message": "'confLevel' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "confLevel": 1.5
+     }
+    ]
+   },
+   {
+    "when": "time, status and x do not have the same length",
+    "message": "'time', 'status' and 'x' must have the same length",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "weights does not have the same length as time",
+    "message": "'weights' must have the same length as 'time'",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "weights": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a start time is not less than its stop time",
+    "message": "stop time must be > start time",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     {
+      "start": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "when": "status is not 0 or 1 when start is absent",
+    "message": "'status' must be 0 (censored) or 1 (event)",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}

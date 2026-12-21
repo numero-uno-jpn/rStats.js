@@ -1,0 +1,1218 @@
+[
+{
+"function": "approx",
+"file": "functions/numerics/approx.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: ApproxOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ApproxOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "xout",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Points to interpolate at. Default: `n` equally spaced points over the range of `x`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"constant\" | \"linear\"",
+"description": "`\"linear\"` (default) or `\"constant\"` (step function). A unique prefix is accepted and anything else is an\nerror, as in R."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of points when `xout` is not given. Default `50`."
+},
+{
+"id": "yleft",
+"type": "number",
+"tsType": "number",
+"description": "Value left of the data. Default: NaN (rule 1) or the first y (rule 2)."
+},
+{
+"id": "yright",
+"type": "number",
+"tsType": "number",
+"description": "Value right of the data. Default: NaN (rule 1) or the last y (rule 2)."
+},
+{
+"id": "rule",
+"type": "number-or-count-pair",
+"tsType": "number | readonly [number, number]",
+"description": "Extrapolation rule (1: NaN, 2: the end value), for both sides or `[left, right]`. Default `1`. Any other value is\nan error (R takes every value other than 1 as 2)."
+},
+{
+"id": "f",
+"type": "number",
+"tsType": "number",
+"description": "For `\"constant\"`: the step value is (1 - f) y_left + f y_right, with f in [0, 1] (else an error, as in R). Default `0`."
+},
+{
+"id": "ties",
+"type": "typescript-type",
+"tsType": "Ties",
+"description": "How to merge equal x values, or `\"ordered\"` to keep them (sorted x; see {@link Ties}). Default `\"mean\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "barylag",
+"file": "functions/numerics/barylag.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(xi: Sample, yi: Sample, x: Sample): number[]",
+"arguments": [
+{
+"id": "xi",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "yi",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "constrOptim",
+"file": "functions/numerics/constr-optim.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(theta: readonly number[], f: (theta: number[]) => number, ui: readonly (readonly number[])[], ci: readonly number[], options?: ConstrOptimOptions): ConstrOptimResult",
+"arguments": [
+{
+"id": "theta",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "(theta: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "ui",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "ci",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ConstrOptimOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "grad",
+"type": "typescript-type",
+"tsType": "(theta: number[]) => number[]",
+"description": "The gradient of f; required for `\"BFGS\"` and `\"CG\"`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "The barrier's weight. Default `1e-4`."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "OptimControl",
+"description": "optim's control (fnscale -1 maximises)."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "OptimMethod",
+"description": "optim's method. Default `\"Nelder-Mead\"` without `grad`, `\"BFGS\"` with it."
+},
+{
+"id": "outerIterations",
+"type": "number",
+"tsType": "number",
+"description": "The largest number of outer iterations. Default `100`."
+},
+{
+"id": "outerEps",
+"type": "number",
+"tsType": "number",
+"description": "The relative tolerance of the outer iterations. Default `1e-5`."
+},
+{
+"id": "hessian",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also optim's hessian of the barrier objective at the solution. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "grad",
+"file": "functions/numerics/grad.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(func: (x: number[]) => number, x: readonly number[], options?: DerivOptions): number[]",
+"arguments": [
+{
+"id": "func",
+"type": "typescript-type",
+"tsType": "(x: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DerivOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"Richardson\" | \"simple\"",
+"description": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`)."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`."
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"description": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`)."
+},
+{
+"id": "zeroTol",
+"type": "number",
+"tsType": "number",
+"description": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (…"
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "hermiteInterp",
+"file": "functions/numerics/hermite-interp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(xi: Sample, yi: Sample, di: Sample, x: Sample): number[]",
+"arguments": [
+{
+"id": "xi",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "yi",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "di",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "hessian",
+"file": "functions/numerics/hessian.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(func: (x: number[]) => number, x: readonly number[], options?: DerivOptions): number[][]",
+"arguments": [
+{
+"id": "func",
+"type": "typescript-type",
+"tsType": "(x: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DerivOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"Richardson\" | \"simple\"",
+"description": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`)."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`."
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"description": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`)."
+},
+{
+"id": "zeroTol",
+"type": "number",
+"tsType": "number",
+"description": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (…"
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "integrate",
+"file": "functions/numerics/integrate.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(f: (x: number) => number, lower: number, upper: number, options?: IntegrateOptions): IntegrateResult",
+"arguments": [
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "(x: number) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "lower",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "upper",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "IntegrateOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "subdivisions",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of subintervals. Default `100`."
+},
+{
+"id": "relTol",
+"type": "number",
+"tsType": "number",
+"description": "Relative accuracy requested. Default `eps^0.25` (about 1.2e-4)."
+},
+{
+"id": "absTol",
+"type": "number",
+"tsType": "number",
+"description": "Absolute accuracy requested. Default `relTol`."
+},
+{
+"id": "stopOnError",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Throw when QUADPACK reports a problem (default `true`); otherwise return the result with its code."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "jacobian",
+"file": "functions/numerics/jacobian.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(func: (x: number[]) => readonly number[], x: readonly number[], options?: DerivOptions): number[][]",
+"arguments": [
+{
+"id": "func",
+"type": "typescript-type",
+"tsType": "(x: number[]) => readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DerivOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"Richardson\" | \"simple\"",
+"description": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`)."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`."
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"description": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`)."
+},
+{
+"id": "zeroTol",
+"type": "number",
+"tsType": "number",
+"description": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (…"
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nlm",
+"file": "functions/numerics/nlm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(f: (x: number[]) => FnValue, p: readonly number[], options?: NlmOptions): NlmResult",
+"arguments": [
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "(x: number[]) => FnValue",
+"required": true,
+"description": ""
+},
+{
+"id": "p",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NlmOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "hessian",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also the hessian at the minimum (forward second differences). Default `false`."
+},
+{
+"id": "typsize",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The typical size of each parameter. Default `1`."
+},
+{
+"id": "fscale",
+"type": "number",
+"tsType": "number",
+"description": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1)."
+},
+{
+"id": "ndigit",
+"type": "number",
+"tsType": "number",
+"description": "The number of significant digits of f. Default `12`."
+},
+{
+"id": "gradtol",
+"type": "number",
+"tsType": "number",
+"description": "The tolerance of the scaled gradient. Default `1e-6`."
+},
+{
+"id": "stepmax",
+"type": "number",
+"tsType": "number",
+"description": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000)."
+},
+{
+"id": "steptol",
+"type": "number",
+"tsType": "number",
+"description": "The smallest relative step. Default `1e-6`."
+},
+{
+"id": "iterlim",
+"type": "number",
+"tsType": "number",
+"description": "The largest number of iterations. Default `100`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nlminb",
+"file": "functions/numerics/nlminb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(start: readonly number[], objective: (x: number[]) => number, options?: NlminbOptions): NlminbResult",
+"arguments": [
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "objective",
+"type": "typescript-type",
+"tsType": "(x: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NlminbOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "gradient",
+"type": "typescript-type",
+"tsType": "(x: number[]) => number[]",
+"description": "The gradient of the objective. Default: central differences."
+},
+{
+"id": "hessian",
+"type": "typescript-type",
+"tsType": "(x: number[]) => number[][]",
+"description": "The hessian of the objective (rows), used to refine the solution."
+},
+{
+"id": "scale",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the para…"
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "NlminbControl",
+"description": "The control."
+},
+{
+"id": "lower",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds (recycled). Default `-Infinity`."
+},
+{
+"id": "upper",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds (recycled). Default `Infinity`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ode",
+"file": "functions/numerics/ode.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], times: readonly number[], func: OdeFunc, parms?: readonly number[], options?: OdeOptions): number[][]",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "times",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "func",
+"type": "typescript-type",
+"tsType": "OdeFunc",
+"required": true,
+"description": ""
+},
+{
+"id": "parms",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OdeOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"euler\" | \"rk2\" | \"rk4\"",
+"description": "`\"euler\"`, `\"rk2\"` (Heun) or `\"rk4\"` (classical Runge-Kutta, default)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "optimHess",
+"file": "functions/numerics/optim-hess.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(par: readonly number[], fn: (par: number[]) => number, gr?: (par: number[]) => number[], control?: OptimControl): number[][]",
+"arguments": [
+{
+"id": "par",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "fn",
+"type": "typescript-type",
+"tsType": "(par: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "gr",
+"type": "typescript-type",
+"tsType": "((par: number[]) => number[]) | undefined",
+"required": false,
+"description": ""
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "OptimControl",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise."
+},
+{
+"id": "reltol",
+"type": "number",
+"tsType": "number",
+"description": "Relative convergence tolerance. Default `sqrt(eps)`."
+},
+{
+"id": "abstol",
+"type": "number",
+"tsType": "number",
+"description": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`."
+},
+{
+"id": "parscale",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1."
+},
+{
+"id": "fnscale",
+"type": "number",
+"tsType": "number",
+"description": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1."
+},
+{
+"id": "ndeps",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Nelder-Mead reflection factor. Default 1."
+},
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": "Nelder-Mead contraction factor. Default 0.5."
+},
+{
+"id": "gamma",
+"type": "number",
+"tsType": "number",
+"description": "Nelder-Mead expansion factor. Default 2."
+},
+{
+"id": "type",
+"type": "number",
+"tsType": "number",
+"description": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson."
+},
+{
+"id": "lmm",
+"type": "number",
+"tsType": "number",
+"description": "L-BFGS-B: number of corrections kept. Default 5."
+},
+{
+"id": "factr",
+"type": "number",
+"tsType": "number",
+"description": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7."
+},
+{
+"id": "pgtol",
+"type": "number",
+"tsType": "number",
+"description": "L-BFGS-B: tolerance on the projected gradient. Default 0."
+},
+{
+"id": "temp",
+"type": "number",
+"tsType": "number",
+"description": "SANN: starting temperature. Default 10."
+},
+{
+"id": "tmax",
+"type": "number",
+"tsType": "number",
+"description": "SANN: evaluations per temperature. Default 10."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "optim",
+"file": "functions/numerics/optim.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(par: readonly number[], fn: (par: number[]) => number, options?: OptimOptions): OptimResult",
+"arguments": [
+{
+"id": "par",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "fn",
+"type": "typescript-type",
+"tsType": "(par: number[]) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OptimOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "gr",
+"type": "typescript-type",
+"tsType": "(par: number[]) => number[]",
+"description": "Gradient of fn (numerical by central differences when omitted). For `\"SANN\"`, as in R, the function that makes the\nnext candidate point from the current one (gr(par) is the candidate; without it a Gau…"
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "OptimMethod",
+"description": "Default `\"Nelder-Mead\"`"
+},
+{
+"id": "lower",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`."
+},
+{
+"id": "upper",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`."
+},
+{
+"id": "hessian",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also return the numerically differentiated Hessian at the solution. Default `false`."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "OptimControl",
+"description": "Control parameters (R's `control`). See {@link OptimControl}."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "optimize",
+"file": "functions/numerics/optimize.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(f: (x: number) => number, lower: number, upper: number, options?: OptimizeOptions): { optimum: number; objective: number; }",
+"arguments": [
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "(x: number) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "lower",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "upper",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OptimizeOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "maximum",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Maximise instead of minimise. Default `false`."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Accuracy. Default `eps^0.25`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "polyroot",
+"file": "functions/numerics/polyroot.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(z: readonly number[]): { re: number[]; im: number[]; }",
+"arguments": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "spline",
+"file": "functions/numerics/spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: SplineOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplineOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of equally spaced points from `xmin` to `xmax`. Default `3 * x.length`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "SplineMethod",
+"description": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"` or `\"hyman\"`."
+},
+{
+"id": "xmin",
+"type": "number",
+"tsType": "number",
+"description": "Left end of the equally spaced points. Default: the smallest `x`."
+},
+{
+"id": "xmax",
+"type": "number",
+"tsType": "number",
+"description": "Right end of the equally spaced points. Default: the largest `x`."
+},
+{
+"id": "xout",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Points to interpolate at (then `n`, `xmin` and `xmax` are not used)."
+},
+{
+"id": "ties",
+"type": "typescript-type",
+"tsType": "Ties",
+"description": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "splinefunH",
+"file": "functions/numerics/splinefun-h.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, m: Sample): SplineFunction",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "m",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "splinefun",
+"file": "functions/numerics/splinefun.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, options?: SplinefunOptions): SplineFunction",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplinefunOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"monoH.FC\" | SplineMethod",
+"description": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"`, `\"monoH.FC\"` or `\"hyman\"`."
+},
+{
+"id": "ties",
+"type": "typescript-type",
+"tsType": "Ties",
+"description": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "uniroot",
+"file": "functions/numerics/uniroot.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(f: (x: number) => number, lower: number, upper: number, options?: UnirootOptions): UnirootResult",
+"arguments": [
+{
+"id": "f",
+"type": "typescript-type",
+"tsType": "(x: number) => number",
+"required": true,
+"description": ""
+},
+{
+"id": "lower",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "upper",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "UnirootOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Accuracy. Default `eps^0.25`."
+},
+{
+"id": "maxiter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of iterations. Default `1000`."
+},
+{
+"id": "extendInt",
+"type": "string",
+"tsType": "\"downX\" | \"no\" | \"upX\" | \"yes\"",
+"description": "Extend the interval when f has the same sign at both ends: `\"yes\"` (both ways), `\"downX\"` (f decreasing),\n`\"upX\"` (f increasing) or `\"no\"` (default). A unique prefix is accepted and anything else is a…"
+},
+{
+"id": "fLower",
+"type": "number",
+"tsType": "number",
+"description": "f(lower), when already known."
+},
+{
+"id": "fUpper",
+"type": "number",
+"tsType": "number",
+"description": "f(upper), when already known."
+}
+]
+}
+]
+}
+]
+}
+]

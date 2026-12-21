@@ -1,0 +1,9 @@
+knn1(A, w, g)              uses 30
+knn1(A, A, g)              uses 133
+knn(A, w, g, k=1)          uses 73
+knn(A, A, g, k=1)          uses 348
+hclust + cutree            uses 0
+knn1(A, A, seq)            uses 6162
+knn1(A, w, seq)            uses 1558
+knn(A, A, seq, k=1)        uses 10407
+knn(A, w, seq, k=1)        uses 2251

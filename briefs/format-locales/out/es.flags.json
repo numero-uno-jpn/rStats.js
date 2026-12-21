@@ -1,0 +1,762 @@
+[
+ {
+  "id": "l:p-value",
+  "kind": "label",
+  "en": "p-value",
+  "current": "valor p",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimate",
+  "kind": "label",
+  "en": "estimate",
+  "current": "estimación",
+  "jamovi": [
+   [
+    "estimate",
+    "Estimador"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimates",
+  "kind": "label",
+  "en": "estimates",
+  "current": "estimaciones",
+  "jamovi": [
+   [
+    "estimates",
+    "Estimadores"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower",
+  "kind": "label",
+  "en": "lower",
+  "current": "inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ]
+ },
+ {
+  "id": "l:standard deviation",
+  "kind": "label",
+  "en": "standard deviation",
+  "current": "desviación estándar",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desviación típica"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of F",
+  "kind": "label",
+  "en": "p-value of F",
+  "current": "valor p de F",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:intercept",
+  "kind": "label",
+  "en": "intercept",
+  "current": "intercepto",
+  "jamovi": [
+   [
+    "intercept",
+    "Constante"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights",
+  "kind": "label",
+  "en": "weights",
+  "current": "pesos",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ]
+ },
+ {
+  "id": "l:counts",
+  "kind": "label",
+  "en": "counts",
+  "current": "recuentos",
+  "jamovi": [
+   [
+    "counts",
+    "Frecuencias"
+   ]
+  ]
+ },
+ {
+  "id": "l:Mean Sq",
+  "kind": "label",
+  "en": "Mean Sq",
+  "current": "cuadrado medio",
+  "jamovi": [
+   [
+    "mean",
+    "Media"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI lower",
+  "kind": "label",
+  "en": "CI lower",
+  "current": "límite inferior IC",
+  "jamovi": [
+   [
+    "ci lower",
+    "IC Inferior"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI upper",
+  "kind": "label",
+  "en": "CI upper",
+  "current": "límite superior IC",
+  "jamovi": [
+   [
+    "ci upper",
+    "IC Superior"
+   ]
+  ]
+ },
+ {
+  "id": "l:statistics",
+  "kind": "label",
+  "en": "statistics",
+  "current": "estadísticos",
+  "jamovi": [
+   [
+    "statistics",
+    "Estadísticas"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QM",
+  "kind": "label",
+  "en": "p-value of QM",
+  "current": "valor p de QM",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QE",
+  "kind": "label",
+  "en": "p-value of QE",
+  "current": "valor p de QE",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of Q",
+  "kind": "label",
+  "en": "p-value of Q",
+  "current": "valor p de Q",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:factor levels",
+  "kind": "label",
+  "en": "factor levels",
+  "current": "niveles del factor",
+  "jamovi": [
+   [
+    "factor",
+    "Variable"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower limit",
+  "kind": "label",
+  "en": "lower limit",
+  "current": "límite inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ]
+ },
+ {
+  "id": "l:mean square",
+  "kind": "label",
+  "en": "mean square",
+  "current": "cuadrado medio",
+  "jamovi": [
+   [
+    "mean square",
+    "Media Cuadrática"
+   ]
+  ]
+ },
+ {
+  "id": "l:fit statistics",
+  "kind": "label",
+  "en": "fit statistics",
+  "current": "estadísticos de ajuste",
+  "jamovi": [
+   [
+    "statistics",
+    "Estadísticas"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "suma total de cuadrados intra-grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Suma de Cuadrados"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value adjustment",
+  "kind": "label",
+  "en": "p-value adjustment",
+  "current": "ajuste de valores p",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:adjusted p-value",
+  "kind": "label",
+  "en": "adjusted p-value",
+  "current": "valor p ajustado",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "l:prior weights",
+  "kind": "label",
+  "en": "prior weights",
+  "current": "pesos a priori",
+  "jamovi": [
+   [
+    "prior",
+    "Valores a Priori"
+   ],
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights (common)",
+  "kind": "label",
+  "en": "weights (common)",
+  "current": "pesos (comunes)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ]
+ },
+ {
+  "id": "l:weights (random)",
+  "kind": "label",
+  "en": "weights (random)",
+  "current": "pesos (aleatorios)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower CL",
+  "kind": "label",
+  "en": "lower CL",
+  "current": "CL inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ]
+ },
+ {
+  "id": "l:accuracy",
+  "kind": "label",
+  "en": "accuracy",
+  "current": "exactitud",
+  "jamovi": [
+   [
+    "accuracy",
+    "Precisión"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "hipótesis alternativa: el {name} verdadero no es igual a {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "hipótesis alternativa: el {name} verdadero es menor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "hipótesis alternativa: el {name} verdadero es mayor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: two-sided",
+  "current": "hipótesis alternativa: bilateral",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: less",
+  "current": "hipótesis alternativa: menor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: greater",
+  "current": "hipótesis alternativa: mayor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "intervalo de confianza al {level} por ciento:",
+  "jamovi": [
+   [
+    "level",
+    "Nivel"
+   ]
+  ]
+ },
+ {
+  "id": "m:estimates",
+  "kind": "message",
+  "en": "sample estimates:",
+  "current": "estimaciones muestrales:",
+  "jamovi": [
+   [
+    "estimates",
+    "Estimadores"
+   ]
+  ]
+ },
+ {
+  "id": "m:fStatistic",
+  "kind": "message",
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "current": "estadístico F: {value} con {numdf} y {dendf} df, valor p: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "Criterio REML en la convergencia: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "Prueba de razón de verosimilitudes = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Prueba de Wald = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "Prueba de puntuación (log-rank) = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "Chisq = {value} con {df} grados de libertad, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:rmaRandom",
+  "kind": "message",
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "current": "Modelo de efectos aleatorios (k = {k}; estimador de tau²: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Método"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "Prueba de heterogeneidad: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "Prueba de moderadores: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ {
+  "id": "t:One Sample t-test",
+  "kind": "term",
+  "en": "One Sample t-test",
+  "current": "Prueba t para una muestra",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "Prueba t de una Muestra"
+   ]
+  ]
+ },
+ {
+  "id": "t:Fisher's Exact Test for Count Data",
+  "kind": "term",
+  "en": "Fisher's Exact Test for Count Data",
+  "current": "Prueba exacta de Fisher para datos de recuento",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ]
+ },
+ {
+  "id": "t:Central Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "current": "Prueba exacta de Fisher central (versión mid-p)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ]
+ },
+ {
+  "id": "t:One-sided Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "current": "Prueba exacta de Fisher unilateral (versión mid-p)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ]
+ },
+ {
+  "id": "t:DeLong's test for two correlated ROC curves",
+  "kind": "term",
+  "en": "DeLong's test for two correlated ROC curves",
+  "current": "Prueba de DeLong para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ]
+ },
+ {
+  "id": "t:Bootstrap test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Bootstrap test for two correlated ROC curves",
+  "current": "Prueba bootstrap para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ]
+ },
+ {
+  "id": "t:Specificity test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Specificity test for two correlated ROC curves",
+  "current": "Prueba de especificidad para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ]
+ },
+ {
+  "id": "t:Sensitivity test for two correlated ROC curves",
+  "kind": "term",
+  "en": "Sensitivity test for two correlated ROC curves",
+  "current": "Prueba de sensibilidad para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (based on sample size)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "current": "Prueba de regresión lineal de la asimetría del gráfico de embudo (basada en el tamaño muestral)",
+  "jamovi": [
+   [
+    "sample size",
+    "Tamaño de Muestra"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "Cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "jamovi": [
+   [
+    "proportion",
+    "Proporción"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "jamovi": [
+   [
+    "proportion",
+    "Proporción"
+   ]
+  ]
+ },
+ {
+  "id": "t:standard deviation",
+  "kind": "term",
+  "en": "standard deviation",
+  "current": "desviación estándar",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desviación típica"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.alternative",
+  "kind": "explain",
+  "en": "Alternative hypothesis.",
+  "current": "Hipótesis alternativa.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.confInt",
+  "kind": "explain",
+  "en": "Confidence interval [lower, upper].",
+  "current": "Intervalo de confianza [inferior, superior].",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.estimate",
+  "kind": "explain",
+  "en": "Estimate(s) of the parameter being tested.",
+  "current": "Estimación(es) del parámetro que se contrasta.",
+  "jamovi": [
+   [
+    "estimate",
+    "Estimador"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.pValue",
+  "kind": "explain",
+  "en": "p-value of the test.",
+  "current": "valor p de la prueba.",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ]
+ }
+]

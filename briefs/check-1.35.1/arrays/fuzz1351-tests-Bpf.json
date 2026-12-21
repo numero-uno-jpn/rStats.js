@@ -1,0 +1,39 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bpf.R (1.35.1 P3v, the tests area's group B: power.free1way.test). R's power comes from nsim simulated data sets (its stream is not rStats.js's: D0947), so the cases compare R's errors and the deterministic fields (sig.level, the shifts given, the size given), not the power nor a solved quantity. n = 20 given (solving for n ran R out of memory: 1.2 GB after 19 minutes, the search for a tiny or zero shift); a given power solves for the shift. The options' values as experiments/fuzz1351-tests-htestA2fw.R's rfree1way.",
+  "seeds": [
+    1352601,
+    1352602,
+    1352603
+  ],
+  "functions": {
+    "power.free1way.test": {
+      "export": "powerFree1wayTest",
+      "factors": [
+        "mu",
+        "sigLevel",
+        "power",
+        "alternative",
+        "prob",
+        "allocRatio",
+        "blocks",
+        "strataRatio",
+        "delta",
+        "link",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "mu",
+        "prob",
+        "allocRatio",
+        "strataRatio",
+        "delta",
+        "power"
+      ],
+      "r": {
+        "sigLevel": "sig.level",
+        "allocRatio": "alloc_ratio",
+        "strataRatio": "strata_ratio"
+      }
+    }
+  }
+}

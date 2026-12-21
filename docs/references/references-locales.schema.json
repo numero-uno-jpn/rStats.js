@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-locales.schema.json",
+  "title": "rStats.js multilingual reference annotations",
+  "type": "object",
+  "required": [
+    "version",
+    "locales",
+    "references"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "locales": {
+      "type": "array",
+      "const": [
+        "ja",
+        "en",
+        "de",
+        "es",
+        "fr",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    "references": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "ja",
+                "en",
+                "de",
+                "es",
+                "fr",
+                "ko",
+                "pt",
+                "zh"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

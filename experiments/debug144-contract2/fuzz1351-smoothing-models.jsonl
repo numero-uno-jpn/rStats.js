@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-smoothing-models","fn":"predict.loess","index":401,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"object null is not iterable (cannot read property Symbol(Symbol.iterator))","at":"src/smoothing/loess.ts:527"}}}
+{"experiment":"fuzz1351-smoothing-models","fn":"predict.loess","index":408,"property":"null-vs-nan","opts":[],"detail":["fit[7]: NaN -> 0"]}

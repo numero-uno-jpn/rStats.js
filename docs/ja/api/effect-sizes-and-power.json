@@ -1,0 +1,4522 @@
+{
+  "AnovaEffectSizeModel#summary": {
+    "hash": "48ed7b7f01e7",
+    "en": "A model of the ANOVA effect sizes: a table of `anova()` or `Anova()`, a fit from `lm()` or `aov()` (also with\n`Error()`), the `aovSummary()` of an `aov()` fit with `Error()`, or a result of `aovEz()`.",
+    "ja": "分散分析の効果量のためのモデルです: `anova()` または `Anova()` の表、`lm()` または `aov()` の当てはめ (\n`Error()` を含むものも可)、`Error()` を含む `aov()` の当てはめに対する `aovSummary()`、または `aovEz()` の結果です。"
+  },
+  "AnovaEffectSizeOptions#summary": {
+    "hash": "343e15e33c26",
+    "en": "Options for {@link etaSquared}, {@link omegaSquared} and {@link epsilonSquared}.",
+    "ja": "{@link etaSquared}、{@link omegaSquared}、{@link epsilonSquared} のオプションです。"
+  },
+  "AnovaEffectSizeOptions.alternative#summary": {
+    "hash": "cd97cdafcc92",
+    "en": "`\"greater\"` (default: the interval is [lower, 1]), `\"two.sided\"` or `\"less\"` ([0, upper]).",
+    "ja": "`\"greater\"` (既定: 区間は [lower, 1])、`\"two.sided\"`、または `\"less\"` (区間は [0, upper])。"
+  },
+  "AnovaEffectSizeOptions.ci#summary": {
+    "hash": "5243c722b953",
+    "en": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+    "ja": "区間の信頼水準、または区間を求めない場合は `null`。既定は `0.95`。"
+  },
+  "AnovaEffectSizeOptions.partial#summary": {
+    "hash": "49a738fd6ce7",
+    "en": "Partial effect sizes (default `true`). A table with a single term always gives the non-partial one (not so for\nmodels with error strata).",
+    "ja": "部分効果量を求めます (既定は `true`)。項が 1 つだけの表では、常に部分効果量ではない方が得られます (\n誤差層のあるモデルでは、この限りではありません)。"
+  },
+  "AnovaEffectSizeTable#summary": {
+    "hash": "27aafb12438c",
+    "en": "Result of the ANOVA effect sizes: one row per term.",
+    "ja": "分散分析の効果量の結果です。項ごとに 1 行です。"
+  },
+  "AnovaEffectSizeTable.colNames#summary": {
+    "hash": "75d5615b7291",
+    "en": "effectsize's columns: the effect size (`\"Eta2_partial\"`, `\"Omega2\"`, ...), then `\"CI\"`, `\"CI_low\"`, `\"CI_high\"`.",
+    "ja": "effectsize の列名です: 効果量 (`\"Eta2_partial\"`、`\"Omega2\"` など)、続いて `\"CI\"`、`\"CI_low\"`、`\"CI_high\"` です。"
+  },
+  "AnovaEffectSizeTable.groups#summary": {
+    "hash": "3a03bd8d12e9",
+    "en": "For aov with `Error()`: the error stratum of each row (`\"id\"`, `\"id:W\"`, `\"Within\"`).",
+    "ja": "`Error()` を指定した aov の場合: 各行の誤差層 (`\"id\"`、`\"id:W\"`、`\"Within\"`)。"
+  },
+  "AnovaEffectSizeTable.rowNames#summary": {
+    "hash": "81240357e5a4",
+    "en": "The terms.",
+    "ja": "項です。"
+  },
+  "AnovaEffectSizeTable.table#summary": {
+    "hash": "220ec4ddbe1d",
+    "en": "One array per term.",
+    "ja": "項ごとの配列です。"
+  },
+  "AnovaEffectSizeTable.warnings#summary": {
+    "hash": "d0055cbd3682",
+    "en": "effectsize's warnings.",
+    "ja": "effectsize の警告です。"
+  },
+  "CTPilot#summary": {
+    "hash": "4b751e6bb9e9",
+    "en": "A pilot data set of a clinical trial for {@link powerCT} and {@link ssizeCT}: times, event indicators and groups.",
+    "ja": "{@link powerCT} と {@link ssizeCT} のための臨床試験のパイロットデータです。時間、イベントの指標、群です。"
+  },
+  "CTPilot.group#summary": {
+    "hash": "bc580d6ae267",
+    "en": "`\"C\"` (control) or `\"E\"` (experimental) per subject, as R's factor levels (other labels with `levels[\"pilot.group\"]`).",
+    "ja": "対象者ごとの `\"C\"` (対照) または `\"E\"` (実験) です (R の因子の水準と同じ。ほかのラベルは `levels[\"pilot.group\"]` で)。"
+  },
+  "CTPilot.status#summary": {
+    "hash": "cfd6ead70499",
+    "en": "1 event, 0 censored (other labels with `levels[\"pilot.status\"]`).",
+    "ja": "1 はイベント、0 は打ち切りです (ほかのラベルは `levels[\"pilot.status\"]` で)。"
+  },
+  "CTPilot.time#summary": {
+    "hash": "0e9c77be7ec6",
+    "en": "Survival or censoring times.",
+    "ja": "生存時間または打ち切り時間です。"
+  },
+  "CTPilotEstimates#summary": {
+    "hash": "1f933f665749",
+    "en": "The probabilities of failure estimated from a pilot data set, with their tables.",
+    "ja": "パイロットデータから推定した失敗の確率と、その表です。"
+  },
+  "CTPilotEstimates.matEvent#summary": {
+    "hash": "8ced2720efb1",
+    "en": "The control group's events (R's `mat.event`).",
+    "ja": "対照群のイベントです (R の `mat.event`)。"
+  },
+  "CTPilotEstimates.matLambda#summary": {
+    "hash": "18a3937d7994",
+    "en": "The life table (R's `mat.lambda`).",
+    "ja": "生命表です (R の `mat.lambda`)。"
+  },
+  "CTPilotEstimates.pC#summary": {
+    "hash": "8813bd327ddb",
+    "en": "The control group's probability of failure over the study: the sum of `D`.",
+    "ja": "試験期間全体での対照群の失敗の確率です。`D` の和です。"
+  },
+  "CTPilotEstimates.pE#summary": {
+    "hash": "9ab534bfbb87",
+    "en": "The experimental group's probability of failure over the study: the sum of `E`.",
+    "ja": "試験期間全体での実験群の失敗の確率です。`E` の和です。"
+  },
+  "CTPilotEventRow#summary": {
+    "hash": "bf2ff006e27f",
+    "en": "One row of the control group's event table of a pilot data set (R's `mat.event`). The first row is time 0.",
+    "ja": "パイロットデータの対照群のイベント表の 1 行です (R の `mat.event`)。最初の行は時間 0 です。"
+  },
+  "CTPilotEventRow.nCensored#summary": {
+    "hash": "8136e287a40b",
+    "en": "Censorings at the time.",
+    "ja": "その時点の打ち切りの数です。"
+  },
+  "CTPilotEventRow.nEvent#summary": {
+    "hash": "7387fc957195",
+    "en": "Events at the time.",
+    "ja": "その時点のイベントの数です。"
+  },
+  "CTPilotEventRow.nRisk#summary": {
+    "hash": "2d6c3d665d56",
+    "en": "At risk at the time.",
+    "ja": "その時点のリスク集合の大きさです。"
+  },
+  "CTPilotEventRow.nSurvive#summary": {
+    "hash": "96df1c584bc9",
+    "en": "Still at risk after the time.",
+    "ja": "その時点の後もリスク集合に残る数です。"
+  },
+  "CTPilotEventRow.time#summary": {
+    "hash": "4c0722255b64",
+    "en": "A distinct time of the control group (0 for the first row).",
+    "ja": "対照群の異なる時間の 1 つです (最初の行は 0)。"
+  },
+  "CTPilotLambdaRow#summary": {
+    "hash": "f47dffc68d24",
+    "en": "One row of the life table of a pilot data set (R's `mat.lambda`; NaN where R has NA). The first row is time 0.",
+    "ja": "パイロットデータの生命表の 1 行です (R の `mat.lambda`。R が NA の所は NaN)。最初の行は時間 0 です。"
+  },
+  "CTPilotLambdaRow.A#summary": {
+    "hash": "d30838556697",
+    "en": "The product of (1 − lambda) over the earlier rows.",
+    "ja": "それより前の行の (1 − lambda) の積です。"
+  },
+  "CTPilotLambdaRow.B#summary": {
+    "hash": "4e60b3831c1a",
+    "en": "The product of (1 − RRlambda) over the earlier rows.",
+    "ja": "それより前の行の (1 − RRlambda) の積です。"
+  },
+  "CTPilotLambdaRow.C#summary": {
+    "hash": "390217c635c0",
+    "en": "The product of (1 − delta) over the earlier rows.",
+    "ja": "それより前の行の (1 − delta) の積です。"
+  },
+  "CTPilotLambdaRow.D#summary": {
+    "hash": "41796a811e26",
+    "en": "lambda A C.",
+    "ja": "lambda A C です。"
+  },
+  "CTPilotLambdaRow.E#summary": {
+    "hash": "8501eaa3cf1b",
+    "en": "RRlambda B C.",
+    "ja": "RRlambda B C です。"
+  },
+  "CTPilotLambdaRow.RRlambda#summary": {
+    "hash": "e9c0fc2ee0bc",
+    "en": "`RR` times `lambda` (the experimental group's, not estimated from its data, as R).",
+    "ja": "`RR` 倍の `lambda` です (実験群のもので、R と同じく実験群のデータからは推定しません)。"
+  },
+  "CTPilotLambdaRow.delta#summary": {
+    "hash": "5b3af5a9a359",
+    "en": "The probability of being censored at the time among those at risk who did not fail.",
+    "ja": "リスク集合のうち失敗しなかった対象者がその時点で打ち切られる確率です。"
+  },
+  "CTPilotLambdaRow.lambda#summary": {
+    "hash": "ea99c56d12b0",
+    "en": "The control group's probability of failure at the time among those at risk: events / at risk.",
+    "ja": "リスク集合のうち対照群がその時点で失敗する確率です。イベント数 / リスク集合の大きさです。"
+  },
+  "CTPilotLambdaRow.time#summary": {
+    "hash": "4c0722255b64",
+    "en": "A distinct time of the control group (0 for the first row).",
+    "ja": "対照群の異なる時間の 1 つです (最初の行は 0)。"
+  },
+  "CohenESOptions#summary": {
+    "hash": "4ea0f977f880",
+    "en": "Options for {@link cohenES}.",
+    "ja": "{@link cohenES} のオプションです。"
+  },
+  "CohenESOptions.size#summary": {
+    "hash": "0206b3d27f8e",
+    "en": "The conventional size: `\"small\"` (default), `\"medium\"` or `\"large\"`.",
+    "ja": "慣例的な大きさ: `\"small\"` (既定)、`\"medium\"`、または `\"large\"`。"
+  },
+  "CohenESResult#summary": {
+    "hash": "1671a56ed662",
+    "en": "Result of {@link cohenES}.",
+    "ja": "{@link cohenES} の結果です。"
+  },
+  "CohenESResult.effectSize#summary": {
+    "hash": "c848db6d27ca",
+    "en": "Cohen's effect size (R's `effect.size`).",
+    "ja": "Cohen の効果量 (R の `effect.size`)。"
+  },
+  "CohenESResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "CohenESResult.size#summary": {
+    "hash": "424856e0bb01",
+    "en": "The conventional size.",
+    "ja": "慣例的な大きさです。"
+  },
+  "CohenESResult.test#summary": {
+    "hash": "e2572477387d",
+    "en": "The test.",
+    "ja": "検定です。"
+  },
+  "CohenTest#summary": {
+    "hash": "988b7251ad70",
+    "en": "The tests of {@link cohenES}",
+    "ja": "{@link cohenES} が扱う検定です。"
+  },
+  "CohensDOptions#summary": {
+    "hash": "543f8d13b3f0",
+    "en": "Options for {@link cohensD} and {@link hedgesG}.",
+    "ja": "{@link cohensD} と {@link hedgesG} のオプションです。"
+  },
+  "CohensDOptions.adjust#summary": {
+    "hash": "5038d9108f60",
+    "en": "{@link cohensD} only: apply Hedges' small-sample correction (the result is Hedges' g). Default `false`.",
+    "ja": "{@link cohensD} のみ: Hedges の小標本補正を適用します (結果は Hedges の g になります)。既定は `false`。"
+  },
+  "CohensDOptions.alternative#summary": {
+    "hash": "12908efd23a1",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`: a one-sided interval is open on the other side.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`: 片側の区間は、もう一方の側が開いた区間になります。"
+  },
+  "CohensDOptions.ci#summary": {
+    "hash": "5243c722b953",
+    "en": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+    "ja": "区間の信頼水準、または区間を求めない場合は `null`。既定は `0.95`。"
+  },
+  "CohensDOptions.mu#summary": {
+    "hash": "461178462934",
+    "en": "The difference (or mean) under the null hypothesis. Default `0`.",
+    "ja": "帰無仮説のもとでの差 (または平均)。既定は `0`。"
+  },
+  "CohensDOptions.paired#summary": {
+    "hash": "3f28fd21ad9d",
+    "en": "Paired samples: the effect size of the differences `x - y`. Default `false`.",
+    "ja": "対応のある標本: 差 `x - y` の効果量です。既定は `false`。"
+  },
+  "CohensDOptions.pooledSd#summary": {
+    "hash": "881a89696f14",
+    "en": "Two samples: standardize by the pooled standard deviation (default `true`) or by `sqrt((s1² + s2²)/2)`.",
+    "ja": "2 標本の場合: 併合標準偏差で標準化します (既定は `true`)。それ以外の場合は `sqrt((s1² + s2²)/2)` で標準化します。"
+  },
+  "CohensDResult#summary": {
+    "hash": "fd26d14f254c",
+    "en": "Result of {@link cohensD} and {@link hedgesG}.",
+    "ja": "{@link cohensD} と {@link hedgesG} の結果です。"
+  },
+  "CohensDResult.ci#summary": {
+    "hash": "938e03c96cf8",
+    "en": "Confidence level (absent without an interval).",
+    "ja": "信頼水準 (区間がない場合は含まれません)。"
+  },
+  "CohensDResult.ciHigh#summary": {
+    "hash": "29a5a1caae96",
+    "en": "Upper confidence limit (R's `CI_high`; `Infinity` for `\"greater\"`).",
+    "ja": "信頼区間の上限 (R の `CI_high`。`\"greater\"` のとき `Infinity`)。"
+  },
+  "CohensDResult.ciLow#summary": {
+    "hash": "7fae80871852",
+    "en": "Lower confidence limit (R's `CI_low`; `-Infinity` for `\"less\"`).",
+    "ja": "信頼区間の下限 (R の `CI_low`。`\"less\"` のとき `-Infinity`)。"
+  },
+  "CohensDResult.name#summary": {
+    "hash": "3b51a2e579a7",
+    "en": "`\"Cohens_d\"` or `\"Hedges_g\"`.",
+    "ja": "`\"Cohens_d\"` または `\"Hedges_g\"`。"
+  },
+  "CohensDResult.value#summary": {
+    "hash": "431ff0e4f50b",
+    "en": "The effect size.",
+    "ja": "効果量です。"
+  },
+  "CohensDResult.warnings#summary": {
+    "hash": "d0055cbd3682",
+    "en": "effectsize's warnings.",
+    "ja": "effectsize の警告です。"
+  },
+  "EffectSize#summary": {
+    "hash": "57e37290e1b8",
+    "en": "An effect size: a number, or Cohen's conventional `\"small\"`, `\"medium\"` or `\"large\"`",
+    "ja": "効果量: 数値、または Cohen の慣例的な `\"small\"`、`\"medium\"`、`\"large\"` のいずれか。"
+  },
+  "EpiIntCovariates#summary": {
+    "hash": "e3432611fb3b",
+    "en": "The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`\n(R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`), or the cell counts of a pilot study\n`{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and\nx2 = 0, x1 = 1 and x2 = 1).",
+    "ja": "{@link powerEpiInt} と {@link ssizeEpiInt} の 2 つの二値共変量を、R の 3 つの形のどれかで与えます。`{ p, G, rho2 }`\n(R の `.default0`)、セルの割合 `{ p00, p01, p10, p11 }` (`.default1`)、またはパイロット研究のセルの度数\n`{ mya, myb, myc, myd }` (R の `powerEpiInt2` と `ssizeEpiInt2`。x1 = 0 かつ x2 = 0、x1 = 0 かつ x2 = 1、x1 = 1 かつ\nx2 = 0、x1 = 1 かつ x2 = 1) です。"
+  },
+  "EpiIntOptions#summary": {
+    "hash": "15052f181fcc",
+    "en": "Options for {@link powerEpiInt} and {@link ssizeEpiInt}.",
+    "ja": "{@link powerEpiInt} と {@link ssizeEpiInt} のオプションです。"
+  },
+  "EpiIntOptions.alpha#summary": {
+    "hash": "1962de91cf83",
+    "en": "The type I error rate of the two-sided test. Default 0.05.",
+    "ja": "両側検定の第 1 種の過誤の確率です。既定値は 0.05 です。"
+  },
+  "EpiIntPilot#summary": {
+    "hash": "90b20350fa1a",
+    "en": "The quantities derived from the cell counts of a pilot study (R's `powerEpiInt2` and `ssizeEpiInt2`).",
+    "ja": "パイロット研究のセルの度数から導いた量です (R の `powerEpiInt2` と `ssizeEpiInt2`)。"
+  },
+  "EpiIntPilot.G#summary": {
+    "hash": "875a5af7b7d0",
+    "en": "The factor G.",
+    "ja": "係数 G です。"
+  },
+  "EpiIntPilot.p#summary": {
+    "hash": "d6fa0e109099",
+    "en": "Pr(x1 = 1).",
+    "ja": "Pr(x1 = 1) です。"
+  },
+  "EpiIntPilot.p0#summary": {
+    "hash": "7bf902314026",
+    "en": "Pr(x1 = 1 | x2 = 0).",
+    "ja": "Pr(x1 = 1 | x2 = 0) です。"
+  },
+  "EpiIntPilot.p1#summary": {
+    "hash": "acf347627775",
+    "en": "Pr(x1 = 1 | x2 = 1).",
+    "ja": "Pr(x1 = 1 | x2 = 1) です。"
+  },
+  "EpiIntPilot.q#summary": {
+    "hash": "ab52e3743e69",
+    "en": "Pr(x2 = 1).",
+    "ja": "Pr(x2 = 1) です。"
+  },
+  "EpiIntPilot.rho2#summary": {
+    "hash": "31438ab26a26",
+    "en": "The squared correlation of x1 and x2.",
+    "ja": "x1 と x2 の相関の 2 乗です。"
+  },
+  "EpiOptions#summary": {
+    "hash": "9b5cf86bb06c",
+    "en": "Options shared by the epiR parallel-trial sample-size and power functions.",
+    "ja": "epiR の並行群間試験の標本サイズと検出力の関数で共通に使うオプションです。"
+  },
+  "EpiOptions.alpha#summary": {
+    "hash": "64bedbcd2cca",
+    "en": "Significance level. Default 0.05.",
+    "ja": "有意水準です。既定値は 0.05 です。"
+  },
+  "EpiOptions.n#summary": {
+    "hash": "852a63f99e80",
+    "en": "Total sample size; null/omitted when solving for sample size.",
+    "ja": "総標本サイズです。標本サイズを求める場合は null または省略します。"
+  },
+  "EpiOptions.nfractional#summary": {
+    "hash": "1632c358481b",
+    "en": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatment group's).",
+    "ja": "`true`: 各群の標本サイズを計算したまま、丸めずに (端数のまま) 返します。既定値 `false`: 各群の標本サイズを整数に\n切り上げます (`n` を与えたときは、対照群の大きさを切り上げ、`n` の残りを処置群の大きさにします)。"
+  },
+  "EpiOptions.power#summary": {
+    "hash": "2f82ba5528b6",
+    "en": "Target power; null/omitted when solving for power.",
+    "ja": "目標検出力です。検出力を求める場合は null または省略します。"
+  },
+  "EpiOptions.r#summary": {
+    "hash": "f08e2c965988",
+    "en": "Treatment/control allocation ratio. Default 1.",
+    "ja": "処置群/対照群の割付比です。既定値は 1 です。"
+  },
+  "EpiOptions.sidedTest#summary": {
+    "hash": "ef624a715236",
+    "en": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2.",
+    "ja": "優越性検定の片側・両側の別です。1 または 2 を指定します。既定値は 1 です。同等性と非劣性の関数はこれを使いません\n(epiR のそれらの関数にはこの引数がありません) が、1 か 2 でなければなりません。"
+  },
+  "EpiOptions.type#summary": {
+    "hash": "825bd397b3a7",
+    "en": "Equivalence or equality. Default \"equivalence\".",
+    "ja": "同等性または等値性です。既定値は \"equivalence\" です。"
+  },
+  "EpiPilot#summary": {
+    "hash": "b39d0ad1913d",
+    "en": "A pilot data set for {@link powerEpi}, {@link ssizeEpi} and {@link numDEpi}: the binary covariate of interest, the\nother covariate and (except for numDEpi) the failure indicators.",
+    "ja": "{@link powerEpi}、{@link ssizeEpi}、{@link numDEpi} のためのパイロットデータです。関心のある二値共変量、\nもう 1 つの共変量、(numDEpi 以外では) 失敗の指標です。"
+  },
+  "EpiPilot.failureFlag#summary": {
+    "hash": "52945f078d09",
+    "en": "1 failure, 0 alive (not used by numDEpi; other labels with `levels[\"pilot.failureFlag\"]`).",
+    "ja": "1 は失敗、0 は生存です (numDEpi では使いません。ほかのラベルは `levels[\"pilot.failureFlag\"]` で)。"
+  },
+  "EpiPilot.x1#summary": {
+    "hash": "3a52d21df445",
+    "en": "The covariate of interest, 0 or 1 per subject (other labels with `levels[\"pilot.x1\"]`).",
+    "ja": "関心のある共変量で、対象者ごとに 0 または 1 です (ほかのラベルは `levels[\"pilot.x1\"]` で)。"
+  },
+  "EpiPilot.x2#summary": {
+    "hash": "184200369fef",
+    "en": "The other covariate (binary or not).",
+    "ja": "もう 1 つの共変量です (二値でもそれ以外でもかまいません)。"
+  },
+  "EpiPilotEstimates#summary": {
+    "hash": "9e9119d85af7",
+    "en": "The parameters estimated from a pilot data set by {@link powerEpi}, {@link ssizeEpi} and {@link numDEpi}.",
+    "ja": "{@link powerEpi}、{@link ssizeEpi}、{@link numDEpi} がパイロットデータから推定したパラメータです。"
+  },
+  "EpiPilotEstimates.p#summary": {
+    "hash": "9cbe68f3b264",
+    "en": "The proportion of subjects with x1 = 1.",
+    "ja": "x1 = 1 の対象者の割合です。"
+  },
+  "EpiPilotEstimates.psi#summary": {
+    "hash": "744c7b6d9861",
+    "en": "The proportion of failures (NaN for numDEpi, which has none).",
+    "ja": "失敗の割合です (numDEpi では失敗がないので NaN)。"
+  },
+  "EpiPilotEstimates.rho2#summary": {
+    "hash": "a96694c9c3b6",
+    "en": "The squared Pearson correlation of x1 and x2.",
+    "ja": "x1 と x2 の Pearson の相関の 2 乗です。"
+  },
+  "EpiResult#summary": {
+    "hash": "3aa116136c50",
+    "en": "Sample-size and power result for an epiR parallel-trial design.",
+    "ja": "epiR の並行群間試験デザインにおける標本サイズと検出力の結果です。"
+  },
+  "EpiResult.delta#summary": {
+    "hash": "9ef6539cc44c",
+    "en": "The margin used; absent for the equality test, which has none.",
+    "ja": "使ったマージンです。等価性の検定にはマージンがないため、その場合はありません。"
+  },
+  "EpiResult.nControl#summary": {
+    "hash": "53337e103bf3",
+    "en": "Control-group size (rounded up unless `nfractional` is true).",
+    "ja": "対照群の大きさです (`nfractional` が true でなければ切り上げます)。"
+  },
+  "EpiResult.nControlUnrounded#summary": {
+    "hash": "38c08c66168e",
+    "en": "Control-group size before rounding.",
+    "ja": "丸める前の対照群の大きさです。"
+  },
+  "EpiResult.nTotal#summary": {
+    "hash": "a00e7b67af39",
+    "en": "Total sample size, `nTreat + nControl`.",
+    "ja": "全体の標本サイズです。`nTreat + nControl` です。"
+  },
+  "EpiResult.nTotalUnrounded#summary": {
+    "hash": "59d67a426a3f",
+    "en": "Total sample size before rounding.",
+    "ja": "丸める前の全体の標本サイズです。"
+  },
+  "EpiResult.nTreat#summary": {
+    "hash": "460157a77018",
+    "en": "Treatment-group size (rounded up unless `nfractional` is true; with `n` given, `n` less the control group's size,\nas epiR).",
+    "ja": "処置群の大きさです (`nfractional` が true でなければ切り上げます。`n` を与えたときは、epiR と同じく、`n` から対照群の大きさを引いたもの)。"
+  },
+  "EpiResult.nTreatUnrounded#summary": {
+    "hash": "bb995de2eb0f",
+    "en": "Treatment-group size before rounding.",
+    "ja": "丸める前の処置群の大きさです。"
+  },
+  "EpiResult.power#summary": {
+    "hash": "c8065126c11f",
+    "en": "The target power when solving for sample size, otherwise the power reached with the given `n`.",
+    "ja": "標本サイズを解く場合は目標の検出力、そうでなければ与えた `n` で達成される検出力です。"
+  },
+  "EpiResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
+  },
+  "EpiSssimpleestbOptions#summary": {
+    "hash": "47ae7624014b",
+    "en": "Options for {@link epiSssimpleestb}.",
+    "ja": "{@link epiSssimpleestb} のオプションです。"
+  },
+  "EpiSssimpleestbOptions.N#summary": {
+    "hash": "1881593d885c",
+    "en": "The number of individuals eligible (a finite population correction n / (1 + n / N)); default: infinite.",
+    "ja": "対象となる個体の数です (有限母集団修正 n / (1 + n / N))。既定値: 無限です。"
+  },
+  "EpiSssimpleestbOptions.confLevel#summary": {
+    "hash": "e9fa3a9de61a",
+    "en": "The confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定値は 0.95 です。"
+  },
+  "EpiSssimpleestbOptions.error#summary": {
+    "hash": "9f61994a58d4",
+    "en": "`\"relative\"` (default: the error is `epsilon` times `Py`) or `\"absolute\"`.",
+    "ja": "`\"relative\"` (既定: 誤差は `epsilon` 掛ける `Py`) または `\"absolute\"` です。"
+  },
+  "EpiSssimpleestbOptions.nfractional#summary": {
+    "hash": "5e7f06dbf9f4",
+    "en": "Return the fractional sample size instead of rounding up. Default false.",
+    "ja": "切り上げずに小数の標本サイズを返します。既定値は false です。"
+  },
+  "EpiSssimpleestbOptions.se#summary": {
+    "hash": "0c61604f03f4",
+    "en": "The sensitivity of the test. Default 1.",
+    "ja": "検査の感度です。既定値は 1 です。"
+  },
+  "EpiSssimpleestbOptions.sp#summary": {
+    "hash": "a7fc25df05bb",
+    "en": "The specificity of the test. Default 1.",
+    "ja": "検査の特異度です。既定値は 1 です。"
+  },
+  "EpiSssimpleestcOptions#summary": {
+    "hash": "fb6deaa24af6",
+    "en": "Options for {@link epiSssimpleestc}.",
+    "ja": "{@link epiSssimpleestc} のオプションです。"
+  },
+  "EpiSssimpleestcOptions.N#summary": {
+    "hash": "67b3101c7d75",
+    "en": "The number of individuals eligible (a finite population correction, see {@link epiSssimpleestc}); default:\ninfinite.",
+    "ja": "対象となる個体の数です (有限母集団修正。{@link epiSssimpleestc} を参照)。既定値:\n無限です。"
+  },
+  "EpiSssimpleestcOptions.confLevel#summary": {
+    "hash": "e9fa3a9de61a",
+    "en": "The confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定値は 0.95 です。"
+  },
+  "EpiSssimpleestcOptions.error#summary": {
+    "hash": "fc5d1653258f",
+    "en": "`\"relative\"` (default: the error is `epsilon` times `xbar`) or `\"absolute\"`.",
+    "ja": "`\"relative\"` (既定: 誤差は `epsilon` 掛ける `xbar`) または `\"absolute\"` です。"
+  },
+  "EpiSssimpleestcOptions.nfractional#summary": {
+    "hash": "5e7f06dbf9f4",
+    "en": "Return the fractional sample size instead of rounding up. Default false.",
+    "ja": "切り上げずに小数の標本サイズを返します。既定値は false です。"
+  },
+  "EtaSquaredOptions#summary": {
+    "hash": "dc3534b8cbee",
+    "en": "Options for {@link etaSquared}.",
+    "ja": "{@link etaSquared} のオプションです。"
+  },
+  "EtaSquaredOptions.generalized#summary": {
+    "hash": "d389e3e7743f",
+    "en": "Generalized eta squared: `true` (all factors manipulated) or the names of the observed factors. Default\n`false`.",
+    "ja": "一般化イータ二乗: `true` (すべての因子が操作された場合) または観測された因子の名前。既定は\n`false`。"
+  },
+  "GsdesignBinomialOptions#summary": {
+    "hash": "ff5598289c23",
+    "en": "Options of {@link gsdesignBinomial}.",
+    "ja": "{@link gsdesignBinomial} のオプションです。"
+  },
+  "GsdesignBinomialOptions.CPS#summary": {
+    "hash": "29ecfbcf600d",
+    "en": "Casagrande, Pike and Smith's continuity correction of the sample size. Default `true`.",
+    "ja": "標本サイズに Casagrande、Pike、Smith の連続修正を行います。既定は `true`。"
+  },
+  "GsdesignBinomialOptions.pooledVariance#summary": {
+    "hash": "8168339d7e24",
+    "en": "Standardise by the pooled variance p̄(1 − p̄)(1 + 1/r) instead of pC(1 − pC) + pE(1 − pE)/r. Default `false`.",
+    "ja": "pC(1 − pC) + pE(1 − pE)/r の代わりに、合併分散 p̄(1 − p̄)(1 + 1/r) で標準化します。既定は `false`。"
+  },
+  "GsdesignNormalOptions#summary": {
+    "hash": "1472d5339f2c",
+    "en": "Options of {@link gsdesignNormal}.",
+    "ja": "{@link gsdesignNormal} のオプションです。"
+  },
+  "GsdesignNormalOptions.sd#summary": {
+    "hash": "98a09d0d900d",
+    "en": "The standard deviation, positive. Default `1`.",
+    "ja": "標準偏差で、正の数です。既定は `1`。"
+  },
+  "GsdesignOptions#summary": {
+    "hash": "a9984f7309a1",
+    "en": "Options shared by {@link gsdesignNormal}, {@link gsdesignBinomial} and {@link gsdesignSurvival}.",
+    "ja": "{@link gsdesignNormal}、{@link gsdesignBinomial}、{@link gsdesignSurvival} に共通のオプションです。"
+  },
+  "GsdesignOptions.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+  },
+  "GsdesignOptions.deltaEb#summary": {
+    "hash": "7e50bf225391",
+    "en": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+    "ja": "有効性の境界 C t^(-deltaEb) の指数です: `0` は Pocock、`0.5` は O'Brien-Fleming (既定) です。"
+  },
+  "GsdesignOptions.deltaFb#summary": {
+    "hash": "ed5ef62c8473",
+    "en": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+    "ja": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
+  },
+  "GsdesignOptions.power#summary": {
+    "hash": "ce53eaeff75d",
+    "en": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+    "ja": "検出力で、(0, 1) の値かつ検定の片側の水準 (両側なら `sigLevel / 2`、片側なら `sigLevel`) より大きい値です。片側の水準は\n効果がないときの検出力です。既定は `0.8`。"
+  },
+  "GsdesignOptions.r#summary": {
+    "hash": "3cbbd5a9e8f6",
+    "en": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+    "ja": "割り付けの比です: 対照 1 に対して実験群 r で、正の数です。既定は `1`。"
+  },
+  "GsdesignOptions.sigLevel#summary": {
+    "hash": "dbced1e017e8",
+    "en": "The significance level (type I error), in (0, 1). Default `0.05`.",
+    "ja": "有意水準 (第 1 種の過誤) で、(0, 1) の値です。既定は `0.05`。"
+  },
+  "GsdesignResult#summary": {
+    "hash": "4a2c1d355685",
+    "en": "Result of {@link gsdesignNormal}, {@link gsdesignBinomial} and {@link gsdesignSurvival}.",
+    "ja": "{@link gsdesignNormal}、{@link gsdesignBinomial}、{@link gsdesignSurvival} の結果です。"
+  },
+  "GsdesignResult.alternative#summary": {
+    "hash": "8e07981ddd6d",
+    "en": "`\"two.sided\"` or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` または `\"one.sided\"` です。"
+  },
+  "GsdesignResult.deltaEb#summary": {
+    "hash": "98c6e8e531c1",
+    "en": "The exponent of the efficacy boundary.",
+    "ja": "有効性の境界の指数です。"
+  },
+  "GsdesignResult.deltaFb#summary": {
+    "hash": "fa0d5ab65a22",
+    "en": "The exponent of the futility boundary (absent without one).",
+    "ja": "無益性の境界の指数です (境界がないときはありません)。"
+  },
+  "GsdesignResult.drift#summary": {
+    "hash": "2ca89488ce20",
+    "en": "The expected value θ of the statistic at the last look under the alternative (the drift).",
+    "ja": "対立仮説のもとでの最後の解析の統計量の期待値 θ (ドリフト) です。"
+  },
+  "GsdesignResult.efficacyBoundary#summary": {
+    "hash": "8693be25dce6",
+    "en": "The efficacy boundary on the z scale at each look (clinfun's `effbdry`): stop for efficacy when the statistic (its\nabsolute value, two-sided) reaches it.",
+    "ja": "各解析の z 尺度での有効性の境界です (clinfun の `effbdry`): 統計量 (両側では\nその絶対値) がこれに達したら有効性で中止します。"
+  },
+  "GsdesignResult.futilityBoundary#summary": {
+    "hash": "8fdf7e6d7012",
+    "en": "The futility boundary at each look (clinfun's `futbdry`; non-binding): stop for futility below it.",
+    "ja": "各解析の無益性の境界です (clinfun の `futbdry`。拘束力のないもの): これを下回ったら無益性で中止します。"
+  },
+  "GsdesignResult.ifrac#summary": {
+    "hash": "19d8c97e5e7b",
+    "en": "The information fractions of the looks.",
+    "ja": "各解析の情報分率です。"
+  },
+  "GsdesignResult.numEvents#summary": {
+    "hash": "b4b4378d0219",
+    "en": "Survival: the total number of events (clinfun's `num.events`).",
+    "ja": "生存時間: イベントの総数です (clinfun の `num.events`)。"
+  },
+  "GsdesignResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "GsdesignResult.sampleSize#summary": {
+    "hash": "b249d077c623",
+    "en": "Normal and binomial data: the total sample size of both arms (clinfun's `sample.size`).",
+    "ja": "正規データと二値データ: 両群の合計の標本サイズです (clinfun の `sample.size`)。"
+  },
+  "GsdesignResult.sigLevel#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "GsdesignResult.warnings#summary": {
+    "hash": "68a75becbd8c",
+    "en": "Warnings.",
+    "ja": "警告です。"
+  },
+  "NumDEpiPilotResult#summary": {
+    "hash": "58a63eea59de",
+    "en": "Result of {@link numDEpi} with a pilot data set.",
+    "ja": "パイロットデータを与えた {@link numDEpi} の結果です。"
+  },
+  "NumDEpiPilotResult.D#summary": {
+    "hash": "3503510ee091",
+    "en": "The integer number of events required.",
+    "ja": "必要なイベント数 (整数) です。"
+  },
+  "NumDEpiPilotResult.p#summary": {
+    "hash": "9cbe68f3b264",
+    "en": "The proportion of subjects with x1 = 1.",
+    "ja": "x1 = 1 の対象者の割合です。"
+  },
+  "NumDEpiPilotResult.rho2#summary": {
+    "hash": "a96694c9c3b6",
+    "en": "The squared Pearson correlation of x1 and x2.",
+    "ja": "x1 と x2 の Pearson の相関の 2 乗です。"
+  },
+  "NumDEpiPilotResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "Ph2singleDesign#summary": {
+    "hash": "d66f07acb9c4",
+    "en": "A design of {@link ph2single}.",
+    "ja": "{@link ph2single} のデザインです。"
+  },
+  "Ph2singleDesign.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "サンプルサイズです。"
+  },
+  "Ph2singleDesign.r#summary": {
+    "hash": "01559f06ee16",
+    "en": "The cutoff: the treatment is desirable if more than `r` responses are seen.",
+    "ja": "閾値です。`r` を超える奏効が見られたら治療は望ましいとします。"
+  },
+  "Ph2singleDesign.typeIError#summary": {
+    "hash": "f7cad28df926",
+    "en": "The type I error P(X > r) at `pu`.",
+    "ja": "`pu` での第 1 種の過誤 P(X > r) です。"
+  },
+  "Ph2singleDesign.typeIIError#summary": {
+    "hash": "bcf6267102d2",
+    "en": "The type II error P(X ≤ r) at `pa`.",
+    "ja": "`pa` での第 2 種の過誤 P(X ≤ r) です。"
+  },
+  "Ph2singleOptions#summary": {
+    "hash": "31982fb7ce70",
+    "en": "Options for {@link ph2single}.",
+    "ja": "{@link ph2single} のオプションです。"
+  },
+  "Ph2singleOptions.nmax#summary": {
+    "hash": "1bf374d6e790",
+    "en": "The largest sample size searched. Default `5000`.",
+    "ja": "探索する最大のサンプルサイズです。既定は `5000`。"
+  },
+  "Ph2singleOptions.nsoln#summary": {
+    "hash": "f268d88b7086",
+    "en": "The number of designs (R's `nsoln`). Default `5`.",
+    "ja": "デザインの数です (R の `nsoln`)。既定は `5`。"
+  },
+  "Ph2singleResult#summary": {
+    "hash": "1fee3dd1c214",
+    "en": "Result of {@link ph2single}.",
+    "ja": "{@link ph2single} の結果です。"
+  },
+  "Ph2singleResult.alpha#summary": {
+    "hash": "7fa83e59a35b",
+    "en": "The largest type I error allowed (`ep1`).",
+    "ja": "許す第 1 種の過誤の最大値です (`ep1`)。"
+  },
+  "Ph2singleResult.beta#summary": {
+    "hash": "f029fa3b0a61",
+    "en": "The largest type II error allowed (`ep2`).",
+    "ja": "許す第 2 種の過誤の最大値です (`ep2`)。"
+  },
+  "Ph2singleResult.designs#summary": {
+    "hash": "f141e4df130f",
+    "en": "The designs, by sample size, then cutoff (R's data frame).",
+    "ja": "デザインで、サンプルサイズ、次に閾値の順です (R のデータフレーム)。"
+  },
+  "Ph2singleResult.pa#summary": {
+    "hash": "bb1a9e0ed9fe",
+    "en": "The desirable response rate.",
+    "ja": "望ましい奏効率です。"
+  },
+  "Ph2singleResult.pu#summary": {
+    "hash": "59adefa0f6f4",
+    "en": "The unacceptable response rate.",
+    "ja": "許容できない奏効率です。"
+  },
+  "Ph2singleResult.warnings#summary": {
+    "hash": "2ff46a3198b1",
+    "en": "R's warnings, each once (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ (警告がない場合は空の配列)。"
+  },
+  "PowerAnovaTestOptions#summary": {
+    "hash": "7191178b362b",
+    "en": "Options for {@link powerAnovaTest}. The quantity given as `null` (or omitted, for those without a default) is solved for.",
+    "ja": "{@link powerAnovaTest} のオプションです。値に `null` を指定した量、または既定値のない量を省略した場合は、その量を求めます。"
+  },
+  "PowerAnovaTestOptions.betweenVar#summary": {
+    "hash": "3e0498f11d91",
+    "en": "Variance between the groups' means.",
+    "ja": "群平均の間の分散です。"
+  },
+  "PowerAnovaTestOptions.groups#summary": {
+    "hash": "f73de6b3f40e",
+    "en": "Number of groups.",
+    "ja": "群の数です。"
+  },
+  "PowerAnovaTestOptions.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PowerAnovaTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerAnovaTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PowerAnovaTestOptions.withinVar#summary": {
+    "hash": "c9bd3a7a8c8a",
+    "en": "Variance within the groups.",
+    "ja": "群内の分散です。"
+  },
+  "PowerAnovaTestResult#summary": {
+    "hash": "c9bbeed57b33",
+    "en": "Result of {@link powerAnovaTest}.",
+    "ja": "{@link powerAnovaTest} の結果です。"
+  },
+  "PowerAnovaTestResult.betweenVar#summary": {
+    "hash": "7a4a0238b338",
+    "en": "Variance between the groups' means (R's `between.var`).",
+    "ja": "群平均の間の分散 (R の `between.var`)。"
+  },
+  "PowerAnovaTestResult.groups#summary": {
+    "hash": "f73de6b3f40e",
+    "en": "Number of groups.",
+    "ja": "群の数です。"
+  },
+  "PowerAnovaTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PowerAnovaTestResult.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PowerAnovaTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PowerAnovaTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerAnovaTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PowerAnovaTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PowerAnovaTestResult.withinVar#summary": {
+    "hash": "d763e60b90b6",
+    "en": "Variance within the groups (R's `within.var`).",
+    "ja": "群内の分散 (R の `within.var`)。"
+  },
+  "PowerCTPilotResult#summary": {
+    "hash": "b3f6d98a6d1a",
+    "en": "Result of {@link powerCT} with a pilot data set.",
+    "ja": "パイロットデータを与えた {@link powerCT} の結果です。"
+  },
+  "PowerCTPilotResult.power#summary": {
+    "hash": "cd222dab3750",
+    "en": "The normal-approximation power.",
+    "ja": "正規近似の検出力です。"
+  },
+  "PowerCTPilotResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "PowerEpiIntResult#summary": {
+    "hash": "2cb3cd6ebd25",
+    "en": "Result of {@link powerEpiInt}.",
+    "ja": "{@link powerEpiInt} の結果です。"
+  },
+  "PowerEpiIntResult.pilot#summary": {
+    "hash": "91cc49679c65",
+    "en": "With cell counts: the derived quantities (R's `powerEpiInt2` list); otherwise undefined.",
+    "ja": "セルの度数を与えたとき、導いた量です (R の `powerEpiInt2` のリスト)。それ以外では undefined です。"
+  },
+  "PowerEpiIntResult.power#summary": {
+    "hash": "dfa638ae17eb",
+    "en": "The power of the two-sided test of the interaction.",
+    "ja": "交互作用の両側検定の検出力です。"
+  },
+  "PowerEpiIntResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "PowerEpiPilotResult#summary": {
+    "hash": "2263512e60f1",
+    "en": "Result of {@link powerEpi} with a pilot data set.",
+    "ja": "パイロットデータを与えた {@link powerEpi} の結果です。"
+  },
+  "PowerEpiPilotResult.power#summary": {
+    "hash": "cd222dab3750",
+    "en": "The normal-approximation power.",
+    "ja": "正規近似の検出力です。"
+  },
+  "PowerEpiPilotResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "PowerPaired2x2Options#summary": {
+    "hash": "617763c858d6",
+    "en": "Options for the exact paired McNemar power calculation.",
+    "ja": "対応のある 2 × 2 表の正確な McNemar 検定の検出力計算に使うオプションです。"
+  },
+  "PowerPaired2x2Options.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+  },
+  "PowerPaired2x2Options.errbound#summary": {
+    "hash": "eb8a5aeedfa6",
+    "en": "Probability budget omitted from the extreme tails of the discordant-pair count. Default 1e-6; zero uses all counts.",
+    "ja": "不一致の組の数の極端な裾で省略する確率の上限です。既定値は 1e-6 です。0 の場合はすべての数を計算します。"
+  },
+  "PowerPaired2x2Options.nullOddsRatio#summary": {
+    "hash": "f62acdd73ade",
+    "en": "The odds ratio of the discordant pairs under the null hypothesis. Default `1`.",
+    "ja": "帰無仮説での不一致ペアのオッズ比です。既定は `1` です。"
+  },
+  "PowerPaired2x2Options.sigLevel#summary": {
+    "hash": "e27084cbbc46",
+    "en": "The significance level. Default `0.05`.",
+    "ja": "有意水準です。既定は `0.05` です。"
+  },
+  "PowerPaired2x2Options.strict#summary": {
+    "hash": "57032e4a98e2",
+    "en": "For a two-sided test: also count rejections in the wrong direction. Default `false`.",
+    "ja": "両側検定の場合に、誤った向きの棄却も数えます。既定は `false` です。"
+  },
+  "PowerPaired2x2Options.tsmethod#summary": {
+    "hash": "c2965611d402",
+    "en": "The way the two-sided p-value is formed: `\"central\"` (default), `\"minlike\"` or `\"blaker\"`.",
+    "ja": "両側 p 値の作り方です: `\"central\"` (既定)、`\"minlike\"`、または `\"blaker\"` です。"
+  },
+  "PowerPaired2x2Result#summary": {
+    "hash": "c05c06766e8d",
+    "en": "Result of the exact paired McNemar power calculation.",
+    "ja": "対応のある 2 × 2 表の正確な McNemar 検定の検出力計算の結果です。"
+  },
+  "PowerPaired2x2Result.alternative#summary": {
+    "hash": "e45b4bc85e25",
+    "en": "The alternative used.",
+    "ja": "使った対立仮説です。"
+  },
+  "PowerPaired2x2Result.method#summary": {
+    "hash": "bf930b7e94cf",
+    "en": "The title of the method, including the `tsmethod` where it matters.",
+    "ja": "方法の表題です。`tsmethod` が関係する場合はそれも含みます。"
+  },
+  "PowerPaired2x2Result.note#summary": {
+    "hash": "211be5151296",
+    "en": "A note giving the `errbound` used.",
+    "ja": "使った `errbound` を示す注記です。"
+  },
+  "PowerPaired2x2Result.npairs#summary": {
+    "hash": "f800a96d64c2",
+    "en": "The number of pairs.",
+    "ja": "ペアの数です。"
+  },
+  "PowerPaired2x2Result.nullOddsRatio#summary": {
+    "hash": "30265891b10d",
+    "en": "The odds ratio of the discordant pairs under the null hypothesis.",
+    "ja": "帰無仮説での不一致ペアのオッズ比です。"
+  },
+  "PowerPaired2x2Result.pb#summary": {
+    "hash": "d23d074be2d0",
+    "en": "The probability of a discordant pair with control 0 and treatment 1.",
+    "ja": "対照が 0 で処置が 1 の不一致ペアの確率です。"
+  },
+  "PowerPaired2x2Result.pc#summary": {
+    "hash": "e47f4bebe55d",
+    "en": "The probability of a discordant pair with control 1 and treatment 0.",
+    "ja": "対照が 1 で処置が 0 の不一致ペアの確率です。"
+  },
+  "PowerPaired2x2Result.power#summary": {
+    "hash": "1c5742fa6444",
+    "en": "The exact power.",
+    "ja": "正確な検出力です。"
+  },
+  "PowerPaired2x2Result.sigLevel#summary": {
+    "hash": "88f9ae54e281",
+    "en": "The significance level used.",
+    "ja": "使った有意水準です。"
+  },
+  "PowerPaired2x2Result.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
+  },
+  "PowerPropTestOptions#summary": {
+    "hash": "f51b85eea165",
+    "en": "Options for {@link powerPropTest}. The quantity given as `null` (or omitted, for those without a default) is solved for.",
+    "ja": "{@link powerPropTest} のオプションです。値に `null` を指定した量、または既定値のない量を省略した場合は、その量を求めます。"
+  },
+  "PowerPropTestOptions.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"`。"
+  },
+  "PowerPropTestOptions.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PowerPropTestOptions.p1#summary": {
+    "hash": "dc1ae4137661",
+    "en": "Probability in one group.",
+    "ja": "一方の群における確率です。"
+  },
+  "PowerPropTestOptions.p2#summary": {
+    "hash": "bebe23293990",
+    "en": "Probability in the other group.",
+    "ja": "もう一方の群における確率です。"
+  },
+  "PowerPropTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerPropTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PowerPropTestOptions.strict#summary": {
+    "hash": "efb5e6a3d34a",
+    "en": "Two-sided: count the probability of rejecting in the wrong direction too. Default `false`.",
+    "ja": "両側の場合、誤った方向で棄却する確率も含めます。既定は `false`。"
+  },
+  "PowerPropTestOptions.tol#summary": {
+    "hash": "c7e042f6bd87",
+    "en": "Tolerance of the root finding. Default `eps^0.25`.",
+    "ja": "求根の許容誤差。既定は `eps^0.25`。"
+  },
+  "PowerPropTestResult#summary": {
+    "hash": "c14dab18b9bb",
+    "en": "Result of {@link powerPropTest}.",
+    "ja": "{@link powerPropTest} の結果です。"
+  },
+  "PowerPropTestResult.alternative#summary": {
+    "hash": "8e07981ddd6d",
+    "en": "`\"two.sided\"` or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` または `\"one.sided\"`。"
+  },
+  "PowerPropTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PowerPropTestResult.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PowerPropTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PowerPropTestResult.p1#summary": {
+    "hash": "dc1ae4137661",
+    "en": "Probability in one group.",
+    "ja": "一方の群における確率です。"
+  },
+  "PowerPropTestResult.p2#summary": {
+    "hash": "bebe23293990",
+    "en": "Probability in the other group.",
+    "ja": "もう一方の群における確率です。"
+  },
+  "PowerPropTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerPropTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PowerPropTestResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "PowerTTestOptions#summary": {
+    "hash": "9b531681be6d",
+    "en": "Options for {@link powerTTest}. The quantity given as `null` (or omitted, for those without a default) is solved for.",
+    "ja": "{@link powerTTest} のオプションです。値に `null` を指定した量、または既定値のない量を省略した場合は、その量を求めます。"
+  },
+  "PowerTTestOptions.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"`。"
+  },
+  "PowerTTestOptions.delta#summary": {
+    "hash": "860f4ffbac23",
+    "en": "True difference in means.",
+    "ja": "真の平均の差です。"
+  },
+  "PowerTTestOptions.n#summary": {
+    "hash": "bef627e08191",
+    "en": "Number of observations (per group).",
+    "ja": "観測数 (群ごと)。"
+  },
+  "PowerTTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerTTestOptions.sd#summary": {
+    "hash": "bc948bd4118e",
+    "en": "Standard deviation. Default `1`.",
+    "ja": "標準偏差。既定は `1`。"
+  },
+  "PowerTTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PowerTTestOptions.strict#summary": {
+    "hash": "efb5e6a3d34a",
+    "en": "Two-sided: count the probability of rejecting in the wrong direction too. Default `false`.",
+    "ja": "両側の場合、誤った方向で棄却する確率も含めます。既定は `false`。"
+  },
+  "PowerTTestOptions.tol#summary": {
+    "hash": "c7e042f6bd87",
+    "en": "Tolerance of the root finding. Default `eps^0.25`.",
+    "ja": "求根の許容誤差。既定は `eps^0.25`。"
+  },
+  "PowerTTestOptions.type#summary": {
+    "hash": "bcf3a7132e29",
+    "en": "`\"two.sample\"` (default), `\"one.sample\"` or `\"paired\"`.",
+    "ja": "`\"two.sample\"` (既定)、`\"one.sample\"`、または `\"paired\"`。"
+  },
+  "PowerTTestResult#summary": {
+    "hash": "ae06884397dc",
+    "en": "Result of {@link powerTTest}: R's power.htest with the solved quantity filled in.",
+    "ja": "{@link powerTTest} の結果です。R の power.htest に、求めた量を入れたものです。"
+  },
+  "PowerTTestResult.alternative#summary": {
+    "hash": "8e07981ddd6d",
+    "en": "`\"two.sided\"` or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` または `\"one.sided\"`。"
+  },
+  "PowerTTestResult.delta#summary": {
+    "hash": "860f4ffbac23",
+    "en": "True difference in means.",
+    "ja": "真の平均の差です。"
+  },
+  "PowerTTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PowerTTestResult.n#summary": {
+    "hash": "0f6f177de98b",
+    "en": "Number of observations (per group, or of pairs).",
+    "ja": "観測数 (群ごと、または対の数)。"
+  },
+  "PowerTTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PowerTTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PowerTTestResult.sd#summary": {
+    "hash": "1bcfceb57192",
+    "en": "Standard deviation.",
+    "ja": "標準偏差です。"
+  },
+  "PowerTTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PowerTTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "Pwr2p2nTestOptions#summary": {
+    "hash": "364bf92db879",
+    "en": "Options for {@link pwr2p2nTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwr2p2nTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "Pwr2p2nTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "Pwr2p2nTestOptions.h#summary": {
+    "hash": "61373fb4d3ae",
+    "en": "Effect size h ({@link esH}), or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 h ({@link esH})、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "Pwr2p2nTestOptions.n1#summary": {
+    "hash": "c419be274043",
+    "en": "Number of observations in the first group.",
+    "ja": "第 1 群の観測数です。"
+  },
+  "Pwr2p2nTestOptions.n2#summary": {
+    "hash": "be3501e2c9f0",
+    "en": "Number of observations in the second group.",
+    "ja": "第 2 群の観測数です。"
+  },
+  "Pwr2p2nTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "Pwr2p2nTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "Pwr2p2nTestResult#summary": {
+    "hash": "9f20c306c391",
+    "en": "Result of {@link pwr2p2nTest}.",
+    "ja": "{@link pwr2p2nTest} の結果です。"
+  },
+  "Pwr2p2nTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "Pwr2p2nTestResult.h#summary": {
+    "hash": "7309eabbc07a",
+    "en": "Effect size h.",
+    "ja": "効果量 h です。"
+  },
+  "Pwr2p2nTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "Pwr2p2nTestResult.n1#summary": {
+    "hash": "c419be274043",
+    "en": "Number of observations in the first group.",
+    "ja": "第 1 群の観測数です。"
+  },
+  "Pwr2p2nTestResult.n2#summary": {
+    "hash": "be3501e2c9f0",
+    "en": "Number of observations in the second group.",
+    "ja": "第 2 群の観測数です。"
+  },
+  "Pwr2p2nTestResult.note#summary": {
+    "hash": "098cb8d9e06e",
+    "en": "A note on the sample sizes.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "Pwr2p2nTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "Pwr2p2nTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "Pwr2p2nTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "Pwr2pTestOptions#summary": {
+    "hash": "c931c6cc9124",
+    "en": "Options for {@link pwr2pTest} and {@link pwrPTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwr2pTest} と {@link pwrPTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "Pwr2pTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "Pwr2pTestOptions.h#summary": {
+    "hash": "61373fb4d3ae",
+    "en": "Effect size h ({@link esH}), or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 h ({@link esH})、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "Pwr2pTestOptions.n#summary": {
+    "hash": "50954f47052d",
+    "en": "Number of observations (per group for {@link pwr2pTest}).",
+    "ja": "観測数 ({@link pwr2pTest} では群ごと)。"
+  },
+  "Pwr2pTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "Pwr2pTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "Pwr2pTestResult#summary": {
+    "hash": "1caa778a7764",
+    "en": "Result of {@link pwr2pTest} and {@link pwrPTest}.",
+    "ja": "{@link pwr2pTest} と {@link pwrPTest} の結果です。"
+  },
+  "Pwr2pTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "Pwr2pTestResult.h#summary": {
+    "hash": "7309eabbc07a",
+    "en": "Effect size h.",
+    "ja": "効果量 h です。"
+  },
+  "Pwr2pTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "Pwr2pTestResult.n#summary": {
+    "hash": "50954f47052d",
+    "en": "Number of observations (per group for {@link pwr2pTest}).",
+    "ja": "観測数 ({@link pwr2pTest} では群ごと)。"
+  },
+  "Pwr2pTestResult.note#summary": {
+    "hash": "42d75b5fe86a",
+    "en": "A note on the sample sizes (absent for {@link pwrPTest}).",
+    "ja": "標本サイズに関する注記です ({@link pwrPTest} の結果には含まれません)。"
+  },
+  "Pwr2pTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "Pwr2pTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "Pwr2pTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrAnovaTestOptions#summary": {
+    "hash": "4952a3c7d2fd",
+    "en": "Options for {@link pwrAnovaTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrAnovaTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrAnovaTestOptions.f#summary": {
+    "hash": "add447becc81",
+    "en": "Effect size f, or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 f、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrAnovaTestOptions.k#summary": {
+    "hash": "f73de6b3f40e",
+    "en": "Number of groups.",
+    "ja": "群の数です。"
+  },
+  "PwrAnovaTestOptions.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PwrAnovaTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrAnovaTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrAnovaTestResult#summary": {
+    "hash": "7c320b838a2c",
+    "en": "Result of {@link pwrAnovaTest}.",
+    "ja": "{@link pwrAnovaTest} の結果です。"
+  },
+  "PwrAnovaTestResult.f#summary": {
+    "hash": "2443691de1d0",
+    "en": "Effect size f.",
+    "ja": "効果量 f です。"
+  },
+  "PwrAnovaTestResult.k#summary": {
+    "hash": "f73de6b3f40e",
+    "en": "Number of groups.",
+    "ja": "群の数です。"
+  },
+  "PwrAnovaTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrAnovaTestResult.n#summary": {
+    "hash": "28f44c378103",
+    "en": "Number of observations per group.",
+    "ja": "群ごとの観測数です。"
+  },
+  "PwrAnovaTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PwrAnovaTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrAnovaTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrAnovaTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrChisqTestOptions#summary": {
+    "hash": "f4cede77f88b",
+    "en": "Options for {@link pwrChisqTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrChisqTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrChisqTestOptions.N#summary": {
+    "hash": "97c2da672900",
+    "en": "Total number of observations.",
+    "ja": "観測数の総数です。"
+  },
+  "PwrChisqTestOptions.df#summary": {
+    "hash": "16694fec65bc",
+    "en": "Degrees of freedom.",
+    "ja": "自由度です。"
+  },
+  "PwrChisqTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrChisqTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrChisqTestOptions.w#summary": {
+    "hash": "a72778ada997",
+    "en": "Effect size w ({@link esW1}, {@link esW2}), or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 w ({@link esW1}、{@link esW2})、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrChisqTestResult#summary": {
+    "hash": "e9f2c9a02b88",
+    "en": "Result of {@link pwrChisqTest}.",
+    "ja": "{@link pwrChisqTest} の結果です。"
+  },
+  "PwrChisqTestResult.N#summary": {
+    "hash": "97c2da672900",
+    "en": "Total number of observations.",
+    "ja": "観測数の総数です。"
+  },
+  "PwrChisqTestResult.df#summary": {
+    "hash": "16694fec65bc",
+    "en": "Degrees of freedom.",
+    "ja": "自由度です。"
+  },
+  "PwrChisqTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrChisqTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PwrChisqTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrChisqTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrChisqTestResult.w#summary": {
+    "hash": "708c8d5bfb0b",
+    "en": "Effect size w.",
+    "ja": "効果量 w です。"
+  },
+  "PwrChisqTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrF2TestOptions#summary": {
+    "hash": "1ae15d86ef8a",
+    "en": "Options for {@link pwrF2Test}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrF2Test} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrF2TestOptions.f2#summary": {
+    "hash": "70f1eac2141c",
+    "en": "Effect size f², or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 f²、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrF2TestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrF2TestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrF2TestOptions.u#summary": {
+    "hash": "d67e29bb833c",
+    "en": "Degrees of freedom of the numerator.",
+    "ja": "分子の自由度です。"
+  },
+  "PwrF2TestOptions.v#summary": {
+    "hash": "abf4e0a19239",
+    "en": "Degrees of freedom of the denominator.",
+    "ja": "分母の自由度です。"
+  },
+  "PwrF2TestResult#summary": {
+    "hash": "353c0dd17389",
+    "en": "Result of {@link pwrF2Test}.",
+    "ja": "{@link pwrF2Test} の結果です。"
+  },
+  "PwrF2TestResult.f2#summary": {
+    "hash": "c0cfc8252916",
+    "en": "Effect size f².",
+    "ja": "効果量 f² です。"
+  },
+  "PwrF2TestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrF2TestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrF2TestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrF2TestResult.u#summary": {
+    "hash": "d67e29bb833c",
+    "en": "Degrees of freedom of the numerator.",
+    "ja": "分子の自由度です。"
+  },
+  "PwrF2TestResult.v#summary": {
+    "hash": "abf4e0a19239",
+    "en": "Degrees of freedom of the denominator.",
+    "ja": "分母の自由度です。"
+  },
+  "PwrF2TestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrNormTestOptions#summary": {
+    "hash": "b218fe0094f8",
+    "en": "Options for {@link pwrNormTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrNormTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrNormTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "PwrNormTestOptions.d#summary": {
+    "hash": "84bebb46159d",
+    "en": "Effect size d (difference of means over the known standard deviation), or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 d (既知の標準偏差に対する平均の差)、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrNormTestOptions.n#summary": {
+    "hash": "7bec08620fae",
+    "en": "Number of observations.",
+    "ja": "観測数です。"
+  },
+  "PwrNormTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrNormTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrNormTestResult#summary": {
+    "hash": "e9d9066aa2fa",
+    "en": "Result of {@link pwrNormTest}.",
+    "ja": "{@link pwrNormTest} の結果です。"
+  },
+  "PwrNormTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "PwrNormTestResult.d#summary": {
+    "hash": "957baedccc87",
+    "en": "Effect size d.",
+    "ja": "効果量 d です。"
+  },
+  "PwrNormTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrNormTestResult.n#summary": {
+    "hash": "7bec08620fae",
+    "en": "Number of observations.",
+    "ja": "観測数です。"
+  },
+  "PwrNormTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrNormTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrNormTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrRTestOptions#summary": {
+    "hash": "13572e855000",
+    "en": "Options for {@link pwrRTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrRTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrRTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "PwrRTestOptions.n#summary": {
+    "hash": "7bec08620fae",
+    "en": "Number of observations.",
+    "ja": "観測数です。"
+  },
+  "PwrRTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrRTestOptions.r#summary": {
+    "hash": "26964fb5866e",
+    "en": "Correlation, or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "相関係数、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrRTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrRTestResult#summary": {
+    "hash": "3d68e57ff838",
+    "en": "Result of {@link pwrRTest}.",
+    "ja": "{@link pwrRTest} の結果です。"
+  },
+  "PwrRTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "PwrRTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrRTestResult.n#summary": {
+    "hash": "7bec08620fae",
+    "en": "Number of observations.",
+    "ja": "観測数です。"
+  },
+  "PwrRTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrRTestResult.r#summary": {
+    "hash": "19555bb267d8",
+    "en": "Correlation.",
+    "ja": "相関係数です。"
+  },
+  "PwrRTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrRTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrT2nTestOptions#summary": {
+    "hash": "aee924e6b449",
+    "en": "Options for {@link pwrT2nTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrT2nTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrT2nTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "PwrT2nTestOptions.d#summary": {
+    "hash": "0de371e9ad81",
+    "en": "Effect size d, or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 d、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrT2nTestOptions.n1#summary": {
+    "hash": "c419be274043",
+    "en": "Number of observations in the first group.",
+    "ja": "第 1 群の観測数です。"
+  },
+  "PwrT2nTestOptions.n2#summary": {
+    "hash": "be3501e2c9f0",
+    "en": "Number of observations in the second group.",
+    "ja": "第 2 群の観測数です。"
+  },
+  "PwrT2nTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrT2nTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrT2nTestResult#summary": {
+    "hash": "7b1de9720e91",
+    "en": "Result of {@link pwrT2nTest}.",
+    "ja": "{@link pwrT2nTest} の結果です。"
+  },
+  "PwrT2nTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "PwrT2nTestResult.d#summary": {
+    "hash": "957baedccc87",
+    "en": "Effect size d.",
+    "ja": "効果量 d です。"
+  },
+  "PwrT2nTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrT2nTestResult.n1#summary": {
+    "hash": "c419be274043",
+    "en": "Number of observations in the first group.",
+    "ja": "第 1 群の観測数です。"
+  },
+  "PwrT2nTestResult.n2#summary": {
+    "hash": "be3501e2c9f0",
+    "en": "Number of observations in the second group.",
+    "ja": "第 2 群の観測数です。"
+  },
+  "PwrT2nTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrT2nTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrT2nTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "PwrTTestOptions#summary": {
+    "hash": "26ceb754b11f",
+    "en": "Options for {@link pwrTTest}. The quantity given as `null` (or omitted, except `sigLevel`) is solved for.",
+    "ja": "{@link pwrTTest} のオプションです。値に `null` を指定した量、または省略した量 (`sigLevel` を除く) は、その量を求めます。"
+  },
+  "PwrTTestOptions.alternative#summary": {
+    "hash": "e6126824b258",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
+  },
+  "PwrTTestOptions.d#summary": {
+    "hash": "16d4ed606fc1",
+    "en": "Effect size d (Cohen's d), or `\"small\"`, `\"medium\"`, `\"large\"`.",
+    "ja": "効果量 d (Cohen の d)、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+  },
+  "PwrTTestOptions.n#summary": {
+    "hash": "0f6f177de98b",
+    "en": "Number of observations (per group, or of pairs).",
+    "ja": "観測数 (群ごと、または対の数)。"
+  },
+  "PwrTTestOptions.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrTTestOptions.sigLevel#summary": {
+    "hash": "9bd4ea7a67d6",
+    "en": "Significance level. Default `0.05`.",
+    "ja": "有意水準。既定は `0.05`。"
+  },
+  "PwrTTestOptions.type#summary": {
+    "hash": "bcf3a7132e29",
+    "en": "`\"two.sample\"` (default), `\"one.sample\"` or `\"paired\"`.",
+    "ja": "`\"two.sample\"` (既定)、`\"one.sample\"`、または `\"paired\"`。"
+  },
+  "PwrTTestResult#summary": {
+    "hash": "35aeac600e17",
+    "en": "Result of {@link pwrTTest}.",
+    "ja": "{@link pwrTTest} の結果です。"
+  },
+  "PwrTTestResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "PwrTTestResult.d#summary": {
+    "hash": "957baedccc87",
+    "en": "Effect size d.",
+    "ja": "効果量 d です。"
+  },
+  "PwrTTestResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "PwrTTestResult.n#summary": {
+    "hash": "0f6f177de98b",
+    "en": "Number of observations (per group, or of pairs).",
+    "ja": "観測数 (群ごと、または対の数)。"
+  },
+  "PwrTTestResult.note#summary": {
+    "hash": "794eecae18cf",
+    "en": "A note on the sample size.",
+    "ja": "標本サイズに関する注記です。"
+  },
+  "PwrTTestResult.power#summary": {
+    "hash": "04518a4ed7b3",
+    "en": "Power of the test.",
+    "ja": "検定の検出力です。"
+  },
+  "PwrTTestResult.sigLevel#summary": {
+    "hash": "aafaab7a40d6",
+    "en": "Significance level (R's `sig.level`).",
+    "ja": "有意水準 (R の `sig.level`)。"
+  },
+  "PwrTTestResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
+  },
+  "SSizeCTPilotResult#summary": {
+    "hash": "aff21e1346e6",
+    "en": "Result of {@link ssizeCT} with a pilot data set.",
+    "ja": "パイロットデータを与えた {@link ssizeCT} の結果です。"
+  },
+  "SSizeCTPilotResult.nC#summary": {
+    "hash": "e28428db5735",
+    "en": "Control-group sample size (rounded up).",
+    "ja": "対照群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTPilotResult.nE#summary": {
+    "hash": "07b9d844aabe",
+    "en": "Experimental-group sample size (rounded up).",
+    "ja": "実験群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTPilotResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "SSizeCTResult#summary": {
+    "hash": "d2573e751fd2",
+    "en": "Result of a Freedman clinical-trial sample-size calculation.",
+    "ja": "Freedman 法による臨床試験の標本サイズ計算の結果です。"
+  },
+  "SSizeCTResult.nC#summary": {
+    "hash": "e28428db5735",
+    "en": "Control-group sample size (rounded up).",
+    "ja": "対照群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTResult.nE#summary": {
+    "hash": "07b9d844aabe",
+    "en": "Experimental-group sample size (rounded up).",
+    "ja": "実験群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTResult.warnings#summary": {
+    "hash": "5974cc37cb5f",
+    "en": "R's warnings: always an empty array (ssizeCT gives none; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。常に空の配列です (ssizeCT は警告を出しません。experiments/check134-C2-misc.json)。"
+  },
+  "SSizeEpiPilotResult#summary": {
+    "hash": "a95127a905f6",
+    "en": "Result of {@link ssizeEpi} with a pilot data set.",
+    "ja": "パイロットデータを与えた {@link ssizeEpi} の結果です。"
+  },
+  "SSizeEpiPilotResult.n#summary": {
+    "hash": "615cb9e9c98e",
+    "en": "The integer total sample size.",
+    "ja": "全体の標本サイズ (整数) です。"
+  },
+  "SSizeEpiPilotResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "SelectionDesignOptions#summary": {
+    "hash": "ab0e32b57f77",
+    "en": "Options for {@link selectionDesign}.",
+    "ja": "{@link selectionDesign} のオプションです。"
+  },
+  "SelectionDesignOptions.D#summary": {
+    "hash": "919d529ad4d9",
+    "en": "The difference D of the best arm's response rate, p + D.",
+    "ja": "最良の群の奏効率 p + D の差 D です。"
+  },
+  "SelectionDesignOptions.k#summary": {
+    "hash": "1c3533c186de",
+    "en": "The number of arms (at least 2).",
+    "ja": "群の数です (2 以上)。"
+  },
+  "SelectionDesignOptions.n#summary": {
+    "hash": "0b9e7c8c0f0f",
+    "en": "The number of patients per arm: given, the probability of a correct selection is computed.",
+    "ja": "各群の患者の数です。与えると、正しく選ぶ確率を計算します。"
+  },
+  "SelectionDesignOptions.nMax#summary": {
+    "hash": "7620796cce70",
+    "en": "The largest n tried when solving for n. Default 10000.",
+    "ja": "n を求めるときに試す最大の n です。既定は 10000。"
+  },
+  "SelectionDesignOptions.p#summary": {
+    "hash": "0d63a36ecaed",
+    "en": "The response rate of the k − 1 inferior arms.",
+    "ja": "劣る k − 1 群の奏効率です。"
+  },
+  "SelectionDesignOptions.probability#summary": {
+    "hash": "1e7589506978",
+    "en": "The target probability of a correct selection when `n` is left out: the smallest n reaching it is found. Default\n0.90.",
+    "ja": "`n` を省いたときの、正しく選ぶ確率の目標です。それに届く最小の n を求めます。既定は 0.90。"
+  },
+  "SelectionDesignResult#summary": {
+    "hash": "f693af504de7",
+    "en": "Result of {@link selectionDesign}.",
+    "ja": "{@link selectionDesign} の結果です。"
+  },
+  "SelectionDesignResult.D#summary": {
+    "hash": "8efe57f2e5c7",
+    "en": "The difference of the best arm's response rate.",
+    "ja": "最良の群の奏効率の差です。"
+  },
+  "SelectionDesignResult.k#summary": {
+    "hash": "a4b8b6d8ac56",
+    "en": "The number of arms.",
+    "ja": "群の数です。"
+  },
+  "SelectionDesignResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "SelectionDesignResult.n#summary": {
+    "hash": "a06793bef46d",
+    "en": "The number of patients per arm.",
+    "ja": "各群の患者の数です。"
+  },
+  "SelectionDesignResult.p#summary": {
+    "hash": "4389339a13ab",
+    "en": "The response rate of the inferior arms.",
+    "ja": "劣る群の奏効率です。"
+  },
+  "SelectionDesignResult.probability#summary": {
+    "hash": "a9bf2d66f16e",
+    "en": "The probability of selecting the best arm with n patients per arm.",
+    "ja": "各群 n 人のときに最良の群を選ぶ確率です。"
+  },
+  "SelectionDesignResult.target#summary": {
+    "hash": "752c7e41ddbb",
+    "en": "The target probability when n was solved for, else `null`.",
+    "ja": "n を求めたときの目標の確率です。それ以外は `null`。"
+  },
+  "SimonDesign#summary": {
+    "hash": "80f3c30bc481",
+    "en": "A selected Simon design and its interval of q values.",
+    "ja": "選択された Simon のデザインと q の区間です。"
+  },
+  "SimonDesign.qHi#summary": {
+    "hash": "9e5db433efc0",
+    "en": "The upper end of the interval of weights q for which this design is the best.",
+    "ja": "この計画が最良になる重み q の区間の上端です。"
+  },
+  "SimonDesign.qLo#summary": {
+    "hash": "9131941be1d1",
+    "en": "The lower end of the interval of weights q for which this design is the best.",
+    "ja": "この計画が最良になる重み q の区間の下端です。"
+  },
+  "SimonDesignResult#summary": {
+    "hash": "3a328cc5ef2b",
+    "en": "Candidate designs and selected minimax, optimal and admissible Simon designs.",
+    "ja": "候補デザインと、選択されたミニマックス、最適、許容可能な Simon のデザインです。"
+  },
+  "SimonDesignResult.admissible#summary": {
+    "hash": "dc2d2164e675",
+    "en": "The admissible designs, from the minimax to the optimal one.",
+    "ja": "許容される計画です。ミニマックス計画から最適計画までです。"
+  },
+  "SimonDesignResult.alpha#summary": {
+    "hash": "c6e6111b9fb1",
+    "en": "The maximum type-I error allowed (`ep1`).",
+    "ja": "許される第 1 種の誤りの最大値です (`ep1`)。"
+  },
+  "SimonDesignResult.beta#summary": {
+    "hash": "3f57261bb05b",
+    "en": "The maximum type-II error allowed (`ep2`).",
+    "ja": "許される第 2 種の誤りの最大値です (`ep2`)。"
+  },
+  "SimonDesignResult.minimax#summary": {
+    "hash": "5a1c7c6956d3",
+    "en": "The design with the smallest total sample size.",
+    "ja": "全体の標本サイズが最小の計画です。"
+  },
+  "SimonDesignResult.nmax#summary": {
+    "hash": "2c02946165b4",
+    "en": "The maximum total sample size searched.",
+    "ja": "探索した全体の標本サイズの最大値です。"
+  },
+  "SimonDesignResult.optimal#summary": {
+    "hash": "f6d2d2d96a37",
+    "en": "The design with the smallest expected sample size under `pu`.",
+    "ja": "`pu` のもとでの期待標本サイズが最小の計画です。"
+  },
+  "SimonDesignResult.out#summary": {
+    "hash": "518f20c8450e",
+    "en": "For each total size n, the candidate design with the smallest expected sample size.",
+    "ja": "全体のサイズ n ごとの、期待標本サイズが最小の候補計画です。"
+  },
+  "SimonDesignResult.pa#summary": {
+    "hash": "bb1a9e0ed9fe",
+    "en": "The desirable response rate.",
+    "ja": "望ましい奏効率です。"
+  },
+  "SimonDesignResult.pu#summary": {
+    "hash": "59adefa0f6f4",
+    "en": "The unacceptable response rate.",
+    "ja": "受け入れられない奏効率です。"
+  },
+  "SimonDesignResult.warnings#summary": {
+    "hash": "ddafe3766679",
+    "en": "Warnings raised by the search.",
+    "ja": "探索で出た警告です。"
+  },
+  "SimonRow#summary": {
+    "hash": "f1682dff4852",
+    "en": "A feasible two-stage Simon candidate.",
+    "ja": "実行可能な Simon の 2 段階デザインの候補です。"
+  },
+  "SimonRow.enP0#summary": {
+    "hash": "21c7ae7994e9",
+    "en": "The expected sample size when the response rate is `pu`.",
+    "ja": "奏効率が `pu` のときの期待標本サイズです。"
+  },
+  "SimonRow.n#summary": {
+    "hash": "c1c4408136ab",
+    "en": "The total number of patients (both stages).",
+    "ja": "患者の総数です (両方の段階)。"
+  },
+  "SimonRow.n1#summary": {
+    "hash": "76c2bf6bf88d",
+    "en": "The number of patients in stage 1.",
+    "ja": "第 1 段階の患者数です。"
+  },
+  "SimonRow.petP0#summary": {
+    "hash": "86a6f83c5a3e",
+    "en": "The probability of stopping early (after stage 1) when the response rate is `pu`.",
+    "ja": "奏効率が `pu` のときに早期に (第 1 段階の後で) 中止する確率です。"
+  },
+  "SimonRow.r#summary": {
+    "hash": "63ba3ab0a7b7",
+    "en": "Final cutoff: the drug is rejected if at most this many responses are seen in all `n` patients.",
+    "ja": "最終の基準値です。全 `n` 人で奏効がこの数以下なら、薬を棄却します。"
+  },
+  "SimonRow.r1#summary": {
+    "hash": "907ad4d30dae",
+    "en": "Stage 1: the trial stops for futility if at most this many responses are seen.",
+    "ja": "第 1 段階です。奏効がこの数以下なら、無効として試験を中止します。"
+  },
+  "SsizeEpiIntResult#summary": {
+    "hash": "de8918a9ea1b",
+    "en": "Result of {@link ssizeEpiInt}.",
+    "ja": "{@link ssizeEpiInt} の結果です。"
+  },
+  "SsizeEpiIntResult.n#summary": {
+    "hash": "1aae58816534",
+    "en": "The total number of subjects (rounded up).",
+    "ja": "対象者の総数です (切り上げ)。"
+  },
+  "SsizeEpiIntResult.pilot#summary": {
+    "hash": "7559030eea3b",
+    "en": "With cell counts: the derived quantities (R's `ssizeEpiInt2` list); otherwise undefined.",
+    "ja": "セルの度数を与えたとき、導いた量です (R の `ssizeEpiInt2` のリスト)。それ以外では undefined です。"
+  },
+  "SsizeEpiIntResult.warnings#summary": {
+    "hash": "56192c3a29de",
+    "en": "R's warnings: always an empty array.",
+    "ja": "R の警告です。常に空の配列です。"
+  },
+  "SsizePaired2x2Options#summary": {
+    "hash": "5cb5977b9ea5",
+    "en": "Options for {@link ssizePaired2x2}: those of {@link powerPaired2x2} and the largest number of pairs searched.",
+    "ja": "{@link ssizePaired2x2} のオプションです。{@link powerPaired2x2} のオプションと、探索する対の数の上限です。"
+  },
+  "SsizePaired2x2Options.nmax#summary": {
+    "hash": "09032c3a16c4",
+    "en": "The largest number of pairs tried. Default 2000.",
+    "ja": "試す対の数の上限です。既定値は 2000 です。"
+  },
+  "SsizePaired2x2Result#summary": {
+    "hash": "736eb9c622c4",
+    "en": "Result of {@link ssizePaired2x2}.",
+    "ja": "{@link ssizePaired2x2} の結果です。"
+  },
+  "SsizePaired2x2Result.npairs#summary": {
+    "hash": "e664cd777acc",
+    "en": "The smallest number of pairs whose exact power reaches the target.",
+    "ja": "正確な検出力が目標に届く最小の対の数です。"
+  },
+  "SsizePaired2x2Result.power#summary": {
+    "hash": "d9b0a50a1c91",
+    "en": "The exact power at `npairs`.",
+    "ja": "`npairs` での正確な検出力です。"
+  },
+  "SsizePaired2x2Result.warnings#summary": {
+    "hash": "c9ee3c7b6e98",
+    "en": "Warnings (none so far).",
+    "ja": "警告です (今のところありません)。"
+  },
+  "StratifyOptions#summary": {
+    "hash": "8b314f35f992",
+    "en": "Options for {@link powerStratify} and {@link ssizeStratify}.",
+    "ja": "{@link powerStratify} と {@link ssizeStratify} のオプションです。"
+  },
+  "StratifyOptions.alpha#summary": {
+    "hash": "c54414c97431",
+    "en": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
+    "ja": "第 1 種の過誤の確率です (Palta と Amini の式では R と同じく片側)。既定値は 0.05 です。"
+  },
+  "SurvivalOptions#summary": {
+    "hash": "97356d331fc1",
+    "en": "Significance-level options for survival sample-size calculations.",
+    "ja": "生存時間の標本サイズ計算で使う有意水準のオプションです。"
+  },
+  "SurvivalOptions.alpha#summary": {
+    "hash": "cde76e8bfd7d",
+    "en": "The significance level (two-sided). Default `0.05`.",
+    "ja": "有意水準です (両側)。既定は `0.05` です。"
+  },
+  "SurvivalPilotOptions#summary": {
+    "hash": "5cc82761c87a",
+    "en": "Options of the forms of {@link ssizeCT}, {@link powerCT}, {@link ssizeEpi}, {@link powerEpi} and {@link numDEpi}\nwith a pilot data set.",
+    "ja": "パイロットデータを使う {@link ssizeCT}、{@link powerCT}、{@link ssizeEpi}、{@link powerEpi}、{@link numDEpi} の形の\nオプションです。"
+  },
+  "SurvivalPilotOptions.levels#summary": {
+    "hash": "d3e0d1e45af8",
+    "en": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+    "ja": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
+  },
+  "WpCorrelationOptions#summary": {
+    "hash": "1898fb518680",
+    "en": "Options for {@link wpCorrelation}. Exactly one of `n`, `r`, `power` and `alpha` is left out (`alpha` only as\n`null`, having a default) and is solved for.",
+    "ja": "{@link wpCorrelation} のオプションです。`n`、`r`、`power`、`alpha` のちょうど 1 つを省き (`alpha` は既定があるので `null` で)、それを求めます。"
+  },
+  "WpCorrelationOptions.alpha#summary": {
+    "hash": "cac047956879",
+    "en": "The significance level. Default 0.05; `null` to solve for it.",
+    "ja": "有意水準です。既定は 0.05。求めるときは `null`。"
+  },
+  "WpCorrelationOptions.alternative#summary": {
+    "hash": "7da2d5b6b659",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"` または `\"greater\"`。"
+  },
+  "WpCorrelationOptions.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpCorrelationOptions.p#summary": {
+    "hash": "669eb2f0f911",
+    "en": "The number of variables partialled out. Default 0.",
+    "ja": "取り除く (偏相関の) 変数の数です。既定は 0。"
+  },
+  "WpCorrelationOptions.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpCorrelationOptions.r#summary": {
+    "hash": "3d0acb360f8d",
+    "en": "The correlation under the alternative.",
+    "ja": "対立仮説の下での相関です。"
+  },
+  "WpCorrelationOptions.rho0#summary": {
+    "hash": "14bc3f60a765",
+    "en": "The correlation under the null hypothesis. Default 0.",
+    "ja": "帰無仮説の下での相関です。既定は 0。"
+  },
+  "WpCorrelationResult#summary": {
+    "hash": "7d875f49daf9",
+    "en": "Result of {@link wpCorrelation}: R's fields.",
+    "ja": "{@link wpCorrelation} の結果です。R と同じ項目です。"
+  },
+  "WpCorrelationResult.alpha#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "WpCorrelationResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "WpCorrelationResult.method#summary": {
+    "hash": "6cfcb1efb10a",
+    "en": "\"Power for correlation\".",
+    "ja": "\"Power for correlation\"。"
+  },
+  "WpCorrelationResult.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpCorrelationResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpCorrelationResult.r#summary": {
+    "hash": "1d9ef656ee49",
+    "en": "The correlation.",
+    "ja": "相関です。"
+  },
+  "WpCorrelationResult.url#summary": {
+    "hash": "4cf3a768bc2c",
+    "en": "WebPower's page on the method.",
+    "ja": "方法についての WebPower のページです。"
+  },
+  "WpRmanovaOptions#summary": {
+    "hash": "8b69d0ade58a",
+    "en": "Options for {@link wpRmanova}. Exactly one of `n`, `f` and `power` is left out (or `null`) and is solved for.",
+    "ja": "{@link wpRmanova} のオプションです。`n`、`f`、`power` のちょうど 1 つを省き (または `null`)、それを求めます。"
+  },
+  "WpRmanovaOptions.alpha#summary": {
+    "hash": "c2fa0ef95a14",
+    "en": "The significance level. Default 0.05.",
+    "ja": "有意水準です。既定は 0.05。"
+  },
+  "WpRmanovaOptions.f#summary": {
+    "hash": "b8aca07d5f69",
+    "en": "Cohen's effect size f.",
+    "ja": "Cohen の効果量 f です。"
+  },
+  "WpRmanovaOptions.n#summary": {
+    "hash": "59b18840d083",
+    "en": "The sample size (the total over the groups).",
+    "ja": "標本サイズです (群の合計)。"
+  },
+  "WpRmanovaOptions.ng#summary": {
+    "hash": "3edc2c97ea2b",
+    "en": "The number of groups.",
+    "ja": "群の数です。"
+  },
+  "WpRmanovaOptions.nm#summary": {
+    "hash": "c9f410e7b9f8",
+    "en": "The number of measurements.",
+    "ja": "測定の回数です。"
+  },
+  "WpRmanovaOptions.nscor#summary": {
+    "hash": "bc96c2af3470",
+    "en": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
+    "ja": "非球面性の補正係数で、[1/(nm − 1), 1] の範囲です。既定は 1 (球面性)。"
+  },
+  "WpRmanovaOptions.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpRmanovaOptions.type#summary": {
+    "hash": "d618492ab8db",
+    "en": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
+    "ja": "検定する効果です: 0 (既定) は群間の効果、1 は被験者内の効果、2 は交互作用。"
+  },
+  "WpRmanovaResult#summary": {
+    "hash": "e9f68e10c07c",
+    "en": "Result of {@link wpRmanova}: R's fields.",
+    "ja": "{@link wpRmanova} の結果です。R と同じ項目です。"
+  },
+  "WpRmanovaResult.alpha#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "WpRmanovaResult.f#summary": {
+    "hash": "cf542e7cb8e3",
+    "en": "The effect size f.",
+    "ja": "効果量 f です。"
+  },
+  "WpRmanovaResult.method#summary": {
+    "hash": "a134f03e64ee",
+    "en": "\"Repeated-measures ANOVA analysis\".",
+    "ja": "\"Repeated-measures ANOVA analysis\"。"
+  },
+  "WpRmanovaResult.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpRmanovaResult.ng#summary": {
+    "hash": "3edc2c97ea2b",
+    "en": "The number of groups.",
+    "ja": "群の数です。"
+  },
+  "WpRmanovaResult.nm#summary": {
+    "hash": "c9f410e7b9f8",
+    "en": "The number of measurements.",
+    "ja": "測定の回数です。"
+  },
+  "WpRmanovaResult.note#summary": {
+    "hash": "c88bc467fbf8",
+    "en": "The effect tested: \"Power analysis for between-effect test\", \"... within-effect test\" or \"... interaction-effect test\".",
+    "ja": "検定した効果です: \"Power analysis for between-effect test\"、\"... within-effect test\" または \"... interaction-effect test\"。"
+  },
+  "WpRmanovaResult.nscor#summary": {
+    "hash": "e1ec3727c4a9",
+    "en": "The nonsphericity correction coefficient.",
+    "ja": "非球面性の補正係数です。"
+  },
+  "WpRmanovaResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpRmanovaResult.url#summary": {
+    "hash": "4cf3a768bc2c",
+    "en": "WebPower's page on the method.",
+    "ja": "方法についての WebPower のページです。"
+  },
+  "cohenES(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cohenES(0)#@param size": {
+    "hash": "ad428b2ed2bb",
+    "en": "Conventional effect-size category: `\"small\"`, `\"medium\"` or `\"large\"` (default `\"small\"`).",
+    "ja": "慣例的な効果量の区分です。`\"small\"`、`\"medium\"`、`\"large\"` のいずれかです (既定は `\"small\"`)。"
+  },
+  "cohenES(0)#@param test": {
+    "hash": "6256a19ac137",
+    "en": "Test family (`\"p\"`, `\"t\"`, `\"r\"`, `\"anov\"`, `\"chisq\"` or `\"f2\"`); defaults to `\"p\"`.",
+    "ja": "検定の種類 (`\"p\"`、`\"t\"`、`\"r\"`、`\"anov\"`、`\"chisq\"`、`\"f2\"` のいずれか) です。既定は `\"p\"` です。"
+  },
+  "cohenES(0)#summary": {
+    "hash": "ce6006eb079c",
+    "en": "Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument\nor the option `size` (giving both is a RangeError).",
+    "ja": "Cohen の慣例的な効果量です。R の `pwr::cohen.ES(test, size)` と同等です。大きさは第 2 引数、\nまたはオプション `size` で指定します (両方を指定すると RangeError になります)。"
+  },
+  "cohenES(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cohenES(1)#@param options": {
+    "hash": "6208decdeb4a",
+    "en": "See {@link CohenESOptions}.",
+    "ja": "{@link CohenESOptions} を参照してください。"
+  },
+  "cohenES(1)#@param test": {
+    "hash": "b134daa5a3e8",
+    "en": "Test family; defaults to `\"p\"` when omitted.",
+    "ja": "検定の種類です。省略した場合は `\"p\"` になります。"
+  },
+  "cohenES(1)#summary": {
+    "hash": "a994d5ac6a86",
+    "en": "Cohen's conventional effect sizes, with the size in the options: `cohenES(\"anov\", { size: \"medium\" })`.",
+    "ja": "大きさをオプションで指定した、Cohen の慣例的な効果量です: `cohenES(\"anov\", { size: \"medium\" })`。"
+  },
+  "cohensD#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cohensD#@param options": {
+    "hash": "6f94a1f3e53b",
+    "en": "See {@link CohensDOptions}.",
+    "ja": "{@link CohensDOptions} を参照してください。"
+  },
+  "cohensD#@param x": {
+    "hash": "0e99bf7f91db",
+    "en": "Numeric sample; `NaN` values are omitted.",
+    "ja": "数値の標本です。`NaN` の値は除外されます。"
+  },
+  "cohensD#@param y": {
+    "hash": "7015fa1f78f8",
+    "en": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+    "ja": "省略可能な 2 つ目の標本です。省略した場合は、`x` を `mu` と比較します。`paired` が true の場合は、完全な対を使います。"
+  },
+  "cohensD#summary": {
+    "hash": "db855b410b00",
+    "en": "Cohen's d: the standardized difference of means of two samples (pooled or averaged standard deviation), of paired\nsamples, or of one sample against `mu`, with a confidence interval from the noncentral t distribution.\nEquivalent to `effectsize::cohens_d()` in R.\n\nAs effectsize, `warnings` has \"'y' is numeric but has only 2 unique values. ...\" where `y` has exactly 2 distinct\nvalues (a grouping variable is given as two samples here) and \"Missing values detected. NAs dropped.\" for `NaN`.",
+    "ja": "Cohen の d: 2 つの標本の平均の差を標準化したもの (併合標準偏差、または平均した標準偏差を用いる)、\n対応のある標本の差を標準化したもの、または 1 つの標本の平均と `mu` との差を標準化したものです。非心 t 分布による信頼区間を付けます。\nR の `effectsize::cohens_d()` と同等です。\n\neffectsize と同じく、`warnings` には、`y` の相異なる値がちょうど 2 つのとき (ここでは群変数を 2 標本として与えます) \"'y' is numeric but has only 2 unique values. ...\" が入ります。\n`NaN` を含むとき \"Missing values detected. NAs dropped.\" が入ります。"
+  },
+  "coxEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxEquality#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxEquality#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxEquality#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxEquality#@returns": {
+    "hash": "2397ef73ee5b",
+    "en": "the sample size (unrounded); Infinity when loghr = 0",
+    "ja": "標本サイズ (丸めない値)。loghr = 0 のときは Infinity"
+  },
+  "coxEquality#summary": {
+    "hash": "79c1c577a238",
+    "en": "Sample size of the test of equality in a Cox proportional-hazards model (Chow, Shao and Wang 2003, sec. 7.3),\nH0: b = 0: n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d), unrounded (the total over both groups), b the log hazard\nratio, p1 the proportion of patients in group 1, d the probability of observing an event.\n\nEquivalent to `TrialSize::Cox.Equality()` in R.",
+    "ja": "Cox 比例ハザードモデルの差の検定 (帰無仮説 b = 0) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d)。丸めない値 (両群の合計) で、b は対数ハザード比、p1 は群 1 の患者の割合、d はイベントが観察される確率です。\n\nR の `TrialSize::Cox.Equality()` と同等です。"
+  },
+  "coxEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxEquivalence#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxEquivalence#@param delta": {
+    "hash": "7a0470b89dbd",
+    "en": "the equivalence limit of the log hazard ratio",
+    "ja": "対数ハザード比の同等性の限界"
+  },
+  "coxEquivalence#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxEquivalence#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "coxEquivalence#summary": {
+    "hash": "df5142bfae38",
+    "en": "Sample size of the test of equivalence in a Cox proportional-hazards model (Chow, Shao and Wang 2003, sec. 7.3),\nH0: |b| ≥ delta: n = (z_{1−α} + z_{1−β/2})² / ((δ − |b|)² p1 (1 − p1) d), unrounded (the total over both groups), δ = `delta`.\n\nEquivalent to `TrialSize::Cox.Equivalence()` in R.\n\nWhen |loghr| ≥ delta no sample size reaches the power (as in R's help example, log 2 against 0.5): R's value is\nreturned with the warning \"the true difference is on the null side: no sample size reaches the power\".",
+    "ja": "Cox 比例ハザードモデルの同等性の検定 (帰無仮説 |b| ≥ delta) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α} + z_{1−β/2})² / ((δ − |b|)² p1 (1 − p1) d)。丸めない値 (両群の合計) で、δ = `delta` です。\n\nR の `TrialSize::Cox.Equivalence()` と同等です。\n\n|loghr| ≥ delta のときは、どの標本サイズでも検出力に届きません (R のヘルプの例の、0.5 に対する log 2 がそうです)。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。"
+  },
+  "coxNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxNis#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxNis#@param delta": {
+    "hash": "3ae60664bfd6",
+    "en": "the non-inferiority or superiority margin of the log hazard ratio",
+    "ja": "対数ハザード比の非劣性または優越性のマージン"
+  },
+  "coxNis#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxNis#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "coxNis#summary": {
+    "hash": "34fee72b3217",
+    "en": "Sample size of the test of non-inferiority or superiority in a Cox proportional-hazards model (Chow, Shao and Wang\n2003, sec. 7.3), H0: b ≤ delta: n = (z_{1−α} + z_{1−β})² / ((b − δ)² p1 (1 − p1) d), δ = `delta`, unrounded (the total over\nboth groups).\n\nEquivalent to `TrialSize::Cox.NIS()` in R.\n\nWhen loghr ≤ delta (the true log hazard ratio on the null side) no sample size reaches the power: R's value is\nreturned with the warning \"the true difference is on the null side: no sample size reaches the power\".",
+    "ja": "Cox 比例ハザードモデルの非劣性または優越性の検定 (帰無仮説 b ≤ delta) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α} + z_{1−β})² / ((b − δ)² p1 (1 − p1) d)、δ = `delta`。丸めない値 (両群の合計) です。\n\nR の `TrialSize::Cox.NIS()` と同等です。\n\nloghr ≤ delta (真の対数ハザード比が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。"
+  },
+  "epiSsequb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSsequb#@param control": {
+    "hash": "d2e09586709d",
+    "en": "Expected control-group proportion.",
+    "ja": "対照群で期待される比率です。"
+  },
+  "epiSsequb#@param delta": {
+    "hash": "2d0f05db3a36",
+    "en": "Equivalence margin; pass null for equality.",
+    "ja": "同等性マージンです。等値性を指定する場合は null を渡します。"
+  },
+  "epiSsequb#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSsequb#@param treat": {
+    "hash": "40a47f4348bf",
+    "en": "Expected treatment-group proportion.",
+    "ja": "処置群で期待される比率です。"
+  },
+  "epiSsequb#@returns": {
+    "hash": "8f2ef2146c89",
+    "en": "The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。標本サイズの式は epiR の式に従い、TOST の検出力計算を厳密に逆算したものではありません。"
+  },
+  "epiSsequb#summary": {
+    "hash": "4ea88d11b3a9",
+    "en": "Equivalence/equality sample size or power for two proportions. Equivalent to `epiR::epi.ssequb()` in R.",
+    "ja": "2 つの比率の同等性・等値性の標本サイズまたは検出力を計算します。R の `epiR::epi.ssequb()` と同等です。"
+  },
+  "epiSsequc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSsequc#@param control": {
+    "hash": "839cf3f9e5d0",
+    "en": "Expected control-group mean.",
+    "ja": "対照群で期待される平均です。"
+  },
+  "epiSsequc#@param delta": {
+    "hash": "2d0f05db3a36",
+    "en": "Equivalence margin; pass null for equality.",
+    "ja": "同等性マージンです。等値性を指定する場合は null を渡します。"
+  },
+  "epiSsequc#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSsequc#@param sigma": {
+    "hash": "edc7907be505",
+    "en": "Common standard deviation.",
+    "ja": "共通の標準偏差です。"
+  },
+  "epiSsequc#@param treat": {
+    "hash": "6ae7f8c682a5",
+    "en": "Expected treatment-group mean.",
+    "ja": "処置群で期待される平均です。"
+  },
+  "epiSsequc#@returns": {
+    "hash": "8f2ef2146c89",
+    "en": "The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。標本サイズの式は epiR の式に従い、TOST の検出力計算を厳密に逆算したものではありません。"
+  },
+  "epiSsequc#summary": {
+    "hash": "e03f3b608354",
+    "en": "Equivalence/equality sample size or power for two means. Equivalent to `epiR::epi.ssequc()` in R.",
+    "ja": "2 つの平均の同等性・等値性の標本サイズまたは検出力を計算します。R の `epiR::epi.ssequc()` と同等です。"
+  },
+  "epiSsninfb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSsninfb#@param control": {
+    "hash": "d2e09586709d",
+    "en": "Expected control-group proportion.",
+    "ja": "対照群で期待される比率です。"
+  },
+  "epiSsninfb#@param delta": {
+    "hash": "01f109337584",
+    "en": "Non-inferiority margin.",
+    "ja": "非劣性マージンです。"
+  },
+  "epiSsninfb#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSsninfb#@param treat": {
+    "hash": "40a47f4348bf",
+    "en": "Expected treatment-group proportion.",
+    "ja": "処置群で期待される比率です。"
+  },
+  "epiSsninfb#@returns": {
+    "hash": "a4803f6b44e4",
+    "en": "The fractional and requested group sizes, and power.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。"
+  },
+  "epiSsninfb#summary": {
+    "hash": "073c70cad02b",
+    "en": "Non-inferiority sample size or power for two proportions. Equivalent to `epiR::epi.ssninfb()` in R.",
+    "ja": "2 つの比率の非劣性の標本サイズまたは検出力を計算します。R の `epiR::epi.ssninfb()` と同等です。"
+  },
+  "epiSsninfc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSsninfc#@param control": {
+    "hash": "839cf3f9e5d0",
+    "en": "Expected control-group mean.",
+    "ja": "対照群で期待される平均です。"
+  },
+  "epiSsninfc#@param delta": {
+    "hash": "01f109337584",
+    "en": "Non-inferiority margin.",
+    "ja": "非劣性マージンです。"
+  },
+  "epiSsninfc#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSsninfc#@param sigma": {
+    "hash": "edc7907be505",
+    "en": "Common standard deviation.",
+    "ja": "共通の標準偏差です。"
+  },
+  "epiSsninfc#@param treat": {
+    "hash": "6ae7f8c682a5",
+    "en": "Expected treatment-group mean.",
+    "ja": "処置群で期待される平均です。"
+  },
+  "epiSsninfc#@returns": {
+    "hash": "a4803f6b44e4",
+    "en": "The fractional and requested group sizes, and power.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。"
+  },
+  "epiSsninfc#summary": {
+    "hash": "1fdf86db2ead",
+    "en": "Non-inferiority sample size or power for two means. Equivalent to `epiR::epi.ssninfc()` in R.",
+    "ja": "2 つの平均の非劣性の標本サイズまたは検出力を計算します。R の `epiR::epi.ssninfc()` と同等です。"
+  },
+  "epiSssimpleestb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSssimpleestb#@param Py": {
+    "hash": "99ea1e2ccc4f",
+    "en": "the expected proportion",
+    "ja": "予想される割合"
+  },
+  "epiSssimpleestb#@param epsilon": {
+    "hash": "ac178dfe38b0",
+    "en": "the largest difference between the estimate and the true value, relative or absolute (`error`)",
+    "ja": "推定値と真の値の差の上限。相対または絶対 (`error`)"
+  },
+  "epiSssimpleestb#@param options": {
+    "hash": "ae54a0814597",
+    "en": "`N`, `error`, `se`, `sp`, `nfractional` and `confLevel`",
+    "ja": "`N`、`error`、`se`、`sp`、`nfractional`、`confLevel`"
+  },
+  "epiSssimpleestb#summary": {
+    "hash": "34104aeaef12",
+    "en": "Sample size to estimate a proportion by simple random sampling with an imperfect test (Humphry, Cameron and Gunn\n2004): n = z² P_a (1 − P_a) / (ε² (se + sp − 1)²), P_a = Py se + (1 − Py)(1 − sp) the apparent prevalence, z =\nz_{(1+confLevel)/2}, ε the absolute error (`epsilon` × `Py` for a relative one); with N, n / (1 + n / N); rounded up\nunless `nfractional`.\n\nEquivalent to `epiR::epi.sssimpleestb()` in R.",
+    "ja": "不完全な検査で、単純無作為抽出により割合を推定するための標本サイズです (Humphry、Cameron、Gunn\n2004)。n = z² P_a (1 − P_a) / (ε² (se + sp − 1)²)、P_a = Py se + (1 − Py)(1 − sp) は見かけの有病率、z =\nz_{(1+confLevel)/2}、ε は絶対誤差です (相対誤差では `epsilon` × `Py`)。N があれば n / (1 + n / N) にし、\n`nfractional` でなければ切り上げます。\n\nR の `epiR::epi.sssimpleestb()` と同等です。"
+  },
+  "epiSssimpleestc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSssimpleestc#@param epsilon": {
+    "hash": "ac178dfe38b0",
+    "en": "the largest difference between the estimate and the true value, relative or absolute (`error`)",
+    "ja": "推定値と真の値の差の上限。相対または絶対 (`error`)"
+  },
+  "epiSssimpleestc#@param options": {
+    "hash": "29d1377395f0",
+    "en": "`N`, `error`, `nfractional` and `confLevel`",
+    "ja": "`N`、`error`、`nfractional`、`confLevel`"
+  },
+  "epiSssimpleestc#@param sigma": {
+    "hash": "13cdae6b8666",
+    "en": "the expected standard deviation",
+    "ja": "予想される標準偏差"
+  },
+  "epiSssimpleestc#@param xbar": {
+    "hash": "fb77d34610e3",
+    "en": "the expected mean",
+    "ja": "予想される平均"
+  },
+  "epiSssimpleestc#summary": {
+    "hash": "fa7d2c9bcc8e",
+    "en": "Sample size to estimate a mean by simple random sampling (Levy and Lemeshow 1999): n = z² σ² / ε² without N, and n =\nz² N σ² / (z² σ² + (N − 1) ε²) with N (not the correction n / (1 + n / N) that the help shows, which is the one of\n{@link epiSssimpleestb}); z = z_{(1+confLevel)/2}, ε the absolute error (`epsilon` × `xbar` for a relative one);\nrounded up unless `nfractional`.\n\nEquivalent to `epiR::epi.sssimpleestc()` in R.",
+    "ja": "単純無作為抽出により平均を推定するための標本サイズです (Levy と Lemeshow 1999)。N がなければ n = z² σ² / ε²、\nN があれば n = z² N σ² / (z² σ² + (N − 1) ε²) です (ヘルプにある修正 n / (1 + n / N) ではありません。それは\n{@link epiSssimpleestb} のものです)。z = z_{(1+confLevel)/2}、ε は絶対誤差です (相対誤差では `epsilon` × `xbar`)。\n`nfractional` でなければ切り上げます。\n\nR の `epiR::epi.sssimpleestc()` と同等です。"
+  },
+  "epiSssupb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSssupb#@param control": {
+    "hash": "d2e09586709d",
+    "en": "Expected control-group proportion.",
+    "ja": "対照群で期待される比率です。"
+  },
+  "epiSssupb#@param delta": {
+    "hash": "458435912dfc",
+    "en": "Superiority margin.",
+    "ja": "優越性マージンです。"
+  },
+  "epiSssupb#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSssupb#@param treat": {
+    "hash": "40a47f4348bf",
+    "en": "Expected treatment-group proportion.",
+    "ja": "処置群で期待される比率です。"
+  },
+  "epiSssupb#@returns": {
+    "hash": "a4803f6b44e4",
+    "en": "The fractional and requested group sizes, and power.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。"
+  },
+  "epiSssupb#summary": {
+    "hash": "4e76cf11061f",
+    "en": "Superiority sample size or power for two proportions. Equivalent to `epiR::epi.sssupb()` in R.",
+    "ja": "2 つの比率の優越性の標本サイズまたは検出力を計算します。R の `epiR::epi.sssupb()` と同等です。"
+  },
+  "epiSssupc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epiSssupc#@param control": {
+    "hash": "839cf3f9e5d0",
+    "en": "Expected control-group mean.",
+    "ja": "対照群で期待される平均です。"
+  },
+  "epiSssupc#@param delta": {
+    "hash": "458435912dfc",
+    "en": "Superiority margin.",
+    "ja": "優越性マージンです。"
+  },
+  "epiSssupc#@param options": {
+    "hash": "f6854bb0dffd",
+    "en": "Sample-size, power and allocation options.",
+    "ja": "標本サイズ、検出力、割付に関するオプションです。"
+  },
+  "epiSssupc#@param sigma": {
+    "hash": "edc7907be505",
+    "en": "Common standard deviation.",
+    "ja": "共通の標準偏差です。"
+  },
+  "epiSssupc#@param treat": {
+    "hash": "6ae7f8c682a5",
+    "en": "Expected treatment-group mean.",
+    "ja": "処置群で期待される平均です。"
+  },
+  "epiSssupc#@returns": {
+    "hash": "a4803f6b44e4",
+    "en": "The fractional and requested group sizes, and power.",
+    "ja": "小数の群サイズ、指定された群サイズ、検出力を返します。"
+  },
+  "epiSssupc#summary": {
+    "hash": "79fc7e414249",
+    "en": "Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.",
+    "ja": "2 つの平均の優越性の標本サイズまたは検出力を計算します。R の `epiR::epi.sssupc()` と同等です。"
+  },
+  "epsilonSquared#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "epsilonSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "epsilonSquared#@param options": {
+    "hash": "9770eaf61386",
+    "en": "See {@link AnovaEffectSizeOptions}.",
+    "ja": "{@link AnovaEffectSizeOptions} を参照してください。"
+  },
+  "epsilonSquared#summary": {
+    "hash": "c2bbd6dcf2d5",
+    "en": "Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see\n{@link etaSquared}). Equivalent to `effectsize::epsilon_squared()` in R.",
+    "ja": "分散分析表の各項のイプシロン二乗です。反復測定計画についても求めます (\n{@link etaSquared} を参照)。R の `effectsize::epsilon_squared()` と同等です。"
+  },
+  "esH#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "esH#@param p1": {
+    "hash": "6d4b29fc949c",
+    "en": "Probability in the first group, in [0, 1].",
+    "ja": "第 1 群の確率です。[0, 1] の値です。"
+  },
+  "esH#@param p2": {
+    "hash": "d50468fb0d5f",
+    "en": "Probability in the second group, in [0, 1].",
+    "ja": "第 2 群の確率です。[0, 1] の値です。"
+  },
+  "esH#summary": {
+    "hash": "d4ce230cb060",
+    "en": "Effect size h of two proportions: `2 asin(sqrt(p1)) - 2 asin(sqrt(p2))`. Equivalent to `pwr::ES.h()` in R.",
+    "ja": "2 つの比率の効果量 h: `2 asin(sqrt(p1)) - 2 asin(sqrt(p2))`。R の `pwr::ES.h()` と同等です。"
+  },
+  "esW1#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "esW1#@param p0": {
+    "hash": "e786247a83c7",
+    "en": "Expected category probabilities.",
+    "ja": "期待されるカテゴリの確率です。"
+  },
+  "esW1#@param p1": {
+    "hash": "54e1a7ec7619",
+    "en": "Observed or alternative category probabilities, parallel to `p0`.",
+    "ja": "観測されたカテゴリの確率、または対立仮説のカテゴリの確率です。`p0` と対応する並びです。"
+  },
+  "esW1#summary": {
+    "hash": "2a907b12d360",
+    "en": "Effect size w of a goodness-of-fit test, `sqrt(sum((p1 - p0)^2 / p0))`. Equivalent to `pwr::ES.w1()` in R.",
+    "ja": "適合度検定の効果量 w: `sqrt(sum((p1 - p0)^2 / p0))`。R の `pwr::ES.w1()` と同等です。"
+  },
+  "esW2#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "esW2#@param p": {
+    "hash": "7a6c691b69e4",
+    "en": "Joint cell-probability matrix, with rows and columns representing the two classifications.",
+    "ja": "同時セル確率の行列です。行と列が 2 つの分類を表します。"
+  },
+  "esW2#summary": {
+    "hash": "e367e69ad8bd",
+    "en": "Effect size w of a test of association, for a matrix of cell probabilities (an array of rows): with the row sums\nr and column sums c, `p0 = r c'` and `sqrt(sum((p - p0)^2 / p0))`. Equivalent to `pwr::ES.w2()` in R.",
+    "ja": "連関の検定の効果量 w です。セル確率の行列 (行の配列) について、行和\nr と列和 c から `p0 = r c'` を作り、`sqrt(sum((p - p0)^2 / p0))` で計算します。R の `pwr::ES.w2()` と同等です。"
+  },
+  "etaSquared#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "etaSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "etaSquared#@param options": {
+    "hash": "6e9b8db5c4f6",
+    "en": "See {@link EtaSquaredOptions}.",
+    "ja": "{@link EtaSquaredOptions} を参照してください。"
+  },
+  "etaSquared#summary": {
+    "hash": "d851f7203e21",
+    "en": "Eta squared of the terms of an analysis-of-variance table (partial by default, or generalized), with confidence\nintervals from the noncentral F distribution. Equivalent to `effectsize::eta_squared()` in R. It takes a table of\n`anova()` or `Anova()`; a fit from `lm()` with a formula is replaced by its `anova()` table.\n\nRepeated measures: for a fit of `aov()` with an `Error()` term (or its {@link aovSummary}) each term is measured\nagainst the residual of its error stratum, the totals add up all strata, and the result has the stratum of each\nrow in `groups`; for a result of {@link aovEz}, the same from car's univariate tests (rows as afex's table).",
+    "ja": "分散分析表の各項のイータ二乗です (既定は部分イータ二乗。一般化イータ二乗にもできます)。信頼区間は\n非心 F 分布から求めます。R の `effectsize::eta_squared()` と同等です。入力は `anova()` または\n`Anova()` の表です。式で与えた `lm()` の当てはめは、その `anova()` の表に置き換えられます。\n\n反復測定: `Error()` 項を含む `aov()` の当てはめ (またはその {@link aovSummary}) の場合、各項は\nその誤差層の残差に対して求められ、合計は全層を合わせたものになります。結果の `groups` には各行の\n層が入ります。{@link aovEz} の結果の場合は、car の一変量検定から同じ量を求めます (行は afex の表のとおりです)。"
+  },
+  "gsdesignBinomial#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignBinomial#@param ifrac": {
+    "hash": "9d6a21ab273c",
+    "en": "The information fractions of the looks, increasing in (0, 1], the last 1.",
+    "ja": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です。"
+  },
+  "gsdesignBinomial#@param options": {
+    "hash": "3fe988c3ac63",
+    "en": "See {@link GsdesignBinomialOptions}.",
+    "ja": "{@link GsdesignBinomialOptions} を参照してください。"
+  },
+  "gsdesignBinomial#@param pC": {
+    "hash": "9d88ab665f93",
+    "en": "The probability of success of the control (standard) therapy, in (0, 1).",
+    "ja": "対照 (標準) 治療の成功確率で、(0, 1) の値です。"
+  },
+  "gsdesignBinomial#@param pE": {
+    "hash": "9464191f65fa",
+    "en": "The probability of success of the experimental therapy, in (0, 1), not pC.",
+    "ja": "実験治療の成功確率で、(0, 1) の値です。pC と異なるものです。"
+  },
+  "gsdesignBinomial#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignBinomial#@throws": {
+    "hash": "a6c66ec49331",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1,\n  probabilities outside (0, 1) or equal, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、\n  (0, 1) の外の確率や等しい確率、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignBinomial#summary": {
+    "hash": "a20550f3f8a6",
+    "en": "Group sequential design for comparing two proportions, as {@link gsdesignNormal} with the variance of the difference\nof the proportions. Equivalent to `clinfun::gsdesign.binomial()` in R.\n\nThe control arm's size is θ² v/(pE − pC)² with v = pC(1 − pC) + pE(1 − pE)/r, or p̄(1 − p̄)(1 + 1/r) with the pooled\np̄ = (pC + r pE)/(1 + r) (`pooledVariance`); with `CPS` it is corrected as Casagrande, Pike and Smith (Fleiss, Tytun\nand Ury for r ≠ 1), n/4 (1 + sqrt(1 + 2(r + 1)/(r n |pE − pC|)))². The total of both arms is (1 + r) times it.",
+    "ja": "2 つの割合を比べる群逐次デザインで、割合の差の分散を使う {@link gsdesignNormal} です。\nR の `clinfun::gsdesign.binomial()` と同等です。\n\n対照群の大きさは θ² v/(pE − pC)² で、v = pC(1 − pC) + pE(1 − pE)/r、または合併の\np̄ = (pC + r pE)/(1 + r) による p̄(1 − p̄)(1 + 1/r) です (`pooledVariance`)。`CPS` では Casagrande、Pike、Smith\n(r ≠ 1 では Fleiss、Tytun、Ury) のとおり n/4 (1 + sqrt(1 + 2(r + 1)/(r n |pE − pC|)))² に修正します。両群の合計はその (1 + r) 倍です。"
+  },
+  "gsdesignNormal#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignNormal#@param delta": {
+    "hash": "4749d958848a",
+    "en": "The difference of the means under the alternative, not 0.",
+    "ja": "対立仮説のもとでの平均の差で、0 でない値です。"
+  },
+  "gsdesignNormal#@param ifrac": {
+    "hash": "577b114b5835",
+    "en": "The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).",
+    "ja": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です (`[1]`: 固定デザイン)。"
+  },
+  "gsdesignNormal#@param options": {
+    "hash": "906c2ed5b264",
+    "en": "See {@link GsdesignNormalOptions}.",
+    "ja": "{@link GsdesignNormalOptions} を参照してください。"
+  },
+  "gsdesignNormal#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignNormal#@throws": {
+    "hash": "81d2f7a3a615",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1, a\n  `delta` of 0, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、0 の\n  `delta`、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignNormal#summary": {
+    "hash": "f17a8531bb9d",
+    "en": "Group sequential design for comparing two means: the efficacy boundaries (and optional futility boundaries) of the\nlooks at the information fractions `ifrac`, and the total sample size. Equivalent to `clinfun::gsdesign.normal()`\nin R.\n\nThe efficacy boundary on the z scale is C t_k^(-deltaEb) (Wang and Tsiatis's family: `deltaEb` 0 is Pocock's, 0.5\nO'Brien and Fleming's), with C such that the probability of crossing it under the null hypothesis is `sigLevel`\n(both sides for `\"two.sided\"`). With `deltaFb`, a non-binding futility boundary θ sqrt(t_k) − C_f t_k^(-deltaFb)\n(Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (on Z itself, also two-sided: a\nstatistic below a positive bound stops, however far below 0, as clinfun; on |Z| before 1.35.1); it does not change\nthe efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for\ncrossing the upper boundary while continuing between the boundaries, and the total sample size of both arms is\nθ² sd² (1 + 1/r)(1 + r)/delta². The crossing probabilities are computed by recursive numerical integration (to about\n1e-10) and the roots to 1e-13; clinfun's roots have a tolerance of about 1e-4 (its values differ from these by up to\n4e-4) and, from three looks, its randomised pmvnorm (tolerance 1e-5) makes them vary between runs in the fourth\ndigit (relative differences up to 5e-3 with three or four looks at a level of 0.01). Two-sided, a futility bound at or\nbelow 0 never stops and is shown as -Infinity, as clinfun.",
+    "ja": "2 つの平均を比べる群逐次デザインです: 情報分率 `ifrac` の各解析の有効性の境界 (と、必要なら無益性の境界)、および合計の標本サイズです。R の `clinfun::gsdesign.normal()` と同等です。\n\nz 尺度の有効性の境界は C t_k^(-deltaEb) (Wang と Tsiatis の族: `deltaEb` が 0 なら Pocock、0.5 なら O'Brien と Fleming) で、C は帰無仮説のもとで境界を越える確率が `sigLevel` になるように決めます (`\"two.sided\"` では両側)。`deltaFb` では、拘束力のない無益性の境界 θ sqrt(t_k) − C_f t_k^(-deltaFb) (Pampallona と Tsiatis) を加えます。最後の解析で有効性の境界と一致します (両側でも Z 自体について: 正の限界を下回った統計量は、0 よりどれだけ下でも中止します。clinfun と同じ。1.35.1 より前は |Z| について)。これは有効性の境界を変えません。ドリフト θ (対立仮説のもとでの最後の統計量の平均) は、境界の間で続けながら上側の境界を越える確率が `power` になるように決め、両群の合計の標本サイズは θ² sd² (1 + 1/r)(1 + r)/delta² です。境界を越える確率は再帰的な数値積分で求め (約 1e-10 まで)、根は 1e-13 まで求めます。clinfun の根の許容誤差は約 1e-4 で (その値はこれらと最大 4e-4 違います)、3 回以上の解析ではランダム化された pmvnorm (許容誤差 1e-5) のため、実行ごとに 4 桁目で変わります (水準 0.01 で 3 回または 4 回の解析では相対差が最大 5e-3)。両側では、0 以下の無益性の境界は中止しないので、clinfun と同じく -Infinity と示します。"
+  },
+  "gsdesignSurvival#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignSurvival#@param hazRatio": {
+    "hash": "0d2e473ea5e8",
+    "en": "The hazard ratio under the alternative, positive and not 1.",
+    "ja": "対立仮説のもとでのハザード比で、正で 1 でない値です。"
+  },
+  "gsdesignSurvival#@param ifrac": {
+    "hash": "12c172e63862",
+    "en": "The information fractions (fractions of the events) of the looks, increasing in (0, 1], the last 1.",
+    "ja": "各解析の情報分率 (イベントの割合) で、(0, 1] で増加し、最後は 1 です。"
+  },
+  "gsdesignSurvival#@param options": {
+    "hash": "796aea64fb66",
+    "en": "See {@link GsdesignOptions}.",
+    "ja": "{@link GsdesignOptions} を参照してください。"
+  },
+  "gsdesignSurvival#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignSurvival#@throws": {
+    "hash": "ed750b470d55",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1, a\n  hazard ratio that is not positive or is 1, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、\n  正でないか 1 のハザード比、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignSurvival#summary": {
+    "hash": "be033f3df0d0",
+    "en": "Group sequential design for comparing two survival curves by the log-rank test, as {@link gsdesignNormal} with\nSchoenfeld's number of events (1 + r)² θ²/(r log(HR)²). Equivalent to `clinfun::gsdesign.survival()` in R.",
+    "ja": "ログランク検定で 2 つの生存曲線を比べる群逐次デザインで、Schoenfeld のイベント数\n(1 + r)² θ²/(r log(HR)²) を使う {@link gsdesignNormal} です。R の `clinfun::gsdesign.survival()` と同等です。"
+  },
+  "hedgesG#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "hedgesG#@param options": {
+    "hash": "d0e6b467c9cf",
+    "en": "See {@link CohensDOptions} (without `adjust`).",
+    "ja": "{@link CohensDOptions} を参照してください (`adjust` を除く)。"
+  },
+  "hedgesG#@param x": {
+    "hash": "0e99bf7f91db",
+    "en": "Numeric sample; `NaN` values are omitted.",
+    "ja": "数値の標本です。`NaN` の値は除外されます。"
+  },
+  "hedgesG#@param y": {
+    "hash": "7015fa1f78f8",
+    "en": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+    "ja": "省略可能な 2 つ目の標本です。省略した場合は、`x` を `mu` と比較します。`paired` が true の場合は、完全な対を使います。"
+  },
+  "hedgesG#summary": {
+    "hash": "2e24022ea1c1",
+    "en": "Hedges' g: Cohen's d and its interval multiplied by the small-sample correction J(df). Equivalent to\n`effectsize::hedges_g()` in R.",
+    "ja": "Hedges の g: Cohen の d とその信頼区間に小標本補正 J(df) を掛けたものです。\nR の `effectsize::hedges_g()` と同等です。"
+  },
+  "mcnemarSampleSize#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mcnemarSampleSize#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "mcnemarSampleSize#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "mcnemarSampleSize#@param paid": {
+    "hash": "2d3fa3d1a390",
+    "en": "the sum of the discordant proportions p01 + p10",
+    "ja": "不一致の割合の和 p01 + p10"
+  },
+  "mcnemarSampleSize#@param psai": {
+    "hash": "8633fc4b074d",
+    "en": "the ratio of the discordant proportions p01/p10",
+    "ja": "不一致の割合の比 p01/p10"
+  },
+  "mcnemarSampleSize#@returns": {
+    "hash": "168d63474ac2",
+    "en": "the number of pairs (unrounded); Infinity when psai = 1",
+    "ja": "組の数 (丸めない値)。psai = 1 のときは Infinity"
+  },
+  "mcnemarSampleSize#summary": {
+    "hash": "1ced295845db",
+    "en": "Sample size (number of pairs) of McNemar's test by Connor's (1987) approximation (Chow, Shao and Wang 2003, sec.\n6.4): n = [z_{1−α/2} (ψ + 1) + z_{1−β} √((ψ + 1)² − (ψ − 1)² π)]² / ((ψ − 1)² π), unrounded, with ψ = p01/p10 (`psai`)\nand π = p01 + p10 (`paid`) the discordant proportions.\n\nEquivalent to `TrialSize::McNemar.Test()` in R.\n\nThe name says what it computes: `mcnemarTest` is the test itself (R's `mcnemar.test`), and `mcNemarTest` would\ndiffer from it by case only.",
+    "ja": "Connor (1987) の近似による McNemar 検定の標本サイズ (組の数) です (Chow, Shao and Wang 2003、6.4 節): n = [z_{1−α/2} (ψ + 1) + z_{1−β} √((ψ + 1)² − (ψ − 1)² π)]² / ((ψ − 1)² π)。丸めない値で、ψ = p01/p10 (`psai`) と π = p01 + p10 (`paid`) は不一致の割合です。\n\nR の `TrialSize::McNemar.Test()` と同等です。\n\n名前は何を計算するかを表します: `mcnemarTest` は検定そのもの (R の `mcnemar.test`) で、`mcNemarTest` ではそれと大文字小文字しか違わないためです。"
+  },
+  "numDEpi(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "numDEpi(0)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "numDEpi(0)#@param p": {
+    "hash": "27dadd604774",
+    "en": "Prevalence of the binary covariate.",
+    "ja": "2 値共変量の有病率です。"
+  },
+  "numDEpi(0)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "numDEpi(0)#@param rho2": {
+    "hash": "407375f49e51",
+    "en": "Squared correlation with another covariate.",
+    "ja": "別の共変量との相関係数の二乗です。"
+  },
+  "numDEpi(0)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "numDEpi(0)#@returns": {
+    "hash": "3503510ee091",
+    "en": "The integer number of events required.",
+    "ja": "必要な事象数 (整数) を返します。"
+  },
+  "numDEpi(0)#summary": {
+    "hash": "2758d8b64f71",
+    "en": "Schoenfeld/Latouche required event count. Equivalent to `powerSurvEpi::numDEpi.default()` and `powerSurvEpi::numDEpi()` in R.",
+    "ja": "Schoenfeld/Latouche の必要イベント数です。R の `powerSurvEpi::numDEpi.default()` と `powerSurvEpi::numDEpi()` と同等です。"
+  },
+  "numDEpi(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "numDEpi(1)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "numDEpi(1)#@param pilot": {
+    "hash": "a7b7e28363ce",
+    "en": "The pilot data: `x1` (0 or 1) and `x2`.",
+    "ja": "パイロットデータ: `x1` (0 または 1) と `x2`。"
+  },
+  "numDEpi(1)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "numDEpi(1)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "numDEpi(1)#@returns": {
+    "hash": "39042567fae0",
+    "en": "The integer number of events and the estimates.",
+    "ja": "必要なイベント数 (整数) と推定値。"
+  },
+  "numDEpi(1)#summary": {
+    "hash": "7f0995cccec3",
+    "en": "Schoenfeld/Latouche required event count with p and rho² estimated from a pilot data set (as {@link powerEpi}\nwith a pilot data set; `failureFlag` is not used, as R, whose numDEpi has no such argument).\n\nThe pilot-data form of powerSurvEpi's numDEpi (R's counterparts are named on the other form).",
+    "ja": "p と rho² をパイロットデータから推定した Schoenfeld/Latouche の必要イベント数です (パイロットデータを与えた\n{@link powerEpi} と同じ。R の numDEpi にその引数がないのと同じく、`failureFlag` は使いません)。\n\npowerSurvEpi の numDEpi のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+  },
+  "omegaSquared#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "omegaSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "omegaSquared#@param options": {
+    "hash": "9770eaf61386",
+    "en": "See {@link AnovaEffectSizeOptions}.",
+    "ja": "{@link AnovaEffectSizeOptions} を参照してください。"
+  },
+  "omegaSquared#summary": {
+    "hash": "5dfb30e822cf",
+    "en": "Omega squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see\n{@link etaSquared}). Equivalent to `effectsize::omega_squared()` in R.",
+    "ja": "分散分析表の各項のオメガ二乗です。反復測定計画についても求めます (\n{@link etaSquared} を参照)。R の `effectsize::omega_squared()` と同等です。"
+  },
+  "ph2simon#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ph2simon#@param ep1": {
+    "hash": "b62533084abe",
+    "en": "Maximum type-I error at pu.",
+    "ja": "pu における第 I 種の過誤率の上限です。"
+  },
+  "ph2simon#@param ep2": {
+    "hash": "ff24f0bf3098",
+    "en": "Maximum type-II error at pa.",
+    "ja": "pa における第 II 種の過誤率の上限です。"
+  },
+  "ph2simon#@param options": {
+    "hash": "7f9f62361648",
+    "en": "Maximum total sample size, at most 1000.",
+    "ja": "総標本サイズの上限を指定します。最大 1000 です。"
+  },
+  "ph2simon#@param pa": {
+    "hash": "93a0630d515b",
+    "en": "Desirable response rate.",
+    "ja": "望ましい奏効率です。"
+  },
+  "ph2simon#@param pu": {
+    "hash": "abe3f2474213",
+    "en": "Unacceptable response rate.",
+    "ja": "許容できない奏効率です。"
+  },
+  "ph2simon#@returns": {
+    "hash": "6cc5575047f0",
+    "en": "Candidate rows and structured minimax, optimal and admissible designs.",
+    "ja": "候補行と、選択されたミニマックス、最適、許容可能なデザインを構造化データで返します。"
+  },
+  "ph2simon#summary": {
+    "hash": "242331dc4934",
+    "en": "Enumerates Simon's two-stage Phase II designs. Equivalent to `clinfun::ph2simon()` in R.",
+    "ja": "Simon の第 II 相 2 段階デザインを列挙します。R の `clinfun::ph2simon()` と同等です。"
+  },
+  "ph2single#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ph2single#@param ep1": {
+    "hash": "3ed61984038f",
+    "en": "The largest type I error, in (0, 1).",
+    "ja": "第 1 種の過誤の最大値で、(0, 1) の値です。"
+  },
+  "ph2single#@param ep2": {
+    "hash": "f53212d14689",
+    "en": "The largest type II error, in (0, 1).",
+    "ja": "第 2 種の過誤の最大値で、(0, 1) の値です。"
+  },
+  "ph2single#@param options": {
+    "hash": "62c225349e59",
+    "en": "See {@link Ph2singleOptions}.",
+    "ja": "{@link Ph2singleOptions} を参照してください。"
+  },
+  "ph2single#@param pa": {
+    "hash": "dbcd2b637194",
+    "en": "The desirable response rate, in (pu, 1].",
+    "ja": "望ましい奏効率で、(pu, 1] の値です。"
+  },
+  "ph2single#@param pu": {
+    "hash": "c8598a7828e8",
+    "en": "The unacceptable response rate, in [0, 1).",
+    "ja": "許容できない奏効率で、[0, 1) の値です。"
+  },
+  "ph2single#@throws": {
+    "hash": "23ebe4b7899e",
+    "en": "RangeError for rates or errors out of range, `pu ≥ pa`, an `nsoln` or `nmax` that is not a positive\ninteger; Error when no design has n ≤ nmax.",
+    "ja": "奏効率や過誤が範囲外のとき、`pu ≥ pa` のとき、`nsoln` や `nmax` が正の\n整数でないときは RangeError。n ≤ nmax のデザインがないときは Error。"
+  },
+  "ph2single#summary": {
+    "hash": "d42ea5147d71",
+    "en": "Exact single-stage phase II designs: the first `nsoln` pairs (n, r), by n and then r, whose exact binomial errors\nare within the limits, P(X > r | n, pu) ≤ ep1 and P(X ≤ r | n, pa) ≤ ep2 (the treatment is desirable if more than\nr of n respond). Equivalent to `clinfun::ph2single()` in R.\n\nThe type I error is the binomial upper tail itself (clinfun's 1 − pbinom loses digits below about 1e-4). clinfun\ndoes not return for inputs without designs (`pu ≥ pa`, `ep1` 0); here they are errors, and the search stops at\n`nmax`.",
+    "ja": "正確な 1 段階の第 II 相試験のデザインです。正確な二項分布の過誤が限度内に収まる (n, r) の組、\nP(X > r | n, pu) ≤ ep1 と P(X ≤ r | n, pa) ≤ ep2 を、n、次に r の順に最初の `nsoln` 個返します (n 人のうち r 人を超えて奏効すれば\n治療は望ましいとします)。R の `clinfun::ph2single()` と同等です。\n\n第 1 種の過誤は二項分布の上側確率そのものです (clinfun の 1 − pbinom は約 1e-4 より下で桁が落ちます)。clinfun\nはデザインのない入力 (`pu ≥ pa`、`ep1` が 0) では返りません。ここではエラーで、探索は\n`nmax` で止まります。"
+  },
+  "powerAnovaTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerAnovaTest#@param options": {
+    "hash": "0ecc16c18972",
+    "en": "See {@link PowerAnovaTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerAnovaTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "powerAnovaTest#summary": {
+    "hash": "89745225507f",
+    "en": "Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power.\nEquivalent to R's `power.anova.test()`.",
+    "ja": "釣り合いのとれた一元配置の分散分析の F 検定の検出力、または与えた検出力に対する他の量を求めます。\nR の `power.anova.test()` と同等です。"
+  },
+  "powerCT(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerCT(0)#@param RR": {
+    "hash": "42093f45e415",
+    "en": "Experimental/control hazard ratio.",
+    "ja": "実験群/対照群のハザード比です。"
+  },
+  "powerCT(0)#@param nC": {
+    "hash": "dd5e54b5d13f",
+    "en": "Control-group sample size.",
+    "ja": "対照群の標本サイズです。"
+  },
+  "powerCT(0)#@param nE": {
+    "hash": "b117f74f4a9a",
+    "en": "Experimental-group sample size.",
+    "ja": "実験群の標本サイズです。"
+  },
+  "powerCT(0)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "powerCT(0)#@param pC": {
+    "hash": "014055d4a5cd",
+    "en": "Control-group event probability.",
+    "ja": "対照群の事象確率です。"
+  },
+  "powerCT(0)#@param pE": {
+    "hash": "44a63f53d52d",
+    "en": "Experimental-group event probability.",
+    "ja": "実験群の事象確率です。"
+  },
+  "powerCT(0)#@returns": {
+    "hash": "cd222dab3750",
+    "en": "The normal-approximation power.",
+    "ja": "正規近似による検出力を返します。"
+  },
+  "powerCT(0)#summary": {
+    "hash": "94e0af716394",
+    "en": "Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` and `powerSurvEpi::powerCT()` in R.",
+    "ja": "Freedman の臨床試験の検出力です。R の `powerSurvEpi::powerCT.default()` と `powerSurvEpi::powerCT()` と同等です。"
+  },
+  "powerCT(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerCT(1)#@param RR": {
+    "hash": "42093f45e415",
+    "en": "Experimental/control hazard ratio.",
+    "ja": "実験群/対照群のハザード比です。"
+  },
+  "powerCT(1)#@param nC": {
+    "hash": "dd5e54b5d13f",
+    "en": "Control-group sample size.",
+    "ja": "対照群の標本サイズです。"
+  },
+  "powerCT(1)#@param nE": {
+    "hash": "b117f74f4a9a",
+    "en": "Experimental-group sample size.",
+    "ja": "実験群の標本サイズです。"
+  },
+  "powerCT(1)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "powerCT(1)#@param pilot": {
+    "hash": "4bb08e0d1b9c",
+    "en": "The pilot data: `time`, `status` and `group` (`\"C\"` or `\"E\"`).",
+    "ja": "パイロットデータ: `time`、`status`、`group` (`\"C\"` または `\"E\"`)。"
+  },
+  "powerCT(1)#@returns": {
+    "hash": "0f33eb2a33df",
+    "en": "The power, pC, pE and the tables.",
+    "ja": "検出力、pC、pE と表。"
+  },
+  "powerCT(1)#summary": {
+    "hash": "f0d18b581de7",
+    "en": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times).\n\nDifferences from R: R's lambda at the first time counts the censorings at that time as failures ((d_1 + c_1) / n_1;\nat the later times d_i / n_i; experiments/feat135-diag3-pilotct1.R), so its pC and pE differ when a control is\ncensored at the first time; rStats.js uses d_1 / n_1, Rosner's definition.\n\nThe pilot-data form of powerSurvEpi's powerCT (R's counterparts are named on the other form).",
+    "ja": "pE と pC をパイロットデータから推定した Freedman の臨床試験の検出力です (Rosner 2006、14.12 節)。\n対照群の異なる時間での生命表で、lambda_i = d_i / n_i、delta_i = c_i / (n_i − d_i)、pC = Σ lambda_i\nA_i C_i、pE = Σ RR lambda_i B_i C_i です (A、B、C はそれより前の時間の (1 − lambda)、(1 − RR lambda)、(1 − delta) の\n積)。\n\nR との違い: R の最初の時間の lambda は、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。\nそれ以降の時間は d_i / n_i。experiments/feat135-diag3-pilotct1.R)。そのため、対照が最初の時間に打ち切られると\npC と pE が違います。rStats.js は Rosner の定義の d_1 / n_1 を使います。\n\npowerSurvEpi の powerCT のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+  },
+  "powerEpi(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerEpi(0)#@param n": {
+    "hash": "78f4fe8c1871",
+    "en": "Total sample size.",
+    "ja": "総標本サイズです。"
+  },
+  "powerEpi(0)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "powerEpi(0)#@param p": {
+    "hash": "27dadd604774",
+    "en": "Prevalence of the binary covariate.",
+    "ja": "2 値共変量の有病率です。"
+  },
+  "powerEpi(0)#@param psi": {
+    "hash": "29d8e67b2221",
+    "en": "Event proportion.",
+    "ja": "事象割合です。"
+  },
+  "powerEpi(0)#@param rho2": {
+    "hash": "407375f49e51",
+    "en": "Squared correlation with another covariate.",
+    "ja": "別の共変量との相関係数の二乗です。"
+  },
+  "powerEpi(0)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "powerEpi(0)#@returns": {
+    "hash": "cd222dab3750",
+    "en": "The normal-approximation power.",
+    "ja": "正規近似による検出力を返します。"
+  },
+  "powerEpi(0)#summary": {
+    "hash": "5be2ab51a7a8",
+    "en": "Schoenfeld/Latouche Cox-model power. Equivalent to `powerSurvEpi::powerEpi.default()` and `powerSurvEpi::powerEpi()` in R.",
+    "ja": "Schoenfeld/Latouche の Cox モデルの検出力です。R の `powerSurvEpi::powerEpi.default()` と `powerSurvEpi::powerEpi()` と同等です。"
+  },
+  "powerEpi(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerEpi(1)#@param n": {
+    "hash": "78f4fe8c1871",
+    "en": "Total sample size.",
+    "ja": "総標本サイズです。"
+  },
+  "powerEpi(1)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "powerEpi(1)#@param pilot": {
+    "hash": "0e79ad5026e1",
+    "en": "The pilot data: `x1` (0 or 1), `x2` and `failureFlag` (0 or 1).",
+    "ja": "パイロットデータ: `x1` (0 または 1)、`x2`、`failureFlag` (0 または 1)。"
+  },
+  "powerEpi(1)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "powerEpi(1)#@returns": {
+    "hash": "9344a34e6a72",
+    "en": "The power and the estimates.",
+    "ja": "検出力と推定値。"
+  },
+  "powerEpi(1)#summary": {
+    "hash": "0bab86b52c16",
+    "en": "Schoenfeld/Latouche Cox-model power with p, rho² and psi estimated from a pilot data set: the proportion with\nx1 = 1, the squared Pearson correlation of x1 and x2, and the proportion of failures.\n\nThe pilot-data form of powerSurvEpi's powerEpi (R's counterparts are named on the other form).",
+    "ja": "p、rho²、psi をパイロットデータから推定した Schoenfeld/Latouche の Cox モデルの検出力です。x1 = 1 の\n割合、x1 と x2 の Pearson の相関の 2 乗、失敗の割合です。\n\npowerSurvEpi の powerEpi のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+  },
+  "powerEpiInt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerEpiInt#@param covariates": {
+    "hash": "ebed46c3f638",
+    "en": "`{ p, G, rho2 }`, `{ p00, p01, p10, p11 }` or `{ mya, myb, myc, myd }`",
+    "ja": "`{ p, G, rho2 }`、`{ p00, p01, p10, p11 }`、または `{ mya, myb, myc, myd }`"
+  },
+  "powerEpiInt#@param n": {
+    "hash": "aded082a1260",
+    "en": "total number of subjects",
+    "ja": "対象者の総数"
+  },
+  "powerEpiInt#@param options": {
+    "hash": "b47e8a2f0bc8",
+    "en": "`alpha`",
+    "ja": "`alpha`"
+  },
+  "powerEpiInt#@param psi": {
+    "hash": "83950e6a89ad",
+    "en": "the proportion of subjects who die of the disease of interest",
+    "ja": "関心のある病気で死亡する対象者の割合"
+  },
+  "powerEpiInt#@param theta": {
+    "hash": "a20a70c9f51c",
+    "en": "the hazard ratio of the interaction",
+    "ja": "交互作用のハザード比"
+  },
+  "powerEpiInt#summary": {
+    "hash": "38b2ff707b68",
+    "en": "Power of the test of the interaction of two binary covariates in a Cox model (Schmoor, Sauerbrei and Schumacher\n2000): Φ(−z_{1−α/2} + √(n [log θ]² ψ / F)), F = G / (p (1 − p) (1 − ρ²)) or Σ 1 / p_ij, with G = [(1 − q)(1 − p0) p0\n+ q (1 − p1) p1]² / ((1 − q) q (1 − p0) p0 (1 − p1) p1) and ρ = (p1 − p0) √(q (1 − q) / (p (1 − p))) from cell counts.\n\nEquivalent to `powerSurvEpi::powerEpiInt.default0()`, `powerSurvEpi::powerEpiInt.default1()` and\n`powerSurvEpi::powerEpiInt2()` in R.",
+    "ja": "Cox モデルの 2 つの二値共変量の交互作用の検定の検出力です (Schmoor、Sauerbrei、Schumacher\n2000)。Φ(−z_{1−α/2} + √(n [log θ]² ψ / F))、F = G / (p (1 − p) (1 − ρ²)) または Σ 1 / p_ij で、セルの度数からは G = [(1 − q)(1 − p0) p0\n+ q (1 − p1) p1]² / ((1 − q) q (1 − p0) p0 (1 − p1) p1)、ρ = (p1 − p0) √(q (1 − q) / (p (1 − p))) です。\n\nR の `powerSurvEpi::powerEpiInt.default0()`、`powerSurvEpi::powerEpiInt.default1()`、\n`powerSurvEpi::powerEpiInt2()` と同等です。"
+  },
+  "powerPaired2x2#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerPaired2x2#@param npairs": {
+    "hash": "e92d6e2e0f5a",
+    "en": "Number of pairs.",
+    "ja": "組の数です。"
+  },
+  "powerPaired2x2#@param options": {
+    "hash": "77442dc4a198",
+    "en": "Test options. `errbound=0` evaluates the full sum; a positive value may omit extreme discordant-pair-count tails with total omitted probability no greater than `errbound`.",
+    "ja": "検定のオプションです。`errbound=0` ではすべての和を計算します。正の値では、不一致の組の数の極端な裾を省略する場合があり、省略する確率の合計は `errbound` 以下です。"
+  },
+  "powerPaired2x2#@param pb": {
+    "hash": "161b8748e5be",
+    "en": "Probability of a discordant pair with control 0 and treatment 1.",
+    "ja": "対照群が 0、処置群が 1 である不一致の組の確率です。"
+  },
+  "powerPaired2x2#@param pc": {
+    "hash": "90cee4b86266",
+    "en": "Probability of a discordant pair with control 1 and treatment 0.",
+    "ja": "対照群が 1、処置群が 0 である不一致の組の確率です。"
+  },
+  "powerPaired2x2#@returns": {
+    "hash": "3a34cff2e328",
+    "en": "The power and test settings.",
+    "ja": "検出力と検定の設定を返します。"
+  },
+  "powerPaired2x2#summary": {
+    "hash": "1515cef0649b",
+    "en": "Exact power of McNemar's test for paired binary outcomes. Equivalent to `exact2x2::powerPaired2x2()` in R.",
+    "ja": "対応のある 2 値アウトカムに対する McNemar 検定の正確な検出力を計算します。R の `exact2x2::powerPaired2x2()` と同等です。"
+  },
+  "powerPropTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerPropTest#@param options": {
+    "hash": "3794baff9f3b",
+    "en": "See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerPropTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "powerPropTest#summary": {
+    "hash": "9286026b71a2",
+    "en": "Power of the test of two proportions, or the sample size, a probability or the significance level for a given\npower. Equivalent to R's `power.prop.test()`.",
+    "ja": "2 つの比率の検定の検出力、または与えた検出力に対する標本サイズ、確率、有意水準を求めます。\nR の `power.prop.test()` と同等です。"
+  },
+  "powerStratify#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerStratify#@param HR": {
+    "hash": "ae7b4c3adc37",
+    "en": "the hazard ratio of group 1 to group 0",
+    "ja": "群 1 の群 0 に対するハザード比"
+  },
+  "powerStratify#@param PVec": {
+    "hash": "a767d93e328a",
+    "en": "the proportion of each stratum in treatment group 1",
+    "ja": "各層で処置群 1 に属する割合"
+  },
+  "powerStratify#@param gVec": {
+    "hash": "b09a1f5140b0",
+    "en": "the proportion of the sample size in each stratum",
+    "ja": "各層の標本サイズの割合"
+  },
+  "powerStratify#@param lambda0Vec": {
+    "hash": "438d01f3a032",
+    "en": "the hazard of group 0 in each stratum",
+    "ja": "各層の群 0 のハザード"
+  },
+  "powerStratify#@param n": {
+    "hash": "7b26d1010599",
+    "en": "the total sample size",
+    "ja": "全体の標本サイズ"
+  },
+  "powerStratify#@param options": {
+    "hash": "b47e8a2f0bc8",
+    "en": "`alpha`",
+    "ja": "`alpha`"
+  },
+  "powerStratify#@param timeUnit": {
+    "hash": "c50ff17772f0",
+    "en": "the total study length T",
+    "ja": "試験の全期間 T"
+  },
+  "powerStratify#summary": {
+    "hash": "164578613379",
+    "en": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for\nwhich Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN\nwith a warning (a negative sample size before 1.35.1).\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
+    "ja": "二値の予測変数と指数生存での層別ログランク検定の検出力です (Palta と Amini 1985、式 1。powerSurvEpi のヘルプと同じ)。n = (z_{1−α} + z_{power})² / μ²、μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s)、V_s = P_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s]、λ1s = HR λ0s で、検出力はこの式を解いた Φ(√(n μ²) − z_{1−α}) です。\n\nR との違い: R は (ssize(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズのため、台地上のどの検出力も最小になります。R は台地の 1 点を返し (n = 146 で式が 0.901213 を与えるところで 0.900399)、開始点が台地から遠いと探索範囲の端 0.001 か 0.999 で止まります (oracle/powersurvepi2.R の n = 50 と n = 5000。そのときの目的関数は 0 でなく 23 と 4710)。rStats.js は式を厳密に解きます。Σ g P (1 − P) V が正でない `timeUnit` (1 未満では登録期間 T − 1 が負) はエラーですが、R は警告つきで NaN を返します (1.35.1 より前は負の標本サイズ)。\n\nR の `powerSurvEpi::power.stratify()` と同等です。"
+  },
+  "powerTTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerTTest#@param options": {
+    "hash": "bf98ed9a45a7",
+    "en": "See {@link PowerTTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerTTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "powerTTest#summary": {
+    "hash": "f3f21e93f64b",
+    "en": "Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level\nfor a given power. Equivalent to R's `power.t.test()`.",
+    "ja": "1 標本または 2 標本の t 検定の検出力、または与えた検出力に対する標本サイズ、平均の差、標準偏差、有意水準を求めます。\nR の `power.t.test()` と同等です。"
+  },
+  "pwr2p2nTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwr2p2nTest#@param options": {
+    "hash": "c3fee0da008e",
+    "en": "See {@link Pwr2p2nTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2p2nTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwr2p2nTest#summary": {
+    "hash": "df4fbe134206",
+    "en": "Power of the test of two proportions with unequal sample sizes (arcsine transformation), or the effect size, a\nsample size or the significance level for a given power. Equivalent to `pwr::pwr.2p2n.test()` in R.",
+    "ja": "標本サイズが異なる 2 つの比率の検定の検出力 (逆正弦変換)、または与えた検出力に対する効果量、標本サイズ、有意水準を求めます。\nR の `pwr::pwr.2p2n.test()` と同等です。"
+  },
+  "pwr2pTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwr2pTest#@param options": {
+    "hash": "384dbe0a1fcb",
+    "en": "See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2pTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwr2pTest#summary": {
+    "hash": "7b05faf9b575",
+    "en": "Power of the test of two proportions with equal sample sizes (arcsine transformation), or the effect size, sample\nsize or significance level for a given power. Equivalent to `pwr::pwr.2p.test()` in R.",
+    "ja": "標本サイズが等しい 2 つの比率の検定の検出力 (逆正弦変換)、または与えた検出力に対する効果量、標本サイズ、有意水準を求めます。\nR の `pwr::pwr.2p.test()` と同等です。"
+  },
+  "pwrAnovaTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrAnovaTest#@param options": {
+    "hash": "97b33e205217",
+    "en": "See {@link PwrAnovaTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrAnovaTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrAnovaTest#summary": {
+    "hash": "41b094e5671f",
+    "en": "Power of the F test of a balanced one-way analysis of variance, or the number of groups, sample size, effect size\nor significance level for a given power. Equivalent to `pwr::pwr.anova.test()` in R.",
+    "ja": "釣り合いのとれた一元配置の分散分析の F 検定の検出力、または与えた検出力に対する群の数、標本サイズ、効果量、有意水準を求めます。\nR の `pwr::pwr.anova.test()` と同等です。"
+  },
+  "pwrChisqTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrChisqTest#@param options": {
+    "hash": "8c246564e0ba",
+    "en": "See {@link PwrChisqTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrChisqTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrChisqTest#summary": {
+    "hash": "8151f794884b",
+    "en": "Power of a chi-squared test, or the effect size, number of observations or significance level for a given power.\nEquivalent to `pwr::pwr.chisq.test()` in R.",
+    "ja": "カイ二乗検定の検出力、または与えた検出力に対する効果量、観測数、有意水準を求めます。\nR の `pwr::pwr.chisq.test()` と同等です。"
+  },
+  "pwrF2Test#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrF2Test#@param options": {
+    "hash": "4bed47a4e9bb",
+    "en": "See {@link PwrF2TestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrF2TestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrF2Test#summary": {
+    "hash": "0a1cde1d8f5b",
+    "en": "Power of the F test of a general linear model, or the degrees of freedom, effect size or significance level for a\ngiven power. Equivalent to `pwr::pwr.f2.test()` in R.",
+    "ja": "一般線形モデルの F 検定の検出力、または与えた検出力に対する自由度、効果量、有意水準を求めます。\nR の `pwr::pwr.f2.test()` と同等です。"
+  },
+  "pwrNormTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrNormTest#@param options": {
+    "hash": "2f03b428933a",
+    "en": "See {@link PwrNormTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrNormTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrNormTest#summary": {
+    "hash": "adc7b38b79e5",
+    "en": "Power of the test of a mean of a normal distribution with known variance, or the effect size, sample size or\nsignificance level for a given power. Equivalent to `pwr::pwr.norm.test()` in R.",
+    "ja": "既知の分散を持つ正規分布の平均に関する検定の検出力、または与えた検出力に対する効果量、標本サイズ、有意水準を求めます。\nR の `pwr::pwr.norm.test()` と同等です。"
+  },
+  "pwrPTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrPTest#@param options": {
+    "hash": "384dbe0a1fcb",
+    "en": "See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2pTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrPTest#summary": {
+    "hash": "c383ca25a309",
+    "en": "Power of the test of one proportion (arcsine transformation), or the effect size, sample size or significance\nlevel for a given power. Equivalent to `pwr::pwr.p.test()` in R.",
+    "ja": "1 つの比率の検定 (逆正弦変換) の検出力、または与えた検出力に対する効果量、標本サイズ、有意水準を求めます。\nR の `pwr::pwr.p.test()` と同等です。"
+  },
+  "pwrRTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrRTest#@param options": {
+    "hash": "45251a54b9b4",
+    "en": "See {@link PwrRTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrRTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrRTest#summary": {
+    "hash": "9e20aaf7be6c",
+    "en": "Power of the test of a correlation (Fisher's z transformation), or the sample size, correlation or significance\nlevel for a given power. Equivalent to `pwr::pwr.r.test()` in R. As in pwr, the power computed for `\"less\"` reports\n`r` negated.",
+    "ja": "相関の検定 (Fisher の z 変換) の検出力、または与えた検出力に対する標本サイズ、相関係数、\n有意水準を求めます。R の `pwr::pwr.r.test()` と同等です。pwr と同じく、`\"less\"` で計算した場合は、\n`r` の符号を反転して報告します。"
+  },
+  "pwrT2nTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrT2nTest#@param options": {
+    "hash": "219b58942187",
+    "en": "See {@link PwrT2nTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrT2nTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrT2nTest#summary": {
+    "hash": "55d15f9ea854",
+    "en": "Power of a two-sample t test with unequal sample sizes, or a sample size, the effect size or the significance\nlevel for a given power. Equivalent to `pwr::pwr.t2n.test()` in R.",
+    "ja": "標本サイズが異なる 2 標本の t 検定の検出力、または与えた検出力に対する標本サイズ、効果量、有意水準を求めます。\nR の `pwr::pwr.t2n.test()` と同等です。"
+  },
+  "pwrTTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pwrTTest#@param options": {
+    "hash": "b7b668f9e08d",
+    "en": "See {@link PwrTTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrTTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
+  "pwrTTest#summary": {
+    "hash": "da4f243182e5",
+    "en": "Power of a t test of means, or the sample size, effect size or significance level for a given power.\nEquivalent to `pwr::pwr.t.test()` in R.",
+    "ja": "平均に関する t 検定の検出力、または与えた検出力に対する標本サイズ、効果量、有意水準を求めます。\nR の `pwr::pwr.t.test()` と同等です。"
+  },
+  "selectionDesign#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "selectionDesign#@param options": {
+    "hash": "1e2ffe09bf48",
+    "en": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics.",
+    "ja": "{@link SelectionDesignOptions} を参照してください。選択ルール、効果量、標本サイズ、目標とする動作特性を指定します。"
+  },
+  "selectionDesign#summary": {
+    "hash": "f37a49f55787",
+    "en": "The randomized phase II selection design (Simon, Wittes and Ellenberg 1985): k arms of n patients each, k − 1 with\nresponse rate p and the best with p + D; the arm with the most responses is selected, ties broken at random. Gives\nthe probability of selecting the best arm for a given n, or the smallest n ≥ 1 whose probability reaches the target\n(default 0.90).\n\nNot an R function. EZR's selection design counts the tie in which no arm has a response as a failure; here it is\nbroken at random like every other tie, as in the paper.\n\nThe probability is Σ_x P(X* = x) Σ_j C(k−1, j) P(X = x)^j P(X < x)^(k−1−j) / (j + 1), a sum over the best arm's\nnumber of responses (exact, not by simulation). It need not increase with n at every step, so n is the first\nthat reaches the target, found by trying n = 1, 2, ... up to `nMax`.",
+    "ja": "ランダム化第 II 相の選択デザインです (Simon, Wittes and Ellenberg 1985): 各 n 人の k 群のうち、k − 1 群の奏効率が p、最良の群が p + D で、奏効の最も多い群を選び、同点は無作為に選びます。与えた n で最良の群を選ぶ確率か、確率が目標 (既定 0.90) に届く最小の n ≥ 1 を求めます。\n\nR の関数ではありません。EZR の選択デザインは、どの群も奏効のない同点を失敗として数えます。ここでは論文のとおり、ほかの同点と同じく無作為に選びます。\n\n確率は Σ_x P(X* = x) Σ_j C(k−1, j) P(X = x)^j P(X < x)^(k−1−j) / (j + 1) で、最良の群の奏効の数についての和です (シミュレーションではなく正確な値)。n について常に増えるとは限らないので、n は n = 1, 2, ... と `nMax` まで試して最初に目標に届くものです。"
+  },
+  "ssizeCT(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeCT(0)#@param RR": {
+    "hash": "42093f45e415",
+    "en": "Experimental/control hazard ratio.",
+    "ja": "実験群/対照群のハザード比です。"
+  },
+  "ssizeCT(0)#@param k": {
+    "hash": "257ca3a46e20",
+    "en": "Experimental/control allocation ratio.",
+    "ja": "実験群/対照群の割付比です。"
+  },
+  "ssizeCT(0)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "ssizeCT(0)#@param pC": {
+    "hash": "014055d4a5cd",
+    "en": "Control-group event probability.",
+    "ja": "対照群の事象確率です。"
+  },
+  "ssizeCT(0)#@param pE": {
+    "hash": "44a63f53d52d",
+    "en": "Experimental-group event probability.",
+    "ja": "実験群の事象確率です。"
+  },
+  "ssizeCT(0)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "ssizeCT(0)#@returns": {
+    "hash": "7d26ba8d5597",
+    "en": "The integer sample sizes in the two groups.",
+    "ja": "2 群の整数の標本サイズを返します。"
+  },
+  "ssizeCT(0)#summary": {
+    "hash": "d54287cb1c2f",
+    "en": "Freedman clinical-trial sample size. Equivalent to `powerSurvEpi::ssizeCT.default()` and `powerSurvEpi::ssizeCT()` in R.",
+    "ja": "Freedman の臨床試験の標本サイズです。R の `powerSurvEpi::ssizeCT.default()` と `powerSurvEpi::ssizeCT()` と同等です。"
+  },
+  "ssizeCT(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeCT(1)#@param RR": {
+    "hash": "42093f45e415",
+    "en": "Experimental/control hazard ratio.",
+    "ja": "実験群/対照群のハザード比です。"
+  },
+  "ssizeCT(1)#@param k": {
+    "hash": "257ca3a46e20",
+    "en": "Experimental/control allocation ratio.",
+    "ja": "実験群/対照群の割付比です。"
+  },
+  "ssizeCT(1)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "ssizeCT(1)#@param pilot": {
+    "hash": "4bb08e0d1b9c",
+    "en": "The pilot data: `time`, `status` and `group` (`\"C\"` or `\"E\"`).",
+    "ja": "パイロットデータ: `time`、`status`、`group` (`\"C\"` または `\"E\"`)。"
+  },
+  "ssizeCT(1)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "ssizeCT(1)#@returns": {
+    "hash": "78f660fd253f",
+    "en": "The integer sample sizes, pC, pE and the tables.",
+    "ja": "整数の標本サイズ、pC、pE と表。"
+  },
+  "ssizeCT(1)#summary": {
+    "hash": "f387eaf2c35c",
+    "en": "Freedman clinical-trial sample size with pE and pC estimated from a pilot data set (as {@link powerCT} with a pilot\ndata set, including its difference from R at the first time).\n\nThe pilot-data form of powerSurvEpi's ssizeCT (R's counterparts are named on the other form).",
+    "ja": "pE と pC をパイロットデータから推定した Freedman の臨床試験の標本サイズです (パイロットデータを与えた\n{@link powerCT} と同じで、最初の時間での R との違いも同じです)。\n\npowerSurvEpi の ssizeCT のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+  },
+  "ssizeEpi(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeEpi(0)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "ssizeEpi(0)#@param p": {
+    "hash": "27dadd604774",
+    "en": "Prevalence of the binary covariate.",
+    "ja": "2 値共変量の有病率です。"
+  },
+  "ssizeEpi(0)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "ssizeEpi(0)#@param psi": {
+    "hash": "29d8e67b2221",
+    "en": "Event proportion.",
+    "ja": "事象割合です。"
+  },
+  "ssizeEpi(0)#@param rho2": {
+    "hash": "407375f49e51",
+    "en": "Squared correlation with another covariate.",
+    "ja": "別の共変量との相関係数の二乗です。"
+  },
+  "ssizeEpi(0)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "ssizeEpi(0)#@returns": {
+    "hash": "615cb9e9c98e",
+    "en": "The integer total sample size.",
+    "ja": "総標本サイズ (整数) を返します。"
+  },
+  "ssizeEpi(0)#summary": {
+    "hash": "d8e95895e00c",
+    "en": "Schoenfeld/Latouche total sample size. Equivalent to `powerSurvEpi::ssizeEpi.default()` and `powerSurvEpi::ssizeEpi()` in R.",
+    "ja": "Schoenfeld/Latouche の全体の標本サイズです。R の `powerSurvEpi::ssizeEpi.default()` と `powerSurvEpi::ssizeEpi()` と同等です。"
+  },
+  "ssizeEpi(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeEpi(1)#@param options": {
+    "hash": "185f7c201574",
+    "en": "Significance level.",
+    "ja": "有意水準のオプションです。"
+  },
+  "ssizeEpi(1)#@param pilot": {
+    "hash": "0e79ad5026e1",
+    "en": "The pilot data: `x1` (0 or 1), `x2` and `failureFlag` (0 or 1).",
+    "ja": "パイロットデータ: `x1` (0 または 1)、`x2`、`failureFlag` (0 または 1)。"
+  },
+  "ssizeEpi(1)#@param power": {
+    "hash": "d57491aecb7f",
+    "en": "Target power.",
+    "ja": "目標検出力です。"
+  },
+  "ssizeEpi(1)#@param theta": {
+    "hash": "09ee495d9d39",
+    "en": "Hazard ratio.",
+    "ja": "ハザード比です。"
+  },
+  "ssizeEpi(1)#@returns": {
+    "hash": "bd9f15bc5845",
+    "en": "The integer total sample size and the estimates.",
+    "ja": "全体の標本サイズ (整数) と推定値。"
+  },
+  "ssizeEpi(1)#summary": {
+    "hash": "66c2ed9e7b29",
+    "en": "Schoenfeld/Latouche total sample size with p, rho² and psi estimated from a pilot data set (as {@link powerEpi}\nwith a pilot data set).\n\nThe pilot-data form of powerSurvEpi's ssizeEpi (R's counterparts are named on the other form).",
+    "ja": "p、rho²、psi をパイロットデータから推定した Schoenfeld/Latouche の全体の標本サイズです (パイロットデータを\n与えた {@link powerEpi} と同じ)。\n\npowerSurvEpi の ssizeEpi のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+  },
+  "ssizeEpiInt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeEpiInt#@param covariates": {
+    "hash": "ebed46c3f638",
+    "en": "`{ p, G, rho2 }`, `{ p00, p01, p10, p11 }` or `{ mya, myb, myc, myd }`",
+    "ja": "`{ p, G, rho2 }`、`{ p00, p01, p10, p11 }`、または `{ mya, myb, myc, myd }`"
+  },
+  "ssizeEpiInt#@param options": {
+    "hash": "b47e8a2f0bc8",
+    "en": "`alpha`",
+    "ja": "`alpha`"
+  },
+  "ssizeEpiInt#@param power": {
+    "hash": "7af2f970ce12",
+    "en": "the power",
+    "ja": "検出力"
+  },
+  "ssizeEpiInt#@param psi": {
+    "hash": "83950e6a89ad",
+    "en": "the proportion of subjects who die of the disease of interest",
+    "ja": "関心のある病気で死亡する対象者の割合"
+  },
+  "ssizeEpiInt#@param theta": {
+    "hash": "a20a70c9f51c",
+    "en": "the hazard ratio of the interaction",
+    "ja": "交互作用のハザード比"
+  },
+  "ssizeEpiInt#summary": {
+    "hash": "c589b1510209",
+    "en": "Total number of subjects for the test of the interaction of two binary covariates in a Cox model (Schmoor,\nSauerbrei and Schumacher 2000): ⌈(z_{1−α/2} + z_{power})² F / ([log θ]² ψ)⌉, F as in {@link powerEpiInt}.\n\nEquivalent to `powerSurvEpi::ssizeEpiInt.default0()`, `powerSurvEpi::ssizeEpiInt.default1()` and\n`powerSurvEpi::ssizeEpiInt2()` in R.",
+    "ja": "Cox モデルの 2 つの二値共変量の交互作用の検定のための対象者の総数です (Schmoor、\nSauerbrei、Schumacher 2000)。⌈(z_{1−α/2} + z_{power})² F / ([log θ]² ψ)⌉ で、F は {@link powerEpiInt} と同じです。\n\nR の `powerSurvEpi::ssizeEpiInt.default0()`、`powerSurvEpi::ssizeEpiInt.default1()`、\n`powerSurvEpi::ssizeEpiInt2()` と同等です。"
+  },
+  "ssizePaired2x2#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizePaired2x2#@param options": {
+    "hash": "e82f79495079",
+    "en": "the options of {@link powerPaired2x2} and `nmax`",
+    "ja": "{@link powerPaired2x2} のオプションと `nmax`"
+  },
+  "ssizePaired2x2#@param pb": {
+    "hash": "649d74aff262",
+    "en": "the probability of a discordant pair with control 0 and treatment 1",
+    "ja": "対照が 0 で処置が 1 の不一致の対の確率"
+  },
+  "ssizePaired2x2#@param pc": {
+    "hash": "8ef2f4d48310",
+    "en": "the probability of a discordant pair with control 1 and treatment 0",
+    "ja": "対照が 1 で処置が 0 の不一致の対の確率"
+  },
+  "ssizePaired2x2#@param power": {
+    "hash": "8f7e4bd0df7e",
+    "en": "the target power",
+    "ja": "目標の検出力"
+  },
+  "ssizePaired2x2#summary": {
+    "hash": "f56b1132c137",
+    "en": "The smallest number of pairs for which the exact McNemar test reaches a given power: {@link powerPaired2x2} at n =\n1, 2, ... until the power is at least the target. The exact power is not monotone in n (it saw-tooths with the\ndiscreteness of the test), so a larger n can fall below the target again (with pb 0.3 and pc 0.6 the powers at n = 7\nand 8 are 0.0607 and 0.0523; at practical powers the mixture over the number of discordant pairs smooths it out).\nexact2x2 has no sample-size function; the powers are those of R's `powerPaired2x2` with the same options.\n\nNot an R function.",
+    "ja": "正確な McNemar 検定が与えた検出力に届く最小の対の数です。n = 1、2、... で {@link powerPaired2x2} を\n計算し、検出力が目標以上になった所で止めます。正確な検出力は n について単調でなく (検定の離散性でのこぎり状に\nなります)、より大きな n で目標を下回ることがあります (pb 0.3、pc 0.6 では n = 7\nと 8 の検出力が 0.0607 と 0.0523。実用的な検出力では、不一致の対の数についての混合でならされます)。\nexact2x2 に標本サイズの関数はありません。検出力は同じオプションでの R の `powerPaired2x2` のものです。\n\nR の関数ではありません。"
+  },
+  "ssizeStratify#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ssizeStratify#@param HR": {
+    "hash": "ae7b4c3adc37",
+    "en": "the hazard ratio of group 1 to group 0",
+    "ja": "群 1 の群 0 に対するハザード比"
+  },
+  "ssizeStratify#@param PVec": {
+    "hash": "a767d93e328a",
+    "en": "the proportion of each stratum in treatment group 1",
+    "ja": "各層で処置群 1 に属する割合"
+  },
+  "ssizeStratify#@param gVec": {
+    "hash": "b09a1f5140b0",
+    "en": "the proportion of the sample size in each stratum",
+    "ja": "各層の標本サイズの割合"
+  },
+  "ssizeStratify#@param lambda0Vec": {
+    "hash": "438d01f3a032",
+    "en": "the hazard of group 0 in each stratum",
+    "ja": "各層の群 0 のハザード"
+  },
+  "ssizeStratify#@param options": {
+    "hash": "b47e8a2f0bc8",
+    "en": "`alpha`",
+    "ja": "`alpha`"
+  },
+  "ssizeStratify#@param power": {
+    "hash": "7af2f970ce12",
+    "en": "the power",
+    "ja": "検出力"
+  },
+  "ssizeStratify#@param timeUnit": {
+    "hash": "c50ff17772f0",
+    "en": "the total study length T",
+    "ja": "試験の全期間 T"
+  },
+  "ssizeStratify#summary": {
+    "hash": "815126b4b6c4",
+    "en": "Sample size of the stratified log-rank test with a binary predictor and exponential survival: ⌈(z_{1−α} + z_{power})²\n/ μ²⌉ (Palta and Amini 1985; see {@link powerStratify}).\n\nEquivalent to `powerSurvEpi::ssize.stratify()` in R.",
+    "ja": "二値の予測変数と指数生存での層別ログランク検定の標本サイズです。⌈(z_{1−α} + z_{power})²\n/ μ²⌉ です (Palta と Amini 1985。{@link powerStratify} を参照)。\n\nR の `powerSurvEpi::ssize.stratify()` と同等です。"
+  },
+  "twoSampleMeanEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanEquality#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanEquality#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanEquality#@returns": {
+    "hash": "a5dc3d55ce06",
+    "en": "the sample size (unrounded); Infinity when margin = 0",
+    "ja": "標本サイズ (丸めない値)。margin = 0 のときは Infinity"
+  },
+  "twoSampleMeanEquality#summary": {
+    "hash": "c61a176fd41a",
+    "en": "Sample size of the test of equality of two means (Chow, Shao and Wang 2003, sec. 3.2):\nn = (z_{1−α/2} + z_{1−β})² σ² (1 + k) / margin², unrounded, with `margin` the true difference μ2 − μ1.\n\nEquivalent to `TrialSize::TwoSampleMean.Equality()` in R.\n\nThe value is the size of group 1 with k = n1/n2 (the factor 1 + k), as in TrialSize; group 2 has n / k.",
+    "ja": "2 つの平均の差の検定の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α/2} + z_{1−β})² σ² (1 + k) / margin²。丸めない値で、`margin` は真の差 μ2 − μ1 です。\n\nR の `TrialSize::TwoSampleMean.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 1 の人数です (因子 1 + k)。群 2 は n / k です。"
+  },
+  "twoSampleMeanEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanEquivalence#@param delta": {
+    "hash": "eb31fd5fe3aa",
+    "en": "the equivalence limit",
+    "ja": "同等性の限界"
+  },
+  "twoSampleMeanEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanEquivalence#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanEquivalence#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleMeanEquivalence#summary": {
+    "hash": "7fa12a60e0a2",
+    "en": "Sample size of the test of equivalence of two means (Chow, Shao and Wang 2003, sec. 3.2), H0: |margin| ≥ delta:\nn = (z_{1−α} + z_{1−β/2})² σ² (1 + k) / (δ − |ε|)², unrounded, with ε = `margin` the true difference μ2 − μ1 and\nδ = `delta` the equivalence limit (TrialSize's names).\n\nEquivalent to `TrialSize::TwoSampleMean.Equivalence()` in R.\n\nWhen |margin| ≥ delta no sample size reaches the power: R's value is returned with the warning \"the true difference\nis on the null side: no sample size reaches the power\". The value is the size of group 1 with k = n1/n2, as in\nTrialSize.",
+    "ja": "2 つの平均の同等性の検定 (帰無仮説 |margin| ≥ delta) の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α} + z_{1−β/2})² σ² (1 + k) / (δ − |ε|)²。丸めない値で、ε = `margin` は真の差 μ2 − μ1、δ = `delta` は同等性の限界です (TrialSize の名前)。\n\nR の `TrialSize::TwoSampleMean.Equivalence()` と同等です。\n\n|margin| ≥ delta のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleMeanNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanNis#@param delta": {
+    "hash": "692eb0b5330d",
+    "en": "the non-inferiority (negative) or superiority (positive) margin",
+    "ja": "非劣性 (負) または優越性 (正) のマージン"
+  },
+  "twoSampleMeanNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanNis#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanNis#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleMeanNis#summary": {
+    "hash": "8a70b2f64186",
+    "en": "Sample size of the test of non-inferiority or superiority of two means (Chow, Shao and Wang 2003, sec. 3.2),\nH0: margin ≤ delta (delta < 0: non-inferiority, delta > 0: superiority):\nn = (z_{1−α} + z_{1−β})² σ² (1 + k) / (ε − δ)², unrounded, with ε = `margin` the true difference μ2 − μ1 and\nδ = `delta` the non-inferiority or superiority margin (TrialSize's names).\n\nEquivalent to `TrialSize::TwoSampleMean.NIS()` in R.\n\nWhen margin ≤ delta (the true difference on the null side) no sample size reaches the power: R's value (the same as\nfor the mirrored difference) is returned with the warning \"the true difference is on the null side: no sample size\nreaches the power\". The value is the size of group 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの平均の非劣性または優越性の検定 (帰無仮説 margin ≤ delta。delta < 0 は非劣性、delta > 0 は優越性) の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α} + z_{1−β})² σ² (1 + k) / (ε − δ)²。丸めない値で、ε = `margin` は真の差 μ2 − μ1、δ = `delta` は非劣性または優越性のマージンです (TrialSize の名前)。\n\nR の `TrialSize::TwoSampleMean.NIS()` と同等です。\n\nmargin ≤ delta (真の差が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値 (差を反対にしたときと同じ値) を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleProportionEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionEquality#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionEquality#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionEquality#@returns": {
+    "hash": "c93480049a86",
+    "en": "the sample size (unrounded); Infinity when p1 = p2",
+    "ja": "標本サイズ (丸めない値)。p1 = p2 のときは Infinity"
+  },
+  "twoSampleProportionEquality#summary": {
+    "hash": "9f634ec7e227",
+    "en": "Sample size of the test of equality of two proportions (Chow, Shao and Wang 2003, sec. 4.2):\nn = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)², unrounded.\n\nEquivalent to `TrialSize::TwoSampleProportion.Equality()` in R.\n\nThe value is the size of group 1 with k = n1/n2 (the factor k p2 q2), as in TrialSize; group 2 has n / k.",
+    "ja": "2 つの比率の差の検定の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)²。丸めない値です。\n\nR の `TrialSize::TwoSampleProportion.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 1 の人数です (因子 k p2 q2)。群 2 は n / k です。"
+  },
+  "twoSampleProportionEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionEquivalence#@param delta": {
+    "hash": "f0dcd811b8b0",
+    "en": "the true difference p1 − p2",
+    "ja": "真の差 p1 − p2"
+  },
+  "twoSampleProportionEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionEquivalence#@param margin": {
+    "hash": "9b8097c92269",
+    "en": "the equivalence margin",
+    "ja": "同等性のマージン"
+  },
+  "twoSampleProportionEquivalence#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionEquivalence#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleProportionEquivalence#summary": {
+    "hash": "4727dc44a3d8",
+    "en": "Sample size of the test of equivalence of two proportions (Chow, Shao and Wang 2003, sec. 4.2), H0: |p1 − p2| ≥\nmargin: n = (z_{1−α} + z_{1−β/2})² (p1 (1 − p1) + k p2 (1 − p2)) / (|δ| − m)², unrounded, with the true difference\nδ = `delta` (not p1 − p2: the rates only enter the variance, as in TrialSize) and the margin m = `margin`.\n\nEquivalent to `TrialSize::TwoSampleProportion.Equivalence()` in R.\n\nWhen |delta| ≥ margin (a negative margin included) no sample size reaches the power: R's value is returned with the\nwarning \"the true difference is on the null side: no sample size reaches the power\". The value is the size of\ngroup 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの比率の同等性の検定 (帰無仮説 |p1 − p2| ≥ margin) の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α} + z_{1−β/2})² (p1 (1 − p1) + k p2 (1 − p2)) / (|δ| − m)²。丸めない値で、真の差は δ = `delta` (p1 − p2 ではありません。TrialSize と同じく、率は分散にだけ入ります)、マージンは m = `margin` です。\n\nR の `TrialSize::TwoSampleProportion.Equivalence()` と同等です。\n\n|delta| ≥ margin (負のマージンを含む) のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleProportionNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionNis#@param delta": {
+    "hash": "f0dcd811b8b0",
+    "en": "the true difference p1 − p2",
+    "ja": "真の差 p1 − p2"
+  },
+  "twoSampleProportionNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionNis#@param margin": {
+    "hash": "692eb0b5330d",
+    "en": "the non-inferiority (negative) or superiority (positive) margin",
+    "ja": "非劣性 (負) または優越性 (正) のマージン"
+  },
+  "twoSampleProportionNis#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionNis#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleProportionNis#summary": {
+    "hash": "9523e43ad2c5",
+    "en": "Sample size of the test of non-inferiority or superiority of two proportions (Chow, Shao and Wang 2003, sec. 4.2),\nH0: p1 − p2 ≤ margin (margin < 0: non-inferiority, margin > 0: superiority):\nn = (z_{1−α} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (δ − m)², unrounded, with the true difference δ = `delta`\n(not p1 − p2: the rates only enter the variance, as in TrialSize) and the margin m = `margin`.\n\nEquivalent to `TrialSize::TwoSampleProportion.NIS()` in R.\n\nWhen delta ≤ margin (the true difference on the null side) no sample size reaches the power: R's value (the same as\nfor the mirrored difference, the denominator being squared) is returned with the warning \"the true difference is on\nthe null side: no sample size reaches the power\". The value is the size of group 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの比率の非劣性または優越性の検定 (帰無仮説 p1 − p2 ≤ margin。margin < 0 は非劣性、margin > 0 は優越性) の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (δ − m)²。丸めない値で、真の差は δ = `delta` (p1 − p2 ではありません。TrialSize と同じく、率は分散にだけ入ります)、マージンは m = `margin` です。\n\nR の `TrialSize::TwoSampleProportion.NIS()` と同等です。\n\ndelta ≤ margin (真の差が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値 (分母を 2 乗するので、差を反対にしたときと同じ値) を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleSurvivalEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalEquality#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalEquality#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalEquality#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalEquality#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalEquality#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalEquality#@returns": {
+    "hash": "b9ce9f16b2a2",
+    "en": "the sample size (unrounded); Infinity when lam1 = lam2",
+    "ja": "標本サイズ (丸めない値)。lam1 = lam2 のときは Infinity"
+  },
+  "twoSampleSurvivalEquality#summary": {
+    "hash": "aeea3aff50c5",
+    "en": "Sample size of the test of equality of two hazard rates under exponential survival with an accrual period (Chow,\nShao and Wang 2003, sec. 7.2): n = (z_{1−α/2} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1)², unrounded, with\nσ²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1), T = ttotal, T0 = taccrual.\n\nEquivalent to `TrialSize::TwoSampleSurvival.Equality()` in R.\n\nThe value is the size of group 2 with k = n1/n2 (the factor σ²(λ1)/k), as in TrialSize: unlike the functions for\nmeans and proportions, which give group 1. Unlike R, gamma = 0 (uniform entry, as R's help says) and gamma = lam1\nor lam2 take the limits of σ² (R gives NaN); R also prints the two variances, which are not printed here.",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の差の検定の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α/2} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1)²。丸めない値で、σ²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1)、T = ttotal、T0 = taccrual です。\n\nR の `TrialSize::TwoSampleSurvival.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 2 の人数です (因子 σ²(λ1)/k)。平均と比率の関数が群 1 を返すのとは違います。R と違い、gamma = 0 (R のヘルプのとおり一様な登録) と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。R は 2 つの分散も表示しますが、ここでは表示しません。"
+  },
+  "twoSampleSurvivalEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalEquivalence#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalEquivalence#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalEquivalence#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalEquivalence#@param margin": {
+    "hash": "c9faa09f2ebb",
+    "en": "the equivalence limit of the difference of the hazard rates",
+    "ja": "ハザード率の差の同等性の限界"
+  },
+  "twoSampleSurvivalEquivalence#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalEquivalence#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleSurvivalEquivalence#summary": {
+    "hash": "f973fc71a022",
+    "en": "Sample size of the test of equivalence of two hazard rates under exponential survival with an accrual period\n(Chow, Shao and Wang 2003, sec. 7.2), H0: |λ1 − λ2| ≥ margin:\nn = (z_{1−α} + z_{1−β/2})² (σ²(λ1)/k + σ²(λ2)) / (m − |λ1 − λ2|)², unrounded, m = `margin`, σ² as in\n{@link twoSampleSurvivalEquality}.\n\nEquivalent to `TrialSize::TwoSampleSurvival.Equivalence()` in R.\n\nWhen |lam1 − lam2| ≥ margin no sample size reaches the power: R's value is returned with the warning \"the true\ndifference is on the null side: no sample size reaches the power\". The value is the size of group 2 with\nk = n1/n2, as in TrialSize. gamma = 0 and gamma = lam1 or lam2 take the limits of σ² (R gives NaN).",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の同等性の検定 (帰無仮説 |λ1 − λ2| ≥ margin) の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α} + z_{1−β/2})² (σ²(λ1)/k + σ²(λ2)) / (m − |λ1 − λ2|)²。丸めない値で、m = `margin`、σ² は {@link twoSampleSurvivalEquality} と同じです。\n\nR の `TrialSize::TwoSampleSurvival.Equivalence()` と同等です。\n\n|lam1 − lam2| ≥ margin のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 2 の人数です。gamma = 0 と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。"
+  },
+  "twoSampleSurvivalNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalNis#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalNis#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalNis#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalNis#@param margin": {
+    "hash": "bcf629e77e30",
+    "en": "the non-inferiority or superiority margin of λ2 − λ1",
+    "ja": "λ2 − λ1 の非劣性または優越性のマージン"
+  },
+  "twoSampleSurvivalNis#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalNis#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleSurvivalNis#summary": {
+    "hash": "1026a82f4d4c",
+    "en": "Sample size of the test of non-inferiority or superiority of two hazard rates under exponential survival with an\naccrual period (Chow, Shao and Wang 2003, sec. 7.2), H0: λ2 − λ1 ≤ margin:\nn = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)², unrounded, m = `margin`, σ² as in\n{@link twoSampleSurvivalEquality}.\n\nEquivalent to `TrialSize::TwoSampleSurvival.NIS()` in R.\n\nThe difference is λ2 − λ1 as in R's value (the help's text names it λ1 − λ2; the value is the same for either sign\nof the difference, the denominator being squared). When lam2 − lam1 ≤ margin no sample size reaches the power: R's\nvalue is returned with the warning \"the true difference is on the null side: no sample size reaches the power\".\nThe value is the size of group 2 with k = n1/n2, as in TrialSize. gamma = 0 and gamma = lam1 or lam2 take the limits\nof σ² (R gives NaN).",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の非劣性または優越性の検定 (帰無仮説 λ2 − λ1 ≤ margin) の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)²。丸めない値で、m = `margin`、σ² は {@link twoSampleSurvivalEquality} と同じです。\n\nR の `TrialSize::TwoSampleSurvival.NIS()` と同等です。\n\n差は R の値と同じく λ2 − λ1 です (ヘルプの文は λ1 − λ2 と書いていますが、分母を 2 乗するので値は差の符号によりません)。lam2 − lam1 ≤ margin のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 2 の人数です。gamma = 0 と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。"
+  },
+  "wpCorrelation#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "wpCorrelation#@param options": {
+    "hash": "9ee2981657de",
+    "en": "See {@link WpCorrelationOptions}; specifies the correlation effect, sample size, and target power or significance level.",
+    "ja": "{@link WpCorrelationOptions} を参照してください。相関の効果、標本サイズ、目標とする検出力または有意水準を指定します。"
+  },
+  "wpCorrelation#summary": {
+    "hash": "29961c4f5abb",
+    "en": "Power of the test of a (partial) correlation by Fisher's z transformation with finite-sample terms, or the sample\nsize, correlation or significance level for a given power. Equivalent to `WebPower::wp.correlation()` in R.\n\nWith m = n − 1 − p and d = n − 3 − p (p variables partialled out), the statistic is normal with mean\nμ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)] and standard\ndeviation s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]); the power is Φ((μ − z_{1−α})/s) for\n`\"greater\"`, Φ((−μ − z_{1−α})/s) for `\"less\"`, and the sum of both with z_{1−α/2} for `\"two.sided\"`, where the\nabsolute value of r is used. As in WebPower, the power under the null (r = ρ0) is not exactly alpha.\n\nExactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on\nWebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's\nsolved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the\nlimit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming\nthe cause.",
+    "ja": "有限標本の補正の項を加えた Fisher の z 変換による、(偏) 相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれかです。R の `WebPower::wp.correlation()` と同等です。\n\nm = n − 1 − p、d = n − 3 − p (p は取り除く変数の数) として、統計量は平均 μ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)]、標準偏差 s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]) の正規分布です。検出力は `\"greater\"` で Φ((μ − z_{1−α})/s)、`\"less\"` で Φ((−μ − z_{1−α})/s)、`\"two.sided\"` では z_{1−α/2} での両者の和で、r の絶対値を使います。WebPower と同じく、帰無仮説の下 (r = ρ0) の検出力はちょうど alpha にはなりません。\n\n`n`、`r`、`power`、`alpha` のちょうど 1 つを省き、それを倍精度の限りの精度で、WebPower の範囲で求めます: n は (4 + p, 1e7)、r は両側で (0, 1)、片側で (−1, 1)、alpha は (0, 1) (WebPower の求めた値は uniroot の許容誤差、約 1e-4 を含みます)。スカラーだけを受けます。n が 4 未満は R と同じくエラーです。|r| = 1 では R と同じく検出力の極限 (1、反対側では 0) を返します。R と違い、|r| > 1、|rho0| ≥ 1、n ≤ 3 + p は原因を示すエラーです。"
+  },
+  "wpRmanova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "wpRmanova#@param options": {
+    "hash": "25d95063e9c3",
+    "en": "See {@link WpRmanovaOptions}; specifies the repeated-measures ANOVA design, effect size, and target power or sample size.",
+    "ja": "{@link WpRmanovaOptions} を参照してください。反復測定の分散分析の計画、効果量、目標とする検出力または標本サイズを指定します。"
+  },
+  "wpRmanova#summary": {
+    "hash": "dff28733734f",
+    "en": "Power of the F tests of a repeated-measures analysis of variance (the between effect, the within effect, or their\ninteraction), or the sample size or effect size for a given power. Equivalent to `WebPower::wp.rmanova()` in R.\n\nThe power is that of a noncentral F with noncentrality f² n nscor and the degrees of freedom of the effect:\nng − 1 and n − ng (between, type 0, the default), (nm − 1) nscor and (n − ng)(nm − 1) nscor (within, type 1),\n(ng − 1)(nm − 1) nscor and (n − ng)(nm − 1) nscor (interaction, type 2). As in WebPower, the nonsphericity\ncorrection nscor scales the noncentrality of the between effect too. The help's description calls the within effect\nthe default; its argument list and its outputs make it the between effect, which is followed here.\n\nExactly one of `n`, `f` and `power` is left out and solved for, to the precision of the doubles (WebPower's solved\nvalues carry uniroot's tolerance, about 1e-4). Scalars only (a power curve is a map over the values). Unlike R, a\ndegenerate design is an error naming the cause: one group for the between effect or the interaction (R's NaN with\na warning from qf), n ≤ ng, nm < 2, or nscor outside [1/(nm − 1), 1].",
+    "ja": "反復測定分散分析の F 検定 (群間の効果、被験者内の効果、その交互作用) の検出力、または与えた検出力に対する標本サイズか効果量です。R の `WebPower::wp.rmanova()` と同等です。\n\n検出力は、非心度 f² n nscor と効果の自由度の非心 F 分布のものです: ng − 1 と n − ng (群間、type 0、既定)、(nm − 1) nscor と (n − ng)(nm − 1) nscor (被験者内、type 1)、(ng − 1)(nm − 1) nscor と (n − ng)(nm − 1) nscor (交互作用、type 2)。WebPower と同じく、非球面性の補正 nscor は群間の効果の非心度にも掛かります。ヘルプの説明は被験者内の効果を既定と書いていますが、引数の一覧と出力では群間の効果が既定で、ここではそれに従います。\n\n`n`、`f`、`power` のちょうど 1 つを省き、それを倍精度の限りの精度で求めます (WebPower の求めた値は uniroot の許容誤差、約 1e-4 を含みます)。スカラーだけを受けます (検出力の曲線は値の map で)。R と違い、退化したデザインは原因を示すエラーです: 群間の効果や交互作用で群が 1 つ (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。"
+  }
+}

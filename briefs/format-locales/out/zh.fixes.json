@@ -1,0 +1,82 @@
+{
+ "l:random": {
+  "before": "随机",
+  "after": "随机效应",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "共同",
+  "after": "共同效应",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:Df": {
+  "before": "df",
+  "after": "自由度",
+  "why": "an ANOVA table's column, translated as the other df labels (review by Claude in the session)"
+ },
+ "l:n start": {
+  "before": "n 起始值",
+  "after": "起始人数",
+  "why": "the same as 'n at start' (review by Claude in the session)"
+ },
+ "l:studies": {
+  "before": "研究数",
+  "after": "研究",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: studlab is the studies' labels, not their number"
+ },
+ "l:control": {
+  "before": "对照",
+  "after": "控制",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: glm.control's settings (ja 制御), not a control group"
+ },
+ "l:hat": {
+  "before": "帽值",
+  "after": "杠杆值",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: hat values, the usual Chinese term (ja てこ比)"
+ },
+ "t:approximate correlation power calculation (arctangh transformation)": {
+  "before": "相关近似的功效计算 (反双曲正切变换)",
+  "after": "相关系数的近似功效计算 (反双曲正切变换)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: word order"
+ },
+ "t:One-way analysis of means": {
+  "before": "均值的单因素方差分析",
+  "after": "均值的单因素分析",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: oneway.test is not an ANOVA table (ja 平均の一元配置分析)"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "均值的单因素方差分析 (不假定方差相等)",
+  "after": "均值的单因素分析 (不假定方差相等)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "before": "中心 Fisher 精确检验 (mid-p 版本)",
+  "after": "Fisher 精确检验 (central 法, mid-p 版本)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: exact2x2's central method of the two-sided p-value, not a centre"
+ },
+ "l:emmean": {
+  "before": "估计边际均值",
+  "after": "emmean",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: emmeans' column name, kept as in Japanese and the other languages"
+ },
+ "l:deviation": {
+  "before": "偏差",
+  "after": "离差",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviation (离差) vs deviance (偏差), which collided"
+ },
+ "m:moreRows": {
+  "before": "…… 另有 {n} 行(format(x, { full: true }) 可显示)",
+  "after": "…… 另有 {n} 行",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "未显示: {names}(format(x, { full: true }) 可显示全部)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "自由度、置信区间与检验: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ }
+}

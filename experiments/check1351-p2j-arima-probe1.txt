@@ -1,0 +1,11 @@
+ *** caught segfault ***
+An irrecoverable exception occurred. R is aborting now ...
+B coef 0.13860342 0.23250642 0.13860342 20.154893 sigma2 0.74354979 loglik -50.961169 
+C error: Lapack routine dgesv: system is exactly singular: U[3,3] = 0 
+D warning: NaNs produced 
+E coef 0.22866725 0.27635473 20.154622 sigma2 0.7445177 loglik -50.985021 
+F error: 'seasonal' must be a list with component 'order' 
+G coef 0.46574345 sigma2 10.505512 loglik -100.82616 
+H coef 0.43871319 20.159183 sigma2 0.76355389 loglik -51.468997 
+I error: invalid 'times' value 
+J error: Lapack routine dgesv: system is exactly singular: U[2,2] = 0 

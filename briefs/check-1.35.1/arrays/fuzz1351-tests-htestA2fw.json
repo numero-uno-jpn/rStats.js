@@ -1,0 +1,10 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestA2fw.R (1.35.1 P3s, the rest of the tests area's group A): R 4.6's stats::free1way (blocks as y ~ g | b, event as Surv(y, event), weights, link, mu, exact, nbins, MPL_Jeffreys, B; k groups), its summary (test, alternative) and confint (test, level, what) on fits of the same kind (extra: the fit with blocks or weights), and rfree1way (prob, alloc_ratio, blocks, strata_ratio, delta, link; n), on the options and the input axes.",
+  "seeds": [1351211, 1351212, 1351213, 1351214, 1351215, 1351216],
+  "functions": {
+    "free1way": { "export": "free1way", "factors": ["blocks", "event", "weights", "link", "mu", "exact", "nbins", "MPL_Jeffreys", "B", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@optionsCombined", "k"], "custom": ["blocks", "event", "weights", "mu"], "extra": {"k": ["default", "3"]} },
+    "summary.free1way": { "export": "free1waySummary", "factors": ["test", "alternative", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "k", "fit"], "extra": {"k": ["default", "3"], "fit": ["default", "blocks", "weights"]} },
+    "confint.free1way": { "export": "free1wayConfint", "factors": ["test", "level", "what", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "k", "fit"], "extra": {"k": ["default", "3"], "fit": ["default", "blocks", "weights"]} },
+    "rfree1way": { "export": "rfree1way", "factors": ["prob", "allocRatio", "blocks", "strataRatio", "delta", "link", "@optionsCombined", "n"], "custom": ["prob", "allocRatio", "strataRatio", "delta"], "r": {"allocRatio": "alloc_ratio", "strataRatio": "strata_ratio"}, "extra": {"n": ["default", "1", "20"]} }
+  }
+}

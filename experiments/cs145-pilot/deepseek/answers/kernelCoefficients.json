@@ -1,0 +1,63 @@
+{
+ "name": "kernelCoefficients",
+ "spec": "functions/timeseries/kernel-coefficients.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 1351,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1496,
+  "completion_tokens": 564,
+  "total_tokens": 2060,
+  "cost": 0.0002814,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0002814,
+   "upstream_inference_prompt_cost": 0.0001122,
+   "upstream_inference_completions_cost": 0.0001692
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 458,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.0002814,
+ "ms": 2918,
+ "written": {
+  "labels": 1,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 0
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "k",
+    "label": {
+     "en": "Kernel",
+     "ja": "カーネル"
+    },
+    "constraint": null
+   }
+  ],
+  "details": [
+   "Returns the kernel's coefficients on the range -m..m, i.e. the coefficients excluding the central coefficient at 0.",
+   "This is not an R function; in R the corresponding expression is k[-m:m].",
+   "The result is a number array whose length is 2m+1 for a kernel with half-width m."
+  ],
+  "errors": []
+ }
+}

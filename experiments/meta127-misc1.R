@@ -1,0 +1,62 @@
+# 1.27.0 experiment 5: ranktest (vectors, rma fits, ties, k >= 50), labbe and baujat (their returned data), emmprep
+# with emmeans (a factor moderator, test t, the df and sigma), and meta's heterogeneity intervals (level against
+# level.hetstat) (log 5)
+suppressPackageStartupMessages({ library(metafor); library(meta); library(emmeans); library(jsonlite) })
+out <- list()
+try1 <- function(e) tryCatch(withCallingHandlers(e, warning = function(w) { out$warnings[[length(out$warnings) + 1]] <<- conditionMessage(w); invokeRestart("muffleWarning") }), error = function(err) list(error = conditionMessage(err)))
+pdf(NULL)
+e <- escalc(measure = "RR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+out$bcg <- list(yi = e$yi, vi = e$vi, ai = dat.bcg$tpos, bi = dat.bcg$tneg, ci = dat.bcg$cpos, di = dat.bcg$cneg, ablat = dat.bcg$ablat, alloc = as.character(dat.bcg$alloc))
+rk <- function(r) list(tau = unname(r$tau), pval = unname(r$pval), print = capture.output(print(r)))
+out$rank <- try1(rk(ranktest(e$yi, e$vi)))
+out$rankSei <- try1(rk(ranktest(e$yi, sei = sqrt(e$vi))))
+out$rankFit <- try1(rk(ranktest(rma(yi, vi, data = e))))
+y2 <- c(0.1, 0.1, 0.3, 0.2, 0.5, 0.4, 0.1, 0.6); v2 <- c(0.01, 0.02, 0.02, 0.03, 0.05, 0.04, 0.01, 0.06)
+out$tieData <- list(yi = y2, vi = v2)
+out$rankTies <- try1(rk(ranktest(y2, v2)))
+set.seed(1); y3 <- rnorm(60, 0.2, 0.3); v3 <- runif(60, 0.01, 0.1)
+out$bigData <- list(yi = y3, vi = v3)
+out$rankBig <- try1(rk(ranktest(y3, v3)))
+lb <- function(x) as.list(x[c("x", "y", "cex", "ids", "slab")])
+for (m in c("OR", "RR", "RD")) {
+  f <- rma(measure = m, ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+  out[[paste0("lab", m)]] <- try1(lb(labbe(f)))
+}
+fm <- rma.mh(measure = "OR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+out$labbeMH <- try1(lb(labbe(fm)))
+out$labbeMHflip <- try1(lb(labbe(fm, flip = TRUE)))
+h <- dat.hart1999
+out$labbeIRR <- try1(lb(labbe(rma.mh(measure = "IRR", x1i = x1i, t1i = t1i, x2i = x2i, t2i = t2i, data = h))))
+bj <- function(x) as.list(x[c("x", "y", "ids", "slab")])
+out$baujatMH <- try1(bj(baujat(fm)))
+out$baujatPeto <- try1(bj(baujat(rma.peto(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg))))
+out$baujatUni <- try1(bj(baujat(rma(yi, vi, data = e))))
+out$baujatUniMods <- try1(bj(baujat(rma(yi, vi, mods = ~ ablat, data = e))))
+# the weights that forest shows (weights()), for rma.mh, rma.peto and rma.mv
+out$wMH <- try1(unname(weights(fm)))
+out$wPeto <- try1(unname(weights(rma.peto(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg))))
+km <- dat.konstantopoulos2011
+out$wMv <- try1(unname(weights(rma.mv(yi, vi, random = ~ 1 | district/school, data = km))))
+out$wMH2 <- try1(unname(weights(rma.mh(measure = "RD", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg))))
+# emmprep
+em <- function(g) { s <- as.data.frame(summary(g)); as.list(s) }
+f1 <- rma(yi, vi, mods = ~ alloc, data = e)
+out$emmAlloc <- try1(em(emmeans(emmprep(f1), ~ alloc)))
+out$emmAllocResp <- try1(em(emmeans(emmprep(f1), ~ alloc, type = "response")))
+out$emmOverall <- try1(em(emmeans(emmprep(f1), ~ 1)))
+f2 <- rma(yi, vi, mods = ~ alloc + ablat, data = e, test = "knha")
+out$emmKnha <- try1(em(emmeans(emmprep(f2), ~ alloc)))
+out$emmKnhaPairs <- try1(em(pairs(emmeans(emmprep(f2), ~ alloc))))
+f3 <- rma(measure = "RR", ai = tpos, bi = tneg, ci = cpos, di = cneg, mods = ~ alloc, data = dat.bcg)
+out$emmMeasure <- try1(em(emmeans(emmprep(f3), ~ alloc, type = "response")))
+k <- dat.konstantopoulos2011
+fmv <- rma.mv(yi, vi, mods = ~ factor(year > 1985), random = ~ 1 | district/school, data = k, test = "t")
+out$emmMv <- try1(em(emmeans(emmprep(fmv), ~ year)))
+# meta's heterogeneity intervals: level against level.hetstat
+m0 <- metagen(e$yi, sqrt(e$vi))
+m1 <- metagen(e$yi, sqrt(e$vi), level = 0.8)
+m2 <- metagen(e$yi, sqrt(e$vi), level.hetstat = 0.8)
+het <- function(m) list(lower.tau2 = m$lower.tau2, upper.tau2 = m$upper.tau2, lower.H = m$lower.H, upper.H = m$upper.H, lower.I2 = m$lower.I2, upper.I2 = m$upper.I2, level.hetstat = m$level.hetstat, lower = m$lower[1:2])
+out$het <- list(default = het(m0), level = het(m1), hetstat = het(m2))
+out$hetBin <- try1({ mb <- metabin(tpos, tpos + tneg, cpos, cpos + cneg, data = dat.bcg, level = 0.8); het(mb) })
+cat(toJSON(out, digits = NA, auto_unbox = TRUE, null = "null", na = "null"))

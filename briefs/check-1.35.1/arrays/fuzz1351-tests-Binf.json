@@ -1,0 +1,187 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Binf.R (1.35.1 P3v, the tests area's group B: influence diagnostics of lm and glm). The functions have no options: the arrays cover pairs of the input axes (applied to the response of lm, to the covariate x1 of glm) with the extra factors design (default: y ~ x1 + x2; factor: y ~ x1 + g with a three-level factor) and, for glm, family (default binomial, poisson, gaussian, Gamma). The case names glm.* are R's lm.influence, dfbeta, dfbetas and influence.measures of a glm fit (briefs/check-1.35.1/fn-map.json). largeN is one case per function outside the arrays.",
+  "seeds": [
+    1352701,
+    1352702,
+    1352703,
+    1352704,
+    1352705
+  ],
+  "functions": {
+    "lm.influence": {
+      "export": "lmInfluence",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ]
+      }
+    },
+    "dfbeta": {
+      "export": "lmDfbeta",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ]
+      }
+    },
+    "influence.measures": {
+      "export": "lmInfluenceMeasures",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ]
+      }
+    },
+    "glm.influence": {
+      "export": "glmInfluence",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design",
+        "family"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ],
+        "family": [
+          "default",
+          "poisson",
+          "gaussian",
+          "Gamma"
+        ]
+      }
+    },
+    "glm.dfbeta": {
+      "export": "glmDfbeta",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design",
+        "family"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ],
+        "family": [
+          "default",
+          "poisson",
+          "gaussian",
+          "Gamma"
+        ]
+      }
+    },
+    "glm.dfbetas": {
+      "export": "glmDfbetas",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design",
+        "family"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ],
+        "family": [
+          "default",
+          "poisson",
+          "gaussian",
+          "Gamma"
+        ]
+      }
+    },
+    "glm.influence.measures": {
+      "export": "glmInfluenceMeasures",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "design",
+        "family"
+      ],
+      "extra": {
+        "design": [
+          "default",
+          "factor"
+        ],
+        "family": [
+          "default",
+          "poisson",
+          "gaussian",
+          "Gamma"
+        ]
+      }
+    }
+  }
+}

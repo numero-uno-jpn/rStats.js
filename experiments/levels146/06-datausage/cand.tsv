@@ -1,0 +1,544 @@
+Agreement, reliability and factor analysis	ICC	ICCResult
+Agreement, reliability and factor analysis	blandAltman	BlandAltmanResult
+Agreement, reliability and factor analysis	blandAltmanRegression	BlandAltmanRegressionResult
+Agreement, reliability and factor analysis	blandAltmanRepeated	BlandAltmanRepeatedResult
+Agreement, reliability and factor analysis	cronbachAlpha	CronbachAlphaResult
+Agreement, reliability and factor analysis	factanal	FactanalResult
+Agreement, reliability and factor analysis	icc	IccResult
+Agreement, reliability and factor analysis	kappa2	Required<KappaResult>
+Agreement, reliability and factor analysis	kappamFleiss	KappaResult
+Agreement, reliability and factor analysis	kendallW	KendallWResult
+Agreement, reliability and factor analysis	mcreg	McregResult
+Agreement, reliability and factor analysis	omega	OmegaResult
+Agreement, reliability and factor analysis	polychor	PolychorStdErrResult | PolycorResult
+Agreement, reliability and factor analysis	polyserial	PolyserialStdErrResult | PolycorResult
+Causal inference	balTab	BalTabResult
+Causal inference	johnsonNeyman	JohnsonNeymanResult
+Causal inference	match	MatchResult
+Causal inference	mediate	MediateResult
+Causal inference	mediationMonteCarlo	MediationMonteCarloResult
+Causal inference	moderatedMediation	ModeratedMediationResult
+Causal inference	simSlopes	SimSlopesResult
+Causal inference	sobelTest	SobelTestResult
+Causal inference	trimWeights	WeightitResult | number[]
+Causal inference	weightSummary	WeightSummaryResult
+Causal inference	weightit	WeightitResult
+Descriptive statistics	addmargins	ContingencyTable
+Descriptive statistics	boxplotStats	BoxplotStatsResult
+Descriptive statistics	cor	number | number | number[][]
+Descriptive statistics	cov	number | number | number[][]
+Descriptive statistics	cusum	CusumResult
+Descriptive statistics	density	KernelDensityResult
+Descriptive statistics	ecdf	(q: number) => number
+Descriptive statistics	ewma	EwmaResult
+Descriptive statistics	ewmaSmooth	EwmaSmoothResult
+Descriptive statistics	fivenum	[number, number, number, number, number]
+Descriptive statistics	ftable	FlatTable
+Descriptive statistics	hist	HistResult
+Descriptive statistics	lowess	{ x: number[]; y: number[]; }
+Descriptive statistics	marginTable	ContingencyTable
+Descriptive statistics	medianChart	MedianChartResult
+Descriptive statistics	medpolish	MedpolishResult
+Descriptive statistics	modes	{ value: number[]; frequency: number; }
+Descriptive statistics	mqcc	MqccResult
+Descriptive statistics	ocCurves	OcCurvesResult
+Descriptive statistics	paretoChart	ParetoChartResult
+Descriptive statistics	processCapability	ProcessCapabilityResult
+Descriptive statistics	propTable	ContingencyTable
+Descriptive statistics	qcc	QccResult
+Descriptive statistics	qccGroups	QccGroupsResult
+Descriptive statistics	qccOverdispersionTest	QccOverdispersionTestResult
+Descriptive statistics	qqline	{ intercept: number; slope: number; }
+Descriptive statistics	qqnorm	QqnormResult
+Descriptive statistics	range	[number, number]
+Descriptive statistics	scale	{ scaled: number[][]; center?: number[]; scale?: number[]; }
+Descriptive statistics	shewhartRules	QccViolations
+Descriptive statistics	table	{ values: number[]; counts: number[]; }
+Descriptive statistics	xtabs	ContingencyTable
+Effect sizes and power	cohenES	CohenESResult
+Effect sizes and power	cohensD	CohensDResult
+Effect sizes and power	epiSsequb	EpiResult
+Effect sizes and power	epiSsequc	EpiResult
+Effect sizes and power	epiSsninfb	EpiResult
+Effect sizes and power	epiSsninfc	EpiResult
+Effect sizes and power	epiSssupb	EpiResult
+Effect sizes and power	epiSssupc	EpiResult
+Effect sizes and power	epsilonSquared	AnovaEffectSizeTable
+Effect sizes and power	etaSquared	AnovaEffectSizeTable
+Effect sizes and power	gsdesignBinomial	GsdesignResult
+Effect sizes and power	gsdesignNormal	GsdesignResult
+Effect sizes and power	gsdesignSurvival	GsdesignResult
+Effect sizes and power	hedgesG	CohensDResult
+Effect sizes and power	numDEpi	number | NumDEpiPilotResult
+Effect sizes and power	omegaSquared	AnovaEffectSizeTable
+Effect sizes and power	ph2simon	SimonDesignResult
+Effect sizes and power	ph2single	Ph2singleResult
+Effect sizes and power	powerAnovaTest	PowerAnovaTestResult
+Effect sizes and power	powerCT	number | PowerCTPilotResult
+Effect sizes and power	powerEpi	number | PowerEpiPilotResult
+Effect sizes and power	powerEpiInt	PowerEpiIntResult
+Effect sizes and power	powerPaired2x2	PowerPaired2x2Result
+Effect sizes and power	powerPropTest	PowerPropTestResult
+Effect sizes and power	powerTTest	PowerTTestResult
+Effect sizes and power	pwr2p2nTest	Pwr2p2nTestResult
+Effect sizes and power	pwr2pTest	Pwr2pTestResult
+Effect sizes and power	pwrAnovaTest	PwrAnovaTestResult
+Effect sizes and power	pwrChisqTest	PwrChisqTestResult
+Effect sizes and power	pwrF2Test	PwrF2TestResult
+Effect sizes and power	pwrNormTest	PwrNormTestResult
+Effect sizes and power	pwrPTest	Pwr2pTestResult
+Effect sizes and power	pwrRTest	PwrRTestResult
+Effect sizes and power	pwrT2nTest	PwrT2nTestResult
+Effect sizes and power	pwrTTest	PwrTTestResult
+Effect sizes and power	selectionDesign	SelectionDesignResult
+Effect sizes and power	ssizeCT	SSizeCTResult | SSizeCTPilotResult
+Effect sizes and power	ssizeEpi	number | SSizeEpiPilotResult
+Effect sizes and power	ssizeEpiInt	SsizeEpiIntResult
+Effect sizes and power	ssizePaired2x2	SsizePaired2x2Result
+Effect sizes and power	wpCorrelation	WpCorrelationResult
+Effect sizes and power	wpRmanova	WpRmanovaResult
+Estimated marginal means	contrast	EmmGrid
+Estimated marginal means	emmConfint	EmmSummary
+Estimated marginal means	emmSummary	EmmSummary
+Estimated marginal means	emmTest	EmmSummary
+Estimated marginal means	emmeans	EmmGrid | EmmList
+Estimated marginal means	emmprep	EmmprepObject
+Estimated marginal means	emtrends	EmmGrid | EmtrendsList
+Estimated marginal means	jointTests	EmmSummary
+Estimated marginal means	kenwardRoger	KenwardRoger
+Estimated marginal means	pairs	EmmGrid
+Estimated marginal means	refGrid	EmmGrid
+Estimated marginal means	regrid	EmmGrid
+Generalized linear models	glm	GlmFormulaResult | GlmResult
+Generalized linear models	glmAnova	GlmAnovaResult
+Generalized linear models	glmConfint	{ lower: number[]; upper: number[]; }
+Generalized linear models	glmInfluence	LmInfluence
+Generalized linear models	glmInfluenceMeasures	InfluenceMeasures
+Generalized linear models	glmNb	GlmNbFormulaResult | GlmNbResult
+Generalized linear models	glmNbAnova	GlmNbAnovaResult
+Generalized linear models	glmPredict	{ fit: number[]; seFit: number[]; nonEstimable?: number[]; warnings?: string[]; }
+Generalized linear models	glmSummary	GlmSummary
+Generalized linear models	negativeBinomial	GlmFamilySpec
+Generalized linear models	svyglm	SvyglmResult
+Generalized linear models	thetaMd	ThetaResult
+Generalized linear models	thetaMl	ThetaMlResult
+Generalized linear models	thetaMm	ThetaResult
+Hypothesis tests	adTest	NormalityTestResult
+Hypothesis tests	ansariTest	HTest
+Hypothesis tests	auc	AucResult
+Hypothesis tests	bartlettTest	BartlettTestResult
+Hypothesis tests	binomCI	BinomCIResult
+Hypothesis tests	binomDiffCI	BinomDiffCIResult
+Hypothesis tests	binomDiffEquivalenceTest	BinomDiffEquivalenceTestResult
+Hypothesis tests	binomRatioCI	BinomRatioCIResult
+Hypothesis tests	binomTest	BinomTestResult
+Hypothesis tests	bootTTOST	BootTTOSTResult
+Hypothesis tests	boschlooTest	BoschlooTestResult
+Hypothesis tests	brunnerMunzelTest	HTest
+Hypothesis tests	chisqTest	ChisqTestResult | ChisqTestFactorsResult
+Hypothesis tests	ciAuc	CiAucResult
+Hypothesis tests	ciCoords	CiCoordsResult
+Hypothesis tests	cochranQTest	ChisqStatTestResult
+Hypothesis tests	coords	CoordsResult
+Hypothesis tests	corTest	CorTestResult
+Hypothesis tests	covRoc	VarRocResult
+Hypothesis tests	cvmTest	CvmTestResult
+Hypothesis tests	diagnosticTests	DiagnosticTestsResult
+Hypothesis tests	fisherTest	FisherTestResult
+Hypothesis tests	flignerTest	ChisqStatTestResult
+Hypothesis tests	free1way	Free1wayResult
+Hypothesis tests	free1waySummary	Free1waySummary
+Hypothesis tests	friedmanTest	ChisqStatTestResult
+Hypothesis tests	gTest	GTestResult
+Hypothesis tests	goodmanKruskalGamma	GoodmanKruskalGammaResult
+Hypothesis tests	grubbsTest	GrubbsTestResult
+Hypothesis tests	jonckheereTest	JonckheereTestResult
+Hypothesis tests	kruskalTest	ChisqStatTestResult
+Hypothesis tests	ksTest	KsTestResult
+Hypothesis tests	lblTest	HTest
+Hypothesis tests	leveneTest	LeveneTestResult
+Hypothesis tests	lillieTest	NormalityTestResult
+Hypothesis tests	logTOST	LogTOSTResult
+Hypothesis tests	mantelhaenTest	MantelhaenTestResult
+Hypothesis tests	mcnemarTest	McnemarTestResult
+Hypothesis tests	moodTest	HTest
+Hypothesis tests	multiclassRoc	MulticlassRocResult
+Hypothesis tests	oddsRatio	OddsRatioResult
+Hypothesis tests	onewayTest	OnewayTestResult
+Hypothesis tests	pageTest	HTest
+Hypothesis tests	pearsonTest	NormalityTestResult
+Hypothesis tests	poissonTest	PoissonTestResult
+Hypothesis tests	powerFree1wayTest	{ n: number; delta: number[]; mu: number[]; sigLevel: number; power: number; alternative: string; link: Free1wayLink; warnings: string[]; }
+Hypothesis tests	powerRocTest	PowerRocTestResult
+Hypothesis tests	propTest	PropTestResult
+Hypothesis tests	propTrendTest	PropTrendTestResult
+Hypothesis tests	quadeTest	QuadeTestResult
+Hypothesis tests	rfree1way	{ y: (number | string)[]; groups: string[]; blocks?: string[]; }
+Hypothesis tests	roc	RocResult
+Hypothesis tests	rocTest	RocTestResult
+Hypothesis tests	setWarningHandler	WarningHandler | null
+Hypothesis tests	sfTest	NormalityTestResult
+Hypothesis tests	shapiroTest	Omit<HTest, "alternative">
+Hypothesis tests	smoothRoc	SmoothRocResult
+Hypothesis tests	stuartMaxwellTest	StuartMaxwellTestResult
+Hypothesis tests	tTOST	TTOSTResult
+Hypothesis tests	tTest	TTestResult
+Hypothesis tests	tost	TostResult
+Hypothesis tests	tsumTOST	TTOSTResult
+Hypothesis tests	varRoc	VarRocResult
+Hypothesis tests	varTest	VarTestResult
+Hypothesis tests	wilcoxTOST	WilcoxTOSTResult
+Hypothesis tests	wilcoxTest	WilcoxTestResult
+Hypothesis tests	zTest	HTest
+Linear models and ANOVA	Anova	AnovaTable
+Linear models and ANOVA	alias	AliasResult
+Linear models and ANOVA	anova	AnovaTable
+Linear models and ANOVA	aov	LmFormulaResult | LmFormulaResult | AovStrataFit
+Linear models and ANOVA	aovEz	AovEzResult
+Linear models and ANOVA	aovSummary	AovStrataSummary | AnovaTable | AnovaTable | AovStrataSummary
+Linear models and ANOVA	coefci	CoefciResult
+Linear models and ANOVA	coeftest	CoeftestResult
+Linear models and ANOVA	confint	{ lower: number[]; upper: number[]; }
+Linear models and ANOVA	dummyCoef	Record<string, { names: string[]; values: number[]; }>
+Linear models and ANOVA	lm	LmFormulaResult | LmResult
+Linear models and ANOVA	lmInfluence	LmInfluence
+Linear models and ANOVA	lmInfluenceMeasures	InfluenceMeasures
+Linear models and ANOVA	mauchlyTest	MauchlyTestResult
+Linear models and ANOVA	modelMatrix	ModelMatrixResult
+Linear models and ANOVA	modelTables	ModelTablesResult
+Linear models and ANOVA	naResid	(number | T | null)[]
+Linear models and ANOVA	predict	{ fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; }
+Linear models and ANOVA	proj	ProjResult | ProjStrataResult
+Linear models and ANOVA	replications	ReplicationsResult
+Linear models and ANOVA	vcovCL	VcovResult
+Linear models and ANOVA	vcovHC	VcovResult
+Meta-analysis	baujat	{ x: number[]; y: number[]; studlab: string[]; }
+Meta-analysis	confintRma	{ random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; "ci.lb": number; "ci.ub": number; }[]; }; digits: Record<string, string>; "ci.null": boolean; "lb.sign": string; "ub.sign": string; "tau2.min": string; warnings: string[]; }
+Meta-analysis	confintRmaMv	ConfintRmaMvResult
+Meta-analysis	decompDesign	DecompDesignResult
+Meta-analysis	discomb	NetcombResult
+Meta-analysis	escalc	EscalcResult
+Meta-analysis	genqInterval	[number, number]
+Meta-analysis	heterogeneityIntervals	{ H: number; lH: number; uH: number; I2: number; lI2: number; uI2: number; }
+Meta-analysis	metaSubgroup	MetaSubgroupResult
+Meta-analysis	metabias	MetabiasResult
+Meta-analysis	metabin	MetaResult
+Meta-analysis	metacont	MetaResult
+Meta-analysis	metacor	MetaResult
+Meta-analysis	metacum	MetaInfluenceResult
+Meta-analysis	metagen	MetaResult
+Meta-analysis	metainc	MetaResult
+Meta-analysis	metainf	MetaInfluenceResult
+Meta-analysis	metamean	MetaResult
+Meta-analysis	metaprop	MetaResult
+Meta-analysis	metapropGlmm	MetapropGlmmResult
+Meta-analysis	metarate	MetaResult
+Meta-analysis	metareg	RmaResult
+Meta-analysis	netcomb	NetcombResult
+Meta-analysis	netconnection	{ "n.subnets": number; k: number; n: number; m: number; D: TreatmentMatrix; subnet: Record<string, number>; }
+Meta-analysis	netleague	string[][]
+Meta-analysis	netmeasures	{ proportion: Record<string, number>; warnings: string[]; }
+Meta-analysis	netmeta	NetmetaResult
+Meta-analysis	netrank	Record<string, number>
+Meta-analysis	netsplit	Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & { "prop.random": number[]; "prop.common": number[]; warnings: string[]; }
+Meta-analysis	pairwise	{ TE: number[]; seTE: number[]; treat1: string[]; treat2: string[]; studlab: string[]; }
+Meta-analysis	predictRma	{ pred: number | number[]; se: number | number[]; "ci.lb": number | number[]; "ci.ub": number | number[]; "pi.lb": number | number[]; "pi.ub": number | number[]; warnings: string[]; }
+Meta-analysis	predictRmaMv	{ pred: number[]; se: number[]; "ci.lb": number[]; "ci.ub": number[]; "pi.lb": number[]; "pi.ub": number[]; "tau2.level": (string | null)[]; "gamma2.level": (string | null)[]; warnings: string[]; }
+Meta-analysis	profileRmaMv	ProfileRmaMvResult
+Meta-analysis	ranktest	RanktestResult
+Meta-analysis	regtest	{ model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; "ci.lb": number; "ci.ub": number; warnings: string[]; fit?: RmaResult; }
+Meta-analysis	rma	RmaResult
+Meta-analysis	rmaGlmm	RmaGlmmResult
+Meta-analysis	rmaMh	RmaMhResult
+Meta-analysis	rmaMv	RmaMvResult
+Meta-analysis	rmaPeto	RmaMhResult
+Meta-analysis	robustRma	RobustRmaResult
+Meta-analysis	trimfill	TrimfillResult
+Meta-analysis	vcalc	VcalcResult
+Mixed models	bootMerGlmer	MixedBootResult
+Mixed models	bootMerLmer	MixedBootResult
+Mixed models	clmm	ClmmResult
+Mixed models	clmmAnova	ClmAnovaResult
+Mixed models	clmmPredict	ClmmPredictResult
+Mixed models	clmmSummary	ClmmSummaryResult
+Mixed models	clmmVcov	ClmmVcovResult
+Mixed models	confintGlmer	MixedConfintResult
+Mixed models	confintLmer	MixedConfintResult
+Mixed models	coxme	CoxmeResult
+Mixed models	coxmeAnova	CoxmeAnovaResult
+Mixed models	glmer	GlmerResult
+Mixed models	glmerAnova	GlmerAnovaTable | LmerCompareTable
+Mixed models	glmerPredict	MixedPrediction
+Mixed models	glmerSummary	GlmerSummary
+Mixed models	lmer	LmerResult
+Mixed models	lmerAnova	LmerAnovaTable | LmerCompareTable
+Mixed models	lmerContest	LmerContestF | LmerContestT | LmerContestF | LmerContestT
+Mixed models	lmerPredict	MixedPrediction
+Mixed models	lmerSummary	LmerSummary
+Mixed models	simulateGlmer	MixedSimulations
+Mixed models	simulateLmer	MixedSimulations
+Model selection	add1	AddDropTable
+Model selection	drop1	AddDropTable
+Model selection	extractAIC	[number, number]
+Model selection	step	StepResult<F>
+Model selection	stepAIC	StepResult<F>
+Multiple comparisons	TukeyHSD	TukeyHSDResult
+Multiple comparisons	dscfAllPairsTest	PMCMRResult
+Multiple comparisons	dunnTest	DunnTestResult
+Multiple comparisons	dunnettTest	PMCMRResult
+Multiple comparisons	frdAllPairsConoverTest	PMCMRResult
+Multiple comparisons	frdAllPairsNemenyiTest	PMCMRResult
+Multiple comparisons	frdManyOneNemenyiTest	PMCMRResult
+Multiple comparisons	gamesHowellTest	PMCMRResult
+Multiple comparisons	glhtDunnett	GlhtDunnettResult
+Multiple comparisons	kwAllPairsConoverTest	PMCMRResult
+Multiple comparisons	kwAllPairsDunnTest	PMCMRResult
+Multiple comparisons	kwAllPairsNemenyiTest	PMCMRResult
+Multiple comparisons	kwManyOneConoverTest	PMCMRResult
+Multiple comparisons	kwManyOneDunnTest	PMCMRResult
+Multiple comparisons	manyOneUTest	PMCMRResult
+Multiple comparisons	pairwisePropTest	PairwiseResult
+Multiple comparisons	pairwiseTTest	PairwiseResult
+Multiple comparisons	pairwiseWilcoxTest	PairwiseResult
+Multiple comparisons	scheffePostHoc	ScheffePostHocResult
+Multiple comparisons	scheffeTest	PMCMRResult
+Multiple comparisons	shirleyWilliamsTest	WilliamsTestResult
+Multiple comparisons	tamhaneT2Test	PMCMRResult
+Multiple comparisons	tukeyTest	PMCMRResult
+Multiple comparisons	williamsTest	WilliamsTestResult
+Multivariate analysis	asDist	DistResult
+Multivariate analysis	ca	CaFit
+Multivariate analysis	caCoord	CaMatrix | CaCoordMaps
+Multivariate analysis	caSummary	CaSummary
+Multivariate analysis	cancor	CancorResult
+Multivariate analysis	ckmeans	CkmeansFit
+Multivariate analysis	classIntervals	ClassIntervalsResult
+Multivariate analysis	cmdscale	CmdscaleResult
+Multivariate analysis	covWt	CovWtResult
+Multivariate analysis	cutree	CutreeResult
+Multivariate analysis	dist	DistResult
+Multivariate analysis	hclust	HclustFit
+Multivariate analysis	isoMDS	IsoMDSResult
+Multivariate analysis	kmeans	KmeansFit
+Multivariate analysis	lda	LdaFit | LdaCVResult
+Multivariate analysis	ldaPredict	LdaPrediction
+Multivariate analysis	manova	ManovaFit
+Multivariate analysis	manovaSummary	ManovaSummary
+Multivariate analysis	mjca	MjcaFit
+Multivariate analysis	naiveBayes	NaiveBayesFit
+Multivariate analysis	naiveBayesPredict	number[][] | (string | null)[]
+Multivariate analysis	princomp	PrincompResult
+Multivariate analysis	princompSummary	{ sdev: number[]; proportion: number[]; cumulative: number[]; warnings: string[]; }
+Multivariate analysis	promax	{ loadings: number[][]; rotmat: number[][]; }
+Multivariate analysis	sammon	SammonResult
+Multivariate analysis	silhouette	SilhouetteResult | null
+Multivariate analysis	varimax	{ loadings: number[][]; rotmat: number[][]; }
+Plot data	acfPlotData	{ layers: { bars: { lag: number; acf: number; }[]; band: { lag: number; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; clim: number; }; }
+Plot data	baujatPlotData	{ layers: { studies: { x: number; y: number; id: number; label: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+Plot data	biplotData	{ layers: { observations: { x: number; y: number; index: number; }[]; variables: { x: number; y: number; variable: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+Plot data	blandAltmanPlotData	{ layers: { points: { x: number; y: number; }[]; lines: { y: number; kind: string; }[]; intervals: { kind: string; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; n: number; confLevel: number; two: number; }; }
+Plot data	boxplotData	{ layers: { boxes: { group: string; lower: number; q1: number; median: number; q3: number; upper: number; n: number; notchLower: number; notchUpper: number; }[]; outliers: { group: string; y: number; }[]; }; meta: {}; }
+Plot data	coefPlotData	{ layers: { coefficients: { term: string; estimate: number; lower: number; upper: number; y: number; }[]; }; meta: { xLabel: string; }; }
+Plot data	coxphForestData	{ layers: { rows: Record<string, string | number | boolean>[]; }; meta: { xLabel: string; log: boolean; nevent: number; n: number; }; }
+Plot data	cumincPlotData	{ layers: { steps: { x: number; y: number; se: number; group: string; cause: string; stratum: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+Plot data	cusumPlotData	{ layers: { sums: { x: number; y: number; side: string; phase: string; violation: boolean; }[]; boundaries: { y: number; side: string; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; center: number; stdDev: number; decisionInterval: number; seShift: number; }; }
+Plot data	dendrogramData	{ layers: { segments: { x1: number; y1: number; x2: number; y2: number; merge: number; }[]; leaves: { x: number; y: number; label: string; index: number; }[]; nodes: { x: number; y: number; merge: number; }[]; }; meta: { yLabel: string; method: import("../multivariate/hclust.js").HclustMethod; }; }
+Plot data	densityPlotData	{ layers: { curve: { x: number; y: number; }[]; rug: { x: number; }[]; }; meta: { xLabel: string; yLabel: string; bw: number; n: number; kernel: import("../descriptive/density.js").DensityKernel; warnings: string[]; }; }
+Plot data	ecdfPlotData	{ layers: { steps: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; }; }
+Plot data	emmPlotData	{ layers: { means: PlotRow[]; }; meta: { xLabel: string; warnings: string[]; }; }
+Plot data	emmipData	{ layers: { lines: PlotRow[]; }; meta: { xLabel: string; yLabel: string; trace: string; warnings: string[]; }; }
+Plot data	ewmaPlotData	{ layers: { points: { x: number; y: number; phase: string; }[]; smooth: { x: number; y: number; lcl: number; ucl: number; violation: boolean; }[]; center: { y: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; lambda: number; nsigmas: number; stdDev: number; }; }
+Plot data	forecastPlotData	{ layers: { history: { x: number; y: number; }[]; mean: { x: number; y: number; }[]; intervals: { x: number; level: number; lower: number; upper: number; }[]; }; meta: { title: string; levels: number[]; }; }
+Plot data	forestPlotData	{ layers: { studies: { label: string; y: number; estimate: number; lower: number; upper: number; se: number; weight: number; }[]; pooled: { label: string; y: number; estimate: number; lower: number; upper: number; type: string; }[]; diamonds: { x: number; y: number; group: string; }[]; }; meta: { Q: number; pvalQ: number; xLabel: string; tau2?: never; I2?: never; } | { tau2: number; I2: number; Q: number; pvalQ: number; xLabel: string; } | { I2: number; Q: number; pvalQ: number; xLabel: string; tau2?: never; }; }
+Plot data	funnelPlotData	{ layers: { studies: { x: number; y: number; }[]; region: { y: number; xmin: number; xmax: number; }[]; reference: { x: number; y: number; }[]; contours: { level: number; y: number; xmin: number; xmax: number; }[]; }; meta: { xLabel: string; yLabel: string; reference: number; }; }
+Plot data	histPlotData	{ layers: { bars: { x0: number; x1: number; mid: number; count: number; density: number; }[]; }; meta: { yLabel: string; }; }
+Plot data	labbePlotData	{ layers: { studies: { x: number; y: number; size: number; id: number; label: string; }[]; identity: { x: number; y: number; }[]; pooled: { x: number; y: number; }[]; }; meta: { measure: "PETO" | import("../meta/rmaMh.js").RmaMhMeasure; estimate: number; xLabel: string; yLabel: string; }; }
+Plot data	lmDiagnosticsData	{ layers: { residualsFitted: { x: number; y: number; index: number; extreme: boolean; }[]; residualsFittedSmooth: { x: number; y: number; }[]; qq: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocation: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocationSmooth: { x: number; y: number; }[]; leverage: { x: number; y: number; cooks: number; index: number; extreme: boolean; }[]; leverageSmooth: { x: number; y: number; }[]; cookContours: { level: number; side: number; x: number; y: number; }[]; }; meta: { titles: string[]; rank: number; }; }
+Plot data	netgraphData	{ layers: { nodes: { x: number; y: number; label: string; }[]; edges: { from: string; to: string; x1: number; y1: number; x2: number; y2: number; studies: number; }[]; }; meta: { treatments: number; }; }
+Plot data	ordinalProbData	{ layers: { curves: OrdinalProbRow[]; }; meta: { xLabel: string; yLabel: string; level: number; }; }
+Plot data	predictionBandData	{ layers: { band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }
+Plot data	qccPlotData	{ layers: { points: { x: number; y: number; label: string; phase: string; size: number; status: string; }[]; limits: { x: number; center: number; lcl: number; ucl: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; nsigmas: number | null; confidenceLevel: number | null; stdDev: number | number[]; beyondLimits: number; violatingRuns: number; }; }
+Plot data	qqPlotData	{ layers: { points: { x: number; y: number; index: number; }[]; line: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; intercept: number; slope: number; }; }
+Plot data	rocPlotData	{ layers: { curve: { x: number; y: number; specificity: number; threshold: number; }[]; diagonal: { x: number; y: number; }[]; best: { x: number; y: number; specificity: number; threshold: number; youden: number; }[]; }; meta: { xLabel: string; yLabel: string; auc: number; direction: import("../htest/roc.js").RocDirection; }; }
+Plot data	survPlotData	{ layers: { steps: SurvStepRow[]; censor: Record<string, string | number>[]; riskTable: Record<string, string | number>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }
+Plot data	survTableData	{ layers: { rows: Record<string, string | number>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }
+Regression	SSasymp	SelfStartValue
+Regression	SSasympOff	SelfStartValue
+Regression	SSasympOrig	SelfStartValue
+Regression	SSbiexp	SelfStartValue
+Regression	SSfol	SelfStartValue
+Regression	SSfpl	SelfStartValue
+Regression	SSgompertz	SelfStartValue
+Regression	SSlogis	SelfStartValue
+Regression	SSmicmen	SelfStartValue
+Regression	SSweibull	SelfStartValue
+Regression	betareg	BetaregResult
+Regression	betaregConfint	BetaregConfintResult
+Regression	betaregPredict	number[] | number[][]
+Regression	betaregSummary	BetaregSummaryResult
+Regression	btAbilities	BtAbilitiesResult
+Regression	btm	BtmResult
+Regression	clm	ClmResult
+Regression	clmAnova	ClmAnovaResult
+Regression	clmConfint	ClmConfintResult
+Regression	clmNominalTest	ClmTestResult
+Regression	clmPredict	ClmPredictResult
+Regression	clmScaleTest	ClmTestResult
+Regression	clmSummary	ClmSummaryResult
+Regression	clmVcov	ClmVcovResult
+Regression	countsToBinomial	CountsToBinomialResult
+Regression	cvGlmnet	CvGlmnetResult
+Regression	geeAnova	GeeAnovaResult
+Regression	geeQIC	GeeQICResult
+Regression	geeSummary	GeeSummaryResult
+Regression	geeVcov	GeeVcovResult
+Regression	geeglm	GeeResult
+Regression	getInitial	Record<string, number>
+Regression	glmnet	GlmnetScalarResult | GlmnetMultinomialResult
+Regression	glmnetCoef	number[][] | Record<string, number[][]>
+Regression	glmnetPredict	number[][] | string[][] | number[][][]
+Regression	line	LineResult
+Regression	loglin	LoglinResult
+Regression	loglm	LoglmResult
+Regression	loglmAnova	LoglmAnovaResult
+Regression	mle	MleFit
+Regression	mleConfint	{ names: string[]; lower: number[]; upper: number[]; warnings: string[]; }
+Regression	mleProfile	MleProfile[]
+Regression	mleSummary	{ names: string[]; estimate: number[]; stdError: number[]; m2logL: number; warnings: string[]; }
+Regression	multinom	MultinomResult
+Regression	multinomAnova	MultinomAnovaResult
+Regression	multinomConfint	MultinomConfintResult
+Regression	multinomPredict	number[][] | (string | null)[]
+Regression	multinomSummary	MultinomSummaryResult
+Regression	multinomVcov	MultinomVcovResult
+Regression	nls	NlsResult
+Regression	nlsAnova	NlsAnovaResult
+Regression	nlsConfint	NlsConfintResult
+Regression	nlsSummary	NlsSummaryResult
+Regression	polr	PolrResult
+Regression	polrAnova	PolrAnovaResult
+Regression	polrConfint	PolrConfintResult
+Regression	polrPredict	PolrPredictResult
+Regression	polrSummary	PolrSummaryResult
+Regression	polrVcov	PolrVcovResult
+Regression	psiHuber	PsiResult
+Regression	qvcalc	QvcalcResult
+Regression	rlm	RlmResult
+Regression	rlmSummary	RlmSummaryResult
+Regression	rlmVcov	RlmVcovResult
+Regression	rq	RqResult
+Regression	rqAnova	RqWaldResult | RqWaldResult[] | RqWaldResult | RqWaldResult[]
+Regression	rqPredict	number[] | number[][]
+Regression	rqPredictInterval	RqPredictResult
+Regression	rqSummary	RqSummaryResult
+Regression	tobit	TobitResult
+Regression	tobitSummary	TobitSummaryResult
+Regression	worstErrors	[number, number]
+Smoothing	anovaLoess	AnovaLoessResult
+Smoothing	backSpline	PolySpline
+Smoothing	bs	SplineBasis
+Smoothing	interpSpline	SplineObject
+Smoothing	isoreg	IsoregResult
+Smoothing	ksmooth	{ x: number[]; y: number[]; }
+Smoothing	loess	LoessResult
+Smoothing	loessSmooth	{ x: number[]; y: number[]; }
+Smoothing	ns	SplineBasis
+Smoothing	periodicSpline	BSpline
+Smoothing	polySpline	PolySpline
+Smoothing	ppr	PprResult
+Smoothing	predictBasis	SplineBasis
+Smoothing	predictLoess	{ fit: number[]; se?: number[]; residualScale?: number; df?: number; }
+Smoothing	predictSpline	{ x: number[]; y: number[]; }
+Smoothing	runmed	RunmedResult
+Smoothing	smoothSpline	SmoothSplineResult
+Smoothing	supsmu	{ x: number[]; y: number[]; }
+Smoothing	tukeySmooth	TukeySmoothResult
+Survival analysis	clogit	ClogitResult
+Survival analysis	coxZph	CoxZphResult
+Survival analysis	coxph	CoxphResult | CoxphFormulaResult
+Survival analysis	crr	CrrResult
+Survival analysis	cuminc	CumincResult
+Survival analysis	rmst2	Rmst2Result
+Survival analysis	seSpPPVNPV	SeSpPPVNPVResult
+Survival analysis	survSplit	DataFrame
+Survival analysis	survdiff	SurvdiffResult
+Survival analysis	survfit	SurvfitResult | SurvfitCoxphResult
+Survival analysis	survfitCoxph	SurvfitCoxphResult
+Survival analysis	survivalROC	SurvivalROCResult
+Survival analysis	survreg	SurvregResult
+Survival analysis	survregPredict	number[] | number[][] | SurvregPredictionResult
+Survival analysis	survregResiduals	number[] | number[][]
+Survival analysis	timeROC	TimeROCResult
+Survival analysis	timeROCAucCurve	TimeROCAucCurveResult
+Survival analysis	timeROCAucDiff	TimeROCAucDiffResult
+Survival analysis	timeROCCompare	TimeROCCompareResult
+Survival analysis	timeROCConfint	TimeROCConfintResult
+Survival analysis	timepoints	TimepointsResult
+Survival analysis	tmerge	DataFrame
+Survival analysis	tmergeCounts	Record<string, Record<TmergeMatchType, number>>
+Time series	accuracy	{ training: AccuracyRow; test?: AccuracyRow; }
+Time series	acf	AcfResult
+Time series	adfTest	TseriesTest
+Time series	ar	ArResult
+Time series	arima	ArimaResult
+Time series	arima0	ArimaResult
+Time series	arimaorder	Record<string, number>
+Time series	autoArima	AutoArimaResult
+Time series	boxTest	{ statistic: number; parameter: number; pValue: number; method: string; warnings: string[]; }
+Time series	ccf	AcfResult
+Time series	checkresiduals	{ statistic: number; parameter: number; pValue: number; lag: number; warnings: string[]; }
+Time series	cpgram	CpgramResult
+Time series	croston	{ mean: number[]; fitted: number[]; method: string; warnings: string[]; }
+Time series	cvLm	{ CV: number; AIC: number; AICc: number; BIC: number; AdjR2: number; }
+Time series	decompose	DecomposeResult
+Time series	dmTest	{ statistic: number; parameter: number; pValue: number; warnings: string[]; }
+Time series	easterSunday	[number, number]
+Time series	ets	EtsResult
+Time series	fft	ComplexVector
+Time series	forecast	ForecastOutput
+Time series	forecastArima	ForecastArimaResult
+Time series	forecastEts	EtsForecast
+Time series	forecastFromArima	ForecastResult
+Time series	forecastStlm	ForecastOutput
+Time series	fourier	{ names: string[]; columns: number[][]; }
+Time series	holt	SimpleForecast
+Time series	holtWinters	HoltWintersResult
+Time series	hw	SimpleForecast
+Time series	jarqueBeraTest	TseriesTest
+Time series	kalmanForecast	KalmanForecastResult
+Time series	kalmanLike	KalmanLikeResult
+Time series	kalmanRun	KalmanRunResult
+Time series	kalmanSmooth	KalmanSmoothResult
+Time series	kernapply	number[] | number[][] | Kernel
+Time series	kernel	Kernel
+Time series	kpssTest	TseriesTest
+Time series	makeArima	StateSpaceModel
+Time series	meanf	SimpleForecast
+Time series	mstl	MstlResult
+Time series	mvfft	ComplexVector[]
+Time series	naive	SimpleForecast
+Time series	ocsbTest	{ statistic: number; critical: number; lagOrder: number; warnings: string[]; }
+Time series	pacf	AcfResult
+Time series	poTest	TseriesTest
+Time series	ppTest	TseriesTest
+Time series	predictAr	{ pred: number[]; se: number[]; }
+Time series	predictArima	PredictArimaResult
+Time series	predictHoltWinters	{ fit: number[]; upr?: number[]; lwr?: number[]; }
+Time series	runsTest	TseriesTest
+Time series	rwf	SimpleForecast
+Time series	ses	SimpleForecast
+Time series	snaive	SimpleForecast
+Time series	specAr	SpecArResult
+Time series	specPgram	SpecResult
+Time series	spectrum	SpecArResult | SpecResult
+Time series	stl	StlResult
+Time series	stlf	SimpleForecast
+Time series	stlm	StlmResult
+Time series	structTS	StructTSResult
+Time series	terasvirtaTest	TseriesTest
+Time series	thetaf	SimpleForecast
+Time series	tsSmooth	Record<string, number[]>
+Time series	tsdiag	TsdiagResult
+Time series	tslm	TslmResult
+Time series	tsoutliers	{ index: number[]; replacements: number[]; }
+Time series	whiteTest	TseriesTest

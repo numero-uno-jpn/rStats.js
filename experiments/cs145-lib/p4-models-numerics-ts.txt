@@ -1,0 +1,80 @@
+qcc xbar confidence.level 0.9 nsigmas -1e-6 : 1.456990334 3.476343000 
+epi.sssupb alpha 1 : 2 
+epi.ssninfb alpha 1 : 1 
+confint.rma level -1e-6 : ERROR Argument 'level' must be between 0 and 100. 
+confint.rma level 0 : 0.005920665768 0.012333129608 0.012333129608 
+predict.rma.mv level -1e-6 : ERROR Argument 'level' must be between 0 and 100. 
+rma.mv Rscale bad : ERROR 'arg' should be one of “none”, “cor”, “cor0”, “cov0” 
+rma.glmm level -1e-6 : ERROR Argument 'level' must be between 0 and 100. 
+rma.peto ai 0.5 : -1.428749913 
+emmprep sigma -1e-6 : emmGrid 
+step steps 2.5 :     - z 
+step steps 0.5 :     - z 
+step steps 0 :  
+loglm start -1e-6 : ERROR incorrect specification of 'table' or 'start' 
+profile.mle alpha 1 : 1 
+profile.mle alpha 1.000001 : ERROR missing value where TRUE/FALSE needed [warnings: NaNs produced ] 
+profile.mle alpha 0 : ERROR missing value where TRUE/FALSE needed [warnings: NaNs produced ] 
+multinom contrasts 'bad' : 15.95628876 [warnings: non-list contrasts argument ignored ] 
+multinom contrasts list(g = 'contr.bad') : ERROR object 'contr.bad' of mode 'function' was not found 
+polr contrasts 'bad' : ERROR variable lengths differ (found for '(contrasts)') 
+glmer nAGQ 100.0001 : 0.2509943200 0.3242514183 
+glmer nAGQ 100.9 : 0.2509943200 0.3242514183 
+glmer nAGQ 2.5 : 0.2512685094 0.3242467214 
+plot.lm id.n -1 : ERROR 'id.n' must be in {1,..,5} 
+plot.lm id.n 0.5 : drawn 
+matrix(0, 2, ncol = 0.5) : 2 0 
+matrix(1:6, ncol = 0.5) : ERROR data is too long 
+seq length.out -1e-6 :  
+seq length.out 1e-6 : 0 
+approx n 0.999999 :  1 10 
+spline n 0.999999 : 1 1 
+grad eps -1e-6 : 2.0000000000 0.9999999995 
+grad d -1e-6 : 1.999999998 1.000000000 
+grad simple eps -1e-6 : 1.999999 1.000000 
+nlminb abs.tol -1e-06 : -1.2                                                    1                                                       1                                                       'control' component 'abs.tol' = -1e-06, is out of range 
+nlminb rel.tol 0.100001 : -1.2                                                      1                                                         1                                                         'control' component 'rel.tol' = 0.100001, is out of range 
+nlminb x.tol 1.000001 : -1.2                                             1                                                1                                                'control' component 'x.tol' = 1, is out of range 
+nlminb step.min -1e-06 : -1.2                                                     1                                                        1                                                        'control' component 'step.min' = -1e-06, is out of range 
+nlminb scale.init -10.00001 : -1.2                                                    1                                                       1                                                       'control' component 'scale.init' = -10, is out of range 
+nlminb diff.g 1.000001 : -1.2                                              1                                                 1                                                 'control' component 'diff.g' = 1, is out of range 
+uniroot maxiter 1.5 : ERROR invalid format '%d'; use format %f, %e, %g or %a for numeric objects 
+ppr default : 0.01829586165 
+ppr optlevel -1 : 0 
+ppr optlevel 4 : 0.01829586165 
+ppr optlevel 0.5 : 0 
+ppr optlevel 2.5 : 0.01829586165 
+ppr bass -1e-06 : 0.01829586165 
+ppr bass 10.00001 : 0.01829586165 
+ppr span -1e-06 : 0.01829586165 
+ppr span 1.000001 : 0.4421365347 
+runmed k -1e-06 : 1 9 2 8 3 7 4 [warnings: 'k' must be odd!  Changing 'k' to 1 ] 
+runmed k 0 : 1 9 2 8 3 7 4 [warnings: 'k' must be odd!  Changing 'k' to 1 ] 
+runmed k -3 : ERROR 'k' must be positive 
+smooth.spline df 1 : 1.999999943e+01 3.281785801e-13 [warnings: not using invalid df; must have 1 < df <= n := #{unique x} = 20 ] 
+smooth.spline df 0.999999 : 1.999999943e+01 3.281785801e-13 [warnings: not using invalid df; must have 1 < df <= n := #{unique x} = 20 ] 
+acf lag.max -1e-6 : 1 
+acf lag.max -0.5 : 1 
+ccf lag.max -1e-6 : 0.2287595146 
+Box.test lag -1e-06 : NA  0 NA 
+Box.test lag 0 : NA  0 NA 
+Box.test lag 1.5 : 1.589896425e+01 1.000000000e+00 6.681527196e-05 
+bizdays ts start 2000.5 : 20 23 20 
+bizdays ts start c(2000, 1.5) : 21 23 20 
+monthdays ts start c(2000, 1.5) : NA NA NA 
+holt h 2.5 : 2.917989398 2.928745007 
+ses h 2.5 : 2.906475591 2.906475591 
+kernel dirichlet r -1e-06 : ERROR 'r' is less than 0 
+kernel dirichlet r 0 : 0.2 0.2 0.2 
+kernel dirichlet r 1.5 :  1.00  0.25 -0.25 
+kernel fejer r -1e-6 : ERROR 'r' is less than 1 
+ndiffs alpha 0.009999 : 0 [warnings: Specified alpha value is less than the minimum, setting alpha=0.01 ] 
+ndiffs alpha 0.100001 : 1 [warnings: Specified alpha value is larger than the maximum, setting alpha=0.1 ] 
+ocsb.test maxlag -1 : ERROR argument must be coercible to non-negative integer 
+ocsb.test maxlag 0 : -2.099183633 
+ocsb.test maxlag 1 : -1.241881773 
+ocsb.test maxlag 0.5 : ERROR incorrect number of dimensions 
+spec.ar n.freq 0.999999 : 0 
+spec.ar n.freq 2.5 : 0.00 0.25 0.50 
+spec.pgram spans 2.5 : 0.15124481632 4.77757464960 0.01591172116 
+spec.pgram spans 2 : 0.15124481632 4.77757464960 0.01591172116 

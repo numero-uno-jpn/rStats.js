@@ -1,0 +1,181 @@
+{
+ "$comment": "1.44.5: the scalar numeric options whose NaN has a meaning of its own (its documented default or 'estimated'), by function (\"*\": every option): not errors in checkOptions (scripts/option-keys.mjs --write puts them in NAN_OPTIONS of src/internal/nullableOptions.ts). Any other NaN option is R's NA and an error, as a null one; the distributions' and random numbers' parameters keep NaN (R's NA propagates) and are found by the script.",
+ "handled": {
+  "approx": [
+   "yleft",
+   "yright",
+   "rule"
+  ],
+  "tmerge": [
+   "tdcstart"
+  ],
+  "metamean": [
+   "nullEffect"
+  ],
+  "metarate": [
+   "nullEffect"
+  ],
+  "metaprop": [
+   "nullEffect"
+  ],
+  "rmaMv": [
+   "sigma2",
+   "tau2",
+   "rho",
+   "gamma2",
+   "phi"
+  ],
+  "distSummary": [
+   "*"
+  ],
+  "mad": [
+   "center",
+   "constant"
+  ],
+  "meanAD": [
+   "center"
+  ],
+  "mean": [
+   "trim"
+  ],
+  "diag": [
+   "nrow"
+  ],
+  "diff": [
+   "lag"
+  ],
+  "grad": [
+   "eps"
+  ],
+  "hessian": [
+   "eps",
+   "zeroTol"
+  ],
+  "jacobian": [
+   "eps"
+  ],
+  "prcomp": [
+   "rank"
+  ],
+  "seq": [
+   "by",
+   "lengthOut"
+  ],
+  "uniroot": [
+   "fLower",
+   "fUpper"
+  ],
+  "nlminb": [
+   "control.relTol"
+  ],
+  "coeftest": [
+   "df"
+  ],
+  "cuminc": [
+   "rho"
+  ],
+  "emmSummary": [
+   "sigma"
+  ],
+  "sample": [
+   "replace"
+  ],
+  "optimize": [
+   "tol"
+  ],
+  "svd": [
+   "nu",
+   "nv"
+  ],
+  "fisherTest": [
+   "B"
+  ],
+  "pretty": [
+   "highUBias",
+   "shrinkSml",
+   "u5Bias"
+  ],
+  "optim": [
+   "control.lmm"
+  ],
+  "pivotWider": [
+   "valuesFill"
+  ],
+  "lmer": [
+   "REML"
+  ],
+  "density": [
+   "bw"
+  ],
+  "glmnet": [
+   "lowerLimits"
+  ],
+  "lmerContest": [
+   "rhs",
+   "joint",
+   "confint"
+  ],
+  "glmSummary": [
+   "dispersion"
+  ],
+  "powerTTest": [
+   "delta"
+  ],
+  "step": [
+   "k"
+  ],
+  "free1way": [
+   "mu"
+  ],
+  "wilcoxTest": [
+   "correct"
+  ],
+  "readSav": [
+   "nMax"
+  ],
+  "readDta": [
+   "nMax"
+  ],
+  "readPor": [
+   "nMax"
+  ],
+  "readSas": [
+   "nMax"
+  ],
+  "readXpt": [
+   "nMax"
+  ],
+  "powerAnovaTest": [
+   "groups"
+  ],
+  "lmerAnova": [
+   "refit"
+  ],
+  "glmerAnova": [
+   "refit"
+  ],
+  "pwrAnovaTest": [
+   "f"
+  ],
+  "pwrTTest": [
+   "d"
+  ],
+  "pwrT2nTest": [
+   "n1"
+  ]
+ },
+ "reasons": {
+  "approx": "yleft and yright default to NaN for rule 1 (R's NA outside the data)",
+  "tmerge": "tdcstart defaults to NaN (R's NA before the first time)",
+  "metamean": "nullEffect defaults to NaN: no test of the effects",
+  "metarate": "nullEffect defaults to NaN: no test of the effects",
+  "metaprop": "nullEffect defaults to NaN: no test of the effects",
+  "rmaMv": "a NaN (or null) fixed variance component is estimated, as metafor's NA",
+  "distSummary": "* (every option): a distribution's parameters, NaN propagates to the summary as in the d/p/q functions",
+  "mad, meanAD": "center and constant NaN give NaN (R's NA propagates; 1.44.3 H4 for null)",
+  "readSav, readDta, readPor, readSas, readXpt": "nMax NaN reads every row, as haven's n_max = NA",
+  "pivotWider": "valuesFill NaN is a fill value of its own",
+  "own checks": "diag, diff, grad, hessian, jacobian, prcomp, seq, uniroot, nlminb, coeftest, cuminc, emmSummary, sample, optimize, approx (rule), svd, fisherTest, pretty, optim, mean, lmer, density, glmnet, lmerContest, glmSummary, powerTTest, step, free1way, wilcoxTest: the function checks NaN itself with R's message or its own (the full tests and test/precleanroomBits.test.ts of 1.44.5 showed each); svd (nv), pretty (u5Bias), powerAnovaTest (groups); pwrAnovaTest (f); pwrTTest (d); pwrT2nTest (n1)",
+  "logical options": "lmer's REML, lmerContest's joint and confint, lmerAnova's and glmerAnova's refit: a NaN for a logical option is lmerTest's TypeError (\"argument is not interpretable as logical\"), the function's own check"
+ }
+}

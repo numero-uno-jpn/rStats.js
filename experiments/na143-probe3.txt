@@ -1,0 +1,61 @@
+kruskal none : 7.681818182 
+fligner none : 0.4398357589 
+bartlett none : 0.2055430749 
+friedman none : ERROR: not an unreplicated complete block design 
+quade none : ERROR: not an unreplicated complete block design 
+Page test none : ERROR: argument "groups" is missing, with no default 
+kruskal omit : 7.681818182 
+fligner omit : 0.4398357589 
+bartlett omit : 0.2055430749 
+friedman omit : ERROR: not an unreplicated complete block design 
+quade omit : ERROR: not an unreplicated complete block design 
+Page test omit : ERROR: argument "groups" is missing, with no default 
+kruskal exclude : 7.681818182 
+fligner exclude : 0.4398357589 
+bartlett exclude : 0.2055430749 
+friedman exclude : ERROR: not an unreplicated complete block design 
+quade exclude : ERROR: not an unreplicated complete block design 
+Page test exclude : ERROR: argument "groups" is missing, with no default 
+kruskal fail : ERROR: missing values in object 
+fligner fail : ERROR: missing values in object 
+bartlett fail : ERROR: missing values in object 
+friedman fail : ERROR: missing values in object 
+quade fail : ERROR: missing values in object 
+Page test fail : ERROR: argument "groups" is missing, with no default 
+kruskal pass : 7.681818182 
+fligner pass : 0.4398357589 
+bartlett pass : 0.2055430749 
+friedman pass : 6 
+quade pass : 5.4 
+Page test pass : ERROR: argument "groups" is missing, with no default 
+kruskal complete : 7.681818182 
+fligner complete : 0.4398357589 
+bartlett complete : 0.2055430749 
+friedman 3 blocks : ERROR: not an unreplicated complete block design 
+quade 3 blocks : ERROR: not an unreplicated complete block design 
+Page test 3 blocks : ERROR: argument "groups" is missing, with no default 
+lm.influence lm names: hat coefficients sigma wt.res 
+   hat dim/len: 10 rows 3 and 5: 0 0 
+   coefficients dim/len: 10 rows 3 and 5: 0 0 0 0 
+   sigma dim/len: 10 rows 3 and 5: 0.160698 0.160698 
+   wt.res dim/len: 10 rows 3 and 5: NA NA 
+influence lm names: hat coefficients sigma wt.res 
+   hat dim/len: 10 rows 3 and 5: 0 0 
+   coefficients dim/len: 10 rows 3 and 5: 0 0 0 0 
+   sigma dim/len: 10 rows 3 and 5: 0.160698 0.160698 
+   wt.res dim/len: 10 rows 3 and 5: NA NA 
+lm.influence glm names: hat coefficients sigma wt.res 
+   hat dim/len: 10 rows 3 and 5: 0 0 
+   coefficients dim/len: 10 rows 3 and 5: 0 0 0 0 
+   sigma dim/len: 10 rows 3 and 5: 0.7834778 0.7834778 
+   wt.res dim/len: 10 rows 3 and 5: NA NA 
+influence glm names: hat coefficients sigma wt.res pear.res dev.res 
+   hat dim/len: 10 rows 3 and 5: 0 0 
+   coefficients dim/len: 10 rows 3 and 5: 0 0 0 0 
+   sigma dim/len: 10 rows 3 and 5: 0.7834778 0.7834778 
+   wt.res dim/len: 10 rows 3 and 5: NA NA 
+   pear.res dim/len: 10 rows 3 and 5: NA NA 
+   dev.res dim/len: 10 rows 3 and 5: NA NA 
+do.coef FALSE: hat NA sigma wt.res 
+lm sigma: 0.1606980335  glm sqrt(deviance/df): 0.8627224495  glm sqrt(pearson/df): 0.7834738383 
+lm sigma rows 1, 2: 0.1640640837 0.1534503104 

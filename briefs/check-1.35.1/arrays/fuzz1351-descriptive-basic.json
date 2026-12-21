@@ -1,0 +1,907 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-descriptive-basic.R (1.35.1 P3): R's descriptive statistics of one sample (two for cov and cor, a matrix for scale and medpolish) on their options and the input axes (the factors file's, largeN outside the arrays). Extra factors: cut's breaks (a count, 1, a vector inside the range, the range), findInterval's vec (several, one, with ties, empty) and ppoints' n (a count, 0, a vector, above 10).",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013
+  ],
+  "functions": {
+    "sum": {
+      "export": "sum",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "prod": {
+      "export": "prod",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "mean": {
+      "export": "mean",
+      "factors": [
+        "trim",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      },
+      "custom": [
+        "trim"
+      ]
+    },
+    "weighted.mean": {
+      "export": "weightedMean",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "var": {
+      "export": "variance",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "sd": {
+      "export": "sd",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "median": {
+      "export": "median",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "range": {
+      "export": "range",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "cumsum": {
+      "export": "cumsum",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "cumprod": {
+      "export": "cumprod",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "cummax": {
+      "export": "cummax",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "cummin": {
+      "export": "cummin",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "fivenum": {
+      "export": "fivenum",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "unique": {
+      "export": "unique",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "diff": {
+      "export": "diff",
+      "factors": [
+        "lag",
+        "differences",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ]
+    },
+    "quantile": {
+      "export": "quantile",
+      "factors": [
+        "type",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      },
+      "custom": [
+        "type"
+      ]
+    },
+    "IQR": {
+      "export": "IQR",
+      "factors": [
+        "type",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      },
+      "custom": [
+        "type"
+      ]
+    },
+    "mad": {
+      "export": "mad",
+      "factors": [
+        "center",
+        "constant",
+        "low",
+        "high",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "rank": {
+      "export": "rank",
+      "factors": [
+        "tiesMethod",
+        "naLast",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "tiesMethod": "ties.method",
+        "naLast": "na.last"
+      },
+      "custom": [
+        "naLast"
+      ]
+    },
+    "cov": {
+      "export": "cov",
+      "factors": [
+        "method",
+        "use",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "method",
+        "use"
+      ]
+    },
+    "cor": {
+      "export": "cor",
+      "factors": [
+        "method",
+        "use",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "method",
+        "use"
+      ]
+    },
+    "tabulate": {
+      "export": "tabulate",
+      "factors": [
+        "nbins",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "table": {
+      "export": "table",
+      "factors": [
+        "useNA",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "cut": {
+      "export": "cut",
+      "factors": [
+        "right",
+        "includeLowest",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "breaks"
+      ],
+      "r": {
+        "includeLowest": "include.lowest"
+      },
+      "extra": {
+        "breaks": [
+          "default",
+          "one",
+          "vector",
+          "narrow"
+        ]
+      }
+    },
+    "findInterval": {
+      "export": "findInterval",
+      "factors": [
+        "rightmostClosed",
+        "allInside",
+        "leftOpen",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "vec"
+      ],
+      "r": {
+        "rightmostClosed": "rightmost.closed",
+        "allInside": "all.inside",
+        "leftOpen": "left.open"
+      },
+      "extra": {
+        "vec": [
+          "default",
+          "one",
+          "ties",
+          "empty"
+        ]
+      }
+    },
+    "hist": {
+      "export": "hist",
+      "factors": [
+        "breaks",
+        "right",
+        "includeLowest",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "includeLowest": "include.lowest"
+      },
+      "custom": [
+        "breaks"
+      ]
+    },
+    "pretty": {
+      "export": "pretty",
+      "factors": [
+        "n",
+        "minN",
+        "shrinkSml",
+        "highUBias",
+        "u5Bias",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "minN": "min.n",
+        "shrinkSml": "shrink.sml",
+        "highUBias": "high.u.bias",
+        "u5Bias": "u5.bias"
+      }
+    },
+    "ecdf": {
+      "export": "ecdf",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "density": {
+      "export": "density",
+      "factors": [
+        "bw",
+        "adjust",
+        "kernel",
+        "weights",
+        "n",
+        "from",
+        "to",
+        "cut",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      },
+      "custom": [
+        "bw",
+        "kernel",
+        "weights"
+      ]
+    },
+    "bw.nrd0": {
+      "export": "bwNrd0",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "bw.nrd": {
+      "export": "bwNrd",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "ppoints": {
+      "export": "ppoints",
+      "factors": [
+        "a",
+        "n"
+      ],
+      "extra": {
+        "n": [
+          "default",
+          "zero",
+          "vector",
+          "large"
+        ]
+      }
+    },
+    "qqnorm": {
+      "export": "qqnorm",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "boxplot.stats": {
+      "export": "boxplotStats",
+      "factors": [
+        "coef",
+        "doConf",
+        "doOut",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "doConf": "do.conf",
+        "doOut": "do.out"
+      }
+    },
+    "Skew": {
+      "export": "skewness",
+      "factors": [
+        "type",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "type"
+      ]
+    },
+    "Kurt": {
+      "export": "kurtosis",
+      "factors": [
+        "type",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "type"
+      ]
+    },
+    "Gmean": {
+      "export": "geometricMean",
+      "factors": [
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "CoefVar": {
+      "export": "cv",
+      "factors": [
+        "unbiased",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "MeanAD": {
+      "export": "meanAD",
+      "factors": [
+        "center",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "center"
+      ]
+    },
+    "Mode": {
+      "export": "modes",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "na.omit": {
+      "export": "naOmit",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "complete.cases": {
+      "export": "completeCases",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "qqline": {
+      "export": "qqline",
+      "factors": [
+        "probs",
+        "qtype",
+        "distribution",
+        "datax",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "probs",
+        "distribution"
+      ]
+    },
+    "scale": {
+      "export": "scale",
+      "factors": [
+        "center",
+        "scale",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "center",
+        "scale"
+      ]
+    },
+    "medpolish": {
+      "export": "medpolish",
+      "factors": [
+        "eps",
+        "maxiter",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    }
+  }
+}

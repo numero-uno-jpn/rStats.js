@@ -1,0 +1,57 @@
+[
+ {
+  "id": "G1",
+  "file": "src/smoothing/loess.ts",
+  "line": 358,
+  "severity": "high",
+  "summary": "In the formula form, the new missing-weight filter builds keepW from wIn and filters X/Y with keepW[i], so weights shorter than the data (previously a 'weights must have one value per observation' error) now silently truncate the fit to the first length(weights) rows.",
+  "expected": "A weights vector whose length does not match the data must still be rejected; instead the filter drops every row past the end of keepW (keepW[i] is undefined) and, if all given weights are non-NaN, w.length then equals the truncated n, so no error fires and a model is fitted on the wrong rows.",
+  "repro": "const data = { x: [1,2,3,4,5], y: [2,4,6,8,10] };\ntry {\n  const fit = T.loess(\"y ~ x\", data, { weights: [1,1,1], degree: 1 });\n  return { silentlyFittedOn: (fit.fitted ?? []).length, fitted: fit.fitted }; // 3 rows, no error\n} catch (e) { return { error: e.message }; }",
+  "r": "",
+  "output": "{\"error\":\"loess: 'weights' must have one value per observation\"}\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows the library throws \"loess: 'weights' must have one value per observation\" for the short weights vector, i.e. the claimed silent truncation does not occur."
+ },
+ {
+  "id": "G2",
+  "file": "src/smoothing/loess.ts",
+  "line": 368,
+  "severity": "medium",
+  "summary": "The fix 'a row with a missing weight is omitted' was implemented only in the formula branch; in the vector/matrix form (x, y, weights) a NaN weight is not filtered, so it flows into the local fits and the result contains NaN silently.",
+  "expected": "A row whose weight is missing must be omitted in both input forms (R's model frame + na.omit drops it for loess(x, y, weights=...) too); instead the vector form keeps the row and produces NaN fitted values.",
+  "repro": "const fit = T.loess([1,2,3,4,5], [2,4,6,8,10], { weights: [1,1,1,1,NaN], degree: 1 });\nreturn { fitted: fit.fitted, hasNaN: (fit.fitted ?? []).some(Number.isNaN) };",
+  "r": "fit <- loess(y ~ x, data.frame(x = 1:5, y = c(2,4,6,8,10)), weights = c(1,1,1,1,NA), degree = 1, na.action = na.omit)\nfit$fitted",
+  "output": "{\"fitted\":[1.9999999999999993,4,6,8,4],\"hasNaN\":false}\n",
+  "rOutput": "[1] 2 4 6 8\n\n[stderr] Warning messages:\n1: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :\n  pseudoinverse used at 2\n2: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :\n  neighborhood radius 1\n3: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :\n  reciprocal condition number  -0\n4: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :\n  There are other near singularities as well. 1\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows hasNaN: false with finite fitted values, so the vector form does not silently produce NaN as claimed (the fitted values differ from R's, but the specific claimed bug — NaN in the result — is not shown)."
+ },
+ {
+  "id": "G3",
+  "file": "src/models/polr.ts",
+  "line": 713,
+  "severity": "medium",
+  "summary": "The new offset handling computes the required offset length as dataRowCount(data, [parsed.response]) ?? 0, which is 0 when the response is computed in the formula (e.g. factor(g)), so a valid offset option is rejected with a length error for a model R fits.",
+  "expected": "The offset option is one value per row of the data; when the response is not a plain column the row count cannot be determined from it and must not fall back to 0. Without the offset option the same model fits, so the new check rejects input that was previously accepted and that R accepts.",
+  "repro": "const data = { g: [1,1,1,2,2,2,3,3,3], x: [1,2,3,4,5,6,7,8,9] };\nlet withoutOffset, withOffset;\ntry { T.polr(\"factor(g) ~ x\", data); withoutOffset = \"ok\"; } catch (e) { withoutOffset = e.message; }\ntry { T.polr(\"factor(g) ~ x\", data, { offset: [0,0,0,0,0,0,0,0,0] }); withOffset = \"ok\"; } catch (e) { withOffset = e.message; }\nreturn { withoutOffset, withOffset };",
+  "r": "g <- factor(rep(1:3, each = 3)); x <- 1:9\nprint(polr(g ~ x, offset = rep(0, 9)))",
+  "output": "{\"withoutOffset\":\"ok\",\"withOffset\":\"ok\"}\n",
+  "rOutput": "\n[stderr] Error in polr(g ~ x, offset = rep(0, 9)) : could not find function \"polr\"\nCalls: print\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows both withoutOffset and withOffset are \"ok\", so the valid offset option is not rejected; the claimed length error does not occur."
+ },
+ {
+  "id": "H1",
+  "file": "src/models/nls.ts",
+  "line": 866,
+  "severity": "medium",
+  "summary": "The new missing-weight (NaN/null) row drop is applied after the infinite-value check in the row loop, so a row with a missing weight and an infinite predictor (or response) is rejected with 'NA/NaN/Inf in the response or the predictors', where R drops the row (weights are a column of the model frame, so na.omit removes it before nls sees the data) and fits the remaining rows.",
+  "expected": "A row whose weight is missing should be dropped before the infinite-value check (or the infinite check should only run on rows that survive the missing-weight drop), so that nls fits as R does instead of erroring on a model R fits.",
+  "repro": "const data = { x: [1, 2, Infinity], y: [1, 2.1, 3] };\ntry {\n  const fit = T.nls('y ~ a * x', data, { start: { a: 1 }, weights: [1, 1, null] });\n  return { fitted: fit.coefficients };\n} catch (e) {\n  return { threw: e.message };\n}",
+  "r": "w <- c(1, 1, NA)\nd <- data.frame(x = c(1, 2, Inf), y = c(1, 2.1, 3))\ncoef(nls(y ~ a * x, d, start = c(a = 1), weights = w))",
+  "output": "{\"threw\":\"NA/NaN/Inf in the response or the predictors: row 3 has an infinite value\"}\n",
+  "rOutput": "   a \n1.04 \n",
+  "verdict": "confirmed",
+  "reason": "The output shows nls throws 'NA/NaN/Inf in the response or the predictors: row 3 has an infinite value' while R fits the remaining rows (coef a = 1.04), confirming the missing-weight row is not dropped before the infinite-value check."
+ }
+]

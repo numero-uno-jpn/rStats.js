@@ -1,0 +1,1458 @@
+{
+ "l:p-value": {
+  "en": "p-value",
+  "before": "p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "p 값",
+  "why": "jamovi p-value term"
+ },
+ "l:confidence level": {
+  "en": "confidence level",
+  "before": "신뢰수준",
+  "jamovi": [
+   [
+    "confidence level",
+    "신뢰 수준"
+   ]
+  ],
+  "after": "신뢰 수준",
+  "why": "jamovi term spacing"
+ },
+ "l:lower": {
+  "en": "lower",
+  "before": "하한",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ],
+  "after": "하한계",
+  "why": "jamovi lower-bound term"
+ },
+ "l:upper": {
+  "en": "upper",
+  "before": "상한",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ],
+  "after": "상한계",
+  "why": "jamovi upper-bound term"
+ },
+ "l:fitted values": {
+  "en": "fitted values",
+  "before": "적합값",
+  "jamovi": [
+   [
+    "fitted",
+    "적합된"
+   ],
+   [
+    "values",
+    "번는드"
+   ]
+  ],
+  "after": "적합값",
+  "why": "jamovi entry is garbled"
+ },
+ "l:p-value of F": {
+  "en": "p-value of F",
+  "before": "F의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "F의 p 값",
+  "why": "jamovi p-value term"
+ },
+ "l:observed": {
+  "en": "observed",
+  "before": "관측 도수",
+  "jamovi": [
+   [
+    "observed",
+    "관찰값"
+   ]
+  ],
+  "after": "관찰값",
+  "why": "jamovi observed term"
+ },
+ "l:expected": {
+  "en": "expected",
+  "before": "기대 도수",
+  "jamovi": [
+   [
+    "expected",
+    "기대값"
+   ]
+  ],
+  "after": "기대값",
+  "why": "jamovi expected term"
+ },
+ "l:counts": {
+  "en": "counts",
+  "before": "도수",
+  "jamovi": [
+   [
+    "counts",
+    "개수들"
+   ]
+  ],
+  "after": "도수",
+  "why": "jamovi form awkward, current is standard"
+ },
+ "l:group": {
+  "en": "group",
+  "before": "집단",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ],
+  "after": "집단",
+  "why": "jamovi sense is members, not statistical group"
+ },
+ "l:columns": {
+  "en": "columns",
+  "before": "열",
+  "jamovi": [
+   [
+    "columns",
+    "열들"
+   ]
+  ],
+  "after": "열",
+  "why": "jamovi plural form awkward"
+ },
+ "l:linear predictors": {
+  "en": "linear predictors",
+  "before": "선형 예측값",
+  "jamovi": [
+   [
+    "predictors",
+    "독립변수"
+   ]
+  ],
+  "after": "선형 예측값",
+  "why": "jamovi term means independent variable"
+ },
+ "l:CI lower": {
+  "en": "CI lower",
+  "before": "신뢰구간 하한",
+  "jamovi": [
+   [
+    "ci lower",
+    "신뢰구간 하한계"
+   ]
+  ],
+  "after": "신뢰구간 하한계",
+  "why": "jamovi CI lower term"
+ },
+ "l:CI upper": {
+  "en": "CI upper",
+  "before": "신뢰구간 상한",
+  "jamovi": [
+   [
+    "ci upper",
+    "신뢰구간 상한계"
+   ]
+  ],
+  "after": "신뢰구간 상한계",
+  "why": "jamovi CI upper term"
+ },
+ "l:p-value of QM": {
+  "en": "p-value of QM",
+  "before": "QM의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "QM의 p 값",
+  "why": "jamovi p-value term"
+ },
+ "l:p-value of QE": {
+  "en": "p-value of QE",
+  "before": "QE의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "QE의 p 값",
+  "why": "jamovi p-value term"
+ },
+ "l:p-value of Q": {
+  "en": "p-value of Q",
+  "before": "Q의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "Q의 p 값",
+  "why": "jamovi p-value term"
+ },
+ "l:factor levels": {
+  "en": "factor levels",
+  "before": "요인 수준",
+  "jamovi": [
+   [
+    "factor",
+    "연디"
+   ]
+  ],
+  "after": "요인 수준",
+  "why": "jamovi entry is garbled"
+ },
+ "l:p-values": {
+  "en": "p-values",
+  "before": "p 값",
+  "jamovi": [
+   [
+    "values",
+    "번는드"
+   ]
+  ],
+  "after": "p 값",
+  "why": "already matches jamovi p-value"
+ },
+ "l:lower limit": {
+  "en": "lower limit",
+  "before": "하한",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ],
+  "after": "하한계",
+  "why": "jamovi lower-bound term"
+ },
+ "l:upper limit": {
+  "en": "upper limit",
+  "before": "상한",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ],
+  "after": "상한계",
+  "why": "jamovi upper-bound term"
+ },
+ "l:mean square": {
+  "en": "mean square",
+  "before": "평균제곱",
+  "jamovi": [
+   [
+    "mean square",
+    "평균 제곱"
+   ]
+  ],
+  "after": "평균 제곱",
+  "why": "jamovi term spacing"
+ },
+ "l:simulations": {
+  "en": "simulations",
+  "before": "시뮬레이션",
+  "jamovi": [
+   [
+    "simulations",
+    "모의 실험"
+   ]
+  ],
+  "after": "모의 실험",
+  "why": "jamovi simulations term"
+ },
+ "l:maximum R-squared": {
+  "en": "maximum R-squared",
+  "before": "최대 R²",
+  "jamovi": [
+   [
+    "maximum",
+    "최대값"
+   ]
+  ],
+  "after": "최대 R²",
+  "why": "current fits better than jamovi maximum"
+ },
+ "l:total sum of squares": {
+  "en": "total sum of squares",
+  "before": "총제곱합",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ],
+  "after": "총제곱합",
+  "why": "jamovi total means whole, not sum"
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "군내 총제곱합",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ],
+  "after": "군내 총제곱합",
+  "why": "jamovi total means whole, not sum"
+ },
+ "l:Pearson residuals": {
+  "en": "Pearson residuals",
+  "before": "Pearson 잔차",
+  "jamovi": [
+   [
+    "pearson residuals",
+    "피어슨 잔차"
+   ]
+  ],
+  "after": "피어슨 잔차",
+  "why": "jamovi term"
+ },
+ "l:summary measure": {
+  "en": "summary measure",
+  "before": "요약 측도",
+  "jamovi": [
+   [
+    "measure",
+    "측정값"
+   ]
+  ],
+  "after": "요약 측도",
+  "why": "jamovi measure means measured value"
+ },
+ "l:lower CL": {
+  "en": "lower CL",
+  "before": "하측 CL",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ],
+  "after": "하한계",
+  "why": "jamovi lower-bound term"
+ },
+ "l:upper CL": {
+  "en": "upper CL",
+  "before": "상측 CL",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ],
+  "after": "상한계",
+  "why": "jamovi upper-bound term"
+ },
+ "l:t ratio": {
+  "en": "t ratio",
+  "before": "t 비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ],
+  "after": "t 비율",
+  "why": "jamovi ratio term"
+ },
+ "l:z ratio": {
+  "en": "z ratio",
+  "before": "z 비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ],
+  "after": "z 비율",
+  "why": "jamovi ratio term"
+ },
+ "l:data": {
+  "en": "data",
+  "before": "데이터",
+  "jamovi": [
+   [
+    "data",
+    "자료"
+   ]
+  ],
+  "after": "자료",
+  "why": "jamovi data term"
+ },
+ "l:measure": {
+  "en": "measure",
+  "before": "측도",
+  "jamovi": [
+   [
+    "measure",
+    "측정값"
+   ]
+  ],
+  "after": "측도",
+  "why": "jamovi measure means measured value"
+ },
+ "l:threshold": {
+  "en": "threshold",
+  "before": "임계값",
+  "jamovi": [
+   [
+    "threshold",
+    "경계점"
+   ]
+  ],
+  "after": "경계점",
+  "why": "jamovi threshold term"
+ },
+ "l:component": {
+  "en": "component",
+  "before": "성분",
+  "jamovi": [
+   [
+    "component",
+    "구성요소"
+   ]
+  ],
+  "after": "구성요소",
+  "why": "jamovi component term"
+ },
+ "l:degree": {
+  "en": "degree",
+  "before": "차수",
+  "jamovi": [
+   [
+    "degree",
+    "정해"
+   ]
+  ],
+  "after": "차수",
+  "why": "jamovi entry is garbled"
+ },
+ "l:dispersion": {
+  "en": "dispersion",
+  "before": "산포모수",
+  "jamovi": [
+   [
+    "dispersion",
+    "분산"
+   ]
+  ],
+  "after": "산포모수",
+  "why": "jamovi variance sense is looser"
+ },
+ "l:total": {
+  "en": "total",
+  "before": "합계",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ],
+  "after": "합계",
+  "why": "jamovi total means whole"
+ },
+ "m:pLess": {
+  "en": "< {value}",
+  "before": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "< {value}",
+  "why": "jamovi entry only maps placeholder"
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "대립가설: 참 {name}은(는) {value}와 같지 않음",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "대안가설: 참 {name}은(는) {value}와 같지 않음",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "대립가설: 참 {name}은(는) {value}보다 작음",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "대안가설: 참 {name}은(는) {value}보다 작음",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "대립가설: 참 {name}은(는) {value}보다 큼",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "대안가설: 참 {name}은(는) {value}보다 큼",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:alternative.two.sided.plain": {
+  "en": "alternative hypothesis: two-sided",
+  "before": "대립가설: 양측",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ],
+  "after": "대안가설: 양측",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:alternative.less.plain": {
+  "en": "alternative hypothesis: less",
+  "before": "대립가설: 단측 (작음)",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ],
+  "after": "대안가설: 단측 (작음)",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:alternative.greater.plain": {
+  "en": "alternative hypothesis: greater",
+  "before": "대립가설: 단측 (큼)",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ],
+  "after": "대안가설: 단측 (큼)",
+  "why": "jamovi alternative hypothesis term"
+ },
+ "m:confInt": {
+  "en": "{level} percent confidence interval:",
+  "before": "{level}% 신뢰구간:",
+  "jamovi": [
+   [
+    "level",
+    "수준"
+   ]
+  ],
+  "after": "{level}% 신뢰구간:",
+  "why": "jamovi level term is another sense"
+ },
+ "m:fStatistic": {
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "before": "F 통계량: {value}, 자유도 {numdf}, {dendf}, p-값: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "F 통계량: {value}, 자유도 {numdf}, {dendf}, p 값: {p}",
+  "why": "jamovi p-value term"
+ },
+ "m:values": {
+  "en": "{n} values",
+  "before": "{n}개 값",
+  "jamovi": [
+   [
+    "values",
+    "번는드"
+   ]
+  ],
+  "after": "{n}개 값",
+  "why": "jamovi entry is garbled"
+ },
+ "m:remlCriterion": {
+  "en": "REML criterion at convergence: {value}",
+  "before": "수렴 시 REML 기준: {value}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "수렴 시 REML 기준: {value}",
+  "why": "no matching jamovi term"
+ },
+ "m:likelihoodRatio": {
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "before": "우도비 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "우도비 검정 = {value}, 자유도 {df}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:waldTest": {
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "before": "Wald 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "Wald 검정 = {value}, 자유도 {df}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:scoreTest": {
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "before": "점수(로그순위) 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "점수(로그순위) 검정 = {value}, 자유도 {df}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:chisqLine": {
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "before": "카이제곱 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "카이제곱 = {value}, 자유도 {df}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:rmaRandom": {
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "before": "변량효과 모형 (k = {k}; tau² 추정법: {method})",
+  "jamovi": [
+   [
+    "method",
+    "방법"
+   ]
+  ],
+  "after": "변량효과 모형 (k = {k}; tau² 추정법: {method})",
+  "why": "jamovi method term is not estimation method"
+ },
+ "m:heterogeneityTest": {
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "before": "이질성 검정: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "이질성 검정: Q(df = {df}) = {value}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:moderatorsTest": {
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "before": "조절변수 검정: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ],
+  "after": "조절변수 검정: QM(df = {df}) = {value}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:emmSummaryNote": {
+  "en": "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))",
+  "before": "자유도, 신뢰구간 및 검정: format(emmSummary(x))",
+  "jamovi": [
+   [
+    "tests",
+    "검증"
+   ]
+  ],
+  "after": "자유도, 신뢰구간 및 검증: format(emmSummary(x))",
+  "why": "jamovi test term 검증"
+ },
+ "t:One Sample t-test": {
+  "en": "One Sample t-test",
+  "before": "1표본 t 검정",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "단일표본 T 검증"
+   ]
+  ],
+  "after": "단일표본 t 검증",
+  "why": "jamovi one-sample t-test term"
+ },
+ "t:F test to compare two variances": {
+  "en": "F test to compare two variances",
+  "before": "두 분산 비교 F 검정",
+  "jamovi": [
+   [
+    "compare",
+    "비교하다"
+   ],
+   [
+    "f test",
+    "F 검증"
+   ]
+  ],
+  "after": "두 분산 비교 F 검증",
+  "why": "jamovi F test term"
+ },
+ "t:Bartlett test of homogeneity of variances": {
+  "en": "Bartlett test of homogeneity of variances",
+  "before": "분산 동질성 Bartlett 검정",
+  "jamovi": [
+   [
+    "bartlett",
+    "바틀렛"
+   ]
+  ],
+  "after": "분산 동질성 바틀렛 검정",
+  "why": "jamovi 용어 바틀렛 적용"
+ },
+ "t:t tests with pooled SD": {
+  "en": "t tests with pooled SD",
+  "before": "통합 표준편차를 이용한 t 검정",
+  "jamovi": [
+   [
+    "tests",
+    "검증"
+   ]
+  ],
+  "after": "통합 표준편차를 이용한 t 검정",
+  "why": "'tests'는 단독 일반어로 용어 일치 아님"
+ },
+ "t:Wilcoxon rank sum exact test": {
+  "en": "Wilcoxon rank sum exact test",
+  "before": "Wilcoxon 순위합 정확 검정",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ],
+  "after": "윌콕슨 순위합 정확 검정",
+  "why": "jamovi 윌콕슨 순위 적용"
+ },
+ "t:Wilcoxon rank sum test with continuity correction": {
+  "en": "Wilcoxon rank sum test with continuity correction",
+  "before": "Wilcoxon 순위합 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ],
+  "after": "윌콕슨 순위합 검정 (연속성 교정)",
+  "why": "윌콕슨 및 교정 용어 적용"
+ },
+ "t:Wilcoxon rank sum test": {
+  "en": "Wilcoxon rank sum test",
+  "before": "Wilcoxon 순위합 검정",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ],
+  "after": "윌콕슨 순위합 검정",
+  "why": "jamovi 윌콕슨 순위 적용"
+ },
+ "t:Wilcoxon signed rank test with continuity correction": {
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "before": "Wilcoxon 부호순위 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "wilcoxon signed rank test",
+    "윌콕슨 부호 순위 검정"
+   ]
+  ],
+  "after": "윌콕슨 부호 순위 검정 (연속성 교정)",
+  "why": "jamovi 부호 순위 검정 및 교정 적용"
+ },
+ "t:Wilcoxon signed rank test": {
+  "en": "Wilcoxon signed rank test",
+  "before": "Wilcoxon 부호순위 검정",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "윌콕슨 부호 순위 검정"
+   ]
+  ],
+  "after": "윌콕슨 부호 순위 검정",
+  "why": "jamovi 용어 적용"
+ },
+ "t:Kruskal-Wallis rank sum test": {
+  "en": "Kruskal-Wallis rank sum test",
+  "before": "Kruskal-Wallis 순위합 검정",
+  "jamovi": [
+   [
+    "kruskal-wallis",
+    "크루스칼-발리스"
+   ]
+  ],
+  "after": "크루스칼-발리스 순위합 검정",
+  "why": "jamovi 용어 적용"
+ },
+ "t:Friedman rank sum test": {
+  "en": "Friedman rank sum test",
+  "before": "Friedman 순위합 검정",
+  "jamovi": [
+   [
+    "friedman",
+    "프리드만"
+   ]
+  ],
+  "after": "프리드만 순위합 검정",
+  "why": "jamovi 용어 적용"
+ },
+ "t:Shapiro-Wilk normality test": {
+  "en": "Shapiro-Wilk normality test",
+  "before": "Shapiro-Wilk 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ],
+   [
+    "shapiro-wilk",
+    "샤피로-윌크"
+   ]
+  ],
+  "after": "샤피로-윌크 정규분포성 검증",
+  "why": "jamovi 정규분포성 검증 적용"
+ },
+ "t:Shapiro-Francia normality test": {
+  "en": "Shapiro-Francia normality test",
+  "before": "Shapiro-Francia 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ],
+  "after": "Shapiro-Francia 정규분포성 검증",
+  "why": "jamovi 정규분포성 검증 적용"
+ },
+ "t:Anderson-Darling normality test": {
+  "en": "Anderson-Darling normality test",
+  "before": "Anderson-Darling 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ],
+  "after": "Anderson-Darling 정규분포성 검증",
+  "why": "jamovi 정규분포성 검증 적용"
+ },
+ "t:Cramer-von Mises normality test": {
+  "en": "Cramer-von Mises normality test",
+  "before": "Cramér-von Mises 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ],
+  "after": "Cramér-von Mises 정규분포성 검증",
+  "why": "jamovi 정규분포성 검증 적용"
+ },
+ "t:Lilliefors (Kolmogorov-Smirnov) normality test": {
+  "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
+  "before": "Lilliefors (Kolmogorov-Smirnov) 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ],
+  "after": "Lilliefors (Kolmogorov-Smirnov) 정규분포성 검증",
+  "why": "jamovi 정규분포성 검증 적용"
+ },
+ "t:Pearson chi-square normality test": {
+  "en": "Pearson chi-square normality test",
+  "before": "Pearson 카이제곱 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ],
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ],
+  "after": "피어슨 카이제곱 정규분포성 검증",
+  "why": "jamovi 피어슨 및 정규분포성 검증 적용"
+ },
+ "t:Pearson's Chi-squared test": {
+  "en": "Pearson's Chi-squared test",
+  "before": "Pearson 카이제곱 검정",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ],
+  "after": "피어슨 카이제곱 검정",
+  "why": "jamovi 피어슨 적용"
+ },
+ "t:Pearson's Chi-squared test with Yates' continuity correction": {
+  "en": "Pearson's Chi-squared test with Yates' continuity correction",
+  "before": "Pearson 카이제곱 검정 (Yates 연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ],
+  "after": "피어슨 카이제곱 검정 (Yates 연속성 교정)",
+  "why": "jamovi 피어슨 및 교정 적용"
+ },
+ "t:Pearson's 'N-1' Chi-squared test": {
+  "en": "Pearson's 'N-1' Chi-squared test",
+  "before": "Pearson 'N-1' 카이제곱 검정",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ],
+  "after": "피어슨 'N-1' 카이제곱 검정",
+  "why": "jamovi 피어슨 적용"
+ },
+ "t:Fisher's Exact Test for Count Data": {
+  "en": "Fisher's Exact Test for Count Data",
+  "before": "도수 자료에 대한 Fisher 정확 검정",
+  "jamovi": [
+   [
+    "count",
+    "개수"
+   ],
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ],
+  "after": "개수 자료에 대한 피셔의 정확한 검정",
+  "why": "jamovi 피셔의 정확한 검정 및 개수 적용"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "before": "중심 Fisher 정확 검정 (mid-p 버전)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ],
+  "after": "중심 피셔의 정확한 검정 (mid-p 버전)",
+  "why": "jamovi 피셔의 정확한 검정 적용"
+ },
+ "t:One-sided Fisher's Exact Test (mid-p version)": {
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "before": "단측 Fisher 정확 검정 (mid-p 버전)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ],
+  "after": "단측 피셔의 정확한 검정 (mid-p 버전)",
+  "why": "jamovi 피셔의 정확한 검정 적용"
+ },
+ "t:Exact binomial test": {
+  "en": "Exact binomial test",
+  "before": "정확 이항 검정",
+  "jamovi": [
+   [
+    "binomial test",
+    "이항 검증"
+   ]
+  ],
+  "after": "정확 이항 검증",
+  "why": "jamovi 이항 검증 적용"
+ },
+ "t:McNemar's Chi-squared test with continuity correction": {
+  "en": "McNemar's Chi-squared test with continuity correction",
+  "before": "McNemar 카이제곱 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "McNemar 카이제곱 검정 (연속성 교정)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:Cochran-Mantel-Haenszel test": {
+  "en": "Cochran-Mantel-Haenszel test",
+  "before": "Cochran-Mantel-Haenszel 검정",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ],
+  "after": "Cochran-Mantel-Haenszel 검정",
+  "why": "인명은 라틴 문자 유지"
+ },
+ "t:Mantel-Haenszel chi-squared test with continuity correction": {
+  "en": "Mantel-Haenszel chi-squared test with continuity correction",
+  "before": "Mantel-Haenszel 카이제곱 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ],
+  "after": "Mantel-Haenszel 카이제곱 검정 (연속성 교정)",
+  "why": "인명 유지, 교정 용어 적용"
+ },
+ "t:Mantel-Haenszel chi-squared test without continuity correction": {
+  "en": "Mantel-Haenszel chi-squared test without continuity correction",
+  "before": "Mantel-Haenszel 카이제곱 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ],
+  "after": "Mantel-Haenszel 카이제곱 검정 (연속성 교정 없음)",
+  "why": "인명 유지, 교정 용어 적용"
+ },
+ "t:1-sample proportions test with continuity correction": {
+  "en": "1-sample proportions test with continuity correction",
+  "before": "1표본 비율 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "1표본 비율 검정 (연속성 교정)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:1-sample proportions test without continuity correction": {
+  "en": "1-sample proportions test without continuity correction",
+  "before": "1표본 비율 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "1표본 비율 검정 (연속성 교정 없음)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:2-sample test for equality of proportions with continuity correction": {
+  "en": "2-sample test for equality of proportions with continuity correction",
+  "before": "2표본 비율 동등성 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "2표본 비율 동등성 검정 (연속성 교정)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:2-sample test for equality of proportions without continuity correction": {
+  "en": "2-sample test for equality of proportions without continuity correction",
+  "before": "2표본 비율 동등성 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "2표본 비율 동등성 검정 (연속성 교정 없음)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:Log likelihood ratio (G-test) test of independence without correction": {
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "before": "로그우도비 (G 검정) 독립성 검정 (보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "로그우도비 (G 검정) 독립성 검정 (교정 없음)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Williams' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "before": "로그우도비 (G 검정) 독립성 검정 (Williams 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "로그우도비 (G 검정) 독립성 검정 (Williams 교정)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Yates' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "before": "로그우도비 (G 검정) 독립성 검정 (Yates 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ],
+  "after": "로그우도비 (G 검정) 독립성 검정 (Yates 교정)",
+  "why": "jamovi 교정 적용"
+ },
+ "t:Pearson's product-moment correlation": {
+  "en": "Pearson's product-moment correlation",
+  "before": "Pearson 적률 상관",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ],
+  "after": "피어슨 적률 상관",
+  "why": "jamovi 피어슨 적용"
+ },
+ "t:Spearman's rank correlation rho": {
+  "en": "Spearman's rank correlation rho",
+  "before": "Spearman 순위상관 rho",
+  "jamovi": [
+   [
+    "spearman",
+    "스피어만"
+   ]
+  ],
+  "after": "스피어만 순위상관 rho",
+  "why": "jamovi 스피어만 적용"
+ },
+ "t:Linear regression test of funnel plot asymmetry": {
+  "en": "Linear regression test of funnel plot asymmetry",
+  "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ],
+  "after": "깔때기 그림 비대칭성에 대한 선형 회귀분석 검정",
+  "why": "jamovi 선형 회귀분석 적용; plot 번역은 다른 의미"
+ },
+ "t:Linear regression test of funnel plot asymmetry (based on sample size)": {
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (표본 크기 기준)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ],
+   [
+    "sample size",
+    "표본크기"
+   ]
+  ],
+  "after": "깔때기 그림 비대칭성에 대한 선형 회귀분석 검정 (표본크기 기준)",
+  "why": "jamovi 선형 회귀분석 및 표본크기 적용"
+ },
+ "t:Linear regression test of funnel plot asymmetry (efficient score)": {
+  "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+  "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율 점수)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ],
+  "after": "깔때기 그림 비대칭성에 대한 선형 회귀분석 검정 (효율 점수)",
+  "why": "jamovi 선형 회귀분석 적용"
+ },
+ "t:Linear regression test of funnel plot asymmetry (methods of moment)": {
+  "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+  "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (적률법)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ],
+  "after": "깔때기 그림 비대칭성에 대한 선형 회귀분석 검정 (적률법)",
+  "why": "jamovi 선형 회귀분석 적용"
+ },
+ "t:Rank correlation test of funnel plot asymmetry": {
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "before": "깔때기 그림 비대칭성에 대한 순위상관 검정",
+  "jamovi": [
+   [
+    "plot",
+    "평내"
+   ]
+  ],
+  "after": "깔때기 그림 비대칭성에 대한 순위상관 검정",
+  "why": "plot 번역은 다른 의미라 유지"
+ },
+ "t:Mean power calculation for normal distribution with known variance": {
+  "en": "Mean power calculation for normal distribution with known variance",
+  "before": "분산이 알려진 정규분포의 평균에 대한 검정력 계산",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ],
+  "after": "분산이 알려진 정규배포의 평균에 대한 검정력 계산",
+  "why": "jamovi 배포 적용"
+ },
+ "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ],
+  "after": "이항배포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "why": "jamovi 배포 적용"
+ },
+ "t:difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ],
+  "after": "이항배포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "why": "jamovi 배포 적용"
+ },
+ "t:proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "이항분포의 비율에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ],
+  "after": "이항배포의 비율에 대한 검정력 계산 (역사인 변환)",
+  "why": "jamovi 배포 적용"
+ },
+ "t:n is number in *each* group": {
+  "en": "n is number in *each* group",
+  "before": "n은 *각* 집단의 수",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ],
+  "after": "n은 *각* 집단의 수",
+  "why": "jamovi 구성원들은 다른 의미"
+ },
+ "t:n is number in each group": {
+  "en": "n is number in each group",
+  "before": "n은 각 집단의 수",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ],
+  "after": "n은 각 집단의 수",
+  "why": "jamovi 구성원들은 다른 의미"
+ },
+ "t:ratio of variances": {
+  "en": "ratio of variances",
+  "before": "분산비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ],
+  "after": "분산비",
+  "why": "ratio 단독 일반어, 표준 용어 유지"
+ },
+ "t:ratio of scales": {
+  "en": "ratio of scales",
+  "before": "척도비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ],
+  "after": "척도비",
+  "why": "ratio 단독 일반어, 표준 용어 유지"
+ },
+ "t:rate ratio": {
+  "en": "rate ratio",
+  "before": "율비",
+  "jamovi": [
+   [
+    "rate ratio",
+    "비율"
+   ]
+  ],
+  "after": "비율비",
+  "why": "jamovi 비율 적용"
+ },
+ "t:difference in proportions": {
+  "en": "difference in proportions",
+  "before": "비율 차이",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "비율차이"
+   ]
+  ],
+  "after": "비율차이",
+  "why": "jamovi 비율차이 적용"
+ },
+ "t:Gamma": {
+  "en": "Gamma",
+  "before": "Gamma",
+  "jamovi": [
+   [
+    "gamma",
+    "감마"
+   ]
+  ],
+  "after": "감마",
+  "why": "jamovi 감마 적용"
+ },
+ "e:htest.alternative": {
+  "en": "Alternative hypothesis.",
+  "before": "대립가설입니다.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ],
+  "after": "대안가설입니다.",
+  "why": "jamovi 대안가설 적용"
+ },
+ "e:htest.confInt": {
+  "en": "Confidence interval [lower, upper].",
+  "before": "신뢰구간 [하한, 상한].",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ],
+   [
+    "upper",
+    "상한계"
+   ]
+  ],
+  "after": "신뢰구간 [하한계, 상한계].",
+  "why": "jamovi 하한계/상한계 적용"
+ },
+ "e:htest.pValue": {
+  "en": "p-value of the test.",
+  "before": "검정의 p-값입니다.",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ],
+  "after": "검정의 p 값입니다.",
+  "why": "jamovi p 값 적용"
+ },
+ "e:htest.parameter": {
+  "en": "Parameter of the null distribution of the statistic, such as degrees of freedom.",
+  "before": "검정통계량의 귀무분포 모수입니다. 자유도 등.",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ],
+  "after": "검정통계량의 귀무배포 모수입니다. 자유도 등.",
+  "why": "jamovi 배포 적용"
+ }
+}

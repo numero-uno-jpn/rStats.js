@@ -1,0 +1,1032 @@
+{
+  "section": {
+    "en": "Inverse probability of treatment weighting (1.13.0)",
+    "ja": "逆確率重み付け (1.13.0)"
+  },
+  "entries": [
+    {
+      "id": "D0723",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- A binary treatment only. Methods `glm` (`\"ps\"` is an alias, reported as `\"glm\"`), `cbps` (just-identified; logit and probit), `ipt` (logit) and `ebal`; not energy, optweight, gbm or bart (they depend on solvers or random numbers and would not give R's values). No `s.weights`, `moments` or `int`.",
+        "ja": "- 2 値の処置だけです。手法は `glm` (`\"ps\"` は別名で、`\"glm\"` と報告します)、`cbps` (ちょうど識別される形。logit と probit)、`ipt` (logit)、`ebal` です。energy・optweight・gbm・bart はありません (ソルバーや乱数に左右され、R と同じ値にならないため)。`s.weights`・`moments`・`int` もありません。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:causal-inference"
+        ],
+        "remove": [
+          "area:generalized-linear-models"
+        ]
+      },
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0724",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Covariates are columns of numbers or strings (a factor, levels in code-point order); there is no formula. Missing values are an error (R drops, imputes or warns depending on the method).",
+        "ja": "- 共変量は数値または文字列の列で与えます (文字列は因子で、水準はコードポイント順)。式はありません。欠測値はエラーです (R は手法によって除く、補完する、警告するのいずれかです)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D0725",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- cbps, ipt and ebal solve their balance conditions by Newton's method to machine precision; R's optimisers stop at their tolerance (ipt's weights summed to 80.000000014 instead of 80), so the weights agree with R's to about 1e-8 of the largest weight. Scores are kept within [2.2e-16, 1 − 2.2e-16], as R (glm's too: rStats.js's `glm` itself gives the exact values there).",
+        "ja": "- cbps・ipt・ebal は釣り合いの条件を Newton 法で機械精度まで解きます。R の最適化は許容誤差で止まる (ipt の重みの和が 80 ではなく 80.000000014 だった) ので、重みは R と最大の重みの 1e-8 程度で一致します。傾向スコアは R と同じく [2.2e-16, 1 − 2.2e-16] に収めます (glm も同じです。rStats.js の `glm` 自体はそこで正確な値を返します)。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:causal-inference"
+        ],
+        "remove": [
+          "area:generalized-linear-models"
+        ]
+      },
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:exact",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0726",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Each covariate is rescaled exactly (a power of 2, less its first value) before the fit, and constant or aliased columns are left out, as R's fit drops them. R's cbps, ipt and ebal break down for a covariate near 1e-150 or 1e-300 (weights off by up to 0.78 of the largest) and R's cbps for a large common offset (1e15 + small differences); rStats.js gives the weights of the unscaled data (`experiments/iptw113-edge.R`).",
+        "ja": "- 当てはめの前に各共変量を誤差なく尺度をそろえ (2 のべき乗で割り、先頭の値を引きます)、定数の列や別の列で表せる列は、R の当てはめと同じく除きます。R の cbps・ipt・ebal は 1e-150 や 1e-300 付近の共変量で崩れ (重みが最大の重みの 0.78 まで外れます)、R の cbps は大きな共通の値 (1e15 + 小さな差) でも崩れます。rStats.js は尺度を変える前のデータの重みを返します (`experiments/iptw113-edge.R`)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0727",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- When the balance conditions have no solution (near-separated data, a factor level in one group only) both R and rStats.js warn and return weights that do not balance; the weights then differ. The warnings are R's first sentences; R's \"Some extreme weights were generated\" is not given.",
+        "ja": "- 釣り合いの条件に解が無いとき (分離に近いデータ、片方の群にしかない因子の水準) は、R も rStats.js も警告を出し、釣り合わない重みを返します。そのときの重みは異なります。警告は R の最初の文です。R の「Some extreme weights were generated」は出しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0728",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- `trimWeights` takes a weightit result or a vector; `at` of 1 or more must be a whole number. `weightSummary` counts weights below 1e-10 as zeros, as R.",
+        "ja": "- `trimWeights` は weightit の結果かベクトルを受け取ります。1 以上の `at` は整数でなければなりません。`weightSummary` は R と同じく 1e-10 未満の重みを 0 と数えます。"
+      },
+      "functions": [
+        "trimWeights",
+        "weightSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1173",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them (\"Missing values are present in the covariates\": each method's handling of missingness, and bal.tab's rows for the missing values).",
+        "ja": "- **weightit と balTab での共変量の欠測値** (1.35.1, 文書化済み): rStats.js ではエラーです。WeightIt 2.1.0 と cobalt はこれを受け付けます (\"Missing values are present in the covariates\": 各方法の欠測の扱い、および bal.tab の欠測値の行)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt",
+        "pkg:cobalt",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1174",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too.",
+        "ja": "- **weightit のリンク** (1.35.1): 方法 cbps はリンク logit と probit、ipt は logit だけを受け付けます。WeightIt は cauchit と cloglog も受け付けます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt"
+      ]
+    },
+    {
+      "id": "D1175",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state).",
+        "ja": "- **退化した重み付け** (`weightit`, 1.35.1): R 自身の最適化が収束しない、スコアが 0 または 1 に達する、または重みがすべて等しい場合、境界でのスコアは各最適化がどこで止まるかによります (rStats.js は条件を Newton 法で解きます)。また R は最適化の警告を加えます (rootSolve の dgefa と steady-state)。"
+      },
+      "functions": [
+        "weightit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1177",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops (\"The treatment must have at least two unique values.\").",
+        "ja": "- **treat が 1 つの値のベクトルの trimWeights** (`trimWeights`, 1.35.1): rStats.js は treat をその長さを超えて使いません。WeightIt の trim は停止します (\"The treatment must have at least two unique values.\")。"
+      },
+      "functions": [
+        "trimWeights"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt"
+      ]
+    },
+    {
+      "id": "D0729",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`balTab` with a weightit result"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "weightit の結果を与えた `balTab`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- As cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (absolute, in the covariate's units) is replaced by the SD of the whole sample: separated data then give R's `prop.score` row.",
+        "ja": "- cobalt と同じく、SD が sqrt(eps) ≈ 1.5e-8 未満 (共変量の単位での絶対値) なら標本全体の SD に置き換えます。分離したデータでは、そのため R と同じ `prop.score` の行になります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:cobalt",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0730",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`balTab` with a weightit result"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "weightit の結果を与えた `balTab`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- The rows are R's: `prop.score` first when the method has a score, a string covariate split into one row per level (one row, its second level, for two levels); give R's factor levels with `levels` for R's order. For ATO the denominator is the SD of the overlap-weighted whole sample. The `Observations` rows are `Unadjusted` and `Adjusted` (Kish's effective sample size).",
+        "ja": "- 行は R と同じです: 手法に傾向スコアがあるときは最初に `prop.score`、文字列の共変量は水準ごとに 1 行 (水準が 2 つなら 2 番目の水準の 1 行) です。R の順にするには `levels` で R の因子の水準を与えます。ATO の分母は重複重みで重み付けた標本全体の SD です。`Observations` の行は `Unadjusted` と `Adjusted` (Kish の有効サンプルサイズ) です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:large",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0731",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`balTab` with a weightit result"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "weightit の結果を与えた `balTab`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- R's `bal.tab` stops for weights near 1e-200 (`All weights are zero`); rStats.js gives the same values as for unscaled weights.",
+        "ja": "- R の `bal.tab` は 1e-200 付近の重みで止まります (`All weights are zero`)。rStats.js は尺度を変える前の重みと同じ値を返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0732",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`svyglm`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`svyglm`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Only the design `svydesign(ids = ~1, weights)` (no clusters, strata or finite population corrections). The covariates are given as a matrix (no formula). The quasi family is not available. AIC is not given (R gives NA).",
+        "ja": "- デザインは `svydesign(ids = ~1, weights)` だけです (クラスター、層、有限母集団修正はありません)。共変量は行列で与えます (式はありません)。quasi 族は使えません。AIC は返しません (R は NA を返します)。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "svydesign"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0733",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`svyglm`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`svyglm`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- The standard errors, t values and p-values come from a fit on the columns (and a gaussian response) divided by powers of 2: for a covariate near 1e±300 R's standard errors are NA (the variances, near 1e∓600, are out of range) and for a response near 1e300 R finds no coefficients; rStats.js gives the unscaled values (the variance matrix and the dispersion may then be ±Infinity or 0, the values they have).",
+        "ja": "- 標準誤差・t 値・p 値は、列 (と gaussian の応答) を 2 のべき乗で割った当てはめから求めます。1e±300 付近の共変量では R の標準誤差は NA になり (分散が 1e∓600 付近で表せない)、1e300 付近の応答では R は係数を求められません。rStats.js は尺度を変える前の値を返します (そのとき分散行列と分散パラメータは、その値のとおり ±Infinity や 0 になることがあります)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:p-values",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1315",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`svyglm`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`svyglm`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so with m of N rows missing survey's standard errors are √(N (n − 1) / ((N − 1) n)) times rStats.js's, √((n² − 1) / n²) for one missing row (slightly smaller).",
+        "ja": "- **重み 0 または欠測値のある svyglm** (`svyglm`, 1.35.1): 標本抽出の重み 0 (無限大の逆確率) は rStats.js ではエラーですが、survey はその行なしで当てはめつつ n には数えます。rStats.js は完全な行を取り、n をその数とします。survey のデザインはすべての行を n に残すので、N 行のうち m 行が欠測のとき、survey の標準誤差は rStats.js の √(N (n − 1) / ((N − 1) n)) 倍で、1 行の欠測では √((n² − 1) / n²) 倍 (わずかに小さい) になります。"
+      },
+      "functions": [
+        "svyglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bsvy.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:survey",
+        "topic:missing",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0734",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`survfitCoxph`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`survfitCoxph`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Right-censored data without strata; the covariates are given as a matrix and `newdata` as rows of it. The standard error uses the fit's variance of the coefficients (the robust one when the fit uses it, as R). The restricted mean of R's table is not given.",
+        "ja": "- 層の無い右側打ち切りのデータだけです。共変量は行列で、`newdata` はその行として与えます。標準誤差には当てはめの係数の分散を使います (R と同じく、当てはめが頑健な分散を使うときはそれを使います)。R の表の制限平均は返しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0735",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`survfitCoxph`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`survfitCoxph`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- For weights near 1e-200 R's `coxph` gives NA coefficients; rStats.js keeps the coefficients and curves of the unscaled weights, with finite standard errors.",
+        "ja": "- 1e-200 付近の重みでは R の `coxph` の係数が NA になります。rStats.js は尺度を変える前の重みと同じ係数と曲線を保ち、標準誤差も有限です。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0736",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`survfitCoxph`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`survfitCoxph`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- The curves come from a fit on the covariates rescaled exactly, so covariates near 1e±300 (R's `coxph` stops: `infinite argument in coxph.wtest`) give the unscaled curves, and a covariate with a large common offset (1e15 + small differences) keeps its digits (R's curves were off by 6.6e-3 and its standard errors by 0.43 relative). The times are merged as `coxph`'s `timefix` merges them (R's `aeqSurv`, with an absolute tolerance of 1.5e-8: times near 1e-300 become one time, as in R).",
+        "ja": "- 曲線は共変量の尺度を誤差なくそろえた当てはめから求めます。そのため 1e±300 付近の共変量 (R の `coxph` は `infinite argument in coxph.wtest` で止まります) でも尺度を変える前の曲線になり、大きな共通の値 (1e15 + 小さな差) を持つ共変量でも桁を失いません (R の曲線は 6.6e-3、標準誤差は相対 0.43 ずれました)。時点は `coxph` の `timefix` と同じくまとめます (R の `aeqSurv`。絶対の許容 1.5e-8 があるので、1e-300 付近の時点は R と同じく 1 つになります)。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:interface",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0737",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`survfit` with non-integer weights"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "整数でない重みを与えた `survfit`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Inverse probability weights need not be integers since 1.13.0; as in R the robust (infinitesimal jackknife) variance is then the default. Fractional weights with `stype: 2` and the robust variance are not supported (an error).",
+        "ja": "- 1.13.0 から、逆確率重みは整数でなくてかまいません。R と同じく、そのとき既定は頑健な (無限小ジャックナイフの) 分散です。整数でない重みと `stype: 2` と頑健な分散の組み合わせには対応していません (エラーです)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0738",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`survfit` with non-integer weights"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "整数でない重みを与えた `survfit`"
+        ]
+      },
+      "version": "1.13.0",
+      "text": {
+        "en": "- Greenwood's variance is summed as (d / n) / (n − d): for weights near 1e-200 R's is NA (n (n − d) underflows); rStats.js gives the variance of those weights.",
+        "ja": "- Greenwood の分散は (d / n) / (n − d) の順で足します。1e-200 付近の重みでは R の分散は NA になります (n (n − d) がアンダーフローするため)。rStats.js はその重みでの分散を返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:weights"
+      ]
+    }
+  ]
+}

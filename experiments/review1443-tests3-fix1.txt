@@ -1,0 +1,38 @@
+V1 NA group:   0.992348612038715   1.695397595426262 -25.617678526802706 
+V1 NA last letter group:   1.62330283618723   1.93466238314821 -25.26024754080292 
+V2 3 NA blocks:  1.86567240930951 49.42389618269127 -7.37128357079482 
+V2 2 NA blocks:  45.2805915359190  45.2805915361432 -10.2273086729152 
+V3 NA event@5:   1.57838371006033   2.01781759507482 -17.79215242621573 
+V4 NA weight:   0.260820932057497   2.275453120698403 -28.636947551120095 
+V4 NA weight@9 nbins 2:   1.45769944223300   1.08492334147689 -13.07421722816624 
+V5 nbins NA group:   2.12394281907301   2.12394281907301 -10.69643191015598 
+V5 nbins NA block:  2.09957094097430  2.09957094097430 -9.68504977646215 
+V5 nbins 3 NA group@1,9:   1.48862392269797   1.43230847022169 -13.15749432306462 
+V6 p.adjust n NA: ERROR: n >= lp is not TRUE 
+V6 p.adjust method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 free1way mu NA: ERROR: NA/NaN gradient evaluation 
+V6 free1way mu c(NA, 0): ERROR: NA/NaN gradient evaluation 
+V6 free1way B NA: ERROR: missing value where TRUE/FALSE needed 
+V6 free1way link NA: ERROR: 'arg' must be NULL or a character vector 
+V6 free1way exact NA: ERROR: missing value where TRUE/FALSE needed 
+V6 free1way exact FALSE:   1.21963507879252 -16.18452636172443 
+V6 free1way MPL_Jeffreys NA: ERROR: missing value where TRUE/FALSE needed 
+V6 shirleyWilliams nperm NA: ERROR: invalid 'nrow' value (too large or NA) 
+V6 pairwise.t.test pool.sd NA: ERROR: missing value where TRUE/FALSE needed 
+V6 pairwise.t.test paired NA: ERROR: missing value where TRUE/FALSE needed 
+V6 pairwise.t.test p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 pairwise.wilcox.test p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 pairwise.wilcox.test paired NA: ERROR: missing value where TRUE/FALSE needed 
+V6 pairwise.prop.test p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 pairwise.prop.test correct NA: ERROR: missing value where TRUE/FALSE needed 
+V6 kwAllPairsDunnTest p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 kwManyOneDunnTest p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 manyOneUTest p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 kwAllPairsConoverTest p.adjust.method NA: ERROR: 'arg' must be NULL or a character vector 
+V6 tamhaneT2Test welch NA: ERROR: missing value where TRUE/FALSE needed 
+V6 dunn.test method NA: ERROR: missing value where TRUE/FALSE needed 
+V6 dunn.test altp NA: ERROR: missing value where TRUE/FALSE needed 
+V6 kendall correct NA: ERROR: missing value where TRUE/FALSE needed 
+V6 grubbs two.sided NA: ERROR: missing value where TRUE/FALSE needed 
+V6 grubbs opposite NA: ERROR: missing value where TRUE/FALSE needed 
+V6 grubbs type NA: ERROR: missing value where TRUE/FALSE needed 

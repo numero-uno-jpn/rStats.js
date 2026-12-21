@@ -1,0 +1,137 @@
+{
+ "l:standard deviation": {
+  "en": "standard deviation",
+  "before": "desvio padrão",
+  "after": "desvio-padrão",
+  "why": "grafia com hífen, como no jamovi e na ABNT",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desvio-padrão"
+   ]
+  ]
+ },
+ "l:null value": {
+  "en": "null value",
+  "before": "valor nulo",
+  "after": "valor da hipótese nula",
+  "why": "'valor nulo' significa dado ausente em banco de dados; aqui é o valor sob H0",
+  "jamovi": null
+ },
+ "l:Sum Sq": {
+  "en": "Sum Sq",
+  "before": "Soma dos Quadrados",
+  "after": "Soma dos quadrados",
+  "why": "sentença em minúsculas, como nos demais rótulos",
+  "jamovi": null
+ },
+ "l:Mean Sq": {
+  "en": "Mean Sq",
+  "before": "Quadrado Médio",
+  "after": "Quadrado médio",
+  "why": "sentença em minúsculas, como nos demais rótulos",
+  "jamovi": [
+   [
+    "mean",
+    "Média"
+   ]
+  ]
+ },
+ "l:F value": {
+  "en": "F value",
+  "before": "valor F",
+  "after": "valor de F",
+  "why": "consistência com 'valor de t' e 'valor de z'",
+  "jamovi": null
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é diferente de {value}",
+  "after": "hipótese alternativa: o valor verdadeiro de {name} é diferente de {value}",
+  "why": "'verdadeiro' concordava mal com {name}; reformulado sem concordância de gênero",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é menor que {value}",
+  "after": "hipótese alternativa: o valor verdadeiro de {name} é menor que {value}",
+  "why": "mesma correção de concordância de gênero em {name}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é maior que {value}",
+  "after": "hipótese alternativa: o valor verdadeiro de {name} é maior que {value}",
+  "why": "mesma correção de concordância de gênero em {name}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ]
+ },
+ "t:t tests with pooled SD": {
+  "en": "t tests with pooled SD",
+  "before": "Testes t com desvio padrão combinado",
+  "after": "Testes t com desvio padrão agrupado",
+  "why": "termo padrão para pooled SD",
+  "jamovi": null
+ },
+ "t:Levene's Test for Homogeneity of Variance": {
+  "en": "Levene's Test for Homogeneity of Variance",
+  "before": "Teste de Levene para homogeneidade de variância",
+  "after": "Teste de Levene para homogeneidade de variâncias",
+  "why": "plural, consistente com o item Fligner-Killeen",
+  "jamovi": null
+ },
+ "t:Box-Ljung test": {
+  "en": "Box-Ljung test",
+  "before": "Teste de Box-Ljung",
+  "after": "Teste de Ljung-Box",
+  "why": "nome padrão do teste é Ljung-Box",
+  "jamovi": null
+ },
+ "t:Power for McNemar's Exact Test": {
+  "en": "Power for McNemar's Exact Test",
+  "before": "Poder do teste exato de McNemar",
+  "after": "Cálculo do poder do teste exato de McNemar",
+  "why": "consistência com 'Cálculo do poder' dos demais itens",
+  "jamovi": null
+ },
+ "t:(pseudo)median": {
+  "en": "(pseudo)median",
+  "before": "mediana (pseudo)",
+  "after": "(pseudo)mediana",
+  "why": "forma correta do termo em português",
+  "jamovi": null
+ },
+ "t:difference in (pseudo)median": {
+  "en": "difference in (pseudo)median",
+  "before": "diferença de medianas (pseudo)",
+  "after": "diferença de (pseudo)medianas",
+  "why": "plural e forma correta do termo",
+  "jamovi": null
+ }
+}

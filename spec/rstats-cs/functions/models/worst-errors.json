@@ -1,0 +1,168 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.worst-errors",
+    "name": "worstErrors",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "qv",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QvcalcResult",
+            "description": "Quasi-variance result returned by {@link qvcalc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(qv: QvcalcResult): [number, number]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The worst relative errors of the quasi standard errors over all contrasts. They are the square roots\nof the extreme eigenvalues of `(C'VC)^-1 C'QC` minus 1, over a basis C of the contrasts, Q = diag(quasiVar).\n\nEquivalent to `qvcalc::worstErrors()` in R.",
+    "details": [
+      "The result is computed from the quasi variances in qv, using a basis C of the contrasts and Q = diag(quasiVar).",
+      "The two returned numbers are the extreme relative errors of the quasi standard errors over all contrasts.",
+      "The function is equivalent to qvcalc::worstErrors() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number-pair",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "qv",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Quasi-variance result",
+        "help": "Quasi-variance result returned by {@link qvcalc}.",
+        "localized": {
+          "ja": {
+            "label": "準分散の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "worstErrors",
+      "source": "src/models/bradleyterry.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bradleyterry.test.ts",
+      "test/fuzz1351-regression-btm.test.ts",
+      "test/qccbt118Edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/bradleyterry.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bradleyterry.test.ts",
+        "fixture": "test/fixtures/bradleyterry.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-btm",
+        "rFunction": "worstErrors",
+        "cases": 66
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.schema.json",
+  "title": "rStats.js normalized statistical reference index",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "counts",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "apiMap",
+        "description"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "apiMap": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "records",
+        "withDOI",
+        "withPMID",
+        "withISBN",
+        "withJapaneseNotes",
+        "linkedToApi"
+      ],
+      "properties": {
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withDOI": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withPMID": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withISBN": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withJapaneseNotes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "linkedToApi": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "citationKey",
+          "type",
+          "title",
+          "authors",
+          "year",
+          "apiFunctions",
+          "apiAreas",
+          "sourceFiles"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "article",
+              "book",
+              "book_chapter",
+              "chapter",
+              "report",
+              "software",
+              "webpage",
+              "thesis"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "year": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "publication": {
+            "type": "object",
+            "properties": {
+              "journal": {
+                "type": "string"
+              },
+              "containerTitle": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "volume": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "issue": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "pages": {
+                "type": "string"
+              },
+              "edition": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "series": {
+                "type": "string"
+              },
+              "editors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          "identifiers": {
+            "type": "object",
+            "properties": {
+              "DOI": {
+                "type": "string"
+              },
+              "PMID": {
+                "type": "string"
+              },
+              "ISBN": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "canonicalDOI": {
+            "type": "string",
+            "format": "uri"
+          },
+          "canonicalPubMed": {
+            "type": "string",
+            "format": "uri"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "hasJapaneseAnnotation": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "citationKey": {
+            "type": "string"
+          },
+          "noteJa": {
+            "type": "string"
+          },
+          "apiFunctions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "apiAreas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "sourceFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

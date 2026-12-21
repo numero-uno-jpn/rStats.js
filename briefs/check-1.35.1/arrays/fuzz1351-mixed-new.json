@@ -1,0 +1,340 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-mixed-new.R (1.35.1 P1: the mixed-model options of 1.35.0: bootMer of lmer and glmer fits, confint's method boot (nsim, boot.type, seed) and glmer's profile with nAGQ > 1, simulate's newdata, newparams and allow.new.levels). Extra factors: form (lmer: default y ~ x + (1 | S); ax y ~ A + x + (1 | S); slope y ~ x + (x | S); crossed y ~ A + (1 | S) + (1 | I)), reml (lmer: default REML, ml), family (glmer: default yb ~ x + (1 | S) binomial; cbind cbind(sc, fc) ~ A + (1 | S); poisson cnt ~ x + (1 | S)), nagq (confint of glmer: default 1, five 5). The seed level default sets R's seed (and rStats.js's shared stream) to the row's own number before the call. The axes act on the covariate x (ties, constant, offset, scales), on the responses (na: one row missing; outlier: one response far out) and on n (smallN: 3 groups of 2 rows); largeN is one case per function after the arrays. confint's parm varies over the levels default, >=1, string and given (the triples of level x method x parm with every parm level would be 112 rows a seed, half of them profiles). simulate.glmer does not vary newparams.sigma: the families here (binomial, poisson) have no dispersion and lme4 refuses it (\"params should be specifed as a list with elements from {'beta', 'theta', 'par'}\"); one case outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "bootMer.lmer": {
+      "export": "bootMerLmer",
+      "factors": [
+        "nsim",
+        "seed",
+        "useU",
+        "reForm",
+        "form",
+        "reml",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "reForm"
+      ],
+      "levels": {
+        "useU": [
+          "default",
+          "true",
+          "false"
+        ]
+      },
+      "extra": {
+        "form": [
+          "default",
+          "ax",
+          "slope",
+          "crossed"
+        ],
+        "reml": [
+          "default",
+          "ml"
+        ]
+      },
+      "r": {
+        "useU": "use.u",
+        "reForm": "re.form"
+      }
+    },
+    "bootMer.glmer": {
+      "export": "bootMerGlmer",
+      "factors": [
+        "nsim",
+        "seed",
+        "useU",
+        "reForm",
+        "family",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "reForm"
+      ],
+      "levels": {
+        "useU": [
+          "default",
+          "true",
+          "false"
+        ]
+      },
+      "extra": {
+        "family": [
+          "default",
+          "cbind",
+          "poisson"
+        ]
+      },
+      "r": {
+        "useU": "use.u",
+        "reForm": "re.form"
+      }
+    },
+    "confint.lmer": {
+      "export": "confintLmer",
+      "factors": [
+        "method",
+        "level",
+        "nsim",
+        "bootType",
+        "seed",
+        "parm",
+        "signames",
+        "form",
+        "reml",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "parm"
+      ],
+      "levels": {
+        "signames": [
+          "default",
+          "true",
+          "false"
+        ],
+        "parm": [
+          "default",
+          ">=1",
+          "string",
+          "given"
+        ]
+      },
+      "extra": {
+        "form": [
+          "default",
+          "ax"
+        ],
+        "reml": [
+          "default",
+          "ml"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "method": "boot",
+            "nsim": "default"
+          },
+          "reason": "R's default of 500 refits takes minutes in the emulated x86_64 R: one case outside the arrays"
+        }
+      ],
+      "r": {
+        "bootType": "boot.type"
+      }
+    },
+    "confint.glmer": {
+      "export": "confintGlmer",
+      "factors": [
+        "method",
+        "level",
+        "nsim",
+        "bootType",
+        "seed",
+        "parm",
+        "signames",
+        "family",
+        "nagq",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "parm"
+      ],
+      "levels": {
+        "signames": [
+          "default",
+          "true",
+          "false"
+        ],
+        "parm": [
+          "default",
+          ">=1",
+          "string",
+          "given"
+        ]
+      },
+      "extra": {
+        "family": [
+          "default",
+          "cbind",
+          "poisson"
+        ],
+        "nagq": [
+          "default",
+          "five"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "method": "boot",
+            "nsim": "default"
+          },
+          "reason": "R's default of 500 refits takes minutes in the emulated x86_64 R: one case outside the arrays"
+        }
+      ],
+      "r": {
+        "bootType": "boot.type"
+      }
+    },
+    "simulate.lmer": {
+      "export": "simulateLmer",
+      "factors": [
+        "nsim",
+        "seed",
+        "useU",
+        "reForm",
+        "newdata",
+        "allowNewLevels",
+        "newparams.theta",
+        "newparams.beta",
+        "newparams.sigma",
+        "form",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "reForm",
+        "newdata",
+        "newparams.theta",
+        "newparams.beta",
+        "newparams.sigma"
+      ],
+      "levels": {
+        "useU": [
+          "default",
+          "true",
+          "false"
+        ],
+        "allowNewLevels": [
+          "default",
+          "true",
+          "false"
+        ]
+      },
+      "extra": {
+        "form": [
+          "default",
+          "ax",
+          "slope",
+          "crossed"
+        ]
+      },
+      "r": {
+        "useU": "use.u",
+        "reForm": "re.form",
+        "allowNewLevels": "allow.new.levels"
+      }
+    },
+    "simulate.glmer": {
+      "export": "simulateGlmer",
+      "factors": [
+        "nsim",
+        "seed",
+        "useU",
+        "reForm",
+        "newdata",
+        "allowNewLevels",
+        "newparams.theta",
+        "newparams.beta",
+        "family",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "nsim",
+        "seed",
+        "reForm",
+        "newdata",
+        "newparams.theta",
+        "newparams.beta"
+      ],
+      "levels": {
+        "useU": [
+          "default",
+          "true",
+          "false"
+        ],
+        "allowNewLevels": [
+          "default",
+          "true",
+          "false"
+        ]
+      },
+      "extra": {
+        "family": [
+          "default",
+          "cbind",
+          "poisson"
+        ]
+      },
+      "r": {
+        "useU": "use.u",
+        "reForm": "re.form",
+        "allowNewLevels": "allow.new.levels"
+      }
+    }
+  }
+}

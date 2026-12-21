@@ -1,0 +1,167 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.log1mexp",
+    "name": "log1mexp",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "A number >= 0.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(x: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "log(1 - exp(-x)) for x >= 0, accurate for both small and large x; note the sign of the argument.\nNot an R function. R has it only in its C API (Rmath.h), as `log1mexp`; the DPQ package also has it.",
+    "details": [
+      "Returns log(1 - exp(-x)) for the non-negative argument x; the sign convention is that x itself is passed, not -x.",
+      "At x = 0 the result is -Infinity, and as x grows without bound the result approaches 0 from below.",
+      "For x < 0 the result is NaN rather than an exception, since the value 1 - exp(-x) is then negative and its logarithm is undefined in the reals.",
+      "The function is intended for cases where computing log(1 - exp(-x)) directly would lose precision, both for very small and for very large x.",
+      "Example: log1mexp(1e-10) returns -23.025850929990458."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Input value",
+        "help": "A number >= 0.",
+        "localized": {
+          "ja": {
+            "label": "入力値",
+            "help": "0 以上の数値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "log1mexp",
+      "source": "src/special/log1p.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\nlog1mexp(1e-10); // -23.025850929990458\n```"
+      ],
+      "returns": [
+        "log(1 - exp(-x)); `-Infinity` at x = 0, 0 at x = Infinity, `NaN` for x < 0."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/log1p.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/log1mexp.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/log1p.test.ts",
+        "fixture": "test/fixtures/log1mexp.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

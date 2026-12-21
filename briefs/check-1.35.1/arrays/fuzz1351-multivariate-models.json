@@ -1,0 +1,138 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-models.R (1.35.1 P2e: lda, ldaPredict, manovaSummary, kmeans of /multivariate). The axes act on the data matrix. Vectors given (lda's prior, xNames, groupLevels: R's colnames and factor levels, the levels reversed with an unused one; ldaPredict's newdata and prior) are set by the maker. Extra factors: manovaSummary's model (one factor, or with a covariate), kmeans' centers (2, 3 or a matrix given). P2g: the axes on which R always stops moved out of the arrays (one case each, after them); lda.formula (lda's levels: the grouping factor's levels reversed with an unused one, by the formula method) and manova (its tol, the fit summarised by summary.manova's Pillai test) added; seed 1351007.",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003,
+  1351004,
+  1351005,
+  1351006,
+  1351007,
+  1351008,
+  1351009
+ ],
+ "functions": {
+  "lda": {
+   "export": "lda",
+   "factors": [
+    "method",
+    "prior",
+    "tol",
+    "CV",
+    "xNames",
+    "groupLevels",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "prior",
+    "xNames",
+    "groupLevels"
+   ]
+  },
+  "predict.lda": {
+   "export": "ldaPredict",
+   "factors": [
+    "method",
+    "newdata",
+    "prior",
+    "dimen",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "newdata",
+    "prior"
+   ]
+  },
+  "summary.manova": {
+   "export": "manovaSummary",
+   "factors": [
+    "tol",
+    "intercept",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "extra": {
+    "model": [
+     "default",
+     "covariate"
+    ]
+   }
+  },
+  "kmeans": {
+   "export": "kmeans",
+   "factors": [
+    "algorithm",
+    "iterMax",
+    "nstart",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "r": {
+    "iterMax": "iter.max"
+   },
+   "extra": {
+    "centers": [
+     "default",
+     "3",
+     "given"
+    ]
+   }
+  },
+  "lda.formula": {
+   "export": "lda",
+   "factors": [
+    "levels",
+    "method",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "levels"
+   ]
+  },
+  "manova": {
+   "export": "manova",
+   "factors": [
+    "tol",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ]
+  }
+ }
+}

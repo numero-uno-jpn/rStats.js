@@ -1,0 +1,76 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAfrd.R (1.35.1 P3n, the tests area's group A): PMCMRplus's Friedman-type multiple comparisons (frdAllPairsConoverTest, frdAllPairsNemenyiTest, frdManyOneNemenyiTest, given as values, groups and blocks) and pageTest (a blocks by groups matrix) on the options and the input axes. Split from fuzz1351-tests-htestAmc (same seeds, so the same arrays).",
+  "seeds": [
+    1351041,
+    1351042,
+    1351043
+  ],
+  "functions": {
+    "frdAllPairsConoverTest": {
+      "export": "frdAllPairsConoverTest",
+      "factors": [
+        "pAdjustMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "frdAllPairsNemenyiTest": {
+      "export": "frdAllPairsNemenyiTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "frdManyOneNemenyiTest": {
+      "export": "frdManyOneNemenyiTest",
+      "factors": [
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "pageTest": {
+      "export": "pageTest",
+      "factors": [
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    }
+  }
+}

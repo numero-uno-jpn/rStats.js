@@ -1,0 +1,291 @@
+[
+{
+"function": "asFactor",
+"file": "functions/io/as-factor.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "levels is not one of default, labels, values or both",
+"message": "levels must be \"default\", \"labels\", \"values\" or \"both\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"data\":{\"sex\":[1,2,2,null]},\"label\":null,\"nrow\":4,\"encoding\":\"utf-8\",\"warnings\":[],\"variables\":[{\"name\":\"sex\",\"label\":\"Sex\",\"type\":\"numeric\",\"format\":\"F1.0\",\"valueLabels\":[{\"value\":1,\"label\":\"male\"},{\"value\":2,\"label\":\"female\"}]}]},{\"levels\":\"all\"}]}",
+"observedMessage": "levels must be \"default\", \"labels\", \"values\" or \"both\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a name in options.columns is not a column of the file",
+"message": "columns: no column named",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"data\":{\"sex\":[1,2,2,null]},\"label\":null,\"nrow\":4,\"encoding\":\"utf-8\",\"warnings\":[],\"variables\":[{\"name\":\"sex\",\"label\":\"Sex\",\"type\":\"numeric\",\"format\":\"F1.0\",\"valueLabels\":[{\"value\":1,\"label\":\"male\"},{\"value\":2,\"label\":\"female\"}]}]},{\"columns\":[\"income\"]}]}",
+"observedMessage": "columns: no column named \"income\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readCsv",
+"file": "functions/io/read-csv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known readCsv options",
+"message": "unknown option 'nope' for readCsv",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"a,b\\n1,2\\n\",{\"nope\":1}]}",
+"observedMessage": "unknown option 'nope' for readCsv (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar, allowEsc…",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readCsv2",
+"file": "functions/io/read-csv2.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options of readCsv2",
+"message": "unknown option 'unknownOption' for readCsv2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"a;b\\n1;2\",{\"unknownOption\":true}]}",
+"observedMessage": "unknown option 'unknownOption' for readCsv2 (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar…",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readDelim",
+"file": "functions/io/read-delim.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known readDelim options",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"a\\tb\\n1\\t2\",{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for readDelim (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar, allow…",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readDelim2",
+"file": "functions/io/read-delim2.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options",
+"message": "unknown option 'foo' for readDelim2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"1\\t2\\n3\\t4\",{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for readDelim2 (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar, allowE…",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readDta",
+"file": "functions/io/read-dta.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not known to readDta",
+"message": "unknown option 'colour' for readDta",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],{\"colour\":true}]}",
+"observedMessage": "unknown option 'colour' for readDta (known: encoding, colSelect, skip, nMax, dates)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the file is not given as an ArrayBuffer or a typed array",
+"message": "the file must be given as an ArrayBuffer or a typed array of its bytes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"not bytes\"]}",
+"observedMessage": "readDta: the file must be given as an ArrayBuffer or a typed array of its bytes",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readPor",
+"file": "functions/io/read-por.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "bytes is not an ArrayBuffer or a typed array of bytes",
+"message": "the file must be given as an ArrayBuffer or a typed array of its bytes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"abc\"]}",
+"observedMessage": "readPor: the file must be given as an ArrayBuffer or a typed array of its bytes",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readSas",
+"file": "functions/io/read-sas.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the bytes argument is not an ArrayBuffer or a typed array",
+"message": "the file must be given as an ArrayBuffer or a typed array of its bytes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"abc\"]}",
+"observedMessage": "readSas: the file must be given as an ArrayBuffer or a typed array of its bytes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not a known option of readSas",
+"message": "unknown option 'foo' for readSas",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"abc\",{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for readSas (known: encoding, colSelect, skip, nMax, dates)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readSav",
+"file": "functions/io/read-sav.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "bytes is not an ArrayBuffer or a typed array",
+"message": "the file must be given as an ArrayBuffer or a typed array of its bytes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"not a file\"]}",
+"observedMessage": "readSav: the file must be given as an ArrayBuffer or a typed array of its bytes",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "readXlsx",
+"file": "functions/io/read-xlsx.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "skip is negative, fractional, or Infinity",
+"message": "skip must be a whole number, 0 or more",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"skip\":-1}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "nMax is negative or fractional",
+"message": "nMax must be a whole number, 0 or more",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"nMax\":1.5}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "guessMax is negative or fractional",
+"message": "guessMax must be a whole number, 0 or more",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"guessMax\":-2}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "sheet is a number outside 1 to the number of sheets",
+"message": "sheet: can't retrieve sheet in position",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"sheet\":3}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "sheet is a name that the workbook does not contain",
+"message": "sheet: no sheet named",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"sheet\":\"missing\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "colNames has a different number of names than the sheet has columns",
+"message": "colNames: the sheet has",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"sheet\":\"data\",\"colNames\":[\"only one\"]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "colTypes has a different number of types than the sheet has columns",
+"message": "colTypes: the sheet has",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"sheet\":\"data\",\"colTypes\":[\"text\"]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "the cells to read exceed 2^27 cells and no smaller range is given",
+"message": "pass `range` to read a part of the sheet",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"two-sheets.xlsx\",{\"range\":\"A1:XFD1048576\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "readXpt",
+"file": "functions/io/read-xpt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the file argument is not an ArrayBuffer or a typed array",
+"message": "the file must be given as an ArrayBuffer or a typed array of its bytes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"not bytes\"]}",
+"observedMessage": "readXpt: the file must be given as an ArrayBuffer or a typed array of its bytes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not known to readXpt",
+"message": "unknown option 'foo' for readXpt",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"not bytes\",{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for readXpt (known: encoding, colSelect, skip, nMax, dates)",
+"triggerStatus": "verified"
+}
+]
+}
+]

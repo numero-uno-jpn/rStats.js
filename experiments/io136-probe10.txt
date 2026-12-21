@@ -1,0 +1,20 @@
+no newline, rows 1         1x2 rows=[1|2] warn=[incomplete final line found by readTableHeader]
+no newline, rows 4         4x2 rows=[1|2 / 1|2 / 1|2 / 1|2] warn=[incomplete final line found by readTableHeader]
+no newline, rows 5         5x2 rows=[1|2 / 1|2 / 1|2 / 1|2 / 1|2] warn=[]
+no newline, rows 6         6x2 rows=[1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2] warn=[]
+no newline, rows 7         7x2 rows=[1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2] warn=[]
+no newline, rows 10        10x2 rows=[1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2] warn=[]
+no newline header only     0x2 rows=[] warn=[incomplete final line found by readTableHeader]
+quote open start row1      0x2 rows=[] warn=[incomplete final line found by readTableHeader]
+quote open mid row1        0x2 rows=[] warn=[incomplete final line found by readTableHeader]
+quote open start row3      0x2 rows=[] warn=[incomplete final line found by readTableHeader]
+quote open mid row3        0x2 rows=[] warn=[incomplete final line found by readTableHeader]
+quote open start row8      8x2 rows=[1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / x,5
+6,7
+|NA] warn=[EOF within quoted string]
+quote open mid row8        8x2 rows=[1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / 1| 2 / xy,5
+6,7
+|NA] warn=[EOF within quoted string]
+quote mid closed           1x2 rows=[abcd|2] warn=[]
+quote mid closed sep       1x2 rows=[abc,d|2] warn=[]
+ragged 7th line            8x2 rows=[1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|2 / 3|4 / 5|NA] warn=[]

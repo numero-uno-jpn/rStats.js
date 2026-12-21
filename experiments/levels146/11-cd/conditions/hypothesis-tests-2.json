@@ -1,0 +1,3187 @@
+[
+{
+"function": "factanal",
+"file": "functions/hypothesis-tests/factanal.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither a data matrix nor options.covmat is supplied",
+"message": "neither 'x' nor 'covmat' supplied",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[null,1]}",
+"observedMessage": "neither 'x' nor 'covmat' supplied",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the analysis has fewer than three variables",
+"message": "factor analysis requires at least three variables",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1,{\"covmat\":[[1,0.5],[0.5,1]]}]}",
+"observedMessage": "factor analysis requires at least three variables",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the number of factors is not a positive integer",
+"message": "'factors' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1.5,{\"covmat\":[[1,0.72,0.63],[0.72,1,0.56],[0.63,0.56,1]]}]}",
+"observedMessage": "'factors' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the requested number of factors leaves negative degrees of freedom",
+"message": "too many for 3 variables",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,3,{\"covmat\":[[1,0.72,0.63],[0.72,1,0.56],[0.63,0.56,1]]}]}",
+"observedMessage": "3 factors are too many for 3 variables",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "factor scores are requested together with covmat instead of x",
+"message": "requested scores without an 'x' matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1,{\"covmat\":[[1,0.72,0.63],[0.72,1,0.56],[0.63,0.56,1]],\"scores\":\"regression\"}]}",
+"observedMessage": "requested scores without an 'x' matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "options.covmat is not symmetric",
+"message": "'covmat' must be symmetric",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1,{\"covmat\":[[1,0.5,0.3],[0.4,1,0.2],[0.3,0.2,1]]}]}",
+"observedMessage": "'covmat' must be symmetric",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a diagonal element of options.covmat is not positive",
+"message": "the diagonal of 'covmat' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1,{\"covmat\":[[1,0.5,0.3],[0.5,0,0.2],[0.3,0.2,1]]}]}",
+"observedMessage": "the diagonal of 'covmat' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "options.rotation is not one of the allowed rotations",
+"message": "unknown rotation",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,1,{\"covmat\":[[1,0.72,0.63],[0.72,1,0.56],[0.63,0.56,1]],\"rotation\":\"oblimin\"}]}",
+"observedMessage": "unknown rotation 'oblimin'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "fisherTest",
+"file": "functions/hypothesis-tests/fisher-test.json",
+"overloads": [
+"contingency-table"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not rectangular or has fewer than two rows or columns",
+"message": "A TypeError or RangeError is raised for an invalid contingency table.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "a count is negative, non-finite, non-numeric, or too large for the supported integer range",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "midp is true for a table larger than 2 x 2",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "B is not a positive integer when simulation is enabled",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "the exact r x c network algorithm exceeds its work limit",
+"message": "A RangeError is raised and suggests simulatePValue.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "flignerTest",
+"file": "functions/hypothesis-tests/fligner-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a group contains an infinite median, so some deviations are undefined",
+"message": "a group has an infinite median",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[{\"$num\":\"Infinity\"},{\"$num\":\"Infinity\"},1]]]}",
+"observedMessage": "a group has an infinite median: its deviations are undefined",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "only one group is given, so all observations lie in the same group",
+"message": "all observations are in the same group",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3]]]}",
+"observedMessage": "all observations are in the same group",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the formula form is used with naAction \"fail\" and a missing value is present in a formula variable",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,null,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for flignerTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for flignerTest (known: naAction)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "frdAllPairsConoverTest",
+"file": "functions/hypothesis-tests/frd-all-pairs-conover-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised in the matrix overload",
+"message": "unknown option 'foo' for frdAllPairsConoverTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1.2,3.4,2.2],[0.8,2.9,1.9],[1.5,3.1,2.5]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for frdAllPairsConoverTest (known: pAdjustMethod)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised in the long-data overload",
+"message": "unknown option 'foo' for frdAllPairsConoverTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,3.4,0.8,2.9,1.5,3.1],[\"1\",\"2\",\"1\",\"2\",\"1\",\"2\"],[\"1\",\"1\",\"2\",\"2\",\"3\",\"3\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for frdAllPairsConoverTest (known: pAdjustMethod)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "frdManyOneNemenyiTest",
+"file": "functions/hypothesis-tests/frd-many-one-nemenyi-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[2,3,4],[3,1,2]],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of frdManyOneNemenyiTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "alternative is not one of the allowed values or abbreviations",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[2,3,4],[3,1,2]],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "free1wayConfint",
+"file": "functions/hypothesis-tests/free1way-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the permutation interval (default test) is requested for a fit with more than two groups",
+"message": "permutation confidence intervals only available for 2-sample comparisons",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"free1way\",\"args\":[[1.1,2.3,2.9,3.4,4.8,5.2],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]]},{\"test\":\"Permutation\"}]}",
+"observedMessage": "permutation confidence intervals only available for 2-sample comparisons in confint.free1way",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "free1waySummary",
+"file": "functions/hypothesis-tests/free1way-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a one-sided alternative is requested for a fit with several coefficients",
+"message": "one-sided alternatives are only available for one coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"free1way\",\"args\":[[1.1,2.3,2.9,3.4,4.8,5.2,6.7,7.1,2.2,3.8,5.9,6.4,8,8.8,9.5],[\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\",\"c\",\"c\"]]},{\"test\":\"Wald\",\"alternative\":\"greater\"}]}",
+"observedMessage": "one-sided alternatives are only available for one coefficient",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a one-sided alternative is requested with the likelihood ratio test",
+"message": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"free1way\",\"args\":[[1.1,2.3,2.9,3.4,4.8,5.2,6.7,7.1,2.2,3.8,5.9,6.4,8,8.8,9.5],[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]]},{\"test\":\"LRT\",\"alternative\":\"less\"}]}",
+"observedMessage": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "free1way",
+"file": "functions/hypothesis-tests/free1way.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two groups are present",
+"message": "at least two groups needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[\"a\",\"a\",\"a\"]]}",
+"observedMessage": "incorrect argument 'groups' in free1way: at least two groups needed",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the response and the group vector have different lengths",
+"message": "'y' and 'groups' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9],[\"a\",\"b\"]]}",
+"observedMessage": "'y' and 'groups' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the response contains an infinite value",
+"message": "infinite values in the response",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,{\"$num\":\"Infinity\"},2.9,3.4],[\"a\",\"a\",\"b\",\"b\"]]}",
+"observedMessage": "infinite values in the response",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a case weight is negative",
+"message": "weights must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9,3.4],[\"a\",\"a\",\"b\",\"b\"],{\"weights\":[1,-1,1,1]}]}",
+"observedMessage": "weights must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "link is not one of the four allowed names",
+"message": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9,3.4],[\"a\",\"a\",\"b\",\"b\"],{\"link\":\"identity\"}]}",
+"observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\"",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "nbins is negative",
+"message": "'nbins' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9,3.4],[\"a\",\"a\",\"b\",\"b\"],{\"nbins\":-1}]}",
+"observedMessage": "'nbins' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "B is negative",
+"message": "'B' must be a non-negative number of permutations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9,3.4],[\"a\",\"a\",\"b\",\"b\"],{\"B\":-1}]}",
+"observedMessage": "'B' must be a non-negative number of permutations",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "MPL_Jeffreys is a negative number",
+"message": "'MPL_Jeffreys' must be true, false or a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.1,2.3,2.9,3.4],[\"a\",\"a\",\"b\",\"b\"],{\"MPL_Jeffreys\":-1}]}",
+"observedMessage": "'MPL_Jeffreys' must be true, false or a non-negative number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "friedmanTest",
+"file": "functions/hypothesis-tests/friedman-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix has fewer than two complete rows or fewer than two columns",
+"message": "'y' must have at least two complete rows and two columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3]]]}",
+"observedMessage": "'y' must have at least two complete rows and two columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a formula variable has a missing value and naAction is \"fail\"",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ w | b\",{\"y\":[1,null,3,4,5,6],\"w\":[\"a\",\"b\",\"a\",\"b\",\"a\",\"b\"],\"b\":[1,1,2,2,3,3]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a group-block combination occurs more than once, so the design is not an unreplicated complete block design",
+"message": "not an unreplicated complete block design",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ w | b\",{\"y\":[1,2,3,4],\"w\":[\"a\",\"a\",\"b\",\"b\"],\"b\":[1,1,2,2]}]}",
+"observedMessage": "not an unreplicated complete block design",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "gTest",
+"file": "functions/hypothesis-tests/g-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a count is negative",
+"message": "all entries of 'x' must be nonnegative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,-2],[3,4]]]}",
+"observedMessage": "all entries of 'x' must be nonnegative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "all counts are 0",
+"message": "at least one entry of 'x' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0]]}",
+"observedMessage": "at least one entry of 'x' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a count is infinite",
+"message": "all entries of 'x' must be nonnegative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"Infinity\"},2]]}",
+"observedMessage": "all entries of 'x' must be nonnegative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x is neither an array of counts nor of rows",
+"message": "'x' must be an array of counts or of rows",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5]}",
+"observedMessage": "'x' must be an array of counts or of rows",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an entry of a vector x is not a number",
+"message": "the entries of 'x' must be numbers",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",2]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "correct is not one of the allowed corrections",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"correct\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of “none”, “williams”, “yates”",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "correct is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"correct\":null}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "glhtDunnett",
+"file": "functions/hypothesis-tests/glht-dunnett.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of glhtDunnett is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "alternative is a string that does not match any allowed alternative name",
+"message": "invalid alternative \"foo\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"alternative\":\"foo\"}]}",
+"observedMessage": "invalid alternative \"foo\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "alternative is the empty string",
+"message": "invalid alternative \"\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"alternative\":\"\"}]}",
+"observedMessage": "invalid alternative \"\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmAnova",
+"file": "functions/hypothesis-tests/glm-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fits is an empty array",
+"message": "no fits to compare",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "no fits to compare",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "test is a string that is not one of the allowed tests",
+"message": "invalid 'test'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]},{\"family\":\"binomial\"}]},{\"test\":\"AIC\"}]}",
+"observedMessage": "invalid 'test': AIC",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "several fits were made with different families",
+"message": "models were not all fitted with the same family",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]},{\"family\":\"binomial\"}]},{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]},{\"family\":\"poisson\"}]}]]}",
+"observedMessage": "models were not all fitted with the same family and link",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "several fits are of class glmNb",
+"message": "fits of glmNb are compared by glmNbAnova",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[{\"$call\":\"glmNb\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]}]},{\"$call\":\"glmNb\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]}]}]]}",
+"observedMessage": "fits of glmNb are compared by glmNbAnova (likelihood ratios, each fit with its own theta)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "several fits were made on datasets of different sizes",
+"message": "models were not all fitted to the same size of dataset",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]},{\"family\":\"binomial\"}]},{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,1,0,1,1],\"dose\":[1,2,3,4,5]},{\"family\":\"binomial\"}]}]]}",
+"observedMessage": "models were not all fitted to the same size of dataset",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmConfint",
+"file": "functions/hypothesis-tests/glm-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "test is neither \"LRT\" nor \"Rao\"",
+"message": "invalid 'test'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"test\":\"Wald\"}]}",
+"observedMessage": "invalid 'test': Wald",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is not strictly between 0 and 1",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"level\":1}]}",
+"observedMessage": "'level' must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a parm index is not an integer or lies outside 0 to p-1, where p is the number of coefficients",
+"message": "invalid coefficient index 5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"parm\":[5]}]}",
+"observedMessage": "invalid coefficient index 5",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a parm index is negative",
+"message": "invalid coefficient index -1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"parm\":[-1]}]}",
+"observedMessage": "invalid coefficient index -1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "level is NaN",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "glmCooksDistance",
+"file": "functions/hypothesis-tests/glm-cooks-distance.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options for glmCooksDistance",
+"message": "unknown option 'bogus' for glmCooksDistance",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[\"y ~ dose\",{\"y\":[0,0,1,0,1,1,1,0],\"dose\":[1,2,3,4,5,6,7,8]},{\"family\":\"binomial\"}]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for glmCooksDistance (known: dispersion)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmPredict",
+"file": "functions/hypothesis-tests/glm-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "newdata is a data frame but the fit was not made from a formula",
+"message": "newdata as a data frame needs a fit from a formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"newdata\":{\"x\":[7]}}]}",
+"observedMessage": "newdata as a data frame needs a fit from a formula",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "newoffset has a different number of values than there are rows in newdata",
+"message": "newoffset must have one value per row of newdata",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"newdata\":[7,8],\"newoffset\":[0.1,0.2,0.3]}]}",
+"observedMessage": "newoffset must have one value per row of newdata",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is neither \"link\" nor \"response\"",
+"message": "invalid 'type'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"newdata\":[7],\"type\":\"prob\"}]}",
+"observedMessage": "invalid 'type': prob",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a matrix newdata has a different number of columns than the fit has predictors",
+"message": "newdata must have one column per predictor of the fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"newdata\":[[7]]}]}",
+"observedMessage": "newdata must have one column per predictor of the fit",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmResiduals",
+"file": "functions/hypothesis-tests/glm-residuals.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by glmResiduals",
+"message": "unknown option 'foo' for glmResiduals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for glmResiduals (known: type)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the residual kind is given both as the second argument and as options.type",
+"message": "type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[[1,2,3,4,5,6],[0,0,1,0,1,1],{\"family\":\"binomial\"}]},\"pearson\",{\"type\":\"working\"}]}",
+"observedMessage": "'type' is given both as an argument and in the options",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmRstandard",
+"file": "functions/hypothesis-tests/glm-rstandard.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the type option is neither \"pearson\" nor \"deviance\"",
+"message": "unknown type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[\"y ~ x\",{\"y\":[0,0,1,0,1,1],\"x\":[1,2,3,4,5,6]},{\"family\":\"binomial\"}]},{\"type\":\"median\"}]}",
+"observedMessage": "unknown type \"median\" for glmRstandard",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmSummary",
+"file": "functions/hypothesis-tests/glm-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name other than those known for glmSummary is given",
+"message": "unknown option 'foo' for glmSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "goodmanKruskalGamma",
+"file": "functions/hypothesis-tests/goodman-kruskal-gamma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "confLevel is not a single number strictly between 0 and 1",
+"message": "'confLevel' must be a single number in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[10,5],[3,8]],{\"confLevel\":1}]}",
+"observedMessage": "'confLevel' must be a single number in (0, 1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "grubbsTest",
+"file": "functions/hypothesis-tests/grubbs-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is any value other than 10",
+"message": "is not supported (type 10 only)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,10],{\"type\":11}]}",
+"observedMessage": "Grubbs type 11 is not supported (type 10 only)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the sample contains an infinite value",
+"message": "x must contain finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,{\"$num\":\"Infinity\"}]]}",
+"observedMessage": "x must contain finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "after NaN observations are removed, fewer than two values remain",
+"message": "sample size must be at least 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "sample size must be at least 2",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options contains a key that is not a known option",
+"message": "unknown option 'foo' for grubbsTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for grubbsTest (known: type, opposite, twoSided)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "gsdesignBinomial",
+"file": "functions/hypothesis-tests/gsdesign-binomial.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ifrac is not an array",
+"message": "ifrac",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[0.5,0.3,0.5]}",
+"observedMessage": "gsdesignBinomial: 'ifrac' must be an array of numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "pC and pE are equal",
+"message": "'pC' and 'pE' must differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0.3,0.3]}",
+"observedMessage": "gsdesignBinomial: 'pC' and 'pE' must differ",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a probability is outside (0, 1)",
+"message": "pC",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],1.2,0.5]}",
+"observedMessage": "gsdesignBinomial: 'pC' must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the information fractions do not increase to 1",
+"message": "ifrac",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.4],0.3,0.5]}",
+"observedMessage": "gsdesignBinomial: 'ifrac' must increase in (0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an option is given as null",
+"message": "CPS",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0.3,0.5,{\"CPS\":null}]}",
+"observedMessage": "missing value where TRUE/FALSE needed: 'CPS' is null",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an unknown option name is given",
+"message": "unknown option 'foo' for gsdesignBinomial",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0.3,0.5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for gsdesignBinomial (known: pooledVariance, CPS, r, sigLevel, power, deltaEb, deltaFb, alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "gsdesignNormal",
+"file": "functions/hypothesis-tests/gsdesign-normal.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ifrac is not an array",
+"message": "ifrac",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[0.5,0.5]}",
+"observedMessage": "gsdesignNormal: 'ifrac' must be an array of numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "information fractions do not increase to 1",
+"message": "ifrac",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.9],0.5]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "delta is 0",
+"message": "gsdesignNormal: 'delta' must be a finite number other than 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0]}",
+"observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "delta is NaN",
+"message": "'delta' must be a finite number other than 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],{\"$num\":\"NaN\"}]}",
+"observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "sd is not positive",
+"message": "gsdesignNormal: 'sd' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0.5,{\"sd\":0}]}",
+"observedMessage": "gsdesignNormal: 'sd' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an option name is unknown",
+"message": "unknown option 'foo' for gsdesignNormal",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],0.5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for gsdesignNormal (known: sd, r, sigLevel, power, deltaEb, deltaFb, alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "gsdesignSurvival",
+"file": "functions/hypothesis-tests/gsdesign-survival.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ifrac is not an array",
+"message": "ifrac",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"abc\",1.5]}",
+"observedMessage": "gsdesignSurvival: 'ifrac' must be an array of numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "hazRatio is negative",
+"message": "'hazRatio' must be positive and not 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],-1]}",
+"observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "hazRatio equals 1",
+"message": "'hazRatio' must be positive and not 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],1]}",
+"observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "hazRatio is infinite",
+"message": "'hazRatio' must be positive and not 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],{\"$num\":\"Infinity\"}]}",
+"observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the information fractions do not reach 1 at the last look",
+"message": "ifrac",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.9],1.5]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "sigLevel is not in (0, 1)",
+"message": "sigLevel",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1],1.5,{\"sigLevel\":1.5}]}",
+"observedMessage": "gsdesignSurvival: 'sigLevel' must be in (0, 1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "hedgesG",
+"file": "functions/hypothesis-tests/hedges-g.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known hedgesG options",
+"message": "unknown option 'foo' for hedgesG",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[2,3,4],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for hedgesG (known: pooledSd, mu, paired, ci, alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ICC",
+"file": "functions/hypothesis-tests/icc-upper.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not a matrix (an empty array, or elements that are not arrays)",
+"message": "'x' must be a matrix (an array of rows)",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'x' must be a matrix (an array of rows)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a missing rating while lmer is false",
+"message": "'x' contains missing ratings: only the REML path (lmer: true) accepts them",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3]],{\"lmer\":false}]}",
+"observedMessage": "'x' contains missing ratings: only the REML path (lmer: true) accepts them (psych's ANOVA path fails)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains an infinite rating",
+"message": "'x' contains infinite ratings",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[2,3]]]}",
+"observedMessage": "'x' contains infinite ratings",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x has a single subject",
+"message": "at least 2 subjects and 2 raters are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]]]}",
+"observedMessage": "at least 2 subjects and 2 raters are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "every rating is equal",
+"message": "all ratings are equal",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1],[1,1]]]}",
+"observedMessage": "all ratings are equal",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "every subject has identical ratings but the ratings are not all equal",
+"message": "every subject has the same ratings: the coefficients are undefined",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[1,2]]]}",
+"observedMessage": "every subject has the same ratings: the coefficients are undefined",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "alpha is outside (0, 1)",
+"message": "'alpha' must be a single number in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"alpha\":1}]}",
+"observedMessage": "'alpha' must be a single number in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "lmer is not a boolean",
+"message": "'lmer' must be true or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"lmer\":\"yes\"}]}",
+"observedMessage": "'lmer' must be true or false",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "icc",
+"file": "functions/hypothesis-tests/icc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the ratings matrix contains a missing value (NaN)",
+"message": "contains missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3]]]}",
+"observedMessage": "'ratings' contains missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the ratings matrix contains an infinite value",
+"message": "contains infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[2,3]]]}",
+"observedMessage": "'ratings' contains infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the ratings matrix has fewer than 2 subjects or fewer than 2 raters",
+"message": "at least 2 subjects and 2 raters are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]]]}",
+"observedMessage": "at least 2 subjects and 2 raters are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "r0 is outside [-1, 1)",
+"message": "'r0' must be in [-1, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"r0\":1}]}",
+"observedMessage": "'r0' must be in [-1, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "'conf.level' must be a single number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"confLevel\":1}]}",
+"observedMessage": "'conf.level' must be a single number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "model is not one of the listed choices",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"model\":\"threeway\"}]}",
+"observedMessage": "'arg' should be one of “oneway”, “twoway”",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "model is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"model\":null}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "jonckheereTest",
+"file": "functions/hypothesis-tests/jonckheere-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "variant is neither \"DescTools\" nor \"clinfun\"",
+"message": "invalid variant",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,1,2,2],{\"variant\":\"foo\"}]}",
+"observedMessage": "invalid variant \"foo\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "variant is \"clinfun\" and exact is given",
+"message": "clinfun's jonckheere.test has no option 'exact'",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,1,2,2],{\"variant\":\"clinfun\",\"exact\":true}]}",
+"observedMessage": "clinfun's jonckheere.test has no option 'exact'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "all observations are in the same group (DescTools variant)",
+"message": "all observations are in the same group",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,1,1,1],{}]}",
+"observedMessage": "all observations are in the same group",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the allowed choices",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,1,2,2],{\"alternative\":\"both\"}]}",
+"observedMessage": "'arg' should be one of “two.sided”, “increasing”, “decreasing”",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "alternative is null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,1,2,2],{\"alternative\":null}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "kappa2",
+"file": "functions/hypothesis-tests/kappa2.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a row of ratings does not have exactly two entries",
+"message": "'ratings' must be a matrix with two columns",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[1,1]]]}",
+"observedMessage": "'ratings' must be a matrix with two columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "every row contains a missing value, so no complete rating pair remains",
+"message": "no complete rating pairs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},1]]]}",
+"observedMessage": "no complete rating pairs",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "only one complete rating pair remains after dropping missing rows",
+"message": "at least 2 complete rating pairs are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1]]]}",
+"observedMessage": "at least 2 complete rating pairs are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the weight option is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1],[2,2]],{\"weight\":null}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "the weight option is not one of the listed weight names or an unambiguous abbreviation of one",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1],[2,2]],{\"weight\":\"cubic\"}]}",
+"observedMessage": "'arg' should be one of “unweighted”, “equal”, “squared”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kappamFleiss",
+"file": "functions/hypothesis-tests/kappam-fleiss.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than 2 subjects or fewer than 2 raters are given",
+"message": "at least 2 subjects and 2 raters are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]]]}",
+"observedMessage": "at least 2 subjects and 2 raters are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ratings contain a missing value (NaN)",
+"message": "'ratings' contains missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,2]]]}",
+"observedMessage": "'ratings' contains missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "ratings contain an infinite value",
+"message": "'ratings' contains infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[2,2]]]}",
+"observedMessage": "'ratings' contains infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an option name is not known",
+"message": "unknown option 'foo' for kappamFleiss",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,1]],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for kappamFleiss (known: exact)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kendallW",
+"file": "functions/hypothesis-tests/kendall-w.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ratings has no subjects, or the subjects have no raters",
+"message": "'ratings' must have at least one subject and one rater",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[]]]}",
+"observedMessage": "'ratings' must have at least one subject and one rater",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the rows of ratings do not all have the same number of raters",
+"message": "the rows of 'ratings' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "the rows of 'ratings' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "fewer than two subjects remain after dropping subjects with missing ratings",
+"message": "at least two subjects with complete ratings are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]]]}",
+"observedMessage": "at least two subjects with complete ratings are needed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kruskalTest",
+"file": "functions/hypothesis-tests/kruskal-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a formula is used with naAction \"fail\" and a variable of the formula has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,null,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the samples form only one group, so there are fewer than two groups",
+"message": "all observations are in the same group",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3]]]}",
+"observedMessage": "all observations are in the same group",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an option name is not one of the known keys of kruskalTest",
+"message": "unknown option 'foo' for kruskalTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for kruskalTest (known: naAction)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ksTest",
+"file": "functions/hypothesis-tests/ks-test.json",
+"overloads": [
+"sample-and-cdf-or-sample",
+"formula-data-frame"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the supplied CDF returns values outside [0,1] or invalid non-monotone probabilities",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "the one-sample exact algorithm exceeds its work limit",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "formula does not identify exactly two groups",
+"message": "A formula validation error is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "naAction is not omit or fail",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "kwAllPairsConoverTest",
+"file": "functions/hypothesis-tests/kw-all-pairs-conover-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a field name that is not a known option of kwAllPairsConoverTest",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"pAdjustMet\":\"holm\"}]}",
+"observedMessage": "unknown option 'pAdjustMet' for kwAllPairsConoverTest (known: pAdjustMethod)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kwAllPairsDunnTest",
+"file": "functions/hypothesis-tests/kw-all-pairs-dunn-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known keys of kwAllPairsDunnTest",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for kwAllPairsDunnTest (known: pAdjustMethod)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.pAdjustMethod is given as null",
+"message": "pAdjustMethod",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"pAdjustMethod\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kwAllPairsNemenyiTest",
+"file": "functions/hypothesis-tests/kw-all-pairs-nemenyi-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.dist is null",
+"message": "'arg' must be NULL or a character vector: 'dist' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"dist\":null}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "options.dist is a string that matches neither \"Tukey\" nor \"Chisquare\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"dist\":\"Normal\"}]}",
+"observedMessage": "'arg' should be one of “Tukey”, “Chisquare”",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.dist is the empty string",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6],[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],{\"dist\":\"\"}]}",
+"observedMessage": "'arg' should be one of “Tukey”, “Chisquare”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kwManyOneConoverTest",
+"file": "functions/hypothesis-tests/kw-many-one-conover-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of kwManyOneConoverTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.alternative is not one of the listed alternatives or their unique abbreviations",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":\"up\"}]}",
+"observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options contains a field name that is not known",
+"message": "unknown option 'foo' for kwManyOneConoverTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for kwManyOneConoverTest (known: alternative, pAdjustMethod)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "kwManyOneDunnTest",
+"file": "functions/hypothesis-tests/kw-many-one-dunn-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alternative is null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":null}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "alternative is a string that matches none of the allowed alternatives",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options contains a field name that is not known to kwManyOneDunnTest",
+"message": "unknown option 'foo' for kwManyOneDunnTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for kwManyOneDunnTest (known: pAdjustMethod, alternative)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "pAdjustMethod is given as null",
+"message": "pAdjustMethod",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"pAdjustMethod\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lblTest",
+"file": "functions/hypothesis-tests/lbl-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the total of the table is at most 1",
+"message": "the table must have a total above 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,0],[0,0]]]}",
+"observedMessage": "the table must have a total above 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the column scores do not vary over the observations (all counts lie in one column, so the variance of the statistic is 0)",
+"message": "the row and column scores must vary over the observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[5,0],[3,0]]]}",
+"observedMessage": "the row and column scores must vary over the observations (the variance of the statistic is 0)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of lblTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of \"two.sided\", \"less\" or \"greater\"",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "leveneTest",
+"file": "functions/hypothesis-tests/levene-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two distinct groups are given in g",
+"message": "contrasts can be applied only to factors with 2 or more levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[\"a\",\"a\",\"a\"]]}",
+"observedMessage": "contrasts can be applied only to factors with 2 or more levels",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.center is a string that is neither \"median\" nor \"mean\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[\"a\",\"a\",\"b\",\"b\"],{\"center\":\"trimmed\"}]}",
+"observedMessage": "'arg' should be one of “median”, “mean”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lillieTest",
+"file": "functions/hypothesis-tests/lillie-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than 5 non-NaN observations remain in x",
+"message": "sample size must be greater than 4",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4]]}",
+"observedMessage": "sample size must be greater than 4",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lmRstandard",
+"file": "functions/hypothesis-tests/lm-rstandard.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is neither \"sd.1\" nor \"predictive\"",
+"message": "'type' must be \"sd.1\" or \"predictive\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,10],[1.1,1.9,3.2,3.9,7]]},{\"type\":\"bogus\"}]}",
+"observedMessage": "'type' must be \"sd.1\" or \"predictive\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lm",
+"file": "functions/hypothesis-tests/lm.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula has no response (no left-hand side)",
+"message": "the formula has no response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ x\",{\"x\":[1,2]}]}",
+"observedMessage": "the formula has no response",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the rows of the predictor matrix have different lengths",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]],[1,2]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the predictors and the response have different numbers of rows",
+"message": "variable lengths differ (found for 'x')",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "variable lengths differ (found for 'x')",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the weights array has a different length from the response",
+"message": "variable lengths differ (found for '(weights)')",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"weights\":[1,2]}]}",
+"observedMessage": "variable lengths differ (found for '(weights)')",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a weight is negative",
+"message": "missing or negative weights not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"weights\":[1,-1,1]}]}",
+"observedMessage": "missing or negative weights not allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,{\"$num\":\"NaN\"},3],\"x\":[1,2,4]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "an option name is not known to lm",
+"message": "unknown option 'bogus' for lm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for lm (known: weights, contrasts, levels, naAction, intercept)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "logTOST",
+"file": "functions/hypothesis-tests/log-tost.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y is missing",
+"message": "'y' is required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],{\"$undefined\":true}]}",
+"observedMessage": "'y' is required: one-sample tests are not offered (as TOSTER)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a value of x is zero or negative",
+"message": "positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,0,5.6,5.8],[5.3,5,5.5,5.7]]}",
+"observedMessage": "'x' must be positive (a ratio scale with a true zero)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an equivalence bound is zero or negative",
+"message": "the equivalence bounds of the ratio must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0}]}",
+"observedMessage": "the equivalence bounds of the ratio must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "eqb is an array of other than 1 or 2 numbers",
+"message": "'eqb' must be a number or an array of 1 or 2 numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":[0.8,1,1.25]}]}",
+"observedMessage": "'eqb' must be a number or an array of 1 or 2 numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "null is zero or negative",
+"message": "'null' must be a positive finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"null\":0}]}",
+"observedMessage": "'null' must be a positive finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "alpha is outside (0, 0.5)",
+"message": "alpha",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"alpha\":0.6}]}",
+"observedMessage": "'alpha' must be a single number in (0, 0.5)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "hypothesis is not a known choice",
+"message": "hypothesis",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"hypothesis\":\"XYZ\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "the t test has too few observations",
+"message": "observations",
+"kind": "Error",
+"trigger": "{\"arguments\":[[5.1],[5.3,5]]}",
+"observedMessage": "not enough 'x' observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mantelhaenTest",
+"file": "functions/hypothesis-tests/mantelhaen-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the strata list is empty",
+"message": "'x' must have at least one stratum",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'x' must have at least one stratum",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a table has fewer than two rows or columns",
+"message": "each dimension in table must be >= 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[5]],[[3]]]]}",
+"observedMessage": "each dimension in table must be >= 2",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the strata do not all have the same number of rows and columns",
+"message": "all strata must have the same dimensions",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[10,5],[4,12]],[[8,6,1],[5,9,2]]]]}",
+"observedMessage": "all strata must have the same dimensions",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an entry is negative or not finite",
+"message": "all entries of 'x' must be nonnegative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[10,-5],[4,12]],[[8,6],[5,9]]]]}",
+"observedMessage": "all entries of 'x' must be nonnegative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a stratum has a total sample size below 2",
+"message": "sample size in each stratum must be > 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[1,0],[0,0]],[[8,6],[5,9]]]]}",
+"observedMessage": "sample size in each stratum must be > 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the alternative is not one of the accepted names",
+"message": "invalid alternative \"up\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[10,5],[4,12]],[[8,6],[5,9]]],{\"alternative\":\"up\"}]}",
+"observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the confidence level is not strictly between 0 and 1",
+"message": "'conf.level' must be a single number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[10,5],[4,12]],[[8,6],[5,9]]],{\"confLevel\":1}]}",
+"observedMessage": "'conf.level' must be a single number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "the exact test is requested with a non-integer count",
+"message": "the exact test needs integer counts",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[10.5,5],[4,12]],[[8,6],[5,9]]],{\"exact\":true}]}",
+"observedMessage": "the exact test needs integer counts",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "manyOneUTest",
+"file": "functions/hypothesis-tests/many-one-u-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "default 'single-step' adjustment is used with only two groups (fewer than three)",
+"message": "at least",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]]}",
+"observedMessage": "for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of manyOneUTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "alternative is a string that is not a permitted alternative",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"alternative\":\"up\"}]}",
+"observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for manyOneUTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for manyOneUTest (known: pAdjustMethod, alternative)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "pAdjustMethod is null, which is not permitted",
+"message": "pAdjustMethod",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6,4,4.4,5.2],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"],{\"pAdjustMethod\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mauchlyTest",
+"file": "functions/hypothesis-tests/mauchly-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y has no columns",
+"message": "y must be a matrix with at least one column",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[]]]}",
+"observedMessage": "y must be a matrix with at least one column",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row of y has a different length from the first row",
+"message": "y must be a matrix with at least one column",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[1,2,3]]]}",
+"observedMessage": "y must be a matrix with at least one column",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "group has a different number of labels from the rows of y",
+"message": "'group' must have one label per row of y",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[2,3,4],[3,4,6]],{\"group\":[\"a\",\"b\"]}]}",
+"observedMessage": "'group' must have one label per row of y",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a kept row of y contains an infinite value",
+"message": "y must not contain infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[1,{\"$num\":\"Infinity\"},3],[2,3,4]]]}",
+"observedMessage": "y must not contain infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "there are no residual degrees of freedom (one complete row and no groups)",
+"message": "no residual degrees of freedom",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3]],{\"X\":\"~1\"}]}",
+"observedMessage": "no residual degrees of freedom: 1 complete row(s) for 1 group(s)",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the residual degrees of freedom are fewer than the tested dimensions",
+"message": "too few residual degrees of freedom for the test",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[2,3,4]],{\"X\":\"~1\"}]}",
+"observedMessage": "too few residual degrees of freedom for the test: 1 for 2 dimension(s)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "X spans the whole space tested by M, so no dimensions remain",
+"message": "X spans M: the test has no dimensions",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[10.5,9.8,8.8],[11.2,10.1,9.9],[9.7,9.5,9],[10.9,10.6,9.1],[10.1,9.2,9.4]],{\"M\":\"~ cond\",\"X\":\"~ cond\",\"idata\":{\"cond\":[\"a\",\"b\",\"c\"]}}]}",
+"observedMessage": "X spans M: the test has no dimensions",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mcnemarSampleSize",
+"file": "functions/hypothesis-tests/mcnemar-sample-size.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alpha is not strictly between 0 and 1",
+"message": "'alpha' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0.2,2,0.7]}",
+"observedMessage": "mcnemarSampleSize: 'alpha' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "alpha is NaN",
+"message": "'alpha' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"},0.2,2,0.7]}",
+"observedMessage": "mcnemarSampleSize: 'alpha' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "beta is not strictly between 0 and 1",
+"message": "'beta' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,1,2,0.7]}",
+"observedMessage": "mcnemarSampleSize: 'beta' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "psai is zero or negative",
+"message": "'psai' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0,0.7]}",
+"observedMessage": "mcnemarSampleSize: 'psai' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "psai is infinite",
+"message": "'psai' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,{\"$num\":\"Infinity\"},0.7]}",
+"observedMessage": "mcnemarSampleSize: 'psai' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "paid is not a probability in (0, 1]",
+"message": "'paid' must be a probability in (0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,2,1.5]}",
+"observedMessage": "mcnemarSampleSize: 'paid' must be a probability in (0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mcnemarTest",
+"file": "functions/hypothesis-tests/mcnemar-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not square or has fewer than two rows",
+"message": "'x' must be square with at least two rows and columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "'x' must be square with at least two rows and columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a count in x is negative or not finite",
+"message": "all entries of 'x' must be nonnegative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,-1],[2,3]]]}",
+"observedMessage": "all entries of 'x' must be nonnegative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a count in x is NaN",
+"message": "all entries of 'x' must be nonnegative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},1],[2,3]]]}",
+"observedMessage": "all entries of 'x' must be nonnegative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x is not a table and y is not supplied",
+"message": "'y' is required when 'x' is not a table",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"a\"]]}",
+"observedMessage": "'y' is required when 'x' is not a table",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the table has no off-diagonal (discordant) counts",
+"message": "the table has no discordant pairs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[5,0],[0,5]]]}",
+"observedMessage": "the table has no discordant pairs",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for mcnemarTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for mcnemarTest (known: correct)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mcreg",
+"file": "functions/hypothesis-tests/mcreg.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3]]}",
+"observedMessage": "'x' and 'y' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x or y contains a missing value and naRm is not set",
+"message": "has missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3,4],[1,2,3,5]]}",
+"observedMessage": "'x' or 'y' has missing values (use naRm: true to drop the incomplete pairs)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x or y contains an infinite value",
+"message": "must not contain infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,{\"$num\":\"Infinity\"},4],[1,2,3,5]]}",
+"observedMessage": "'x' and 'y' must not contain infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "fewer than 3 complete pairs",
+"message": "mcreg needs at least 3 complete pairs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2]]}",
+"observedMessage": "mcreg needs at least 3 complete pairs",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x or y is constant",
+"message": "must not be constant",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2,2,2,2],[1,2,3,4]]}",
+"observedMessage": "'x' and 'y' must not be constant",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "Passing-Bablok (default method) with a negative value",
+"message": "Passing-Bablok regression needs nonnegative values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,-4],[1,2,3,4]]}",
+"observedMessage": "Passing-Bablok regression needs nonnegative values",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "Deming regression whose x-y covariance is 0",
+"message": "the covariance of x and y is 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,3,3,1],{\"methodReg\":\"Deming\"}]}",
+"observedMessage": "the covariance of x and y is 0: the Deming slope is not defined",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "weighted Deming requested with an analytical interval",
+"message": "there is no analytical interval for weighted Deming regression",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1.1,2.2,2.9,4.3],{\"methodReg\":\"WDeming\",\"methodCi\":\"analytical\"}]}",
+"observedMessage": "there is no analytical interval for weighted Deming regression (use methodCi \"jackknife\" or a bootstrap)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metaSubgroup",
+"file": "functions/hypothesis-tests/meta-subgroup.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the subgroup vector does not have one entry per study in overall",
+"message": "metaSubgroup: one subgroup per study",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[1,2],[10,10],[3,4],[10,10]]},[\"a\",\"b\",\"c\"],{\"$callback\":\"(r) => metabin(pick(e1, r), ...)\"}]}",
+"observedMessage": "metaSubgroup: one subgroup per study",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metabias",
+"file": "functions/hypothesis-tests/metabias.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than three studies in m",
+"message": "metabias: at least three studies",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[1,2],[10,12],[3,4],[10,12]]},{\"method\":\"Egger\"}]}",
+"observedMessage": "metabias: at least three studies",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "Harbord or Peters requested without counts",
+"message": "needs the 2 x 2 counts",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[1,2,3],[10,12,11],[3,4,2],[10,12,11]]},{\"method\":\"Harbord\"}]}",
+"observedMessage": "metabias: method 'Harbord' needs the 2 x 2 counts",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a counts vector has a different length from the number of studies in m",
+"message": "must have one value per study",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[1,2,3],[10,12,11],[3,4,2],[10,12,11]]},{\"method\":\"Peters\",\"counts\":{\"e1\":[1,2],\"n1\":[10,12,11],\"e2\":[3,4,2],\"n2\":[10,12,11]}}]}",
+"observedMessage": "metabias: counts.e1 must have one value per study (3), not 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metabin",
+"file": "functions/hypothesis-tests/metabin.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "The four count vectors do not all have the same length",
+"message": "metabin: e1, n1, e2 and n2 must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[10,20],[1,2],[10,20,30]]}",
+"observedMessage": "metabin: e1, n1, e2 and n2 must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "An event count exceeds its group total",
+"message": "metabin: events must lie in 0..n and n > 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[11],[10],[2],[20]]}",
+"observedMessage": "metabin: events must lie in 0..n and n > 0",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "A group total is zero",
+"message": "metabin: events must lie in 0..n and n > 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0],[0],[0],[5]]}",
+"observedMessage": "metabin: events must lie in 0..n and n > 0",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "Peto's method is requested with a summary measure other than OR",
+"message": "metabin: Peto's method is for sm = 'OR'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[10,20],[2,3],[15,25],{\"sm\":\"RR\",\"method\":\"Peto\"}]}",
+"observedMessage": "metabin: Peto's method is for sm = 'OR'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "An option name is not recognised",
+"message": "unknown option 'foo' for metabin",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[10,20],[2,3],[15,25],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for metabin (known: sm, method, incr, methodIncr, allstudies, MHexact, QCochrane, methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metacont",
+"file": "functions/hypothesis-tests/metacont.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an sd1 or sd2 value is negative",
+"message": "metacont: sd must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,12],[5,6],[2,-1],[10,12],[4,5],[2,2]]}",
+"observedMessage": "metacont: sd must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a mean m1 or m2 is not finite",
+"message": "metacont: means must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,12],[{\"$num\":\"Infinity\"},6],[2,1],[10,12],[4,5],[2,2]]}",
+"observedMessage": "metacont: means must be finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metacor",
+"file": "functions/hypothesis-tests/metacor.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a correlation lies outside [-1, 1]",
+"message": "metacor: cor must lie in [-1, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2],[10]]}",
+"observedMessage": "metacor: cor must lie in [-1, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a sample size is not above 3 with the default sm = \"ZCOR\"",
+"message": "metacor: n must exceed 3",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5],[3]]}",
+"observedMessage": "metacor: n must exceed 3",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a sample size is NaN with sm = \"ZCOR\"",
+"message": "metacor: n must exceed 3",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5],[{\"$num\":\"NaN\"}]]}",
+"observedMessage": "metacor: n must exceed 3",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a correlation of 1 is used with sm = \"ZCOR\"",
+"message": "a correlation of 1 or -1 has an infinite Fisher z",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[10]]}",
+"observedMessage": "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a sample size is not above 1 with sm = \"COR\"",
+"message": "metacor: n must exceed 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5],[1],{\"sm\":\"COR\"}]}",
+"observedMessage": "metacor: n must exceed 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a correlation is NaN",
+"message": "metacor: cor must lie in [-1, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[10]]}",
+"observedMessage": "metacor: cor must lie in [-1, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metacum",
+"file": "functions/hypothesis-tests/metacum.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not a known metacum option",
+"message": "unknown option 'foo' for metacum",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[1,2],[10,10],[3,4],[10,10]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for metacum (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, pooled)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metagen",
+"file": "functions/hypothesis-tests/metagen.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "TE and seTE have different lengths",
+"message": "metagen: TE and seTE must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.2],[0.1]]}",
+"observedMessage": "metagen: TE and seTE must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "TE is empty",
+"message": "metagen: no studies",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[]]}",
+"observedMessage": "metagen: no studies",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a TE value is not finite",
+"message": "metagen: TE must be finite and seTE finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"Infinity\"},0.2],[0.1,0.2]]}",
+"observedMessage": "metagen: TE must be finite and seTE finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a seTE value is negative",
+"message": "metagen: TE must be finite and seTE finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.2],[-0.1,0.2]]}",
+"observedMessage": "metagen: TE must be finite and seTE finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "every seTE is 0, so no study has a usable standard error",
+"message": "no study with a finite estimate and standard error",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.2],[0,0]]}",
+"observedMessage": "meta: no study with a finite estimate and standard error",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metainc",
+"file": "functions/hypothesis-tests/metainc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an event count in e1 or e2 is negative",
+"message": "metainc: events must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,-2],[10,20],[0,1],[10,20]]}",
+"observedMessage": "metainc: events must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an event count in e1 or e2 is infinite or NaN",
+"message": "metainc: events must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"Infinity\"}],[10],[1],[10]]}",
+"observedMessage": "metainc: events must be finite and non-negative",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metamean",
+"file": "functions/hypothesis-tests/metamean.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a standard deviation is negative",
+"message": "metamean: sd must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,20],[1,2],[-1,2]]}",
+"observedMessage": "metamean: sd must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a standard deviation is infinite",
+"message": "metamean: sd must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,20],[1,2],[{\"$num\":\"Infinity\"},2]]}",
+"observedMessage": "metamean: sd must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a standard deviation is NaN",
+"message": "metamean: sd must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,20],[1,2],[{\"$num\":\"NaN\"},2]]}",
+"observedMessage": "metamean: sd must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a mean is missing (NaN, null) or infinite (1.46.0; meta leaves the study out, D1425)",
+"message": "metamean: means must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10,20],[1,{\"$num\":\"NaN\"}],[1,2]]}",
+"observedMessage": "metamean: means must be finite",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "metapropGlmm",
+"file": "functions/hypothesis-tests/metaprop-glmm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two studies are supplied",
+"message": "at least two studies",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5],[10]]}",
+"observedMessage": "metapropGlmm: at least two studies",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a level option is not a number strictly between 0 and 1 (shown here for levelMa)",
+"message": "must be a numeric between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2,3,4],[10,12,15],{\"levelMa\":1.5}]}",
+"observedMessage": "Argument 'level.ma' must be a numeric between 0 and 1.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metarate",
+"file": "functions/hypothesis-tests/metarate.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an event count is negative",
+"message": "events must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[-1,2],[100,200]]}",
+"observedMessage": "metarate: events must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an event count is infinite",
+"message": "events must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"Infinity\"},2],[100,200]]}",
+"observedMessage": "metarate: events must be finite and non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an event count is NaN",
+"message": "events must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},2],[100,200]]}",
+"observedMessage": "metarate: events must be finite and non-negative",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "metareg",
+"file": "functions/hypothesis-tests/metareg.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the number of rows in `mods` differs from the number of studies in `m`",
+"message": "metareg: mods must have one row per study",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"metabin\",\"args\":[[10,12,8],[50,60,40],[5,6,4],[50,60,40]]},[[1],[2]]]}",
+"observedMessage": "metareg: mods must have one row per study (3), not 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "modelMatrix",
+"file": "functions/hypothesis-tests/model-matrix.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options of modelMatrix",
+"message": "unknown option 'bogus' for modelMatrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ A\",{\"y\":[1,2,3,4],\"A\":[\"a\",\"b\",\"a\",\"b\"]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for modelMatrix (known: contrasts, levels)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "moodTest",
+"file": "functions/hypothesis-tests/mood-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alternative is null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5,6],{\"alternative\":null}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "alternative is not one of the allowed names or abbreviations",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5,6],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "fewer than three observations remain in total after NaN removal",
+"message": "not enough observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[2]]}",
+"observedMessage": "not enough observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "one sample is empty after NaN removal",
+"message": "not enough observations in each sample",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[1,2,3]]}",
+"observedMessage": "not enough observations in each sample",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "formula form with naAction \"fail\" and a missing value in a formula variable",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,null,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "multiclassRoc",
+"file": "functions/hypothesis-tests/multiclass-roc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the response has fewer than two classes (one predictor, default levels)",
+"message": "'response' must have at least two levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"a\",\"a\"],[1,2,3]]}",
+"observedMessage": "'response' must have at least two levels",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "direction is \"auto\" with scores per class",
+"message": "not available for multivariate multiclass.roc",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"a\",\"b\"],{\"a\":[0.1,0.2,0.3,0.4],\"b\":[0.9,0.8,0.7,0.6]},{\"direction\":\"auto\"}]}",
+"observedMessage": "'direction=\"auto\"' not available for multivariate multiclass.roc",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "direction is neither \"auto\", \"<\" nor \">\"",
+"message": "'direction' must be \"auto\", \"<\" or \">\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"a\",\"b\"],[1,2,3,4],{\"direction\":\"x\"}]}",
+"observedMessage": "'direction' must be \"auto\", \"<\" or \">\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "levels repeats a class",
+"message": "'levels' must not repeat a class",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"a\",\"b\"],[1,2,3,4],{\"levels\":[\"a\",\"a\"]}]}",
+"observedMessage": "'levels' must not repeat a class",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "levels is not an array",
+"message": "'levels' must be an array",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"a\",\"b\"],[1,2,3,4],{\"levels\":\"a\"}]}",
+"observedMessage": "'levels' must be an array",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the response and a single predictor have different lengths",
+"message": "Response and predictor must be vectors of the same length.",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\",\"c\"],[1,2]]}",
+"observedMessage": "Response and predictor must be vectors of the same length.",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a score column does not have one value per observation",
+"message": "the scores of class 'a' must have one value per observation",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\"],{\"a\":[0.1],\"b\":[0.2,0.3]}]}",
+"observedMessage": "the scores of class 'a' must have one value per observation",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "no column name of the scores matches a class of the response",
+"message": "could not be matched to the levels of 'response'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\"],{\"x\":[0.1,0.2],\"y\":[0.3,0.4]}]}",
+"observedMessage": "The column names of 'predictor' could not be matched to the levels of 'response'.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netcomb",
+"file": "functions/hypothesis-tests/netcomb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not among the netcomb keys (inactive, sep)",
+"message": "unknown option 'foo' for netcomb",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.3,0.2],[0.1,0.2,0.15],[\"A\",\"A\",\"B\"],[\"B\",\"C\",\"C\"],[\"s1\",\"s2\",\"s3\"]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for netcomb (known: inactive, sep)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netleague",
+"file": "functions/hypothesis-tests/netleague.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "digits is negative",
+"message": "Argument 'digits' must be larger equal 0.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.3],[0.2,0.3],[\"A\",\"A\"],[\"B\",\"C\"],[\"s1\",\"s2\"]]},{\"digits\":-1}]}",
+"observedMessage": "Argument 'digits' must be larger equal 0.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "digits is NaN",
+"message": "Argument 'digits' must be larger equal 0.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.3],[0.2,0.3],[\"A\",\"A\"],[\"B\",\"C\"],[\"s1\",\"s2\"]]},{\"digits\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "digits is not a whole number",
+"message": "netleague: 'digits' must be a whole number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.3],[0.2,0.3],[\"A\",\"A\"],[\"B\",\"C\"],[\"s1\",\"s2\"]]},{\"digits\":1.5}]}",
+"observedMessage": "netleague: 'digits' must be a whole number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netmeasures",
+"file": "functions/hypothesis-tests/netmeasures.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known options of netmeasures",
+"message": "unknown option 'foo' for netmeasures",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.3,0.4],[0.2,0.2,0.3],[\"A\",\"A\",\"B\"],[\"B\",\"C\",\"C\"],[\"s1\",\"s2\",\"s3\"]]},{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for netmeasures (known: random)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netmeta",
+"file": "functions/hypothesis-tests/netmeta.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a standard error is zero or negative",
+"message": "TE must be finite and seTE positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0],[\"A\"],[\"B\"],[\"s1\"]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "a treatment effect is NaN or infinite",
+"message": "TE must be finite and seTE positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[0.1],[\"A\"],[\"B\"],[\"s1\"]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the input arrays have different lengths",
+"message": "the inputs must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0.1],[\"A\",\"A\"],[\"B\",\"B\"],[\"s1\",\"s2\"]]}",
+"observedMessage": "netmeta: the inputs must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "treat1 and treat2 are identical in a comparison",
+"message": "treat1 and treat2 must differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0.1],[\"A\"],[\"A\"],[\"s1\"]]}",
+"observedMessage": "netmeta: treat1 and treat2 must differ",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the network consists of more than one subnetwork",
+"message": "the network is not connected",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1],[0.1,0.1],[\"A\",\"C\"],[\"B\",\"D\"],[\"s1\",\"s2\"]]}",
+"observedMessage": "netmeta: the network is not connected (see netconnection)",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "referenceGroup does not match any treatment label",
+"message": "Admissible values for argument 'reference.group'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0.1,0.1],[\"A\",\"B\"],[\"B\",\"C\"],[\"s1\",\"s2\"],{\"referenceGroup\":\"Z\"}]}",
+"observedMessage": "Admissible values for argument 'reference.group':\n  'A' - 'B' - 'C'\n  (unmatched value: 'Z')",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "tau2 is negative",
+"message": "Argument 'tau2' must be larger equal 0.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0.1,0.1],[\"A\",\"B\"],[\"B\",\"C\"],[\"s1\",\"s2\"],{\"tau2\":-0.1}]}",
+"observedMessage": "Argument 'tau2' must be larger equal 0.",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a confidence level is not strictly between 0 and 1",
+"message": "must be a numeric between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0.1,0.1],[\"A\",\"B\"],[\"B\",\"C\"],[\"s1\",\"s2\"],{\"level\":1}]}",
+"observedMessage": "Argument 'level' must be a numeric between 0 and 1.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netposet",
+"file": "functions/hypothesis-tests/netposet.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a non-missing element of P is smaller than 0 or larger than 1",
+"message": "All elements of ranking matrix must be between 0 and 1.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.2,1.5],[0.3,0.4]]]}",
+"observedMessage": "All elements of ranking matrix must be between 0 and 1.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "netrank",
+"file": "functions/hypothesis-tests/netrank.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known netrank options",
+"message": "unknown option 'foo' for netrank",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"netmeta\",\"args\":[[0.5,0.2,0.8],[0.1,0.1,0.1],[\"A\",\"A\",\"B\"],[\"B\",\"C\",\"C\"],[\"s1\",\"s2\",\"s3\"]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for netrank (known: random, smallValues)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "numDEpi",
+"file": "functions/hypothesis-tests/num-d-epi.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "power is not strictly between 0 and 1",
+"message": "'power' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,2,0.39,0.017424]}",
+"observedMessage": "'power' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "power is not a number",
+"message": "'power' must be numeric",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"0.8\",2,0.39,0.017424]}",
+"observedMessage": "'power' must be numeric",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "theta is not positive and finite",
+"message": "'theta' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.8,0,0.39,0.017424]}",
+"observedMessage": "'theta' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "p is outside [0, 1]",
+"message": "'p' must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.8,2,1.5,0.017424]}",
+"observedMessage": "'p' must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "rho2 is outside [0, 1]",
+"message": "'rho2' must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.8,2,0.39,-0.1]}",
+"observedMessage": "'rho2' must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "options.alpha is outside [0, 1]",
+"message": "'alpha' must be a probability in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.8,2,0.39,0.017424,{\"alpha\":1.5}]}",
+"observedMessage": "'alpha' must be a probability in [0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "oddsRatio",
+"file": "functions/hypothesis-tests/odds-ratio.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the table does not have two rows of two entries",
+"message": "'table' must be a 2 x 2 table",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]]]}",
+"observedMessage": "'table' must be a 2 x 2 table",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an entry of the table is negative",
+"message": "must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[-1,2],[3,4]]]}",
+"observedMessage": "'table[0][0]' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an entry of the table is not an integer",
+"message": "must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1.5,2],[3,4]]]}",
+"observedMessage": "'table[0][0]' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "all entries of the table are zero",
+"message": "all entries of the table are zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,0],[0,0]]]}",
+"observedMessage": "all entries of the table are zero",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the method is not one of the listed methods or an unambiguous abbreviation of one",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[56,14],[48,32]],{\"method\":\"bogus\"}]}",
+"observedMessage": "'arg' should be one of “midp”, “fisher”, “wald”, “score”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the method is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[56,14],[48,32]],{\"method\":null}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "the exact distribution of x11 given the margins has more than 2^23 values",
+"message": "more than 2^23: use method \"wald\" or \"score\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[5000000,5000000],[5000000,5000000]]]}",
+"observedMessage": "the exact distribution of the 2 x 2 table has 10000001 values, more than 2^23: use method \"wald\" or \"score\"",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "method is \"fisher\" and an entry is above 2^31 - 1",
+"message": "entries too large for the conditional MLE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[3000000000,1],[1,1]],{\"method\":\"fisher\"}]}",
+"observedMessage": "'table' has entries too large for the conditional MLE (above 2^31 - 1): use method \"wald\" or \"score\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "omegaSquared",
+"file": "functions/hypothesis-tests/omega-squared.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the options object contains a key that is not one of the known omegaSquared options",
+"message": "unknown option 'partail' for omegaSquared",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"anova\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}]},{\"partail\":false}]}",
+"observedMessage": "unknown option 'partail' for omegaSquared (known: partial, ci, alternative)",
+"triggerStatus": "verified"
+}
+]
+}
+]

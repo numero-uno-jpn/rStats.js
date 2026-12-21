@@ -1,0 +1,511 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-cluster.R (1.38.0: silhouette, Ckmeans.1d.dp, classIntervals, naiveBayes with predict). classIntervals is split by style family (R hands options the style does not take to the style's function, which may refuse them): the shared array varies the style with the options every style takes; each family its own options. The extra factor nClasses: n left out (Sturges), 2, 3 to 5, the number of distinct values, two more. Values given (fixedBreaks, sd_m, range.x, the levels and the names of naiveBayes) and the values of largeN, gridsize, iter.base, base.centers, method, algorithm and hclust.method are set by the maker.",
+ "seeds": [
+  1351001,
+  1351002
+ ],
+ "functions": {
+  "silhouette": {
+   "export": "silhouette",
+   "factors": [
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier",
+    "distMethod",
+    "codes",
+    "k"
+   ],
+   "extra": {
+    "distMethod": [
+     "default",
+     "manhattan",
+     "maximum",
+     "canberra",
+     "minkowski"
+    ],
+    "codes": [
+     "default",
+     "skips",
+     "shuffled",
+     "singleton",
+     "factorLike"
+    ],
+    "k": [
+     "default",
+     "3",
+     "4",
+     "6"
+    ]
+   }
+  },
+  "Ckmeans.1d.dp": {
+   "export": "ckmeans",
+   "factors": [
+    "y",
+    "method",
+    "estimateK",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier",
+    "k"
+   ],
+   "r": {
+    "estimateK": "estimate.k"
+   },
+   "levels": {
+    "y": [
+     "default",
+     "(0,1)",
+     ">=1",
+     "given"
+    ]
+   },
+   "custom": [
+    "y"
+   ],
+   "extra": {
+    "k": [
+     "default",
+     "fixed",
+     "range",
+     "wide"
+    ]
+   }
+  },
+  "classIntervals": {
+   "export": "classIntervals",
+   "factors": [
+    "style",
+    "intervalClosure",
+    "dataPrecision",
+    "warnSmallN",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier",
+    "nClasses"
+   ],
+   "custom": [
+    "dataPrecision"
+   ],
+   "levels": {
+    "dataPrecision": [
+     "default",
+     "0",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.quantile": {
+   "export": "classIntervals",
+   "factors": [
+    "type",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "nClasses"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.sd": {
+   "export": "classIntervals",
+   "factors": [
+    "sdM",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "nClasses"
+   ],
+   "r": {
+    "sdM": "sd_m"
+   },
+   "custom": [
+    "sdM"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.headtails": {
+   "export": "classIntervals",
+   "factors": [
+    "thr",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2"
+   ],
+   "levels": {
+    "thr": [
+     "default",
+     "(0,1)",
+     ">=1"
+    ]
+   }
+  },
+  "classIntervals.box": {
+   "export": "classIntervals",
+   "factors": [
+    "iqrMult",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2"
+   ],
+   "r": {
+    "iqrMult": "iqr_mult"
+   },
+   "levels": {
+    "iqrMult": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   }
+  },
+  "classIntervals.fixed": {
+   "export": "classIntervals",
+   "factors": [
+    "fixedBreaks",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "breaks"
+   ],
+   "custom": [
+    "fixedBreaks"
+   ],
+   "levels": {
+    "fixedBreaks": [
+     "given"
+    ]
+   },
+   "extra": {
+    "breaks": [
+     "default",
+     "inside",
+     "unsorted",
+     "wide"
+    ]
+   }
+  },
+  "classIntervals.hclust": {
+   "export": "classIntervals",
+   "factors": [
+    "method",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "nClasses"
+   ],
+   "custom": [
+    "method"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.kmeans": {
+   "export": "classIntervals",
+   "factors": [
+    "algorithm",
+    "iterMax",
+    "nstart",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "nClasses"
+   ],
+   "r": {
+    "iterMax": "iter.max"
+   },
+   "custom": [
+    "algorithm"
+   ],
+   "levels": {
+    "iterMax": [
+     "default",
+     ">=1"
+    ],
+    "nstart": [
+     "default",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.fisher": {
+   "export": "classIntervals",
+   "factors": [
+    "style",
+    "largeN",
+    "sampProp",
+    "warnLargeN",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2",
+    "nClasses"
+   ],
+   "r": {
+    "sampProp": "samp_prop"
+   },
+   "custom": [
+    "style",
+    "largeN"
+   ],
+   "levels": {
+    "style": [
+     "fisher",
+     "jenks"
+    ],
+    "largeN": [
+     "default",
+     ">=1"
+    ],
+    "sampProp": [
+     "default",
+     "(0,1)"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ]
+   }
+  },
+  "classIntervals.dpih": {
+   "export": "classIntervals",
+   "factors": [
+    "level",
+    "scalest",
+    "gridsize",
+    "rangeX",
+    "truncate",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@offset",
+    "@outlier",
+    "@pow2"
+   ],
+   "r": {
+    "rangeX": "range.x"
+   },
+   "custom": [
+    "gridsize",
+    "rangeX"
+   ],
+   "levels": {
+    "gridsize": [
+     "default",
+     ">=1"
+    ]
+   }
+  },
+  "classIntervals.bclust": {
+   "export": "classIntervals",
+   "factors": [
+    "iterBase",
+    "baseCenters",
+    "hclustMethod",
+    "rtimes",
+    "@ties",
+    "@outlier",
+    "@offset",
+    "@smallN",
+    "nClasses"
+   ],
+   "r": {
+    "iterBase": "iter.base",
+    "baseCenters": "base.centers",
+    "hclustMethod": "hclust.method"
+   },
+   "custom": [
+    "iterBase",
+    "baseCenters",
+    "hclustMethod"
+   ],
+   "levels": {
+    "iterBase": [
+     "default",
+     ">=1"
+    ],
+    "baseCenters": [
+     "default",
+     ">=1"
+    ],
+    "rtimes": [
+     "default",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few"
+    ]
+   }
+  },
+  "naiveBayes": {
+   "export": "naiveBayes",
+   "factors": [
+    "laplace",
+    "levels",
+    "names",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@offset",
+    "@outlier",
+    "shape"
+   ],
+   "custom": [
+    "levels",
+    "names"
+   ],
+   "levels": {
+    "laplace": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "shape": [
+     "default",
+     "numeric",
+     "factors",
+     "logical",
+     "manyClasses"
+    ]
+   }
+  },
+  "predict.naiveBayes": {
+   "export": "naiveBayesPredict",
+   "factors": [
+    "type",
+    "threshold",
+    "eps",
+    "newdata"
+   ],
+   "levels": {
+    "threshold": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ],
+    "eps": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "newdata": [
+     "default",
+     "unseen",
+     "missing",
+     "extreme"
+    ]
+   }
+  }
+ }
+}

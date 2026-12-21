@@ -1,0 +1,13 @@
+== numeric labels with NA 
+  [,1] [,2]
+1   10   50
+2   30   40
+== character labels with NA 
+  [,1] [,2]
+a   10   50
+b   30   40
+== NaN label 
+    [,1] [,2]
+1     10   50
+2     30   40
+NaN   20   NA

@@ -1,0 +1,344 @@
+# 1.44.2 E2: labels of result properties that no dictionary had (name, English, Japanese). R's own column names keep
+# their English form as the English label. Names of the data or of a model (variables, levels, parameters) and R's
+# identifiers and symbols are in format1442-keep.txt instead.
+absResidual	absolute residuals	残差の絶対値
+add	added constant	加える定数
+aliased	aliased	一次従属
+allSig	all significant	すべて有意
+apparentPrevalence	apparent prevalence	見かけの有病率
+apriori	class counts	群ごとの度数
+arm0	arm 0	群 0
+arm1	arm 1	群 1
+ase	asymptotic standard error	漸近標準誤差
+avgWidth	average silhouette width	平均シルエット幅
+bandwidth	bandwidth	帯域幅
+BD	Breslow-Day statistic	Breslow-Day の統計量
+BDp	Breslow-Day p-value	Breslow-Day の p 値
+between	between subjects	被験者間
+bias	bias	バイアス
+boot	bootstrap	ブートストラップ
+bootCi	bootstrap confidence interval	ブートストラップ信頼区間
+bootCiType	bootstrap interval type	ブートストラップ区間の種類
+bootN	bootstrap replicates	ブートストラップの回数
+bootStratified	stratified bootstrap	層別ブートストラップ
+boundary	on the boundary	境界上
+bounds	bounds	境界
+cause	cause	原因
+centers	centers	中心
+centre	centring values	中心化の値
+chi	chi-squared	カイ二乗
+chi2	chi-squared	カイ二乗
+chiDf	chi-squared df	カイ二乗の自由度
+chiP	chi-squared p-value	カイ二乗の p 値
+Chisq	Chisq	カイ二乗
+chiSquare	chi-squared test p-value	カイ二乗検定の p 値
+ciMethod	interval method	区間の手法
+closestTopleft	distance to top left	左上との距離
+clusAvgWidths	average width by cluster	クラスターごとの平均幅
+clusSizes	cluster sizes	クラスターの大きさ
+cluster	cluster	クラスター
+clusters	clusters	クラスター
+CO	CMH statistic	CMH 統計量
+COp	CMH p-value	CMH の p 値
+code	code	コード
+colEffects	column effects	列の効果
+rowEffects	row effects	行の効果
+overall	overall effect	全体の効果
+common	common effect	共通効果
+random	random effects	変量効果
+comparisons	comparisons	比較
+components	variance components	分散成分
+condH	condition number of the Hessian	ヘッセ行列の条件数
+condVar	conditional variances	条件付き分散
+conf	notch	ノッチ
+controls	controls	対照
+controlValue	control value	対照の値
+treatValue	treatment value	処置の値
+cookContours	Cook's distance contours	Cook の距離の等高線
+cookD	Cook's distance	Cook の距離
+cooks	Cook's distance	Cook の距離
+correct	continuity correction	連続性補正
+covariateDimensions	covariate dimensions	共変量の次元
+covRatio	covariance ratio	共分散比
+covScaled	scaled covariance	尺度化した共分散
+covUnscaled	unscaled covariance	尺度化する前の共分散
+criterion	criterion	基準
+criticalDiff	critical difference	臨界差
+critValue	critical value	臨界値
+curves	curves	曲線
+cusum	CUSUM	CUSUM
+cvCrit	cross-validation criterion	交差検証の基準
+dAvg	ACME (average)	ACME (平均)
+zAvg	ADE (average)	ADE (平均)
+nAvg	proportion mediated (average)	媒介された割合 (平均)
+decay	weight decay	重み減衰
+decisionInterval	decision interval	決定区間
+degree	degree	次数
+deltaEb	boundary exponent	境界の指数
+demean	mean removed	平均を除いた
+detrend	trend removed	トレンドを除いた
+Deviance	Deviance	逸脱度
+df.Q.heterogeneity	df (heterogeneity)	自由度 (異質性)
+df.Q.inconsistency	df (inconsistency)	自由度 (非一貫性)
+Q.heterogeneity	Q (heterogeneity)	Q (異質性)
+Q.inconsistency	Q (inconsistency)	Q (非一貫性)
+lower.I2	lower I²	I² の下限
+upper.I2	upper I²	I² の上限
+lower.common	lower (common effect)	下限 (共通効果)
+upper.common	upper (common effect)	上限 (共通効果)
+lower.random	lower (random effects)	下限 (変量効果)
+upper.random	upper (random effects)	上限 (変量効果)
+lower.predict	lower (prediction)	下限 (予測区間)
+upper.predict	upper (prediction)	上限 (予測区間)
+seTE.common	standard error (common effect)	標準誤差 (共通効果)
+seTE.random	standard error (random effects)	標準誤差 (変量効果)
+seTE.direct.common	standard error (direct, common effect)	標準誤差 (直接比較・共通効果)
+seTE.direct.random	standard error (direct, random effects)	標準誤差 (直接比較・変量効果)
+TE.common	effect (common effect)	効果 (共通効果)
+TE.random	effect (random effects)	効果 (変量効果)
+TE.direct.common	effect (direct, common effect)	効果 (直接比較・共通効果)
+TE.direct.random	effect (direct, random effects)	効果 (直接比較・変量効果)
+dfbetas	DFBETAS	DFBETAS
+dffit	DFFIT	DFFIT
+diagnosticOR	diagnostic odds ratio	診断オッズ比
+difference	difference	差
+diffAdj	difference (adjusted)	差 (調整後)
+diffUn	difference (unadjusted)	差 (調整前)
+vRatioAdj	variance ratio (adjusted)	分散比 (調整後)
+vRatioUn	variance ratio (unadjusted)	分散比 (調整前)
+dim	dimensions	次元
+directHigh	direct effect (high)	直接効果 (高)
+directLow	direct effect (low)	直接効果 (低)
+indirectHigh	indirect effect (high)	間接効果 (高)
+indirectLow	indirect effect (low)	間接効果 (低)
+totalHigh	total effect (high)	総合効果 (高)
+totalLow	total effect (low)	総合効果 (低)
+wHigh	moderator (high)	調整変数 (高)
+wLow	moderator (low)	調整変数 (低)
+distMethod	distance	距離
+distributionDf	distribution df	分布の自由度
+drift	drift	ドリフト
+drop00	drop studies with no events	イベントのない研究を除く
+efficacyBoundary	efficacy boundary	有効性の境界
+encoding	encoding	文字コード
+enp	equivalent number of parameters	等価なパラメータ数
+errorRatio	error ratio	誤差の比
+events	events	イベント数
+expCoef	exp(coef)	exp(coef)
+expression	expression	式
+externalOffset	external offset	外部のオフセット
+extreme	extreme points	極端な点
+factors	factors	因子
+failed	failed	失敗
+failures	failures	失敗した回数
+familySpec	family	分布族
+fpr	false positive rate	偽陽性率
+format	format	形式
+ftResiduals	Freeman-Tukey residuals	Freeman-Tukey 残差
+gof	goodness of fit	適合度
+gofn	goodness of fit by number of terms	項の数ごとの適合度
+headStart	head start	ヘッドスタート
+height	height	高さ
+history	history	過去の値
+icoef	intercept-only coefficients	切片だけのモデルの係数
+idf	intercept-only df	切片だけのモデルの自由度
+ifrac	information fractions	情報の割合
+im	imaginary part	虚部
+re	real part	実部
+index	index	指標
+indexControl	control rows	対照の行
+indexTreated	treated rows	処置の行
+inside	inside	内側
+INT	interaction	交互作用
+integrated	integrated	積分した値
+penalized	penalized	罰則つき
+intervals	intervals	区間
+isInfluential	influential	影響が大きい
+jn	Johnson-Neyman interval	Johnson-Neyman 区間
+joint	joint test	同時検定
+k.all	studies	研究の数
+k.yi	studies with an outcome	結果のある研究の数
+knot	knots	節点
+layers	layers	層
+lcl	lower control limit	下方管理限界
+ucl	upper control limit	上方管理限界
+leverageSmooth	leverage (smoothed)	てこ比 (平滑化)
+Lik	likelihood	尤度
+linkPhi	link for precision	精度のリンク
+ll	log-likelihood	対数尤度
+logLikelihood	log-likelihood	対数尤度
+loglikFitted	log-likelihood (fitted)	対数尤度 (当てはめ)
+loglikNull	log-likelihood (null)	対数尤度 (帰無)
+minus2LogLik	-2 log-likelihood	-2 × 対数尤度
+location	location	位置
+log	log scale	対数尺度
+logarithm	logarithm	対数
+modulus	modulus	絶対値
+sign	sign	符号
+lowerLimitConfInt	interval of the lower limit	下限の信頼区間
+upperLimitConfInt	interval of the upper limit	上限の信頼区間
+meanDiffConfInt	interval of the mean difference	平均差の信頼区間
+LR stat.	LR stat.	尤度比統計量
+Res.Df	Res.Df	残差の自由度
+Res.Sum Sq	Res.Sum Sq	残差平方和
+Resid. Dev	Resid. Dev	残差逸脱度
+Resid. Df	Resid. Df	残差の自由度
+Resid. df	Resid. df	残差の自由度
+Model	Model	モデル
+Test	Test	検定
+matEvent	events by time	時点ごとのイベント
+matLambda	hazards by time	時点ごとのハザード
+maxCusum	maximum CUSUM	CUSUM の最大値
+maxGradient	maximum gradient	勾配の最大値
+maxit	maximum iterations	最大反復回数
+meanNames	mean terms	平均の項
+precisionNames	precision terms	精度の項
+meanRhs	mean formula	平均の式
+merge	merges	併合
+meta	information	情報
+methodCi	interval method	区間の手法
+methodReg	regression method	回帰の手法
+modrange	moderator range	調整変数の範囲
+nC	n (control)	n (対照)
+nE	n (experimental)	n (実験)
+pC	proportion (control)	割合 (対照)
+pE	proportion (experimental)	割合 (実験)
+nCensored	censored	打ち切り数
+nSurvive	survivors	生存数
+ndrops	dropped	除いた数
+neg	lower CUSUM	下側の CUSUM
+pos	upper CUSUM	上側の CUSUM
+neighbor	neighbor	最も近い他のクラスター
+silWidth	silhouette width	シルエット幅
+siSummary	summary	要約
+q1	first quartile	第 1 四分位数
+q3	third quartile	第 3 四分位数
+nGroups	groups	群の数
+niter	iterations	反復回数
+nk	number of knots	節点の数
+nMissing	missing	欠損の数
+nnd	number needed to diagnose	診断必要数
+nNeg	negative	負の数
+nPos	positive	正の数
+normalKind	normal kind	正規乱数の方式
+sampleKind	sample kind	標本抽出の方式
+npairs	pairs	組の数
+npar	npar	パラメータ数
+nsigmas	sigmas	シグマの数
+nuisanceParameter	nuisance parameter	局外パラメータ
+origN	original length	元の長さ
+pad	padding	パディング
+PAdjusted	adjusted p-value	調整済み p 値
+penCrit	penalized criterion	罰則つきの基準
+predictors	predictors	予測変数
+predictorVariables	predictors	予測変数
+prevalence	prevalence	有病率
+prob	probabilities	確率
+qq	Q-Q	Q-Q
+rater	raters	評価者
+raters	raters	評価者の数
+rawHessian	Hessian (untransformed)	ヘッセ行列 (変換前)
+reject	rejected	棄却
+residDeviance	residual deviance	残差逸脱度
+residual	residual	残差
+residualQuantiles	residual quantiles	残差の分位数
+residualScale	residual scale	残差の尺度
+residualsFitted	residuals vs fitted	残差と当てはめ値
+residualsFittedSmooth	residuals vs fitted (smoothed)	残差と当てはめ値 (平滑化)
+scaleLocation	scale-location	尺度と位置
+scaleLocationSmooth	scale-location (smoothed)	尺度と位置 (平滑化)
+responseLevels	response levels	応答の水準
+yLevels	response levels	応答の水準
+responseResiduals	response residuals	応答残差
+workingResiduals	working residuals	作業残差
+results	results	結果
+ret	returned	返す値
+rhs	right-hand side	右辺
+ridge	ridge functions	リッジ関数
+rmst	RMST	RMST
+rmtl	RMTL	RMTL
+rmtlRatio	RMTL ratio	RMTL の比
+robustSE	robust standard errors	頑健な標準誤差
+roc1	ROC curve 1	ROC 曲線 1
+roc2	ROC curve 2	ROC 曲線 2
+runLength	run length	連の長さ
+sampleSize	sample size	標本サイズ
+scaled	scaled values	尺度化した値
+scaledCoef	scaled coefficients	尺度化した係数
+seDiff	standard error of the difference	差の標準誤差
+sensitivities	sensitivities	感度
+specificities	specificities	特異度
+thresholds	thresholds	閾値
+ses	standardized effect size	標準化効果量
+seShift	shift (standard errors)	検出するずれ (標準誤差の単位)
+slab	study labels	研究のラベル
+span	span	スパン
+spar	smoothing parameter	平滑化パラメータ
+stabilized	stabilized	安定化
+statisticName	statistic	統計量の名前
+stdDevMethod	standard deviation method	標準偏差の手法
+stDev	standard deviation	標準偏差
+stdres	standardized residuals	標準化残差
+step	step	ステップ
+strataLevels	strata	層
+subject	subjects	対象者
+surface	surface	曲面
+taper	taper	テーパー
+tauDefault	default τ	既定の τ
+terms	terms	項
+thetaEstimated	θ estimated	θ を推定
+title	title	表題
+titles	titles	表題
+traceHat	trace of the hat matrix	ハット行列のトレース
+treat	treatment	処置
+treat1	treatment 1	処置 1
+treat2	treatment 2	処置 2
+treated	treated	処置
+trts	treatments	処置
+trueValue	true value	真の値
+two	SD multiple	標準偏差の倍数
+typeIError	type I error	第 1 種の過誤
+typeIIError	type II error	第 2 種の過誤
+uftime	unique failure times	異なる失敗時間
+uncensored	uncensored	打ち切りでない数
+uniquenesses	uniquenesses	独自性
+valueLabels	value labels	値のラベル
+valuesIm	eigenvalues (imaginary part)	固有値 (虚部)
+valuesRe	eigenvalues (real part)	固有値 (実部)
+variances	variances	分散
+vcovAdj	adjusted covariance	調整した共分散行列
+vectors	eigenvectors	固有ベクトル
+vectorsIm	eigenvectors (imaginary part)	固有ベクトル (虚部)
+visits	models visited	調べたモデル
+within	within subjects	被験者内
+wnobs	weighted observations	重みつき観測数
+wtRes	weighted residuals	重みつき残差
+xmean	mean of x	x の平均
+yin	original y	元の y
+ymax	y maximum	y の最大
+ymin	y minimum	y の最小
+zeta	thresholds	閾値
+gloading	general factor loadings	一般因子の負荷量
+oblique	oblique loadings	斜交解の負荷量
+orthog	orthogonal loadings	直交解の負荷量
+sl	Schmid-Leiman loadings	Schmid-Leiman の負荷量
+slNames	Schmid-Leiman columns	Schmid-Leiman の列
+omegaH	ω hierarchical	ω (階層)
+omegaTot	ω total	ω (全体)
+omegaLim	ω limit	ω の上限
+omegaGroup	ω by group	群ごとの ω
+key	keys	キー
+MH	MH statistic	MH 統計量
+MHp	MH p-value	MH の p 値
+TA	Tarone statistic	Tarone の統計量
+TAp	Tarone p-value	Tarone の p 値
+fisher	Fisher's exact test p-value	Fisher の正確検定の p 値
+midp	mid-p exact p-value	mid-p の正確な p 値
+leverage	leverage	てこ比
+values	values	値
+null	null value	帰無仮説の値
+oneDelta	one.delta	one.delta
+twoDelta	two.delta	two.delta
+priorGiven	prior weights given	与えた事前の重み
+yGiven	y given	与えた y
+xScaled	x (scaled)	x (尺度化)

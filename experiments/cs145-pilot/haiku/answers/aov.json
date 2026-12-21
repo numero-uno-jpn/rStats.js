@@ -1,0 +1,362 @@
+{
+ "name": "aov",
+ "spec": "functions/hypothesis-tests/aov.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 5282,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 3836,
+  "completion_tokens": 4397,
+  "total_tokens": 8233,
+  "cost": 0.00245673,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00245673,
+   "upstream_inference_prompt_cost": 0.00025823,
+   "upstream_inference_completions_cost": 0.0021985
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2497,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00245673,
+ "ms": 18406,
+ "written": {
+  "labels": 8,
+  "applies": 4,
+  "constraints": 0,
+  "choices": 3,
+  "details": 5,
+  "errors": 5
+ },
+ "rejected": [],
+ "testValues": {
+  "options.weights": "w",
+  "options.contrasts": {
+   "g": "contr.sum"
+  },
+  "options.levels": {
+   "g": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "x",
+    "label": {
+     "en": "Samples",
+     "ja": "標本"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "g",
+    "label": {
+     "en": "Group labels",
+     "ja": "群のラベル"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "formula",
+    "label": {
+     "en": "Formula",
+     "ja": "式"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Weights",
+     "ja": "重み"
+    },
+    "applies": "overload == \"formula\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": "w"
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "overload == \"formula\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": {
+     "g": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    "applies": "overload == \"formula\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": {
+     "g": [
+      "c",
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing values",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "overload == \"formula\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Leaves out rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "fail",
+      "en": "Throws an error when values are missing",
+      "ja": "欠測値があるとエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Leaves rows out and pads per-row outputs with NaN",
+      "ja": "行を除き、行ごとの出力に NaN を詰める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "With samples, the levels of the groups are the group labels sorted as R orders factor levels, or the 1-based positions of the samples in the array.",
+   "Missing values (NaN) are left out of the samples, and a sample left empty has no level.",
+   "A contrast named for a variable that is not in the formula gives a warning and is ignored; a numeric variable, including the response, is an error.",
+   "With one Error() term the result is an AovStrataFit, and weights are not supported in that multistratum fit.",
+   "The weights, contrasts, levels and naAction options apply only to the formula overload."
+  ],
+  "errors": [
+   {
+    "when": "the formula has more than one Error() term",
+    "message": "only 1 is allowed",
+    "kind": "Error",
+    "call": [
+     "y ~ W + Error(id/W) + Error(id)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "W": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ],
+      "id": [
+       1,
+       1,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a factor in the formula has only one level, so a contrast cannot be applied",
+    "message": "contrasts can be applied only to factors with 2 or more levels",
+    "kind": "RangeError",
+    "call": [
+     "y ~ g",
+     {
+      "y": [
+       1,
+       2,
+       3
+      ],
+      "g": [
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "weights are given for a formula with an Error() term",
+    "message": "weights are not supported in a multistratum aov() fit",
+    "kind": "Error",
+    "call": [
+     "y ~ W + Error(id/W)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "W": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ],
+      "id": [
+       1,
+       1,
+       2,
+       2
+      ],
+      "w": [
+       1,
+       1,
+       2,
+       2
+      ]
+     },
+     {
+      "weights": "w"
+     }
+    ]
+   },
+   {
+    "when": "the formula with an Error() term has no response",
+    "message": "the formula has no response",
+    "kind": "TypeError",
+    "call": [
+     "~ W + Error(id/W)",
+     {
+      "W": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ],
+      "id": [
+       1,
+       1,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is \"fail\" and a variable of the model has a missing value",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ g",
+     {
+      "y": [
+       1,
+       {
+        "$num": "NaN"
+       },
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

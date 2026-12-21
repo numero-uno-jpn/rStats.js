@@ -1,0 +1,168 @@
+{
+ "name": "timeROCConfint",
+ "spec": "functions/hypothesis-tests/time-roc-confint.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 2232,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1681,
+  "completion_tokens": 1276,
+  "total_tokens": 2957,
+  "cost": 0.000430634,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000430634,
+   "upstream_inference_prompt_cost": 0.000124394,
+   "upstream_inference_completions_cost": 0.00030624
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 670,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000430634,
+ "ms": 4494,
+ "written": {
+  "labels": 3,
+  "applies": 2,
+  "constraints": 3,
+  "choices": 0,
+  "details": 4,
+  "errors": 2
+ },
+ "rejected": [],
+ "testValues": {
+  "options.level": 0.9,
+  "options.nSim": 5000
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted timeROC model",
+     "ja": "timeROC の適合結果"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.level",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   },
+   {
+    "path": "options.nSim",
+    "label": {
+     "en": "Band simulations",
+     "ja": "同時信頼帯のシミュレーション回数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 5000
+   }
+  ],
+  "details": [
+   "The fit argument must be a result of timeROC called with iid: true, since the intervals are computed from the iid representation.",
+   "options.level defaults to 0.95 and options.nSim defaults to 2000; both may be omitted to take the defaults.",
+   "The simultaneous band depends on random draws of n standard normals, so setting the generator seed with setSeed makes the band reproducible; with the same seed as R's set.seed the band matches R's.",
+   "Results are expressed in percent and are not rounded, whereas R rounds to 2 decimal places."
+  ],
+  "errors": [
+   {
+    "when": "options.level is not strictly between 0 and 1",
+    "message": "'level' must be in (0, 1)",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0.1,
+        0.5,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "level": 1
+     }
+    ]
+   },
+   {
+    "when": "options.nSim is not a positive integer",
+    "message": "'nSim' must be a positive integer",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0.1,
+        0.5,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "nSim": 0
+     }
+    ]
+   }
+  ]
+ }
+}

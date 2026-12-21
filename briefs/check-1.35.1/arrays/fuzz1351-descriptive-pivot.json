@@ -1,0 +1,97 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-descriptive-pivot.R (1.35.1 P3): tidyr's pivot_longer and pivot_wider. The string and given levels are the experiment's (custom): for pivot_longer cols given is a subset of the value columns s_1, s_2, w_1, w_2 (default all of them), names_to string one name and given two (\".value\" and t, or m and t), names_prefix \"[sw]_\", names_sep \"_\", names_pattern \"(.)_(.)\", names_transform as.numeric on the last names_to column, values_to \"val\"; for pivot_wider names_from string k2 and given name and k2 (default name), values_from string value2 and given value and value2 (default value), id_cols string id and given id and g, names_prefix \"p_\", names_sep \".\", values_fill a value of its class (a named list for given), values_fn sum, mean or length with duplicated cells added. The input axes apply to the numeric columns. pivotLonger's onWarning is rStats.js's own (briefs/check-1.35.1/exempt.json). The large n is one case per function outside the arrays.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013
+  ],
+  "functions": {
+    "pivot_longer": {
+      "export": "pivotLonger",
+      "factors": [
+        "cols",
+        "namesTo",
+        "namesPrefix",
+        "namesSep",
+        "namesPattern",
+        "namesTransform",
+        "valuesTo",
+        "valuesDropNa",
+        "colsVary",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "namesTo": "names_to",
+        "namesPrefix": "names_prefix",
+        "namesSep": "names_sep",
+        "namesPattern": "names_pattern",
+        "namesTransform": "names_transform",
+        "valuesTo": "values_to",
+        "valuesDropNa": "values_drop_na",
+        "colsVary": "cols_vary"
+      },
+      "custom": [
+        "cols",
+        "namesTo",
+        "namesPrefix",
+        "namesSep",
+        "namesPattern",
+        "namesTransform",
+        "valuesTo"
+      ]
+    },
+    "pivot_wider": {
+      "export": "pivotWider",
+      "factors": [
+        "namesFrom",
+        "valuesFrom",
+        "idCols",
+        "namesPrefix",
+        "namesSep",
+        "namesSort",
+        "namesVary",
+        "valuesFill",
+        "valuesFn",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "namesFrom": "names_from",
+        "valuesFrom": "values_from",
+        "idCols": "id_cols",
+        "namesPrefix": "names_prefix",
+        "namesSep": "names_sep",
+        "namesSort": "names_sort",
+        "namesVary": "names_vary",
+        "valuesFill": "values_fill",
+        "valuesFn": "values_fn"
+      },
+      "custom": [
+        "namesFrom",
+        "valuesFrom",
+        "idCols",
+        "namesPrefix",
+        "namesSep",
+        "valuesFill",
+        "valuesFn"
+      ]
+    }
+  }
+}

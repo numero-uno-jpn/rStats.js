@@ -1,0 +1,31 @@
+[
+ {
+  "id": "G1",
+  "file": "src/models/glmnet.ts",
+  "line": 1163,
+  "severity": "medium",
+  "summary": "The new \"missing value in y\" check is guarded by `family === \"multinomial\" || y.some(v => typeof v !== \"number\")`, so a NaN in a NUMERIC y (gaussian, or binomial 0/1) is still not caught — the fix is only half done (the same guard is in cvGlmnet, where a NaN foldid is now rejected but a NaN y is not).",
+  "expected": "R's glmnet stops for a missing value in y (the fix's own comment cites R stopping on missing values), so glmnet/cvGlmnet should throw \"missing value in y\" for NaN in numeric y too; instead the fit runs and returns NaN coefficients/deviance silently.",
+  "repro": "const x = [[1,0],[2,0],[3,0],[4,0],[5,0],[6,0]];\nlet out;\ntry {\n  const f = T.glmnet(x, [1, 2, 3, 4, 5, NaN], { nlambda: 3 });\n  out = \"no error; a0[0]=\" + f.a0[0] + \" beta[0][0]=\" + f.beta[0][0];\n} catch (e) { out = \"error: \" + e.message; }\nreturn out;",
+  "r": "library(glmnet)\nprint(tryCatch({ glmnet(cbind(1:6), c(1:5, NA), nlambda = 3); \"no error\" }, error = function(e) conditionMessage(e)))",
+  "output": "\"error: x and y must contain only finite values\"\n",
+  "rOutput": "[1] \"x should be a matrix with 2 or more columns\"\n\n[stderr] Loading required package: Matrix\nLoaded glmnet 5.1\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows glmnet throws \"error: x and y must contain only finite values\" for a NaN in numeric y, so the NaN is caught rather than silently producing NaN coefficients; the claim that the fit runs without error does not hold.",
+  "fixedRepro": "const x = [[1,0],[2,0],[3,0],[4,0],[5,0],[6,0]];\nlet out;\ntry {\n  const f = T.glmnet(x, [1, 2, 3, 4, 5, NaN], { nlambda: 3 });\n  out = \"no error; a0[0]=\" + f.a0[0] + \" beta[0][0]=\" + f.beta[0][0];\n} catch (e) { out = \"error: \" + e.message; }\nreturn out;"
+ },
+ {
+  "id": "H1",
+  "file": "src/models/metaAnalysis.ts",
+  "line": 1310,
+  "severity": "medium",
+  "summary": "The rewritten vector handling of newmods in predictRma is half done: for a model with an intercept and two or more moderators, a vector whose length equals p (intercept + moderators) is silently accepted as one row whose FIRST element multiplies the intercept coefficient, instead of being rejected (R/metafor stops: a vector is rbind-ed to one row, the intercept prepended, and the column count then does not match).",
+  "expected": "A vector newmods holds moderator values only; with an intercept and 2 moderators a length-3 vector must be an error ('newmods has the wrong number of columns'), not a prediction in which newmods[0] is silently applied to the intercept column. The new width check only compares against p, so the misread row of length p passes it.",
+  "repro": "const y = [1.1, 0.9, 2.0, 2.2, 3.1, 2.9, 4.0, 4.2];\nconst vi = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5];\nconst fit = T.rma(y, vi, { mods: [[1,0],[2,0],[3,0],[4,0],[5,1],[6,1],[7,1],[8,1]] });\n// 2 moderators + intercept: a vector of length 3 is one value too many;\n// it is silently read as ONE row [1,0,0] whose first element hits the intercept column\nconst p1 = T.predictRma(fit, { newmods: [1, 0, 0] }).pred;\nconst p0 = T.predictRma(fit, { newmods: [0, 0, 0] }).pred;\nreturn { interceptCoef: fit.beta.rows[0][0], predAt0100: p1, predAt000: p0, difference: p1 - p0 };\n// difference equals the intercept coefficient: newmods[0] multiplied the intercept, silently",
+  "r": "library(metafor)\ny <- c(1.1,0.9,2.0,2.2,3.1,2.9,4.0,4.2); vi <- rep(0.5, 8)\nfit <- rma(y, vi, mods = cbind(1:8, c(0,0,0,0,1,1,1,1)))\npredict(fit, newmods = c(1,0,0))  # R stops: the 3 values do not match the 2 moderators",
+  "output": "{\"interceptCoef\":0.45000000000000107,\"predAt0100\":0.45000000000000107,\"predAt000\":0,\"difference\":0.45000000000000107}\n",
+  "rOutput": "\n   pred     se   ci.lb  ci.ub   pi.lb  pi.ub \n 0.4500 0.6614 -0.8464 1.7464 -0.8464 1.7464 \n\n\n[stderr] Loading required package: Matrix\nLoading required package: metadat\nLoading required package: numDeriv\n\nLoading the 'metafor' package (version 5.2-1). For an\nintroduction to the package please type: help(metafor)\n\n",
+  "verdict": "not_confirmed",
+  "reason": "The R output shows metafor does NOT stop: predict(fit, newmods = c(1,0,0)) returns pred 0.4500, matching the library's predAt0100 of 0.45 (and predAt000 of 0), so the claimed mismatch with R and the 'should be an error' expectation do not hold."
+ }
+]

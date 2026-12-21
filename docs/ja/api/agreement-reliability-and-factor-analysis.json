@@ -1,0 +1,1732 @@
+{
+  "AgreementLine#summary": {
+    "hash": "75aa7a9e8038",
+    "en": "A straight line `intercept + slope A` of the mean A of a pair.",
+    "ja": "対の平均 A の直線 `intercept + slope A` です。"
+  },
+  "AgreementLine.intercept#summary": {
+    "hash": "c4b30da3c184",
+    "en": "The value at A = 0.",
+    "ja": "A = 0 での値です。"
+  },
+  "AgreementLine.slope#summary": {
+    "hash": "ae9b47aebb81",
+    "en": "The change per unit of A.",
+    "ja": "A の 1 単位あたりの変化です。"
+  },
+  "BlandAltmanCiMethod#summary": {
+    "hash": "571a34b1c2df",
+    "en": "Interval of the limits of agreement in {@link blandAltman}.",
+    "ja": "{@link blandAltman} における一致の限界の区間です。"
+  },
+  "BlandAltmanOptions#summary": {
+    "hash": "fbeafbef2d4e",
+    "en": "Options for {@link blandAltman}.",
+    "ja": "{@link blandAltman} のオプションです。"
+  },
+  "BlandAltmanOptions.ciMethod#summary": {
+    "hash": "8609f6b153b9",
+    "en": "Interval of the two limits of agreement: `\"package\"` (the default), BlandAltmanLeh's `limit ± t sqrt(3 s²/n)` with\nt quantiles on n - 1 degrees of freedom (Bland and Altman 1986's approximation), or `\"exact\"`, the exact interval\nfrom the noncentral t distribution (Carkeet 2015), wider for small n. Unambiguous abbreviations are accepted.",
+    "ja": "2 つの一致の限界の区間です。`\"package\"` (既定) では BlandAltmanLeh の `limit ± t sqrt(3 s²/n)` を用い、\nt 分位点は自由度 n - 1 です (Bland と Altman (1986) の近似)。`\"exact\"` では、非心 t 分布による厳密な区間 (Carkeet (2015)) を用い、\n小さな n では幅が広くなります。曖昧でない省略形は受け付けられます。"
+  },
+  "BlandAltmanOptions.confLevel#summary": {
+    "hash": "fd9148bdc2a1",
+    "en": "Level of the confidence intervals, in [0, 1] (two-sided). Default `0.95`.",
+    "ja": "信頼区間の水準 ([0, 1] の範囲、両側) です。既定は `0.95` です。"
+  },
+  "BlandAltmanOptions.mode#summary": {
+    "hash": "2a667c605c4f",
+    "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+    "ja": "差 `x - y` の場合は `1` (既定)、`y - x` の場合は `2` です。"
+  },
+  "BlandAltmanOptions.two#summary": {
+    "hash": "4c7b5a54ed72",
+    "en": "The multiple of the standard deviation of the differences in the limits of agreement, positive. Default `1.96`.",
+    "ja": "一致の限界に用いる差の標準偏差の倍数で、正の値です。既定は `1.96` です。"
+  },
+  "BlandAltmanRegressionOptions#summary": {
+    "hash": "36645133bc1d",
+    "en": "Options for {@link blandAltmanRegression}.",
+    "ja": "{@link blandAltmanRegression} のオプションです。"
+  },
+  "BlandAltmanRegressionOptions.mode#summary": {
+    "hash": "2a667c605c4f",
+    "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+    "ja": "差 `x - y` なら `1` (既定)、`y - x` なら `2` です。"
+  },
+  "BlandAltmanRegressionOptions.two#summary": {
+    "hash": "8424b5a3f8b1",
+    "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+    "ja": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+  },
+  "BlandAltmanRegressionResult#summary": {
+    "hash": "6cba242424ed",
+    "en": "Result of {@link blandAltmanRegression}.",
+    "ja": "{@link blandAltmanRegression} の結果です。"
+  },
+  "BlandAltmanRegressionResult.absResidual#summary": {
+    "hash": "278bc267575e",
+    "en": "The least-squares line of the absolute residuals of `bias` on the means.",
+    "ja": "`bias` の残差の絶対値の、平均への最小二乗の直線です。"
+  },
+  "BlandAltmanRegressionResult.bias#summary": {
+    "hash": "95a66813b035",
+    "en": "The least-squares line of the differences on the means (the bias as a function of the mean).",
+    "ja": "差の平均への最小二乗の直線です (平均の関数としての偏り)。"
+  },
+  "BlandAltmanRegressionResult.diffs#summary": {
+    "hash": "5844d98d79fd",
+    "en": "The difference of each complete pair, `x - y` (mode 1) or `y - x` (mode 2).",
+    "ja": "完全な各対の差で、`x - y` (mode 1) または `y - x` (mode 2) です。"
+  },
+  "BlandAltmanRegressionResult.fitted#summary": {
+    "hash": "05711dc8b861",
+    "en": "The bias at each pair's mean.",
+    "ja": "各対の平均での偏りです。"
+  },
+  "BlandAltmanRegressionResult.lower#summary": {
+    "hash": "f4cdfb8c63b6",
+    "en": "The lower limit `bias - two sd` as a line.",
+    "ja": "下側の限界 `bias - two sd` の直線です。"
+  },
+  "BlandAltmanRegressionResult.lowerLimit#summary": {
+    "hash": "0491127c2a6e",
+    "en": "The lower limit at each pair's mean.",
+    "ja": "各対の平均での下側の限界です。"
+  },
+  "BlandAltmanRegressionResult.means#summary": {
+    "hash": "3fa90df2d97a",
+    "en": "The mean of each complete pair, `(x + y)/2`.",
+    "ja": "完全な各対の平均 `(x + y)/2` です。"
+  },
+  "BlandAltmanRegressionResult.n#summary": {
+    "hash": "e5e7811ffb0e",
+    "en": "Number of complete pairs.",
+    "ja": "完全な対の数です。"
+  },
+  "BlandAltmanRegressionResult.sd#summary": {
+    "hash": "ab5a743f62a9",
+    "en": "The standard deviation of the differences as a function of the mean, `sqrt(π/2)` times `absResidual`.",
+    "ja": "平均の関数としての差の標準偏差で、`absResidual` の `sqrt(π/2)` 倍です。"
+  },
+  "BlandAltmanRegressionResult.two#summary": {
+    "hash": "a6915a46ef7f",
+    "en": "`two`.",
+    "ja": "`two` です。"
+  },
+  "BlandAltmanRegressionResult.upper#summary": {
+    "hash": "1351c21b038a",
+    "en": "The upper limit `bias + two sd` as a line.",
+    "ja": "上側の限界 `bias + two sd` の直線です。"
+  },
+  "BlandAltmanRegressionResult.upperLimit#summary": {
+    "hash": "ada337dee084",
+    "en": "The upper limit at each pair's mean.",
+    "ja": "各対の平均での上側の限界です。"
+  },
+  "BlandAltmanRegressionResult.warnings#summary": {
+    "hash": "72c1c9291b18",
+    "en": "Warnings (a standard deviation that is not positive within the range of the means).",
+    "ja": "警告です (平均の範囲で標準偏差が正でない場合)。"
+  },
+  "BlandAltmanRepeatedOptions#summary": {
+    "hash": "f40de082cf53",
+    "en": "Options for {@link blandAltmanRepeated}.",
+    "ja": "{@link blandAltmanRepeated} のオプションです。"
+  },
+  "BlandAltmanRepeatedOptions.confLevel#summary": {
+    "hash": "652db55177cb",
+    "en": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`.",
+    "ja": "限界の区間 (Zou 2013) の信頼水準で、(0, 1) の数です。既定は `0.95` です。"
+  },
+  "BlandAltmanRepeatedOptions.method#summary": {
+    "hash": "b4d48b30c4bc",
+    "en": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the limits; `\"zou\"`: Zou (2013), the\nmean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of\nthe limits. The two agree when every subject has the same number of pairs. `\"constant\"`: the estimates of both are\nthe same, and the intervals are given with either.",
+    "ja": "`\"varying\"` の推定です。`\"anova\"` (既定): Bland と Altman (1999、2007) の、すべての対の平均と一元配置分散分析の分散成分で、限界の区間は出しません。`\"zou\"`: Zou (2013) の、被験者の平均の差の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w で、限界の MOVER の区間を出します。すべての被験者の対の数が同じなら 2 つは一致します。`\"constant\"`: どちらでも推定は同じで、区間を出します。"
+  },
+  "BlandAltmanRepeatedOptions.mode#summary": {
+    "hash": "2a667c605c4f",
+    "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+    "ja": "差 `x - y` なら `1` (既定)、`y - x` なら `2` です。"
+  },
+  "BlandAltmanRepeatedOptions.trueValue#summary": {
+    "hash": "8b11684d9ef0",
+    "en": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the same on all of a subject's\noccasions, and the replicates of the two methods are not paired (`x` belongs to `subject`, `y` to `ySubject`).",
+    "ja": "`\"varying\"` (既定): 真の値が被験者の測定機会ごとに変わり、`x[i]`、`y[i]` は被験者 `subject[i]` の\n1 つの機会に測った対です。`\"constant\"`: 真の値が被験者のすべての機会で同じで、2 つの方法の\n反復は対になっていません (`x` は `subject`、`y` は `ySubject` に属します)。"
+  },
+  "BlandAltmanRepeatedOptions.two#summary": {
+    "hash": "8424b5a3f8b1",
+    "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+    "ja": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+  },
+  "BlandAltmanRepeatedOptions.ySubject#summary": {
+    "hash": "e2f5d47fa755",
+    "en": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`).",
+    "ja": "`\"constant\"`: `y` の各値の被験者です (既定は、`y` が `x` と同じ長さのとき `subject`)。"
+  },
+  "BlandAltmanRepeatedResult#summary": {
+    "hash": "f4d051642434",
+    "en": "Result of {@link blandAltmanRepeated}.",
+    "ja": "{@link blandAltmanRepeated} の結果です。"
+  },
+  "BlandAltmanRepeatedResult.components#summary": {
+    "hash": "87c8b3d3ca10",
+    "en": "The variance components: between and within subjects (`\"varying\"`: of the differences, σ²_b set to 0 where the\nanalysis of variance gives a negative value); `\"constant\"`: the variance of the subjects' mean differences and the\nwithin-subject variances of x and y.",
+    "ja": "分散成分です: 被験者間と被験者内 (`\"varying\"`: 差のもの。分散分析が負の値を与える場合は σ²_b を\n0 とします)。`\"constant\"`: 被験者の平均の差の分散と、\nx と y の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.between#summary": {
+    "hash": "9bc3c3bf24c0",
+    "en": "`\"varying\"`: the between-subject variance of the differences.",
+    "ja": "`\"varying\"`: 差の被験者間分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.meanDiffs#summary": {
+    "hash": "95c8ddb2810f",
+    "en": "`\"constant\"`: the variance of the subjects' differences of means.",
+    "ja": "`\"constant\"`: 被験者の平均の差の分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.within#summary": {
+    "hash": "7fcb3499dec8",
+    "en": "`\"varying\"`: the within-subject variance of the differences.",
+    "ja": "`\"varying\"`: 差の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.withinX#summary": {
+    "hash": "89c5ef17319d",
+    "en": "`\"constant\"`: the within-subject variance of x.",
+    "ja": "`\"constant\"`: x の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.withinY#summary": {
+    "hash": "97aa7d79e5aa",
+    "en": "`\"constant\"`: the within-subject variance of y.",
+    "ja": "`\"constant\"`: y の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.confLevel#summary": {
+    "hash": "d51f25890da4",
+    "en": "The level of the intervals.",
+    "ja": "区間の信頼水準です。"
+  },
+  "BlandAltmanRepeatedResult.lowerLimit#summary": {
+    "hash": "4b1f8d915dff",
+    "en": "Lower limit of agreement `meanDiff - two sd`.",
+    "ja": "下側の一致の限界 `meanDiff - two sd` です。"
+  },
+  "BlandAltmanRepeatedResult.lowerLimitConfInt#summary": {
+    "hash": "466f1f6f2238",
+    "en": "Zou's (2013) MOVER interval of the lower limit (`\"constant\"`, and `\"varying\"` with `method` `\"zou\"`; `null`\notherwise).",
+    "ja": "下の限界の Zou (2013) の MOVER の区間です (`\"constant\"` と、`method` が `\"zou\"` の `\"varying\"`。それ以外は `null`)。"
+  },
+  "BlandAltmanRepeatedResult.meanDiff#summary": {
+    "hash": "7b002d23de9c",
+    "en": "The mean difference: of all the pairs (`\"varying\"`), or of the subjects' differences of means (`\"constant\"`).",
+    "ja": "平均の差です: すべての対の平均 (`\"varying\"`)、または被験者の平均の差の平均 (`\"constant\"`)。"
+  },
+  "BlandAltmanRepeatedResult.method#summary": {
+    "hash": "409886050ae0",
+    "en": "The estimates of `\"varying\"`: `\"anova\"` or `\"zou\"` (`\"constant\"`: the option as given, default `\"anova\"`).",
+    "ja": "`\"varying\"` の推定: `\"anova\"` か `\"zou\"` (`\"constant\"`: 与えたオプションのまま、既定は `\"anova\"`)。"
+  },
+  "BlandAltmanRepeatedResult.n#summary": {
+    "hash": "b508797f160b",
+    "en": "Number of pairs (`\"varying\"`) or of measurements by x and by y (`\"constant\"`).",
+    "ja": "対の数 (`\"varying\"`)、または x と y の測定の数 (`\"constant\"`) です。"
+  },
+  "BlandAltmanRepeatedResult.sd#summary": {
+    "hash": "0b40e63f7579",
+    "en": "The standard deviation of a difference of single measurements.",
+    "ja": "1 回ずつの測定の差の標準偏差です。"
+  },
+  "BlandAltmanRepeatedResult.subjects#summary": {
+    "hash": "b7cbc9372f71",
+    "en": "Number of subjects (with at least one measurement by each method).",
+    "ja": "被験者の数です (それぞれの方法で少なくとも 1 回測定されたもの)。"
+  },
+  "BlandAltmanRepeatedResult.trueValue#summary": {
+    "hash": "c5fefdac6b32",
+    "en": "`\"varying\"` or `\"constant\"`.",
+    "ja": "`\"varying\"` または `\"constant\"` です。"
+  },
+  "BlandAltmanRepeatedResult.two#summary": {
+    "hash": "a6915a46ef7f",
+    "en": "`two`.",
+    "ja": "`two` です。"
+  },
+  "BlandAltmanRepeatedResult.upperLimit#summary": {
+    "hash": "857cf7e9752c",
+    "en": "Upper limit of agreement `meanDiff + two sd`.",
+    "ja": "上側の一致の限界 `meanDiff + two sd` です。"
+  },
+  "BlandAltmanRepeatedResult.upperLimitConfInt#summary": {
+    "hash": "a57c874260bf",
+    "en": "The interval of the upper limit, as `lowerLimitConfInt`.",
+    "ja": "上の限界の区間で、`lowerLimitConfInt` と同じです。"
+  },
+  "BlandAltmanRepeatedResult.warnings#summary": {
+    "hash": "b40b286d0e90",
+    "en": "Warnings (a negative between-subject variance set to 0).",
+    "ja": "警告です (負の被験者間分散を 0 にした場合)。"
+  },
+  "BlandAltmanResult#summary": {
+    "hash": "071b2acafae3",
+    "en": "Result of {@link blandAltman}.",
+    "ja": "{@link blandAltman} の結果です。"
+  },
+  "BlandAltmanResult.ciMethod#summary": {
+    "hash": "c1f5324babe0",
+    "en": "The interval of the limits, in full.",
+    "ja": "限界の区間の方法を、正式な名前で示したものです。"
+  },
+  "BlandAltmanResult.confLevel#summary": {
+    "hash": "d51f25890da4",
+    "en": "The level of the intervals.",
+    "ja": "区間の水準です。"
+  },
+  "BlandAltmanResult.criticalDiff#summary": {
+    "hash": "8e5cfc6eb812",
+    "en": "`two s`, s the standard deviation of the differences (R's `critical.diff`).",
+    "ja": "`two s` です。s は差の標準偏差です (R の `critical.diff`)。"
+  },
+  "BlandAltmanResult.diffs#summary": {
+    "hash": "41cffa7ed6a8",
+    "en": "The difference of each complete pair, `x - y` (mode 1) or `y - x` (mode 2) (R's `diffs`).",
+    "ja": "各完全な対の差 (mode 1 では `x - y`、mode 2 では `y - x`) です (R の `diffs`)。"
+  },
+  "BlandAltmanResult.lowerLimit#summary": {
+    "hash": "4176faa29f36",
+    "en": "Lower limit of agreement `d̄ - two s` (R's `lower.limit`).",
+    "ja": "一致の限界の下限 `d̄ - two s` です (R の `lower.limit`)。"
+  },
+  "BlandAltmanResult.lowerLimitConfInt#summary": {
+    "hash": "ff97ad6d3845",
+    "en": "Interval of the lower limit of agreement (R's `lower.limit.ci.lower`, `.upper` for `ciMethod: \"package\"`).",
+    "ja": "一致の限界の下限の区間です (R の `lower.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
+  },
+  "BlandAltmanResult.meanDiff#summary": {
+    "hash": "de75baaa7687",
+    "en": "Mean of the differences d̄ (R's `mean.diffs`).",
+    "ja": "差の平均 d̄ です (R の `mean.diffs`)。"
+  },
+  "BlandAltmanResult.meanDiffConfInt#summary": {
+    "hash": "20ad2dfba60b",
+    "en": "t interval of the mean difference, `d̄ ± t s/sqrt(n)` (R's `mean.diff.ci.lower`, `.upper`).",
+    "ja": "平均差 `d̄ ± t s/sqrt(n)` の t 区間です (R の `mean.diff.ci.lower`、`.upper`)。"
+  },
+  "BlandAltmanResult.means#summary": {
+    "hash": "7ccbcd11d594",
+    "en": "The mean of each complete pair, `(x + y)/2` (R's `means`).",
+    "ja": "各完全な対の平均 `(x + y)/2` です (R の `means`)。"
+  },
+  "BlandAltmanResult.mode#summary": {
+    "hash": "f347e14f03ec",
+    "en": "The direction of the differences, 1 or 2.",
+    "ja": "差の向きで、1 または 2 です。"
+  },
+  "BlandAltmanResult.n#summary": {
+    "hash": "9e9a4549595a",
+    "en": "Number of complete pairs (R's `based.on`).",
+    "ja": "完全な対の数です (R の `based.on`)。"
+  },
+  "BlandAltmanResult.two#summary": {
+    "hash": "80922bf006d6",
+    "en": "The multiple of the standard deviation in the limits (R's `two`).",
+    "ja": "限界に用いる標準偏差の倍数です (R の `two`)。"
+  },
+  "BlandAltmanResult.upperLimit#summary": {
+    "hash": "7ffd8e6af86c",
+    "en": "Upper limit of agreement `d̄ + two s` (R's `upper.limit`).",
+    "ja": "一致の限界の上限 `d̄ + two s` です (R の `upper.limit`)。"
+  },
+  "BlandAltmanResult.upperLimitConfInt#summary": {
+    "hash": "ef6a59d931e0",
+    "en": "Interval of the upper limit of agreement (R's `upper.limit.ci.lower`, `.upper` for `ciMethod: \"package\"`).",
+    "ja": "一致の限界の上限の区間です (R の `upper.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
+  },
+  "BlandAltmanResult.warnings#summary": {
+    "hash": "8ef3f0a7d534",
+    "en": "Warnings (none: input without a defined result is an error).",
+    "ja": "警告です (警告はありません。結果が定まらない入力はエラーです)。"
+  },
+  "CronbachAlphaResult#summary": {
+    "hash": "4f561f8ce8a5",
+    "en": "Result of {@link cronbachAlpha}.",
+    "ja": "{@link cronbachAlpha} の結果です。"
+  },
+  "CronbachAlphaResult.G6#summary": {
+    "hash": "26dfbe1b3e7f",
+    "en": "Guttman's lambda 6, from the squared multiple correlations.",
+    "ja": "重相関係数の二乗から求めた Guttman の λ6 です。"
+  },
+  "CronbachAlphaResult.alphaDrop#summary": {
+    "hash": "0328c65a85ec",
+    "en": "Raw alpha of the items without each item in turn (of the items that are not constant). With two items it is\n`[NaN, NaN]`: alpha of one item is not defined.",
+    "ja": "各項目を順に除いたときの、項目 (定数でない項目) の raw alpha です。項目が 2 つのときは\n`[NaN, NaN]` です: 1 項目の alpha は定義されません。"
+  },
+  "CronbachAlphaResult.averageR#summary": {
+    "hash": "f5bd1d8f03ef",
+    "en": "Mean correlation between the items.",
+    "ja": "項目間相関の平均です。"
+  },
+  "CronbachAlphaResult.rawAlpha#summary": {
+    "hash": "9109a8ad9b6f",
+    "en": "Cronbach's alpha from the covariances.",
+    "ja": "共分散から求めた Cronbach の α です。"
+  },
+  "CronbachAlphaResult.stdAlpha#summary": {
+    "hash": "7db539985c0c",
+    "en": "Alpha from the correlations (standardized items).",
+    "ja": "相関から求めた α です (項目を標準化した場合)。"
+  },
+  "CronbachAlphaResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列です)。"
+  },
+  "FactanalOptions#summary": {
+    "hash": "067a79f0ee4b",
+    "en": "Options of {@link factanal}",
+    "ja": "{@link factanal} のオプションです。"
+  },
+  "FactanalOptions.control#summary": {
+    "hash": "74e4eaada430",
+    "en": "Settings of the optimisation (part of R's `control` list).",
+    "ja": "最適化の設定です (R の `control` リストの一部です)。"
+  },
+  "FactanalOptions.control.lower#summary": {
+    "hash": "e28cbdc20e5e",
+    "en": "Lower bound of the uniquenesses. Default 0.005.",
+    "ja": "独自因子分散の下限です。既定は 0.005。"
+  },
+  "FactanalOptions.control.start#summary": {
+    "hash": "dc6043165b67",
+    "en": "Starting uniquenesses. Default `(1 - factors / (2p)) / diag(solve(S))`.",
+    "ja": "初期の独自因子分散です。既定は `(1 - factors / (2p)) / diag(solve(S))`。"
+  },
+  "FactanalOptions.covmat#summary": {
+    "hash": "3818b2ff33c6",
+    "en": "A covariance (or correlation) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+    "ja": "データ `x` の代わりに分析する共分散行列 (または相関行列) です (`x` として `null` を渡します)。"
+  },
+  "FactanalOptions.nObs#summary": {
+    "hash": "e3f53cb3990b",
+    "en": "The number of observations behind `covmat` (for the test statistic). Default: unknown.",
+    "ja": "`covmat` の元になった観測数です (検定統計量のため)。既定: 不明です。"
+  },
+  "FactanalOptions.rotation#summary": {
+    "hash": "c6e167637b03",
+    "en": "Default `\"varimax\"`.",
+    "ja": "既定は `\"varimax\"`。"
+  },
+  "FactanalOptions.scores#summary": {
+    "hash": "8bc7f4400b17",
+    "en": "Factor scores to compute from the data (R's `scores`): `\"none\"` (default), `\"regression\"` (Thomson's,\nz R^-1 L) or `\"Bartlett\"` (z W L (L' W L)^-1 with W = diag(1 / uniquenesses)), where z is the data\nstandardised by column (denominator n - 1), R its correlation matrix and L the final loadings. Scores need\n`x`: with `covmat` they are an error.",
+    "ja": "データから計算する因子得点です (R の `scores`)。`\"none\"` (既定)、`\"regression\"` (Thomson の方法、z R^-1 L)、または `\"Bartlett\"` (z W L (L' W L)^-1、ただし W = diag(1 / 独自因子分散)) のいずれかです。z は列ごとに標準化したデータ (分母は n - 1) で、R はその相関行列、L は最終的な負荷量です。得点には `x` が必要です。`covmat` を指定すると、エラーになります。"
+  },
+  "FactanalResult#summary": {
+    "hash": "05608271e68a",
+    "en": "Result of {@link factanal}",
+    "ja": "{@link factanal} の結果です。"
+  },
+  "FactanalResult.PVAL#summary": {
+    "hash": "993d210964af",
+    "en": "Its upper chi-squared tail probability (NaN as STATISTIC)",
+    "ja": "そのカイ二乗分布の上側の裾確率です (STATISTIC と同じく NaN)。"
+  },
+  "FactanalResult.STATISTIC#summary": {
+    "hash": "30e7c757ba95",
+    "en": "The likelihood-ratio statistic (NaN without n.obs or with no degrees of freedom)",
+    "ja": "尤度比統計量です (n.obs を指定しないとき、または自由度がないときは NaN です)。"
+  },
+  "FactanalResult.converged#summary": {
+    "hash": "1c2b06acd539",
+    "en": "Whether the optimisation converged.",
+    "ja": "最適化が収束したかどうかです。"
+  },
+  "FactanalResult.counts#summary": {
+    "hash": "ee0b728b3350",
+    "en": "optim's counts of function and gradient evaluations",
+    "ja": "optim の、関数と勾配の評価回数です。"
+  },
+  "FactanalResult.df#summary": {
+    "hash": "8e0fe0a686ef",
+    "en": "Alias of `dof`: the same value.",
+    "ja": "`dof` の別名です (同じ値です)。"
+  },
+  "FactanalResult.dof#summary": {
+    "hash": "3ab964b061c0",
+    "en": "Degrees of freedom of the statistic, ((p - factors)^2 - (p + factors)) / 2.",
+    "ja": "統計量の自由度で、((p - factors)^2 - (p + factors)) / 2 です。"
+  },
+  "FactanalResult.loadings#summary": {
+    "hash": "db4a3d417de0",
+    "en": "The (rotated) loadings, p rows by `factors` columns, columns sorted by decreasing sum of squares, each column's sum positive",
+    "ja": "(回転後の) 負荷量です。p 行、`factors` 列で、列は平方和の大きい順に並び、各列の和は正です。"
+  },
+  "FactanalResult.objective#summary": {
+    "hash": "93130834255a",
+    "en": "The minimised criterion",
+    "ja": "最小化された基準です。"
+  },
+  "FactanalResult.pValue#summary": {
+    "hash": "8194ff6a68dd",
+    "en": "Alias of `PVAL`: the same value.",
+    "ja": "`PVAL` の別名です (同じ値です)。"
+  },
+  "FactanalResult.rotmat#summary": {
+    "hash": "f883e771a92f",
+    "en": "The rotation matrix (absent for `rotation: \"none\"` and for one factor)",
+    "ja": "回転行列です (`rotation: \"none\"` の場合と、因子が 1 つの場合は含まれません)。"
+  },
+  "FactanalResult.scores#summary": {
+    "hash": "8d923a82acfa",
+    "en": "The factor scores (with `scores` other than `\"none\"`): one row per observation, one column per factor",
+    "ja": "因子得点です (`scores` が `\"none\"` 以外の場合): 観測値ごとに 1 行、因子ごとに 1 列です。"
+  },
+  "FactanalResult.statistic#summary": {
+    "hash": "f5463694f092",
+    "en": "Alias of `STATISTIC`: the same value.",
+    "ja": "`STATISTIC` の別名です (同じ値です)。"
+  },
+  "FactanalResult.uniquenesses#summary": {
+    "hash": "0b8dcbbd3623",
+    "en": "The uniquenesses, one per variable: the variance not explained by the factors.",
+    "ja": "独自因子分散です。変数ごとに 1 つあり、因子では説明されない分散です。"
+  },
+  "FactanalResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列です)。"
+  },
+  "FactanalRotation#summary": {
+    "hash": "e7797d6acf6f",
+    "en": "Rotations of {@link factanal}",
+    "ja": "{@link factanal} の回転方法です。"
+  },
+  "FactanalScores#summary": {
+    "hash": "0886d002fe33",
+    "en": "Factor scores of {@link factanal}",
+    "ja": "{@link factanal} の因子得点の種類です。"
+  },
+  "ICC#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ICC#@param options": {
+    "hash": "1cc0c28f7516",
+    "en": "See {@link ICCOptions}.",
+    "ja": "{@link ICCOptions} を参照してください。"
+  },
+  "ICC#@param x": {
+    "hash": "05508964d9e0",
+    "en": "An n × k matrix of ratings (array of rows); `NaN` for a missing rating (REML path only).",
+    "ja": "評定の n × k 行列 (行の配列) です。欠測した評定は `NaN` です (REML の経路のみ)。"
+  },
+  "ICC#@returns": {
+    "hash": "e21ff9945465",
+    "en": "See {@link ICCResult}.",
+    "ja": "{@link ICCResult} を参照してください。"
+  },
+  "ICC#@throws": {
+    "hash": "2564f30b3fe1",
+    "en": "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\n  false`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\n  or a level out of range.",
+    "ja": "x が数値の行列でないときは TypeError、次の場合は RangeError です。無限大の評定、`lmer:\n  false` での欠測した評定、(評定のある) 被験者または評定者が 2 未満、評定がすべて等しい場合、または各被験者で同一の評定の場合、\n  または水準が範囲外の場合です。"
+  },
+  "ICC#summary": {
+    "hash": "833f053730dd",
+    "en": "The six intraclass correlations of Shrout and Fleiss (1979), with their F tests and confidence intervals.\nEquivalent to `psych::ICC(x, alpha, lmer)` in R. Missing ratings are accepted on the REML path (`lmer: true`).\n\n`x` is an n × k matrix (an array of rows): the ratings of the k raters for each of the n subjects. The forms are\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (one-way), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (two-way\nrandom raters, absolute agreement), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (two-way fixed raters, consistency), and\ntheir averages over k raters ICC1k, ICC2k, ICC3k. With `lmer: true` (the default, as psych) the mean squares are\nrebuilt from the REML estimates of the variance components of the two-way random model, which are not negative;\nwhere both ANOVA components are not negative they equal the ANOVA mean squares. psych fits that model with lme4,\nwhose optimiser stops early (results about 1e-5 relative off); here the REML estimates are computed exactly, in\nclosed form.\n\nWith missing ratings (`NaN`), the REML estimates of the crossed model are those of the observed ratings, found\nnumerically (to about 1e-9 relative; psych's lme4 fit can be 1e-3 off), and the mean squares are formed from them\nas psych does, MSB = k σ²_s + σ²_e, MSJ = n σ²_r + σ²_e, MSE = σ²_e, MSW = σ²_e + σ²_r, with n the number of rows\n(subjects without any rating included, as psych) and the degrees of freedom of complete data. The variance\ncomponents are in `variances`.\n\nICC1, ICC3, ICC1k and ICC3k agree with {@link icc} (irr's forms); the interval of ICC2k is psych's (ICC2's bounds\ntransformed by Spearman-Brown), not irr's (McGraw and Wong's average-agreement interval).\n\nWhere the residual mean square is 0 (ratings that differ between raters by constants), the F statistics of ICC2 and\nICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1.",
+    "ja": "Shrout と Fleiss (1979) の 6 種類の級内相関係数を、その F 検定および信頼区間とともに示します。\nR の `psych::ICC(x, alpha, lmer)` と同等です。欠測した評定は REML の経路 (`lmer: true`) で受け付けます。\n\n`x` は n × k の行列 (行の配列) で、n 人の被験者それぞれに対する k 人の評定者の評定です。形式は次のとおりです。\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (一元配置), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (2 元配置、変量評定者、\n絶対一致), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (2 元配置、固定評定者、一貫性)、および k 人の評定者の平均 ICC1k、ICC2k、ICC3k です。\n`lmer: true` (psych と同じく既定) の場合、平均平方は 2 元の変量効果モデルの分散成分の REML 推定値から作り直されます。\nその推定値は負になりません。両方の ANOVA の分散成分がともに負でない場合、\nそれらは ANOVA の平均平方に一致します。psych はそのモデルを lme4 で当てはめますが、\nその最適化は途中で止まるため (結果は相対で約 1e-5 ずれます)、ここでは REML 推定値を\n閉じた形で厳密に計算します。\n\n欠測した評定 (`NaN`) がある場合、交差モデルの REML 推定値は観測された評定によるもので、数値的に求めます\n(相対で約 1e-9 まで。psych の lme4 の当てはめは 1e-3 ずれることがあります)。平均平方は psych と同じく推定値から\nMSB = k σ²_s + σ²_e、MSJ = n σ²_r + σ²_e、MSE = σ²_e、MSW = σ²_e + σ²_r として作ります。n は行の数で\n(評定のない被験者も含みます。psych と同じ)、自由度は完全なデータのものです。分散\n成分は `variances` にあります。\n\nICC1、ICC3、ICC1k、ICC3k は {@link icc} (irr の形式) と一致します。ICC2k の区間は、psych の\nものです (ICC2 の境界を Spearman-Brown で変換したもの)。irr のもの (McGraw と Wong の平均一致の区間) ではありません。\n\n残差平均平方が 0 の場合 (評定が評定者ごとに定数だけ異なる場合)、ICC2 と\nICC3 の F 統計量は Infinity で p 値は 0 となり、ICC3、ICC3k およびそれらの境界は 1 です。"
+  },
+  "ICCOptions#summary": {
+    "hash": "9f96e84f5f48",
+    "en": "Options for {@link ICC}.",
+    "ja": "{@link ICC} のオプションです。"
+  },
+  "ICCOptions.alpha#summary": {
+    "hash": "a5a784771762",
+    "en": "One minus the confidence level of the intervals, in (0, 1) (psych's `alpha`). Default `0.05`; overrides\n `confLevel`.",
+    "ja": "区間の信頼水準を 1 から引いた値で、(0, 1) の範囲です (psych の `alpha`)。既定は `0.05` で、\n `confLevel` より優先されます。"
+  },
+  "ICCOptions.confLevel#summary": {
+    "hash": "fa5516778b0e",
+    "en": "Confidence level of the intervals, in (0, 1). Default `0.95`.",
+    "ja": "区間の信頼水準で、(0, 1) の範囲です。既定は `0.95` です。"
+  },
+  "ICCOptions.lmer#summary": {
+    "hash": "933a405fa4bd",
+    "en": "`true` (default, as psych): the mean squares from the REML estimates of the variance components, which are not\nnegative (where a component would be negative, it is 0 and the coefficients that depend on it are 0, F 1), also\nwith missing ratings; `false`: the ANOVA mean squares (coefficients may be negative; complete data only).",
+    "ja": "`true` (既定、psych と同じ): 分散成分の REML 推定値から得た平均平方で、\n負にならないものです (成分が負になる場合は 0 とし、それに依存する係数は 0、F は 1 とします)。欠測した評定でも\n使えます。`false`: ANOVA の平均平方です (係数は負になることがあります。完全なデータのみ)。"
+  },
+  "ICCResult#summary": {
+    "hash": "793fcdd3ab91",
+    "en": "Result of {@link ICC}.",
+    "ja": "{@link ICC} の結果です。"
+  },
+  "ICCResult.MSB#summary": {
+    "hash": "a07165105d55",
+    "en": "Mean square of subjects (REML: `k σ²_subject + σ²_e`).",
+    "ja": "被験者の平均平方です (REML: `k σ²_subject + σ²_e`)。"
+  },
+  "ICCResult.MSE#summary": {
+    "hash": "9776a5e3e7bb",
+    "en": "Residual mean square (REML: `σ²_e`).",
+    "ja": "残差平均平方です (REML: `σ²_e`)。"
+  },
+  "ICCResult.MSJ#summary": {
+    "hash": "338ad9aeb86c",
+    "en": "Mean square of raters (REML: `n σ²_rater + σ²_e`).",
+    "ja": "評定者の平均平方です (REML: `n σ²_rater + σ²_e`)。"
+  },
+  "ICCResult.MSW#summary": {
+    "hash": "9775b4269731",
+    "en": "Mean square within subjects, used by ICC1 and ICC1k (REML: `σ²_e + σ²_rater`).",
+    "ja": "被験者内の平均平方で、ICC1 と ICC1k に用いられます (REML: `σ²_e + σ²_rater`)。"
+  },
+  "ICCResult.confLevel#summary": {
+    "hash": "16903bfe7be6",
+    "en": "Confidence level of the intervals, `1 - alpha`.",
+    "ja": "区間の信頼水準 `1 - alpha` です。"
+  },
+  "ICCResult.k#summary": {
+    "hash": "fc57fe5454af",
+    "en": "Number of raters (columns).",
+    "ja": "評定者の数 (列の数) です。"
+  },
+  "ICCResult.lmer#summary": {
+    "hash": "031d50c7ebe8",
+    "en": "Whether the REML path was used.",
+    "ja": "REML の経路を用いたかどうかです。"
+  },
+  "ICCResult.n#summary": {
+    "hash": "e10211488e3e",
+    "en": "Number of subjects (rows).",
+    "ja": "被験者の数 (行の数) です。"
+  },
+  "ICCResult.results#summary": {
+    "hash": "5311dccb505f",
+    "en": "The six forms, in psych's order ICC1, ICC2, ICC3, ICC1k, ICC2k, ICC3k.",
+    "ja": "6 つの形式を psych の順序 (ICC1、ICC2、ICC3、ICC1k、ICC2k、ICC3k) で並べたものです。"
+  },
+  "ICCResult.variances#summary": {
+    "hash": "15a5c48ace06",
+    "en": "The REML path: the variance components of subjects, raters and the residual (psych's `lme`; with complete data\n`(MSB − MSE)/k`, `(MSJ − MSE)/n` and `MSE` after the REML pooling).",
+    "ja": "REML の経路: 被験者、評定者、残差の分散成分です (psych の `lme`。完全なデータでは REML のプールの後の\n`(MSB − MSE)/k`、`(MSJ − MSE)/n`、`MSE`)。"
+  },
+  "ICCResult.variances.rater#summary": {
+    "hash": "97b34332fd91",
+    "en": "The variance of the raters.",
+    "ja": "評定者の分散です。"
+  },
+  "ICCResult.variances.residual#summary": {
+    "hash": "bea14f055e81",
+    "en": "The residual variance.",
+    "ja": "残差の分散です。"
+  },
+  "ICCResult.variances.subject#summary": {
+    "hash": "95c8f323d609",
+    "en": "The variance of the subjects.",
+    "ja": "被験者の分散です。"
+  },
+  "ICCResult.warnings#summary": {
+    "hash": "d4f1d8ff0e2f",
+    "en": "R's warnings (aov's `essentially perfect fit` where the residual mean square is 0 on the ANOVA path).",
+    "ja": "R の警告です (ANOVA の経路で残差平均平方が 0 のときの aov の `essentially perfect fit`)。"
+  },
+  "ICCRow#summary": {
+    "hash": "a02eedcc15e3",
+    "en": "One of the six forms in {@link ICCResult}.",
+    "ja": "{@link ICCResult} の 6 つの形式のうちの 1 つです。"
+  },
+  "ICCRow.F#summary": {
+    "hash": "f7d8d1644f72",
+    "en": "F statistic of the test of ICC = 0.",
+    "ja": "ICC = 0 の検定の F 統計量です。"
+  },
+  "ICCRow.ICC#summary": {
+    "hash": "1c0513423b69",
+    "en": "The intraclass correlation.",
+    "ja": "級内相関係数です。"
+  },
+  "ICCRow.df1#summary": {
+    "hash": "f60d7db3a4ef",
+    "en": "Numerator degrees of freedom.",
+    "ja": "分子の自由度です。"
+  },
+  "ICCRow.df2#summary": {
+    "hash": "bb02427a9e71",
+    "en": "Denominator degrees of freedom.",
+    "ja": "分母の自由度です。"
+  },
+  "ICCRow.lower#summary": {
+    "hash": "74dbe99f09ab",
+    "en": "Lower confidence limit.",
+    "ja": "信頼区間の下限です。"
+  },
+  "ICCRow.name#summary": {
+    "hash": "dc6ac461f9cd",
+    "en": "psych's row name: `\"Single_raters_absolute\"`, `\"Single_random_raters\"`, ...",
+    "ja": "psych の行名です: `\"Single_raters_absolute\"`、`\"Single_random_raters\"`、..."
+  },
+  "ICCRow.pValue#summary": {
+    "hash": "3caeff89d9a3",
+    "en": "Upper-tail p-value of the F test.",
+    "ja": "F 検定の上側 p 値です。"
+  },
+  "ICCRow.type#summary": {
+    "hash": "723c476843a4",
+    "en": "`\"ICC1\"`, `\"ICC2\"`, `\"ICC3\"`, `\"ICC1k\"`, `\"ICC2k\"` or `\"ICC3k\"`.",
+    "ja": "`\"ICC1\"`、`\"ICC2\"`、`\"ICC3\"`、`\"ICC1k\"`、`\"ICC2k\"`、`\"ICC3k\"` のいずれかです。"
+  },
+  "ICCRow.upper#summary": {
+    "hash": "0c7d76725ebf",
+    "en": "Upper confidence limit.",
+    "ja": "信頼区間の上限です。"
+  },
+  "IccOptions#summary": {
+    "hash": "24dd5ebe3a94",
+    "en": "Options for {@link icc}. Unambiguous abbreviations of the choices are accepted.",
+    "ja": "{@link icc} のオプションです。選択肢は、曖昧さのない省略形も受け付けます。"
+  },
+  "IccOptions.confLevel#summary": {
+    "hash": "ccfda40f60f0",
+    "en": "Confidence level of the interval. Default `0.95`.",
+    "ja": "区間の信頼水準です。既定は `0.95`。"
+  },
+  "IccOptions.model#summary": {
+    "hash": "bdb0cdf34966",
+    "en": "`\"oneway\"` (default; subjects are the only effect) or `\"twoway\"` (subjects and raters).",
+    "ja": "`\"oneway\"` (既定。効果は被験者だけです)、または `\"twoway\"` (被験者と評定者)。"
+  },
+  "IccOptions.r0#summary": {
+    "hash": "6148d93606c8",
+    "en": "The value of the coefficient under the null hypothesis. Default `0`.",
+    "ja": "帰無仮説のもとでの係数の値です。既定は `0`。"
+  },
+  "IccOptions.type#summary": {
+    "hash": "dc59b28aa273",
+    "en": "Two-way model: `\"consistency\"` (default) or `\"agreement\"` (rater differences count as disagreement).",
+    "ja": "二元配置モデルの場合: `\"consistency\"` (既定)、または `\"agreement\"` (評定者による差を不一致として数えます)。"
+  },
+  "IccOptions.unit#summary": {
+    "hash": "6f6bdb442fb7",
+    "en": "`\"single\"` (default; the reliability of one rater) or `\"average\"` (of the mean of the k raters).",
+    "ja": "`\"single\"` (既定。1 人の評定者の信頼性)、または `\"average\"` (k 人の評定者の平均の信頼性)。"
+  },
+  "IccResult#summary": {
+    "hash": "e2a8718a869b",
+    "en": "Result of {@link icc}.",
+    "ja": "{@link icc} の結果です。"
+  },
+  "IccResult.Fvalue#summary": {
+    "hash": "ad690ef918ee",
+    "en": "F statistic of the test of ICC = r0.",
+    "ja": "ICC = r0 の検定の F 統計量です。"
+  },
+  "IccResult.df1#summary": {
+    "hash": "4f11dff78521",
+    "en": "Numerator degrees of freedom of the F test.",
+    "ja": "F 検定の分子の自由度です。"
+  },
+  "IccResult.df2#summary": {
+    "hash": "3754202c55cc",
+    "en": "Denominator degrees of freedom of the F test.",
+    "ja": "F 検定の分母の自由度です。"
+  },
+  "IccResult.fValue#summary": {
+    "hash": "5ffbff4e390d",
+    "en": "Alias of `Fvalue`: the same value.",
+    "ja": "`Fvalue` の別名です (同じ値です)。"
+  },
+  "IccResult.lbound#summary": {
+    "hash": "74dbe99f09ab",
+    "en": "Lower confidence limit.",
+    "ja": "信頼区間の下限です。"
+  },
+  "IccResult.pValue#summary": {
+    "hash": "3caeff89d9a3",
+    "en": "Upper-tail p-value of the F test.",
+    "ja": "F 検定の上側の p 値です。"
+  },
+  "IccResult.ubound#summary": {
+    "hash": "0c7d76725ebf",
+    "en": "Upper confidence limit.",
+    "ja": "信頼区間の上限です。"
+  },
+  "IccResult.value#summary": {
+    "hash": "0db19461c93e",
+    "en": "The intraclass correlation coefficient.",
+    "ja": "級内相関係数です。"
+  },
+  "IccResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列です)。"
+  },
+  "Kappa2Options#summary": {
+    "hash": "385596c3b88c",
+    "en": "Options for {@link kappa2}.",
+    "ja": "{@link kappa2} のオプションです。"
+  },
+  "Kappa2Options.levels#summary": {
+    "hash": "6de1e08b8a6e",
+    "en": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
+    "ja": "評価のカテゴリの順序です。`{ ratings: [...] }` で与えます (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です)。重みに使うカテゴリの順序と数を決め、並べたカテゴリは評価がなくても数えます。このとき評価は\nラベル (文字列) でもかまいません。並べていない値はエラーです。\n与えないときは、現れた評価を文字として並べ替えたものがカテゴリです。irr と同じです (irr は因子の水準を無視します:\nR との違い、differences/)。"
+  },
+  "Kappa2Options.weight#summary": {
+    "hash": "e3f0c0d05af0",
+    "en": "`\"unweighted\"` (default): only identical ratings agree. `\"equal\"`: weights `1 − d/(c − 1)` for levels `d` apart\n(of `c` levels); `\"squared\"`: `1 − d²/(c − 1)²`. Unambiguous abbreviations are accepted.",
+    "ja": "`\"unweighted\"` (既定): 同じ評定だけを一致とみなします。`\"equal\"`: 水準が `d` だけ離れているとき (水準は `c` 個)、重みは `1 − d/(c − 1)` です。\n`\"squared\"`: 重みは `1 − d²/(c − 1)²` です。曖昧さのない省略形も受け付けます。"
+  },
+  "Kappa2Weight#summary": {
+    "hash": "532485c479d4",
+    "en": "Weighting of the disagreements in {@link kappa2}.",
+    "ja": "{@link kappa2} における不一致の重み付けです。"
+  },
+  "KappaResult#summary": {
+    "hash": "50ac01eb06b9",
+    "en": "Result of {@link kappa2} and {@link kappamFleiss}.",
+    "ja": "{@link kappa2} と {@link kappamFleiss} の結果です。"
+  },
+  "KappaResult.pValue#summary": {
+    "hash": "37f80e03178d",
+    "en": "Two-sided p-value of the z test (absent for Conger's exact kappa).",
+    "ja": "z 検定の両側の p 値です (Conger の正確な κ の場合は含まれません)。"
+  },
+  "KappaResult.statistic#summary": {
+    "hash": "02674ede5f9f",
+    "en": "z statistic of the test of kappa = 0 (absent for Conger's exact kappa).",
+    "ja": "κ = 0 の検定の z 統計量です (Conger の正確な κ の場合は含まれません)。"
+  },
+  "KappaResult.value#summary": {
+    "hash": "828ec3d6e932",
+    "en": "The kappa coefficient.",
+    "ja": "κ 係数です。"
+  },
+  "KappaResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列です)。"
+  },
+  "KappamFleissOptions#summary": {
+    "hash": "31b607f4dc95",
+    "en": "Options for {@link kappamFleiss}.",
+    "ja": "{@link kappamFleiss} のオプションです。"
+  },
+  "KappamFleissOptions.exact#summary": {
+    "hash": "91c11058e5bd",
+    "en": "Conger's exact kappa instead of Fleiss' (no test is then given). Default `false`.",
+    "ja": "Fleiss の κ の代わりに Conger の正確な κ を求めます (このとき検定は求めません)。既定は `false`。"
+  },
+  "KendallWOptions#summary": {
+    "hash": "ad27cb8fbc57",
+    "en": "Options of {@link kendallW}.",
+    "ja": "{@link kendallW} のオプションです。"
+  },
+  "KendallWOptions.correct#summary": {
+    "hash": "1fcd3b048e0a",
+    "en": "Correct W for ties within raters (irr's `correct`). Default `false`.",
+    "ja": "同じ評定者の中での同順位について W を補正します (irr の `correct`)。既定は `false`。"
+  },
+  "KendallWResult#summary": {
+    "hash": "64f5ba7d02fd",
+    "en": "Result of {@link kendallW} (irr's `irrlist`).",
+    "ja": "{@link kendallW} の結果です (irr の `irrlist`)。"
+  },
+  "KendallWResult.df#summary": {
+    "hash": "e200e1ab7ee0",
+    "en": "Its degrees of freedom, n − 1.",
+    "ja": "その自由度 n − 1 です。"
+  },
+  "KendallWResult.method#summary": {
+    "hash": "473babf2f26f",
+    "en": "\"Kendall's coefficient of concordance W\" (or \"Wt\" when corrected).",
+    "ja": "\"Kendall's coefficient of concordance W\" です (補正した場合は \"Wt\")。"
+  },
+  "KendallWResult.pValue#summary": {
+    "hash": "0511c6b4ad2e",
+    "en": "The p-value of the chi-squared test (valid for large samples).",
+    "ja": "カイ二乗検定の p 値です (大標本で有効です)。"
+  },
+  "KendallWResult.raters#summary": {
+    "hash": "dda1c05f2b6c",
+    "en": "Number of raters.",
+    "ja": "評定者の数です。"
+  },
+  "KendallWResult.statistic#summary": {
+    "hash": "1a7ded297adc",
+    "en": "The chi-squared statistic m (n − 1) W.",
+    "ja": "カイ二乗統計量 m (n − 1) W です。"
+  },
+  "KendallWResult.subjects#summary": {
+    "hash": "70de937f652c",
+    "en": "Number of subjects (complete rows).",
+    "ja": "被験者の数です (完全な行の数)。"
+  },
+  "KendallWResult.value#summary": {
+    "hash": "07bdd062ccab",
+    "en": "The coefficient W (or W_t).",
+    "ja": "係数 W (または W_t) です。"
+  },
+  "KendallWResult.warnings#summary": {
+    "hash": "90c51218eb67",
+    "en": "R's message \"Coefficient may be incorrect due to ties\" when uncorrected with ties (irr's `$error`).",
+    "ja": "同順位があり補正しない場合の、R のメッセージ \"Coefficient may be incorrect due to ties\" です (irr の `$error`)。"
+  },
+  "McregBootstrapCiMethod#summary": {
+    "hash": "e2c217ae97c6",
+    "en": "Bootstrap intervals of {@link mcreg}.",
+    "ja": "{@link mcreg} のブートストラップ区間です。"
+  },
+  "McregCiMethod#summary": {
+    "hash": "dde4991d0cdd",
+    "en": "Interval methods of {@link mcreg}.",
+    "ja": "{@link mcreg} の区間の方法です。"
+  },
+  "McregCoefficient#summary": {
+    "hash": "86260ddb1094",
+    "en": "A coefficient of {@link McregResult}.",
+    "ja": "{@link McregResult} の係数です。"
+  },
+  "McregCoefficient.confInt#summary": {
+    "hash": "9ee555c7fcfe",
+    "en": "The interval at `confLevel`.",
+    "ja": "`confLevel` における区間です。"
+  },
+  "McregCoefficient.estimate#summary": {
+    "hash": "680365832e72",
+    "en": "The estimate from all the data.",
+    "ja": "全データからの推定値です。"
+  },
+  "McregCoefficient.se#summary": {
+    "hash": "4a4028dfb69d",
+    "en": "Its standard error (`NaN` where the method has none: Passing-Bablok analytical, bootstrap quantile and BCa, and\nwhere the analytical one of equivariant Passing-Bablok or Theil-Sen is not defined).",
+    "ja": "標準誤差です (その方法が持たない場合は `NaN` です: Passing-Bablok の解析的な区間、ブートストラップの分位点、BCa、\nおよび等変 Passing-Bablok と Theil-Sen の解析的なものが定義されない場合)。"
+  },
+  "McregMethod#summary": {
+    "hash": "55a39ddce44e",
+    "en": "Regression methods of {@link mcreg}.",
+    "ja": "{@link mcreg} の回帰の方法です。"
+  },
+  "McregOptions#summary": {
+    "hash": "daaef29b5ee4",
+    "en": "Options for {@link mcreg}.",
+    "ja": "{@link mcreg} のオプションです。"
+  },
+  "McregOptions.confLevel#summary": {
+    "hash": "cb1f88780992",
+    "en": "Level of the intervals, in (0, 1) (mcr's `1 - alpha`). Default `0.95`.",
+    "ja": "区間の水準で、(0, 1) の範囲です (mcr の `1 - alpha`)。既定は `0.95` です。"
+  },
+  "McregOptions.errorRatio#summary": {
+    "hash": "a42a451fbd04",
+    "en": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
+    "ja": "誤差分散の比 σ²(x)/σ²(y) で、x は基準法です (mcr の `error.ratio`、Deming と重みつき Deming)。\n正で有限の値です。既定は `1` です。"
+  },
+  "McregOptions.iterMax#summary": {
+    "hash": "8e39fce4a72e",
+    "en": "Weighted Deming: the largest number of iterations, a positive integer. Default `30`.",
+    "ja": "重みつき Deming: 反復回数の上限で、正の整数です。既定は `30` です。"
+  },
+  "McregOptions.methodBootstrapCi#summary": {
+    "hash": "cfb686975b78",
+    "en": "The bootstrap interval: `\"quantile\"` (the default), `\"Student\"`, `\"BCa\"` or `\"tBoot\"` (bootstrap-t: with Deming\nor with nested resamples).",
+    "ja": "ブートストラップ区間の方法です: `\"quantile\"` (既定)、`\"Student\"`、`\"BCa\"`、または `\"tBoot\"` (ブートストラップ t で、\nDeming の場合、または入れ子の再標本を用いる場合)。"
+  },
+  "McregOptions.methodCi#summary": {
+    "hash": "cd15366b9af1",
+    "en": "`\"analytical\"` (the default, except for weighted Deming, which has none), `\"jackknife\"` (the default for weighted\nDeming), `\"bootstrap\"` or `\"nestedbootstrap\"`. mcr's default is `\"bootstrap\"`.",
+    "ja": "`\"analytical\"` (既定。重みつき Deming には無いので除きます)、`\"jackknife\"` (重みつき\nDeming の既定)、`\"bootstrap\"` または `\"nestedbootstrap\"`。mcr の既定は `\"bootstrap\"` です。"
+  },
+  "McregOptions.methodReg#summary": {
+    "hash": "296f5f1c7fd3",
+    "en": "`\"PaBa\"` (Passing-Bablok, the default, as mcr), `\"LinReg\"` (least squares of y on x), `\"WLinReg\"` (weighted least\nsquares, weights 1/x²), `\"Deming\"`, `\"WDeming\"` (weighted Deming, constant coefficient of variation),\n`\"PaBaLarge\"` (Passing-Bablok with the slopes counted in `nBins` classes of angle), `\"PBequi\"` (equivariant\nPassing-Bablok) or `\"TS\"` (Theil-Sen). Unambiguous abbreviations are accepted.",
+    "ja": "`\"PaBa\"` (Passing-Bablok。mcr と同じく既定)、`\"LinReg\"` (y の x への最小二乗)、`\"WLinReg\"` (重みつき最小\n二乗、重み 1/x²)、`\"Deming\"`、`\"WDeming\"` (重みつき Deming、変動係数が一定の場合)、\n`\"PaBaLarge\"` (傾きを角度の `nBins` 個の階級で数える Passing-Bablok)、`\"PBequi\"` (等変\nPassing-Bablok) または `\"TS\"` (Theil-Sen)。曖昧でない省略形は受け付けられます。"
+  },
+  "McregOptions.nBins#summary": {
+    "hash": "706c680a19e4",
+    "en": "`\"PaBaLarge\"`: the number of classes of the slopes' angles in (-π/2, π/2] (mcr's `NBins`), a positive integer of\nat most 1e8. Default `1e6`.",
+    "ja": "`\"PaBaLarge\"`: 傾きの角度の (-π/2, π/2] での階級の数 (mcr の `NBins`) で、1e8 以下の正の整数\nです。既定は `1e6` です。"
+  },
+  "McregOptions.naRm#summary": {
+    "hash": "c24caaf4b25f",
+    "en": "Drop the pairs with `NaN` (otherwise they are an error). Default `false`.",
+    "ja": "`NaN` を含む対を除きます (そうしない場合はエラーです)。既定は `false` です。"
+  },
+  "McregOptions.nnested#summary": {
+    "hash": "f97f5f38970e",
+    "en": "Number of inner resamples of each resample for `\"nestedbootstrap\"`, a positive integer. Default `25`.",
+    "ja": "`\"nestedbootstrap\"` での、各再標本ごとの内側の再標本の数で、正の整数です。既定は `25` です。"
+  },
+  "McregOptions.nsamples#summary": {
+    "hash": "94d9e1bf2142",
+    "en": "Number of bootstrap resamples, a positive integer. Default `999`.",
+    "ja": "ブートストラップの再標本の数で、正の整数です。既定は `999` です。"
+  },
+  "McregOptions.rngSeed#summary": {
+    "hash": "521009174ad8",
+    "en": "Seed of the resamples: the stream of R's `set.seed(rngSeed, kind = \"Mersenne-Twister\")`, as mcr's `rng.seed`; the\nstate of the generator is restored afterwards if it had one (in a session that never drew a random number, the\nstream of the seed continues, as in R). Without it the resamples are drawn from the current stream.",
+    "ja": "再標本の乱数の種です: R の `set.seed(rngSeed, kind = \"Mersenne-Twister\")` のストリームを、mcr の `rng.seed` と同じく用います。\n生成器の状態が以前にあった場合は、後で復元されます (まだ乱数を引いていないセッションでは、\nR と同じく種のストリームが続きます)。指定しない場合、再標本は現在のストリームから引かれます。"
+  },
+  "McregOptions.slopeMeasure#summary": {
+    "hash": "ab1b6a678168",
+    "en": "Passing-Bablok: the mean of two middle slopes as `\"radian\"` (tan of the mean angle, the default) or `\"tangent\"`.",
+    "ja": "Passing-Bablok: 中央の 2 つの傾きの平均を、`\"radian\"` (平均の角度の tan。既定) または `\"tangent\"` (平均の傾き) として求めます。"
+  },
+  "McregOptions.threshold#summary": {
+    "hash": "08adfeb67734",
+    "en": "Weighted Deming: the iteration stops when both coefficients change by less than this (absolute). Default `1e-6`.",
+    "ja": "重みつき Deming: 両方の係数の変化がこの値 (絶対値) より小さくなったら反復を止めます。既定は `1e-6` です。"
+  },
+  "McregResult#summary": {
+    "hash": "ba3498e87364",
+    "en": "Result of {@link mcreg}.",
+    "ja": "{@link mcreg} の結果です。"
+  },
+  "McregResult.bootstrap#summary": {
+    "hash": "fcc091b87a49",
+    "en": "Bootstrap: the coefficients of the resamples kept, in the order drawn (mcr's `@B0`, `@B1`), their standard errors\n(`@sigmaB0`, `@sigmaB1`: the standard deviation of the nested estimates, the analytical standard error for Deming,\nthe analytical ones of equivariant Passing-Bablok and Theil-Sen, the jackknife one for weighted Deming with BCa,\nelse `NaN`), the global standard errors (`@glob.sigma`) and the number of resamples kept.",
+    "ja": "ブートストラップ: 残した再標本の係数を引かれた順に (mcr の `@B0`、`@B1`)、その標準誤差を\n(`@sigmaB0`、`@sigmaB1`: 入れ子の推定値の標準偏差。Deming では解析的な標準誤差、\n等変 Passing-Bablok と Theil-Sen では解析的な標準誤差、BCa を伴う重みつき Deming ではジャックナイフによる標準誤差、\nそれ以外は `NaN`)、全体の標準誤差 (`@glob.sigma`) と、残した再標本の数です。"
+  },
+  "McregResult.bootstrap.globalSigma#summary": {
+    "hash": "8ab45118739b",
+    "en": "The global standard errors of the intercept and the slope (mcr's `@glob.sigma`).",
+    "ja": "切片と傾きの全体の標準誤差です (mcr の `@glob.sigma`)。"
+  },
+  "McregResult.bootstrap.intercept#summary": {
+    "hash": "7fe7512faaf3",
+    "en": "The intercepts of the resamples kept, in the order drawn (mcr's `@B0`).",
+    "ja": "残した再標本の切片です。引いた順に並びます (mcr の `@B0`)。"
+  },
+  "McregResult.bootstrap.nsamples#summary": {
+    "hash": "2c076bb5297a",
+    "en": "The number of resamples kept.",
+    "ja": "残した再標本の数です。"
+  },
+  "McregResult.bootstrap.sigmaIntercept#summary": {
+    "hash": "77d9e1447707",
+    "en": "The standard errors of the intercepts (mcr's `@sigmaB0`).",
+    "ja": "切片の標準誤差です (mcr の `@sigmaB0`)。"
+  },
+  "McregResult.bootstrap.sigmaSlope#summary": {
+    "hash": "dbbb07abbbdb",
+    "en": "The standard errors of the slopes (mcr's `@sigmaB1`).",
+    "ja": "傾きの標準誤差です (mcr の `@sigmaB1`)。"
+  },
+  "McregResult.bootstrap.slope#summary": {
+    "hash": "5d050ab3fed5",
+    "en": "The slopes of the resamples kept (mcr's `@B1`).",
+    "ja": "残した再標本の傾きです (mcr の `@B1`)。"
+  },
+  "McregResult.confLevel#summary": {
+    "hash": "d51f25890da4",
+    "en": "The level of the intervals.",
+    "ja": "区間の水準です。"
+  },
+  "McregResult.cusum#summary": {
+    "hash": "abba1461978b",
+    "en": "Passing-Bablok: the linearity statistic (mcr's `calcCUSUM`): the numbers of points above and below the line and\nthe largest absolute cumulative sum of their scores ordered along the line.",
+    "ja": "Passing-Bablok: 線形性の統計量 (mcr の `calcCUSUM`) です。直線より上と下の点の数と、\n直線に沿って並べたスコアの累積和の絶対値の最大値です。"
+  },
+  "McregResult.cusum.maxCusum#summary": {
+    "hash": "c3ca14779d37",
+    "en": "The largest absolute cumulative sum of the scores ordered along the line.",
+    "ja": "直線に沿って並べた得点の累積和の絶対値の最大値です。"
+  },
+  "McregResult.cusum.nNeg#summary": {
+    "hash": "c55b897be9ab",
+    "en": "The number of points below the line.",
+    "ja": "直線より下の点の数です。"
+  },
+  "McregResult.cusum.nPos#summary": {
+    "hash": "3d1a97a443f3",
+    "en": "The number of points above the line.",
+    "ja": "直線より上の点の数です。"
+  },
+  "McregResult.errorRatio#summary": {
+    "hash": "5dae9d0bbe34",
+    "en": "The ratio of the error variances used (1 for Passing-Bablok).",
+    "ja": "推定に用いた誤差分散の比です (Passing-Bablok では 1)。"
+  },
+  "McregResult.intercept#summary": {
+    "hash": "3a92c705a859",
+    "en": "The intercept (mcr's row `Intercept` of `@para`).",
+    "ja": "切片です (mcr の `@para` の行 `Intercept`)。"
+  },
+  "McregResult.jackknife#summary": {
+    "hash": "d46632caac88",
+    "en": "Jackknife: the leave-one-out coefficients (mcr's `@B0jack`, `@B1jack`; also for the BCa interval).",
+    "ja": "ジャックナイフ: 1 つ抜きの係数です (mcr の `@B0jack`、`@B1jack`。BCa 区間にも用います)。"
+  },
+  "McregResult.jackknife.intercept#summary": {
+    "hash": "041e5fb7b14f",
+    "en": "The intercepts with each point left out (mcr's `@B0jack`).",
+    "ja": "各点を 1 つずつ除いたときの切片です (mcr の `@B0jack`)。"
+  },
+  "McregResult.jackknife.slope#summary": {
+    "hash": "f3c18e4bac5d",
+    "en": "The slopes with each point left out (mcr's `@B1jack`).",
+    "ja": "各点を 1 つずつ除いたときの傾きです (mcr の `@B1jack`)。"
+  },
+  "McregResult.methodBootstrapCi#summary": {
+    "hash": "1694e4e25412",
+    "en": "The bootstrap interval, in full (bootstrap methods only).",
+    "ja": "ブートストラップ区間の方法を、正式な名前で示したものです (ブートストラップの方法のみ)。"
+  },
+  "McregResult.methodCi#summary": {
+    "hash": "e217ee715a34",
+    "en": "The interval method, in full.",
+    "ja": "区間の方法を、正式な名前で示したものです。"
+  },
+  "McregResult.methodReg#summary": {
+    "hash": "cda672ee9947",
+    "en": "The regression method, in full.",
+    "ja": "回帰の方法を、正式な名前で示したものです。"
+  },
+  "McregResult.n#summary": {
+    "hash": "8c3d2110e648",
+    "en": "Number of pairs used.",
+    "ja": "用いた対の数です。"
+  },
+  "McregResult.slope#summary": {
+    "hash": "0fa896543d61",
+    "en": "The slope (mcr's row `Slope` of `@para`).",
+    "ja": "傾きです (mcr の `@para` の行 `Slope`)。"
+  },
+  "McregResult.warnings#summary": {
+    "hash": "1750d6302e3c",
+    "en": "Warnings (the weighted Deming iteration not converging, degenerate resamples, an undefined interval).",
+    "ja": "警告です (重みつき Deming の反復が収束しない場合、退化した再標本、定まらない区間)。"
+  },
+  "McregResult.weights#summary": {
+    "hash": "b5eeb853ba3b",
+    "en": "Weighted Deming: the weights of the last iteration (mcr's `@weight`); Infinity where beyond the double range.",
+    "ja": "重みつき Deming: 最後の反復の重みです (mcr の `@weight`)。倍精度の範囲を超える場合は Infinity です。"
+  },
+  "McregResult.xmean#summary": {
+    "hash": "d7bbc40b1720",
+    "en": "The mean of x (least squares, Deming), the weighted mean (weighted least squares; the last iteration's for weighted\nDeming), for equivariant Passing-Bablok and Theil-Sen the x where the analytical variance of the line is least\n(mcr's \"center of gravity\" x_w, whatever `methodCi`; `NaN` where not defined), `NaN` for Passing-Bablok.",
+    "ja": "x の平均です (最小二乗、Deming)。重みつき平均です (重みつき最小二乗。重みつき Deming では最後の反復のもの)。\n等変 Passing-Bablok と Theil-Sen では、直線の解析的な分散が最小になる x です\n(mcr の「重心」x_w。`methodCi` によらず返します。定義されない場合は `NaN`)。Passing-Bablok では `NaN` です。"
+  },
+  "OmegaOptions#summary": {
+    "hash": "b407628c914a",
+    "en": "Options of {@link omega}",
+    "ja": "{@link omega} のオプションです。"
+  },
+  "OmegaOptions.covmat#summary": {
+    "hash": "81c175af1755",
+    "en": "A correlation (or covariance) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+    "ja": "データ `x` の代わりに分析する相関行列 (または共分散行列) です (`x` として `null` を渡します)。"
+  },
+  "OmegaOptions.nfactors#summary": {
+    "hash": "593230cb7d74",
+    "en": "The number of first-order (group) factors. Default 3.",
+    "ja": "一次因子 (群因子) の数です。既定は 3。"
+  },
+  "OmegaResult#summary": {
+    "hash": "524e4ded5f47",
+    "en": "Result of {@link omega}",
+    "ja": "{@link omega} の結果です。"
+  },
+  "OmegaResult.ECV#summary": {
+    "hash": "37b4f9e3c29f",
+    "en": "Explained common variance of the general factor",
+    "ja": "一般因子の説明された共通分散です。"
+  },
+  "OmegaResult.G6#summary": {
+    "hash": "43bfe2b1f38a",
+    "en": "Guttman's lambda 6",
+    "ja": "Guttman の λ6 です。"
+  },
+  "OmegaResult.alpha#summary": {
+    "hash": "884afbed56f7",
+    "en": "Cronbach's alpha (standardised: of the correlations)",
+    "ja": "Cronbach の α です (標準化した場合: 相関に基づく)。"
+  },
+  "OmegaResult.gloading#summary": {
+    "hash": "de12924d4a99",
+    "en": "The loadings of the first-order factors on the general factor",
+    "ja": "一次因子の一般因子への負荷量です。"
+  },
+  "OmegaResult.key#summary": {
+    "hash": "f6a5843289ea",
+    "en": "The item signs (-1 for a flipped item)",
+    "ja": "項目の符号です (反転した項目は -1)。"
+  },
+  "OmegaResult.messages#summary": {
+    "hash": "4d537242c131",
+    "en": "The messages R would print (e.g. for two factors), each once.",
+    "ja": "R が表示するメッセージです (たとえば 2 因子の場合)。それぞれ 1 回ずつです。"
+  },
+  "OmegaResult.oblique#summary": {
+    "hash": "3f915868609b",
+    "en": "The oblimin pattern (the varimax loadings for one factor)",
+    "ja": "oblimin のパターン行列です (因子が 1 つのときは varimax の負荷量です)。"
+  },
+  "OmegaResult.omegaGroup#summary": {
+    "hash": "93c1c77b67b4",
+    "en": "Rows g, F1*, ...; columns total, general, group (NaN for a group with no items)",
+    "ja": "行は g、F1*、...、列は total、general、group です (項目のない群では NaN)。"
+  },
+  "OmegaResult.omegaH#summary": {
+    "hash": "637e3a19f7e3",
+    "en": "Omega hierarchical: the share of the total variance due to the general factor",
+    "ja": "階層的 ω です。全分散のうち、一般因子によるものの割合です。"
+  },
+  "OmegaResult.omegaLim#summary": {
+    "hash": "c8538be89fd3",
+    "en": "Omega asymptotic: the general factor's share of the common variance",
+    "ja": "漸近 ω です。共通分散のうち、一般因子の占める割合です。"
+  },
+  "OmegaResult.omegaTot#summary": {
+    "hash": "4f3daeefc287",
+    "en": "Omega total",
+    "ja": "全体の ω です。"
+  },
+  "OmegaResult.orthog#summary": {
+    "hash": "9b7231574752",
+    "en": "The varimax loadings of the first-order minres solution",
+    "ja": "一次因子の minres 解の varimax 負荷量です。"
+  },
+  "OmegaResult.phi#summary": {
+    "hash": "15f39c490b45",
+    "en": "The factor correlations (absent for one factor)",
+    "ja": "因子間相関です (因子が 1 つのときは含まれません)。"
+  },
+  "OmegaResult.sl#summary": {
+    "hash": "0a87d6315dba",
+    "en": "The Schmid-Leiman matrix, p rows; columns as `slNames`",
+    "ja": "Schmid-Leiman 行列です。p 行で、列は `slNames` のとおりです。"
+  },
+  "OmegaResult.slNames#summary": {
+    "hash": "028fd5fbddd8",
+    "en": "`[\"g\", \"F1*\", ..., \"h2\", \"u2\", \"p2\", \"com\"]`",
+    "ja": "`[\"g\", \"F1*\", ..., \"h2\", \"u2\", \"p2\", \"com\"]`"
+  },
+  "OmegaResult.warnings#summary": {
+    "hash": "3775ed67b26d",
+    "en": "The warnings R would give (e.g. an ultra-Heywood case, or one factor), each once.",
+    "ja": "R が出す警告です (たとえば ultra-Heywood の場合や、因子が 1 つの場合)。それぞれ 1 回ずつです。"
+  },
+  "PolychorStdErrResult#summary": {
+    "hash": "7429209ac061",
+    "en": "Result of {@link polychor} with `stdErr`.",
+    "ja": "`stdErr` を指定した {@link polychor} の結果です。"
+  },
+  "PolychorStdErrResult.chisq#summary": {
+    "hash": "3e403469d720",
+    "en": "Chi-square statistic of the test of bivariate normality.",
+    "ja": "2 変量正規性の検定のカイ二乗統計量です。"
+  },
+  "PolychorStdErrResult.colCuts#summary": {
+    "hash": "db4d391d11f2",
+    "en": "The column thresholds.",
+    "ja": "列の閾値です。"
+  },
+  "PolychorStdErrResult.df#summary": {
+    "hash": "7fdf3f96c4a2",
+    "en": "Its degrees of freedom, r c − r − c.",
+    "ja": "その自由度で、r c − r − c です。"
+  },
+  "PolychorStdErrResult.n#summary": {
+    "hash": "0e61a50bb725",
+    "en": "The number of observations (the total of the table).",
+    "ja": "観測数 (表の総和) です。"
+  },
+  "PolychorStdErrResult.rowCuts#summary": {
+    "hash": "a61a3ee71c6b",
+    "en": "The row thresholds (the estimates with `ML`, the two-step ones otherwise).",
+    "ja": "行の閾値です (`ML` の場合は推定値、それ以外は 2 段階の推定値です)。"
+  },
+  "PolychorStdErrResult.var#summary": {
+    "hash": "5b8f1c79f694",
+    "en": "Variances and covariances of the estimates (the inverse of the negative Hessian of the log-likelihood at the\nmaximum), in the order rho, the row thresholds, the column thresholds; 1 × 1 (rho alone) without `ML`.",
+    "ja": "推定値の分散と共分散です (最大値における対数尤度の負のヘッセ行列の逆行列)。順序は rho、行の閾値、列の閾値です。`ML` がない場合は 1 × 1 (rho だけ) です。"
+  },
+  "PolycorOptions#summary": {
+    "hash": "a57921699911",
+    "en": "Options of {@link polychor} and {@link polyserial}.",
+    "ja": "{@link polychor} と {@link polyserial} のオプションです。"
+  },
+  "PolycorOptions.ML#summary": {
+    "hash": "6787c3e28b0e",
+    "en": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+    "ja": "2 段階の推定の代わりに、相関と閾値を最尤法で同時に推定します (polycor の `ML = TRUE`)。既定は `false`。"
+  },
+  "PolycorOptions.stdErr#summary": {
+    "hash": "faf149ed7e69",
+    "en": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+    "ja": "推定値の分散、2 変量正規性のカイ二乗検定、閾値も返します (polycor の `std.err = TRUE`)。`ML` を指定しない場合、相関は 2 段階の閾値を与えたうえでの最尤推定値になります。既定は `false`。"
+  },
+  "PolycorResult#summary": {
+    "hash": "d9ed47fb10da",
+    "en": "Result of {@link polychor} and {@link polyserial}.",
+    "ja": "{@link polychor} と {@link polyserial} の結果です。"
+  },
+  "PolycorResult.rho#summary": {
+    "hash": "b60130f6bb7e",
+    "en": "The correlation (`NaN` where polycor returns NA).",
+    "ja": "相関です (polycor が NA を返す場合は `NaN`)。"
+  },
+  "PolycorResult.warnings#summary": {
+    "hash": "0b7567bc4a6f",
+    "en": "polycor's warnings, in order.",
+    "ja": "polycor の警告です。出た順に並びます。"
+  },
+  "PolyserialStdErrResult#summary": {
+    "hash": "b8a427e431ab",
+    "en": "Result of {@link polyserial} with `stdErr`.",
+    "ja": "`stdErr` を指定した {@link polyserial} の結果です。"
+  },
+  "PolyserialStdErrResult.chisq#summary": {
+    "hash": "b5c7cf07f89e",
+    "en": "Chi-square statistic of the test of bivariate normality (polycor's, on a binned table).",
+    "ja": "2 変量正規性の検定のカイ二乗統計量です (polycor のもので、区間に分けた表に基づきます)。"
+  },
+  "PolyserialStdErrResult.cuts#summary": {
+    "hash": "8c8376c71b22",
+    "en": "The thresholds of the ordinal variable (the estimates with `ML`, the two-step ones otherwise).",
+    "ja": "順序変数の閾値です (`ML` の場合は推定値、それ以外は 2 段階の推定値です)。"
+  },
+  "PolyserialStdErrResult.df#summary": {
+    "hash": "e941cb9fc5e7",
+    "en": "Its degrees of freedom, 3 s − 1 for s categories.",
+    "ja": "その自由度で、s 個のカテゴリの場合は 3 s − 1 です。"
+  },
+  "PolyserialStdErrResult.n#summary": {
+    "hash": "d084140ce9b3",
+    "en": "The number of observations used.",
+    "ja": "使われた観測数です。"
+  },
+  "PolyserialStdErrResult.var#summary": {
+    "hash": "6496a0cd12a5",
+    "en": "Variances and covariances of the estimates, in the order rho, the thresholds; 1 × 1 (rho alone) without `ML`.",
+    "ja": "推定値の分散と共分散です。順序は rho、閾値です。`ML` がない場合は 1 × 1 (rho だけ) です。"
+  },
+  "blandAltman#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltman#@param options": {
+    "hash": "20b15ff62c52",
+    "en": "See {@link BlandAltmanOptions}.",
+    "ja": "{@link BlandAltmanOptions} を参照してください。"
+  },
+  "blandAltman#@param x": {
+    "hash": "687ed0faaf4b",
+    "en": "Measurements by the first method.",
+    "ja": "1 番目の方法による測定値です。"
+  },
+  "blandAltman#@param y": {
+    "hash": "b779c0b08b91",
+    "en": "Measurements by the second method, paired with `x`.",
+    "ja": "2 番目の方法による測定値で、`x` と対になっています。"
+  },
+  "blandAltman#@returns": {
+    "hash": "42d59be0a539",
+    "en": "See {@link BlandAltmanResult}.",
+    "ja": "{@link BlandAltmanResult} を参照してください。"
+  },
+  "blandAltman#@throws": {
+    "hash": "d690412c7b1a",
+    "en": "TypeError if `x` and `y` differ in length; RangeError for fewer than 2 complete pairs, infinite values, a\n  `two` that is not positive and finite, a `mode` other than 1 or 2, a level outside [0, 1] or an unknown\n  `ciMethod`.",
+    "ja": "`x` と `y` の長さが異なる場合は TypeError です。完全な対が 2 未満、\n  無限大の値、正で有限でない `two`、1 または 2 以外の `mode`、\n  [0, 1] の範囲外の水準、不明な `ciMethod` の場合は RangeError です。"
+  },
+  "blandAltman#summary": {
+    "hash": "ee00bd96c402",
+    "en": "Bland-Altman analysis of two methods of measurement: the mean difference, the limits of agreement and their\nconfidence intervals. Equivalent to `BlandAltmanLeh::bland.altman.stats()` in R.\n\nWith d the differences of the complete pairs (pairs with `NaN` in either sample are dropped), d̄ their mean and s\ntheir standard deviation, the limits of agreement are `d̄ ± two s`. The mean difference has the t interval `d̄ ± t\ns/sqrt(n)` with t quantiles on n - 1 degrees of freedom. The interval of each limit is, by default, BlandAltmanLeh's\n`limit ± t sqrt(3 s²/n)` (Bland and Altman 1986); `ciMethod: \"exact\"` gives the exact interval (Carkeet 2015):\n`d̄ + s q/sqrt(n)` for the upper limit with q the quantiles (1 ∓ confLevel)/2 of the noncentral t distribution with\nn - 1 degrees of freedom and noncentrality `two sqrt(n)`, and its mirror image for the lower limit.\n\nUnlike R, fewer than 2 complete pairs, infinite values and a level outside [0, 1] are errors (R gives NA or NaN\nlimits); `confLevel` 0 gives intervals of width 0 and 1 infinite ones, as R. Identical methods (s = 0) give every\nlimit and interval equal to d̄.",
+    "ja": "2 つの測定法の Bland-Altman 分析です: 差の平均、一致の限界、およびそれらの\n信頼区間。R の `BlandAltmanLeh::bland.altman.stats()` と同等です。\n\nd を完全な対 (どちらかの標本が `NaN` の対は除かれます) の差、d̄ をその平均、s をその標準偏差とすると、\n一致の限界は `d̄ ± two s` です。差の平均は、`d̄ ± t\ns/sqrt(n)` の t 区間を持ち、t 分位点は自由度 n - 1 です。各限界の区間は、既定では BlandAltmanLeh の\n`limit ± t sqrt(3 s²/n)` (Bland と Altman (1986)) です。`ciMethod: \"exact\"` では厳密な区間 (Carkeet (2015)) になります:\n上限は `d̄ + s q/sqrt(n)` で、q は自由度 n - 1、非心度 `two sqrt(n)` の非心 t 分布の (1 ∓ confLevel)/2 分位点です。\n下限はその鏡像です。\n\nR と異なり、完全な対が 2 未満、無限大の値、[0, 1] の範囲外の水準はエラーです\n(R では NA または NaN の限界になります)。`confLevel` が 0 のときは幅 0 の区間、1 のときは無限大の区間になります (R と同じ)。\n同一の方法 (s = 0) では、すべての限界と区間が d̄ に等しくなります。"
+  },
+  "blandAltmanRegression#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltmanRegression#@param options": {
+    "hash": "e8ff130858c8",
+    "en": "See {@link BlandAltmanRegressionOptions}.",
+    "ja": "{@link BlandAltmanRegressionOptions} を参照してください。"
+  },
+  "blandAltmanRegression#@param x": {
+    "hash": "687ed0faaf4b",
+    "en": "Measurements by the first method.",
+    "ja": "1 つ目の方法による測定値です。"
+  },
+  "blandAltmanRegression#@param y": {
+    "hash": "b779c0b08b91",
+    "en": "Measurements by the second method, paired with `x`.",
+    "ja": "2 つ目の方法による測定値で、`x` と対になります。"
+  },
+  "blandAltmanRegression#@returns": {
+    "hash": "0dbb4a20417e",
+    "en": "See {@link BlandAltmanRegressionResult}.",
+    "ja": "{@link BlandAltmanRegressionResult} を参照してください。"
+  },
+  "blandAltmanRegression#@throws": {
+    "hash": "e0a83ba9974f",
+    "en": "TypeError if `x` and `y` differ in length or are not numeric; RangeError for infinite values, fewer than 3\n  complete pairs, means that are all equal, or an invalid option.",
+    "ja": "`x` と `y` の長さが異なる場合または数値でない場合は TypeError です。無限大の値、完全な対が 3 未満、\n  平均がすべて等しい場合、または無効なオプションの場合は RangeError です。"
+  },
+  "blandAltmanRegression#summary": {
+    "hash": "148db6a0f7a7",
+    "en": "Regression-based limits of agreement (Bland and Altman 1999, section 3.2): the bias and the standard deviation of\nthe differences as linear functions of the magnitude (the mean of the pair). Not an R function. The packages\nrStats.js follows have none; the values are those of R's lm used as the paper describes.\n\nThe differences D are regressed on the means A by least squares, D = b0 + b1 A (the bias), and the absolute\nresiduals of that fit on A, |R| = c0 + c1 A. Since the mean absolute deviation of a normal variable is σ sqrt(2/π),\nthe standard deviation of the differences at A is sqrt(π/2)(c0 + c1 A), and the limits of agreement are b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A). Pairs with a missing value are dropped. The paper gives no confidence interval of these\nlimits. Where the standard deviation line is not positive at some of the observed means (the limits cross there),\na warning is given.",
+    "ja": "回帰に基づく一致の限界です (Bland と Altman 1999、3.2 節): 偏りと差の標準偏差を、\n大きさ (対の平均) の一次関数とします。R の関数ではありません。rStats.js が対応する\nパッケージにはありません。値は、論文のとおりに使った R の lm のものです。\n\n差 D を平均 A に最小二乗で回帰し、D = b0 + b1 A (偏り) とします。そのあてはめの残差の絶対値を A に回帰し、\n|R| = c0 + c1 A とします。正規変数の平均絶対偏差は σ sqrt(2/π) なので、\nA での差の標準偏差は sqrt(π/2)(c0 + c1 A) で、一致の限界は b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A) です。欠測値のある対は除きます。論文はこれらの\n限界の信頼区間を与えていません。観測された平均のどこかで標準偏差の直線が正でない場合 (そこで限界が交差します)、\n警告を出します。"
+  },
+  "blandAltmanRepeated#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltmanRepeated#@param options": {
+    "hash": "f68e74d807ea",
+    "en": "See {@link BlandAltmanRepeatedOptions}.",
+    "ja": "{@link BlandAltmanRepeatedOptions} を参照してください。"
+  },
+  "blandAltmanRepeated#@param subject": {
+    "hash": "7e8a00c14949",
+    "en": "The subject of each value of `x` (and of `y` unless `ySubject` is given).",
+    "ja": "`x` の各値の被験者です (`ySubject` を指定しないときは `y` のものも)。"
+  },
+  "blandAltmanRepeated#@param x": {
+    "hash": "687ed0faaf4b",
+    "en": "Measurements by the first method.",
+    "ja": "1 つ目の方法による測定値です。"
+  },
+  "blandAltmanRepeated#@param y": {
+    "hash": "331a44873ab6",
+    "en": "Measurements by the second method (`\"varying\"`: paired with `x`).",
+    "ja": "2 つ目の方法による測定値です (`\"varying\"`: `x` と対になります)。"
+  },
+  "blandAltmanRepeated#@returns": {
+    "hash": "6817a9bdb20b",
+    "en": "See {@link BlandAltmanRepeatedResult}.",
+    "ja": "{@link BlandAltmanRepeatedResult} を参照してください。"
+  },
+  "blandAltmanRepeated#@throws": {
+    "hash": "97806c72b7ed",
+    "en": "TypeError for arrays of different lengths or values that are not numbers; RangeError for infinite values,\n  fewer than 2 subjects, no subject with replicates (`\"varying\"`: no within-subject variance), or an invalid option.",
+    "ja": "配列の長さが異なる場合や値が数値でない場合は TypeError です。無限大の値、\n  被験者が 2 未満、反復のある被験者がいない場合 (`\"varying\"`: 被験者内分散がない)、または無効なオプションの場合は RangeError です。"
+  },
+  "blandAltmanRepeated#summary": {
+    "hash": "8d4120cbc62f",
+    "en": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R\nfunction. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). With `method` `\"zou\"` (`\"varying\"`) the estimates are Zou's (2013): the mean of the\nsubjects' mean differences d̄_i and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w the within-subject mean\nsquare of the differences), equal to the above when every subject has the same number of pairs.\n\nIntervals of the limits (`\"constant\"`, and `\"varying\"` with `\"zou\"`) are Zou's (2013) MOVER: the variance components\nget the chi-squared intervals of their degrees of freedom (n − 1 for var(d̄_i), N − n for a within-subject mean\nsquare of N values), combined into an interval [L, U] of their sum T; with z the normal quantile of `confLevel`,\nthe lower limit's interval is [lower − E₁, lower + E₂] and the upper's [upper − E₂, upper + E₁], E₁ =\nsqrt(z² var(d̄_i)/n + two² (√U − √T)²), E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²). They reproduce the paper's\nexamples (Tables 1 and 2) to its two decimals.",
+    "ja": "被験者ごとの反復測定からの一致の限界です (Bland と Altman 1999、5 節、および 2007)。R の\n関数ではありません。rStats.js が対応するパッケージにはありません。値は、論文のとおりに使った R の aov の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。`method` が `\"zou\"` のとき (`\"varying\"`) の推定は Zou (2013) のもので、被験者の平均の差 d̄_i の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w は差の被験者内平均平方) です。すべての被験者の対の数が同じなら上と一致します。\n\n限界の区間 (`\"constant\"` と、`\"zou\"` の `\"varying\"`) は Zou (2013) の MOVER です: 分散成分ごとに自由度 (var(d̄_i) は n − 1、N 個の値の被験者内平均平方は N − n) のカイ二乗の区間を作り、それらの和 T の区間 [L, U] にまとめます。z を `confLevel` の正規分位点として、下の限界の区間は [lower − E₁, lower + E₂]、上の限界の区間は [upper − E₂, upper + E₁] で、E₁ = sqrt(z² var(d̄_i)/n + two² (√U − √T)²)、E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²) です。論文の例 (表 1・2) を小数 2 桁で再現します。"
+  },
+  "cronbachAlpha#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cronbachAlpha#@param x": {
+    "hash": "53b8c89129c8",
+    "en": "An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects.",
+    "ja": "n × k の行列 (行の配列) です。n 人 (n ≥ 2) の被験者について観測した、k 個 (k ≥ 2) の項目です。"
+  },
+  "cronbachAlpha#summary": {
+    "hash": "a9862c8cca17",
+    "en": "Cronbach's alpha of a set of items, standardized alpha, Guttman's lambda 6 and the mean inter-item correlation,\nand alpha with each item dropped. Equivalent to `psych::alpha()` in R. It gives the `total` row and\n`alpha.drop$raw_alpha` of `alpha(x)` with its defaults (no missing values, no reversed items).\n\nAs psych, a constant item is deleted before all the quantities are computed, and `warnings` has \"Item =  had no\nvariance and was deleted but still is counted in the score\" (an unnamed matrix's column has no name); fewer than two\nitems that are not constant are an error. `warnings` also has \"Some items were negatively correlated with the first\nprincipal component and probably should be reversed. ...\" (with psych's line breaks) where a loading of the first\nprincipal component of the correlations is negative. The warnings of the functions psych calls are not included.",
+    "ja": "項目群の Cronbach の α、標準化 α、Guttman の λ6、項目間相関の平均、および各項目を除いたときの α です。R の `psych::alpha()` と同等です。既定の設定 (欠測値なし、反転項目なし) の `alpha(x)` の `total` の行と `alpha.drop$raw_alpha` を返します。\n\npsych と同じく、定数の項目はすべての量を計算する前に除き、`warnings` に \"Item =  had no variance and was deleted but still is counted in the score\" が入ります (名前のない行列の列には名前がありません)。定数でない項目が 2 つ未満の場合はエラーです。また、相関行列の第 1 主成分に対する負荷量が負の場合には、`warnings` に psych の改行つきで \"Some items were negatively correlated with the first\nprincipal component and probably should be reversed. ...\" が入ります。psych が呼ぶ関数の警告は含みません。"
+  },
+  "factanal#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "factanal#@param factors": {
+    "hash": "dc284224174c",
+    "en": "The number of factors.",
+    "ja": "因子の数です。"
+  },
+  "factanal#@param x": {
+    "hash": "b79a8c1ee488",
+    "en": "The data matrix (array of rows), or `null` with `options.covmat`.",
+    "ja": "データ行列 (行の配列) です。`options.covmat` を指定する場合は `null` です。"
+  },
+  "factanal#summary": {
+    "hash": "af12bbe74940",
+    "en": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.",
+    "ja": "データ行列 (行が観測値) に対する、または `options.covmat` を指定した場合は共分散行列に対する、最尤法による因子分析です。R の `factanal()` と同等です。`rotation` には `\"varimax\"`、`\"promax\"`、`\"none\"` を指定できます。"
+  },
+  "icc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "icc#@param options": {
+    "hash": "53b3e2f50f29",
+    "en": "See {@link IccOptions}.",
+    "ja": "{@link IccOptions} を参照してください。"
+  },
+  "icc#@param ratings": {
+    "hash": "d3de6c37844e",
+    "en": "An n × k matrix (array of rows): the ratings of the k raters for each of the n subjects.",
+    "ja": "n × k の行列 (行の配列) です。n 人の被験者それぞれについての、k 人の評定者の評定です。"
+  },
+  "icc#summary": {
+    "hash": "381d2fe4d701",
+    "en": "Intraclass correlation coefficient with its F test and confidence interval (McGraw and Wong's forms).\nEquivalent to `irr::icc(ratings, model, type, unit, r0, conf.level)` in R. No missing values are allowed.",
+    "ja": "F 検定と信頼区間を含む級内相関係数です (McGraw and Wong の形式)。R の `irr::icc(ratings, model, type, unit, r0, conf.level)` と同等です。欠測値は使えません。"
+  },
+  "kappa2#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kappa2#@param options": {
+    "hash": "7054ec2ef873",
+    "en": "See {@link Kappa2Options}.",
+    "ja": "{@link Kappa2Options} を参照してください。"
+  },
+  "kappa2#@param ratings": {
+    "hash": "de8bbc2a94d7",
+    "en": "An n × 2 matrix (array of rows): the ratings of the two raters for each subject, with at least 2\n  complete rows.",
+    "ja": "n × 2 の行列 (行の配列) です。各被験者についての 2 人の評定者の評定で、少なくとも 2 つの完全な行 (欠測値を含まない行) が必要です。"
+  },
+  "kappa2#summary": {
+    "hash": "dc2b827a4fa9",
+    "en": "Cohen's kappa for two raters, unweighted or weighted, with the z test of kappa = 0. Equivalent to\n`irr::kappa2(ratings, weight)` in R. The ratings are numeric.\n\nThe levels are the distinct ratings of both raters sorted as R sorts their character forms (so 10 sorts before 2,\nwhich matters for the weighted kappas). Rows with a missing value (`NaN`) are dropped. The variance of the test is\nthe one under the null hypothesis; the p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than\nirr's.",
+    "ja": "2 人の評定者に対する Cohen の κ (重みなしまたは重み付き) と、κ = 0 の z 検定です。R の `irr::kappa2(ratings, weight)` と同等です。評定は数値です。\n\n水準は、両方の評定者の相異なる評定を、R が文字列の形で並べるのと同じ順に並べたものです (そのため 10 は 2 より前に並び、この順序は重み付き κ で重要です)。欠測値 (`NaN`) を含む行は除外されます。検定の分散は、帰無仮説のもとでの分散です。p 値は 2 Φ(−|z|) で計算するため、小さい p 値は irr の値より正確です。"
+  },
+  "kappamFleiss#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kappamFleiss#@param options": {
+    "hash": "4468638472fa",
+    "en": "See {@link KappamFleissOptions}.",
+    "ja": "{@link KappamFleissOptions} を参照してください。"
+  },
+  "kappamFleiss#@param ratings": {
+    "hash": "8ba4fa3638ac",
+    "en": "An n × m matrix (array of rows): the ratings of the m raters for each of the n subjects.",
+    "ja": "n × m の行列 (行の配列) です。n 人の被験者それぞれについての、m 人の評定者の評定です。"
+  },
+  "kappamFleiss#summary": {
+    "hash": "b2065862f357",
+    "en": "Fleiss' kappa for several raters (or Conger's exact kappa), with the z test of kappa = 0 for Fleiss' kappa.\nEquivalent to `irr::kappam.fleiss(ratings, exact)` in R. The ratings are numeric, without missing values.\n\nThe p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than irr's.",
+    "ja": "複数の評定者に対する Fleiss の κ (または Conger の正確な κ) と、Fleiss の κ についての κ = 0 の z 検定です。R の `irr::kappam.fleiss(ratings, exact)` と同等です。評定は数値で、欠測値を含みません。\n\np 値は 2 Φ(−|z|) で計算するため、小さい p 値は irr の値より正確です。"
+  },
+  "kendallW#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kendallW#@param options": {
+    "hash": "c6ef92578e3e",
+    "en": "See {@link KendallWOptions}.",
+    "ja": "{@link KendallWOptions} を参照してください。"
+  },
+  "kendallW#@param ratings": {
+    "hash": "e0d456c76dca",
+    "en": "An n × m matrix: one row per subject, one column per rater.",
+    "ja": "n × m の行列です。1 行が 1 人の被験者、1 列が 1 人の評定者です。"
+  },
+  "kendallW#summary": {
+    "hash": "ae0cd4f9803e",
+    "en": "Kendall's coefficient of concordance W of the rankings of n subjects by m raters, with its chi-squared test.\nEquivalent to `irr::kendall()` in R. Each rater's ratings are ranked (average ranks for ties); with `correct`, W is\ncorrected for those ties. Subjects with a missing rating are dropped (listwise).",
+    "ja": "n 人の被験者の、m 人の評定者による順位付けについての Kendall の一致係数 W と、そのカイ二乗検定です。R の `irr::kendall()` と同等です。各評定者の評定を順位にします (同順位は平均順位)。`correct` の場合は、それらの同順位について W を補正します。欠測評定のある被験者は除かれます (行単位)。"
+  },
+  "mcreg#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mcreg#@param options": {
+    "hash": "7820a8c5128d",
+    "en": "See {@link McregOptions}.",
+    "ja": "{@link McregOptions} を参照してください。"
+  },
+  "mcreg#@param x": {
+    "hash": "70b5ecd09487",
+    "en": "Measurements by the reference method.",
+    "ja": "基準法による測定値です。"
+  },
+  "mcreg#@param y": {
+    "hash": "5f50d9aa1701",
+    "en": "Measurements by the test method, paired with `x`.",
+    "ja": "検査法による測定値で、`x` と対になっています。"
+  },
+  "mcreg#@returns": {
+    "hash": "4e6cd902f2a0",
+    "en": "See {@link McregResult}.",
+    "ja": "{@link McregResult} を参照してください。"
+  },
+  "mcreg#@throws": {
+    "hash": "816bf0166ceb",
+    "en": "TypeError if `x` and `y` differ in length; RangeError for missing values without `naRm`, infinite values,\n  fewer than 3 pairs, constant x or y, negative values (Passing-Bablok, binned or not), values that are not positive\n  (weighted Deming) or 0 (weighted least squares), more than 5793 points (Passing-Bablok, equivariant Passing-Bablok,\n  Theil-Sen), an analytical interval for weighted Deming, a bootstrap-t interval without nested resamples for the\n  methods without an analytical standard error and for equivariant Passing-Bablok and Theil-Sen, too many\n  degenerate resamples, a zero covariance (Deming) or sum of squares of x (least squares), or an invalid option.",
+    "ja": "`x` と `y` の長さが異なる場合は TypeError です。`naRm` を指定しない欠測値、無限大の値、\n  3 対未満、x または y が定数、負の値 (Passing-Bablok。階級に分けるものも)、正でない値\n  (重みつき Deming) または 0 (重みつき最小二乗)、5793 点を超える場合 (Passing-Bablok、等変 Passing-Bablok、\n  Theil-Sen)、重みつき Deming の解析的な区間、解析的な標準誤差のない方法と等変 Passing-Bablok、Theil-Sen で\n  入れ子の再標本のないブートストラップ t 区間、退化した再標本が多すぎる場合、\n  共分散が 0 の場合 (Deming) または x の平方和が 0 の場合 (最小二乗)、または無効なオプションの場合は RangeError です。"
+  },
+  "mcreg#summary": {
+    "hash": "abe5a91aeafd",
+    "en": "Method comparison regression of y (test method) on x (reference method): least squares, Deming, weighted Deming,\nPassing-Bablok (exact or binned), equivariant Passing-Bablok or Theil-Sen regression with analytical, jackknife or\nbootstrap intervals. Equivalent to `mcr::mcreg()` in R.\n\n- **Deming** (`\"Deming\"`): the slope minimises the squared distances in the metric of the error variances, λ =\n  `errorRatio` = σ²(x)/σ²(y) (mcr's convention; λ → 0 gives the least-squares slope of y on x). The analytical\n  standard errors are Strike's (1991), with t intervals on n - 2 degrees of freedom.\n- **Weighted Deming** (`\"WDeming\"`): Linnet's (1990) iteration for errors proportional to the level (constant\n  coefficient of variation), stopped as mcr when both coefficients change by less than `threshold` (absolute), with\n  a warning when `iterMax` iterations are reached. No analytical interval (jackknife by default). Values must be\n  positive. Since the threshold is absolute, data of very large magnitude (around 1e150) may not converge and\n  data of very small magnitude (around 1e-150) stop after the first iteration; choose `threshold` in the units of\n  the data.\n- **Passing-Bablok** (`\"PaBa\"`): the shifted median of the n(n - 1)/2 pairwise slopes and the rank interval of\n  Passing and Bablok (1983); the intercept is the median of y - b x and its limits those of the slope's limits.\n  Differences below a relative 1e-12 count as ties (mcr's rule; a pair tied in x only is vertical), so data with a\n  large offset (1e12 + O(1)) have most differences set to 0; the mean of two middle slopes is tan of the mean angle\n  (`slopeMeasure: \"radian\"`, mcr's default; it changes when y is rescaled, as angles do not scale) or the mean slope\n  (`\"tangent\"`). Where the interval is not defined (too few points, always for n <= 4) its limits and the\n  intercept's are -Infinity and Infinity, with a warning. Values must not be negative. The result has the CUSUM\n  statistic of linearity (`cusum`; no test decision).\n- **Least squares** (`\"LinReg\"`, `\"WLinReg\"`): y on x, unweighted or with the weights 1/x² (mcr's weighting for\n  errors proportional to the level; x and y must not be 0), with the standard errors of Neter, Wasserman and\n  Kutner (1985) and t intervals on n - 2 degrees of freedom; `xmean` is the (weighted) mean of x.\n- **Binned Passing-Bablok** (`\"PaBaLarge\"`): Passing-Bablok with each pairwise angle counted in one of `nBins` + 1\n  classes of width π/`nBins` (mcr's approximation for large data: the slopes are not stored, so it is not limited\n  to 5793 points; the slope is within half a class in angle of the exact one). The interval's positions and its\n  rule are those of Passing-Bablok; where they are not defined (too few points) the limits are -Infinity and\n  Infinity with a warning (mcr returns arbitrary limits there).\n- **Equivariant Passing-Bablok** (`\"PBequi\"`; Bablok et al. 1988, Dufey 2020): the median of the absolute pairwise\n  slopes |dy/dx| with the sign of Kendall's correlation, equivariant under rescaling y and under exchanging x and y;\n  **Theil-Sen** (`\"TS\"`): the median of the pairwise slopes, pairs tied in x left out. The intercept is the median of\n  y - b x; an even number of slopes takes the mean angle or slope as `slopeMeasure` says. Negative values are\n  allowed. The analytical interval (Dufey 2020, as mcr computes it) is estimate ± qt(1 - α/2, n - 2) SE: the slope's\n  SE is the difference of two order statistics of the slopes, the inverse of Kendall's τ at ∓q σ_τ (q = qt(0.975,\n  n - 2), σ_τ² Cliff and Charlin's estimate, at least 1e-5) over 2q; the intercept's is sqrt(σ_b² (1 - ρ²) + σ_m²\n  x_w²) with σ_b the median's SE (two order statistics of the residuals over 2 × 1.4), ρ the correlation of the\n  residuals' signs with τ (Kendall's τ_b among the positive and among the negative residuals) and x_w (`xmean`) the\n  point of least variance. As in mcr, the SEs do not depend on `confLevel` (a fixed 0.05 inside). Where the two ends\n  of the slope's interval coincide or one is vertical (few points, as n = 4 or 5 often; mcr: SE 0) or Kendall's τ_b\n  of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning.\n  Ties are exact (slopes equal to 1e-12 where the estimate is a slope); a pair tied in x counts as concordant for\n  Theil-Sen. mcr's values differ for Theil-Sen with ties in x and for data with many tied slopes in decimals (its\n  rounding sees ties in part), and its quasilinear Theil-Sen can miss the median for slopes in the thousands\n  (rStats.js has the median, as mcr's `methodlarge = FALSE`). The bootstrap-t interval needs nested resamples.\n- **jackknife**: the leave-one-out estimates, the standard error sd(pseudo-values)/sqrt(n) and the interval estimate\n  ± t se on n - 2 degrees of freedom (Linnet 1993); the estimates are those of all the data.\n- **bootstrap**: `nsamples` resamples of the pairs with replacement; `\"quantile\"` the percentile interval,\n  `\"Student\"` estimate ± t sd(B), `\"BCa\"` the bias-corrected and accelerated interval (jackknife acceleration),\n  `\"tBoot\"` the bootstrap-t interval with the analytical standard errors (Deming) or, with `\"nestedbootstrap\"`, the\n  standard deviation of `nnested` inner resamples of each resample. Resamples with constant x or y are dropped\n  with mcr's warning (an error when more than 5% are). The resamples are drawn as R's `sample(1:n, n, replace =\n  TRUE)` from the current random stream, or from `set.seed(rngSeed)` as mcr's `rng.seed` (the generator's state is\n  then restored if it had one), so the values are mcr's for the same seed. With very few points (n = 5) the\n  bootstrap-t limits can be infinite or huge, because resamples of 2 or 3 distinct points have standard errors 0.\n\nUnlike mcr, the default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming) rather than a random\nbootstrap; `confLevel` replaces mcr's `alpha` (= 1 - confLevel); 2 or fewer points, constant x or y, infinite\nvalues and data whose Deming covariance is 0 are errors. Passing-Bablok's odd-position slopes are dy/dx (mcr: tan of\nits angle, a few ulps off).",
+    "ja": "y (検査法) の x (基準法) への測定法比較の回帰です: 最小二乗、Deming、重みつき Deming、\nPassing-Bablok (正確なもの、または階級に分けるもの)、等変 Passing-Bablok、または Theil-Sen の回帰で、解析的、ジャックナイフ、または\nブートストラップの区間を伴います。R の `mcr::mcreg()` と同等です。\n\n- **Deming** (`\"Deming\"`): 傾きは、誤差分散による尺度での二乗距離を最小にするものです。λ =\n  `errorRatio` = σ²(x)/σ²(y) です (mcr の規約。λ → 0 のとき、y の x への最小二乗の傾きになります)。解析的な\n  標準誤差は Strike (1991) によるもので、t 区間は自由度 n - 2 を用います。\n- **重みつき Deming** (`\"WDeming\"`): 誤差が水準に比例する場合 (変動係数が一定) の Linnet (1990) の反復です。\n  mcr と同じく、両方の係数の変化が `threshold` (絶対値) より小さくなると止めます。`iterMax` 回の反復に達すると警告を出します。\n  解析的な区間はありません (既定はジャックナイフ)。値は正でなければなりません。\n  threshold は絶対値のため、非常に大きな大きさのデータ (約 1e150 程度) では収束しないことがあり、非常に小さな大きさのデータ (約 1e-150 程度) では\n  最初の反復の後で止まります。\n  `threshold` はデータの単位で選んでください。\n- **Passing-Bablok** (`\"PaBa\"`): n(n - 1)/2 個の対ごとの傾きのシフトされた中央値と、\n  Passing と Bablok (1983) の順位区間です。切片は y - b x の中央値で、その限界は傾きの限界と同じです。\n  相対で 1e-12 より小さい差は同順位として扱われます (mcr の規則。x だけが同順位の対は垂直です)。\n  そのため、大きなオフセット (1e12 + O(1)) を持つデータでは、差の大部分が 0 になります。\n  中央の 2 つの傾きの平均は、平均の角度の tan (`slopeMeasure: \"radian\"`、mcr の既定。y を再スケールすると変わります。角度は尺度変換されないためです)\n  か、平均の傾き (`\"tangent\"`) です。区間が定義されない場合 (点が少なすぎる場合、n <= 4 では常に)、傾きと切片の限界は\n  -Infinity と Infinity になり、警告を出します。値は負であってはいけません。\n  結果には線形性の CUSUM 統計量 (`cusum`。検定の判定は行いません) が含まれます。\n- **最小二乗** (`\"LinReg\"`、`\"WLinReg\"`): y の x への回帰で、重みなし、または重み 1/x² (水準に比例する誤差のための\n  mcr の重み。x と y は 0 であってはいけません) を用います。標準誤差は Neter、Wasserman、\n  Kutner (1985) によるもので、t 区間は自由度 n - 2 を用います。`xmean` は x の (重みつき) 平均です。\n- **階級に分ける Passing-Bablok** (`\"PaBaLarge\"`): 対ごとの各角度を、幅 π/`nBins` の `nBins` + 1 個の階級の 1 つに\n  数える Passing-Bablok です (mcr の大きなデータ向けの近似。傾きを保存しないため、\n  5793 点の制限がありません。傾きは正確なものから角度で階級の半分以内です)。区間の位置と規則は\n  Passing-Bablok と同じです。それらが定義されない場合 (点が少なすぎる場合)、限界は -Infinity と\n  Infinity になり、警告を出します (mcr はそこで意味のない限界を返します)。\n- **等変 Passing-Bablok** (`\"PBequi\"`。Bablok et al. 1988、Dufey 2020): 対ごとの傾きの絶対値\n  |dy/dx| の中央値に Kendall の相関の符号を付けたもので、y の尺度の変更と x と y の入れ替えに対して等変です。\n  **Theil-Sen** (`\"TS\"`): 対ごとの傾きの中央値で、x が同順位の対は除きます。切片は\n  y - b x の中央値です。傾きの数が偶数のときは、`slopeMeasure` に従って平均の角度か平均の傾きを使います。負の値も\n  受け付けます。解析的な区間 (Dufey 2020 を mcr が計算するとおりに) は推定値 ± qt(1 - α/2, n - 2) SE です: 傾きの\n  SE は傾きの 2 つの順序統計量の差、すなわち ∓q σ_τ における Kendall の τ の逆 (q = qt(0.975,\n  n - 2)、σ_τ² は Cliff と Charlin の推定で、少なくとも 1e-5) を 2q で割ったものです。切片の SE は sqrt(σ_b² (1 - ρ²) + σ_m²\n  x_w²) で、σ_b は中央値の SE (残差の 2 つの順序統計量の差を 2 × 1.4 で割ったもの)、ρ は残差の符号と τ の相関\n  (正の残差どうし、負の残差どうしの Kendall の τ_b から)、x_w (`xmean`) は分散が最小になる点です。mcr と同じく、\n  SE は `confLevel` によりません (内部では 0.05 に固定)。傾きの区間の両端が一致するか一方が垂直の場合 (点が少ない場合、\n  n = 4 や 5 でしばしば。mcr では SE 0)、または同順位の残差の群の Kendall の τ_b が定義されない場合 (mcr では NaN)、\n  区間は -Infinity から Infinity になり、警告を出します。\n  同順位は正確に扱います (推定値が傾きの 1 つのときは、相対で 1e-12 まで等しい傾き)。Theil-Sen では x が同順位の対を\n  一致対として数えます。mcr の値は、x に同順位のある Theil-Sen と、小数で同じ傾きが多いデータで異なります (mcr の丸めが\n  同順位の一部しか見ないため)。また mcr の準線形の Theil-Sen は、傾きが数千の大きさのとき中央値を外すことがあります\n  (rStats.js は中央値で、mcr の `methodlarge = FALSE` と同じです)。ブートストラップ t 区間には入れ子の再標本が必要です。\n- **ジャックナイフ**: 1 つ抜きの推定値、標準誤差 sd(擬似値)/sqrt(n)、および区間の推定値 ± t se (自由度 n - 2、Linnet (1993)) です。\n  推定値は全データによるものです。\n- **ブートストラップ**: 対の `nsamples` 個の再標本を復元抽出します。`\"quantile\"` はパーセンタイル区間、\n  `\"Student\"` は推定値 ± t sd(B)、`\"BCa\"` は偏りを補正し加速を加えた区間 (ジャックナイフによる加速)、\n  `\"tBoot\"` は解析的な標準誤差を用いたブートストラップ t 区間 (Deming の場合)、または `\"nestedbootstrap\"` の場合は、\n  各再標本の内側の `nnested` 個の再標本の標準偏差です。x または y が定数の再標本は、mcr の警告とともに除かれます\n  (5% を超える場合はエラーです)。再標本は、現在の乱数ストリームから R の `sample(1:n, n, replace =\n  TRUE)` として引かれるか、mcr の `rng.seed` として `set.seed(rngSeed)` から引かれます (生成器の状態は、あった場合は復元されます)。\n  そのため、同じ種に対して値は mcr のものと一致します。点が非常に少ない場合 (n = 5) には、相異なる 2 点か 3 点の再標本の標準誤差が 0 になるため、\n  ブートストラップ t の限界が無限大や非常に大きな値になることがあります。\n\nmcr と異なり、既定の区間は、ランダムなブートストラップではなく `\"analytical\"` (重みつき Deming では `\"jackknife\"`) です。\n`confLevel` は mcr の `alpha` (= 1 - confLevel) に代わるものです。2 点以下、x または y が定数、無限大の値、\nDeming の共分散が 0 のデータは、エラーになります。Passing-Bablok の奇数位置の傾きは dy/dx です (mcr では角度の tan で、数 ulp ずれます)。"
+  },
+  "omega#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "omega#@param options": {
+    "hash": "f86a03483c4a",
+    "en": "See {@link OmegaOptions}.",
+    "ja": "{@link OmegaOptions} を参照してください。"
+  },
+  "omega#@param x": {
+    "hash": "ce81ef9a5eea",
+    "en": "The data matrix (array of rows, NaN for missing values: correlations of pairwise complete observations),\n  or `null` with `options.covmat`. At least 2 variables.",
+    "ja": "データ行列 (行の配列。欠測値は NaN で表し、相関はペアごとに完全な観測値に基づきます)、または `options.covmat` を指定する場合は `null` です。少なくとも 2 つの変数が必要です。"
+  },
+  "omega#summary": {
+    "hash": "570cc53ce04e",
+    "en": "McDonald's omega (hierarchical, asymptotic and total) from a Schmid-Leiman transformation of an oblique minres\nfactor solution. Equivalent to `psych::omega()` in R. With its defaults (`fm = \"minres\"`, `rotate = \"oblimin\"`,\n`option = \"equal\"`, `flip = TRUE`).",
+    "ja": "斜交 minres 因子解の Schmid-Leiman 変換による McDonald の ω (階層的、漸近、全体) です。R の `psych::omega()` と同等で、その既定 (`fm = \"minres\"`、`rotate = \"oblimin\"`、`option = \"equal\"`、`flip = TRUE`) を用います。"
+  },
+  "partialR#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "partialR#@param i": {
+    "hash": "5fe224bf3c03",
+    "en": "0-based column index.",
+    "ja": "0 始まりの列の番号です。"
+  },
+  "partialR#@param j": {
+    "hash": "ad4e492bf41e",
+    "en": "0-based column index, different from `i`.",
+    "ja": "`i` と異なる、0 始まりの列の番号です。"
+  },
+  "partialR#@param x": {
+    "hash": "6ed1dd74a61f",
+    "en": "An n × p matrix (array of rows), the variables in the columns.",
+    "ja": "n × p の行列 (行の配列) です。変数は列に並びます。"
+  },
+  "partialR#summary": {
+    "hash": "0a07d6c08f5f",
+    "en": "Partial correlation of columns `i` and `j` of `x` given all its other columns. Equivalent to\n`psych::partial.r(x, c(i, j), others)` in R. Returns its off-diagonal element (no missing values).",
+    "ja": "`x` の列 `i` と `j` の、ほかのすべての列を与えたときの偏相関です。R の `psych::partial.r(x, c(i, j), others)` と同等です。非対角の要素を返します (欠測値は含まないこと)。"
+  },
+  "polychor(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polychor(0)#@param options": {
+    "hash": "34c99c1a6deb",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求し、`stdErr` は不確実性の推定値を追加します。"
+  },
+  "polychor(0)#@param table": {
+    "hash": "391e0a95a9fb",
+    "en": "A contingency table (array of rows of counts).",
+    "ja": "分割表 (度数の行の配列) です。"
+  },
+  "polychor(0)#summary": {
+    "hash": "4914a3c3a56f",
+    "en": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
+    "ja": "2 つの順序変数の多分相関です。既定は 2 段階の推定です。まず周辺度数から閾値を求め、次にそれを与えたうえで最尤法により相関を求めます。R の `polycor::polychor()` と同等です。`x` と `y`、または分割表を受け付けます (`polychor(x, y)` または `polychor(table)` と書きます)。\n\n`x` と `y` を与えた場合、分割表は `x` の相異なる値を昇順に並べたものを行、`y` の相異なる値を昇順に並べたものを列とします (欠測値を含む組は数えません)。周辺度数が 0 の行と列は、警告を出して取り除かれます。残った行の数または列の数が 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+  },
+  "polychor(1)#@param options": {
+    "hash": "c39f409a9f41",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求します。"
+  },
+  "polychor(1)#@param table": {
+    "hash": "391e0a95a9fb",
+    "en": "A contingency table (array of rows of counts).",
+    "ja": "分割表 (度数の行の配列) です。"
+  },
+  "polychor(1)#summary": {
+    "hash": "4e6857005da4",
+    "en": "Polychoric correlation from a contingency table without requesting standard errors.",
+    "ja": "標準誤差を要求せずに、分割表から多分相関を計算します。"
+  },
+  "polychor(2)#@param options": {
+    "hash": "34c99c1a6deb",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求し、`stdErr` は不確実性の推定値を追加します。"
+  },
+  "polychor(2)#@param x": {
+    "hash": "ced0795b4dd6",
+    "en": "Category codes of the first ordinal variable.",
+    "ja": "1 つ目の順序変数のカテゴリコード。"
+  },
+  "polychor(2)#@param y": {
+    "hash": "65972139d7c3",
+    "en": "Category codes of the second ordinal variable, with the same length as `x`.",
+    "ja": "2 つ目の順序変数のカテゴリコード。`x` と同じ長さです。"
+  },
+  "polychor(2)#summary": {
+    "hash": "7053f588e15e",
+    "en": "Polychoric correlation of two ordinal variables given as vectors of category codes (see the table form).",
+    "ja": "カテゴリの符号のベクトルで与えた 2 つの順序変数の多分相関です (分割表の形の説明を参照)。"
+  },
+  "polychor(3)#@param options": {
+    "hash": "c39f409a9f41",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求します。"
+  },
+  "polychor(3)#@param x": {
+    "hash": "ced0795b4dd6",
+    "en": "Category codes of the first ordinal variable.",
+    "ja": "1 つ目の順序変数のカテゴリコード。"
+  },
+  "polychor(3)#@param y": {
+    "hash": "65972139d7c3",
+    "en": "Category codes of the second ordinal variable, with the same length as `x`.",
+    "ja": "2 つ目の順序変数のカテゴリコード。`x` と同じ長さです。"
+  },
+  "polychor(3)#summary": {
+    "hash": "6e432b5dd20b",
+    "en": "Polychoric correlation from two vectors of ordinal category codes without requesting standard errors.",
+    "ja": "標準誤差を要求せずに、2 つの順序変数のカテゴリコードのベクトルから多分相関を計算します。"
+  },
+  "polyserial(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polyserial(0)#@param options": {
+    "hash": "b148a017be36",
+    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
+    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+  },
+  "polyserial(0)#@param x": {
+    "hash": "0cd40f5bbb97",
+    "en": "The numeric variable.",
+    "ja": "数値変数です。"
+  },
+  "polyserial(0)#@param y": {
+    "hash": "27ec7b0860cb",
+    "en": "Categories of the ordinal variable, the same length.",
+    "ja": "順序変数のカテゴリです。長さは同じです。"
+  },
+  "polyserial(0)#summary": {
+    "hash": "d6e3dd13a3b7",
+    "en": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
+    "ja": "数値変数と順序変数のポリシリアル相関です。既定は 2 段階の便宜的な (ad hoc) 推定です。R の `polycor::polyserial(x, y)` と同等です。\n\n欠測値を含む組は除外されます。`y` のカテゴリは、相異なる値を昇順に並べたもので、1、2、... と符号化されます。カテゴリが 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。`x` が無限大の値を含むか定数の場合はエラーです (相関が定義されません。polycor も停止します)。2 段階の推定値が ±0.9999 を超える場合は、±0.9999 に設定され、警告が出ます。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、polycor の 2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+  },
+  "polyserial(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polyserial(1)#@param options": {
+    "hash": "b148a017be36",
+    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
+    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+  },
+  "polyserial(1)#@param x": {
+    "hash": "0cd40f5bbb97",
+    "en": "The numeric variable.",
+    "ja": "数値変数です。"
+  },
+  "polyserial(1)#@param y": {
+    "hash": "27ec7b0860cb",
+    "en": "Categories of the ordinal variable, the same length.",
+    "ja": "順序変数のカテゴリです。長さは同じです。"
+  },
+  "polyserial(1)#summary": {
+    "hash": "d6e3dd13a3b7",
+    "en": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
+    "ja": "数値変数と順序変数のポリシリアル相関です。既定は 2 段階の便宜的な (ad hoc) 推定です。R の `polycor::polyserial(x, y)` と同等です。\n\n欠測値を含む組は除外されます。`y` のカテゴリは、相異なる値を昇順に並べたもので、1、2、... と符号化されます。カテゴリが 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。`x` が無限大の値を含むか定数の場合はエラーです (相関が定義されません。polycor も停止します)。2 段階の推定値が ±0.9999 を超える場合は、±0.9999 に設定され、警告が出ます。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、polycor の 2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+  }
+}

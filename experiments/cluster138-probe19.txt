@@ -1,0 +1,11 @@
+sample 1 try 1 : ok, sizes 30,8,2 ifault 0  
+sample 2 try 1 : ok, sizes 3,36,1 ifault 0  
+sample 3 try 1 : ok, sizes 35,2,3 ifault 0  
+sample 4 try 1 : ok, sizes 2,16,22 ifault 0  
+sample 5 try 1 : ok, sizes 1,33,6 ifault 0  
+sample 6 try 1 : ok, sizes 1,1,38 ifault 0  
+sample 7 try 1 : ok, sizes 14,23,3 ifault 0  
+sample 8 try 1 : ok, sizes 2,36,2 ifault 0  
+sample 9 try 1 : ok, sizes 3,2,35 ifault 0  
+sample 10 try 1 : ok, sizes 20,15,5 ifault 0  
+bclust: subscript out of bounds 

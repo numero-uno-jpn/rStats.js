@@ -1,0 +1,790 @@
+{
+ "l:residual df": {
+  "en": "residual df",
+  "before": "gl do resíduo",
+  "jamovi": [
+   [
+    "residual",
+    "Residual"
+   ]
+  ],
+  "after": "gl do resíduo",
+  "why": "jamovi 'Residual' is a row label, not the df concept"
+ },
+ "l:standard deviation": {
+  "en": "standard deviation",
+  "before": "desvio padrão",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desvio-padrão"
+   ]
+  ],
+  "after": "desvio-padrão",
+  "why": "jamovi term for the same concept"
+ },
+ "l:intercept": {
+  "en": "intercept",
+  "before": "intercepto",
+  "jamovi": [
+   [
+    "intercept",
+    "Interceptar"
+   ]
+  ],
+  "after": "intercepto",
+  "why": "jamovi 'Interceptar' is a verb, not the concept"
+ },
+ "l:weights": {
+  "en": "weights",
+  "before": "pesos",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ],
+  "after": "ponderações",
+  "why": "jamovi term for weights"
+ },
+ "l:counts": {
+  "en": "counts",
+  "before": "contagens",
+  "jamovi": [
+   [
+    "counts",
+    "Contagem"
+   ]
+  ],
+  "after": "contagem",
+  "why": "jamovi term for counts"
+ },
+ "l:residual sum of squares": {
+  "en": "residual sum of squares",
+  "before": "soma dos quadrados dos resíduos",
+  "jamovi": [
+   [
+    "residual",
+    "Residual"
+   ]
+  ],
+  "after": "soma dos quadrados dos resíduos",
+  "why": "jamovi 'Residual' is a row label, not this concept"
+ },
+ "l:Mean Sq": {
+  "en": "Mean Sq",
+  "before": "Quadrado Médio",
+  "jamovi": [
+   [
+    "mean",
+    "Média"
+   ]
+  ],
+  "after": "Quadrado Médio",
+  "why": "jamovi 'Média' is plain mean, not mean square"
+ },
+ "l:CI lower": {
+  "en": "CI lower",
+  "before": "limite inferior do IC",
+  "jamovi": [
+   [
+    "ci lower",
+    "IC mais baixo"
+   ]
+  ],
+  "after": "IC mais baixo",
+  "why": "jamovi term for lower CI bound"
+ },
+ "l:CI upper": {
+  "en": "CI upper",
+  "before": "limite superior do IC",
+  "jamovi": [
+   [
+    "ci upper",
+    "IC mais alto"
+   ]
+  ],
+  "after": "IC mais alto",
+  "why": "jamovi term for upper CI bound"
+ },
+ "l:prediction": {
+  "en": "prediction",
+  "before": "predição",
+  "jamovi": [
+   [
+    "prediction",
+    "Previsão"
+   ]
+  ],
+  "after": "previsão",
+  "why": "jamovi term for prediction"
+ },
+ "l:sum of squares": {
+  "en": "sum of squares",
+  "before": "soma de quadrados",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ],
+  "after": "soma dos quadrados",
+  "why": "jamovi term for sum of squares"
+ },
+ "l:mean difference": {
+  "en": "mean difference",
+  "before": "diferença média",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ],
+  "after": "diferença entre médias",
+  "why": "jamovi term for mean difference"
+ },
+ "l:total sum of squares": {
+  "en": "total sum of squares",
+  "before": "soma de quadrados total",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ],
+  "after": "soma dos quadrados total",
+  "why": "jamovi term plus qualifier, dos form"
+ },
+ "l:within sum of squares": {
+  "en": "within sum of squares",
+  "before": "soma de quadrados dentro dos grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ],
+  "after": "soma dos quadrados dentro dos grupos",
+  "why": "align with jamovi 'Soma dos Quadrados'"
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "soma de quadrados dentro dos grupos total",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ],
+  "after": "soma dos quadrados dentro dos grupos total",
+  "why": "align with jamovi 'Soma dos Quadrados'"
+ },
+ "l:between sum of squares": {
+  "en": "between sum of squares",
+  "before": "soma de quadrados entre grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Soma dos Quadrados"
+   ]
+  ],
+  "after": "soma dos quadrados entre grupos",
+  "why": "align with jamovi 'Soma dos Quadrados'"
+ },
+ "l:p-value adjustment": {
+  "en": "p-value adjustment",
+  "before": "ajuste do valor de p",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ],
+  "after": "ajuste do valor-p",
+  "why": "jamovi term 'valor-p'"
+ },
+ "l:adjusted p-value": {
+  "en": "adjusted p-value",
+  "before": "valor de p ajustado",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ],
+  "after": "valor-p ajustado",
+  "why": "jamovi term 'valor-p'"
+ },
+ "l:prior weights": {
+  "en": "prior weights",
+  "before": "pesos a priori",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ],
+  "after": "ponderações a priori",
+  "why": "jamovi term for weights"
+ },
+ "l:weights (common)": {
+  "en": "weights (common)",
+  "before": "pesos (efeito comum)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ],
+  "after": "ponderações (efeito comum)",
+  "why": "jamovi term for weights"
+ },
+ "l:weights (random)": {
+  "en": "weights (random)",
+  "before": "pesos (efeito aleatório)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderações"
+   ]
+  ],
+  "after": "ponderações (efeito aleatório)",
+  "why": "jamovi term for weights"
+ },
+ "l:hypothesis": {
+  "en": "hypothesis",
+  "before": "hipótese",
+  "jamovi": [
+   [
+    "hypothesis",
+    "Hipóteses"
+   ]
+  ],
+  "after": "hipótese",
+  "why": "already matches jamovi term; singular fits label"
+ },
+ "m:pLess": {
+  "en": "< {value}",
+  "before": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "< {value}",
+  "why": "jamovi 'Valor' is not the concept"
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é diferente de {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótese alternativa: o {name} verdadeiro é diferente de {value}",
+  "why": "already matches jamovi term"
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é menor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótese alternativa: o {name} verdadeiro é menor que {value}",
+  "why": "already matches jamovi term"
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "hipótese alternativa: o {name} verdadeiro é maior que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótese alternativa: o {name} verdadeiro é maior que {value}",
+  "why": "already matches jamovi term"
+ },
+ "m:alternative.two.sided.plain": {
+  "en": "alternative hypothesis: two-sided",
+  "before": "hipótese alternativa: bilateral",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ],
+  "after": "hipótese alternativa: bilateral",
+  "why": "already matches jamovi term"
+ },
+ "m:alternative.less.plain": {
+  "en": "alternative hypothesis: less",
+  "before": "hipótese alternativa: menor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ],
+  "after": "hipótese alternativa: menor",
+  "why": "already matches jamovi term"
+ },
+ "m:alternative.greater.plain": {
+  "en": "alternative hypothesis: greater",
+  "before": "hipótese alternativa: maior",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ],
+  "after": "hipótese alternativa: maior",
+  "why": "already matches jamovi term"
+ },
+ "m:confInt": {
+  "en": "{level} percent confidence interval:",
+  "before": "intervalo de confiança de {level} por cento:",
+  "jamovi": [
+   [
+    "level",
+    "Nível"
+   ]
+  ],
+  "after": "intervalo de confiança de {level} por cento:",
+  "why": "'level' here is confidence level, jamovi 'Nível' is factor level"
+ },
+ "m:remlCriterion": {
+  "en": "REML criterion at convergence: {value}",
+  "before": "critério REML na convergência: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "critério REML na convergência: {value}",
+  "why": "jamovi 'Valor' is not the concept"
+ },
+ "m:likelihoodRatio": {
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "before": "Teste da razão de verossimilhanças = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Teste da razão de verossimilhança = {value} com {df} gl, p = {p}",
+  "why": "jamovi term singular 'Razão de verossimilhança'"
+ },
+ "m:waldTest": {
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "before": "Teste de Wald = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Teste de Wald = {value} com {df} gl, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:scoreTest": {
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "before": "Teste escore (log-rank) = {value} com {df} gl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Teste escore (log-rank) = {value} com {df} gl, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:chisqLine": {
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "before": "Qui-quadrado = {value} com {df} graus de liberdade, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Qui-quadrado = {value} com {df} graus de liberdade, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:rmaRandom": {
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "before": "Modelo de efeitos aleatórios (k = {k}; estimador de tau²: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Método"
+   ]
+  ],
+  "after": "Modelo de efeitos aleatórios (k = {k}; estimador de tau²: {method})",
+  "why": "jamovi 'Método' is not 'estimator'"
+ },
+ "m:heterogeneityTest": {
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "before": "Teste de heterogeneidade: Q(gl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Teste de heterogeneidade: Q(gl = {df}) = {value}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "m:moderatorsTest": {
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "before": "Teste de moderadores: QM(gl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Teste de moderadores: QM(gl = {df}) = {value}, p = {p}",
+  "why": "no matching jamovi term"
+ },
+ "t:Wilcoxon rank sum exact test": {
+  "en": "Wilcoxon rank sum exact test",
+  "before": "Teste exato da soma de postos de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ],
+  "after": "Teste exato da soma de postos de Wilcoxon",
+  "why": "jamovi fragment 'Posto de Wilcoxon' does not cover rank-sum sense"
+ },
+ "t:Wilcoxon rank sum test with continuity correction": {
+  "en": "Wilcoxon rank sum test with continuity correction",
+  "before": "Teste da soma de postos de Wilcoxon com correção de continuidade",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ],
+  "after": "Teste da soma de postos de Wilcoxon com correção de continuidade",
+  "why": "jamovi fragment does not cover rank-sum sense"
+ },
+ "t:Wilcoxon rank sum test": {
+  "en": "Wilcoxon rank sum test",
+  "before": "Teste da soma de postos de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Posto de Wilcoxon"
+   ]
+  ],
+  "after": "Teste da soma de postos de Wilcoxon",
+  "why": "jamovi fragment does not cover rank-sum sense"
+ },
+ "t:Wilcoxon signed rank test with continuity correction": {
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "before": "Teste dos postos sinalizados de Wilcoxon com correção de continuidade",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Teste de postos sinalizados de Wilcoxon"
+   ]
+  ],
+  "after": "Teste de postos sinalizados de Wilcoxon com correção de continuidade",
+  "why": "jamovi test name"
+ },
+ "t:Wilcoxon signed rank test": {
+  "en": "Wilcoxon signed rank test",
+  "before": "Teste dos postos sinalizados de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Teste de postos sinalizados de Wilcoxon"
+   ]
+  ],
+  "after": "Teste de postos sinalizados de Wilcoxon",
+  "why": "jamovi test name"
+ },
+ "t:Exact binomial test": {
+  "en": "Exact binomial test",
+  "before": "Teste binomial exato",
+  "jamovi": [
+   [
+    "binomial test",
+    "Teste Binominal"
+   ]
+  ],
+  "after": "Teste binominal exato",
+  "why": "jamovi term 'Teste Binominal'"
+ },
+ "t:Log likelihood ratio (G-test) goodness of fit test": {
+  "en": "Log likelihood ratio (G-test) goodness of fit test",
+  "before": "Teste G de aderência (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ],
+  "after": "Teste G de aderência (razão de log-verossimilhança)",
+  "why": "'log' qualifier essential; jamovi term lacks it"
+ },
+ "t:Log likelihood ratio (G-test) test of independence without correction": {
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "before": "Teste G de independência sem correção (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ],
+  "after": "Teste G de independência sem correção (razão de log-verossimilhança)",
+  "why": "'log' qualifier essential; jamovi term lacks it"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Williams' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "before": "Teste G de independência com correção de Williams (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ],
+  "after": "Teste G de independência com correção de Williams (razão de log-verossimilhança)",
+  "why": "'log' qualifier essential; jamovi term lacks it"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Yates' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "before": "Teste G de independência com correção de Yates (razão de log-verossimilhança)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Razão de verossimilhança"
+   ]
+  ],
+  "after": "Teste G de independência com correção de Yates (razão de log-verossimilhança)",
+  "why": "'log' qualifier essential; jamovi term lacks it"
+ },
+ "t:DeLong's test for two correlated ROC curves": {
+  "en": "DeLong's test for two correlated ROC curves",
+  "before": "Teste de DeLong para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ],
+  "after": "Teste de DeLong para duas curvas ROC correlacionadas",
+  "why": "already matches jamovi term, grammar fits"
+ },
+ "t:Bootstrap test for two correlated ROC curves": {
+  "en": "Bootstrap test for two correlated ROC curves",
+  "before": "Teste bootstrap para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ],
+  "after": "Teste bootstrap para duas curvas ROC correlacionadas",
+  "why": "already matches jamovi term, grammar fits"
+ },
+ "t:Specificity test for two correlated ROC curves": {
+  "en": "Specificity test for two correlated ROC curves",
+  "before": "Teste de especificidade para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ],
+  "after": "Teste de especificidade para duas curvas ROC correlacionadas",
+  "why": "already matches jamovi term, grammar fits"
+ },
+ "t:Sensitivity test for two correlated ROC curves": {
+  "en": "Sensitivity test for two correlated ROC curves",
+  "before": "Teste de sensibilidade para duas curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionados"
+   ]
+  ],
+  "after": "Teste de sensibilidade para duas curvas ROC correlacionadas",
+  "why": "already matches jamovi term, grammar fits"
+ },
+ "t:Linear regression test of funnel plot asymmetry (based on sample size)": {
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "before": "Teste de regressão linear para assimetria do gráfico de funil (baseado no tamanho amostral)",
+  "jamovi": [
+   [
+    "sample size",
+    "Tamanho da Amostra"
+   ]
+  ],
+  "after": "Teste de regressão linear para assimetria do gráfico de funil (baseado no tamanho da amostra)",
+  "why": "jamovi term 'Tamanho da Amostra'"
+ },
+ "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "Cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ],
+   [
+    "proportion",
+    "Proporção"
+   ]
+  ],
+  "after": "Cálculo do poder para diferença de proporções na distribuição binominal (transformação arcosseno)",
+  "why": "jamovi spelling 'Binominal'"
+ },
+ "t:difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ],
+   [
+    "proportion",
+    "Proporção"
+   ]
+  ],
+  "after": "cálculo do poder para diferença de proporções na distribuição binominal (transformação arcosseno)",
+  "why": "jamovi spelling 'Binominal'"
+ },
+ "t:proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "Cálculo do poder para proporção na distribuição binomial (transformação arcosseno)",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ]
+  ],
+  "after": "Cálculo do poder para proporção na distribuição binominal (transformação arcosseno)",
+  "why": "jamovi spelling 'Binominal'"
+ },
+ "t:mean difference": {
+  "en": "mean difference",
+  "before": "diferença de médias",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ],
+  "after": "diferença entre médias",
+  "why": "jamovi term for mean difference"
+ },
+ "t:mean difference (x - y)": {
+  "en": "mean difference (x - y)",
+  "before": "diferença de médias (x - y)",
+  "jamovi": [
+   [
+    "mean difference",
+    "Diferença Entre Médias"
+   ]
+  ],
+  "after": "diferença entre médias (x - y)",
+  "why": "jamovi term for mean difference"
+ },
+ "t:difference in proportions": {
+  "en": "difference in proportions",
+  "before": "diferença de proporções",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "Diferença em proporções"
+   ]
+  ],
+  "after": "diferença em proporções",
+  "why": "jamovi term for difference in proportions"
+ },
+ "t:standard deviation": {
+  "en": "standard deviation",
+  "before": "desvio padrão",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desvio-padrão"
+   ]
+  ],
+  "after": "desvio-padrão",
+  "why": "jamovi term for standard deviation"
+ },
+ "t:binomial": {
+  "en": "binomial",
+  "before": "binomial",
+  "jamovi": [
+   [
+    "binomial",
+    "Binominal"
+   ]
+  ],
+  "after": "Binominal",
+  "why": "jamovi's term for the binomial family"
+ },
+ "t:Gamma": {
+  "en": "Gamma",
+  "before": "Gama",
+  "jamovi": [
+   [
+    "gamma",
+    "Gamma"
+   ]
+  ],
+  "after": "Gamma",
+  "why": "jamovi's term for the Gamma family; current 'Gama' is off"
+ },
+ "e:htest.alternative": {
+  "en": "Alternative hypothesis.",
+  "before": "Hipótese alternativa.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipóteses alternativas"
+   ]
+  ],
+  "after": "Hipótese alternativa.",
+  "why": "jamovi's plural matches this singular form already"
+ },
+ "e:htest.pValue": {
+  "en": "p-value of the test.",
+  "before": "Valor p do teste.",
+  "jamovi": [
+   [
+    "p-value",
+    "valor-p"
+   ]
+  ],
+  "after": "Valor-p do teste.",
+  "why": "jamovi uses the hyphenated 'valor-p'"
+ }
+}

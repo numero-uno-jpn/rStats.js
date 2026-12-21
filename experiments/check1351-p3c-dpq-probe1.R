@@ -1,0 +1,41 @@
+# 1.35.1 P3 (p3c): probe 1 of the fourth seed's new kinds of fuzz1351-distributions-dpq (experiments/check1351-p3a-log.md
+# section 3). Run: Rscript --vanilla - < experiments/check1351-p3c-dpq-probe1.R. Public calls only.
+p <- function(label, v) cat(label, ":", sprintf("%.17g", v), "\n")
+# where R counts a point near an integer as an integer (dnbinom, dpois, dbinom at 0 + d)
+d <- c(1e-9 * (1 - 2^-50), 1e-9, 1e-9 * (1 + 2^-50), 9e-10, 5e-10, 1e-10)
+p("d", d)
+p("dnbinom(d, 3, mu = 2, log)", suppressWarnings(dnbinom(d, 3, mu = 2, log = TRUE)))
+p("dpois(d, 2, log)", suppressWarnings(dpois(d, 2, log = TRUE)))
+p("dbinom(d, 5, 0.3, log)", suppressWarnings(dbinom(d, 5, 0.3, log = TRUE)))
+p("dnbinom(3 + d * 3, 3, mu = 2, log)", suppressWarnings(dnbinom(3 + d * 3, 3, mu = 2, log = TRUE)))
+p("dnbinom(1e-9, 1e-199, mu = 8.46e234, log)", suppressWarnings(dnbinom(1.0000000000000001e-09, 1.009850345069664e-199, mu = 8.4571522307372265e+234, log = TRUE)))
+# pgamma with shape Inf (and the other functions there)
+p("pgamma(c(50, 1e5), Inf, rate 2.1e-159, upper)", suppressWarnings(pgamma(c(50, 1e5), Inf, rate = 2.1048977649776458e-159, lower.tail = FALSE)))
+p("pgamma(c(50, 1e5), Inf, upper)", suppressWarnings(pgamma(c(50, 1e5), Inf, lower.tail = FALSE)))
+p("pgamma(c(-50, 0), Inf, upper)", suppressWarnings(pgamma(c(-50, 0), Inf, lower.tail = FALSE)))
+p("dgamma(c(50, 1e300), Inf)", suppressWarnings(dgamma(c(50, 1e300), Inf)))
+p("qgamma(0.5, Inf)", suppressWarnings(qgamma(0.5, Inf)))
+# qgamma's smallest result with a tiny shape
+p("qgamma(c(0.912, 0.5, 0.064), 9.28e-158, scale = 1.31e17, upper)", qgamma(c(0.912, 0.5, 0.064), 9.2784060221416438e-158, scale = 1.3147033611891045e+17, lower.tail = FALSE))
+p("qgamma(0.5, 1e-200)", qgamma(0.5, 1e-200))
+p("qgamma(0.5, 0.001)", qgamma(0.5, 0.001))
+p("qgamma(1e-300, 0.1)", qgamma(1e-300, 0.1))
+# df with a huge df1 and a tiny df2
+p("df(c(Inf, 2.146e-218, 1, 1e300), 6.58e121, 2.31e-216)", suppressWarnings(df(c(Inf, 2.1459955977858654e-218, 1, 1e300), 6.5799959297905676e+121, 2.3103934966600895e-216)))
+p("df(c(2.146e-218, 1), 6.58e121, 2.31e-216, log)", suppressWarnings(df(c(2.1459955977858654e-218, 1), 6.5799959297905676e+121, 2.3103934966600895e-216, log = TRUE)))
+p("df(c(Inf, 1), 1e10, 1)", suppressWarnings(df(c(Inf, 1), 1e10, 1)))
+p("df(Inf, 3, 4)", df(Inf, 3, 4))
+# the noncentral dbeta at the ends
+p("dbeta(c(0, 1), 0.3018, 10.302, ncp = 5.47e75)", suppressWarnings(dbeta(c(0, 1), 0.30183891408987251, 10.302, ncp = 5.4726239002520563e+75)))
+p("dbeta(c(1, 0.5), 0.3, 10.3, ncp = 1e10, 1e20, 1e40)", suppressWarnings(c(dbeta(c(1, 0.5), 0.3, 10.3, ncp = 1e10), dbeta(c(1, 0.5), 0.3, 10.3, ncp = 1e20), dbeta(c(1, 0.5), 0.3, 10.3, ncp = 1e40))))
+p("dbeta(c(1, 0.5), 0.3, 10.3, ncp = 5)", dbeta(c(1, 0.5), 0.3, 10.3, ncp = 5))
+# qchisq with a negative df at the ends
+p("qchisq(c(-Inf, 0), -3.622, log.p = TRUE)", suppressWarnings(qchisq(c(-Inf, 0), -3.622, log.p = TRUE)))
+p("qchisq(c(0, 1, 0.5), -3.622)", suppressWarnings(qchisq(c(0, 1, 0.5), -3.622)))
+# dlnorm, pcauchy, qcauchy where an intermediate overflows or underflows
+p("dlnorm(1e300, 11.927, 8.99e52, log)", dlnorm(1e300, 11.927, 8.9893711528932678e+52, log = TRUE))
+p("dlnorm(1e300, 11.927, 8.99e52)", dlnorm(1e300, 11.927, 8.9893711528932678e+52))
+p("qcauchy(-1072.05, 0, 1.025e-188, log.p)", qcauchy(-1072.0499204494631, 0, 1.0251289116484586e-188, log.p = TRUE))
+p("qcauchy(-1072.05, log.p)", qcauchy(-1072.0499204494631, log.p = TRUE))
+p("dgamma(7.98e-282, 1.45e-120, scale 9.56e-285)", dgamma(7.9822695240652785e-282, 1.4507399566793507e-120, scale = 9.5606499405883684e-285))
+p("dgamma(7.98e-282, 1.45e-120, scale 9.56e-285, log)", dgamma(7.9822695240652785e-282, 1.4507399566793507e-120, scale = 9.5606499405883684e-285, log = TRUE))

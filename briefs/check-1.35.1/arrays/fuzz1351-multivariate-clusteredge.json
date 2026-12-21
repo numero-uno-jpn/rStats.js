@@ -1,0 +1,1144 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-clusteredge.R (the edge check of 1.38.0's functions, after 1.40.1: silhouette, Ckmeans.1d.dp, classIntervals by style family, naiveBayes with predict). The extra factors scale (times 1e150, 1e-150, 1e300, 1e-300 or 2^-20, the last exact), shift (plus 1e8 or 1e15, before the scale) and size (2 to 5 values, or a large sample: 10000, 2000 where the work grows as n^2) add what the arrays of fuzz1351-multivariate-cluster lacked; the case keeps the unscaled input (base) for the test of invariance. silhouette's miss puts one NA into the points; predict's farOut moves new values 1e10 standard deviations away. The rest as in fuzz1351-multivariate-cluster.",
+ "seeds": [
+  1382001
+ ],
+ "functions": {
+  "silhouette": {
+   "export": "silhouette",
+   "factors": [
+    "@ties",
+    "@constant",
+    "@outlier",
+    "distMethod",
+    "codes",
+    "k",
+    "scale",
+    "shift",
+    "size",
+    "miss"
+   ],
+   "extra": {
+    "distMethod": [
+     "default",
+     "manhattan",
+     "maximum",
+     "canberra",
+     "minkowski"
+    ],
+    "codes": [
+     "default",
+     "skips",
+     "shuffled",
+     "singleton",
+     "factorLike"
+    ],
+    "k": [
+     "default",
+     "3",
+     "4",
+     "6"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ],
+    "miss": [
+     "default",
+     "one"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "Ckmeans.1d.dp": {
+   "export": "ckmeans",
+   "factors": [
+    "y",
+    "method",
+    "estimateK",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "k",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "estimateK": "estimate.k"
+   },
+   "levels": {
+    "y": [
+     "default",
+     "(0,1)",
+     ">=1",
+     "given"
+    ]
+   },
+   "custom": [
+    "y"
+   ],
+   "extra": {
+    "k": [
+     "default",
+     "fixed",
+     "range",
+     "wide"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "method": "quadratic",
+      "size": "large"
+     },
+     "reason": "the quadratic method on 10000 values takes minutes in the emulated R"
+    }
+   ]
+  },
+  "classIntervals": {
+   "export": "classIntervals",
+   "factors": [
+    "style",
+    "intervalClosure",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "style": "jenks",
+      "size": "large"
+     },
+     "reason": "classInt's jenks loops in R: on 10000 values with few distinct ones (no sample) it takes tens of minutes in the emulated R"
+    }
+   ]
+  },
+  "classIntervals.quantile": {
+   "export": "classIntervals",
+   "factors": [
+    "type",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    }
+   ]
+  },
+  "classIntervals.sd": {
+   "export": "classIntervals",
+   "factors": [
+    "sdM",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "sdM": "sd_m"
+   },
+   "custom": [
+    "sdM"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    }
+   ]
+  },
+  "classIntervals.headtails": {
+   "export": "classIntervals",
+   "factors": [
+    "thr",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "levels": {
+    "thr": [
+     "default",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "classIntervals.box": {
+   "export": "classIntervals",
+   "factors": [
+    "iqrMult",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "iqrMult": "iqr_mult"
+   },
+   "levels": {
+    "iqrMult": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "classIntervals.fixed": {
+   "export": "classIntervals",
+   "factors": [
+    "fixedBreaks",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "breaks",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "custom": [
+    "fixedBreaks"
+   ],
+   "levels": {
+    "fixedBreaks": [
+     "given"
+    ]
+   },
+   "extra": {
+    "breaks": [
+     "default",
+     "inside",
+     "unsorted",
+     "wide"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "classIntervals.hclust": {
+   "export": "classIntervals",
+   "factors": [
+    "method",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "custom": [
+    "method"
+   ],
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    }
+   ]
+  },
+  "classIntervals.kmeans": {
+   "export": "classIntervals",
+   "factors": [
+    "algorithm",
+    "iterMax",
+    "nstart",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "iterMax": "iter.max"
+   },
+   "custom": [
+    "algorithm"
+   ],
+   "levels": {
+    "iterMax": [
+     "default",
+     ">=1"
+    ],
+    "nstart": [
+     "default",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    }
+   ]
+  },
+  "classIntervals.fisher": {
+   "export": "classIntervals",
+   "factors": [
+    "style",
+    "largeN",
+    "sampProp",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "sampProp": "samp_prop"
+   },
+   "custom": [
+    "style",
+    "largeN"
+   ],
+   "levels": {
+    "style": [
+     "fisher",
+     "jenks"
+    ],
+    "largeN": [
+     "default",
+     ">=1"
+    ],
+    "sampProp": [
+     "default",
+     "(0,1)"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few",
+     "nobs",
+     "above"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "nobs"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "size": "large",
+      "nClasses": "above"
+     },
+     "reason": "thousands of classes"
+    },
+    {
+     "levels": {
+      "style": "jenks",
+      "size": "large"
+     },
+     "reason": "classInt's jenks loops in R: on 10000 values with few distinct ones (no sample) it takes tens of minutes in the emulated R"
+    }
+   ]
+  },
+  "classIntervals.dpih": {
+   "export": "classIntervals",
+   "factors": [
+    "level",
+    "scalest",
+    "gridsize",
+    "rangeX",
+    "truncate",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "rangeX": "range.x"
+   },
+   "custom": [
+    "gridsize",
+    "rangeX"
+   ],
+   "levels": {
+    "gridsize": [
+     "default",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "classIntervals.bclust": {
+   "export": "classIntervals",
+   "factors": [
+    "iterBase",
+    "baseCenters",
+    "hclustMethod",
+    "rtimes",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "nClasses",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "r": {
+    "iterBase": "iter.base",
+    "baseCenters": "base.centers",
+    "hclustMethod": "hclust.method"
+   },
+   "custom": [
+    "iterBase",
+    "baseCenters",
+    "hclustMethod"
+   ],
+   "levels": {
+    "iterBase": [
+     "default",
+     ">=1"
+    ],
+    "baseCenters": [
+     "default",
+     ">=1"
+    ],
+    "rtimes": [
+     "default",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "nClasses": [
+     "default",
+     "2",
+     "few"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    }
+   ]
+  },
+  "naiveBayes": {
+   "export": "naiveBayes",
+   "factors": [
+    "laplace",
+    "@na",
+    "@ties",
+    "@constant",
+    "@outlier",
+    "shape",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "custom": [
+    "levels",
+    "names"
+   ],
+   "levels": {
+    "laplace": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "shape": [
+     "default",
+     "numeric",
+     "manyPredictors",
+     "manyClasses20"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "small",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "shape": "manyClasses20",
+      "size": "small"
+     },
+     "reason": "20 classes need more than 9 rows"
+    }
+   ]
+  },
+  "predict.naiveBayes": {
+   "export": "naiveBayesPredict",
+   "factors": [
+    "type",
+    "threshold",
+    "eps",
+    "newdata",
+    "shape",
+    "scale",
+    "shift",
+    "size"
+   ],
+   "levels": {
+    "threshold": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ],
+    "eps": [
+     "default",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "newdata": [
+     "default",
+     "missing",
+     "extreme",
+     "farOut"
+    ],
+    "shape": [
+     "default",
+     "numeric",
+     "manyPredictors",
+     "manyClasses20"
+    ],
+    "scale": [
+     "default",
+     "1e150",
+     "1e-150",
+     "1e300",
+     "1e-300",
+     "pow2"
+    ],
+    "shift": [
+     "default",
+     "1e8",
+     "1e15"
+    ],
+    "size": [
+     "default",
+     "large"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e8"
+     },
+     "reason": "values near 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "shift": "1e15"
+     },
+     "reason": "values past 1e308: the sample itself overflows"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "newdata": "extreme"
+     },
+     "reason": "new values past 1e308"
+    },
+    {
+     "levels": {
+      "scale": "1e300",
+      "newdata": "farOut"
+     },
+     "reason": "new values past 1e308"
+    }
+   ]
+  }
+ }
+}

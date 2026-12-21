@@ -1,0 +1,14 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-boottost.R (1.35.1 P1, second part): TOSTER's boot_t_TOST (bootTTOST of 1.35.0). Extra factor sample: default two samples, one = y left out. set.seed right before the call, the next uniform recorded. largeN is one case outside the arrays.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "boot_t_TOST": {
+      "export": "bootTTOST",
+      "factors": ["eqb", "lowEqbound", "highEqbound", "hypothesis", "paired", "varEqual", "alpha", "mu", "eqboundType", "biasCorrection", "rmCorrection", "glass", "R", "bootCi", "sample", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["eqb"],
+      "r": {"lowEqbound": "low_eqbound", "highEqbound": "high_eqbound", "varEqual": "var.equal", "eqboundType": "eqbound_type", "biasCorrection": "bias_correction", "rmCorrection": "rm_correction", "bootCi": "boot_ci"},
+      "extra": {"sample": ["default", "one"]},
+      "forbidden": [{"levels": {"paired": "true", "sample": "one"}, "reason": "paired needs y (sample one leaves y out)"}]
+    }
+  }
+}

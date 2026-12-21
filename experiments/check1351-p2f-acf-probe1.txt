@@ -1,0 +1,17 @@
+lag.max -1 pacf FALSE : error: only 0's may be mixed with negative subscripts 
+lag.max 0 pacf FALSE : 1.0 0.5 
+lag.max 0.5 pacf FALSE : 1.0 0.5 
+lag.max -1 pacf TRUE : error: only 0's may be mixed with negative subscripts 
+
+ *** caught segfault ***
+address 0x1, cause 'memory not mapped'
+
+Traceback:
+ 1: ARMAacf(0.5, lag.max = a[[1]], pacf = a[[2]])
+ 2: format(ARMAacf(0.5, lag.max = a[[1]], pacf = a[[2]]), digits = 4)
+ 3: paste(format(ARMAacf(0.5, lag.max = a[[1]], pacf = a[[2]]), digits = 4),     collapse = " ")
+ 4: doTryCatch(return(expr), name, parentenv, handler)
+ 5: tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 6: tryCatchList(expr, classes, parentenv, handlers)
+ 7: tryCatch(paste(format(ARMAacf(0.5, lag.max = a[[1]], pacf = a[[2]]),     digits = 4), collapse = " "), error = function(e) paste("error:",     conditionMessage(e)))
+An irrecoverable exception occurred. R is aborting now ...

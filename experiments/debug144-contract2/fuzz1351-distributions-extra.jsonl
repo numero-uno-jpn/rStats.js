@@ -1,0 +1,58 @@
+{"experiment":"fuzz1351-distributions-extra","fn":"dinvgamma","index":0,"property":"null-vs-nan","opts":{"log":false},"detail":["v[1]: NaN -> 0","v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dinvgamma","index":22,"property":"null-vs-nan","opts":{"log":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dinvgamma","index":89,"property":"null-vs-nan","opts":{"log":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dinvgamma","index":111,"property":"null-vs-nan","opts":{"log":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dinvgamma","index":200,"property":"null-vs-nan","opts":{"log":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pinvgamma","index":267,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pinvgamma","index":333,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pinvgamma","index":377,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pinvgamma","index":421,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qinvgamma","index":443,"property":"null-vs-nan","opts":{"lower.tail":true},"detail":["v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qinvgamma","index":465,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":true},"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qinvgamma","index":487,"property":"null-vs-nan","opts":{"log.p":true},"detail":["v[5]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qinvgamma","index":641,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dkumar","index":817,"property":"null-vs-nan","opts":{"log":true},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pkumar","index":920,"property":"null-vs-nan","opts":{"lower.tail":false},"detail":["v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pkumar","index":958,"property":"null-vs-nan","opts":{"lower.tail":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"pkumar","index":1192,"property":"null-vs-nan","opts":{"lower.tail":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qkumar","index":1387,"property":"null-vs-nan","opts":{"lower.tail":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qkumar","index":1504,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":true},"detail":["v[5]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qkumar","index":1543,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qkumar","index":1582,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":true},"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1718,"property":"null-vs-nan","opts":{"log":true},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1738,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1777,"property":"null-vs-nan","opts":{"log":true},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1797,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1816,"property":"null-vs-nan","opts":{"log":true},"detail":["v[1]: NaN -> -Infinity","v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dpareto","index":1875,"property":"null-vs-nan","opts":{"log":true},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ppareto","index":1895,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ppareto","index":1914,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":true},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ppareto","index":1991,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ppareto","index":2048,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qpareto","index":2106,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qpareto","index":2146,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 887722.1548165183"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qpareto","index":2186,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dtriang","index":2307,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 2"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dtriang","index":2371,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 1.2797118740413008e-295"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dtriang","index":2393,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1","v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dtriang","index":2414,"property":"null-vs-nan","opts":{"log":false},"detail":["v[4]: NaN -> 27.027027027027028"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dtriang","index":2478,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 0.22885913720105275"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ptriang","index":2609,"property":"null-vs-nan","opts":{"lower.tail":false},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ptriang","index":2631,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":false},"detail":["v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"ptriang","index":2697,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qtriang","index":2784,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":true},"detail":["v[1]: NaN -> 0","v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qtriang","index":2806,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> 4.269"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qtriang","index":2893,"property":"null-vs-nan","opts":{"lower.tail":true},"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dlaplace","index":2956,"property":"null-vs-nan","opts":{"log":false},"detail":["v[1]: NaN -> 0","v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"dlaplace","index":3015,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"plaplace","index":3194,"property":"crash","opts":{"lower.tail":true,"log.p":false},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-distributions-extra","fn":"plaplace","index":3234,"property":"crash","opts":{"lower.tail":false,"log.p":true},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-distributions-extra","fn":"plaplace","index":3254,"property":"crash","opts":{"lower.tail":false,"log.p":true},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-distributions-extra","fn":"plaplace","index":3294,"property":"crash","opts":{"lower.tail":true,"log.p":false},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-distributions-extra","fn":"plaplace","index":3314,"property":"crash","opts":{"log.p":false},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3334,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":false},"detail":["v[1]: NaN -> Infinity","v[4]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3353,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3373,"property":"null-vs-nan","opts":{"lower.tail":false,"log.p":false},"detail":["v[4]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3433,"property":"null-vs-nan","opts":{"lower.tail":true,"log.p":false},"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3473,"property":"null-vs-nan","opts":{"log.p":true},"detail":["v[5]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-distributions-extra","fn":"qlaplace","index":3513,"property":"null-vs-nan","opts":{"log.p":false},"detail":["v[4]: NaN -> -Infinity"]}

@@ -1,0 +1,45 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-mixed-post.R (1.35.1 P3, the mixed area's functions not yet compared: lme4's summary, anova and predict of glmer fits, lmerTest's contest of lmer fits). Extra factors: family (glmer: default yb ~ x + (1 | S) binomial; cbind cbind(sc, fc) ~ A + (1 | S) binomial; poisson cnt ~ x + (1 | S) poisson; gamma yg ~ x + (1 | S) Gamma with the log link), nagq (summary: default 1, five 5), mode (anova: default one fit; compare the fit with its model without its first fixed term), offset (predict, the poisson fit: default none; formula offset(o) in the formula, read from newdata by both; argument R's offset = o, rStats.js's offset as an array, 0 for new rows in both: D0565), form (contest: default y ~ x + (1 | S); ax y ~ A + x + (1 | S); slope y ~ x + (x | S)), L (contest: default one row; rows two rows; dependent three rows, the third the sum of the first two), reml (contest: default REML, ml). The axes act on the covariate x (ties, constant, offset, scales), on the responses (na: one row missing; outlier: one response far out) and on n (smallN: 3 groups of 2 rows); largeN is one case per function after the arrays. glmerPredict's newoffset is rStats.js's own (exempt): the arrays leave it at its default. reForm varies over default and string (NA, ~0, NULL, a formula) as in fuzz1351-mixed-new.",
+  "seeds": [1354001, 1354002, 1354003],
+  "functions": {
+    "summary.glmerMod": {
+      "export": "glmerSummary",
+      "factors": ["family", "nagq", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "family": ["default", "cbind", "poisson", "gamma"], "nagq": ["default", "five"] }
+    },
+    "anova.glmerMod": {
+      "export": "glmerAnova",
+      "factors": ["refit", "names", "mode", "family", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "custom": ["names"],
+      "r": { "names": "model.names" },
+      "extra": { "mode": ["default", "compare"], "family": ["default", "cbind", "poisson", "gamma"] },
+      "forbidden": [
+        { "levels": { "mode": "default", "refit": "true" }, "reason": "one fit's table takes no options (lme4 ignores refit, rStats.js refuses it)" },
+        { "levels": { "mode": "default", "refit": "false" }, "reason": "one fit's table takes no options" },
+        { "levels": { "mode": "default", "names": "given" }, "reason": "one fit's table takes no options" }
+      ]
+    },
+    "predict.glmerMod": {
+      "export": "glmerPredict",
+      "factors": ["newdata", "reForm", "allowNewLevels", "randomOnly", "type", "seFit", "family", "offset", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "custom": ["newdata", "reForm"],
+      "levels": { "reForm": ["default", "string"] },
+      "r": { "reForm": "re.form", "allowNewLevels": "allow.new.levels", "randomOnly": "random.only", "seFit": "se.fit" },
+      "extra": { "family": ["default", "cbind", "poisson", "gamma"], "offset": ["default", "formula", "argument"] },
+      "forbidden": [
+        { "levels": { "family": "default", "offset": "formula" }, "reason": "the offset is the poisson fit's" },
+        { "levels": { "family": "default", "offset": "argument" }, "reason": "the offset is the poisson fit's" },
+        { "levels": { "family": "cbind", "offset": "formula" }, "reason": "the offset is the poisson fit's" },
+        { "levels": { "family": "cbind", "offset": "argument" }, "reason": "the offset is the poisson fit's" },
+        { "levels": { "family": "gamma", "offset": "formula" }, "reason": "the offset is the poisson fit's" },
+        { "levels": { "family": "gamma", "offset": "argument" }, "reason": "the offset is the poisson fit's" }
+      ]
+    },
+    "contest.lmerModLmerTest": {
+      "export": "lmerContest",
+      "factors": ["rhs", "joint", "confint", "level", "form", "L", "reml", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "custom": ["rhs"],
+      "extra": { "form": ["default", "ax", "slope"], "L": ["default", "rows", "dependent"], "reml": ["default", "ml"] }
+    }
+  }
+}

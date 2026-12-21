@@ -1,0 +1,17 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-smoothing-splines.R (1.35.1 P2g: the splines package's bs, ns, predict on their bases, splineDesign, interpSpline, periodicSpline, and polySpline, predict, backSpline, splineKnots and splineOrder on spline objects). bs's and ns's knots and Boundary.knots (given: interior knots from x's quantiles, boundary knots beyond or inside x's range), splineDesign's derivs (given: a vector) and periodicSpline's period are set by the maker; the spline objects are built by kind (interpSpline, periodicSpline, polySpline of them, backSpline of a monotone one), their order and period from their kind. Extra factor: predict.basis' basis (bs or ns). predict.spline's deriv < 0 is out of the arrays (R crashes on a pbSpline with it: one case per other kind after the arrays).",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "bs": {"export": "bs", "factors": ["df", "knots", "degree", "intercept", "boundaryKnots", "warnOutside", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"boundaryKnots": "Boundary.knots", "warnOutside": "warn.outside"}, "custom": ["knots", "boundaryKnots"]},
+  "ns": {"export": "ns", "factors": ["df", "knots", "intercept", "boundaryKnots", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"boundaryKnots": "Boundary.knots"}, "custom": ["knots", "boundaryKnots"]},
+  "predict.basis": {"export": "predictBasis", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "extra": {"basis": ["default", "ns"]}},
+  "splineDesign": {"export": "splineDesign", "factors": ["ord", "derivs", "outerOk", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"outerOk": "outer.ok"}, "custom": ["derivs"]},
+  "interpSpline": {"export": "interpSpline", "factors": ["bSpline", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "periodicSpline": {"export": "periodicSpline", "factors": ["period", "ord", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["period"]},
+  "polySpline": {"export": "polySpline", "factors": ["kind", "order", "period", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["kind", "order", "period"]},
+  "predict.spline": {"export": "predictSpline", "factors": ["kind", "order", "period", "deriv", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["kind", "order", "period"], "levels": {"deriv": ["default", "0", "(0,1)", ">=1"]}},
+  "backSpline": {"export": "backSpline", "factors": ["kind", "order", "period", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["kind", "order", "period"]},
+  "splineKnots": {"export": "splineKnots", "factors": ["kind", "order", "period", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["kind", "order", "period"]},
+  "splineOrder": {"export": "splineOrder", "factors": ["kind", "order", "period", "@na", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["kind", "order", "period"]}
+ }
+}

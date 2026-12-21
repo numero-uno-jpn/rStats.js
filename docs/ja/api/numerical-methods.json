@@ -1,0 +1,1012 @@
+{
+  "ApproxOptions#summary": {
+    "hash": "1c1cba0463ab",
+    "en": "Options for {@link approx}.",
+    "ja": "{@link approx} のオプションです。"
+  },
+  "ApproxOptions.f#summary": {
+    "hash": "84e8536a927d",
+    "en": "For `\"constant\"`: the step value is (1 - f) y_left + f y_right, with f in [0, 1] (else an error, as in R). Default `0`.",
+    "ja": "`\"constant\"` の場合: ステップの値は (1 - f) y_left + f y_right です。f は [0, 1] の範囲にあり、それ以外の値は R と同じくエラーになります。既定: `0` です。"
+  },
+  "ApproxOptions.method#summary": {
+    "hash": "aafbe0a82d49",
+    "en": "`\"linear\"` (default) or `\"constant\"` (step function). A unique prefix is accepted and anything else is an\nerror, as in R.",
+    "ja": "`\"linear\"` (既定) または `\"constant\"` (階段関数) です。一意な接頭辞も受け付け、それ以外の値は R と同じくエラーになります。"
+  },
+  "ApproxOptions.n#summary": {
+    "hash": "45c17e5e1643",
+    "en": "Number of points when `xout` is not given. Default `50`.",
+    "ja": "`xout` が与えられていない場合の点の数です。既定: `50` です。"
+  },
+  "ApproxOptions.rule#summary": {
+    "hash": "bc489f74345b",
+    "en": "Extrapolation rule (1: NaN, 2: the end value), for both sides or `[left, right]`. Default `1`. Any other value is\nan error (R takes every value other than 1 as 2).",
+    "ja": "外挿規則です (1: NaN、2: 端の値)。両側に共通で指定するか、`[left, right]` の組で指定します。既定: `1` です。1 と 2 以外の値はエラーです (R では 1 以外のすべての値が 2 として扱われます)。"
+  },
+  "ApproxOptions.ties#summary": {
+    "hash": "cd7dc5423815",
+    "en": "How to merge equal x values, or `\"ordered\"` to keep them (sorted x; see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定するとまとめずに残します (x は整列済み。{@link Ties} を参照)。既定: `\"mean\"` です。"
+  },
+  "ApproxOptions.xout#summary": {
+    "hash": "60c846bd2915",
+    "en": "Points to interpolate at. Default: `n` equally spaced points over the range of `x`.",
+    "ja": "補間する点です。既定: `x` の範囲にわたる等間隔の `n` 個の点です。"
+  },
+  "ApproxOptions.yleft#summary": {
+    "hash": "07c3b8ea4d0b",
+    "en": "Value left of the data. Default: NaN (rule 1) or the first y (rule 2).",
+    "ja": "データの左側の値です。既定: 規則 1 のとき NaN、規則 2 のとき最初の y です。"
+  },
+  "ApproxOptions.yright#summary": {
+    "hash": "e9b84ca61295",
+    "en": "Value right of the data. Default: NaN (rule 1) or the last y (rule 2).",
+    "ja": "データの右側の値です。既定: 規則 1 のとき NaN、規則 2 のとき最後の y です。"
+  },
+  "ConstrOptimOptions#summary": {
+    "hash": "afd6d7ad00d8",
+    "en": "Options for {@link constrOptim}.",
+    "ja": "{@link constrOptim} のオプション"
+  },
+  "ConstrOptimOptions.control#summary": {
+    "hash": "be9ca6149214",
+    "en": "optim's control (fnscale -1 maximises).",
+    "ja": "optim の control です (fnscale を -1 にすると最大化します)。"
+  },
+  "ConstrOptimOptions.grad#summary": {
+    "hash": "345b9bf9ff11",
+    "en": "The gradient of f; required for `\"BFGS\"` and `\"CG\"`.",
+    "ja": "f の勾配です。`\"BFGS\"` と `\"CG\"` では必須です。"
+  },
+  "ConstrOptimOptions.hessian#summary": {
+    "hash": "9765de638455",
+    "en": "Also optim's hessian of the barrier objective at the solution. Default `false`.",
+    "ja": "解における、障壁つき目的関数の optim のヘッセ行列も返します。既定は `false` です。"
+  },
+  "ConstrOptimOptions.method#summary": {
+    "hash": "0bd835d90516",
+    "en": "optim's method. Default `\"Nelder-Mead\"` without `grad`, `\"BFGS\"` with it.",
+    "ja": "optim の method です。既定は、`grad` がなければ `\"Nelder-Mead\"`、あれば `\"BFGS\"` です。"
+  },
+  "ConstrOptimOptions.mu#summary": {
+    "hash": "8b548105368b",
+    "en": "The barrier's weight. Default `1e-4`.",
+    "ja": "障壁の重みです。既定は `1e-4` です。"
+  },
+  "ConstrOptimOptions.outerEps#summary": {
+    "hash": "2eed596bec8b",
+    "en": "The relative tolerance of the outer iterations. Default `1e-5`.",
+    "ja": "外側の反復の相対許容誤差です。既定は `1e-5` です。"
+  },
+  "ConstrOptimOptions.outerIterations#summary": {
+    "hash": "a8bfeddad31f",
+    "en": "The largest number of outer iterations. Default `100`.",
+    "ja": "外側の反復の最大回数です。既定は `100` です。"
+  },
+  "ConstrOptimResult#summary": {
+    "hash": "b912448cec34",
+    "en": "Result of {@link constrOptim}.",
+    "ja": "{@link constrOptim} の結果"
+  },
+  "ConstrOptimResult.barrierValue#summary": {
+    "hash": "43a6d577659a",
+    "en": "The barrier's value at the solution.",
+    "ja": "解における障壁の値です。"
+  },
+  "ConstrOptimResult.outerIterations#summary": {
+    "hash": "11c934eaf288",
+    "en": "The number of outer iterations.",
+    "ja": "外側の反復の回数です。"
+  },
+  "DerivOptions#summary": {
+    "hash": "0a51a1dd3e17",
+    "en": "Options for {@link grad}, {@link jacobian} and {@link hessian}.",
+    "ja": "{@link grad}、{@link jacobian}、{@link hessian} のオプションです。"
+  },
+  "DerivOptions.d#summary": {
+    "hash": "597a2e7c8df5",
+    "en": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`).",
+    "ja": "\"Richardson\" での相対的な初期ステップです。既定: `1e-4` (`hessian` の場合は `0.1`) です。"
+  },
+  "DerivOptions.eps#summary": {
+    "hash": "ec9f9a5dcbe4",
+    "en": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`.",
+    "ja": "\"simple\" のステップと、\"Richardson\" で 0 付近の座標に使うステップです。既定: `1e-4` です。"
+  },
+  "DerivOptions.method#summary": {
+    "hash": "29af4d0c34d0",
+    "en": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`).",
+    "ja": "`\"Richardson\"` (既定) または `\"simple\"` (前進差分です。`hessian` では使えません)。"
+  },
+  "DerivOptions.r#summary": {
+    "hash": "d3dc4c009153",
+    "en": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`.",
+    "ja": "ステップを半分にする回数 (Richardson の反復) です。最大 512 です。既定: `4` です。"
+  },
+  "DerivOptions.zeroTol#summary": {
+    "hash": "4e08388434ef",
+    "en": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (+ eps)\nis 0 (numDeriv's values; a step of 0 is an error).",
+    "ja": "|x| がこの値より小さい座標には、ステップ `eps` を使います (0 または負の値では使いません)。既定は `sqrt(2.220446e-16 / 7e-7)` です。\"Richardson\" では、どの座標のステップ d |x| (+ eps) も 0 にならない限り、`d` または `eps` は 0 でもかまいません (numDeriv の値です。ステップが 0 ならエラーです)。"
+  },
+  "FnValue#summary": {
+    "hash": "7b714036ff37",
+    "en": "What the objective function of {@link nlm} returns: the value, or the value with its `gradient`.",
+    "ja": "{@link nlm} の目的関数が返すものです: 値、または値と `gradient` です。"
+  },
+  "IntegrateOptions#summary": {
+    "hash": "d6ac0f9f1aa4",
+    "en": "Options for {@link integrate}.",
+    "ja": "{@link integrate} のオプションです。"
+  },
+  "IntegrateOptions.absTol#summary": {
+    "hash": "44ad965683e7",
+    "en": "Absolute accuracy requested. Default `relTol`.",
+    "ja": "要求する絶対精度です。既定: `relTol` です。"
+  },
+  "IntegrateOptions.relTol#summary": {
+    "hash": "503a997c08fb",
+    "en": "Relative accuracy requested. Default `eps^0.25` (about 1.2e-4).",
+    "ja": "要求する相対精度です。既定: `eps^0.25` (約 1.2e-4) です。"
+  },
+  "IntegrateOptions.stopOnError#summary": {
+    "hash": "82ab458c95b3",
+    "en": "Throw when QUADPACK reports a problem (default `true`); otherwise return the result with its code.",
+    "ja": "QUADPACK が問題を報告したときは例外を投げます (既定は `true`)。それ以外の場合は、コードを含めた結果を返します。"
+  },
+  "IntegrateOptions.subdivisions#summary": {
+    "hash": "a4b0d1d49bd8",
+    "en": "Maximum number of subintervals. Default `100`.",
+    "ja": "部分区間の最大数です。既定: `100` です。"
+  },
+  "IntegrateResult#summary": {
+    "hash": "4fa078014bbc",
+    "en": "Result of {@link integrate}.",
+    "ja": "{@link integrate} の結果です。"
+  },
+  "IntegrateResult.absError#summary": {
+    "hash": "b97d29d6c5a6",
+    "en": "Estimate of the absolute error.",
+    "ja": "絶対誤差の推定値です。"
+  },
+  "IntegrateResult.ier#summary": {
+    "hash": "2631b0a208fb",
+    "en": "QUADPACK's code: 0 OK, 1 maximum number of subdivisions reached, 2 roundoff error, 3 bad integrand\n behaviour, 4 roundoff error in the extrapolation table, 5 probably divergent, 6 invalid input.",
+    "ja": "QUADPACK のコードです: 0 は正常終了、1 は部分区間の最大数に到達、2 は丸め誤差、3 は被積分関数の\n 振る舞いが不適切、4 は外挿表の丸め誤差、5 はおそらく発散、6 は不正な入力です。"
+  },
+  "IntegrateResult.message#summary": {
+    "hash": "4179f1dc932a",
+    "en": "R's message for `ier`.",
+    "ja": "`ier` に対応する R のメッセージです。"
+  },
+  "IntegrateResult.subdivisions#summary": {
+    "hash": "a8b61e611f99",
+    "en": "Number of subintervals used.",
+    "ja": "使用した部分区間の数です。"
+  },
+  "IntegrateResult.value#summary": {
+    "hash": "91eb44afeb63",
+    "en": "The estimate of the integral.",
+    "ja": "積分の推定値です。"
+  },
+  "NlmOptions#summary": {
+    "hash": "bf903e5a9735",
+    "en": "Options for {@link nlm}.",
+    "ja": "{@link nlm} のオプション"
+  },
+  "NlmOptions.fscale#summary": {
+    "hash": "f2f4f61cd05d",
+    "en": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
+    "ja": "最小点における f の典型的な大きさです。既定は 1、または開始点の |f| がそれより小さければその値です (R: 1)。"
+  },
+  "NlmOptions.gradtol#summary": {
+    "hash": "b1ac272fbe7d",
+    "en": "The tolerance of the scaled gradient. Default `1e-6`.",
+    "ja": "尺度化した勾配の許容誤差です。既定は `1e-6` です。"
+  },
+  "NlmOptions.hessian#summary": {
+    "hash": "b6bd70cc4fde",
+    "en": "Also the hessian at the minimum (forward second differences). Default `false`.",
+    "ja": "最小点におけるヘッセ行列も返します (前進 2 階差分)。既定は `false` です。"
+  },
+  "NlmOptions.iterlim#summary": {
+    "hash": "999efe135cd3",
+    "en": "The largest number of iterations. Default `100`.",
+    "ja": "反復の最大回数です。既定は `100` です。"
+  },
+  "NlmOptions.ndigit#summary": {
+    "hash": "1fe9243bc0c4",
+    "en": "The number of significant digits of f. Default `12`.",
+    "ja": "f の有効数字の桁数です。既定は `12` です。"
+  },
+  "NlmOptions.stepmax#summary": {
+    "hash": "1839dbded1d2",
+    "en": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000).",
+    "ja": "尺度化したステップの最大値です。既定は max(1000 sqrt(sum((p / typsize)^2)), 1000) です。"
+  },
+  "NlmOptions.steptol#summary": {
+    "hash": "0e35ac6d633b",
+    "en": "The smallest relative step. Default `1e-6`.",
+    "ja": "相対ステップの最小値です。既定は `1e-6` です。"
+  },
+  "NlmOptions.typsize#summary": {
+    "hash": "ae9b632ff777",
+    "en": "The typical size of each parameter. Default `1`.",
+    "ja": "各パラメータの典型的な大きさです。既定は `1` です。"
+  },
+  "NlmResult#summary": {
+    "hash": "7690982f8897",
+    "en": "Result of {@link nlm}.",
+    "ja": "{@link nlm} の結果"
+  },
+  "NlmResult.code#summary": {
+    "hash": "08bdf35f50a9",
+    "en": "R's codes: 1 and 2 a solution, 3 the last step failed, 4 the iteration limit, 5 the step limit exceeded five times.",
+    "ja": "R のコードです。1 と 2 は解が得られたこと、3 は最後のステップが失敗したこと、4 は反復回数の上限、5 は 5 回続けてステップの上限を超えたことを表します。"
+  },
+  "NlmResult.estimate#summary": {
+    "hash": "559d3261f09b",
+    "en": "The point found.",
+    "ja": "見つかった点です。"
+  },
+  "NlmResult.gradient#summary": {
+    "hash": "a1b8f2cc87ad",
+    "en": "The gradient there (analytic, or the last finite differences).",
+    "ja": "その点における勾配です (解析的な勾配、または最後の差分)。"
+  },
+  "NlmResult.hessian#summary": {
+    "hash": "ea48f7f10698",
+    "en": "The hessian there (with `hessian: true`).",
+    "ja": "その点におけるヘッセ行列です (`hessian: true` の場合)。"
+  },
+  "NlmResult.iterations#summary": {
+    "hash": "36e5d1b31f2c",
+    "en": "The number of iterations.",
+    "ja": "反復の回数です。"
+  },
+  "NlmResult.minimum#summary": {
+    "hash": "4243ac4d04c6",
+    "en": "The value of f at the estimate.",
+    "ja": "推定値における f の値です。"
+  },
+  "NlmResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告"
+  },
+  "NlminbControl#summary": {
+    "hash": "21e2691eb37e",
+    "en": "The control of {@link nlminb} (R's `control`; the last six are accepted without effect on rStats.js's method).\n\nA value out of the range R's PORT routines accept (given with each key below) is refused as R refuses it: nlminb\nreturns the start unchanged with objective 0, convergence 1, no iterations or evaluations and the message\n\"'control' component 'diff.g' = 2, is out of range\" (R's name of the key and its value as C's `%g`), after one\nevaluation of the objective at the start (R's warning \"NA/NaN function evaluation\" where it is NA or NaN). When\nseveral are out of range the message names one, in R's order: diffG, scaleInit, singTol, stepMax, stepMin, xfTol,\nxTol, relTol, absTol.",
+    "ja": "{@link nlminb} の制御です (R の `control`。最後の 6 つは受け付けますが、rStats.js の方法には影響しません)。\n\nR の PORT ルーチンが受け付ける範囲 (下の各キーに記載) の外の値は、R と同じように拒否されます。nlminb は、開始値で目的関数を 1 回評価した後 (その値が NA または NaN のときは R の警告 \"NA/NaN function evaluation\" が出ます)、開始値をそのまま返し、目的関数は 0、収束は 1、反復も評価もなし、メッセージは \"'control' component 'diff.g' = 2, is out of range\" となります (キーの R での名前と、その値を C の `%g` で書いたもの)。複数が範囲外のときは、メッセージは R の順序で 1 つを挙げます: diffG、scaleInit、singTol、stepMax、stepMin、xfTol、xTol、relTol、absTol。"
+  },
+  "NlminbControl.absTol#summary": {
+    "hash": "bc1a3bf2d079",
+    "en": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
+    "ja": "目的関数がこの値まで下がったら停止します (非負の目的関数の場合)。有限で 0 以上です。既定は `0` です。"
+  },
+  "NlminbControl.diffG#summary": {
+    "hash": "9e980e3630c0",
+    "en": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
+    "ja": "受け付けます (R の差分のステップの係数)。機械イプシロン (2.2e-16、含む) より大きく、1 以下です。"
+  },
+  "NlminbControl.evalMax#summary": {
+    "hash": "eda7193c0c8b",
+    "en": "The largest number of evaluations of the objective. Default `200`.",
+    "ja": "目的関数の評価回数の上限です。既定は `200` です。"
+  },
+  "NlminbControl.iterMax#summary": {
+    "hash": "f26f74c510b9",
+    "en": "The largest number of iterations. Default `150`.",
+    "ja": "反復の最大回数です。既定は `150` です。"
+  },
+  "NlminbControl.relTol#summary": {
+    "hash": "9fcee1e0668c",
+    "en": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
+    "ja": "目的関数の相対許容誤差です。機械イプシロン (2.2e-16) から 0.1 までです。既定は `1e-10` です。"
+  },
+  "NlminbControl.scaleInit#summary": {
+    "hash": "faba1289288f",
+    "en": "Accepted (R's initial scale). Finite and at least -10.",
+    "ja": "受け付けます (R の初期の尺度)。有限で −10 以上です。"
+  },
+  "NlminbControl.singTol#summary": {
+    "hash": "15b48df0ebcb",
+    "en": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
+    "ja": "受け付けます (R の特異収束の許容誤差)。0 から 1 までです。"
+  },
+  "NlminbControl.stepMax#summary": {
+    "hash": "01c1d6538bca",
+    "en": "Accepted (R's largest step). Finite and above 0.",
+    "ja": "受け付けます (R のステップの最大値)。有限で 0 より大きいです。"
+  },
+  "NlminbControl.stepMin#summary": {
+    "hash": "47d34adf4212",
+    "en": "Accepted (R's smallest step). Finite and above 0.",
+    "ja": "受け付けます (R のステップの最小値)。有限で 0 より大きいです。"
+  },
+  "NlminbControl.trace#summary": {
+    "hash": "d36c936bacd2",
+    "en": "Accepted (R's tracing interval; nothing is printed).",
+    "ja": "受け付けます (R の追跡の間隔。何も出力しません)。"
+  },
+  "NlminbControl.xTol#summary": {
+    "hash": "bbed30ae29ab",
+    "en": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
+    "ja": "パラメータの相対許容誤差です。0 から 1 までです。既定は `1.5e-8` です。"
+  },
+  "NlminbControl.xfTol#summary": {
+    "hash": "60d7eeea7b5c",
+    "en": "Accepted (R's false-convergence tolerance). From 0 to 1.",
+    "ja": "受け付けます (R の偽収束の許容誤差)。0 から 1 までです。"
+  },
+  "NlminbOptions#summary": {
+    "hash": "93ffbae20f34",
+    "en": "Options for {@link nlminb}.",
+    "ja": "{@link nlminb} のオプション"
+  },
+  "NlminbOptions.control#summary": {
+    "hash": "084b7028fa8d",
+    "en": "The control.",
+    "ja": "制御です。"
+  },
+  "NlminbOptions.gradient#summary": {
+    "hash": "6594b29d0742",
+    "en": "The gradient of the objective. Default: central differences.",
+    "ja": "目的関数の勾配です。既定: 中心差分です。"
+  },
+  "NlminbOptions.hessian#summary": {
+    "hash": "5c0867701143",
+    "en": "The hessian of the objective (rows), used to refine the solution.",
+    "ja": "目的関数のヘッセ行列です (行の配列)。解の仕上げに使います。"
+  },
+  "NlminbOptions.lower#summary": {
+    "hash": "fe29bc0d3b9c",
+    "en": "Lower bounds (recycled). Default `-Infinity`.",
+    "ja": "下限です (リサイクルされます)。既定は `-Infinity` です。"
+  },
+  "NlminbOptions.scale#summary": {
+    "hash": "56c2085edbe1",
+    "en": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
+    "ja": "パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそパラメータの大きさの逆数)。既定は `1`。"
+  },
+  "NlminbOptions.upper#summary": {
+    "hash": "434f52fbda9c",
+    "en": "Upper bounds (recycled). Default `Infinity`.",
+    "ja": "上限です (リサイクルされます)。既定は `Infinity` です。"
+  },
+  "NlminbResult#summary": {
+    "hash": "fadea5f7fd90",
+    "en": "Result of {@link nlminb}.",
+    "ja": "{@link nlminb} の結果"
+  },
+  "NlminbResult.convergence#summary": {
+    "hash": "4aa871cb91bf",
+    "en": "0 for success, 1 otherwise.",
+    "ja": "成功なら 0、そうでなければ 1 です。"
+  },
+  "NlminbResult.evaluations#summary": {
+    "hash": "eea98e922e7b",
+    "en": "The evaluations of the objective and of the gradient.",
+    "ja": "目的関数と勾配の評価回数です。"
+  },
+  "NlminbResult.iterations#summary": {
+    "hash": "36e5d1b31f2c",
+    "en": "The number of iterations.",
+    "ja": "反復の回数です。"
+  },
+  "NlminbResult.message#summary": {
+    "hash": "73c2cd3dbbaf",
+    "en": "PORT's message for the kind of ending.",
+    "ja": "終了の種類に対応する PORT のメッセージです。"
+  },
+  "NlminbResult.objective#summary": {
+    "hash": "982250d0ba62",
+    "en": "The objective there.",
+    "ja": "その点における目的関数の値です。"
+  },
+  "NlminbResult.par#summary": {
+    "hash": "559d3261f09b",
+    "en": "The point found.",
+    "ja": "見つかった点です。"
+  },
+  "NlminbResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告"
+  },
+  "OdeFunc#summary": {
+    "hash": "bfdc92a908f9",
+    "en": "Derivative of the state: `func(t, y, parms)` returns dy/dt (one value per state variable).",
+    "ja": "状態の導関数です: `func(t, y, parms)` は dy/dt を返します (状態変数ごとに 1 つの値)。"
+  },
+  "OdeOptions#summary": {
+    "hash": "edab437b0a9f",
+    "en": "Options for {@link ode}.",
+    "ja": "{@link ode} のオプションです。"
+  },
+  "OdeOptions.method#summary": {
+    "hash": "5140cf405e25",
+    "en": "`\"euler\"`, `\"rk2\"` (Heun) or `\"rk4\"` (classical Runge-Kutta, default).",
+    "ja": "`\"euler\"`、`\"rk2\"` (Heun)、または `\"rk4\"` (古典的な Runge-Kutta 法、既定)。"
+  },
+  "OptimControl#summary": {
+    "hash": "cf3545f719af",
+    "en": "Control parameters of {@link optim} (R's `control`, in camelCase)",
+    "ja": "{@link optim} の制御パラメータ (R の `control` を camelCase で表したもの)"
+  },
+  "OptimControl.abstol#summary": {
+    "hash": "57ebe9fb6254",
+    "en": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
+    "ja": "絶対収束の許容誤差です (値がこの値まで下がったら停止します)。既定: `-Infinity` です。"
+  },
+  "OptimControl.alpha#summary": {
+    "hash": "a2a5750be38e",
+    "en": "Nelder-Mead reflection factor. Default 1.",
+    "ja": "Nelder-Mead の反射係数です。既定: 1 です。"
+  },
+  "OptimControl.beta#summary": {
+    "hash": "cc78d4b512c9",
+    "en": "Nelder-Mead contraction factor. Default 0.5.",
+    "ja": "Nelder-Mead の縮小係数です。既定: 0.5 です。"
+  },
+  "OptimControl.factr#summary": {
+    "hash": "86f97ab39722",
+    "en": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
+    "ja": "L-BFGS-B: 機械イプシロンを単位とする相対的な減少の許容誤差です。既定: 1e7 です。"
+  },
+  "OptimControl.fnscale#summary": {
+    "hash": "27c16a1e80b7",
+    "en": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
+    "ja": "目的関数のスケーリングです: `fn / fnscale` が最小化されます (最大化するには負の値にします)。既定: 1 です。"
+  },
+  "OptimControl.gamma#summary": {
+    "hash": "a8fe370db486",
+    "en": "Nelder-Mead expansion factor. Default 2.",
+    "ja": "Nelder-Mead の拡大係数です。既定: 2 です。"
+  },
+  "OptimControl.lmm#summary": {
+    "hash": "2027963bbdbb",
+    "en": "L-BFGS-B: number of corrections kept. Default 5.",
+    "ja": "L-BFGS-B: 保持する修正の数です。既定: 5 です。"
+  },
+  "OptimControl.maxit#summary": {
+    "hash": "7ea275e14a9b",
+    "en": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
+    "ja": "反復の最大回数です。既定: Nelder-Mead では 500、SANN では 10000、それ以外では 100 です。"
+  },
+  "OptimControl.ndeps#summary": {
+    "hash": "92dfc5254110",
+    "en": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
+    "ja": "スケール後のパラメータにおける、有限差分による勾配のステップです。既定: 1e-3 です。"
+  },
+  "OptimControl.parscale#summary": {
+    "hash": "a3b2a34af8bf",
+    "en": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
+    "ja": "パラメータのスケーリングです: 最適化は `par / parscale` に対して行われます。既定: 1 です。"
+  },
+  "OptimControl.pgtol#summary": {
+    "hash": "b65b5accfb50",
+    "en": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
+    "ja": "L-BFGS-B: 射影勾配の許容誤差です。既定: 0 です。"
+  },
+  "OptimControl.reltol#summary": {
+    "hash": "1df8571c1b5a",
+    "en": "Relative convergence tolerance. Default `sqrt(eps)`.",
+    "ja": "相対的な収束の許容誤差です。既定: `sqrt(eps)` です。"
+  },
+  "OptimControl.temp#summary": {
+    "hash": "3f88cceb0b34",
+    "en": "SANN: starting temperature. Default 10.",
+    "ja": "SANN: 初期温度です。既定: 10 です。"
+  },
+  "OptimControl.tmax#summary": {
+    "hash": "5baa90a12f96",
+    "en": "SANN: evaluations per temperature. Default 10.",
+    "ja": "SANN: 温度ごとの評価回数です。既定: 10 です。"
+  },
+  "OptimControl.type#summary": {
+    "hash": "b3d48d875fb0",
+    "en": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
+    "ja": "CG の更新式: 1 は Fletcher-Reeves (既定)、2 は Polak-Ribière、3 は Beale-Sorenson です。"
+  },
+  "OptimMethod#summary": {
+    "hash": "b4b6bdce3932",
+    "en": "Methods of {@link optim}",
+    "ja": "{@link optim} の方法"
+  },
+  "OptimOptions#summary": {
+    "hash": "ce58bc192fb9",
+    "en": "Options of {@link optim}",
+    "ja": "{@link optim} のオプション"
+  },
+  "OptimOptions.control#summary": {
+    "hash": "8af5d47d9144",
+    "en": "Control parameters (R's `control`). See {@link OptimControl}.",
+    "ja": "制御パラメータ (R の `control`)。{@link OptimControl} を参照してください。"
+  },
+  "OptimOptions.gr#summary": {
+    "hash": "eadcc43a8ec7",
+    "en": "Gradient of fn (numerical by central differences when omitted). For `\"SANN\"`, as in R, the function that makes the\nnext candidate point from the current one (gr(par) is the candidate; without it a Gaussian step).",
+    "ja": "fn の勾配です (省略した場合は中心差分による数値的な計算)。`\"SANN\"` では R と同じく、現在の点から次の候補点をつくる関数です (gr(par) が候補で、省略するとガウス分布のステップ)。"
+  },
+  "OptimOptions.hessian#summary": {
+    "hash": "cfb6495e55dd",
+    "en": "Also return the numerically differentiated Hessian at the solution. Default `false`.",
+    "ja": "解における、数値微分によるヘッセ行列も返します。既定: `false` です。"
+  },
+  "OptimOptions.lower#summary": {
+    "hash": "5edfa1aa8d90",
+    "en": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.",
+    "ja": "下限 (L-BFGS-B と Brent の場合)。値はリサイクルされます。既定: `-Infinity` です。"
+  },
+  "OptimOptions.method#summary": {
+    "hash": "24925c55eb9b",
+    "en": "Default `\"Nelder-Mead\"`",
+    "ja": "既定は `\"Nelder-Mead\"` です。"
+  },
+  "OptimOptions.upper#summary": {
+    "hash": "cd3812011ee1",
+    "en": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.",
+    "ja": "上限 (L-BFGS-B と Brent の場合)。値はリサイクルされます。既定: `Infinity` です。"
+  },
+  "OptimResult#summary": {
+    "hash": "8fbbb77ad4d5",
+    "en": "Result of {@link optim}",
+    "ja": "{@link optim} の結果"
+  },
+  "OptimResult.convergence#summary": {
+    "hash": "9f97aceb061c",
+    "en": "0 success, 1 iteration limit reached, 10 Nelder-Mead simplex degenerate, 51 / 52 L-BFGS-B warning / error",
+    "ja": "0 は成功、1 は反復回数の上限に到達、10 は Nelder-Mead の単体の退化、51 / 52 は L-BFGS-B の警告 / エラー"
+  },
+  "OptimResult.counts#summary": {
+    "hash": "c37593383f5d",
+    "en": "Evaluations of fn and gr (NaN where R has NA)",
+    "ja": "fn と gr の評価回数 (R で NA となる箇所では NaN)"
+  },
+  "OptimResult.hessian#summary": {
+    "hash": "d84196009d59",
+    "en": "The numerically differentiated Hessian at `par`, when `hessian` is true (array of rows).",
+    "ja": "`hessian` が true の場合に、`par` における数値微分によるヘッセ行列です (行の配列)。"
+  },
+  "OptimResult.message#summary": {
+    "hash": "19555a23c9c4",
+    "en": "L-BFGS-B's final message; null for the other methods",
+    "ja": "L-BFGS-B の最終メッセージです。他の方法では null です。"
+  },
+  "OptimResult.par#summary": {
+    "hash": "9a9b7f7bce51",
+    "en": "The best parameters found.",
+    "ja": "見つかった最良のパラメータです。"
+  },
+  "OptimResult.value#summary": {
+    "hash": "ff2df9b7048f",
+    "en": "fn at `par`.",
+    "ja": "`par` における fn の値です。"
+  },
+  "OptimResult.warnings#summary": {
+    "hash": "ff46067d45f7",
+    "en": "R's warnings",
+    "ja": "R の警告"
+  },
+  "OptimizeOptions#summary": {
+    "hash": "77b11954bac7",
+    "en": "Options for {@link optimize}.",
+    "ja": "{@link optimize} のオプションです。"
+  },
+  "OptimizeOptions.maximum#summary": {
+    "hash": "54e1153077fa",
+    "en": "Maximise instead of minimise. Default `false`.",
+    "ja": "最小化の代わりに最大化します。既定: `false` です。"
+  },
+  "OptimizeOptions.tol#summary": {
+    "hash": "08cf3aee6694",
+    "en": "Accuracy. Default `eps^0.25`.",
+    "ja": "精度です。既定: `eps^0.25` です。"
+  },
+  "SplineFunction#summary": {
+    "hash": "0abd9af6cb38",
+    "en": "The function that {@link splinefun} and {@link splinefunH} return: the spline, or a derivative, at the points `xq`.\nThe order of the derivative is the second argument or the option `deriv` (giving both is a RangeError).",
+    "ja": "{@link splinefun} と {@link splinefunH} が返す関数です。点 `xq` における、スプラインまたはその導関数の値です。\n導関数の次数は、第 2 引数またはオプション `deriv` で指定します (両方を指定すると RangeError になります)。"
+  },
+  "SplineFunction(0)#summary": {
+    "hash": "0d5437297dd8",
+    "en": "The spline at `xq`, or its derivative of order `deriv` (0 to 3).",
+    "ja": "`xq` における、スプラインまたは次数 `deriv` (0 から 3 まで) の導関数の値です。"
+  },
+  "SplineFunction(1)#summary": {
+    "hash": "8a0684328196",
+    "en": "The spline at `xq`, with the order of the derivative in the options: `s(xq, { deriv: 1 })`.",
+    "ja": "`xq` におけるスプラインです。導関数の次数はオプションで指定します: `s(xq, { deriv: 1 })`。"
+  },
+  "SplineFunctionOptions#summary": {
+    "hash": "ddee20c664b2",
+    "en": "Options of the function that {@link splinefun} and {@link splinefunH} return.",
+    "ja": "{@link splinefun} と {@link splinefunH} が返す関数のオプションです。"
+  },
+  "SplineFunctionOptions.deriv#summary": {
+    "hash": "8430c881236d",
+    "en": "Order of the derivative, 0 to 3 (a fraction is truncated, as R does). Default `0`.",
+    "ja": "導関数の次数です。0 から 3 まで (R と同じく小数は切り捨てられます)。既定: `0` です。"
+  },
+  "SplineMethod#summary": {
+    "hash": "5243db2f1659",
+    "en": "Cubic spline method.",
+    "ja": "3 次スプラインの方法です。"
+  },
+  "SplineOptions#summary": {
+    "hash": "844bcf2be19a",
+    "en": "Options for {@link spline}.",
+    "ja": "{@link spline} のオプションです。"
+  },
+  "SplineOptions.method#summary": {
+    "hash": "f7ed02673eac",
+    "en": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"` or `\"hyman\"`.",
+    "ja": "`\"fmm\"` (既定)、`\"natural\"`、`\"periodic\"`、または `\"hyman\"` です。"
+  },
+  "SplineOptions.n#summary": {
+    "hash": "5a6562d1ec86",
+    "en": "Number of equally spaced points from `xmin` to `xmax`. Default `3 * x.length`.",
+    "ja": "`xmin` から `xmax` までの等間隔の点の数です。既定: `3 * x.length` です。"
+  },
+  "SplineOptions.ties#summary": {
+    "hash": "1699096149b9",
+    "en": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
+  },
+  "SplineOptions.xmax#summary": {
+    "hash": "62430cd02424",
+    "en": "Right end of the equally spaced points. Default: the largest `x`.",
+    "ja": "等間隔の点の右端です。既定: 最大の `x` です。"
+  },
+  "SplineOptions.xmin#summary": {
+    "hash": "413d3f657f31",
+    "en": "Left end of the equally spaced points. Default: the smallest `x`.",
+    "ja": "等間隔の点の左端です。既定: 最小の `x` です。"
+  },
+  "SplineOptions.xout#summary": {
+    "hash": "7a4e4ba47688",
+    "en": "Points to interpolate at (then `n`, `xmin` and `xmax` are not used).",
+    "ja": "補間する点です (この場合、`n`、`xmin`、`xmax` は使われません)。"
+  },
+  "SplinefunOptions#summary": {
+    "hash": "386f4f3f6e9c",
+    "en": "Options for {@link splinefun}.",
+    "ja": "{@link splinefun} のオプションです。"
+  },
+  "SplinefunOptions.method#summary": {
+    "hash": "07f0c38e6504",
+    "en": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"`, `\"monoH.FC\"` or `\"hyman\"`.",
+    "ja": "`\"fmm\"` (既定)、`\"natural\"`、`\"periodic\"`、`\"monoH.FC\"`、または `\"hyman\"` です。"
+  },
+  "SplinefunOptions.ties#summary": {
+    "hash": "1699096149b9",
+    "en": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
+  },
+  "Ties#summary": {
+    "hash": "f36f36ae84e7",
+    "en": "How equal `x` values are merged before interpolating (R's `ties`): `\"mean\"`, `\"min\"` or `\"max\"` of their `y`, or a\nfunction of their `y` values; or `\"ordered\"`: the x values are already sorted, and equal ones are kept, not merged\n(as R). With `\"ordered\"`, x out of order is an error (R assumes the order and returns what its search finds there),\nand so are tied x in {@link spline} and {@link splinefun}, where the spline is not defined (R returns NaN).",
+    "ja": "補間の前に、等しい `x` の値のまとめ方です (R の `ties`)。`\"mean\"`、`\"min\"`、または `\"max\"` は、対応する `y` の平均、最小値、最大値です。または、対応する `y` の値の関数です。あるいは `\"ordered\"` で、x はすでに整列済みとして、等しい値をまとめずに残します (R と同じ)。`\"ordered\"` で x の順序が乱れているときはエラーです (R は順序を仮定し、探索が見つけたものを返します)。{@link spline} と {@link splinefun} で x に同じ値があるときもエラーです。そこではスプラインが定義されません (R は NaN を返します)。"
+  },
+  "UnirootOptions#summary": {
+    "hash": "ed8f9dadcd7e",
+    "en": "Options for {@link uniroot}.",
+    "ja": "{@link uniroot} のオプションです。"
+  },
+  "UnirootOptions.extendInt#summary": {
+    "hash": "85f989f4a58d",
+    "en": "Extend the interval when f has the same sign at both ends: `\"yes\"` (both ways), `\"downX\"` (f decreasing),\n`\"upX\"` (f increasing) or `\"no\"` (default). A unique prefix is accepted and anything else is an error, as in R.",
+    "ja": "両端で f が同符号のとき区間を拡張します: `\"yes\"` (両方向)、`\"downX\"` (f が減少)、\n`\"upX\"` (f が増加)、または `\"no\"` (既定)。一意な接頭辞も受け付け、それ以外の値は R と同じくエラーになります。"
+  },
+  "UnirootOptions.fLower#summary": {
+    "hash": "fcde9308b731",
+    "en": "f(lower), when already known.",
+    "ja": "既に分かっている場合の f(lower) です。"
+  },
+  "UnirootOptions.fUpper#summary": {
+    "hash": "ec213d86f9ad",
+    "en": "f(upper), when already known.",
+    "ja": "既に分かっている場合の f(upper) です。"
+  },
+  "UnirootOptions.maxiter#summary": {
+    "hash": "9310f583b903",
+    "en": "Maximum number of iterations. Default `1000`.",
+    "ja": "反復の最大回数です。既定: `1000` です。"
+  },
+  "UnirootOptions.tol#summary": {
+    "hash": "08cf3aee6694",
+    "en": "Accuracy. Default `eps^0.25`.",
+    "ja": "精度です。既定: `eps^0.25` です。"
+  },
+  "UnirootResult#summary": {
+    "hash": "2e177099d771",
+    "en": "Result of {@link uniroot}.",
+    "ja": "{@link uniroot} の結果です。"
+  },
+  "UnirootResult.estimPrec#summary": {
+    "hash": "a177d6e0bb1f",
+    "en": "Brent's estimate of the precision of the root.",
+    "ja": "Brent による根の精度の推定値です。"
+  },
+  "UnirootResult.fRoot#summary": {
+    "hash": "be043685efd6",
+    "en": "f at the root.",
+    "ja": "根における f の値です。"
+  },
+  "UnirootResult.initIt#summary": {
+    "hash": "7b064a618502",
+    "en": "Iterations used to extend the interval (NaN when it was not extended).",
+    "ja": "区間の拡張に使った反復回数です (区間を拡張しなかった場合は NaN)。"
+  },
+  "UnirootResult.iter#summary": {
+    "hash": "5aec4eb56cc1",
+    "en": "Iterations used (including those extending the interval).",
+    "ja": "使った反復回数です (区間を拡張するための反復を含みます)。"
+  },
+  "UnirootResult.root#summary": {
+    "hash": "b35dffd6759d",
+    "en": "The root found.",
+    "ja": "見つかった根です。"
+  },
+  "UnirootResult.warnings#summary": {
+    "hash": "fe4f091332f1",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): \"NA/NaN replaced by maximum\npositive value\", \"Inf replaced by maximum positive value\" or \"-Inf replaced by maximally negative value\" where f is\nnot finite at an end or in the search (since 1.35.1), then `\"_NOT_ converged in maxiter iterations\"` when Brent's\nmethod used its `maxiter` iterations (those extending the interval not counted, as R).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): f が区間の端または探索で有限でないときの \"NA/NaN replaced by maximum positive value\"、\"Inf replaced by maximum positive value\"、\"-Inf replaced by maximally negative value\" (1.35.1 から)、続いて Brent 法が `maxiter` 回の反復を使い切ったときの `\"_NOT_ converged in maxiter iterations\"` です (区間を広げる反復は、R と同じく数えません)。"
+  },
+  "approx#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "approx#summary": {
+    "hash": "aa5389501b51",
+    "en": "Linear or constant interpolation. Equivalent to R's `approx()`.\n\nAs R, it warns (through {@link setWarningHandler}) \"collapsing to unique 'x' values\" where `ties` is not given and\ntwo pairs share an x.",
+    "ja": "線形補間または階段関数による補間です。R の `approx()` と同等です。\n\nR と同じく、`ties` を与えず 2 つの組が同じ x を共有するとき、({@link setWarningHandler} を通して) \"collapsing to unique 'x' values\" と警告します。"
+  },
+  "approx.x#summary": {
+    "hash": "0ae5e8ada25b",
+    "en": "The points interpolated at (`xout`, or the equally spaced points).",
+    "ja": "補間を行う点です (`xout`、または等間隔の点)。"
+  },
+  "approx.y#summary": {
+    "hash": "04daadfa8c61",
+    "en": "The interpolated values, one per point of `x`.",
+    "ja": "補間された値です。`x` の点ごとに 1 つずつです。"
+  },
+  "barylag#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "barylag#summary": {
+    "hash": "af7ddf427b05",
+    "en": "Lagrange interpolation in barycentric form through the points (xi, yi). Equivalent to `pracma::barylag()` in R.\nThe points must lie within the range of the nodes.",
+    "ja": "点 (xi, yi) を通る、重心形式の Lagrange 補間です。R の `pracma::barylag()` と同等です。\n点は節点の範囲内になければなりません。"
+  },
+  "constrOptim#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "constrOptim#@throws": {
+    "hash": "987de9f56cde",
+    "en": "RangeError for a start that is not strictly feasible, dimensions that do not agree, or a gradient-based\n  method without `grad`.",
+    "ja": "始点が厳密には実行可能でない場合、次元が一致しない場合、または勾配を使う方法で `grad` がない場合は RangeError です。"
+  },
+  "constrOptim#summary": {
+    "hash": "c3cde3a3d4f9",
+    "en": "Minimises a function subject to linear inequality constraints ui theta - ci >= 0, by an adaptive logarithmic barrier\naround optim. Equivalent to R's `constrOptim()`. The starting value must be strictly inside the feasible region.\n`value` is f at the solution; the barrier keeps the solution slightly inside the region (about mu away).",
+    "ja": "線形不等式制約 ui theta - ci >= 0 のもとで、optim を用いた適応的な対数障壁法により関数を最小化します。R の `constrOptim()` と同等です。始点は実行可能領域の厳密な内部になければなりません。`value` は解における f の値です。障壁により、解は領域のわずかに内側 (mu 程度) になります。"
+  },
+  "grad#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "grad#summary": {
+    "hash": "531aca15320c",
+    "en": "Gradient of a scalar function of a vector. Equivalent to `numDeriv::grad(func, x, method)` in R.",
+    "ja": "ベクトルのスカラー関数の勾配です。R の `numDeriv::grad(func, x, method)` と同等です。"
+  },
+  "hermiteInterp#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "hermiteInterp#summary": {
+    "hash": "60c73eebff03",
+    "en": "The polynomial of degree 2n - 1 through n points with given values and derivatives (global Hermite\ninterpolation, jStat's hermite), evaluated at `x`. Not an R function. Neither base R nor the recommended packages\nhave it (for piecewise cubic Hermite interpolation, see {@link splinefunH}). Computed by divided differences on\nthe doubled nodes.",
+    "ja": "与えられた値と導関数をもつ n 個の点を通る、次数 2n - 1 の多項式です (大域的な Hermite 補間、jStat の hermite)。`x` で評価します。R の関数ではありません。base R にも推奨パッケージにもありません (区分的な 3 次の Hermite 補間については {@link splinefunH} を参照してください)。二重化された節点上の差分商により計算されます。"
+  },
+  "hessian#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "hessian#summary": {
+    "hash": "b6a51dfd2791",
+    "en": "Hessian matrix of a scalar function of a vector, by Richardson extrapolation (Bates and Watts). Equivalent to\n`numDeriv::hessian(func, x)` in R.",
+    "ja": "ベクトルのスカラー関数のヘッセ行列です。Richardson 外挿 (Bates and Watts) により求めます。R の\n`numDeriv::hessian(func, x)` と同等です。"
+  },
+  "integrate#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "integrate#summary": {
+    "hash": "ad2a30ccf67e",
+    "en": "Integral of a function of one variable over a finite or infinite range. Equivalent to R's `integrate()`.",
+    "ja": "有限または無限の範囲における、1 変数関数の積分です。R の `integrate()` と同等です。"
+  },
+  "jacobian#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "jacobian#summary": {
+    "hash": "a5540fc8ad79",
+    "en": "Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. Equivalent to\n`numDeriv::jacobian(func, x, method)` in R.",
+    "ja": "ベクトルのベクトル関数のヤコビ行列です: 行 i には、i 番目の値の導関数が入ります。R の\n`numDeriv::jacobian(func, x, method)` と同等です。"
+  },
+  "nlm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "nlm#@throws": {
+    "hash": "1614563502fd",
+    "en": "RangeError for an empty or missing parameter, a non-finite value at the start, or invalid limits.",
+    "ja": "パラメータが空または欠けている場合、始点で値が有限でない場合、または制限が不正な場合は RangeError です。"
+  },
+  "nlm#summary": {
+    "hash": "ccfaf76e6db6",
+    "en": "Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or\nan object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the\nsame tolerance); the iteration counts are rStats.js's own.",
+    "ja": "直線探索つきの準ニュートン法で関数を最小化します。R の `nlm()` と同等です。f は数値、または値とその解析的な勾配を持つオブジェクトを返します。推定値は R の値と gradtol 程度の範囲で一致します (R も同じ許容誤差で停止します)。反復回数は rStats.js 独自のものです。"
+  },
+  "nlminb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "nlminb#@throws": {
+    "hash": "241f9e5d76c9",
+    "en": "RangeError for an empty start, a scale not positive and finite, lower > upper, a non-finite objective at the\n  start, or a gradient of the wrong length or with missing values (a control value out of its range is not an error:\n  the start is returned with convergence 1, as R, see {@link NlminbControl}).",
+    "ja": "始点が空の場合、尺度が正で有限でない場合、lower > upper の場合、始点で目的関数が有限でない場合、または勾配の長さが違う場合や欠測値を含む場合は RangeError です (範囲外の制御の値はエラーではありません。R と同じく、収束 1 で始点が返ります。{@link NlminbControl} を参照)。"
+  },
+  "nlminb#summary": {
+    "hash": "f422da7472d9",
+    "en": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.",
+    "ja": "パラメータの境界のもとで関数を最小化します。R の `nlminb()` と同等です。解は R の許容誤差 (relTol 1e-10、xTol 1.5e-8) の範囲で R と一致します。方法 (L-BFGS-B で、ヘッセ行列を与えた場合は射影ニュートンのステップを用います) とその回数は rStats.js 独自のもので、メッセージは R の PORT のメッセージと同じ種類の終了を示します。"
+  },
+  "ode#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ode#@returns": {
+    "hash": "61d535f03465",
+    "en": "One row per time: `[t, y1, y2, ...]`.",
+    "ja": "時刻ごとに 1 行です: `[t, y1, y2, ...]`。"
+  },
+  "ode#summary": {
+    "hash": "dcfe1e41a6f5",
+    "en": "Solve the initial value problem y' = func(t, y, parms), y(times[0]) = y, with one fixed step per interval of\n`times`. Equivalent to `deSolve::ode(y, times, func, parms, method)` in R. That is for `\"euler\"` and `\"rk4\"`; for\n`\"rk2\"`, it is `deSolve::ode(..., method = rkMethod(\"rk2\"))` (or `deSolve::rk(..., method = \"rk2\")`), since deSolve's `ode()`\ndoes not accept `method = \"rk2\"`.",
+    "ja": "y' = func(t, y, parms), y(times[0]) = y の初期値問題を、`times` の区間ごとに 1 つの固定ステップで解きます。R の `deSolve::ode(y, times, func, parms, method)` と同等です。ただし、これが成り立つのは `\"euler\"` と `\"rk4\"` の場合です。`\"rk2\"` の場合は、`deSolve::ode(..., method = rkMethod(\"rk2\"))` (または `deSolve::rk(..., method = \"rk2\")`) と同等です。deSolve の `ode()` は `method = \"rk2\"` を受け付けないためです。"
+  },
+  "optim#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "optim#summary": {
+    "hash": "903cde0d2e31",
+    "en": "General-purpose minimisation of `fn` from the starting point `par`. Equivalent to R's `optim()`. The same methods\nwith the same iterations, so the same results and counts, except CG: after an accepted step it tries the minimum of\nthe parabola through the start and the accepted point, where R's cgmin always tries the midpoint (so CG's path,\nresults and counts differ from R's).",
+    "ja": "開始点 `par` から `fn` を最小化する汎用関数です。R の `optim()` と同等です。CG 以外は、R と同じ方法と同じ反復を用いるため、結果と評価回数も同じです。CG では、採択されたステップの後に、始点と採択された点を通る放物線の最小点を試します。一方、R の cgmin は常に中点を試します (そのため CG の経路、結果、評価回数は R と異なります)。"
+  },
+  "optimHess#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "optimHess#summary": {
+    "hash": "deebb7aec5c6",
+    "en": "Numerically differentiated Hessian of fn at par, from central differences of the gradient (gr, or the numerical\ngradient of fn). Equivalent to R's `optimHess()`. `control` uses `fnscale`, `parscale` and `ndeps`.",
+    "ja": "par における fn の、数値微分によるヘッセ行列です。勾配 (gr、または fn の数値的な勾配) の中心差分から求めます。R の `optimHess()` と同等です。`control` は `fnscale`、`parscale`、`ndeps` を使います。"
+  },
+  "optimize#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "optimize#summary": {
+    "hash": "b055a4008627",
+    "en": "Minimum (or maximum) of a function of one variable on an interval, by Brent's golden-section and parabolic\nsearch. Equivalent to R's `optimize()`. `optimum` is the location (R's `minimum`/`maximum`) and `objective` the\nfunction there. `lower` and `upper` must be finite and `lower` less than `upper`, as in R. The search takes NaN and\nInfinity as the largest double and -Infinity as the most negative, warning as R does (through\n{@link setWarningHandler}): \"NA/NaN replaced by maximum positive value\", \"Inf replaced by maximum positive value\",\n\"-Inf replaced by maximally negative value\" (of the value searched, -f with `maximum`).",
+    "ja": "区間上における 1 変数関数の最小値 (または最大値) を、Brent の黄金分割探索と放物線探索で求めます。R の `optimize()` と同等です。`optimum` は位置 (R の `minimum`/`maximum`) で、`objective` はその位置における関数の値です。`lower` と `upper` は有限でなければならず、R と同じく `lower` は `upper` より小さくなければなりません。探索は NaN と Infinity を最大の倍精度数、-Infinity を最小の (最も負の) 数として扱い、R と同じように ({@link setWarningHandler} を通して) 警告します: \"NA/NaN replaced by maximum positive value\"、\"Inf replaced by maximum positive value\"、\"-Inf replaced by maximally negative value\" (探索している値についてで、`maximum` では -f)。"
+  },
+  "optimize.objective#summary": {
+    "hash": "dc20a23ec6fb",
+    "en": "Value of the function there.",
+    "ja": "その位置における関数の値です。"
+  },
+  "optimize.optimum#summary": {
+    "hash": "d7477b776712",
+    "en": "Location of the minimum or maximum (R's `minimum` or `maximum`).",
+    "ja": "最小値または最大値の位置です (R の `minimum` または `maximum`)。"
+  },
+  "polyroot#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polyroot#@throws": {
+    "hash": "f6d68d97c38c",
+    "en": "RangeError for a missing or infinite coefficient (\"invalid polynomial coefficient\").",
+    "ja": "係数が欠けている場合や無限大の場合 (\"invalid polynomial coefficient\") は RangeError です。"
+  },
+  "polyroot#summary": {
+    "hash": "c82413535f52",
+    "en": "The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real\nand imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a\nzero constant term are exact zeros, trailing zero coefficients are dropped. A multiple root (to the rounding of the\ncoefficients) comes as equal copies, as R gives its centre: `polyroot([1, -1.8, 0.81])` is 1/0.9 twice, and two\nroots closer than about 2e-7 of their size are such a double root.",
+    "ja": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根です。R の `polyroot()` と同等です。実部と虚部を、絶対値の小さい順に並べて返します (R はアルゴリズム固有の順序で返しますが、おおよそ同じです)。定数項が 0 の場合の根は厳密な 0 になり、末尾の 0 の係数は取り除かれます。重根 (係数の丸めの範囲で) は、R が重心を返すのと同じく、等しい値のコピーとして返ります: `polyroot([1, -1.8, 0.81])` は 1/0.9 が 2 つで、大きさの約 2e-7 より近い 2 つの根は、そのような重根として扱います。"
+  },
+  "polyroot.im#summary": {
+    "hash": "938342a3cbb4",
+    "en": "The imaginary parts of the roots.",
+    "ja": "根の虚部です。"
+  },
+  "polyroot.re#summary": {
+    "hash": "a86aaa08c430",
+    "en": "The real parts of the roots.",
+    "ja": "根の実部です。"
+  },
+  "spline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "spline#summary": {
+    "hash": "95970a491bd0",
+    "en": "Cubic spline interpolation at given or equally spaced points. Equivalent to R's `spline()`.\n\nAs R, it warns (through {@link setWarningHandler}) \"collapsing to unique 'x' values\" where `ties` is not given and\ntwo pairs share an x, and with `method: \"periodic\"` \"spline: first and last y values differ - using y[1] for both\"\nwhere they differ.",
+    "ja": "与えられた点、または等間隔の点における 3 次スプライン補間です。R の `spline()` と同等です。\n\nR と同じく、`ties` を与えず 2 つの組が同じ x を共有するとき、({@link setWarningHandler} を通して) \"collapsing to unique 'x' values\" と警告し、`method: \"periodic\"` で最初と最後の y が異なるとき \"spline: first and last y values differ - using y[1] for both\" と警告します。"
+  },
+  "spline.x#summary": {
+    "hash": "0ae5e8ada25b",
+    "en": "The points interpolated at (`xout`, or the equally spaced points).",
+    "ja": "補間を行う点です (`xout`、または等間隔の点)。"
+  },
+  "spline.y#summary": {
+    "hash": "04daadfa8c61",
+    "en": "The interpolated values, one per point of `x`.",
+    "ja": "補間された値です。`x` の点ごとに 1 つずつです。"
+  },
+  "splinefun#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splinefun#summary": {
+    "hash": "2bcbcba33966",
+    "en": "The cubic spline through the points, as a function of `x` and the order of derivative (0 to 3; a fraction is\ntruncated, as R does). Equivalent to R's `splinefun()`. Except that the third derivative of `\"monoH.FC\"` is the\nexact one (see {@link splinefunH}). The order of derivative is the second argument of the function or its option\n`deriv` ({@link SplineFunction}).\n\nAs R, it warns (through {@link setWarningHandler}) when the function is made: \"collapsing to unique 'x' values\"\nwhere `ties` is not given and two pairs share an x, and with `method: \"periodic\"` \"spline: first and last y values\ndiffer - using y[1L] for both\" where they differ.",
+    "ja": "点を通る 3 次スプラインを、`x` と導関数の次数 (0 から 3。R と同じく小数は切り捨てられます) の関数として表したものです。R の `splinefun()` と同等です。ただし、`\"monoH.FC\"` の 3 階導関数は正確なものです ({@link splinefunH} を参照)。導関数の次数は、関数の第 2 引数、またはそのオプション `deriv` ({@link SplineFunction}) で指定します。\n\nR と同じく、関数をつくるときに、`ties` を与えず 2 つの組が同じ x を共有するなら ({@link setWarningHandler} を通して) \"collapsing to unique 'x' values\" と警告し、`method: \"periodic\"` で最初と最後の y が異なるなら \"spline: first and last y values differ - using y[1L] for both\" と警告します。"
+  },
+  "splinefunH#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splinefunH#summary": {
+    "hash": "3a5a639ae4be",
+    "en": "The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of\nderivative (0 to 3; a fraction is truncated, as R does); linear outside the data. Equivalent to R's `splinefunH()`.\nExcept for the third derivative: on [x_i, x_{i+1}] it is the exact (6 m_i + 6 m_{i+1} - 12 delta) / h^2, with\nh = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The\norder of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).",
+    "ja": "点 `x` における値 `y` と傾き `m` をもつ 3 次 Hermite スプラインで、`x` と導関数の次数 (0 から 3。R と同じく小数は切り捨てられます) の関数です。データの外側では線形です。R の `splinefunH()` と同等です。ただし 3 階導関数は異なります: [x_i, x_{i+1}] 上では、正確な値 (6 m_i + 6 m_{i+1} - 12 delta) / h^2 となります。ここで h = x_{i+1} - x_i、delta = (y_{i+1} - y_i) / h です。R は h による除算を 1 回しか行わないため、h = 1 のとき両者は一致します。導関数の次数は、関数の第 2 引数、またはそのオプション `deriv` ({@link SplineFunction}) で指定します。"
+  },
+  "uniroot#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "uniroot#summary": {
+    "hash": "c70577a0932a",
+    "en": "A root of a function of one variable in an interval, by Brent's zeroin. Equivalent to R's `uniroot()`.",
+    "ja": "区間における 1 変数関数の根を、Brent の zeroin 法で求めます。R の `uniroot()` と同等です。"
+  }
+}

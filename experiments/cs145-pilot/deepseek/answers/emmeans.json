@@ -1,0 +1,668 @@
+{
+ "name": "emmeans",
+ "spec": "functions/emmeans/emmeans.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 11341,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 4994,
+  "completion_tokens": 15471,
+  "total_tokens": 20465,
+  "cost": 0.001908732,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 512,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001908732,
+   "upstream_inference_prompt_cost": 0.000361632,
+   "upstream_inference_completions_cost": 0.0015471
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 12360,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.001908732,
+ "ms": 48760,
+ "written": {
+  "labels": 23,
+  "applies": 21,
+  "constraints": 0,
+  "choices": 21,
+  "details": 5,
+  "errors": 4
+ },
+ "rejected": [],
+ "testValues": {
+  "options.by": [
+   "h"
+  ],
+  "options.weights": "proportional",
+  "options.adjust": "none",
+  "options.at": {
+   "g": [
+    "a"
+   ]
+  },
+  "options.covReduce": {
+   "x": "mean"
+  },
+  "options.covKeep": 3,
+  "options.nuisance": [
+   "h"
+  ],
+  "options.wtNuis": "proportional",
+  "options.offset": 1,
+  "options.lmerDf": "satterthwaite",
+  "options.df": 10,
+  "options.type": "response",
+  "options.regrid": "response",
+  "options.multName": "component",
+  "options.mode": "prob",
+  "options.rescale": [
+   1,
+   2
+  ],
+  "options.nesting": "B %in% A",
+  "options.sigma": 1.5,
+  "options.biasAdjust": true,
+  "options.multLevs": {
+   "resp": [
+    "a",
+    "b"
+   ]
+  },
+  "options.counterfactuals": [
+   "A"
+  ]
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "object",
+    "label": {
+     "en": "Model or grid",
+     "ja": "モデルまたはグリッド"
+    },
+    "constraint": null
+   },
+   {
+    "path": "specs",
+    "label": {
+     "en": "Mean variables",
+     "ja": "平均の変数"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.by",
+    "label": {
+     "en": "By variables",
+     "ja": "条件付け変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Averaging weights",
+     "ja": "平均化の重み"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "proportional"
+   },
+   {
+    "path": "options.adjust",
+    "label": {
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "none"
+   },
+   {
+    "path": "options.at",
+    "label": {
+     "en": "Variable values",
+     "ja": "変数の値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "g": [
+      "a"
+     ]
+    }
+   },
+   {
+    "path": "options.covReduce",
+    "label": {
+     "en": "Covariate reduction",
+     "ja": "共変量の縮約"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "x": "mean"
+    }
+   },
+   {
+    "path": "options.covKeep",
+    "label": {
+     "en": "Covariates kept",
+     "ja": "残す共変量"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 3
+   },
+   {
+    "path": "options.nuisance",
+    "label": {
+     "en": "Nuisance factors",
+     "ja": "除外因子"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.wtNuis",
+    "label": {
+     "en": "Nuisance weights",
+     "ja": "除外因子の重み"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "equal",
+      "proportional"
+     ]
+    },
+    "testValue": "proportional",
+    "choices": [
+     {
+      "value": "equal",
+      "en": "Weight nuisance factor levels equally",
+      "ja": "除外因子の水準を等しく重み付け"
+     },
+     {
+      "value": "proportional",
+      "en": "Weight by observed frequencies",
+      "ja": "観測頻度で重み付け"
+     }
+    ]
+   },
+   {
+    "path": "options.offset",
+    "label": {
+     "en": "Offset",
+     "ja": "オフセット"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 1
+   },
+   {
+    "path": "options.lmerDf",
+    "label": {
+     "en": "lmer df method",
+     "ja": "lmer の自由度法"
+    },
+    "applies": "fitClass == \"lmer\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "kenward-roger",
+      "satterthwaite",
+      "asymptotic"
+     ]
+    },
+    "testValue": "satterthwaite",
+    "choices": [
+     {
+      "value": "kenward-roger",
+      "en": "Kenward-Roger denominator df",
+      "ja": "Kenward-Roger の分母自由度"
+     },
+     {
+      "value": "satterthwaite",
+      "en": "Satterthwaite denominator df",
+      "ja": "Satterthwaite の分母自由度"
+     },
+     {
+      "value": "asymptotic",
+      "en": "Asymptotic normal df",
+      "ja": "漸近正規の自由度"
+     }
+    ]
+   },
+   {
+    "path": "options.df",
+    "label": {
+     "en": "Fixed df",
+     "ja": "固定自由度"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 10
+   },
+   {
+    "path": "options.type",
+    "label": {
+     "en": "Summary scale",
+     "ja": "要約の尺度"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "link",
+      "response"
+     ]
+    },
+    "testValue": "response",
+    "choices": [
+     {
+      "value": "link",
+      "en": "Summaries on the link scale",
+      "ja": "リンク尺度で要約"
+     },
+     {
+      "value": "response",
+      "en": "Summaries back-transformed to response scale",
+      "ja": "応答尺度に逆変換して要約"
+     }
+    ]
+   },
+   {
+    "path": "options.regrid",
+    "label": {
+     "en": "Regrid transform",
+     "ja": "再グリッド変換"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "identity",
+      "log",
+      "logit",
+      "probit",
+      "cloglog",
+      "sqrt",
+      "response"
+     ]
+    },
+    "testValue": "response",
+    "choices": [
+     {
+      "value": "identity",
+      "en": "No transformation",
+      "ja": "変換なし"
+     },
+     {
+      "value": "log",
+      "en": "Log transformation",
+      "ja": "対数変換"
+     },
+     {
+      "value": "logit",
+      "en": "Logit transformation",
+      "ja": "ロジット変換"
+     },
+     {
+      "value": "probit",
+      "en": "Probit transformation",
+      "ja": "プロビット変換"
+     },
+     {
+      "value": "cloglog",
+      "en": "Complementary log-log transformation",
+      "ja": "相補ログログ変換"
+     },
+     {
+      "value": "sqrt",
+      "en": "Square-root transformation",
+      "ja": "平方根変換"
+     },
+     {
+      "value": "response",
+      "en": "Back-transform to response scale",
+      "ja": "応答尺度に逆変換"
+     }
+    ]
+   },
+   {
+    "path": "options.multName",
+    "label": {
+     "en": "Multivariate factor name",
+     "ja": "多変量因子名"
+    },
+    "applies": "fitClass == \"manova\"",
+    "constraint": null,
+    "testValue": "component"
+   },
+   {
+    "path": "options.mode",
+    "label": {
+     "en": "Ordinal mode",
+     "ja": "順序モデルの尺度"
+    },
+    "applies": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "scale",
+      "prob",
+      "cum.prob",
+      "linear.predictor",
+      "latent",
+      "exc.prob",
+      "mean.class"
+     ]
+    },
+    "testValue": "prob",
+    "choices": [
+     {
+      "value": "scale",
+      "en": "Scale parameter of clm scale model",
+      "ja": "clm 尺度モデルの尺度"
+     },
+     {
+      "value": "prob",
+      "en": "Category probabilities",
+      "ja": "カテゴリ確率"
+     },
+     {
+      "value": "cum.prob",
+      "en": "Cumulative probabilities",
+      "ja": "累積確率"
+     },
+     {
+      "value": "linear.predictor",
+      "en": "Linear predictor scale",
+      "ja": "線形予測子の尺度"
+     },
+     {
+      "value": "latent",
+      "en": "Latent variable scale",
+      "ja": "潜在変数の尺度"
+     },
+     {
+      "value": "exc.prob",
+      "en": "Exceedance probabilities",
+      "ja": "超過確率"
+     },
+     {
+      "value": "mean.class",
+      "en": "Mean class score",
+      "ja": "平均クラス得点"
+     }
+    ]
+   },
+   {
+    "path": "options.rescale",
+    "label": {
+     "en": "Latent rescale",
+     "ja": "潜在値の再尺度化"
+    },
+    "applies": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+    "constraint": null,
+    "testValue": [
+     1,
+     2
+    ]
+   },
+   {
+    "path": "options.nesting",
+    "label": {
+     "en": "Nested factors",
+     "ja": "入れ子の因子"
+    },
+    "applies": "not (fitClass == \"refGrid\" or fitClass == \"emmeans\")",
+    "constraint": null,
+    "testValue": "B %in% A"
+   },
+   {
+    "path": "options.sigma",
+    "label": {
+     "en": "Error SD",
+     "ja": "誤差 SD"
+    },
+    "applies": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+    "constraint": null,
+    "testValue": 1.5
+   },
+   {
+    "path": "options.biasAdjust",
+    "label": {
+     "en": "Bias adjustment",
+     "ja": "偏りの補正"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": true
+   },
+   {
+    "path": "options.multLevs",
+    "label": {
+     "en": "Multivariate levels",
+     "ja": "多変量の水準"
+    },
+    "applies": "fitClass == \"manova\" and multName == \"rep.meas\"",
+    "constraint": null,
+    "testValue": {
+     "resp": [
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "path": "options.counterfactuals",
+    "label": {
+     "en": "Counterfactual variables",
+     "ja": "反事実の変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "A"
+    ]
+   }
+  ],
+  "details": [
+   "Defaults are weights \"equal\", covReduce \"mean\", covKeep 2, wtNuis \"equal\", lmerDf \"kenward-roger\", multName \"rep.meas\", mode \"latent\" and rescale [0, 1].",
+   "Nesting is detected from the data and model terms unless given, and cannot be supplied when the object is already a grid.",
+   "On a counterfactual grid the weights are always the cell frequencies and counterfactual variables outside specs stay at their actual levels.",
+   "A vector of weights is rejected when nested factors are present.",
+   "Options that belong to grid construction must be passed to refGrid or to the emmeans call that builds the grid, not to a later emmeans call on a grid."
+  ],
+  "errors": [
+   {
+    "when": "A variable named in specs is not a variable of the grid.",
+    "message": "'h' is not a variable of the grid",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "lm",
+      "args": [
+       "y ~ g",
+       {
+        "y": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "g": [
+         "a",
+         "a",
+         "b",
+         "b"
+        ]
+       }
+      ]
+     },
+     "h"
+    ]
+   },
+   {
+    "when": "The nesting option is given when the object is already a grid.",
+    "message": "'nesting' is given when the grid is built from the fit",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "emmeans",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           1,
+           2,
+           3,
+           4
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b"
+          ]
+         }
+        ]
+       },
+       "g"
+      ]
+     },
+     "g",
+     {
+      "nesting": "B %in% A"
+     }
+    ]
+   },
+   {
+    "when": "A grid-construction option is given when the object is already a grid.",
+    "message": "is an option of the grid: give it to refGrid",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "emmeans",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           1,
+           2,
+           3,
+           4
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b"
+          ]
+         }
+        ]
+       },
+       "g"
+      ]
+     },
+     "g",
+     {
+      "at": {
+       "g": [
+        "a"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "A vector of weights is given with nested factors.",
+    "message": "a vector of weights is not supported with nested factors",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "lm",
+      "args": [
+       "y ~ A + B",
+       {
+        "y": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "A": [
+         "a1",
+         "a1",
+         "a2",
+         "a2"
+        ],
+        "B": [
+         "b1",
+         "b1",
+         "b2",
+         "b2"
+        ]
+       }
+      ]
+     },
+     "A",
+     {
+      "weights": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

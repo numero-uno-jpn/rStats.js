@@ -1,0 +1,130 @@
+P1
+case 142 confint.lmer level 0.5
+boundary (singular) fit: see help('isSingular')
+  warnings: 1 Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+ delta.cutoff 0.125 
+  warnings: 8 Last two rows have identical or NA .zeta values: using minstep | unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a br 
+                             25 %                 75 %
+.sig01       0.00000000000000e+00 2.09877688701752e+00
+.sigma       1.10961438423147e+01 1.24163804178731e+01
+(Intercept) -7.52238487557775e-02 4.80965892249651e+00
+Aa2         -2.32282392206837e+00 2.84035380570044e+00
+Aa3          5.38521946506778e-01 4.93114473602136e+00
+x            1.58873884156100e+05 1.00690700746781e+06
+ delta.cutoff 0.03125 
+  warnings: 9 Last two rows have identical or NA .zeta values: using minstep | unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a br 
+                             25 %                 75 %
+.sig01       0.00000000000000e+00 2.19150324316472e+00
+.sigma       1.10957467996378e+01 1.24163782542040e+01
+(Intercept) -7.52243005671830e-02 4.80965937618600e+00
+Aa2         -2.32282439962008e+00 2.84035428523691e+00
+Aa3          5.38521540225205e-01 4.93114514399137e+00
+x            1.58873805677653e+05 1.00690708623118e+06
+ delta.cutoff 0.0078125 
+  warnings: 30 Last two rows have identical or NA .zeta values: using minstep | unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a br 
+                             25 %                 75 %
+.sig01       0.00000000000000e+00 2.19369739939152e+00
+.sigma       1.10957483641708e+01 1.24163782581953e+01
+(Intercept) -7.52243016910528e-02 4.80965937731039e+00
+Aa2         -2.32282440080782e+00 2.84035428642524e+00
+Aa3          5.38521539214499e-01 4.93114514500229e+00
+x            1.58873805482565e+05 1.00690708642639e+06
+case 154 confint.lmer level 0.95
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+ delta.cutoff 0.125 
+  warnings: 3 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        2.5 %           97.5 %
+.sig01        0.0000000000000 66.2336663718947
+.sigma       21.4150622842308 74.8537174729858
+(Intercept) -16.7423656277524 62.0066884998851
+ delta.cutoff 0.03125 
+  warnings: 9 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        2.5 %           97.5 %
+.sig01        0.0000000000000 66.2351689743753
+.sigma       21.4131211492735 74.8540997523369
+(Intercept) -16.7456572023113 62.0099905256062
+ delta.cutoff 0.0078125 
+  warnings: 49 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        2.5 %           97.5 %
+.sig01        0.0000000000000 66.2351834836212
+.sigma       21.4131211658299 74.8541029157606
+(Intercept) -16.7456703052343 62.0100036385621
+case 155 confint.lmer level 0.99
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+ delta.cutoff 0.125 
+                         0.5 %            99.5 %
+.sig01      0.0000000000000000 0.784163950364039
+.sigma      0.0584263612325987 0.536011882577663
+(Intercept) 4.2644445145662138 5.183868810215470
+ delta.cutoff 0.03125 
+  warnings: 3 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        0.5 %            99.5 %
+.sig01      0.000000000000000 0.784210510944621
+.sigma      0.058465858342868 0.536025417494549
+(Intercept) 4.264393733214829 5.183788696241238
+ delta.cutoff 0.0078125 
+  warnings: 6 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                         0.5 %            99.5 %
+.sig01      0.0000000000000000 0.784210543957069
+.sigma      0.0584658584913268 0.536025448621354
+(Intercept) 4.2643937131546954 5.183788699942013
+case 168 confint.lmer level 0.9
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+ delta.cutoff 0.125 
+  warnings: 2 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                          5 %             95 %
+.sig01      0.000000000000000 1.47882380803414
+.sigma      0.818770071969672 1.58565259898187
+(Intercept) 4.328869370371497 5.76064776526224
+ delta.cutoff 0.03125 
+  warnings: 8 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                          5 %             95 %
+.sig01      0.000000000000000 1.47848371623571
+.sigma      0.818689841817872 1.58565332574272
+(Intercept) 4.329137338775261 5.76348404346869
+ delta.cutoff 0.0078125 
+  warnings: 31 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                          5 %             95 %
+.sig01      0.000000000000000 1.47848388441527
+.sigma      0.818690446769361 1.58565923594824
+(Intercept) 4.329137219695147 5.76371277186600
+case 186 confint.lmer level 0.99
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+ delta.cutoff 0.125 
+  warnings: 2 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        0.5 %           99.5 %
+.sig01      0.000000000000000 1.68571877673697
+.sigma      0.282237464410799 1.49560183329654
+(Intercept) 4.008398404009660 6.04760243235301
+ delta.cutoff 0.03125 
+  warnings: 6 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                       0.5 %           99.5 %
+.sig01      0.00000000000000 1.68585206028164
+.sigma      0.28233699814534 1.49553355121155
+(Intercept) 4.00841719358386 6.04758280715710
+ delta.cutoff 0.0078125 
+  warnings: 26 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                        0.5 %           99.5 %
+.sig01      0.000000000000000 1.68585279233231
+.sigma      0.282339205497408 1.49554751258255
+(Intercept) 4.008416995305736 6.04758300469405
+case 197 confint.lmer level 0.99
+  warnings: 1 Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+ delta.cutoff 0.125 
+  warnings: 1084 unexpected decrease in profile: using minstep | convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned 
+                            0.5 %                99.5 %
+.sig01       2.25559037651743e+01  2.40626961665027e+02
+.sigma       2.32783977306761e-01  5.13424892214050e+00
+(Intercept)  2.06998293170627e+02  4.88415546960492e+02
+x           -5.68029481590524e+07 -5.04672036413142e+07
+ delta.cutoff 0.03125 
+  warnings: 2105 convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error o 
+                            0.5 %                99.5 %
+.sig01       2.25518713855005e+01  2.40630592035276e+02
+.sigma       2.31430077486763e-01  5.03040293819018e+00
+(Intercept)  2.06995155821915e+02  4.88418150229242e+02
+x           -5.68090206733363e+07 -5.04617826231776e+07
+ delta.cutoff 0.0078125 

@@ -1,0 +1,7 @@
+# 1.44.3 C9: the line number in read.csv's error "line N did not have k elements" with skip and blank lines (public output)
+f <- function(txt, ...) tryCatch({ read.csv(text = txt, fill = FALSE, ...); "no error" }, error = function(e) conditionMessage(e))
+print(f("a,b,c\n1,2,3\n4,5\n"))
+print(f("x\ny\na,b,c\n1,2,3\n4,5\n", skip = 2))
+print(f("a,b,c\n1,2,3\n\n\n4,5\n"))
+print(f("a,b,c\n1,2,3\n6,7,8\n4,5\n", header = TRUE))
+print(f("1,2,3\n6,7,8\n4,5\n", header = FALSE))

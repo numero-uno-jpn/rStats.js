@@ -1,0 +1,5 @@
+There were 28 warnings (use warnings() to see them)
+clmm: logLik -34.92028212  coef 1.4613781 2.4825364 3.37616 0.51598269  sd 0.20509088 
+clm: logLik -36.41875266 
+check: the formula at clm's coefficients -36.41875266 (clm's logLik above)
+the cumulative model at R's clmm coefficients, random effects 0: -55.09527524 

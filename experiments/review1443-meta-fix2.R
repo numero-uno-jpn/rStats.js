@@ -1,0 +1,11 @@
+# 1.44.3 (K8): netmeta's matching of reference.group (case, partial, empty)
+suppressMessages({library(meta); library(netmeta)})
+say <- function(label, expr) { r <- tryCatch(expr, warning = function(w) paste("WARNING:", conditionMessage(w)), error = function(e) paste("ERROR:", conditionMessage(e))); cat(label, ": "); print(r) }
+TEn <- c(0.2,0.5,0.3,0.1,0.4,0.25); sen <- c(0.1,0.15,0.12,0.2,0.1,0.13)
+t1 <- c("Placebo","Placebo","Drug","Placebo","Drug","Placebo"); t2 <- c("Drug","Other","Other","Drug","Other","Other"); st <- paste0("s",1:6)
+for (r in c("Placebo", "placebo", "PLACEBO", "Pl", "Dr", "O", "Z", "")) say(paste0("ref '", r, "'"), netmeta(TEn, sen, t1, t2, st, reference.group = r)$reference.group)
+say("default", netmeta(TEn, sen, t1, t2, st)$reference.group)
+say("netsplit lower", netsplit(netmeta(TEn, sen, t1, t2, st, reference.group = "placebo"))$comparison)
+say("netsplit exact", netsplit(netmeta(TEn, sen, t1, t2, st, reference.group = "Placebo"))$comparison)
+say("netsplit empty", netsplit(netmeta(TEn, sen, t1, t2, st, reference.group = ""))$comparison)
+say("netsplit default", netsplit(netmeta(TEn, sen, t1, t2, st))$comparison)

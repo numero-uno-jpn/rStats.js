@@ -1,0 +1,28 @@
+src/format/de.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/es.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/families.ts(579,80): error TS18046: 'x.levels' is of type 'unknown'.
+src/format/families.ts(666,69): error TS18046: 'x.seTE' is of type 'unknown'.
+src/format/families.ts(683,64): error TS18046: 'x.studlab' is of type 'unknown'.
+src/format/fr.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/ja.ts(804,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/ko.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/locale.ts(809,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/pt.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/zh.ts(806,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/meta/metaextra.ts(421,3): error TS2375: Type '{ studlab: string[]; action: "omit"; sm: string | undefined; TE: number[]; seTE: number[]; dataUsage?: DataUsage; tau2: number[]; lower: number[]; upper: number[]; warnings: string[]; pval: number[]; I2: number[]; }' is not assignable to type 'MetaInfluenceResult' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+src/meta/metaextra.ts(441,3): error TS2375: Type '{ studlab: string[]; action: "add"; sm: string | undefined; TE: number[]; seTE: number[]; dataUsage?: DataUsage; tau2: number[]; lower: number[]; upper: number[]; warnings: string[]; pval: number[]; I2: number[]; }' is not assignable to type 'MetaInfluenceResult' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+src/meta/metaextra.ts(563,3): error TS2322: Type '{ k0: number; side: "left" | "right"; TE: number[]; seTE: number[]; studlab: string[]; filled: boolean[]; meta: { studlab: string[]; sm: string | undefined; TE: number[]; seTE: number[]; k: number; "TE.common": number; ... 39 more ...; dataUsage?: DataUsage; }; warnings: string[]; }' is not assignable to type 'TrimfillResult'.
+src/meta/metaother.ts(377,97): error TS2379: Argument of type '{ studlab: undefined; level?: number; methodRandomCi?: "classic" | "HK"; levelMa?: number; levelPredict?: number; levelHetstat?: number; }' is not assignable to parameter of type 'Omit<MetaCommonOptions, "methodTau" | "methodTauCi">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+test/formatB2146-stage1.test.ts(63,34): error TS2353: Object literal may only specify known properties, and 'eig' does not exist in type 'CmdscaleOptions'.
+test/formatB2146-stage1.test.ts(64,28): error TS2353: Object literal may only specify known properties, and 'trace' does not exist in type 'IsoMDSOptions'.
+test/formatB2146-stage1.test.ts(65,28): error TS2353: Object literal may only specify known properties, and 'trace' does not exist in type 'SammonOptions'.
+test/formatB2146-stage2.test.ts(13,36): error TS2559: Type 'string[]' has no properties in common with type 'CumincOptions'.
+test/formatB2146-stage2.test.ts(35,30): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage3.test.ts(15,30): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage3.test.ts(29,38): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage3.test.ts(35,30): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage3.test.ts(47,32): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage3.test.ts(59,42): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage4.test.ts(21,30): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage4.test.ts(23,42): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.
+test/formatB2146-stage4.test.ts(54,32): error TS2353: Object literal may only specify known properties, and 'sm' does not exist in type 'MetaCommonOptions'.

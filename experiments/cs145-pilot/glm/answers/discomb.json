@@ -1,0 +1,132 @@
+{
+ "name": "discomb",
+ "spec": "functions/hypothesis-tests/discomb.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 2511,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1648,
+  "completion_tokens": 836,
+  "total_tokens": 2484,
+  "cost": 0.00051544,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00051544,
+   "upstream_inference_prompt_cost": 0.00019776,
+   "upstream_inference_completions_cost": 0.00031768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 313,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00051544,
+ "ms": 3125,
+ "written": {
+  "labels": 7,
+  "applies": 2,
+  "constraints": 0,
+  "choices": 0,
+  "details": 4,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.inactive": "Placebo",
+  "options.sep": "+"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "TE",
+    "label": {
+     "en": "Treatment effects",
+     "ja": "治療効果推定値"
+    },
+    "constraint": null
+   },
+   {
+    "path": "seTE",
+    "label": {
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat1",
+    "label": {
+     "en": "First treatment",
+     "ja": "第1治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat2",
+    "label": {
+     "en": "Second treatment",
+     "ja": "第2治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "studlab",
+    "label": {
+     "en": "Study labels",
+     "ja": "研究ラベル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.inactive",
+    "label": {
+     "en": "Inactive treatment",
+     "ja": "不活性治療のラベル"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "Placebo"
+   },
+   {
+    "path": "options.sep",
+    "label": {
+     "en": "Component separator",
+     "ja": "成分の区切り文字"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "+"
+   }
+  ],
+  "details": [
+   "Combination treatments are labels whose component names are joined by the separator (default \"+\"); the labels are split into components for the design matrix C, and the treatment named by options.inactive is treated as inactive and left out of the component estimates.",
+   "Component effects are fitted by weighted least squares on X = B C; Q.additive is the weighted residual sum of squares with degrees of freedom equal to the number of comparisons minus rank(X).",
+   "The between-study variance tau2 is estimated by the DerSimonian-Laird generalisation using the additive hat matrix, for two-arm studies.",
+   "The network may be disconnected."
+  ],
+  "errors": [
+   {
+    "when": "TE is empty (no comparisons are supplied)",
+    "message": "no comparisons",
+    "kind": "RangeError",
+    "call": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ }
+}

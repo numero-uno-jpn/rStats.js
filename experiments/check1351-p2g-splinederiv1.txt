@@ -1,0 +1,9 @@
+npolySpline deriv -1: ERROR: 'deriv' must be between 0 and 3 
+npolySpline deriv 0.5:  0.5089533081 -0.3000000000 
+polySpline deriv -1: ERROR: 'deriv' must be between 0 and 3 
+polySpline deriv 0.5: 4.087941367          NA 
+ppolySpline deriv -1: ERROR: 'deriv' must be between 0 and 3 
+ppolySpline deriv 0.5:  0.529807549 -0.300000000 
+nbSpline deriv -1: ERROR: 'deriv' must be between 0 and 3 
+nbSpline deriv 0.5:  0.5089533081 -0.3000000000 
+pbSpline deriv -1: Error: segfault from C stack overflow

@@ -1,0 +1,958 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-distributions-random.R (1.35.1 P3): R's random number generators and the generator's state. Extra factors: the classes of the arguments (the experiment draws the values), count (the number of draws: 5, 0 or 1, 50, 4.7, invalid) and rng, the generator's kind the case's seed is set with (Mersenne-Twister, L'Ecuyer-CMRG, or sample.kind Rounding; for RNGkind the kind in effect before the call). The large n (1e4 draws) is one case per family outside the arrays.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013,
+    1351014
+  ],
+  "functions": {
+    "runif": {
+      "export": "runif",
+      "factors": [
+        "min",
+        "max",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "min",
+        "max"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rnorm": {
+      "export": "rnorm",
+      "factors": [
+        "mean",
+        "sd",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "mean",
+        "sd"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rexp": {
+      "export": "rexp",
+      "factors": [
+        "rate",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "rate"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rlnorm": {
+      "export": "rlnorm",
+      "factors": [
+        "meanlog",
+        "sdlog",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "meanlog",
+        "sdlog"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rlogis": {
+      "export": "rlogis",
+      "factors": [
+        "location",
+        "scale",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rcauchy": {
+      "export": "rcauchy",
+      "factors": [
+        "location",
+        "scale",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rweibull": {
+      "export": "rweibull",
+      "factors": [
+        "scale",
+        "shape",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "scale"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rgamma": {
+      "export": "rgamma",
+      "factors": [
+        "rate",
+        "scale",
+        "shape",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "rate",
+        "scale"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rchisq": {
+      "export": "rchisq",
+      "factors": [
+        "ncp",
+        "df",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rt": {
+      "export": "rt",
+      "factors": [
+        "ncp",
+        "df",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rf": {
+      "export": "rf",
+      "factors": [
+        "ncp",
+        "df1",
+        "df2",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "df1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rbeta": {
+      "export": "rbeta",
+      "factors": [
+        "ncp",
+        "shape1",
+        "shape2",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "shape1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "shape2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rpois": {
+      "export": "rpois",
+      "factors": [
+        "lambda",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "lambda": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rgeom": {
+      "export": "rgeom",
+      "factors": [
+        "prob",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rnbinom": {
+      "export": "rnbinom",
+      "factors": [
+        "prob",
+        "mu",
+        "size",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "prob",
+        "mu"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rbinom": {
+      "export": "rbinom",
+      "factors": [
+        "size",
+        "prob",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rhyper": {
+      "export": "rhyper",
+      "factors": [
+        "m",
+        "n",
+        "k",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rsignrank": {
+      "export": "rsignrank",
+      "factors": [
+        "n",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rwilcox": {
+      "export": "rwilcox",
+      "factors": [
+        "m",
+        "n",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rmultinom": {
+      "export": "rmultinom",
+      "factors": [
+        "k",
+        "prob",
+        "size",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "k": [
+          "default",
+          "one",
+          "many"
+        ],
+        "prob": [
+          "default",
+          "random",
+          "withZero",
+          "tiny",
+          "invalid"
+        ],
+        "size": [
+          "default",
+          "zero",
+          "large",
+          "nonInt",
+          "invalid"
+        ],
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "sample": {
+      "export": "sample",
+      "factors": [
+        "size",
+        "replace",
+        "prob",
+        "x",
+        "rng"
+      ],
+      "custom": [
+        "size",
+        "prob"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "two",
+          "large"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "sample.int": {
+      "export": "sampleInt",
+      "factors": [
+        "size",
+        "replace",
+        "prob",
+        "n",
+        "rng"
+      ],
+      "custom": [
+        "size",
+        "prob"
+      ],
+      "extra": {
+        "n": [
+          "default",
+          "small",
+          "large",
+          "huge",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "r2dtable": {
+      "export": "r2dtable",
+      "factors": [
+        "margins",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "margins": [
+          "default",
+          "zeros",
+          "large",
+          "single",
+          "invalid"
+        ],
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rsmirnov": {
+      "export": "rsmirnov",
+      "factors": [
+        "z",
+        "alternative",
+        "sizes",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "z"
+      ],
+      "extra": {
+        "sizes": [
+          "default",
+          "small",
+          "large",
+          "invalid"
+        ],
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "mvrnorm": {
+      "export": "mvrnorm",
+      "factors": [
+        "tol",
+        "dim",
+        "sform",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "tol"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "sform": [
+          "default",
+          "identity",
+          "singular",
+          "nearSingular",
+          "notPD"
+        ],
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "rWishart": {
+      "export": "rWishart",
+      "factors": [
+        "dim",
+        "sform",
+        "df",
+        "count",
+        "rng"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "sform": [
+          "default",
+          "identity",
+          "singular",
+          "nearSingular",
+          "notPD"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "nonInt",
+          "invalid"
+        ],
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "set.seed": {
+      "export": "setSeed",
+      "factors": [
+        "seed",
+        "rng"
+      ],
+      "extra": {
+        "seed": [
+          "default",
+          "negative",
+          "zero",
+          "max",
+          "nonInt",
+          "big",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "RNGkind": {
+      "export": "RNGkind",
+      "factors": [
+        "kind",
+        "sampleKind",
+        "rng"
+      ],
+      "r": {
+        "sampleKind": "sample.kind"
+      },
+      "extra": {
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    ".Random.seed": {
+      "export": "getRandomSeed",
+      "factors": [
+        "rng"
+      ],
+      "extra": {
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    ".Random.seed<-": {
+      "export": "setRandomSeed",
+      "factors": [
+        "rng"
+      ],
+      "extra": {
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+heights 1.414214 4.123106 7.28011 
+k 1:2 : 4 2 | 1 1 1 1 1 1 2 2 | colnames 1 2 
+k 1:2 h 2 : ERROR length of 'dimnames' [2] not equal to array extent 
+k 1:2 h c(0.5,5) : 4 2 | 1 1 1 1 1 1 2 2 | colnames 0.5 5 
+k 1:3 h 2 : ERROR length of 'dimnames' [2] not equal to array extent 
+k 2 h 2 : | 1 1 2 2 | colnames 
+k 2 h 1:2 : | 1 1 2 2 | colnames 
+k c(2,1) h 2 : ERROR length of 'dimnames' [2] not equal to array extent 
+h c(0.5, 5) : 4 2 | 1 2 3 4 1 1 2 2 | colnames 0.5 5 
+zero heights 0 0 
+zero k 1:2 : 3 2 | 1 1 1 1 1 2 | colnames 1 2 
+zero k 1:2 h 2 : ERROR length of 'dimnames' [2] not equal to array extent 
+zero h 2 : | 1 1 1 | colnames 
+zero h 0 : | 1 1 1 | colnames 
+zero k 2 : | 1 1 2 | colnames 

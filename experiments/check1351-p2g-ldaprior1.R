@@ -1,0 +1,16 @@
+# 1.35.1 P2g: lda's prior when a declared level is empty (prior given for every level): R's prior, svd and posteriors
+# against the same fit without the empty level and the prior renormalised
+suppressPackageStartupMessages(library(MASS))
+set.seed(3)
+x <- cbind(rnorm(20), rnorm(20)) + rep(c(0, 2), each = 10)
+g <- rep(c("a", "b"), each = 10)
+f1 <- tryCatch(lda(x, factor(g, levels = c("b", "a", "z")), prior = c(0.3, 0.2, 0.5)), warning = function(w) { cat("warning:", conditionMessage(w), "\n"); suppressWarnings(lda(x, factor(g, levels = c("b", "a", "z")), prior = c(0.3, 0.2, 0.5))) })
+cat("empty-level fit prior", format(f1$prior, digits = 15), " svd", format(f1$svd, digits = 15), "\n")
+f2 <- lda(x, factor(g, levels = c("b", "a")), prior = c(0.6, 0.4))
+cat("renormalised fit prior", format(f2$prior, digits = 15), " svd", format(f2$svd, digits = 15), "\n")
+f3 <- lda(x, factor(g, levels = c("b", "a")), prior = c(0.3, 0.2) / 0.5 * 0.5)
+cat("unnormalised c(0.3,0.2) fit:", tryCatch(format(f3$svd, digits = 15), error = function(e) conditionMessage(e)), "\n")
+cat("posterior row 1 empty-level fit", format(predict(f1)$posterior[1, ], digits = 15), "\n")
+cat("posterior row 1 renormalised fit", format(predict(f2)$posterior[1, ], digits = 15), "\n")
+cat("scaling empty-level", format(f1$scaling, digits = 15), "\n")
+cat("scaling renormalised", format(f2$scaling, digits = 15), "\n")

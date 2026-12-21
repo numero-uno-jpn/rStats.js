@@ -1,0 +1,51 @@
+== numeric ids, one NA 
+  [,1] [,2]
+1   10   50
+2   30   40
+3   60   NA
+dim: 3 2  rownames: 1 2 3 
+== numeric ids, one NaN 
+    [,1] [,2]
+1     10   50
+2     30   40
+3     60   NA
+NaN   20   NA
+dim: 4 2  rownames: 1 2 3 NaN 
+== numeric ids, NA and NaN 
+    [,1] [,2]
+1     10   50
+2     30   NA
+3     60   NA
+NaN   40   NA
+dim: 4 2  rownames: 1 2 3 NaN 
+== character ids, one NA 
+  [,1] [,2]
+a   10   50
+b   30   40
+c   60   NA
+dim: 3 2  rownames: a b c 
+== character ids, NA_character_ 
+  [,1] [,2]
+a   10   50
+b   30   40
+c   60   NA
+dim: 3 2  rownames: a b c 
+== a missing value of the data, id given 
+  [,1] [,2] [,3]
+1   10   NA   50
+2   30   40   NA
+3   60   NA   NA
+dim: 3 3  rownames: 1 2 3 
+== a missing value of the data and its id NA 
+  [,1] [,2]
+1   10   50
+2   30   40
+3   60   NA
+dim: 3 2  rownames: 1 2 3 
+== every id NA 
+ERROR: invalid 'type' (list) of argument 
+== the only id of a sample NA (sample 3 gone) 
+  [,1] [,2] [,3]
+1   10   20   50
+2   30   40   NA
+dim: 2 3  rownames: 1 2 

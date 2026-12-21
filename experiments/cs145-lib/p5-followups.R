@@ -1,0 +1,30 @@
+# cs145-lib probe 5: follow-ups of probe 4 (plot.lm id.n range, loglm start values, ppr optlevel, profile.mle alpha,
+# mvrnorm, metafor level edges). Public calls only.
+suppressPackageStartupMessages({ library(MASS); library(stats4); library(metafor) })
+tr <- function(label, e) {
+  ws <- character(0)
+  v <- tryCatch(withCallingHandlers(e, warning = function(w) { ws <<- c(ws, conditionMessage(w)); invokeRestart("muffleWarning") }),
+    error = function(err) list(err = paste("ERROR", conditionMessage(err))))
+  out <- if (is.list(v) && !is.null(v$err)) v$err else paste(format(unlist(v), digits = 10), collapse = " ")
+  cat(label, ":", out, if (length(ws)) paste("[warnings:", paste(unique(ws), collapse = "; "), "]"), "\n")
+}
+pdf(NULL)
+lmf <- lm(y ~ x, data.frame(x = c(1, 2, 3, 4, 10), y = c(1.1, 1.9, 3.2, 3.9, 7)))
+for (k in c(0, -0.5, 5, 5.5, 6, 2.5)) tr(paste("plot.lm id.n", k), { plot(lmf, id.n = k); "drawn" })
+tab <- array(c(10, 20, 30, 40, 12, 18, 25, 35), dim = c(2, 2, 2), dimnames = list(A = c("a1", "a2"), B = c("b1", "b2"), C = c("c1", "c2")))
+st <- function(v) array(c(v, 1, 1, 1, 1, 1, 1, 1), c(2, 2, 2))
+for (v in c(0, 2, 0.5, -1)) tr(paste("loglm start first", v), loglm(~ A * B + C, tab, start = st(v))$deviance)
+tr("loglm start all 2", loglm(~ A * B + C, tab, start = array(2, c(2, 2, 2)))$deviance)
+xx <- matrix(c(0.1, 0.4, 0.5, 0.2, 0.9, 0.8, 0.3, 0.9, 0.7, 0.1, 0.2, 0.6, 0.8, 0.5, 0.6, 0.3, 0.4, 0.7, 1, 0.9), ncol = 2, byrow = TRUE)
+yy <- sin(2 * (xx[, 1] + xx[, 2]))
+for (o in c(0, 1, 2, 3, 0.5, -1)) tr(paste("ppr nterms 1 optlevel", o), { f <- ppr(xx, yy, nterms = 1, optlevel = o); c(f$gof, f$gofn, f$alpha) })
+for (o in c(0, 1, 2, 0.5, 1.5, -1)) tr(paste("ppr nterms 2 max 3 optlevel", o), { f <- ppr(xx, yy, nterms = 2, max.terms = 3, optlevel = o); c(f$gof, f$gofn) })
+yp <- c(26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8)
+nll <- function(lambda = 5) -sum(dpois(yp, lambda, log = TRUE))
+fit <- mle(nll, start = list(lambda = 5), method = "BFGS")
+for (a in c(1e-300, 0.5, 0.999999, -0.1)) tr(paste("profile.mle alpha", a), { p <- profile(fit, alpha = a); length(p@profile$lambda$z) })
+yi <- c(0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4); vi <- c(0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02)
+f <- rma(yi, vi)
+for (l in c(100, 100.0001, 150, 99, 1, 0.5, NA)) tr(paste("confint.rma level", l), confint(f, level = l)$random[1, ])
+for (l in c(-1e-6, 150)) tr(paste("rma level", l), { g <- rma(yi, vi, level = l); c(g$ci.lb, g$ci.ub) })
+for (l in c(150, 100)) tr(paste("predict.rma level", l), unlist(predict(f, level = l))[1:4])

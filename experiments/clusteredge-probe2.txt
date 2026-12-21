@@ -1,0 +1,117 @@
+=== PROBE_STEP=classInt
+step classIntervals bclust
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+In addition: Warning message:
+In classIntervals(x, style = "bclust", verbose = FALSE) :
+  jittering in bclust
+  error: bclust failed after jittering
+
+ *** caught segfault ***
+address 0x700000016, cause 'memory not mapped'
+
+An irrecoverable exception occurred. R is aborting now ...
+=== PROBE_STEP=classIntervalsUnscaled
+step classIntervals bclust unscaled
+  gc ok
+END
+=== PROBE_STEP=bclust
+step e1071 bclust, seed 1
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 2
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 3
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 4
+  error: Could not find valid cluster solution in 20 replications
+
+  gc ok
+step e1071 bclust, seed 5
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 6
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 7
+  error: Could not find valid cluster solution in 20 replications
+
+  gc ok
+step e1071 bclust, seed 8
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 9
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust, seed 10
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+END
+=== PROBE_STEP=jitter
+step e1071 bclust on jitter(x), seed 1
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 2
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 3
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 4
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 5
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 6
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 7
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 8
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 9
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+step e1071 bclust on jitter(x), seed 10
+  error: Could not find valid cluster solution in 20 replications
+
+  gc ok
+END
+=== PROBE_STEP=kmeans
+step kmeans on a bootstrap sample 1
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 2
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 3
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 4
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 5
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 6
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 7
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 8
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 9
+  error: NA/NaN/Inf in foreign function call (arg 1)
+  gc ok
+step kmeans on a bootstrap sample 10
+  gc ok
+END

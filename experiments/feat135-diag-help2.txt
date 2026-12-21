@@ -1,0 +1,944 @@
+smooth                  package:pROC                   R Documentation
+
+_S_m_o_o_t_h _a _R_O_C _c_u_r_v_e
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function smoothes a ROC curve of numeric predictor. By
+     default, a binormal smoothing is performed, but density or custom
+     smoothings are supported.
+
+_U_s_a_g_e:
+
+     smooth(...)
+     ## Default S3 method:
+     smooth(...)
+     ## S3 method for class 'roc'
+     smooth(roc,
+     method=c("binormal", "density", "fitdistr", "logcondens",
+     "logcondens.smooth"), n=512, bw = "nrd0", density=NULL,
+     density.controls=density, density.cases=density,
+     start=NULL, start.controls=start, start.cases=start, 
+     reuse.auc=TRUE, reuse.ci=FALSE, ...)
+     ## S3 method for class 'smooth.roc'
+     smooth(smooth.roc, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+roc, smooth.roc: a “roc” object from the ‘roc’ function, or a
+          “smooth.roc” object from the ‘smooth’ function.
+
+  method: “binormal”, “density”, “fitdistr”, “logcondens”,
+          “"logcondens.smooth"”.
+
+       n: the number of equally spaced points where the smoothed curve
+          will be calculated.
+
+      bw: if ‘method="density"’ and ‘density.controls’ and
+          ‘density.cases’ are not provided, ‘bw’ is passed to ‘density’
+          to determine the bandwidth of the density Can be a character
+          string (“nrd0”, “nrd”, “ucv”, “bcv” or “SJ”, but any name
+          matching a function prefixed with “bw.” is supported) or a
+          numeric value, as described in ‘density’.  Defaults to
+          “nrd0”.
+
+density, density.controls, density.cases: if ‘method="density"’, a
+          numeric value of density (over the y axis) or a function
+          returning a density (such as ‘density’. If
+          ‘method="fitdistr"’, a ‘densfun’ argument for ‘fitdistr’.  If
+          the value is different for control and case observations,
+          ‘density.controls’ and ‘density.cases’ can be employed
+          instead, otherwise ‘density’ will be propagated to both
+          ‘density.controls’ and ‘density.cases’.
+
+start, start.controls, start.cases: if ‘method="fitdistr"’, optionnal
+          ‘start’ arguments for . ‘start.controls’ and ‘start.cases’
+          allows to specify different distributions for controls and
+          cases.
+
+reuse.auc, reuse.ci: if ‘TRUE’ (default for reuse.auc) and the “roc”
+          objects contain “auc” or “ci” fields, re-use these
+          specifications to regenerate ‘auc’ or ‘ci’ on the smoothed
+          ROC curve with the original parameters. If ‘FALSE’, the
+          object returned will not contain “auc” or “ci” fields. It is
+          currently not possible to redefine ‘auc’ and ‘ci’ options
+          directly: you need to call ‘auc’ or ‘ci’ later for that.
+
+     ...: further arguments passed to or from other methods, and
+          especially to ‘density’ (only ‘cut’, ‘adjust’, and ‘kernel’,
+          plus ‘window’ for compatibility with S+) and ‘fitdistr’.
+
+_D_e_t_a_i_l_s:
+
+     If ‘method="binormal"’, a linear model is fitted to the quantiles
+     of the sensitivities and specificities. Smoothed sensitivities and
+     specificities are then generated from this model on ‘n’ points.
+     This simple approach was found to work well for most ROC curves,
+     but it may produce hooked smooths in some situations (see in
+     Hanley (1988)).
+
+     With ‘method="density"’, the ‘density’ function is employed to
+     generate a smooth kernel density of the control and case
+     observations as described by Zhou _et al._ (1997), unless
+     ‘density.controls’ or ‘density.cases’ are provided directly. ‘bw’
+     can be given to specify a bandwidth to use with ‘density’. It can
+     be a numeric value or a character string (“nrd0”, “nrd”, “ucv”,
+     “bcv” or “SJ”, but any name matching a function prefixed with
+     “bw.” is supported). In the case of a character string, the whole
+     predictor data is employed to determine the numeric value to use
+     on both controls and cases.  Depending on your data, it might be a
+     good idea to specify the ‘kernel’ argument for ‘density’. By
+     default, “gaussian” is used, but “epanechnikov”, “rectangular”,
+     “triangular”, “biweight”, “cosine” and “optcosine” are supported.
+     As all the kernels are symetrical, it might help to normalize the
+     data first (that is, before calling ‘roc’), for example with
+     quantile normalization:
+
+         norm.x <- qnorm(rank(x)/(length(x)+1))
+         smooth(roc(response, norm.x, ...), ...)
+     
+     Additionally, ‘density’ can be a function which must return either
+     a numeric vector of densities over the y axis or a list with a “y”
+     item like the ‘density’ function. It must accept the following
+     input:
+
+         density.fun(x, n, from, to, bw, kernel, ...)
+     
+     It is important to honour ‘n’, ‘from’ and ‘to’ in order to have
+     the densities evaluated on the same points for controls and cases.
+     Failing to do so and returning densities of different length will
+     produce an error. It is also a good idea to use a constant
+     smoothing parameter (such as ‘bw’) especially when controls and
+     cases have a different number of observations, to avoid producing
+     smoother or rougher densities.
+
+     If ‘method="fitdistr"’, the ‘fitdistr’ function from the ‘MASS’
+     package is employed to fit parameters for the density function
+     ‘density’ with optionnal start parameters ‘start’. The density
+     function are fitted separately in control (‘density.controls’,
+     ‘start.controls’) and case observations (‘density.cases’,
+     ‘start.cases’). ‘density’ can be one of the character values
+     allowed by ‘fitdistr’ or a density function (such as ‘dnorm’,
+     ‘dweibull’, ...).
+
+     The ‘method="logcondens"’ and ‘method="logcondens.smooth"’ use the
+     ‘logcondens’ package to generate a non smoothed or smoothed
+     (respectively) log-concave density estimate of of the control and
+     case observation with the logConROC function.
+
+     ‘smooth.default’ forces the usage of the ‘smooth’ function in the
+     ‘stats’ package, so that other code relying on ‘smooth’ should
+     continue to function normally.
+
+     Smoothed ROC curves can be passed to smooth again. In this case,
+     the smoothing is not re-applied on the smoothed ROC curve but the
+     original “roc” object will be re-used.
+
+     Note that a ‘smooth.roc’ curve has no threshold.
+
+_V_a_l_u_e:
+
+     A list of class “smooth.roc” with the following fields:
+
+sensitivities: the smoothed sensitivities defining the ROC curve.
+
+specificities: the smoothed specificities defining the ROC curve.
+
+ percent: if the sensitivities, specificities and AUC are reported in
+          percent, as defined in argument.
+
+direction: the direction of the comparison, as defined in argument.
+
+    call: how the function was called. See ‘match.call’ for more
+          details.
+
+smoothing.args: a list of the arguments used for the smoothing. Will
+          serve to apply the smoothing again in further bootstrap
+          operations.
+
+     auc: if the original ROC curve contained an AUC, it is computed
+          again on the smoothed ROC.
+
+      ci: if the original ROC curve contained a CI, it is computed
+          again on the smoothed ROC.
+
+fit.controls, fit.cases: with ‘method="fitdistr"’ only: the result of
+          ‘MASS’'s ‘fitdistr’ function for controls and cases, with an
+          additional “densfun” item indicating the density function, if
+          possible as character.
+
+logcondens: with ‘method="logcondens"’ and ‘method="logcondens.smooth"’
+          only: the result of ‘logcondens’'s logConROC function.
+
+   model: with ‘method="binormal"’ only: the linear model from ‘lm’
+          used to smooth the ROC curve.
+
+  _A_t_t_r_i_b_u_t_e_s:
+
+       Additionally, the original ‘roc’ object is stored as a “roc”
+       attribute.
+
+
+_E_r_r_o_r_s:
+
+     The message “The 'density' function must return a numeric vector
+     or a list with a 'y' item.” will be displayed if the ‘density’
+     function did not return a valid output. The message “Length of
+     'density.controls' and 'density.cases' differ.” will be displayed
+     if the returned value differ in length.
+
+     Binormal smoothing cannot smooth ROC curve defined by only one
+     point. Any such attempt will fail with the error “ROC curve not
+     smoothable (not enough points).”.
+
+     If the smooth ROC curve was generated by ‘roc’ with
+     ‘density.controls’ and ‘density.cases’ numeric arguments, it
+     cannot be smoothed and the error “Cannot smooth a ROC curve
+     generated directly with numeric 'density.controls' and
+     'density.cases'.” is produced.
+
+     ‘fitdistr’ and ‘density’ smoothing methods require a numeric
+     ‘predictor’. If the ROC curve to smooth was generated with an
+     ordered factor only binormal smoothing can be applied and the
+     message “ROC curves of ordered predictors can be smoothed only
+     with binormal smoothing.” is displayed otherwise.
+
+     ‘fitdistr’, ‘logcondens’ and ‘logcondens.smooth’ methods require
+     additional packages. If not available, the following message will
+     be displayed with the required command to install the package:
+     “Package ? not available, required with method='?'.  Please
+     install it with 'install.packages("?")'.  ”
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     James E. Hanley (1988) ``The robustness of the ``binormal''
+     assumptions used in fitting ROC curves''. _Medical Decision
+     Making_ *8*, 197-203.
+
+     Lutz Duembgen, Kaspar Rufibach (2011) ``logcondens: Computations
+     Related to Univariate Log-Concave Density Estimation''. _Journal
+     of Statistical Software_, *39*, 1-28. URL:
+     doi:10.18637/jss.v039.i06 <https://doi.org/10.18637/jss.v039.i06>.
+
+     Xavier Robin, Natacha Turck, Alexandre Hainard, _et al._ (2011)
+     ``pROC: an open-source package for R and S+ to analyze and compare
+     ROC curves''. _BMC Bioinformatics_, *7*, 77.  DOI:
+     doi:10.1186/1471-2105-12-77
+     <https://doi.org/10.1186/1471-2105-12-77>.
+
+     Kaspar Rufibach (2011) ``A Smooth ROC Curve Estimator Based on
+     Log-Concave Density Estimates''.  _The International Journal of
+     Biostatistics_, *8*, accepted. DOI: doi:10.1515/1557-4679.1378
+     <https://doi.org/10.1515/1557-4679.1378>. arXiv: arXiv:1103.1787.
+
+     William N. Venables, Brian D. Ripley (2002). ``Modern Applied
+     Statistics with S''. New York, Springer.  Google books.
+
+     Kelly H. Zou, W. J. Hall and David E. Shapiro (1997) ``Smooth
+     non-parametric receiver operating characteristic (ROC) curves for
+     continuous diagnostic tests''. _Statistics in Medicine_ *18*,
+     2143-2156. DOI:
+     doi:10.1002/(SICI)1097-0258(19971015)16:19<2143::AID-SIM655>3.0.CO;2-3
+     <https://doi.org/10.1002/%28SICI%291097-0258%2819971015%2916%3A19%3C2143%3A%3AAID-SIM655%3E3.0.CO%3B2-3>.
+
+_S_e_e _A_l_s_o:
+
+     ‘roc’
+
+     CRAN packages ‘MASS’ and ‘logcondens’ employed in this function.
+
+_E_x_a_m_p_l_e_s:
+
+     data(aSAH)
+     
+     ##  Basic example
+     rocobj <- roc(aSAH$outcome, aSAH$s100b)
+     smooth(rocobj)
+     # or directly with roc()
+     roc(aSAH$outcome, aSAH$s100b, smooth=TRUE)
+     
+     # plotting
+     plot(rocobj)
+     rs <- smooth(rocobj, method="binormal")
+     plot(rs, add=TRUE, col="green")
+     rs2 <- smooth(rocobj, method="density")
+     plot(rs2, add=TRUE, col="blue")
+     if (requireNamespace("MASS")) {
+     rs3 <- smooth(rocobj, method="fitdistr", density="lognormal")
+     plot(rs3, add=TRUE, col="magenta")
+     }
+     if (requireNamespace("logcondens")) {
+     rs4 <- smooth(rocobj, method="logcondens")
+     plot(rs4, add=TRUE, col="brown")
+     rs5 <- smooth(rocobj, method="logcondens.smooth")
+     plot(rs5, add=TRUE, col="orange")
+     }
+     legend("bottomright", legend=c("Empirical", "Binormal", "Density", "Log-normal",
+                                    "Log-concave density", "Smoothed log-concave density"),
+            col=c("black", "green", "blue", "magenta", "brown", "orange"), lwd=2)
+     
+     ## Advanced smoothing
+     
+     if (requireNamespace("MASS")) {
+     # if we know the distributions are normal with sd=0.1 and an unknown mean:
+     smooth(rocobj, method="fitdistr", density=dnorm, start=list(mean=1), sd=.1)
+     # different distibutions for controls and cases:
+     smooth(rocobj, method="fitdistr", density.controls="normal", density.cases="lognormal")
+     }
+     
+     # with densities
+     bw <- bw.nrd0(rocobj$predictor)
+     density.controls <- density(rocobj$controls, from=min(rocobj$predictor) - 3 * bw,
+                                 to=max(rocobj$predictor) + 3*bw, bw=bw, kernel="gaussian")
+     density.cases <- density(rocobj$cases, from=min(rocobj$predictor) - 3 * bw,
+                                 to=max(rocobj$predictor) + 3*bw, bw=bw, kernel="gaussian")
+     smooth(rocobj, method="density", density.controls=density.controls$y, 
+            density.cases=density.cases$y)
+     # which is roughly what is done by a simple:
+     smooth(rocobj, method="density")
+     
+     ## Not run:
+     
+     ## Smoothing artificial ROC curves
+     
+     rand.unif <- runif(1000, -1, 1)
+     rand.exp <- rexp(1000)
+     rand.norm <- 
+     rnorm(1000)
+     
+     # two normals
+     roc.norm <- roc(controls=rnorm(1000), cases=rnorm(1000)+1, plot=TRUE)
+     plot(smooth(roc.norm), col="green", lwd=1, add=TRUE)
+     plot(smooth(roc.norm, method="density"), col="red", lwd=1, add=TRUE)
+     if (requireNamespace("MASS")) {
+     plot(smooth(roc.norm, method="fitdistr"), col="blue", lwd=1, add=TRUE)
+     }
+     if (requireNamespace("logcondens")) {
+     plot(smooth(roc.norm, method="logcondens"), col="brown", lwd=1, add=TRUE)
+     plot(smooth(roc.norm, method="logcondens.smooth"), col="orange", lwd=1, add=TRUE)
+     }
+     legend("bottomright", legend=c("empirical", "binormal", "density", "fitdistr",
+                                    "logcondens", "logcondens.smooth"), 
+            col=c(par("fg"), "green", "red", "blue", "brown", "orange"), lwd=c(2, 1, 1, 1))
+            
+     # deviation from the normality
+     roc.norm.exp <- roc(controls=rnorm(1000), cases=rexp(1000), plot=TRUE)
+     plot(smooth(roc.norm.exp), col="green", lwd=1, add=TRUE)
+     plot(smooth(roc.norm.exp, method="density"), col="red", lwd=1, add=TRUE)
+     if (requireNamespace("MASS")) {
+     # Wrong fitdistr: normality assumed by default
+     plot(smooth(roc.norm.exp, method="fitdistr"), col="blue", lwd=1, add=TRUE)
+     # Correct fitdistr
+     plot(smooth(roc.norm.exp, method="fitdistr", density.controls="normal",
+                 density.cases="exponential"), col="purple", lwd=1, add=TRUE)
+     }
+     if (requireNamespace("logcondens")) {
+     plot(smooth(roc.norm.exp, method="logcondens"), col="brown", lwd=1, add=TRUE)
+     plot(smooth(roc.norm.exp, method="logcondens.smooth"), col="orange", lwd=1, add=TRUE)
+     }
+     legend("bottomright", legend=c("empirical", "binormal", "density",
+                                    "wrong fitdistr", "correct fitdistr",
+                                    "logcondens", "logcondens.smooth"),
+            col=c(par("fg"), "green", "red", "blue", "purple", "brown", "orange"), lwd=c(2, 1, 1, 1, 1))
+     
+     # large deviation from the normality
+     roc.unif.exp <- roc(controls=runif(1000, 2, 3), cases=rexp(1000)+2, plot=TRUE)
+     plot(smooth(roc.unif.exp), col="green", lwd=1, add=TRUE)
+     plot(smooth(roc.unif.exp, method="density"), col="red", lwd=1, add=TRUE)
+     plot(smooth(roc.unif.exp, method="density", bw="ucv"), col="magenta", lwd=1, add=TRUE)
+     if (requireNamespace("MASS")) {
+     # Wrong fitdistr: normality assumed by default (uniform distributions not handled)
+     plot(smooth(roc.unif.exp, method="fitdistr"), col="blue", lwd=1, add=TRUE)
+     }
+     if (requireNamespace("logcondens")) {
+     plot(smooth(roc.unif.exp, method="logcondens"), col="brown", lwd=1, add=TRUE)
+     plot(smooth(roc.unif.exp, method="logcondens.smooth"), col="orange", lwd=1, add=TRUE)
+     }
+     legend("bottomright", legend=c("empirical", "binormal", "density",
+                                    "density ucv", "wrong fitdistr",
+                                    "logcondens", "logcondens.smooth"),
+            col=c(par("fg"), "green", "red", "magenta", "blue", "brown", "orange"), lwd=c(2, 1, 1, 1, 1))
+     ## End(Not run)
+     
+     
+     # 2 uniform distributions with a custom density function
+     unif.density <- function(x, n, from, to, bw, kernel, ...) {
+       smooth.x <- seq(from=from, to=to, length.out=n)
+       smooth.y <- dunif(smooth.x, min=min(x), max=max(x))
+       return(smooth.y)
+     }
+     roc.unif <- roc(controls=runif(1000, -1, 1), cases=runif(1000, 0, 2), plot=TRUE)
+     s <- smooth(roc.unif, method="density", density=unif.density)
+     plot(roc.unif)
+     plot(s, add=TRUE, col="grey")
+     
+     ## Not run:
+     
+     # you can bootstrap a ROC curve smoothed with a density function:
+     ci(s, boot.n=100)
+     ## End(Not run)
+     
+
+multiclass.roc              package:pROC               R Documentation
+
+_M_u_l_t_i-_c_l_a_s_s _A_U_C
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function builds builds multiple ROC curve to compute the
+     multi-class AUC as defined by Hand and Till.
+
+_U_s_a_g_e:
+
+     multiclass.roc(...)
+     ## S3 method for class 'formula'
+     multiclass.roc(formula, data, ...)
+     ## Default S3 method:
+     multiclass.roc(response, predictor,
+     levels=base::levels(as.factor(response)), 
+     percent=FALSE, direction = c("auto", "<", ">"), ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+response: a factor, numeric or character vector of responses (true
+          class), typically encoded with 0 (controls) and 1 (cases), as
+          in ‘roc’.
+
+predictor: either a numeric vector, containing the value of each
+          observation, as in ‘roc’, or, a matrix giving the decision
+          value (e.g. probability) for each class.
+
+ formula: a formula of the type ‘response~predictor’.
+
+    data: a matrix or data.frame containing the variables in the
+          formula. See ‘model.frame’ for more details.
+
+  levels: the value of the response for controls and cases
+          respectively. In contrast with ‘levels’ argument to ‘roc’,
+          all the levels are used and combined to compute the
+          multiclass AUC.
+
+ percent: if the sensitivities, specificities and AUC must be given in
+          percent (‘TRUE’) or in fraction (‘FALSE’, default).
+
+direction: in which direction to make the comparison?  “auto” (default
+          for univariate curves): automatically define in which group
+          the median is higher and take the direction accordingly.  Not
+          available for multivariate curves.  “>” (default for
+          multivariate curves): if the predictor values for the control
+          group are higher than the values of the case group (controls
+          > t >= cases).  “<”: if the predictor values for the control
+          group are lower or equal than the values of the case group
+          (controls < t <= cases).
+
+     ...: further arguments passed to ‘roc’.
+
+_D_e_t_a_i_l_s:
+
+     This function performs multiclass AUC as defined by Hand and Till
+     (2001). A multiclass AUC is a mean of several ‘auc’ and cannot be
+     plotted. Only AUCs can be computed for such curves. Confidence
+     intervals, standard deviation, smoothing and comparison tests are
+     not implemented.
+
+     The ‘multiclass.roc’ function can handle two types of datasets:
+     uni- and multi-variate. In the univariate case, a single
+     ‘predictor’ vector is passed and all the combinations of responses
+     are assessed. I the multivariate case, a ‘matrix’ or ‘data.frame’
+     is passed as ‘predictor’. The columns must be named according to
+     the levels of the ‘response’.
+
+     This function has been much less tested than the rest of the
+     package and is more subject to bugs. Please report them if you
+     find one.
+
+_V_a_l_u_e:
+
+     If ‘predictor’ is a vector, a list of class “multiclass.roc”
+     (univariate) or “mv.multiclass.roc” (multivariate), with the
+     following fields:
+
+     auc: if called with ‘auc=TRUE’, a numeric of class “auc” as
+          defined in ‘auc’. Note that this is not the standard AUC but
+          the multi-class AUC as defined by Hand and Till.
+
+      ci: if called with ‘ci=TRUE’, a numeric of class “ci” as defined
+          in ‘ci’.
+
+response: the response vector as passed in argument. If ‘NA’ values
+          were removed, a ‘na.action’ attribute similar to ‘na.omit’
+          stores the row numbers.
+
+predictor: the predictor vector as passed in argument. If ‘NA’ values
+          were removed, a ‘na.action’ attribute similar to ‘na.omit’
+          stores the row numbers.
+
+  levels: the levels of the response as defined in argument.
+
+ percent: if the sensitivities, specificities and AUC are reported in
+          percent, as defined in argument.
+
+    call: how the function was called. See ‘match.call’ for more
+          details.
+
+_W_a_r_n_i_n_g_s:
+
+     If ‘response’ is an ordered factor and one of the levels specified
+     in ‘levels’ is missing, a warning is issued and the level is
+     ignored.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     David J. Hand and Robert J. Till (2001). A Simple Generalisation
+     of the Area Under the ROC Curve for Multiple Class Classification
+     Problems. _Machine Learning_ *45*(2), p. 171-186. DOI:
+     doi:10.1023/A:1010920819831
+     <https://doi.org/10.1023/A%3A1010920819831>.
+
+_S_e_e _A_l_s_o:
+
+     ‘auc’
+
+_E_x_a_m_p_l_e_s:
+
+     ####
+     # Examples for a univariate decision value
+     ####
+     data(aSAH)
+     
+     # Basic example
+     multiclass.roc(aSAH$gos6, aSAH$s100b)
+     # Produces an innocuous warning because one level has no observation
+     
+     # Select only 3 of the aSAH$gos6 levels:
+     multiclass.roc(aSAH$gos6, aSAH$s100b, levels=c(3, 4, 5))
+     
+     # Give the result in percent
+     multiclass.roc(aSAH$gos6, aSAH$s100b, percent=TRUE)
+     
+     ####
+     # Examples for multivariate decision values (e.g. class probabilities)
+     ####
+     
+     ## Not run:
+     
+     # Example with a multinomial log-linear model from nnet
+     # We use the iris dataset and split into a training and test set
+     requireNamespace("nnet")
+     data(iris)
+     iris.sample <- sample(1:150)
+     iris.train <- iris[iris.sample[1:75],]
+     iris.test <- iris[iris.sample[76:150],]
+     mn.net <- nnet::multinom(Species ~ ., iris.train)
+     
+     # Use predict with type="prob" to get class probabilities
+     iris.predictions <- predict(mn.net, newdata=iris.test, type="prob")
+     head(iris.predictions)
+     
+     # This can be used directly in multiclass.roc:
+     multiclass.roc(iris.test$Species, iris.predictions)
+     ## End(Not run)
+     
+     
+     
+     # Let's see an other example with an artificial dataset
+     n <- c(100, 80, 150)
+     responses <- factor(c(rep("X1", n[1]), rep("X2", n[2]), rep("X3", n[3])))
+     # construct prediction matrix: one column per class
+     
+     preds <- lapply(n, function(x) runif(x, 0.4, 0.6))
+     predictor <- as.matrix(data.frame(
+                     "X1" = c(preds[[1]], runif(n[2] + n[3], 0, 0.7)),
+                     "X2" = c(runif(n[1], 0.1, 0.4), preds[[2]], runif(n[3], 0.2, 0.8)),
+                     "X3" = c(runif(n[1] + n[2], 0.3, 0.7), preds[[3]])
+                  ))
+     multiclass.roc(responses, predictor)
+     
+     # One can change direction , partial.auc, percent, etc:
+     multiclass.roc(responses, predictor, direction = ">")
+     multiclass.roc(responses, predictor, percent = TRUE, 
+             partial.auc = c(100, 90), partial.auc.focus = "se")
+     
+     
+     # Limit set of levels
+     multiclass.roc(responses, predictor, levels = c("X1", "X2"))
+     # Use with formula. Here we need a data.frame to store the responses as characters
+     data <- cbind(as.data.frame(predictor), "response" = responses)
+     multiclass.roc(response ~ X1+X3, data)
+     
+
+ci.coords                 package:pROC                 R Documentation
+
+_C_o_m_p_u_t_e _t_h_e _c_o_n_f_i_d_e_n_c_e _i_n_t_e_r_v_a_l _o_f _a_r_b_i_t_r_a_r_y _c_o_o_r_d_i_n_a_t_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function computes the confidence interval (CI) of the
+     coordinates of a ROC curves with the ‘coords’ function.
+
+_U_s_a_g_e:
+
+     # ci.coords(...)
+     ## S3 method for class 'roc'
+     ci.coords(roc, x,
+     input="threshold",
+     ret=c("threshold", "specificity", "sensitivity"),
+     best.method=c("youden", "closest.topleft"), best.weights=c(1, 0.5),
+     best.policy = c("stop", "omit", "random"),
+     conf.level=0.95, boot.n=2000,
+     boot.stratified=TRUE,
+     progress = NULL, ...) 
+     ## S3 method for class 'formula'
+     ci.coords(formula, data, ...)
+     ## S3 method for class 'smooth.roc'
+     ci.coords(smooth.roc, x,
+     input=c("specificity", "sensitivity"), ret=c("specificity", "sensitivity"),
+     best.method=c("youden", "closest.topleft"), best.weights=c(1, 0.5),
+     best.policy = c("stop", "omit", "random"),
+     conf.level=0.95, boot.n=2000,
+     boot.stratified=TRUE,
+     progress = NULL, ...)
+     ## Default S3 method:
+     ci.coords(response, predictor, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+roc, smooth.roc: a “roc” object from the ‘roc’ function, or a
+          “smooth.roc” object from the ‘smooth’ function.
+
+response, predictor: arguments for the ‘roc’ function.
+
+formula, data: a formula (and possibly a data object) of type
+          response~predictor for the ‘roc’ function.
+
+x, input, ret, best.method, best.weights: Arguments passed to ‘coords’.
+          See there for more details. The only difference is on the ‘x’
+          argument which cannot be “all” or “local maximas”.
+
+best.policy: The policy follow when multiple “best” thresholds are
+          returned by ‘coords’.  “stop” will abort the processing with
+          ‘stop’ (default), “omit” will ignore the sample (as in ‘NA’)
+          and “random” will select one of the threshold randomly.
+
+conf.level: the width of the confidence interval as [0,1], never in
+          percent. Default: 0.95, resulting in a 95% CI.
+
+  boot.n: the number of bootstrap replicates. Default: 2000.
+
+boot.stratified: should the bootstrap be stratified (default, same
+          number of cases/controls in each replicate than in the
+          original sample) or not.
+
+progress: DEPRECATED. A value other than ‘NULL’ will produce a warning.
+          The argument will be removed in a future version.
+
+     ...: further arguments passed to or from other methods, especially
+          arguments for ‘roc’ and ‘ci.coords.roc’ when calling
+          ‘ci.coords.default’ or ‘ci.coords.formula’.  Arguments for
+          ‘txtProgressBar’ (only ‘char’ and ‘style’) if applicable.
+
+_D_e_t_a_i_l_s:
+
+     ‘ci.coords.formula’ and ‘ci.coords.default’ are convenience
+     methods that build the ROC curve (with the ‘roc’ function) before
+     calling ‘ci.coords.roc’. You can pass them arguments for both
+     ‘roc’ and ‘ci.coords.roc’. Simply use ‘ci.coords’ that will
+     dispatch to the correct method.
+
+     This function creates ‘boot.n’ bootstrap replicate of the ROC
+     curve, and evaluates the coordinates specified by the ‘x’,
+     ‘input’, ‘ret’, ‘best.method’ and ‘best.weights’ arguments. Then
+     it computes the confidence interval as the percentiles given by
+     ‘conf.level’.
+
+     When ‘x="best"’, the best threshold is determined at each
+     bootstrap iteration, effectively assessing the confidence interval
+     of choice of the "best" threshold itself.  This differs from the
+     behavior of ‘ci.thresholds’, where the "best" threshold is
+     assessed on the given ROC curve before resampling.
+
+     For more details about the bootstrap, see the Bootstrap section in
+     this package's documentation.
+
+_V_a_l_u_e:
+
+     *Note:* changed in version 1.16.
+
+     A list of the same length as ‘ret’ and named as ‘ret’, and of
+     class “ci.thresholds”, “ci” and “list” (in this order).
+
+     Each element of the list is a matrix of the confidence intervals
+     with rows given by ‘x’ and with 3 columns, the lower bound of the
+     CI, the median, and the upper bound of the CI.
+
+     Additionally, the list has the following attributes:
+
+conf.level: the width of the CI, in fraction.
+
+  boot.n: the number of bootstrap replicates.
+
+boot.stratified: whether or not the bootstrapping was stratified.
+
+   input: the input coordinate, as given in argument.
+
+       x: the coordinates used to calculate the CI, as given in
+          argument.
+
+     ret: the return values, as given in argument or substituted by
+          ‘link{coords}’.
+
+     roc: the object of class “roc” that was used to compute the CI.
+
+_W_a_r_n_i_n_g_s:
+
+     If ‘boot.stratified=FALSE’ and the sample has a large imbalance
+     between cases and controls, it could happen that one or more of
+     the replicates contains no case or control observation, producing
+     a ‘NA’ area.  The warning “NA value(s) produced during bootstrap
+     were ignored.” will be issued and the observation will be ignored.
+     If you have a large imbalance in your sample, it could be safer to
+     keep ‘boot.stratified=TRUE’.
+
+     This warning will also be displayed if you chose ‘best.policy =
+     "omit"’ and a ROC curve with multiple “best” threshold was
+     generated during at least one of the replicates.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     James Carpenter and John Bithell (2000) ``Bootstrap condence
+     intervals: when, which, what? A practical guide for medical
+     statisticians''.  _Statistics in Medicine_ *19*, 1141-1164.  DOI:
+     doi:10.1002/(SICI)1097-0258(20000515)19:9<1141::AID-SIM479>3.0.CO;2-F
+     <https://doi.org/10.1002/%28SICI%291097-0258%2820000515%2919%3A9%3C1141%3A%3AAID-SIM479%3E3.0.CO%3B2-F>.
+
+     Tom Fawcett (2006) ``An introduction to ROC analysis''. _Pattern
+     Recognition Letters_ *27*, 861-874. DOI:
+     doi:10.1016/j.patrec.2005.10.010
+     <https://doi.org/10.1016/j.patrec.2005.10.010>.
+
+     Hadley Wickham (2011) ``The Split-Apply-Combine Strategy for Data
+     Analysis''. _Journal of Statistical Software_, *40*, 1-29.  URL:
+     doi:10.18637/jss.v040.i01 <https://doi.org/10.18637/jss.v040.i01>.
+
+_S_e_e _A_l_s_o:
+
+     ‘roc’, ‘coords’, ‘ci’
+
+_E_x_a_m_p_l_e_s:
+
+     # Create a ROC curve:
+     data(aSAH)
+     roc1 <- roc(aSAH$outcome, aSAH$s100b)
+     
+     
+     ## Basic example ##
+     ## Not run:
+     
+     ci.coords(roc1, x="best", input = "threshold", 
+               ret=c("specificity", "ppv", "tp"))
+     
+     
+     ## More options ##
+     ci.coords(roc1, x=0.9, input = "sensitivity", ret="specificity")
+     ci.coords(roc1, x=0.9, input = "sensitivity", ret=c("specificity", "ppv", "tp"))
+     ci.coords(roc1, x=c(0.1, 0.5, 0.9), input = "sensitivity", ret="specificity")
+     ci.coords(roc1, x=c(0.1, 0.5, 0.9), input = "sensitivity", ret=c("specificity", "ppv", "tp"))
+     
+     # Return everything we can:
+     rets <- c("threshold", "specificity", "sensitivity", "accuracy", "tn", "tp", "fn", "fp", "npv", 
+               "ppv", "1-specificity", "1-sensitivity", "1-accuracy", "1-npv", "1-ppv")
+     ci.coords(roc1, x="best", input = "threshold", ret=rets)
+     ## End(Not run)
+     
+     
+     
+     ## On smoothed ROC curves with bootstrap ##
+     ## Not run:
+     
+     ci.coords(smooth(roc1), x=0.9, input = "sensitivity", ret=c("specificity", "ppv", "tp"))
+     ## End(Not run)
+     
+
+ci.thresholds               package:pROC               R Documentation
+
+_C_o_m_p_u_t_e _t_h_e _c_o_n_f_i_d_e_n_c_e _i_n_t_e_r_v_a_l _o_f _t_h_r_e_s_h_o_l_d_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function computes the confidence interval (CI) of the
+     sensitivity and specificity of the thresholds given in argument.
+
+_U_s_a_g_e:
+
+     # ci.thresholds(...)
+     ## S3 method for class 'roc'
+     ci.thresholds(roc, conf.level=0.95, boot.n=2000,
+     boot.stratified=TRUE, thresholds = "local maximas",
+     progress = NULL, parallel=FALSE, ...) 
+     ## S3 method for class 'formula'
+     ci.thresholds(formula, data, ...)
+     ## S3 method for class 'smooth.roc'
+     ci.thresholds(smooth.roc, ...)
+     ## Default S3 method:
+     ci.thresholds(response, predictor, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+     roc: a “roc” object from the ‘roc’ function.
+
+smooth.roc: not available for smoothed ROC curves, available only to
+          catch the error and provide a clear error message.
+
+response, predictor: arguments for the ‘roc’ function.
+
+formula, data: a formula (and possibly a data object) of type
+          response~predictor for the ‘roc’ function.
+
+conf.level: the width of the confidence interval as [0,1], never in
+          percent. Default: 0.95, resulting in a 95% CI.
+
+  boot.n: the number of bootstrap replicates. Default: 2000.
+
+boot.stratified: should the bootstrap be stratified (default, same
+          number of cases/controls in each replicate than in the
+          original sample) or not.
+
+thresholds: on which thresholds to evaluate the CI. Either the numeric
+          values of the thresholds, a logical vector (as index of
+          ‘roc$thresholds’) or a character “all”, “local maximas” or
+          “best” that will be used to determine the threshold(s) on the
+          supplied curve with ‘coords’ (not on the resampled curves).
+
+progress: DEPRECATED. A value other than ‘NULL’ will produce a warning.
+          The argument will be removed in a future version.
+
+parallel: DEPRECATED. A value other than ‘FALSE’ will produce a
+          warning.  The argument will be removed in a future version.
+
+     ...: further arguments passed to or from other methods, especially
+          arguments for ‘roc’ and ‘ci.thresholds.roc’ when calling
+          ‘ci.thresholds.default’ or ‘ci.thresholds.formula’.
+          Arguments for ‘txtProgressBar’ (only ‘char’ and ‘style’) if
+          applicable.  Arguments ‘best.method’ and ‘best.weights’ to
+          ‘coords’.
+
+_D_e_t_a_i_l_s:
+
+     ‘ci.thresholds.formula’ and ‘ci.thresholds.default’ are
+     convenience methods that build the ROC curve (with the ‘roc’
+     function) before calling ‘ci.thresholds.roc’. You can pass them
+     arguments for both ‘roc’ and ‘ci.thresholds.roc’. Simply use
+     ‘ci.thresholds’ that will dispatch to the correct method.
+
+     This function creates ‘boot.n’ bootstrap replicate of the ROC
+     curve, and evaluates the sensitivity and specificity at thresholds
+     given by the ‘thresholds’ argument. Then it computes the
+     confidence interval as the percentiles given by ‘conf.level’.
+
+     A threshold given as a ‘logical’ vector or ‘character’ is
+     converted to the corresponding numeric vector once _using the
+     supplied ROC curve_, and not at each bootstrap iteration. See
+     ‘ci.coords’ for the latter behaviour.
+
+     For more details about the bootstrap, see the Bootstrap section in
+     this package's documentation.
+
+_V_a_l_u_e:
+
+     A list of length 2 and class “ci.thresholds”, “ci” and “list” (in
+     this order), with the confidence intervals of the CI and the
+     following items:
+
+specificity: a matrix of CI for the specificity. Row (names) are the
+          thresholds, the first column the lower bound, the 2nd column
+          the median and the 3rd column the upper bound.
+
+sensitivity: same than specificity.
+     Additionally, the list has the following attributes:
+
+conf.level: the width of the CI, in fraction.
+
+  boot.n: the number of bootstrap replicates.
+
+boot.stratified: whether or not the bootstrapping was stratified.
+
+thresholds: the thresholds, as given in argument.
+
+     roc: the object of class “roc” that was used to compute the CI.
+
+_W_a_r_n_i_n_g_s:
+
+     If ‘boot.stratified=FALSE’ and the sample has a large imbalance
+     between cases and controls, it could happen that one or more of
+     the replicates contains no case or control observation, producing
+     a ‘NA’ area.  The warning “NA value(s) produced during bootstrap
+     were ignored.” will be issued and the observation will be ignored.
+     If you have a large imbalance in your sample, it could be safer to
+     keep ‘boot.stratified=TRUE’.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     James Carpenter and John Bithell (2000) ``Bootstrap condence
+     intervals: when, which, what? A practical guide for medical
+     statisticians''.  _Statistics in Medicine_ *19*, 1141-1164.  DOI:
+     doi:10.1002/(SICI)1097-0258(20000515)19:9<1141::AID-SIM479>3.0.CO;2-F
+     <https://doi.org/10.1002/%28SICI%291097-0258%2820000515%2919%3A9%3C1141%3A%3AAID-SIM479%3E3.0.CO%3B2-F>.
+
+     Tom Fawcett (2006) ``An introduction to ROC analysis''. _Pattern
+     Recognition Letters_ *27*, 861-874. DOI:
+     doi:10.1016/j.patrec.2005.10.010
+     <https://doi.org/10.1016/j.patrec.2005.10.010>.
+
+     Xavier Robin, Natacha Turck, Alexandre Hainard, _et al._ (2011)
+     ``pROC: an open-source package for R and S+ to analyze and compare
+     ROC curves''. _BMC Bioinformatics_, *7*, 77.  DOI:
+     doi:10.1186/1471-2105-12-77
+     <https://doi.org/10.1186/1471-2105-12-77>.
+
+     Hadley Wickham (2011) ``The Split-Apply-Combine Strategy for Data
+     Analysis''. _Journal of Statistical Software_, *40*, 1-29.  URL:
+     doi:10.18637/jss.v040.i01 <https://doi.org/10.18637/jss.v040.i01>.
+
+_S_e_e _A_l_s_o:
+
+     ‘roc’, ‘ci’
+
+_E_x_a_m_p_l_e_s:
+
+     data(aSAH)
+     
+     # Create a ROC curve:
+     data(aSAH)
+     roc1 <- roc(aSAH$outcome, aSAH$s100b)
+     
+     
+     ## Basic example ##
+     # Compute CI of all local maxima thresholds
+     ## Not run:
+     
+     ci.thresholds(roc1)
+     ## End(Not run)
+     
+     
+     
+     ## More options ##
+     # Customized bootstrap and thresholds:
+     ## Not run:
+     
+     ci.thresholds(roc1,
+                               thresholds=c(0.5, 1, 2),
+                   boot.n=10000, conf.level=0.9, stratified=FALSE)
+     ## End(Not run)
+     
+     
+     
+     ## Plotting the CI ##
+     ## Not run:
+     
+     ci1 <- ci.thresholds(roc1)
+     ## End(Not run)
+     
+     plot(roc1)
+     plot(ci1)
+     
+

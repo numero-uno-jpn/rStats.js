@@ -1,0 +1,2607 @@
+{
+  "AsDistOptions#summary": {
+    "hash": "cf57ae1e13cc",
+    "en": "Options for converting a square matrix to condensed dissimilarities.",
+    "ja": "正方行列を圧縮形式の非類似度に変換するためのオプションです。"
+  },
+  "AsDistOptions.diag#summary": {
+    "hash": "e1084191e5d2",
+    "en": "Store the diagonal display flag in the result.",
+    "ja": "結果に対角表示フラグを保存します。"
+  },
+  "AsDistOptions.labels#summary": {
+    "hash": "a736167bfe4c",
+    "en": "Labels for the rows and columns of the square matrix.",
+    "ja": "正方行列の行と列のラベルです。"
+  },
+  "AsDistOptions.upper#summary": {
+    "hash": "182788b57c64",
+    "en": "Store the upper-triangle display flag in the result.",
+    "ja": "結果に上三角表示フラグを保存します。"
+  },
+  "CaCoordMaps#summary": {
+    "hash": "7e8a694b698d",
+    "en": "The row and column coordinates of a correspondence-analysis map, returned by `caCoord` when both are requested.",
+    "ja": "対応分析マップの行座標と列座標です。両方が要求された場合に `caCoord` が返します。"
+  },
+  "CaCoordMaps.columns#summary": {
+    "hash": "fd80c8d2d79e",
+    "en": "Column coordinates (one row per active and supplementary column, one column per dimension).",
+    "ja": "列座標です (有効な列と補助列ごとに 1 行、次元ごとに 1 列)。"
+  },
+  "CaCoordMaps.rows#summary": {
+    "hash": "f75c0a088297",
+    "en": "Row coordinates (one row per active and supplementary row, one column per dimension).",
+    "ja": "行座標です (有効な行と補助行ごとに 1 行、次元ごとに 1 列)。"
+  },
+  "CaCoordOptions#summary": {
+    "hash": "0e721f4ddf1a",
+    "en": "Options for constructing a correspondence-analysis map.",
+    "ja": "対応分析マップを作成するためのオプションです。"
+  },
+  "CaCoordOptions.cols#summary": {
+    "hash": "63b3ef78cd5e",
+    "en": "The columns only (`true`, unless `rows` is `true` too); see `rows`.",
+    "ja": "列座標のみを返します (`true`。`rows` も `true` の場合を除く)。`rows` を参照してください。"
+  },
+  "CaCoordOptions.dim#summary": {
+    "hash": "584d328d78a0",
+    "en": "One-based dimensions to include.",
+    "ja": "含める次元の 1 始まりのインデックス。"
+  },
+  "CaCoordOptions.rows#summary": {
+    "hash": "051b8c6cc4be",
+    "en": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case\n(also `rows: false` with `cols` left out or `false`).",
+    "ja": "行座標のみを返します (`true`。`cols` も `true` の場合を除く)。R の cacoord と同じく、`rows` と `cols` がどちらも省略されたか、どちらも `true` のときは両側、`rows` が `true` のときは行座標、それ以外のすべての場合は列座標です (`rows: false` で `cols` が省略または `false` の場合も同じ)。"
+  },
+  "CaCoordOptions.type#summary": {
+    "hash": "d6bee75a5a58",
+    "en": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values.",
+    "ja": "行マップと列マップの座標の尺度化方式です。既定は `\"standard\"` です (R の cacoord: その最初の種類)。\"symbiplot\" は両側を特異値の平方根でスケーリングします。"
+  },
+  "CaFit#summary": {
+    "hash": "1cbc6c50435b",
+    "en": "Result of simple correspondence analysis.",
+    "ja": "単純対応分析の結果です。"
+  },
+  "CaFit.N#summary": {
+    "hash": "ed2635bda5eb",
+    "en": "Active contingency table after supplementary rows and columns are removed.",
+    "ja": "補助行と補助列を除いた後の有効な分割表です。"
+  },
+  "CaFit.colcoord#summary": {
+    "hash": "5e7b42f65fe5",
+    "en": "Standard column coordinates, including supplementary columns.",
+    "ja": "補助列を含む標準列座標です。"
+  },
+  "CaFit.coldist#summary": {
+    "hash": "45b45f3cc4de",
+    "en": "Chi-square distances of columns from the row profile centroid.",
+    "ja": "行プロファイルの重心からの列のカイ二乗距離です。"
+  },
+  "CaFit.colinertia#summary": {
+    "hash": "1d896e0ce68f",
+    "en": "Column contributions to total inertia.",
+    "ja": "全慣性に対する列の寄与です。"
+  },
+  "CaFit.colmass#summary": {
+    "hash": "2747ad6639fe",
+    "en": "Column masses in the active table.",
+    "ja": "有効な表における列質量です。"
+  },
+  "CaFit.colnames#summary": {
+    "hash": "dde9cf1c51fd",
+    "en": "Original column labels.",
+    "ja": "元の列ラベルです。"
+  },
+  "CaFit.colsup#summary": {
+    "hash": "4598e6d70cf1",
+    "en": "One-based indices of supplementary columns.",
+    "ja": "補助列の 1 始まりのインデックスです。"
+  },
+  "CaFit.nd#summary": {
+    "hash": "6032927a8b0d",
+    "en": "Number of retained dimensions, or \"NA\" when not specified.",
+    "ja": "保持された次元数です。指定されていない場合は \"NA\" です。"
+  },
+  "CaFit.rowcoord#summary": {
+    "hash": "cac7d25eedf8",
+    "en": "Standard row coordinates, including supplementary rows.",
+    "ja": "補助行を含む標準行座標です。"
+  },
+  "CaFit.rowdist#summary": {
+    "hash": "d4bd17ae9126",
+    "en": "Chi-square distances of rows from the column profile centroid.",
+    "ja": "列プロファイルの重心からの行のカイ二乗距離です。"
+  },
+  "CaFit.rowinertia#summary": {
+    "hash": "d21dad296cf1",
+    "en": "Row contributions to total inertia.",
+    "ja": "全慣性に対する行の寄与です。"
+  },
+  "CaFit.rowmass#summary": {
+    "hash": "e494cadffb3e",
+    "en": "Row masses in the active table.",
+    "ja": "有効な表における行質量です。"
+  },
+  "CaFit.rownames#summary": {
+    "hash": "f7fc40f162bd",
+    "en": "Original row labels.",
+    "ja": "元の行ラベルです。"
+  },
+  "CaFit.rowsup#summary": {
+    "hash": "328b076e9c8d",
+    "en": "One-based indices of supplementary rows.",
+    "ja": "補助行の 1 始まりのインデックスです。"
+  },
+  "CaFit.sv#summary": {
+    "hash": "ba3f06b54e15",
+    "en": "Singular values of the standardized residual matrix.",
+    "ja": "標準化残差行列の特異値です。"
+  },
+  "CaFit.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "CaInputTable#summary": {
+    "hash": "e4e8bf7684af",
+    "en": "A contingency table with optional row and column labels.",
+    "ja": "任意の行ラベルと列ラベルを持つ分割表です。"
+  },
+  "CaInputTable.cols#summary": {
+    "hash": "bbd6af1d8a5c",
+    "en": "Column labels, or null when the columns are unnamed.",
+    "ja": "列ラベルです。列に名前がない場合は null です。"
+  },
+  "CaInputTable.rows#summary": {
+    "hash": "a8084db943a6",
+    "en": "Row labels, or null when the rows are unnamed.",
+    "ja": "行ラベルです。行に名前がない場合は null です。"
+  },
+  "CaInputTable.values#summary": {
+    "hash": "7760a32ad8ae",
+    "en": "Non-negative cell counts, arranged as rows.",
+    "ja": "行ごとに配置された非負のセル度数です。"
+  },
+  "CaMatrix#summary": {
+    "hash": "4aa7e65ac72c",
+    "en": "A labelled numeric matrix returned by correspondence analysis.",
+    "ja": "対応分析が返すラベル付き数値行列です。"
+  },
+  "CaMatrix.cols#summary": {
+    "hash": "e96f441a7dc3",
+    "en": "Column labels, or null when unnamed.",
+    "ja": "列ラベルです。名前がない場合は null です。"
+  },
+  "CaMatrix.rows#summary": {
+    "hash": "e9b8016c9c92",
+    "en": "Row labels, or null when unnamed.",
+    "ja": "行ラベルです。名前がない場合は null です。"
+  },
+  "CaMatrix.values#summary": {
+    "hash": "4494d0219aaf",
+    "en": "Matrix values in row-major order.",
+    "ja": "行優先順の行列値です。"
+  },
+  "CaOptions#summary": {
+    "hash": "5d88326b0ad1",
+    "en": "Options for simple correspondence analysis. Equivalent to R's ca::ca().",
+    "ja": "単純対応分析のオプションです。R の ca::ca() と同等です。"
+  },
+  "CaOptions.nd#summary": {
+    "hash": "c88790bd2f9c",
+    "en": "Number of dimensions to retain in the returned coordinates.",
+    "ja": "返される座標に保持する次元数です。"
+  },
+  "CaOptions.supcol#summary": {
+    "hash": "c9f96d5da7be",
+    "en": "One-based indices of supplementary columns, excluded from the active analysis.",
+    "ja": "有効な分析から除外する補助列の 1 始まりのインデックスです。"
+  },
+  "CaOptions.suprow#summary": {
+    "hash": "1f535b95bb30",
+    "en": "One-based indices of supplementary rows, excluded from the active analysis.",
+    "ja": "有効な分析から除外する補助行の 1 始まりのインデックスです。"
+  },
+  "CaSummary#summary": {
+    "hash": "4ff69307b20b",
+    "en": "Summary tables for eigenvalues, rows and columns.",
+    "ja": "固有値、行、列の要約表です。"
+  },
+  "CaSummary.columns#summary": {
+    "hash": "b0f8ed96a0d5",
+    "en": "Column mass, quality, inertia and axis contributions.",
+    "ja": "列の質量、質、慣性、および軸への寄与です。"
+  },
+  "CaSummary.rows#summary": {
+    "hash": "dc976ad24889",
+    "en": "Row mass, quality, inertia and axis contributions.",
+    "ja": "行の質量、質、慣性、および軸への寄与です。"
+  },
+  "CaSummary.scree#summary": {
+    "hash": "9525c464b01a",
+    "en": "Eigenvalues, percentages of inertia and cumulative percentages.",
+    "ja": "固有値、慣性の割合、および累積割合です。"
+  },
+  "CaSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
+  "CancorOptions#summary": {
+    "hash": "29a1c46366a1",
+    "en": "Options for canonical correlation.",
+    "ja": "正準相関のオプション。"
+  },
+  "CancorOptions.tol#summary": {
+    "hash": "ab1d98fd7920",
+    "en": "Numerical tolerance used to determine the ranks of x and y. Default 1e-7.",
+    "ja": "x と y の階数を判定するために使用する数値許容誤差です。既定: 1e-7。"
+  },
+  "CancorOptions.xNames#summary": {
+    "hash": "9ee1ce3eca60",
+    "en": "Names for the columns of x.",
+    "ja": "x の列名。"
+  },
+  "CancorOptions.xcenter#summary": {
+    "hash": "44c0cc3be8be",
+    "en": "Center the columns of x by their means, leave them uncentered, or supply explicit centers. Default true.",
+    "ja": "x の各列を平均で中心化するか、中心化しないか、または明示的な中心値を指定します。既定: true。"
+  },
+  "CancorOptions.yNames#summary": {
+    "hash": "5c3eff260e4f",
+    "en": "Names for the columns of y.",
+    "ja": "y の列名。"
+  },
+  "CancorOptions.ycenter#summary": {
+    "hash": "2c441b883f62",
+    "en": "Center the columns of y by their means, leave them uncentered, or supply explicit centers. Default true.",
+    "ja": "y の各列を平均で中心化するか、中心化しないか、または明示的な中心値を指定します。既定: true。"
+  },
+  "CancorResult#summary": {
+    "hash": "dcb19ec6ea54",
+    "en": "Result of canonical correlation.",
+    "ja": "正準相関の結果。"
+  },
+  "CancorResult.cor#summary": {
+    "hash": "4b7ebf6a878f",
+    "en": "Canonical correlations, ordered from largest to smallest.",
+    "ja": "大きい順に並べた正準相関係数。"
+  },
+  "CancorResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "CancorResult.xcenter#summary": {
+    "hash": "f517edef26d5",
+    "en": "Centers applied to the columns of x.",
+    "ja": "x の各列に適用した中心値。"
+  },
+  "CancorResult.xcoef#summary": {
+    "hash": "eb71fc6ac246",
+    "en": "Canonical coefficients for x, with original variable names in rows.",
+    "ja": "x の正準係数。行には元の変数名が入ります。"
+  },
+  "CancorResult.xcoef.cols#summary": {
+    "hash": "46f00bbfd8fd",
+    "en": "Always `null`: R gives the columns (the canonical variates) no names.",
+    "ja": "いつも `null` です。R は列 (正準変量) に名前を付けません。"
+  },
+  "CancorResult.xcoef.rows#summary": {
+    "hash": "ba08967ed27c",
+    "en": "Names of the x variables (`null` without names), as R's row names.",
+    "ja": "x の変数の名前です (名前がなければ `null`)。R の行名に当たります。"
+  },
+  "CancorResult.xcoef.values#summary": {
+    "hash": "72d786462412",
+    "en": "The coefficients: one row per x variable, one column per canonical variate.",
+    "ja": "係数です。行が x の変数、列が正準変量に対応します。"
+  },
+  "CancorResult.ycenter#summary": {
+    "hash": "cb38d7e6a350",
+    "en": "Centers applied to the columns of y.",
+    "ja": "y の各列に適用した中心値。"
+  },
+  "CancorResult.ycoef#summary": {
+    "hash": "ac990b3afb37",
+    "en": "Canonical coefficients for y, with original variable names in rows.",
+    "ja": "y の正準係数。行には元の変数名が入ります。"
+  },
+  "CancorResult.ycoef.cols#summary": {
+    "hash": "46f00bbfd8fd",
+    "en": "Always `null`: R gives the columns (the canonical variates) no names.",
+    "ja": "いつも `null` です。R は列 (正準変量) に名前を付けません。"
+  },
+  "CancorResult.ycoef.rows#summary": {
+    "hash": "aef1c03818bc",
+    "en": "Names of the y variables (`null` without names), as R's row names.",
+    "ja": "y の変数の名前です (名前がなければ `null`)。R の行名に当たります。"
+  },
+  "CancorResult.ycoef.values#summary": {
+    "hash": "7aa90b17e047",
+    "en": "The coefficients: one row per y variable, one column per canonical variate.",
+    "ja": "係数です。行が y の変数、列が正準変量に対応します。"
+  },
+  "CkmeansFit#summary": {
+    "hash": "68706782de01",
+    "en": "The result of {@link ckmeans}: the clusters as Ckmeans.1d.dp gives them, numbered by increasing center.",
+    "ja": "{@link ckmeans} の結果です。Ckmeans.1d.dp と同じ形のクラスタで、中心の小さい順に番号が付きます。"
+  },
+  "CkmeansFit.betweenss#summary": {
+    "hash": "216562a534e9",
+    "en": "`totss - totWithinss`",
+    "ja": "`totss - totWithinss`"
+  },
+  "CkmeansFit.bic#summary": {
+    "hash": "d321b0cd2e38",
+    "en": "The BIC of each k tried (one value for a fixed k), with its k",
+    "ja": "試した各 k の BIC と、その k です (k を固定したときは 1 つ)"
+  },
+  "CkmeansFit.centers#summary": {
+    "hash": "3bafbbf88874",
+    "en": "The (weighted) mean of each cluster, increasing",
+    "ja": "各クラスタの (重み付き) 平均です。小さい順です"
+  },
+  "CkmeansFit.cluster#summary": {
+    "hash": "ee228db897a9",
+    "en": "The cluster (1 to k) of each value, in the order given",
+    "ja": "各値のクラスタ (1〜k) です。値を与えた順です"
+  },
+  "CkmeansFit.size#summary": {
+    "hash": "b667f294f2a0",
+    "en": "The size of each cluster: the number of its values, or the sum of their weights",
+    "ja": "各クラスタの大きさです。値の個数、または重みの和です"
+  },
+  "CkmeansFit.totWithinss#summary": {
+    "hash": "8534284ab6bf",
+    "en": "The sum of `withinss`",
+    "ja": "`withinss` の和です"
+  },
+  "CkmeansFit.totss#summary": {
+    "hash": "25a530d643d4",
+    "en": "The (weighted) total sum of squares about the mean",
+    "ja": "平均のまわりの (重み付き) 全平方和です"
+  },
+  "CkmeansFit.warnings#summary": {
+    "hash": "33adcb17c7d8",
+    "en": "Warnings (k reduced to the number of distinct values, a choice at an end of the range of k)",
+    "ja": "警告です (k を異なる値の数まで減らしたとき、k の範囲の端を選んだとき)"
+  },
+  "CkmeansFit.withinss#summary": {
+    "hash": "b0280b3b5f80",
+    "en": "The (weighted) sum of squares within each cluster",
+    "ja": "各クラスタの (重み付き) クラスタ内平方和です"
+  },
+  "CkmeansOptions#summary": {
+    "hash": "c9cdf6f5fb9f",
+    "en": "Options of {@link ckmeans}.",
+    "ja": "{@link ckmeans} のオプションです。"
+  },
+  "CkmeansOptions.estimateK#summary": {
+    "hash": "578681f359fc",
+    "en": "How a range of k is chosen: \"BIC\" (the default: the normal mixture of the clusters) or \"BIC 3.4.12\" (each value in\nits own cluster only, the criterion of Ckmeans.1d.dp 3.4.12)",
+    "ja": "k の範囲からの選び方です。\"BIC\" (既定: クラスタの正規混合) または \"BIC 3.4.12\" (値がそれぞれ\n1 つだけのクラスタの扱いのみ異なる、Ckmeans.1d.dp 3.4.12 の基準) です"
+  },
+  "CkmeansOptions.method#summary": {
+    "hash": "ff5794fabc93",
+    "en": "Ckmeans.1d.dp's `method` (\"linear\", \"loglinear\", \"quadratic\"): the speed of its dynamic programming; the clusters\nare the same. Accepted for compatibility (rStats.js always uses its divide and conquer)",
+    "ja": "Ckmeans.1d.dp の `method` (\"linear\"、\"loglinear\"、\"quadratic\") です。動的計画法の速さの違いで、クラスタは\n同じです。互換のために受け付けます (rStats.js は常に分割統治法を使います)"
+  },
+  "CkmeansOptions.y#summary": {
+    "hash": "f3ea3b8b6731",
+    "en": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1",
+    "ja": "値の重みです (Ckmeans.1d.dp の `y`)。値ごとに 1 つ、またはすべてに 1 つです。既定は 1 です"
+  },
+  "ClassIntervalStyle#summary": {
+    "hash": "4f29927c078e",
+    "en": "The styles of {@link classIntervals}",
+    "ja": "{@link classIntervals} の style です"
+  },
+  "ClassIntervalsOptions#summary": {
+    "hash": "157cd534dd35",
+    "en": "Options of {@link classIntervals}: classInt's arguments, and those it passes on to the style's method.",
+    "ja": "{@link classIntervals} のオプションです。classInt の引数と、classInt が style の手法に渡す引数です。"
+  },
+  "ClassIntervalsOptions.algorithm#summary": {
+    "hash": "b5e674076888",
+    "en": "style \"kmeans\": kmeans's `algorithm`",
+    "ja": "style \"kmeans\": kmeans の `algorithm` です"
+  },
+  "ClassIntervalsOptions.baseCenters#summary": {
+    "hash": "c0d4866537d4",
+    "en": "style \"bclust\": the number of k-means centers in each sample (e1071's `base.centers`). Default 20",
+    "ja": "style \"bclust\": 各標本での k-means の中心の数です (e1071 の `base.centers`)。既定は 20 です"
+  },
+  "ClassIntervalsOptions.dataPrecision#summary": {
+    "hash": "d4da9adf58ef",
+    "en": "The number of decimals of the data (classInt's `dataPrecision`): kept in the result, the breaks are not rounded",
+    "ja": "データの小数点以下の桁数です (classInt の `dataPrecision`)。結果に残すだけで、区切りは丸めません"
+  },
+  "ClassIntervalsOptions.fixedBreaks#summary": {
+    "hash": "dae8def7127b",
+    "en": "style \"fixed\": the breaks",
+    "ja": "style \"fixed\": 区切りです"
+  },
+  "ClassIntervalsOptions.gridsize#summary": {
+    "hash": "4825cb5dc910",
+    "en": "style \"dpih\": the number of points of the binning grid (KernSmooth's `gridsize`). Default 401",
+    "ja": "style \"dpih\": ビン化の格子の点の数です (KernSmooth の `gridsize`)。既定は 401 です"
+  },
+  "ClassIntervalsOptions.hclustMethod#summary": {
+    "hash": "bc5d4aa26494",
+    "en": "style \"bclust\": the linkage of the tree of the centers (e1071's `hclust.method`). Default \"average\"",
+    "ja": "style \"bclust\": 中心の木の連結法です (e1071 の `hclust.method`)。既定は \"average\" です"
+  },
+  "ClassIntervalsOptions.intervalClosure#summary": {
+    "hash": "db053b8bcb3b",
+    "en": "Whether the intervals are closed on the left (the default, \"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
+    "ja": "区間を左で閉じる (既定、\"[a, b)\") か右で閉じる (\"(a, b]\") かです。jenks は \"right\" になります"
+  },
+  "ClassIntervalsOptions.iqrMult#summary": {
+    "hash": "df98600ac4de",
+    "en": "style \"box\": the multiple of the interquartile range for the fences (classInt's `iqr_mult`). Default 1.5",
+    "ja": "style \"box\": 柵に使う四分位範囲の倍数です (classInt の `iqr_mult`)。既定は 1.5 です"
+  },
+  "ClassIntervalsOptions.iterBase#summary": {
+    "hash": "1dcacc84445a",
+    "en": "style \"bclust\": the number of bootstrap samples (e1071's `iter.base`). Default 10",
+    "ja": "style \"bclust\": ブートストラップ標本の数です (e1071 の `iter.base`)。既定は 10 です"
+  },
+  "ClassIntervalsOptions.iterMax#summary": {
+    "hash": "90ed3dbac427",
+    "en": "style \"kmeans\": kmeans's `iter.max`",
+    "ja": "style \"kmeans\": kmeans の `iter.max` です"
+  },
+  "ClassIntervalsOptions.largeN#summary": {
+    "hash": "eda3a76a820e",
+    "en": "Above this many distinct values, styles \"fisher\" and \"jenks\" work on a random sample (classInt's `largeN`). Default 3000",
+    "ja": "異なる値がこの数を超えると、style \"fisher\" と \"jenks\" は無作為標本で計算します (classInt の `largeN`)。既定は 3000 です"
+  },
+  "ClassIntervalsOptions.level#summary": {
+    "hash": "71fe4e13eca9",
+    "en": "style \"dpih\": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2",
+    "ja": "style \"dpih\": プラグインの段数です (KernSmooth の `level`、0〜5)。既定は 2 です"
+  },
+  "ClassIntervalsOptions.method#summary": {
+    "hash": "80ec348d3038",
+    "en": "style \"hclust\": the linkage (hclust's `method`). Default \"complete\"",
+    "ja": "style \"hclust\": 連結法です (hclust の `method`)。既定は \"complete\" です"
+  },
+  "ClassIntervalsOptions.nstart#summary": {
+    "hash": "44e2bc16eb05",
+    "en": "style \"kmeans\": kmeans's `nstart`",
+    "ja": "style \"kmeans\": kmeans の `nstart` です"
+  },
+  "ClassIntervalsOptions.rangeX#summary": {
+    "hash": "9bcad334c476",
+    "en": "style \"dpih\": the range of the grid, and the first break (KernSmooth's `range.x`). Default the range of the values",
+    "ja": "style \"dpih\": 格子の範囲で、最初の区切りでもあります (KernSmooth の `range.x`)。既定は値の範囲です"
+  },
+  "ClassIntervalsOptions.rtimes#summary": {
+    "hash": "80d4f45e6cc2",
+    "en": "styles \"kmeans\" and \"bclust\": the number of copies of the values to jitter and cluster together. Default 3",
+    "ja": "style \"kmeans\" と \"bclust\": 揺らして一緒にクラスタリングする値の複製の数です。既定は 3 です"
+  },
+  "ClassIntervalsOptions.sampProp#summary": {
+    "hash": "803d481acc89",
+    "en": "The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1",
+    "ja": "その標本の大きさの、異なる値の数に対する割合です (classInt の `samp_prop`)。既定は 0.1 です"
+  },
+  "ClassIntervalsOptions.scalest#summary": {
+    "hash": "fdaaacdafb7c",
+    "en": "style \"dpih\": the scale estimate (KernSmooth's `scalest`). Default \"minim\" (the smaller of the two)",
+    "ja": "style \"dpih\": 尺度の推定量です (KernSmooth の `scalest`)。既定は \"minim\" (2 つの小さい方) です"
+  },
+  "ClassIntervalsOptions.sdM#summary": {
+    "hash": "151e2715465c",
+    "en": "style \"sd\": the multiples of the standard deviation about the mean (classInt's `sd_m`); default from pretty()",
+    "ja": "style \"sd\": 平均のまわりの標準偏差の倍数です (classInt の `sd_m`)。既定は pretty() で決めます"
+  },
+  "ClassIntervalsOptions.style#summary": {
+    "hash": "99149d9a7ca0",
+    "en": "The style (classInt's `style`). Default \"quantile\"",
+    "ja": "style です (classInt の `style`)。既定は \"quantile\" です"
+  },
+  "ClassIntervalsOptions.thr#summary": {
+    "hash": "fc94b7f64b99",
+    "en": "style \"headtails\": the largest share of the values in the head for another break. Default 0.4",
+    "ja": "style \"headtails\": さらに区切るための、頭部に入る値の割合の上限です。既定は 0.4 です"
+  },
+  "ClassIntervalsOptions.truncate#summary": {
+    "hash": "5721991d70a5",
+    "en": "style \"dpih\": leave out values outside rangeX (true, the default) or count them at its ends",
+    "ja": "style \"dpih\": rangeX の外の値を除く (true、既定) か、両端に数える かです"
+  },
+  "ClassIntervalsOptions.type#summary": {
+    "hash": "1cb12912fa63",
+    "en": "style \"quantile\": the type of the quantiles (1 to 9). Default 7",
+    "ja": "style \"quantile\": 分位点の type (1〜9) です。既定は 7 です"
+  },
+  "ClassIntervalsOptions.warnLargeN#summary": {
+    "hash": "400f59f3c064",
+    "en": "false: no sampling (and no warning) for large inputs (classInt's `warnLargeN`). Default true",
+    "ja": "false のとき、大きな入力でも標本化しません (警告も出しません) (classInt の `warnLargeN`)。既定は true です"
+  },
+  "ClassIntervalsOptions.warnSmallN#summary": {
+    "hash": "16e2c39c556f",
+    "en": "false: no warnings when n reaches the number of distinct values (classInt's `warnSmallN`). Default true",
+    "ja": "false のとき、n が異なる値の数に達しても警告しません (classInt の `warnSmallN`)。既定は true です"
+  },
+  "ClassIntervalsResult#summary": {
+    "hash": "deecd86bfdbd",
+    "en": "The class intervals of a variable (classInt's `classIntervals` object).",
+    "ja": "変数の階級区分です (classInt の `classIntervals` オブジェクト)。"
+  },
+  "ClassIntervalsResult.brks#summary": {
+    "hash": "a7c6427df24e",
+    "en": "The breaks, increasing",
+    "ja": "区切りです。小さい順です"
+  },
+  "ClassIntervalsResult.nobs#summary": {
+    "hash": "afdcc014cd20",
+    "en": "The number of distinct values",
+    "ja": "異なる値の数です"
+  },
+  "ClassIntervalsResult.parameters#summary": {
+    "hash": "1c40c3b046e5",
+    "en": "style \"sd\": the mean and standard deviation",
+    "ja": "style \"sd\": 平均と標準偏差です"
+  },
+  "ClassIntervalsResult.var#summary": {
+    "hash": "31dbbf359c9a",
+    "en": "The values (missing values dropped)",
+    "ja": "値です (欠測値を除いたもの)"
+  },
+  "CmdscaleInputTable.cols#summary": {
+    "hash": "3b457c8626c6",
+    "en": "Coordinate labels, or null for an unlabeled coordinate matrix.",
+    "ja": "座標ラベル、またはラベルのない座標行列の場合は null です。"
+  },
+  "CmdscaleInputTable.rows#summary": {
+    "hash": "3fc70295d1e4",
+    "en": "Observation labels, or null when labels are unavailable.",
+    "ja": "観測値のラベル、またはラベルを利用できない場合は null です。"
+  },
+  "CmdscaleInputTable.values#summary": {
+    "hash": "85167229fd60",
+    "en": "Numeric matrix values arranged by row.",
+    "ja": "行ごとに並べた数値行列の値です。"
+  },
+  "CmdscaleOptions.add#summary": {
+    "hash": "afeaadc69d0c",
+    "en": "Whether to add the Cailliez constant to make the dissimilarities Euclidean.",
+    "ja": "非類似度をユークリッド距離にするために Cailliez 定数を加算するかどうかです。"
+  },
+  "CmdscaleOptions.k#summary": {
+    "hash": "4facd8e7e1f0",
+    "en": "Number of coordinate dimensions to retain.",
+    "ja": "保持する座標次元の数です。"
+  },
+  "CmdscaleOptions.xRet#summary": {
+    "hash": "127358e33f7d",
+    "en": "Whether to return the double-centered squared-distance matrix.",
+    "ja": "二重中心化した平方距離行列を返すかどうかです。"
+  },
+  "CmdscaleResult.GOF#summary": {
+    "hash": "6ffaa98dd243",
+    "en": "Goodness of fit relative to the absolute-eigenvalue sum and positive-eigenvalue sum.",
+    "ja": "絶対値を取った固有値の和と正の固有値の和を基準とする適合度です。"
+  },
+  "CmdscaleResult.ac#summary": {
+    "hash": "fc84e09351ab",
+    "en": "Cailliez additive constant, or zero when add is false.",
+    "ja": "Cailliez の加算定数です。add が false の場合は 0 です。"
+  },
+  "CmdscaleResult.eig#summary": {
+    "hash": "8f5202a2f30f",
+    "en": "All eigenvalues of the double-centered Gram matrix, including negative values.",
+    "ja": "負の値を含む、二重中心化した Gram 行列のすべての固有値です。"
+  },
+  "CmdscaleResult.points#summary": {
+    "hash": "a9b712621961",
+    "en": "Principal coordinate matrix for the retained positive eigenvalues.",
+    "ja": "保持した正の固有値に対応する主座標行列です。"
+  },
+  "CmdscaleResult.warnings#summary": {
+    "hash": "36960336f0b1",
+    "en": "Warnings such as a request for more positive dimensions than are available.",
+    "ja": "利用可能な正の次元数を超える要求などに関する警告です。"
+  },
+  "CmdscaleResult.x#summary": {
+    "hash": "74f5a3984427",
+    "en": "Double-centered squared-distance matrix when xRet is true; otherwise null.",
+    "ja": "xRet が true の場合は二重中心化した平方距離行列、それ以外の場合は null です。"
+  },
+  "CovWtOptions#summary": {
+    "hash": "696e368ab6c4",
+    "en": "Options for {@link covWt}.",
+    "ja": "{@link covWt} のオプションです。"
+  },
+  "CovWtOptions.center#summary": {
+    "hash": "f11ba156e5f1",
+    "en": "`true` (default): centre at the weighted means; `false`: no centring; or the centre to use.",
+    "ja": "`true` (既定): 重み付き平均で中心化します。`false`: 中心化しません。または、使う中心を指定します。"
+  },
+  "CovWtOptions.cor#summary": {
+    "hash": "2bbd6f2d0441",
+    "en": "Also return the correlation matrix. Default `false`.",
+    "ja": "相関行列も返します。既定は `false` です。"
+  },
+  "CovWtOptions.method#summary": {
+    "hash": "e99f41ae3456",
+    "en": "`\"unbiased\"` (default): divide by 1 - sum(w^2) (w the scaled weights); `\"ML\"`: the maximum-likelihood estimate.",
+    "ja": "`\"unbiased\"` (既定): 1 - sum(w^2) で割ります (w は規格化した重み)。`\"ML\"`: 最尤推定値です。"
+  },
+  "CovWtOptions.wt#summary": {
+    "hash": "5046624cbf98",
+    "en": "Non-negative weights of the rows (scaled to sum 1). Default: equal weights.",
+    "ja": "各行の非負の重みです (和が 1 になるよう規格化されます)。既定は等しい重みです。"
+  },
+  "CovWtResult#summary": {
+    "hash": "4815458fe6ac",
+    "en": "Result of {@link covWt}.",
+    "ja": "{@link covWt} の結果です。"
+  },
+  "CovWtResult.center#summary": {
+    "hash": "d8cc24e60737",
+    "en": "The centre used (`false` without centring, as R's 0).",
+    "ja": "使われた中心です (中心化しない場合は `false` で、R の 0 に当たります)。"
+  },
+  "CovWtResult.cor#summary": {
+    "hash": "446342d2304f",
+    "en": "The correlation matrix, with `cor: true`: cov_ij / (sd_i sd_j) as R's cov.wt forms it (the diagonal 1 to rounding;\nNaN where a variance is 0 or not finite, unlike {@link cov2cor}).",
+    "ja": "相関行列です。`cor: true` のときに返されます。R の cov.wt が作るとおりに cov_ij / (sd_i sd_j) で、対角成分は丸めを除いて 1 です。分散が 0 または有限でないところは NaN です ({@link cov2cor} とは異なります)。"
+  },
+  "CovWtResult.cov#summary": {
+    "hash": "01973cd2a0a4",
+    "en": "The weighted covariance matrix.",
+    "ja": "重み付き共分散行列です。"
+  },
+  "CovWtResult.nObs#summary": {
+    "hash": "6fe3c8679d9a",
+    "en": "The number of rows.",
+    "ja": "行数です。"
+  },
+  "CovWtResult.wt#summary": {
+    "hash": "89b065806de4",
+    "en": "The weights scaled to sum 1, when weights were given.",
+    "ja": "和が 1 になるよう規格化した重みです。重みを指定したときに返されます。"
+  },
+  "CutreeOptions.h#summary": {
+    "hash": "5efafa1d8535",
+    "en": "Merge-height cutoff; a vector requests one partition per element.",
+    "ja": "併合高さのカットオフです。ベクトルを指定すると、要素ごとに 1 つの分割を要求します。"
+  },
+  "CutreeOptions.k#summary": {
+    "hash": "aa94baae2e6a",
+    "en": "Requested number of clusters; a vector requests one partition per element.",
+    "ja": "要求するクラスタ数です。ベクトルを指定すると、要素ごとに 1 つの分割を要求します。"
+  },
+  "CutreeResult.columns#summary": {
+    "hash": "541d0b62e843",
+    "en": "String labels for the requested k or h columns of a multi-cutoff result.",
+    "ja": "複数のカットオフを指定した結果で、要求された k または h の列に対応する文字列ラベルです。"
+  },
+  "CutreeResult.names#summary": {
+    "hash": "f97350be464f",
+    "en": "Observation names for a single partition, or null when names are unavailable.",
+    "ja": "単一の分割における観測値の名前です。名前を利用できない場合は null です。"
+  },
+  "CutreeResult.rows#summary": {
+    "hash": "fbc76676c4f0",
+    "en": "Observation names for the rows of a multi-cutoff result.",
+    "ja": "複数のカットオフを指定した結果の行に対応する観測値の名前です。"
+  },
+  "CutreeResult.values#summary": {
+    "hash": "ade7f3cb1cf1",
+    "en": "Cluster labels by observation, or a matrix with one column per requested cutoff.",
+    "ja": "観測値ごとのクラスタラベル、または要求されたカットオフごとに 1 列を持つ行列です。"
+  },
+  "DistMethod#summary": {
+    "hash": "1c3ccde3dd00",
+    "en": "Distance metric used by {@link dist}.",
+    "ja": "{@link dist} で使用する距離尺度です。"
+  },
+  "DistOptions#summary": {
+    "hash": "265a26477ec8",
+    "en": "Options for pairwise dissimilarities.",
+    "ja": "ペアごとの非類似度を計算するためのオプションです。"
+  },
+  "DistOptions.diag#summary": {
+    "hash": "e1084191e5d2",
+    "en": "Store the diagonal display flag in the result.",
+    "ja": "結果に対角表示フラグを保存します。"
+  },
+  "DistOptions.labels#summary": {
+    "hash": "327588f75506",
+    "en": "Labels for the observations (one per row).",
+    "ja": "観測値のラベルです (行ごとに 1 つ)。"
+  },
+  "DistOptions.method#summary": {
+    "hash": "cc01c109a74b",
+    "en": "Distance metric; a unique prefix is accepted.",
+    "ja": "距離尺度です。一意に特定できる接頭辞を指定できます。"
+  },
+  "DistOptions.p#summary": {
+    "hash": "8817e3abac1e",
+    "en": "Minkowski power, required to be finite and positive when method is minkowski.",
+    "ja": "Minkowski のべき指数です。method が minkowski の場合は、有限かつ正でなければなりません。"
+  },
+  "DistOptions.upper#summary": {
+    "hash": "182788b57c64",
+    "en": "Store the upper-triangle display flag in the result.",
+    "ja": "結果に上三角表示フラグを保存します。"
+  },
+  "DistResult#summary": {
+    "hash": "0a4de8318442",
+    "en": "A condensed dissimilarity object, in lower-triangle column order.",
+    "ja": "下三角の列順に並べた、圧縮形式の非類似度オブジェクトです。"
+  },
+  "DistResult.diag#summary": {
+    "hash": "8095331f7904",
+    "en": "Whether diagonal display was requested.",
+    "ja": "対角表示が要求されたかどうかです。"
+  },
+  "DistResult.labels#summary": {
+    "hash": "f10d3bfea688",
+    "en": "Observation labels, or null when no labels were supplied.",
+    "ja": "観測値のラベルです。ラベルが指定されていない場合は null です。"
+  },
+  "DistResult.method#summary": {
+    "hash": "298fc5bfa64c",
+    "en": "Distance method used, or null for a matrix converted by asDist.",
+    "ja": "使用した距離尺度です。asDist で変換した行列の場合は null です。"
+  },
+  "DistResult.size#summary": {
+    "hash": "eeceeb5c4920",
+    "en": "Number of observations represented by the dissimilarities.",
+    "ja": "非類似度が表す観測値の数です。"
+  },
+  "DistResult.upper#summary": {
+    "hash": "066fc3d27bd9",
+    "en": "Whether upper-triangle display was requested.",
+    "ja": "上三角表示が要求されたかどうかです。"
+  },
+  "DistResult.values#summary": {
+    "hash": "c48eb596d133",
+    "en": "Pairwise dissimilarities in lower-triangle column order.",
+    "ja": "下三角の列順に並べた、ペアごとの非類似度です。"
+  },
+  "DistResult.warnings#summary": {
+    "hash": "46b6e5953b43",
+    "en": "Messages generated while coercing or processing the input.",
+    "ja": "入力の型変換または処理中に生成されたメッセージです。"
+  },
+  "HclustFit.distMethod#summary": {
+    "hash": "bb3c034448d9",
+    "en": "Distance method attribute inherited from the input, or null.",
+    "ja": "入力から引き継いだ距離尺度属性です。属性がない場合は null です。"
+  },
+  "HclustFit.height#summary": {
+    "hash": "3e2982a911ac",
+    "en": "Dissimilarity at each successive merge.",
+    "ja": "順次行われる各併合における非類似度です。"
+  },
+  "HclustFit.labels#summary": {
+    "hash": "db2c8eabdc4f",
+    "en": "Observation labels, or null when the input had no labels.",
+    "ja": "観測値のラベルです。入力にラベルがなかった場合は null です。"
+  },
+  "HclustFit.merge#summary": {
+    "hash": "e5f9ad5e33bb",
+    "en": "(n - 1) by 2 merge matrix using negative observation and positive merge-row indices.",
+    "ja": "負の観測値インデックスと正の併合行インデックスを使う、(n - 1) 行 2 列の併合行列です。"
+  },
+  "HclustFit.method#summary": {
+    "hash": "8a7134c540cd",
+    "en": "Canonical linkage method used to construct the tree.",
+    "ja": "樹形図の構築に使用した標準化された連結法です。"
+  },
+  "HclustFit.order#summary": {
+    "hash": "6dd4166de7b5",
+    "en": "Observation indices in left-to-right dendrogram order (1-based).",
+    "ja": "樹形図を左から右にたどった順の観測値インデックスです (1 始まり)。"
+  },
+  "HclustFit.warnings#summary": {
+    "hash": "1a85e217d1b0",
+    "en": "Informational messages produced while resolving the method.",
+    "ja": "連結法の解決時に生成された情報メッセージです。"
+  },
+  "HclustOptions.members#summary": {
+    "hash": "1d3c4f18bd2e",
+    "en": "Initial cluster sizes for the objects represented by the dissimilarities.",
+    "ja": "非類似度で表されるオブジェクトの初期クラスタサイズです。"
+  },
+  "HclustOptions.method#summary": {
+    "hash": "dfb781c664bd",
+    "en": "Linkage method; a unique prefix and the alias ward are accepted.",
+    "ja": "連結法です。一意に特定できる接頭辞と別名 ward を指定できます。"
+  },
+  "IsoMDSMatrix#summary": {
+    "hash": "586d1416d4c5",
+    "en": "A labelled coordinate matrix from isoMDS.",
+    "ja": "isoMDS によるラベル付き座標行列です。"
+  },
+  "IsoMDSMatrix.cols#summary": {
+    "hash": "e7a990254b09",
+    "en": "Coordinate labels, or null when unnamed.",
+    "ja": "座標ラベルです。名前がない場合は null です。"
+  },
+  "IsoMDSMatrix.rows#summary": {
+    "hash": "cd38b353390e",
+    "en": "Object labels, or null when unnamed.",
+    "ja": "オブジェクトラベルです。名前がない場合は null です。"
+  },
+  "IsoMDSMatrix.values#summary": {
+    "hash": "201ce0de8bfe",
+    "en": "Object coordinates.",
+    "ja": "オブジェクトの座標です。"
+  },
+  "IsoMDSOptions#summary": {
+    "hash": "baabaf5b289e",
+    "en": "Options for Kruskal non-metric multidimensional scaling. Equivalent to R's MASS::isoMDS().",
+    "ja": "Kruskal の非計量多次元尺度法のオプションです。R の MASS::isoMDS() と同等です。"
+  },
+  "IsoMDSOptions.k#summary": {
+    "hash": "001072a4fb10",
+    "en": "Number of output dimensions.",
+    "ja": "出力する次元数です。"
+  },
+  "IsoMDSOptions.maxit#summary": {
+    "hash": "ab92210fe28f",
+    "en": "Maximum number of reported iterations.",
+    "ja": "報告する反復の最大回数です。"
+  },
+  "IsoMDSOptions.p#summary": {
+    "hash": "20a78bfdce18",
+    "en": "Minkowski power used to measure distances between configuration points.",
+    "ja": "配置の点間距離の測定に使用する Minkowski のべき指数です。"
+  },
+  "IsoMDSOptions.tol#summary": {
+    "hash": "4595f6a902ed",
+    "en": "Relative stress-change tolerance for stopping.",
+    "ja": "停止判定に使用するストレス変化の相対許容誤差です。"
+  },
+  "IsoMDSOptions.y#summary": {
+    "hash": "5275cbd3ff70",
+    "en": "Initial configuration with one row per object and k columns.",
+    "ja": "オブジェクトごとに 1 行、k 列を持つ初期配置です。"
+  },
+  "IsoMDSResult#summary": {
+    "hash": "ade100abbd95",
+    "en": "Result of non-metric multidimensional scaling.",
+    "ja": "非計量多次元尺度法の結果です。"
+  },
+  "IsoMDSResult.points#summary": {
+    "hash": "bce439215c95",
+    "en": "Final low-dimensional coordinates.",
+    "ja": "最終的な低次元座標です。"
+  },
+  "IsoMDSResult.stress#summary": {
+    "hash": "9e001f83b008",
+    "en": "Final Kruskal Stress-1, expressed as a percentage.",
+    "ja": "パーセントで表した最終的な Kruskal Stress-1 です。"
+  },
+  "IsoMDSResult.trace#summary": {
+    "hash": "c29870c0a5d1",
+    "en": "Initial, periodic and final stress values.",
+    "ja": "初期、定期、および最終のストレス値です。"
+  },
+  "IsoMDSResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "IsoMDSTrace#summary": {
+    "hash": "6d401b66b91d",
+    "en": "One recorded isoMDS stress value.",
+    "ja": "記録された isoMDS のストレス値 1 件です。"
+  },
+  "IsoMDSTrace.converged#summary": {
+    "hash": "2332e0fd32f8",
+    "en": "Whether the stopping condition has been met.",
+    "ja": "停止条件を満たしたかどうかです。"
+  },
+  "IsoMDSTrace.iteration#summary": {
+    "hash": "288f84ad26af",
+    "en": "Reported iteration number.",
+    "ja": "報告された反復番号です。"
+  },
+  "IsoMDSTrace.stress#summary": {
+    "hash": "0a8b6c239568",
+    "en": "Kruskal Stress-1, expressed as a percentage.",
+    "ja": "パーセントで表した Kruskal Stress-1 です。"
+  },
+  "KmeansFit.betweenss#summary": {
+    "hash": "9050b99e2de1",
+    "en": "Between-cluster sum of squares (totss minus totWithinss).",
+    "ja": "クラスタ間平方和です (totss から totWithinss を引いた値)。"
+  },
+  "KmeansFit.centers#summary": {
+    "hash": "ec4f6d71f825",
+    "en": "Matrix of final cluster centers.",
+    "ja": "最終的なクラスタ中心の行列です。"
+  },
+  "KmeansFit.cluster#summary": {
+    "hash": "72ca031a86c7",
+    "en": "1-based cluster assignment for each observation.",
+    "ja": "各観測値に割り当てられたクラスタ番号です (1 始まり)。"
+  },
+  "KmeansFit.ifault#summary": {
+    "hash": "9bf9b284dd82",
+    "en": "Hartigan-Wong fault code, or null for algorithms without one.",
+    "ja": "Hartigan-Wong の障害コードです。このコードを持たないアルゴリズムでは null です。"
+  },
+  "KmeansFit.iter#summary": {
+    "hash": "0553c2572d32",
+    "en": "Number of iterations reported by the selected algorithm.",
+    "ja": "選択したアルゴリズムが報告する反復回数です。"
+  },
+  "KmeansFit.names#summary": {
+    "hash": "c7cc8f424d99",
+    "en": "Observation names, present when the input supplied row names.",
+    "ja": "入力に行名が指定されていた場合の観測値の名前です。"
+  },
+  "KmeansFit.size#summary": {
+    "hash": "e54894dc4552",
+    "en": "Number of observations assigned to each cluster.",
+    "ja": "各クラスタに割り当てられた観測値の数です。"
+  },
+  "KmeansFit.totWithinss#summary": {
+    "hash": "e4e1503ee540",
+    "en": "Sum of all within-cluster sums of squares.",
+    "ja": "クラスタ内平方和の合計です。"
+  },
+  "KmeansFit.totss#summary": {
+    "hash": "db413a8bd046",
+    "en": "Total sum of squares around the overall sample mean.",
+    "ja": "全体の標本平均を基準とする総平方和です。"
+  },
+  "KmeansFit.warnings#summary": {
+    "hash": "fa707059429a",
+    "en": "Warnings produced during clustering.",
+    "ja": "クラスタリング中に生成された警告です。"
+  },
+  "KmeansFit.withinss#summary": {
+    "hash": "01f44ccf7399",
+    "en": "Within-cluster sums of squares, one per cluster.",
+    "ja": "クラスタごとのクラスタ内平方和です。"
+  },
+  "KmeansInputTable.cols#summary": {
+    "hash": "7b735dad7168",
+    "en": "Optional variable names, one per column.",
+    "ja": "任意の変数名です (列ごとに 1 つ)。"
+  },
+  "KmeansInputTable.rows#summary": {
+    "hash": "4413c3170f35",
+    "en": "Optional observation names, one per row.",
+    "ja": "任意の観測値名です (行ごとに 1 つ)。"
+  },
+  "KmeansInputTable.values#summary": {
+    "hash": "f5bbb4bb5b57",
+    "en": "Numeric observations arranged by row.",
+    "ja": "行ごとに並べた数値観測値です。"
+  },
+  "KmeansOptions.algorithm#summary": {
+    "hash": "5a23c71895f6",
+    "en": "Clustering algorithm; a unique prefix is accepted.",
+    "ja": "クラスタリングアルゴリズムです。一意に特定できる接頭辞を指定できます。"
+  },
+  "KmeansOptions.iterMax#summary": {
+    "hash": "8d78c6c165e9",
+    "en": "Maximum number of algorithm iterations (R's iter.max).",
+    "ja": "アルゴリズムの最大反復回数です (R の iter.max)。"
+  },
+  "KmeansOptions.nstart#summary": {
+    "hash": "3670ed2270cb",
+    "en": "Number of random initial starts when centers is a count.",
+    "ja": "centers に数を指定した場合の、ランダムな初期値の試行回数です。"
+  },
+  "KmeansTable.cols#summary": {
+    "hash": "38e7c3340fda",
+    "en": "Variable names, or null when the input had no column names.",
+    "ja": "変数名です。入力に列名がなかった場合は null です。"
+  },
+  "KmeansTable.rows#summary": {
+    "hash": "c443ccbfd0d8",
+    "en": "Cluster labels corresponding to the rows of the center matrix.",
+    "ja": "中心行列の各行に対応するクラスタラベルです。"
+  },
+  "KmeansTable.values#summary": {
+    "hash": "c6aa740499b0",
+    "en": "Cluster centers arranged by row.",
+    "ja": "行ごとに並べたクラスタ中心です。"
+  },
+  "LdaCVResult#summary": {
+    "hash": "391dbec9cdbe",
+    "en": "Leave-one-out LDA predictions.",
+    "ja": "一つ抜き交差検証による LDA の予測結果。"
+  },
+  "LdaCVResult.class#summary": {
+    "hash": "bf0e4ca35843",
+    "en": "Leave-one-out predicted class label for each training observation.",
+    "ja": "各学習観測値について、一つ抜きで予測したクラスラベル。"
+  },
+  "LdaCVResult.posterior#summary": {
+    "hash": "7ee188ca957c",
+    "en": "Leave-one-out posterior class probabilities, with classes in columns.",
+    "ja": "一つ抜きによるクラスの事後確率。列はクラスに対応します。"
+  },
+  "LdaCVResult.warnings#summary": {
+    "hash": "7f7d513b3556",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit to all the data.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 全データへの当てはめの警告です。"
+  },
+  "LdaFit#summary": {
+    "hash": "6595a5b088e5",
+    "en": "A fitted linear discriminant model.",
+    "ja": "当てはめ済みの線形判別モデル。"
+  },
+  "LdaFit.N#summary": {
+    "hash": "c501556c079f",
+    "en": "Number of observations used to fit the model.",
+    "ja": "モデルの当てはめに使用した観測値の数。"
+  },
+  "LdaFit.counts#summary": {
+    "hash": "7635cd8fadc3",
+    "en": "Number of training observations in each class.",
+    "ja": "各クラスの学習観測値の数。"
+  },
+  "LdaFit.lev#summary": {
+    "hash": "908f4717c898",
+    "en": "Class labels in prediction and prior order.",
+    "ja": "予測時および事前確率の順序におけるクラスラベル。"
+  },
+  "LdaFit.means#summary": {
+    "hash": "28d85b562c90",
+    "en": "Class means, with classes in rows and predictors in columns.",
+    "ja": "クラスごとの平均。行はクラス、列は説明変数に対応します。"
+  },
+  "LdaFit.prior#summary": {
+    "hash": "fee5e7f9db37",
+    "en": "Prior class probabilities in the order of `lev`.",
+    "ja": "`lev` の順序におけるクラスの事前確率。"
+  },
+  "LdaFit.scaling#summary": {
+    "hash": "909ed1832bbe",
+    "en": "Metric-normalised discriminant directions, with predictors in rows and dimensions in columns.",
+    "ja": "計量で正規化された判別係数。行は説明変数、列は判別次元に対応します。"
+  },
+  "LdaFit.svd#summary": {
+    "hash": "411d8508a898",
+    "en": "Singular values associated with the discriminant dimensions.",
+    "ja": "判別次元に対応する特異値。"
+  },
+  "LdaFit.warnings#summary": {
+    "hash": "eba97ad14dce",
+    "en": "Warnings produced while fitting the model.",
+    "ja": "モデルの当てはめ中に発生した警告。"
+  },
+  "LdaOptions#summary": {
+    "hash": "d59f396258bb",
+    "en": "Options for LDA fitting.",
+    "ja": "LDA の当てはめオプション。"
+  },
+  "LdaOptions.CV#summary": {
+    "hash": "276cb114b040",
+    "en": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+    "ja": "当てはめ済みモデルの代わりに、一つ抜き交差検証による予測結果を返します。既定: false。"
+  },
+  "LdaOptions.groupLevels#summary": {
+    "hash": "9538a8965374",
+    "en": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
+    "ja": "宣言するクラス水準で、この順に並べます。未使用の水準も `lev` に残り、警告が発生します。クラスがこれらにない観測は\n欠測とし (その行を落とします。`naAction: \"fail\"` ではエラー)、R の\n`factor(g, levels =)` が NA にするのと同じです。クラスの `levels` の別名として残します (1.46.0。両方は与えられません):\n`levels` を使ってください。"
+  },
+  "LdaOptions.levels#summary": {
+    "hash": "5e2a38b4235e",
+    "en": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
+    "ja": "値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ\n値です。空文字は欠測です)。行列の形: `{ grouping: [...] }` で、クラスの順序です (`lev`、\n平均、事後確率の順序)。すべてのクラスを並べる必要があり (ほかの値はエラー)、使われないクラスは警告とともに\n`lev` に残ります。式の形: 列を鍵にし、応答のものはクラスの順序 (並べていない値は欠測で、その行を除きます。R と同じ)、\n因子のものは水準の順序です。"
+  },
+  "LdaOptions.method#summary": {
+    "hash": "4b7bf5f3ba55",
+    "en": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+    "ja": "当てはめ方法です。\"moment\" のみをサポートします。既定: \"moment\"。"
+  },
+  "LdaOptions.prior#summary": {
+    "hash": "471945b2a962",
+    "en": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+    "ja": "クラス水準の順序におけるクラスの事前確率です。既定では、観測されたクラス比率を使用します。"
+  },
+  "LdaOptions.tol#summary": {
+    "hash": "911aae60975e",
+    "en": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+    "ja": "ランクの判定およびクラス内共分散の計算に用いる数値許容誤差です。既定は 1e-4 です。MASS の lda と同じく、群内分散が tol^2 より小さい、単位分散の変数の線形結合は棄却されます。"
+  },
+  "LdaOptions.xNames#summary": {
+    "hash": "6fe4a6c35bdd",
+    "en": "Names for predictor columns in matrix input.",
+    "ja": "行列入力における説明変数列の名前。"
+  },
+  "LdaPrediction#summary": {
+    "hash": "dd89f41e9e83",
+    "en": "Plug-in prediction from an LDA fit.",
+    "ja": "LDA の当てはめ結果に基づくプラグイン予測。"
+  },
+  "LdaPrediction.class#summary": {
+    "hash": "41c784552c49",
+    "en": "Predicted class label for each observation (`null` for a row of `newdata` with a missing value, R's NA).",
+    "ja": "各観測値について予測されたクラスラベル (`newdata` の欠測のある行は `null`。R の NA)。"
+  },
+  "LdaPrediction.posterior#summary": {
+    "hash": "6328e9c0b3df",
+    "en": "Posterior class probabilities, with classes in columns.",
+    "ja": "クラスの事後確率。列はクラスに対応します。"
+  },
+  "LdaPrediction.x#summary": {
+    "hash": "a3d1da965e5f",
+    "en": "Discriminant scores for each observation.",
+    "ja": "各観測値の判別得点。"
+  },
+  "LdaPredictionOptions#summary": {
+    "hash": "5dfd67cfcbdd",
+    "en": "Options for LDA prediction.",
+    "ja": "LDA の予測オプション。"
+  },
+  "LdaPredictionOptions.dimen#summary": {
+    "hash": "bca1822ffd0f",
+    "en": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R.",
+    "ja": "返す判別得点の次元数です (1 以上の整数)。既定では、利用可能なすべての次元を返します。それより大きい値は、R と同じくすべてを使います。"
+  },
+  "LdaPredictionOptions.method#summary": {
+    "hash": "0ed5c4176e98",
+    "en": "Prediction method; only \"plug-in\" is supported. Default \"plug-in\".",
+    "ja": "予測方法です。\"plug-in\" のみをサポートします。既定: \"plug-in\"。"
+  },
+  "LdaPredictionOptions.newdata#summary": {
+    "hash": "44ad6a176a46",
+    "en": "New predictor rows; omitted to predict the observations used to fit the model.",
+    "ja": "新しい説明変数の行です。省略すると、モデルの当てはめに使用した観測値を予測します。"
+  },
+  "LdaPredictionOptions.prior#summary": {
+    "hash": "c77b4de8ec62",
+    "en": "Prior class probabilities for this prediction. Defaults to the fitted priors.",
+    "ja": "この予測に用いるクラスの事前確率です。既定では、当てはめ時の事前確率を使用します。"
+  },
+  "LdaTable#summary": {
+    "hash": "bd1161ac1732",
+    "en": "A labelled LDA result matrix.",
+    "ja": "ラベル付きの LDA 結果行列。"
+  },
+  "LdaTable.cols#summary": {
+    "hash": "b4205bf264ba",
+    "en": "Column labels, or null when columns are not named.",
+    "ja": "列ラベルです。列に名前がない場合は null です。"
+  },
+  "LdaTable.rows#summary": {
+    "hash": "b4df49a54efc",
+    "en": "Row labels, or null when rows are observations without labels.",
+    "ja": "行ラベルです。行がラベルのない観測値の場合は null です。"
+  },
+  "LdaTable.values#summary": {
+    "hash": "b213f0d3279d",
+    "en": "Numeric matrix entries in row-major order.",
+    "ja": "行優先順の数値行列要素。"
+  },
+  "MahalanobisOptions#summary": {
+    "hash": "73a220234d63",
+    "en": "Options for {@link mahalanobis}.",
+    "ja": "{@link mahalanobis} のオプションです。"
+  },
+  "MahalanobisOptions.inverted#summary": {
+    "hash": "994942f81377",
+    "en": "`cov` is already the inverse of the covariance matrix. Default `false`.",
+    "ja": "`cov` が既に共分散行列の逆行列であることを示します。既定は `false` です。"
+  },
+  "ManovaFit#summary": {
+    "hash": "7eeec5b1d462",
+    "en": "A fitted sequential MANOVA model.",
+    "ja": "当てはめ済みの逐次 MANOVA モデル。"
+  },
+  "ManovaFit.coefficientNames#summary": {
+    "hash": "06c4c7925579",
+    "en": "Names of the coefficient rows.",
+    "ja": "係数行の名前。"
+  },
+  "ManovaFit.coefficients#summary": {
+    "hash": "5c1b8af96191",
+    "en": "Regression coefficient matrix, with terms in rows and responses in columns.",
+    "ja": "回帰係数行列。行は項、列は応答変数に対応します。"
+  },
+  "ManovaFit.formula#summary": {
+    "hash": "d033cf7d6cea",
+    "en": "Formula used to fit the model.",
+    "ja": "モデルの当てはめに使用した式。"
+  },
+  "ManovaFit.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
+  },
+  "ManovaFit.residualDf#summary": {
+    "hash": "82eecb8e1b30",
+    "en": "Residual degrees of freedom.",
+    "ja": "残差の自由度。"
+  },
+  "ManovaFit.residualSSP#summary": {
+    "hash": "37c58eba183f",
+    "en": "Residual sum-of-squares-and-cross-products matrix on the original response scales.",
+    "ja": "元の応答変数の尺度における、残差の平方和・積和行列。"
+  },
+  "ManovaFit.responseNames#summary": {
+    "hash": "000926761244",
+    "en": "Names or expressions of the response variables in formula order.",
+    "ja": "式の順序における応答変数の名前または式。"
+  },
+  "ManovaFit.responseScales#summary": {
+    "hash": "ca15274f4808",
+    "en": "Power-of-two scale factors used internally for each response.",
+    "ja": "各応答変数に内部的に使用した 2 のべき乗の尺度係数。"
+  },
+  "ManovaFit.termDf#summary": {
+    "hash": "ebf597ea9189",
+    "en": "Degrees of freedom contributed by each sequential term.",
+    "ja": "各逐次項が寄与する自由度。"
+  },
+  "ManovaFit.termNames#summary": {
+    "hash": "7c4f509a2583",
+    "en": "Sequential model terms in formula order.",
+    "ja": "式の順序における逐次モデル項。"
+  },
+  "ManovaFit.termRoots#summary": {
+    "hash": "4e90a3fea0d8",
+    "en": "Generalized roots for each fitted term, keyed by term name.",
+    "ja": "当てはめた各項の一般化根。項の名前をキーとします。"
+  },
+  "ManovaFit.termSSP#summary": {
+    "hash": "97dd4dcf10da",
+    "en": "Sum-of-squares-and-cross-products matrix for each fitted term, keyed by term name.",
+    "ja": "当てはめた各項の平方和・積和行列。項の名前をキーとします。"
+  },
+  "ManovaFit.warnings#summary": {
+    "hash": "eba97ad14dce",
+    "en": "Warnings produced while fitting the model.",
+    "ja": "モデルの当てはめ中に発生した警告。"
+  },
+  "ManovaOptions#summary": {
+    "hash": "757c269795d6",
+    "en": "Numerical options for MANOVA.",
+    "ja": "MANOVA の数値計算オプション。"
+  },
+  "ManovaOptions.tol#summary": {
+    "hash": "8b3e0f891861",
+    "en": "Numerical tolerance used to determine matrix and residual ranks. Default 1e-7.",
+    "ja": "行列および残差の階数を判定するために使用する数値許容誤差です。既定: 1e-7。"
+  },
+  "ManovaSummary#summary": {
+    "hash": "76a9f8fed17d",
+    "en": "Four multivariate test tables and associated matrices.",
+    "ja": "4 種類の多変量検定の表と、関連する行列。"
+  },
+  "ManovaSummary.Eigenvalues#summary": {
+    "hash": "d5293ecb86c9",
+    "en": "Generalized roots for each displayed model term.",
+    "ja": "表示する各モデル項の一般化根。"
+  },
+  "ManovaSummary.Hotelling-Lawley#summary": {
+    "hash": "a7c43fbf295f",
+    "en": "Hotelling-Lawley trace test table.",
+    "ja": "Hotelling-Lawley トレース検定の表。"
+  },
+  "ManovaSummary.Pillai#summary": {
+    "hash": "dbb30adf84a4",
+    "en": "Pillai's trace test table.",
+    "ja": "Pillai トレース検定の表。"
+  },
+  "ManovaSummary.Roy#summary": {
+    "hash": "7672140e268d",
+    "en": "Roy's largest-root test table.",
+    "ja": "Roy の最大根検定の表。"
+  },
+  "ManovaSummary.SS#summary": {
+    "hash": "b48893693c86",
+    "en": "Sum-of-squares-and-cross-products matrices, keyed by model term and residuals.",
+    "ja": "平方和・積和行列。モデル項および残差をキーとします。"
+  },
+  "ManovaSummary.Wilks#summary": {
+    "hash": "bb7780ac1357",
+    "en": "Wilks' lambda test table.",
+    "ja": "Wilks のラムダ検定の表。"
+  },
+  "ManovaSummary.coef#summary": {
+    "hash": "d243d67b8490",
+    "en": "Regression coefficient matrix with labelled rows and response columns.",
+    "ja": "行ラベルと応答変数列ラベルを持つ回帰係数行列。"
+  },
+  "ManovaSummary.royFIsUpperBound#summary": {
+    "hash": "7ed516917c86",
+    "en": "Roy largest-root F approximation is an upper bound.",
+    "ja": "Roy の最大根に対する F 近似は上界です。"
+  },
+  "ManovaSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
+  "ManovaSummaryOptions#summary": {
+    "hash": "1509a153aab4",
+    "en": "Options for MANOVA summary tables.",
+    "ja": "MANOVA の要約表のオプション。"
+  },
+  "ManovaSummaryOptions.intercept#summary": {
+    "hash": "df256b1784a9",
+    "en": "Include the sequential intercept row when the fitted model has one. Default false.",
+    "ja": "当てはめたモデルに切片がある場合、逐次切片行を含めます。既定: false。"
+  },
+  "ManovaSummaryOptions.tol#summary": {
+    "hash": "f594875ac9ae",
+    "en": "Numerical tolerance used when recomputing the generalized roots. Default 1e-7.",
+    "ja": "一般化根を再計算するときに使用する数値許容誤差です。既定: 1e-7。"
+  },
+  "ManovaTestName#summary": {
+    "hash": "43bc0ebe15a2",
+    "en": "Name of a multivariate test statistic.",
+    "ja": "多変量検定統計量の名前。"
+  },
+  "MatrixTable#summary": {
+    "hash": "769d51d8a404",
+    "en": "A labelled matrix table.",
+    "ja": "ラベル付きの行列テーブル。"
+  },
+  "MatrixTable.cols#summary": {
+    "hash": "526aa2cccdf8",
+    "en": "Column labels, or null for a matrix without named columns.",
+    "ja": "列ラベルです。列名のない行列の場合は null です。"
+  },
+  "MatrixTable.rows#summary": {
+    "hash": "0ea2ea281d61",
+    "en": "Row labels; a scalar string is used for a one-row table.",
+    "ja": "行ラベルです。1 行のテーブルでは、スカラー文字列を使用します。"
+  },
+  "MatrixTable.values#summary": {
+    "hash": "b6badcdf8687",
+    "en": "Numeric table entries in row-major order.",
+    "ja": "行優先順の数値テーブル要素。"
+  },
+  "MjcaFit#summary": {
+    "hash": "aecce46db0dd",
+    "en": "Result of multiple correspondence analysis.",
+    "ja": "多重対応分析の結果です。"
+  },
+  "MjcaFit.Burt#summary": {
+    "hash": "04cf4aa75d40",
+    "en": "Burt cross-product table.",
+    "ja": "Burt の交差積表です。"
+  },
+  "MjcaFit.BurtUpd#summary": {
+    "hash": "91b324556511",
+    "en": "Updated Burt table, or \"NA\" when not returned.",
+    "ja": "更新された Burt 表です。返されない場合は \"NA\" です。"
+  },
+  "MjcaFit.colcoord#summary": {
+    "hash": "f54f629fc846",
+    "en": "Standard category coordinates.",
+    "ja": "標準カテゴリ座標です。"
+  },
+  "MjcaFit.colcor#summary": {
+    "hash": "32d6f0704150",
+    "en": "Squared correlations of categories with axes.",
+    "ja": "軸とカテゴリの間の相関の二乗です。"
+  },
+  "MjcaFit.colctr#summary": {
+    "hash": "79564eca2345",
+    "en": "Category contributions by axis.",
+    "ja": "軸ごとのカテゴリの寄与です。"
+  },
+  "MjcaFit.coldist#summary": {
+    "hash": "851064d7056e",
+    "en": "Chi-square distances of categories from the centroid.",
+    "ja": "重心からのカテゴリのカイ二乗距離です。"
+  },
+  "MjcaFit.colinertia#summary": {
+    "hash": "d8b3611a52e7",
+    "en": "Category contributions to inertia.",
+    "ja": "慣性に対するカテゴリの寄与です。"
+  },
+  "MjcaFit.colmass#summary": {
+    "hash": "dcbc8ab60ca1",
+    "en": "Category masses.",
+    "ja": "カテゴリ質量です。"
+  },
+  "MjcaFit.colnames#summary": {
+    "hash": "dcfe7d264648",
+    "en": "Names of the categorical variables.",
+    "ja": "カテゴリ変数の名前です。"
+  },
+  "MjcaFit.colpcoord#summary": {
+    "hash": "360e35c0e473",
+    "en": "Principal category coordinates.",
+    "ja": "主カテゴリ座標です。"
+  },
+  "MjcaFit.colsup#summary": {
+    "hash": "d969c1b3ee55",
+    "en": "One-based indices of supplementary categories, or \"NA\".",
+    "ja": "補助カテゴリの 1 始まりのインデックスです。該当しない場合は \"NA\" です。"
+  },
+  "MjcaFit.factors#summary": {
+    "hash": "eb83a82eb978",
+    "en": "Factor and level names for the complete category set.",
+    "ja": "完全なカテゴリ集合の因子名と水準名です。"
+  },
+  "MjcaFit.indmat#summary": {
+    "hash": "111cbd0c0b0a",
+    "en": "Indicator matrix when reti is true, or \"NA\" otherwise.",
+    "ja": "reti が true の場合の指示行列です。それ以外の場合は \"NA\" です。"
+  },
+  "MjcaFit.inertiaE#summary": {
+    "hash": "f3fefbb75d21",
+    "en": "Percentage contributions to total inertia for the retained axes.",
+    "ja": "保持された軸の全慣性に対する寄与率です。"
+  },
+  "MjcaFit.inertiaEt#summary": {
+    "hash": "faf91aab1091",
+    "en": "Inertia adjustment metadata, or \"NA\" when not applicable.",
+    "ja": "慣性調整のメタデータです。該当しない場合は \"NA\" です。"
+  },
+  "MjcaFit.inertiaT#summary": {
+    "hash": "dc4d97e7fdc2",
+    "en": "Total inertia for the selected analysis variant.",
+    "ja": "選択された分析方式の全慣性です。"
+  },
+  "MjcaFit.lambda#summary": {
+    "hash": "79f8b43f9c89",
+    "en": "Analysis variant used.",
+    "ja": "使用された分析方式です。"
+  },
+  "MjcaFit.levelnames#summary": {
+    "hash": "12fb92770f73",
+    "en": "Category labels in analysis order.",
+    "ja": "分析順のカテゴリラベルです。"
+  },
+  "MjcaFit.levelsN#summary": {
+    "hash": "0ced4d7c9ba2",
+    "en": "Variable names and observed level counts.",
+    "ja": "変数名と観測された水準数です。"
+  },
+  "MjcaFit.nd#summary": {
+    "hash": "626219d3e3b2",
+    "en": "Number of dimensions requested.",
+    "ja": "要求された次元数です。"
+  },
+  "MjcaFit.ndMax#summary": {
+    "hash": "21cec1bc7e5e",
+    "en": "Maximum available number of dimensions.",
+    "ja": "利用可能な次元数の最大値です。"
+  },
+  "MjcaFit.omitted#summary": {
+    "hash": "07388de20e47",
+    "en": "Number of incomplete rows omitted from the analysis.",
+    "ja": "分析から除外された不完全な行数です。"
+  },
+  "MjcaFit.rowcoord#summary": {
+    "hash": "783ccc63d4e7",
+    "en": "Standard row coordinates when available.",
+    "ja": "利用可能な場合の標準行座標です。"
+  },
+  "MjcaFit.rowcor#summary": {
+    "hash": "9279fd529b99",
+    "en": "Squared row correlations by axis, or \"NA\" for unsupported variants.",
+    "ja": "軸ごとの行相関の二乗です。サポートされない方式では \"NA\" です。"
+  },
+  "MjcaFit.rowctr#summary": {
+    "hash": "52471aee4450",
+    "en": "Row contributions by axis, or \"NA\" for unsupported variants.",
+    "ja": "軸ごとの行の寄与です。サポートされない方式では \"NA\" です。"
+  },
+  "MjcaFit.rowdist#summary": {
+    "hash": "8616f20260a9",
+    "en": "Row chi-square distances when row results are available.",
+    "ja": "行の結果が利用可能な場合の行のカイ二乗距離です。"
+  },
+  "MjcaFit.rowinertia#summary": {
+    "hash": "9a857d1b9f36",
+    "en": "Row contributions to inertia when row results are available.",
+    "ja": "行の結果が利用可能な場合の慣性に対する行の寄与です。"
+  },
+  "MjcaFit.rowmass#summary": {
+    "hash": "c2d688ea196b",
+    "en": "Row masses when row results are available.",
+    "ja": "行の結果が利用可能な場合の行質量です。"
+  },
+  "MjcaFit.rownames#summary": {
+    "hash": "24c89f77fb56",
+    "en": "Row labels when row results are available.",
+    "ja": "行の結果が利用可能な場合の行ラベルです。"
+  },
+  "MjcaFit.rowpcoord#summary": {
+    "hash": "2705cc7c5185",
+    "en": "Principal row coordinates when available.",
+    "ja": "利用可能な場合の主行座標です。"
+  },
+  "MjcaFit.subinertia#summary": {
+    "hash": "555ba36f2f53",
+    "en": "Within-variable sub-inertia table.",
+    "ja": "変数内サブ慣性表です。"
+  },
+  "MjcaFit.subsetcol#summary": {
+    "hash": "554486cf0799",
+    "en": "One-based selected category indices, or \"NA\" for the full set.",
+    "ja": "選択されたカテゴリの 1 始まりのインデックスです。全カテゴリを使用する場合は \"NA\" です。"
+  },
+  "MjcaFit.sv#summary": {
+    "hash": "bc3aeabbee36",
+    "en": "Singular values or adjusted eigenvalue roots, according to lambda.",
+    "ja": "lambda に応じた特異値または調整済み固有値平方根です。"
+  },
+  "MjcaFit.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "MjcaInputTable#summary": {
+    "hash": "ab86f36278d2",
+    "en": "A categorical data frame for multiple correspondence analysis.",
+    "ja": "多重対応分析用のカテゴリデータフレームです。"
+  },
+  "MjcaInputTable.cols#summary": {
+    "hash": "dcfe7d264648",
+    "en": "Names of the categorical variables.",
+    "ja": "カテゴリ変数の名前です。"
+  },
+  "MjcaInputTable.rows#summary": {
+    "hash": "92bcd94c5e1e",
+    "en": "Row labels, or null to use one-based row numbers.",
+    "ja": "行ラベルです。指定しない場合は 1 始まりの行番号を使用します。"
+  },
+  "MjcaInputTable.values#summary": {
+    "hash": "50045c062e07",
+    "en": "Categorical values; null and non-string entries are omitted as incomplete rows.",
+    "ja": "カテゴリ値です。null および文字列以外の項目は不完全な行として除外されます。"
+  },
+  "MjcaLevelsN#summary": {
+    "hash": "1873996e9e87",
+    "en": "Variable names and observed category counts.",
+    "ja": "変数名と観測されたカテゴリ数です。"
+  },
+  "MjcaLevelsN.names#summary": {
+    "hash": "dcfe7d264648",
+    "en": "Names of the categorical variables.",
+    "ja": "カテゴリ変数の名前です。"
+  },
+  "MjcaLevelsN.values#summary": {
+    "hash": "2e8bbe439802",
+    "en": "Number of observed levels for each variable.",
+    "ja": "各変数で観測された水準数です。"
+  },
+  "MjcaMatrix#summary": {
+    "hash": "b2c4e634b111",
+    "en": "A labelled matrix returned by multiple correspondence analysis.",
+    "ja": "多重対応分析が返すラベル付き行列です。"
+  },
+  "MjcaMatrix.cols#summary": {
+    "hash": "e96f441a7dc3",
+    "en": "Column labels, or null when unnamed.",
+    "ja": "列ラベルです。名前がない場合は null です。"
+  },
+  "MjcaMatrix.rows#summary": {
+    "hash": "e9b8016c9c92",
+    "en": "Row labels, or null when unnamed.",
+    "ja": "行ラベルです。名前がない場合は null です。"
+  },
+  "MjcaMatrix.values#summary": {
+    "hash": "98faa957102e",
+    "en": "Matrix values.",
+    "ja": "行列値です。"
+  },
+  "MjcaOptions#summary": {
+    "hash": "80b436f9e5ff",
+    "en": "Options for multiple correspondence analysis. Equivalent to R's ca::mjca().",
+    "ja": "多重対応分析のオプションです。R の ca::mjca() と同等です。"
+  },
+  "MjcaOptions.lambda#summary": {
+    "hash": "32a4f89b759d",
+    "en": "Analysis variant: adjusted (default), indicator or Burt; JCA is explicitly unsupported.",
+    "ja": "分析方式です: adjusted (既定)、indicator、または Burt。JCA は明示的にサポートされていません。"
+  },
+  "MjcaOptions.nd#summary": {
+    "hash": "111adbba3286",
+    "en": "Number of dimensions requested in the result.",
+    "ja": "結果に要求する次元数です。"
+  },
+  "MjcaOptions.ps#summary": {
+    "hash": "a2954e4cd021",
+    "en": "Separator used when constructing category labels.",
+    "ja": "カテゴリラベルの作成に使用する区切り文字です。"
+  },
+  "MjcaOptions.reti#summary": {
+    "hash": "a7a285d344c5",
+    "en": "Whether to include the indicator matrix in the result.",
+    "ja": "結果に指示行列を含めるかどうかです。"
+  },
+  "MjcaOptions.subsetcat#summary": {
+    "hash": "803bfb996ed4",
+    "en": "One-based category indices in variable/level order to include in the active analysis.",
+    "ja": "有効な分析に含める、変数と水準の順序におけるカテゴリの 1 始まりのインデックスです。"
+  },
+  "MjcaOptions.supcol#summary": {
+    "hash": "9dcabfbc8124",
+    "en": "One-based variable indices treated as supplementary.",
+    "ja": "補助として扱う変数の 1 始まりのインデックスです。"
+  },
+  "NaiveBayesFit#summary": {
+    "hash": "f9cb0e5842ce",
+    "en": "A naive Bayes classifier (e1071's `naiveBayes`).",
+    "ja": "単純ベイズ分類器です (e1071 の `naiveBayes`)。"
+  },
+  "NaiveBayesFit.apriori#summary": {
+    "hash": "1371e6aa6c90",
+    "en": "The number of training rows of each class (e1071's `apriori`)",
+    "ja": "各級の学習データの行数です (e1071 の `apriori`)"
+  },
+  "NaiveBayesFit.levels#summary": {
+    "hash": "10519f4feae3",
+    "en": "The classes (the levels of the response)",
+    "ja": "級 (応答の水準) です"
+  },
+  "NaiveBayesFit.predictors#summary": {
+    "hash": "b6ad1e645891",
+    "en": "The predictors in order, each with its table",
+    "ja": "予測変数を順に並べたもので、それぞれに表があります"
+  },
+  "NaiveBayesOptions#summary": {
+    "hash": "e6b0b17a405c",
+    "en": "Options of {@link naiveBayes}.",
+    "ja": "{@link naiveBayes} のオプションです。"
+  },
+  "NaiveBayesOptions.laplace#summary": {
+    "hash": "966f741bfcd9",
+    "en": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0",
+    "ja": "カテゴリの予測変数のラプラス平滑化です (e1071 の `laplace`)。すべての度数に足します。既定は 0 です"
+  },
+  "NaiveBayesOptions.levels#summary": {
+    "hash": "b1d2152d72de",
+    "en": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, y) is `y`\n(`{ y: [...] }`, the order of `levels` and the posterior probabilities): every class must then be listed (any\nother value is an error, 1.46.0; the empty string is missing).",
+    "ja": "カテゴリの列 (とクラス) の水準を順に与えます。与えないときは、異なる値を並べ替えたものです。値は\n文字で照合します (数値や真偽値も与えられます)。(x, y) の形のクラスは `y` です\n(`{ y: [...] }`。`levels` と事後確率の順序): このときはすべてのクラスを並べる必要があります (ほかの\n値はエラー、1.46.0。空文字は欠測です)。"
+  },
+  "NaiveBayesPredictOptions#summary": {
+    "hash": "7e2c5099ceb7",
+    "en": "Options of {@link naiveBayesPredict}.",
+    "ja": "{@link naiveBayesPredict} のオプションです。"
+  },
+  "NaiveBayesPredictOptions.eps#summary": {
+    "hash": "807408964bf7",
+    "en": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
+    "ja": "確率や標準偏差をこれ以下なら `threshold` に置き換える境目です。既定は 0 です"
+  },
+  "NaiveBayesPredictOptions.threshold#summary": {
+    "hash": "aedf0fffc218",
+    "en": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+    "ja": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です"
+  },
+  "NaiveBayesPredictOptions.type#summary": {
+    "hash": "ba166af9baf9",
+    "en": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
+    "ja": "`\"class\"` (既定: 各行の最も確からしい級) または `\"raw\"` (事後確率) です"
+  },
+  "NaiveBayesTable#summary": {
+    "hash": "342d191564e8",
+    "en": "A predictor of a {@link NaiveBayesFit}",
+    "ja": "{@link NaiveBayesFit} の予測変数です"
+  },
+  "PrincompOptions#summary": {
+    "hash": "292ea5a34b61",
+    "en": "Options for {@link princomp}.",
+    "ja": "{@link princomp} のオプションです。"
+  },
+  "PrincompOptions.cor#summary": {
+    "hash": "6a52d603d88e",
+    "en": "Use the correlation matrix (the variables scaled to unit variance). Default `false`.",
+    "ja": "相関行列を使います (変数を単位分散にスケーリングします)。既定は `false` です。"
+  },
+  "PrincompOptions.covmat#summary": {
+    "hash": "e3b9d26a02cc",
+    "en": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores).",
+    "ja": "データの代わりに使う共分散行列です (この場合 `x` は `null` でもよく、得点は返りません)。"
+  },
+  "PrincompOptions.scores#summary": {
+    "hash": "6c1c259358ab",
+    "en": "Return the scores. Default `true`.",
+    "ja": "得点を返します。既定は `true` です。"
+  },
+  "PrincompResult#summary": {
+    "hash": "91605a7002ee",
+    "en": "Result of {@link princomp}.",
+    "ja": "{@link princomp} の結果です。"
+  },
+  "PrincompResult.center#summary": {
+    "hash": "b3bba6cf9cd0",
+    "en": "The centring (NaN with a given covmat).",
+    "ja": "中心化に使った値です (covmat を指定した場合は NaN)。"
+  },
+  "PrincompResult.loadings#summary": {
+    "hash": "6db6b0df245b",
+    "en": "The loadings: the eigenvectors as columns (variables x components), each oriented so that its largest absolute element is positive.",
+    "ja": "負荷量です。固有ベクトルを列とし (変数 x 成分)、各列は絶対値が最大の要素が正になる向きにそろえます。"
+  },
+  "PrincompResult.nObs#summary": {
+    "hash": "a588930787e3",
+    "en": "The number of rows (NaN with a given covmat).",
+    "ja": "行数です (covmat を指定した場合は NaN)。"
+  },
+  "PrincompResult.scale#summary": {
+    "hash": "1a9fe9a85fee",
+    "en": "The scaling: 1, or the standard deviations (divisor n) with `cor`.",
+    "ja": "スケーリングに使った値です。1、または `cor` のときは標準偏差 (除数は n) です。"
+  },
+  "PrincompResult.scores#summary": {
+    "hash": "1b00ebc88e1b",
+    "en": "The scores (rows x components), when there are data and `scores` is not false.",
+    "ja": "得点です (行 x 成分)。データがあり、`scores` が false でない場合に返されます。"
+  },
+  "PrincompResult.sdev#summary": {
+    "hash": "a4d64dc57ff4",
+    "en": "The standard deviations of the components (the square roots of the eigenvalues).",
+    "ja": "各成分の標準偏差です (固有値の平方根)。"
+  },
+  "PrincompResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "PromaxOptions#summary": {
+    "hash": "7a06965228f7",
+    "en": "Options for {@link promax}.",
+    "ja": "{@link promax} のオプションです。"
+  },
+  "PromaxOptions.m#summary": {
+    "hash": "ef5a54087b65",
+    "en": "The power of the target (Hendrickson and White's m). Default `4`.",
+    "ja": "目標行列のべき乗です (Hendrickson と White の m)。既定は `4` です。"
+  },
+  "SammonInputTable#summary": {
+    "hash": "e8139c74bbd2",
+    "en": "A labelled square dissimilarity matrix.",
+    "ja": "ラベル付きの正方非類似度行列です。"
+  },
+  "SammonInputTable.cols#summary": {
+    "hash": "e96f441a7dc3",
+    "en": "Column labels, or null when unnamed.",
+    "ja": "列ラベルです。名前がない場合は null です。"
+  },
+  "SammonInputTable.rows#summary": {
+    "hash": "cd38b353390e",
+    "en": "Object labels, or null when unnamed.",
+    "ja": "オブジェクトラベルです。名前がない場合は null です。"
+  },
+  "SammonInputTable.values#summary": {
+    "hash": "6ca1ef3bbe2f",
+    "en": "Symmetric dissimilarity matrix with a zero diagonal and positive off-diagonal entries.",
+    "ja": "対角成分が 0 で、対角以外の成分が正の対称非類似度行列です。"
+  },
+  "SammonMatrix#summary": {
+    "hash": "026e756070a9",
+    "en": "A labelled coordinate matrix from Sammon mapping.",
+    "ja": "Sammon マッピングによるラベル付き座標行列です。"
+  },
+  "SammonMatrix.cols#summary": {
+    "hash": "e7a990254b09",
+    "en": "Coordinate labels, or null when unnamed.",
+    "ja": "座標ラベルです。名前がない場合は null です。"
+  },
+  "SammonMatrix.rows#summary": {
+    "hash": "cd38b353390e",
+    "en": "Object labels, or null when unnamed.",
+    "ja": "オブジェクトラベルです。名前がない場合は null です。"
+  },
+  "SammonMatrix.values#summary": {
+    "hash": "201ce0de8bfe",
+    "en": "Object coordinates.",
+    "ja": "オブジェクトの座標です。"
+  },
+  "SammonOptions#summary": {
+    "hash": "eb687cabd7a2",
+    "en": "Options for Sammon nonlinear mapping. Equivalent to R's MASS::sammon().",
+    "ja": "Sammon の非線形マッピングのオプションです。R の MASS::sammon() と同等です。"
+  },
+  "SammonOptions.k#summary": {
+    "hash": "001072a4fb10",
+    "en": "Number of output dimensions.",
+    "ja": "出力する次元数です。"
+  },
+  "SammonOptions.magic#summary": {
+    "hash": "8d8a44289020",
+    "en": "Initial step-size multiplier in (0, 0.5].",
+    "ja": "初期ステップサイズの乗数です (0, 0.5]。"
+  },
+  "SammonOptions.niter#summary": {
+    "hash": "00288c281e33",
+    "en": "Maximum number of update iterations.",
+    "ja": "更新反復の最大回数です。"
+  },
+  "SammonOptions.tol#summary": {
+    "hash": "92fa04a37402",
+    "en": "Stop when the stress has fallen by less than tol over the last 10 iterations (tested every 10, as R). Default `1e-4`.",
+    "ja": "ストレスが直近の 10 回の反復で tol 未満しか下がらなかったとき停止します (R と同じく 10 回ごとに判定)。既定は `1e-4` です。"
+  },
+  "SammonOptions.y#summary": {
+    "hash": "5275cbd3ff70",
+    "en": "Initial configuration with one row per object and k columns.",
+    "ja": "オブジェクトごとに 1 行、k 列を持つ初期配置です。"
+  },
+  "SammonResult#summary": {
+    "hash": "4af18676e299",
+    "en": "Result of Sammon nonlinear mapping.",
+    "ja": "Sammon の非線形マッピングの結果です。"
+  },
+  "SammonResult.points#summary": {
+    "hash": "bce439215c95",
+    "en": "Final low-dimensional coordinates.",
+    "ja": "最終的な低次元座標です。"
+  },
+  "SammonResult.stress#summary": {
+    "hash": "98f9a0f6350d",
+    "en": "Final normalized Sammon stress.",
+    "ja": "正規化された最終的な Sammon ストレスです。"
+  },
+  "SammonResult.trace#summary": {
+    "hash": "ffeadddab445",
+    "en": "Initial, periodic and final stress values with the stopping reason.",
+    "ja": "停止理由を含む初期、定期、および最終のストレス値です。"
+  },
+  "SammonResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "SammonTrace#summary": {
+    "hash": "3ed234e8db97",
+    "en": "One recorded Sammon stress value.",
+    "ja": "記録された Sammon ストレス値 1 件です。"
+  },
+  "SammonTrace.iteration#summary": {
+    "hash": "b3fea9b6fad3",
+    "en": "Completed update iteration.",
+    "ja": "完了した更新反復です。"
+  },
+  "SammonTrace.reason#summary": {
+    "hash": "bdc9d5374fc6",
+    "en": "Why iteration stopped, present on the final trace entry.",
+    "ja": "反復が停止した理由です。最終の trace エントリに含まれます。"
+  },
+  "SammonTrace.stress#summary": {
+    "hash": "042e306c9bcc",
+    "en": "Normalized Sammon stress at this iteration.",
+    "ja": "この反復における正規化された Sammon ストレスです。"
+  },
+  "SilhouetteResult#summary": {
+    "hash": "7fc651888d77",
+    "en": "The silhouette of a clustering: per observation its cluster, its neighbour (the nearest other cluster) and its\nsilhouette width, and the summary of cluster's `summary.silhouette`.",
+    "ja": "クラスタリングのシルエットです。観測値ごとのクラスタ、隣 (最も近い他のクラスタ)、\nシルエット幅と、cluster の `summary.silhouette` の要約です。"
+  },
+  "SilhouetteResult.avgWidth#summary": {
+    "hash": "00ec48811fba",
+    "en": "The mean silhouette width of all observations (R's avg.width)",
+    "ja": "全観測値のシルエット幅の平均です (R の avg.width)"
+  },
+  "SilhouetteResult.clusAvgWidths#summary": {
+    "hash": "8d249728af35",
+    "en": "The mean silhouette width of each cluster (R's clus.avg.widths)",
+    "ja": "各クラスタのシルエット幅の平均です (R の clus.avg.widths)"
+  },
+  "SilhouetteResult.clusSizes#summary": {
+    "hash": "236561b8e595",
+    "en": "The number of observations of each cluster (R's clus.sizes)",
+    "ja": "各クラスタの観測値の数です (R の clus.sizes)"
+  },
+  "SilhouetteResult.cluster#summary": {
+    "hash": "d8174404e227",
+    "en": "The cluster of each observation (the codes given)",
+    "ja": "各観測値のクラスタです (与えた番号)"
+  },
+  "SilhouetteResult.clusters#summary": {
+    "hash": "c7c7a24585d2",
+    "en": "The cluster codes in increasing order (the order of the next two)",
+    "ja": "クラスタの番号を小さい順に並べたものです (次の 2 つの並び順)"
+  },
+  "SilhouetteResult.neighbor#summary": {
+    "hash": "5f68cfe5fe07",
+    "en": "The neighbour of each observation: the cluster, other than its own, at the smallest mean dissimilarity",
+    "ja": "各観測値の隣です。自分のクラスタ以外で、非類似度の平均が最も小さいクラスタです"
+  },
+  "SilhouetteResult.siSummary#summary": {
+    "hash": "f3f718823db7",
+    "en": "R's si.summary: the minimum, first quartile, median, mean, third quartile and maximum of the widths",
+    "ja": "R の si.summary です。幅の最小値、第 1 四分位数、中央値、平均、第 3 四分位数、最大値です"
+  },
+  "SilhouetteResult.silWidth#summary": {
+    "hash": "4e0a04a2150e",
+    "en": "The silhouette width of each observation, in [-1, 1] (R's sil_width)",
+    "ja": "各観測値のシルエット幅で、[-1, 1] にあります (R の sil_width)"
+  },
+  "VarimaxOptions#summary": {
+    "hash": "e91cdc454363",
+    "en": "Options for {@link varimax}.",
+    "ja": "{@link varimax} のオプションです。"
+  },
+  "VarimaxOptions.eps#summary": {
+    "hash": "8c1e2c518f99",
+    "en": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
+    "ja": "反復を止める、基準の増加の相対許容誤差です。既定は `1e-5` です。"
+  },
+  "VarimaxOptions.normalize#summary": {
+    "hash": "38ae524f1d3d",
+    "en": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
+    "ja": "Kaiser の正規化です (回転中、各行を単位長にスケーリングします)。既定は `true` です。"
+  },
+  "asDist#@param options": {
+    "hash": "f10e7e718fd9",
+    "en": "See {@link AsDistOptions}; controls diagonal and upper-triangle handling.",
+    "ja": "{@link AsDistOptions} を参照してください。対角成分と上三角の扱いを制御します。"
+  },
+  "asDist#@param x": {
+    "hash": "7cc314a759bb",
+    "en": "Distance result or square numeric dissimilarity matrix.",
+    "ja": "距離の結果、または正方の数値の非類似度行列です。"
+  },
+  "asDist#summary": {
+    "hash": "c5427c6f2769",
+    "en": "Convert a square matrix using only its lower triangle. Equivalent to R's `as.dist()`.\nAn existing DistResult is returned unchanged.",
+    "ja": "下三角のみを使用して正方行列を変換します。R の `as.dist()` と同等です。\n既存の DistResult は変更せずに返します。"
+  },
+  "ca#@param input": {
+    "hash": "a11d2c211010",
+    "en": "Nonnegative contingency table, as a numeric matrix or a labeled table object.",
+    "ja": "非負の分割表です。数値の行列、またはラベル付きの表オブジェクトで与えます。"
+  },
+  "ca#@param options": {
+    "hash": "e8db69722b7e",
+    "en": "See {@link CaOptions}; controls dimensions, scaling, and supplementary points.",
+    "ja": "{@link CaOptions} を参照してください。次元、尺度化、補助点を制御します。"
+  },
+  "ca#summary": {
+    "hash": "6803e4d6c8a4",
+    "en": "Computes simple correspondence analysis of a contingency table.\nEquivalent to R's `ca::ca()`.",
+    "ja": "分割表の単純対応分析を計算します。\nR の `ca::ca()` と同等です。"
+  },
+  "caCoord#@param options": {
+    "hash": "0341f8097dc1",
+    "en": "See {@link CaCoordOptions}; selects the coordinates and dimensions to return.",
+    "ja": "{@link CaCoordOptions} を参照してください。返す座標と次元を選びます。"
+  },
+  "caCoord#@param result": {
+    "hash": "9340f08aba34",
+    "en": "Result returned by {@link ca}.",
+    "ja": "{@link ca} が返す結果です。"
+  },
+  "caCoord#summary": {
+    "hash": "27105d94e957",
+    "en": "Computes row and column coordinates for a correspondence-analysis map.\nEquivalent to R's `ca::cacoord()`.",
+    "ja": "対応分析マップの行座標と列座標を計算します。\nR の `ca::cacoord()` と同等です。"
+  },
+  "caSummary#@param result": {
+    "hash": "9340f08aba34",
+    "en": "Result returned by {@link ca}.",
+    "ja": "{@link ca} が返す結果です。"
+  },
+  "caSummary#summary": {
+    "hash": "9cd25f2743c8",
+    "en": "Summarizes eigenvalues and row and column contributions from correspondence analysis.\nEquivalent to R's `summary.ca()`.",
+    "ja": "対応分析の固有値、行の寄与、および列の寄与を要約します。\nR の `summary.ca()` と同等です。"
+  },
+  "cancor#@param options": {
+    "hash": "27f966eb4a72",
+    "en": "Column centering, rank tolerance, and optional column names.",
+    "ja": "列の中心化、階数の許容誤差、および任意の列名を指定します。"
+  },
+  "cancor#@param x": {
+    "hash": "d4b0102e1b30",
+    "en": "First data matrix or vector.",
+    "ja": "1 つ目のデータ行列またはベクトル。"
+  },
+  "cancor#@param y": {
+    "hash": "c76ee91aa0eb",
+    "en": "Second data matrix or vector.",
+    "ja": "2 つ目のデータ行列またはベクトル。"
+  },
+  "cancor#summary": {
+    "hash": "ce7e0599090b",
+    "en": "Canonical correlation analysis. Equivalent to R's `stats::cancor()`. Coefficients use the unscaled cross-products, with deterministic paired signs.",
+    "ja": "正準相関分析です。R の `stats::cancor()` と同等です。係数には尺度化していない交差積を使用し、対応する符号を決定的に定めます。"
+  },
+  "ckmeans#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ckmeans#@param k": {
+    "hash": "c861502f712f",
+    "en": "the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
+    "ja": "クラスタの数、または選ぶ範囲 `[kmin, kmax]` (既定 `[1, 9]`)"
+  },
+  "ckmeans#@param x": {
+    "hash": "c5ae90b90b1c",
+    "en": "the values",
+    "ja": "値"
+  },
+  "ckmeans#summary": {
+    "hash": "e1170e7c5c6b",
+    "en": "Optimal one-dimensional k-means: the split of the values into k clusters of consecutive values that minimises the\nwithin-cluster sum of squares, by dynamic programming (no random start, unlike {@link kmeans}); with a range of k\n(`[kmin, kmax]`), the k of the largest Bayesian information criterion. Weights give a weighted clustering.\nEquivalent to `Ckmeans.1d.dp::Ckmeans.1d.dp()` in R.",
+    "ja": "1 次元の最適な k-means です。値を連続した値からなる k 個のクラスタに分け、クラスタ内平方和を最小にする\n分け方を動的計画法で求めます ({@link kmeans} と違い、無作為な初期値はありません)。k の範囲\n(`[kmin, kmax]`) を与えると、ベイズ情報量規準が最大の k を選びます。重みを与えると重み付きでクラスタリングします。\nR の `Ckmeans.1d.dp::Ckmeans.1d.dp()` と同等です。"
+  },
+  "classIntervals#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "classIntervals#@param n": {
+    "hash": "672b51fea48e",
+    "en": "the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it",
+    "ja": "階級の数 (既定: Sturges の規則)。style \"fixed\"、\"headtails\"、\"box\" は使いません"
+  },
+  "classIntervals#@param x": {
+    "hash": "c5ae90b90b1c",
+    "en": "the values",
+    "ja": "値"
+  },
+  "classIntervals#summary": {
+    "hash": "df3f3f56ff7d",
+    "en": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the largest gaps), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
+    "ja": "階級区分図などのための、数値変数の階級区分です。classInt の 14 の style のいずれかで n 個の階級の区切りを\n求めます。style は \"equal\" (等幅)、\"quantile\" (等度数)、\"pretty\" (きりのよい数)、\"sd\" (平均のまわりの標準\n偏差の倍数)、\"fixed\" (`fixedBreaks`)、\"maximum\" (最も大きい隙間)、\"headtails\" (頭部の平均の繰り返し、裾の\n重い分布向け)、\"box\" (四分位数と箱ひげ図の柵)、\"fisher\" と \"jenks\" (自然な区切り: クラスタ内平方和が最小の\n分け方)、\"kmeans\" と \"hclust\" ({@link kmeans} と {@link hclust} のクラスタ)、\"dpih\" (KernSmooth の dpih のビン幅)、\n\"bclust\" (e1071 のバギングによるクラスタリング) です。\n欠測値は警告して除きます。n の既定は Sturges の階級数です。\nR の `classInt::classIntervals()` と同等です。"
+  },
+  "cmdscale#@param input": {
+    "hash": "95495acfd14c",
+    "en": "Dissimilarity matrix, distance result, or labeled distance-table input.",
+    "ja": "非類似度行列、距離の結果、またはラベル付きの距離表の入力です。"
+  },
+  "cmdscale#@param options": {
+    "hash": "0818986394fa",
+    "en": "See {@link CmdscaleOptions}; controls the target dimension, eigenvalues, additive correction, and returned coordinates.",
+    "ja": "{@link CmdscaleOptions} を参照してください。目標の次元、固有値、加法補正、返す座標を制御します。"
+  },
+  "cmdscale#summary": {
+    "hash": "8eeb2e2817e3",
+    "en": "Classical (metric) multidimensional scaling of a dissimilarity structure.\nEquivalent to R's `cmdscale()`.",
+    "ja": "非類似度構造の古典的 (計量) 多次元尺度法です。\nR の `cmdscale()` と同等です。"
+  },
+  "cov2cor#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cov2cor#@param V": {
+    "hash": "2ac2ff4440f3",
+    "en": "Square covariance matrix.",
+    "ja": "正方の共分散行列です。"
+  },
+  "cov2cor#summary": {
+    "hash": "e4d48d289770",
+    "en": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" goes to the warning handler ({@link setWarningHandler}).",
+    "ja": "共分散行列から求めた相関行列です。V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。対角成分が正でない (または NaN の) ところでは、R の警告 \"diag(V) had non-positive or NA entries; the non-finite result may be dubious\" が警告ハンドラー ({@link setWarningHandler}) に渡されます。"
+  },
+  "covWt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "covWt#@param options": {
+    "hash": "88a519b91f51",
+    "en": "Optional weights, correlation output, centring choice, and covariance estimator method.",
+    "ja": "任意の重み、相関の出力、中心化の選択、共分散の推定方法を指定します。"
+  },
+  "covWt#@param x": {
+    "hash": "247fda53310d",
+    "en": "Rows of observations used to calculate the weighted covariance matrix.",
+    "ja": "重み付き共分散行列の計算に使う観測値の行です。"
+  },
+  "covWt#@throws": {
+    "hash": "014fb1fe8aa1",
+    "en": "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\n  only\"), negative weights or weights that do not sum to a positive number.",
+    "ja": "`x` の値が有限でない場合 (NaN、±Infinity。R の \"'x' must contain finite values only\")、重みが負の場合、または重みの和が正でない場合は RangeError を投げます。"
+  },
+  "covWt#summary": {
+    "hash": "1b309b84d0e1",
+    "en": "Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are\nscaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2).",
+    "ja": "`x` の行についての重み付き共分散行列 (と相関行列) です。R の `cov.wt()` と同等です。重みは和が 1 になるよう規格化され、不偏推定値は重み付きの積和を 1 - sum(w^2) で割ります。"
+  },
+  "cutree#@param options": {
+    "hash": "b3c837ae25fe",
+    "en": "See {@link CutreeOptions}; specifies the number of groups or a cut height.",
+    "ja": "{@link CutreeOptions} を参照してください。群の数またはカットの高さを指定します。"
+  },
+  "cutree#@param tree": {
+    "hash": "c444290edf08",
+    "en": "Hierarchical clustering tree returned by {@link hclust}.",
+    "ja": "{@link hclust} が返す階層的クラスタリングの木です。"
+  },
+  "cutree#summary": {
+    "hash": "14ccc61484ed",
+    "en": "Cuts a hierarchical clustering tree into groups, by number of groups or by height.\nEquivalent to R's `cutree()`.",
+    "ja": "クラスタ数または高さを指定して、階層的クラスタリングの樹形図を群に分割します。\nR の `cutree()` と同等です。"
+  },
+  "dist#@param options": {
+    "hash": "2e21d7735842",
+    "en": "Distance method and display metadata.",
+    "ja": "距離尺度と表示用メタデータです。"
+  },
+  "dist#@param x": {
+    "hash": "ab038f0db53a",
+    "en": "Numeric vector, matrix (rows are observations), or data-frame-like object of columns.",
+    "ja": "数値ベクトル、行を観測値とする行列、または列を持つデータフレーム形式のオブジェクトです。"
+  },
+  "dist#summary": {
+    "hash": "18272fd657ea",
+    "en": "Compute pairwise dissimilarities in lower-triangle column order. Equivalent to R's `dist()`.",
+    "ja": "下三角の列順でペアごとの非類似度を計算します。R の `dist()` と同等です。"
+  },
+  "hclust#@param d": {
+    "hash": "5bfcfd88b03c",
+    "en": "Dissimilarity result to cluster.",
+    "ja": "クラスタリングする非類似度の結果です。"
+  },
+  "hclust#@param options": {
+    "hash": "9cd7a6f11db8",
+    "en": "See {@link HclustOptions}; selects the linkage method and tree labels.",
+    "ja": "{@link HclustOptions} を参照してください。連結法と木のラベルを選びます。"
+  },
+  "hclust#summary": {
+    "hash": "61cd312320ea",
+    "en": "Hierarchical agglomerative clustering of a dissimilarity structure by one of eight linkage methods.\nEquivalent to R's `hclust()`.",
+    "ja": "8 種類の連結法のいずれかを用いて、非類似度構造を階層的に併合クラスタリングします。\nR の `hclust()` と同等です。"
+  },
+  "isoMDS#@param input": {
+    "hash": "53319dfc41a2",
+    "en": "Dissimilarity result or square dissimilarity matrix.",
+    "ja": "非類似度の結果、または正方の非類似度行列です。"
+  },
+  "isoMDS#@param options": {
+    "hash": "8b67f99278a8",
+    "en": "See {@link IsoMDSOptions}; controls the target dimension, initial configuration, and optimization.",
+    "ja": "{@link IsoMDSOptions} を参照してください。目標の次元、初期配置、最適化を制御します。"
+  },
+  "isoMDS#summary": {
+    "hash": "f3b7502205b0",
+    "en": "Kruskal's non-metric multidimensional scaling.\nEquivalent to R's `MASS::isoMDS()`.",
+    "ja": "Kruskal の非計量多次元尺度法です。\nR の `MASS::isoMDS()` と同等です。"
+  },
+  "kmeans#@param centersInput": {
+    "hash": "697cabd74327",
+    "en": "Number of clusters or initial cluster centers.",
+    "ja": "クラスタの数、または初期のクラスタ中心です。"
+  },
+  "kmeans#@param options": {
+    "hash": "c6881bb1933f",
+    "en": "See {@link KmeansOptions}; selects the algorithm, initialization, and iteration controls.",
+    "ja": "{@link KmeansOptions} を参照してください。アルゴリズム、初期化、反復の制御を選びます。"
+  },
+  "kmeans#@param x": {
+    "hash": "043685e894aa",
+    "en": "Observations to cluster, supplied as rows, a matrix, or a labeled table.",
+    "ja": "クラスタリングする観測値です。行、行列、またはラベル付きの表で与えます。"
+  },
+  "kmeans#summary": {
+    "hash": "bfb7349a3b7a",
+    "en": "K-means clustering by the Hartigan-Wong, Lloyd, Forgy or MacQueen algorithm.\nEquivalent to R's `kmeans()`.",
+    "ja": "Hartigan-Wong、Lloyd、Forgy、または MacQueen アルゴリズムによる k-means クラスタリングです。\nR の `kmeans()` と同等です。"
+  },
+  "lda(0)#@param grouping": {
+    "hash": "28d37c45173b",
+    "en": "Class labels.",
+    "ja": "クラスラベル。"
+  },
+  "lda(0)#@param options": {
+    "hash": "da6484c5b804",
+    "en": "Prior probabilities, tolerance, and leave-one-out CV.",
+    "ja": "事前確率、許容誤差、および一つ抜き交差検証を指定します。"
+  },
+  "lda(0)#@param x": {
+    "hash": "780cdc563cbb",
+    "en": "Predictor matrix.",
+    "ja": "説明変数行列。"
+  },
+  "lda(0)#summary": {
+    "hash": "8af7c4752885",
+    "en": "Linear discriminant analysis (moment method). Equivalent to R's `MASS::lda()`. The moment method only. Supports matrix/group and formula/data-frame inputs.\nDirections are metric-normalised and their signs are deterministic.",
+    "ja": "線形判別分析 (モーメント法) です。R の `MASS::lda()` と同等です。モーメント法のみをサポートします。行列と群の入力、および式とデータフレームの入力に対応します。\n判別係数は計量で正規化され、符号は決定的に定まります。"
+  },
+  "lda(1)#@param grouping": {
+    "hash": "86d4774c7605",
+    "en": "Class label for each observation.",
+    "ja": "各観測値のクラスラベルです。"
+  },
+  "lda(1)#@param options": {
+    "hash": "730d0bd8b338",
+    "en": "See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.",
+    "ja": "{@link LdaOptions} を参照してください。`CV: true` を設定すると、1 つ抜き法による予測を要求します。"
+  },
+  "lda(1)#@param x": {
+    "hash": "a620e81506f6",
+    "en": "Predictor matrix or vector-or-matrix input.",
+    "ja": "説明変数の行列、またはベクトルか行列の入力です。"
+  },
+  "lda(1)#summary": {
+    "hash": "10eb1ed0929a",
+    "en": "Leave-one-out cross-validation result overload.",
+    "ja": "一つ抜き交差検証結果を返すオーバーロード。"
+  },
+  "lda(2)#@param data": {
+    "hash": "41fb976d58fa",
+    "en": "Data frame.",
+    "ja": "データフレーム。"
+  },
+  "lda(2)#@param formula": {
+    "hash": "c3f554f49311",
+    "en": "Formula.",
+    "ja": "式。"
+  },
+  "lda(2)#@param options": {
+    "hash": "da6484c5b804",
+    "en": "Prior probabilities, tolerance, and leave-one-out CV.",
+    "ja": "事前確率、許容誤差、および一つ抜き交差検証を指定します。"
+  },
+  "lda(2)#summary": {
+    "hash": "8010fd0081d3",
+    "en": "Linear discriminant analysis from a formula, e.g. `\"class ~ x1 + x2\"` or `\"class ~ .\"`.",
+    "ja": "式から線形判別分析を行います。例: `\"class ~ x1 + x2\"` または `\"class ~ .\"`。"
+  },
+  "lda(3)#@param data": {
+    "hash": "5324453c7fd6",
+    "en": "Data frame containing the class and predictor variables.",
+    "ja": "クラス変数と説明変数を含むデータフレームです。"
+  },
+  "lda(3)#@param formula": {
+    "hash": "c419d1aa6439",
+    "en": "Formula with the class variable on the left and predictors on the right.",
+    "ja": "左辺にクラス変数、右辺に説明変数を置いた式です。"
+  },
+  "lda(3)#@param options": {
+    "hash": "730d0bd8b338",
+    "en": "See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.",
+    "ja": "{@link LdaOptions} を参照してください。`CV: true` を設定すると、1 つ抜き法による予測を要求します。"
+  },
+  "lda(3)#summary": {
+    "hash": "b3f6e14eb60b",
+    "en": "Formula-input leave-one-out cross-validation result overload.",
+    "ja": "式を入力とする 1 つ抜き交差検証の結果のオーバーロードです。"
+  },
+  "ldaPredict#@param fit": {
+    "hash": "aa9aa4c51e62",
+    "en": "A fitted LDA model.",
+    "ja": "当てはめ済みの LDA モデル。"
+  },
+  "ldaPredict#@param options": {
+    "hash": "c91887bbaaee",
+    "en": "New observations, prior override, and number of discriminant scores.",
+    "ja": "新しい観測値、事前確率の上書き、および判別得点の数を指定します。"
+  },
+  "ldaPredict#summary": {
+    "hash": "3e54d6541b73",
+    "en": "Plug-in prediction for a fitted {@link lda} model. Equivalent to R's `predict.lda()`. The plug-in method only.",
+    "ja": "当てはめ済みの {@link lda} モデルに対するプラグイン予測です。R の `predict.lda()` と同等です。プラグイン法のみをサポートします。"
+  },
+  "mahalanobis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mahalanobis#@param center": {
+    "hash": "f7b7f662c2f0",
+    "en": "Centre vector, or `false` to calculate distances without centring.",
+    "ja": "中心ベクトル。距離を中心化せずに計算する場合は `false`。"
+  },
+  "mahalanobis#@param cov": {
+    "hash": "af1931c715f1",
+    "en": "Covariance matrix; when `options.inverted` is true, supply its inverse.",
+    "ja": "共分散行列。`options.inverted` が true の場合は、その逆行列を指定します。"
+  },
+  "mahalanobis#@param options": {
+    "hash": "d948922066a4",
+    "en": "Whether `cov` is already the inverse covariance matrix.",
+    "ja": "`cov` がすでに共分散行列の逆行列かどうか。"
+  },
+  "mahalanobis#@param x": {
+    "hash": "01403bc66774",
+    "en": "Rows of observations; a vector is treated as one row.",
+    "ja": "観測値の行。ベクトルは 1 行として扱います。"
+  },
+  "mahalanobis#@throws": {
+    "hash": "c675acd2c7b4",
+    "en": "RangeError for mismatched dimensions or a singular `cov`.",
+    "ja": "次元が合わない場合、または `cov` が特異な場合は RangeError を投げます。"
+  },
+  "mahalanobis#summary": {
+    "hash": "071d470ccdc9",
+    "en": "Squared Mahalanobis distances (x - center)' cov^-1 (x - center) of the rows of `x` (a vector is one row). Equivalent\nto R's `mahalanobis()`. `center` `false` means no centring.",
+    "ja": "`x` の各行の Mahalanobis の平方距離 (x - center)' cov^-1 (x - center) です (ベクトルは 1 行として扱います)。R の `mahalanobis()` と同等です。`center` が `false` のときは中心化しません。"
+  },
+  "manova#@param data": {
+    "hash": "41fb976d58fa",
+    "en": "Data frame.",
+    "ja": "データフレーム。"
+  },
+  "manova#@param formula": {
+    "hash": "b0ae6b381875",
+    "en": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`.",
+    "ja": "多変量の式です。例: `\"cbind(y1, y2, y3) ~ group + covariate\"`。"
+  },
+  "manova#@param options": {
+    "hash": "cb0bfdb74cfb",
+    "en": "Numerical rank tolerance.",
+    "ja": "数値的な階数の許容誤差。"
+  },
+  "manova#summary": {
+    "hash": "72d1a44bbd47",
+    "en": "Fit a multivariate analysis of variance model with sequential (Type I) terms. Equivalent to R's `stats::manova()`.\nThe response is `cbind(y1, y2, ...)`; all four classical MANOVA statistics are available in {@link manovaSummary}.",
+    "ja": "逐次 (Type I) の項を用いて、多変量分散分析モデルを当てはめます。R の `stats::manova()` と同等です。\n応答変数は `cbind(y1, y2, ...)` で指定します。4 種類すべての古典的な MANOVA 統計量を {@link manovaSummary} で利用できます。"
+  },
+  "manovaSummary#@param fit": {
+    "hash": "89a3ed0bac52",
+    "en": "A result of {@link manova}.",
+    "ja": "{@link manova} の結果。"
+  },
+  "manovaSummary#@param options": {
+    "hash": "575d7d64094d",
+    "en": "Select a statistic or request the intercept row.",
+    "ja": "統計量を選択するか、切片行を要求します。"
+  },
+  "manovaSummary#summary": {
+    "hash": "2be5813ace65",
+    "en": "Summary tables for all four MANOVA statistics, with optional sequential intercept row. Equivalent to R's `summary.manova()`.",
+    "ja": "4 種類すべての MANOVA 統計量の要約表です。逐次切片行を任意で含められます。R の `summary.manova()` と同等です。"
+  },
+  "mjca#@param input": {
+    "hash": "0032c83d5d30",
+    "en": "Categorical data table with one column per variable.",
+    "ja": "変数ごとに 1 列ある、カテゴリカルデータの表。"
+  },
+  "mjca#@param options": {
+    "hash": "15eea36b482b",
+    "en": "See {@link MjcaOptions}; controls dimensions, category scaling, and supplementary categories.",
+    "ja": "{@link MjcaOptions} を参照。次元、カテゴリの尺度化、補助カテゴリを制御します。"
+  },
+  "mjca#summary": {
+    "hash": "29bde9eb7368",
+    "en": "Computes multiple correspondence analysis for categorical columns.\nEquivalent to R's `ca::mjca()`.",
+    "ja": "カテゴリ列の多重対応分析を計算します。\nR の `ca::mjca()` と同等です。"
+  },
+  "naiveBayes(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "naiveBayes(0)#@param data": {
+    "hash": "58ac757d9b08",
+    "en": "the training rows: the class column and the predictors",
+    "ja": "学習データの行: 級の列と予測変数"
+  },
+  "naiveBayes(0)#@param formula": {
+    "hash": "43c693df8db6",
+    "en": "`\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)",
+    "ja": "`\"y ~ .\"` または `\"y ~ x1 + x2\"` (変換は使えません)"
+  },
+  "naiveBayes(0)#summary": {
+    "hash": "f29d60e9813f",
+    "en": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.",
+    "ja": "単純ベイズ分類器です。級の事前確率は級の度数から、数値の予測変数は級ごとの正規密度 (平均と標準偏差)、\nカテゴリの予測変数 (文字列、論理値) は級ごとの水準の割合 (`laplace` で平滑化) から求めます。欠測値は\n予測変数ごとに除きます。新しい行の級や事後確率には\n{@link naiveBayesPredict} を使います。R の `e1071::naiveBayes()`\nと同等です。"
+  },
+  "naiveBayes(1)#summary": {
+    "hash": "906c45090b5f",
+    "en": "A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by\n`names`) and the classes, as e1071's `naiveBayes(x, y)`.",
+    "ja": "予測変数 (データフレームの列、または `names` で列に名前を付けた行列) と級から作る単純ベイズ分類器です。\ne1071 の `naiveBayes(x, y)` と同じです。"
+  },
+  "naiveBayesPredict(0)#@param fit": {
+    "hash": "8ad1db9a9cf5",
+    "en": "a result of {@link naiveBayes}",
+    "ja": "{@link naiveBayes} の結果"
+  },
+  "naiveBayesPredict(0)#@param newdata": {
+    "hash": "c55cedc04e2c",
+    "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
+  },
+  "naiveBayesPredict(0)#summary": {
+    "hash": "607bbb7d6ef3",
+    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+  },
+  "naiveBayesPredict(1)#@param fit": {
+    "hash": "8ad1db9a9cf5",
+    "en": "a result of {@link naiveBayes}",
+    "ja": "{@link naiveBayes} の結果"
+  },
+  "naiveBayesPredict(1)#@param newdata": {
+    "hash": "c55cedc04e2c",
+    "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
+  },
+  "naiveBayesPredict(1)#summary": {
+    "hash": "607bbb7d6ef3",
+    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+  },
+  "princomp#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princomp#@param options": {
+    "hash": "abd22f1b3bd0",
+    "en": "Whether to use the correlation matrix, supply a covariance matrix, and compute scores.",
+    "ja": "相関行列を使うかどうか、共分散行列を指定するかどうか、スコアを計算するかどうか。"
+  },
+  "princomp#@param x": {
+    "hash": "2215814eb540",
+    "en": "Rows of observations; pass `null` when supplying `options.covmat`.",
+    "ja": "観測値の行。`options.covmat` を指定する場合は `null` を渡します。"
+  },
+  "princomp#@throws": {
+    "hash": "85364abc1a41",
+    "en": "RangeError for fewer rows than columns, or a covariance matrix that is not non-negative definite.",
+    "ja": "行数が列数より少ない場合、または共分散行列が非負定値でない場合は RangeError を投げます。"
+  },
+  "princomp#summary": {
+    "hash": "e3719308e9d6",
+    "en": "Principal components analysis by the eigenvectors of the covariance (divisor n) or correlation matrix. Equivalent\nto R's `princomp()`. The loadings' signs are fixed by making each column's largest absolute element positive (R's\nare LAPACK's, so they can differ by sign).",
+    "ja": "共分散行列 (除数は n) または相関行列の固有ベクトルによる主成分分析です。R の `princomp()` と同等です。負荷量の符号は、各列の絶対値が最大の要素が正になるように定めます (R の符号は LAPACK によるため、符号が異なることがあります)。"
+  },
+  "princompPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princompPredict#@param fit": {
+    "hash": "3a1411a47f97",
+    "en": "Fitted principal-components result returned by {@link princomp}.",
+    "ja": "{@link princomp} が返す、当てはめた主成分の結果。"
+  },
+  "princompPredict#@param newdata": {
+    "hash": "b86de7fae783",
+    "en": "New observations with columns in the same order as the fitted data; a vector is treated as one row.",
+    "ja": "当てはめたデータと同じ順序の列を持つ新しい観測値。ベクトルは 1 行として扱います。"
+  },
+  "princompPredict#summary": {
+    "hash": "fc30153a3889",
+    "en": "The scores of new rows on the components of a `princomp` fit: (x - center) / scale times the loadings. Equivalent\nto R's `predict.princomp()`.",
+    "ja": "`princomp` の当てはめ結果の成分に対する、新しい行の得点です。(x - center) / scale に負荷量を掛けたものです。R の `predict.princomp()` と同等です。"
+  },
+  "princompSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princompSummary#@param fit": {
+    "hash": "66fe7b902961",
+    "en": "Result returned by {@link princomp}.",
+    "ja": "{@link princomp} が返す結果。"
+  },
+  "princompSummary#summary": {
+    "hash": "0132acda1294",
+    "en": "The importance of the components of a `princomp` fit: their standard deviations, proportions of the variance and\ncumulative proportions. Equivalent to R's `summary.princomp()`.",
+    "ja": "`princomp` の当てはめ結果の成分の重要度です。標準偏差、分散の比率、累積比率を返します。R の `summary.princomp()` と同等です。"
+  },
+  "princompSummary.cumulative#summary": {
+    "hash": "d86359f8680d",
+    "en": "The running sum of `proportion`.",
+    "ja": "`proportion` の累積和です。"
+  },
+  "princompSummary.proportion#summary": {
+    "hash": "756df0f347a6",
+    "en": "The proportion of the total variance of each component.",
+    "ja": "各成分が全分散に占める割合です。"
+  },
+  "princompSummary.sdev#summary": {
+    "hash": "881500e14858",
+    "en": "The standard deviations of the components.",
+    "ja": "各成分の標準偏差です。"
+  },
+  "princompSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
+  "promax#@example": {
+    "hash": "dbf3aba9a4c0",
+    "en": "⟦code1⟧\n\nScale-equivariant as {@link varimax} (R stops where its powers of the loadings underflow or overflow).",
+    "ja": "⟦code1⟧\n\n{@link varimax} と同じく尺度に対して同変です (R は、負荷量のべきがアンダーフローまたはオーバーフローすると停止します)。"
+  },
+  "promax#@param options": {
+    "hash": "c72de26a3da5",
+    "en": "Power of the target pattern used by the promax rotation.",
+    "ja": "promax 回転で使う目標パターンの累乗。"
+  },
+  "promax#@param x": {
+    "hash": "673121d5ac55",
+    "en": "Loadings matrix, with variables in rows and factors in columns.",
+    "ja": "負荷量行列。行に変数、列に因子を並べます。"
+  },
+  "promax#@throws": {
+    "hash": "2e8f403632ed",
+    "en": "RangeError for loadings that are not finite (NaN, ±Infinity), as R: \"infinite or missing values in 'x'\".",
+    "ja": "R と同じく、負荷量が有限でない場合 (NaN、±Infinity) は RangeError で、メッセージは \"infinite or missing values in 'x'\" です。"
+  },
+  "promax#summary": {
+    "hash": "b8fdfe0de046",
+    "en": "Promax (oblique) rotation of a loadings matrix after a normalised varimax. Equivalent to R's `promax()`. Returns the\nrotated loadings and the rotation matrix (loadings = x rotmat).",
+    "ja": "正規化した varimax の後に行う、負荷量行列の Promax (斜交) 回転です。R の `promax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
+  },
+  "promax.loadings#summary": {
+    "hash": "d972f0b43ff3",
+    "en": "The rotated loadings (variables x factors).",
+    "ja": "回転後の負荷量です (変数 x 因子)。"
+  },
+  "promax.rotmat#summary": {
+    "hash": "3caa9764d6d5",
+    "en": "The rotation matrix (factors x factors).",
+    "ja": "回転行列です (因子 x 因子)。"
+  },
+  "sammon#@param input": {
+    "hash": "b17585743a86",
+    "en": "Dissimilarity result, distance matrix, or labeled observation table.",
+    "ja": "非類似度の結果、距離行列、またはラベル付きの観測値の表。"
+  },
+  "sammon#@param options": {
+    "hash": "ab10b7ddb0f5",
+    "en": "See {@link SammonOptions}; controls target dimension, initialization, and stress minimization.",
+    "ja": "{@link SammonOptions} を参照。目標の次元、初期化、ストレスの最小化を制御します。"
+  },
+  "sammon#summary": {
+    "hash": "f6d67282fe04",
+    "en": "Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress.\nEquivalent to R's `MASS::sammon()`.",
+    "ja": "Sammon ストレスを最小化して、非類似度を低次元の配置に写像します。\nR の `MASS::sammon()` と同等です。"
+  },
+  "silhouette#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "silhouette#@param clusters": {
+    "hash": "548d1cd72a5c",
+    "en": "the cluster code of each observation (integers)",
+    "ja": "各観測値のクラスタの番号 (整数)"
+  },
+  "silhouette#@param d": {
+    "hash": "aaacdae9d20b",
+    "en": "the dissimilarities between the observations",
+    "ja": "観測値の間の非類似度"
+  },
+  "silhouette#summary": {
+    "hash": "2f8b103280ae",
+    "en": "Silhouette widths of a clustering: for each observation, how much closer it is to its own cluster than to the\nnearest other one (Rousseeuw 1987), with the summary of `summary.silhouette` (the mean width of each cluster and of\nall). `clusters` are integer codes, one per observation (the `cluster` of {@link kmeans} or the result of\n{@link cutree} can be given as they are); `d` the dissimilarities of the same observations ({@link dist}). Returns\nnull (R's NA) for a single cluster, or as many clusters as observations (with the `summary()` of R's result).\nEquivalent to `cluster::silhouette()` in R.",
+    "ja": "クラスタリングのシルエット幅です。各観測値が、最も近い他のクラスタより自分のクラスタにどれだけ近いか\n(Rousseeuw 1987) を、`summary.silhouette` の要約 (各クラスタと全体の幅の平均) とともに返します。\n`clusters` は観測値ごとの整数の番号です ({@link kmeans} の `cluster` や {@link cutree} の結果をそのまま\n与えられます)。`d` は同じ観測値の非類似度です ({@link dist})。\nクラスタが 1 つ、または観測値と同じ数のときは null (R の NA) を返します (R の結果の `summary()` とともに)。\nR の `cluster::silhouette()` と同等です。"
+  },
+  "varimax#@example": {
+    "hash": "f1d53d219ef4",
+    "en": "⟦code1⟧\n\nThe rotation is scale-equivariant: loadings beyond about 1e±30 are rotated as the same loadings scaled by a power\nof 2 (R stops with \"infinite or missing values in 'x'\" where its row lengths or cubes underflow or overflow, as for\nloadings of 1e-300 or 1e294).",
+    "ja": "⟦code1⟧\n\n回転は尺度に対して同変です。約 1e±30 を超える負荷量は、同じ負荷量を 2 のべきでスケーリングしたものとして回転されます (R は、負荷量が 1e-300 や 1e294 のように行の長さや 3 乗がアンダーフローまたはオーバーフローするところで、\"infinite or missing values in 'x'\" で停止します)。"
+  },
+  "varimax#@param options": {
+    "hash": "6fac2d5f07dd",
+    "en": "Whether to apply Kaiser normalisation and the relative convergence tolerance.",
+    "ja": "Kaiser の正規化と、相対的な収束の許容誤差を適用するかどうか。"
+  },
+  "varimax#@param x": {
+    "hash": "673121d5ac55",
+    "en": "Loadings matrix, with variables in rows and factors in columns.",
+    "ja": "負荷量行列。行に変数、列に因子を並べます。"
+  },
+  "varimax#@throws": {
+    "hash": "2e8f403632ed",
+    "en": "RangeError for loadings that are not finite (NaN, ±Infinity), as R: \"infinite or missing values in 'x'\".",
+    "ja": "R と同じく、負荷量が有限でない場合 (NaN、±Infinity) は RangeError で、メッセージは \"infinite or missing values in 'x'\" です。"
+  },
+  "varimax#summary": {
+    "hash": "562c98fe898a",
+    "en": "Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated\nloadings and the rotation matrix (loadings = x rotmat).",
+    "ja": "負荷量行列 (変数 x 因子) の varimax 回転です。R の `varimax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
+  },
+  "varimax.loadings#summary": {
+    "hash": "d972f0b43ff3",
+    "en": "The rotated loadings (variables x factors).",
+    "ja": "回転後の負荷量です (変数 x 因子)。"
+  },
+  "varimax.rotmat#summary": {
+    "hash": "3caa9764d6d5",
+    "en": "The rotation matrix (factors x factors).",
+    "ja": "回転行列です (因子 x 因子)。"
+  }
+}

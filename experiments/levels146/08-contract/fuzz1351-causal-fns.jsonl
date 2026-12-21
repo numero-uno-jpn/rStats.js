@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-causal-fns","fn":"trim","index":1183,"property":"data-usage-none","opts":{"at":0.8},"detail":{"functions":["trimWeights","weightit"]}}
+{"experiment":"fuzz1351-causal-fns","fn":"trim","index":1208,"property":"data-usage-none","opts":{"lower":false,"at":0.99},"detail":{"functions":["trimWeights","weightit"]}}

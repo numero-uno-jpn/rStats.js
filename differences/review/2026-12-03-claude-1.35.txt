@@ -1,0 +1,32 @@
+# Review of the entries added and changed in 1.35.0 (Claude, 2026-12-03, the integration of 1.35.0): the parts of four
+# areas left out by decision (estimated marginal means, mixed models, metafor, diagnostic accuracy, survival and power)
+# and the fixes of rStats.js's errors they found (briefs/features-1.35/*-done.ja.md, experiments/feat135-*-log.md).
+# D1044-D1081 were added with their classes set from the experiments (r-bug only with a verdict, suspected, and its basis
+# from R's output: no R or package source was read); D0497, D0501, D0502, D0504, D0618, D0621, D0644, D0663, D0666,
+# D0667, D0796, D0843, D0884, D0891 and D1042 were rewritten (what 1.35.0 now offers, the new differences in place of
+# D0644's refusal of cengroup and D0796's "only Kaplan-Meier"). Each was read again here; the lines below set the
+# verdicts' bases and correct the tags the rules got wrong (an R function named in passing, the area of a row).
+# Format as differences/review/2026-11-30-claude.txt; an entry without a line keeps its class and is marked reviewed.
+D0644 =r-bug !suspected cmprsk's variance is reproduced to 4e-16 by a linearisation that counts only the group's own failures, while the score's risk-set mean depends on the group's censoring curve through every failure (experiments/feat135-diag-cengroup1-4)
+D1042 +area:mixed-models -area:general
+D1044 +pkg:emmeans -pkg:base-r
+D1045 +pkg:emmeans
+D1046 +pkg:emmeans -pkg:base-r
+D1047 +pkg:emmeans -pkg:base-r
+D1049 +pkg:emmeans -pkg:base-r
+D1050 +pkg:lme4 -pkg:base-r
+D1051 =r-bug !suspected R's .sig01 interval is reproduced from R's own replicates as that of theta times sigma, while VarCorr reports theta and simulate draws b with theta alone -area:linear-models-and-anova
+D1053 =r-bug !suspected with newdata whose sizes differ from the fit's, R's simulated pairs add up to the fit's sizes, and with fewer rows R recycles the fit's sizes with a warning (experiments/feat135-mixed-sim1, sim2)
+D1055 +pkg:metafor -pkg:base-r
+D1056 +pkg:metafor -pkg:base-r
+D1060 +pkg:metafor -pkg:base-r
+D1064 =r-bug !suspected the AIC counts one parameter more than the fit estimates for a GEN term of one column (p = 2 with tau2 fixed gives 3; experiments/feat135-rmamv-E1)
+D1066 -area:multivariate-analysis
+D1067 =r-bug !suspected the statistic changes with the order of two curves of different sizes (0.1920 and 0.1639), which a pooled proportion over both curves (0.1866) does not; pROC's values are reproduced with (m1 + m2)/(2 N1)
+D1068 =r-bug !suspected with best.policy "omit" the bootstrap's columns are misaligned (the warning "'drop' argument will be ignored" and a specificity interval [0.5, 1, 8])
+D1069 =r-bug !suspected with 4 points mcr's PaBaLarge gives a slope interval [-0.566, -0.340] that does not contain its estimate 0.991 +area:agreement-reliability-and-factor-analysis -area:hypothesis-tests
+D1075 -topic:r-version
+D1076 =r-bug !suspected the first time's failure probability is (d1 + c1) / n1 where every later one is d / n (Rosner's definition): 0.5 instead of 0.25 for one event and one censoring among four (experiments/feat135-diag3-pilotct1)
+D1079 +area:mixed-models -area:hypothesis-tests -topic:r-version
+D1080 +area:survival-analysis -area:hypothesis-tests
+D1081 +area:survival-analysis -area:general

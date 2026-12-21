@@ -1,0 +1,47 @@
+# io136 probe 12: the class of a column with no values or only missing ones, the class of the row names' column found
+# from the header, how colClasses lines up with it, and flush with col.names. Written for rStats.js (no ported code).
+rd <- function(tag, text, reader = read.csv, ...) {
+  p <- tempfile(); writeChar(text, p, eos = NULL, useBytes = TRUE)
+  w <- character(0)
+  r <- withCallingHandlers(tryCatch(reader(p, ...), error = function(e) paste("ERROR", conditionMessage(e))),
+    warning = function(x) { w <<- c(w, sub(" on '.*'$", "", conditionMessage(x))); invokeRestart("muffleWarning") })
+  if (is.character(r)) cat(sprintf("%-30s %s\n", tag, r)) else
+    cat(sprintf("%-30s %dx%d names=[%s] cls=[%s] rn=[%s] warn=[%s]\n", tag, nrow(r), ncol(r), paste(names(r), collapse = ","),
+      paste(vapply(r, function(x) class(x)[1], ""), collapse = ","),
+      if (.row_names_info(r) > 0) paste(rownames(r), collapse = ",") else "auto", paste(w, collapse = " // ")))
+}
+cat("-- empty\n")
+rd("header only", "a,b\n")
+rd("header only colnames", "a,b\n", col.names = c("p", "q"))
+rd("skip all colnames", "a,b\n", skip = 1, header = FALSE, col.names = c("p", "q"))
+rd("skip all colnames hdr", "a,b\n", skip = 1, col.names = c("p", "q"))
+rd("skip all cc NA", "a,b\n", skip = 1, header = FALSE, col.names = c("p", "q"), colClasses = c(NA, "logical"))
+rd("header only cc", "a,b\n", colClasses = c("character", NA))
+cat("-- all missing\n")
+rd("NA NA", "a\nNA\nNA\n")
+rd("blank blank", "a,b\n,1\n,2\n")
+rd("nastr alpha", "a,b\nalpha,1\nalpha,2\n", na.strings = "alpha")
+rd("nastr alpha+NA", "a,b\nalpha,1\nalpha,2\n", na.strings = c("alpha", "NA"))
+rd("nastr x, NA text", "a,b\nNA,1\nNA,2\n", na.strings = "x")
+rd("nastr x, blank", "a,b\n,1\n,2\n", na.strings = "x")
+rd("nastr empty, blank", "a,b\n,1\n,2\n", na.strings = "")
+rd("filled short fill", "a,b,c\n1,2\n3,4\n", fill = TRUE)
+rd("filled short fill nastr x", "a,b,c\n1,2\n3,4\n", fill = TRUE, na.strings = "x")
+cat("-- row names column\n")
+rd("rlabp plain", "a,b\nF,1,2\nTRUE,3,4\n")
+rd("rlabp blank", "a,b\nF,1,2\n,3,4\n", row.names = NULL)
+rd("rlabp cc1", "a,b\nx,1,2\ny,3,4\n", colClasses = "factor")
+rd("rlabp cc2", "a,b\nx,1,2\ny,3,4\n", colClasses = c("factor", "character"))
+rd("rlabp cc3", "a,b\nx,1,2\ny,3,4\n", colClasses = c("numeric", "factor", "character"))
+rd("rlabp cc3 rnNULL", "1,a,b\n7,1,2\n8,3,4\n", header = FALSE, colClasses = c("numeric", "factor", "character"))
+rd("rlabp ccnamed", "a,b\nx,1,2\ny,3,4\n", colClasses = c(b = "character"))
+rd("rlabp rn2", "a,b\nx,1,2\ny,3,4\n", row.names = 2)
+rd("rlabp rn2 cc", "a,b\nx,1,2\ny,3,4\n", row.names = 2, colClasses = "factor")
+cat("-- flush and col.names\n")
+rd("t flush 2of4", "1 2 extra junk\n3 4\n", read.table, flush = TRUE, col.names = c("p", "q"))
+rd("t flush 3of4", "1 2 x y\n3 4 5\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of5", "1 2 x y z\n3 4 5\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of4 all4", "1 2 x y\n3 4 5 6\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t noflush 3of4", "1 2 x y\n3 4 5\n", read.table, col.names = c("p", "q", "r"))
+rd("t flush 2of3", "1 2 x\n3 4 5\n", read.table, flush = TRUE, col.names = c("p", "q"))
+rd("t flush 2of3b", "1 2 x\n3 4\n", read.table, flush = TRUE, col.names = c("p", "q"))

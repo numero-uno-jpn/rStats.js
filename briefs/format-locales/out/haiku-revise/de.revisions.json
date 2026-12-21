@@ -1,0 +1,1006 @@
+{
+ "l:statistic": {
+  "en": "statistic",
+  "before": "Prüfgröße",
+  "jamovi": [
+   [
+    "statistic",
+    "Statistik"
+   ]
+  ],
+  "after": "Statistik",
+  "why": "jamovi term for the same concept"
+ },
+ "l:estimate": {
+  "en": "estimate",
+  "before": "Schätzwert",
+  "jamovi": [
+   [
+    "estimate",
+    "Schätzung"
+   ]
+  ],
+  "after": "Schätzung",
+  "why": "jamovi term for the same concept"
+ },
+ "l:estimates": {
+  "en": "estimates",
+  "before": "Schätzwerte",
+  "jamovi": [
+   [
+    "estimates",
+    "Schätzungen"
+   ]
+  ],
+  "after": "Schätzungen",
+  "why": "jamovi term for the same concept"
+ },
+ "l:mode": {
+  "en": "mode",
+  "before": "Modus",
+  "jamovi": [
+   [
+    "mode",
+    "Modalwert"
+   ]
+  ],
+  "after": "Modalwert",
+  "why": "jamovi term for the same concept"
+ },
+ "l:fitted values": {
+  "en": "fitted values",
+  "before": "angepasste Werte",
+  "jamovi": [
+   [
+    "fitted",
+    "Angepasst (fitted)"
+   ]
+  ],
+  "after": "angepasste Werte",
+  "why": "jamovi label is a column name with English gloss"
+ },
+ "l:deviance": {
+  "en": "deviance",
+  "before": "Devianz",
+  "jamovi": [
+   [
+    "deviance",
+    "Abweichung"
+   ]
+  ],
+  "after": "Devianz",
+  "why": "jamovi's Abweichung is generic deviation; Devianz is the technical term"
+ },
+ "l:null deviance": {
+  "en": "null deviance",
+  "before": "Nulldevianz",
+  "jamovi": [
+   [
+    "deviance",
+    "Abweichung"
+   ]
+  ],
+  "after": "Nulldevianz",
+  "why": "technical term; jamovi sense is generic"
+ },
+ "l:log-likelihood": {
+  "en": "log-likelihood",
+  "before": "Log-Likelihood",
+  "jamovi": [
+   [
+    "likelihood",
+    "Wahrscheinlichkeit"
+   ]
+  ],
+  "after": "Log-Wahrscheinlichkeit",
+  "why": "jamovi renders likelihood as Wahrscheinlichkeit"
+ },
+ "l:intercept": {
+  "en": "intercept",
+  "before": "Achsenabschnitt",
+  "jamovi": [
+   [
+    "intercept",
+    "Interzept"
+   ]
+  ],
+  "after": "Interzept",
+  "why": "jamovi term for the same concept"
+ },
+ "l:significance level": {
+  "en": "significance level",
+  "before": "Signifikanzniveau",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ],
+  "after": "Signifikanzniveau",
+  "why": "jamovi Stufe is the factor-level sense"
+ },
+ "l:counts": {
+  "en": "counts",
+  "before": "Häufigkeiten",
+  "jamovi": [
+   [
+    "counts",
+    "Anzahl"
+   ]
+  ],
+  "after": "Anzahl",
+  "why": "jamovi term for the same concept"
+ },
+ "l:Mean Sq": {
+  "en": "Mean Sq",
+  "before": "Mittleres Quadrat",
+  "jamovi": [
+   [
+    "mean",
+    "Mittelwert"
+   ]
+  ],
+  "after": "Mittleres Quadrat",
+  "why": "jamovi Mittelwert is the plain mean, not mean square"
+ },
+ "l:CI lower": {
+  "en": "CI lower",
+  "before": "KI untere Grenze",
+  "jamovi": [
+   [
+    "ci lower",
+    "untere Grenze (des CI)"
+   ]
+  ],
+  "after": "untere Grenze (des CI)",
+  "why": "jamovi term for the same concept"
+ },
+ "l:CI upper": {
+  "en": "CI upper",
+  "before": "KI obere Grenze",
+  "jamovi": [
+   [
+    "ci upper",
+    "obere Grenze (des CI)"
+   ]
+  ],
+  "after": "obere Grenze (des CI)",
+  "why": "jamovi term for the same concept"
+ },
+ "l:likelihood ratio test": {
+  "en": "likelihood ratio test",
+  "before": "Likelihood-Quotienten-Test",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "Wahrscheinlichkeitsverhältnis-Test",
+  "why": "jamovi renders likelihood ratio this way"
+ },
+ "l:mean square": {
+  "en": "mean square",
+  "before": "mittleres Quadrat",
+  "jamovi": [
+   [
+    "mean square",
+    "Mittlere quad. Abw"
+   ]
+  ],
+  "after": "Mittlere quad. Abw",
+  "why": "jamovi term for the same concept"
+ },
+ "l:difference": {
+  "en": "difference",
+  "before": "Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "Differenz",
+  "why": "Differenz is the precise term; Unterschied is generic"
+ },
+ "l:maximum R-squared": {
+  "en": "maximum R-squared",
+  "before": "maximales R²",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ],
+  "after": "maximales R²",
+  "why": "jamovi Maximum is generic qualifier"
+ },
+ "l:total sum of squares": {
+  "en": "total sum of squares",
+  "before": "Gesamtquadratsumme",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ],
+  "after": "Gesamtquadratsumme",
+  "why": "jamovi Insgesamt is a generic word"
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "Gesamtquadratsumme innerhalb",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ],
+  "after": "Gesamtquadratsumme innerhalb",
+  "why": "jamovi Insgesamt is a generic word"
+ },
+ "l:positive likelihood ratio": {
+  "en": "positive likelihood ratio",
+  "before": "positives Likelihood-Ratio",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "positives Wahrscheinlichkeitsverhältnis",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "l:negative likelihood ratio": {
+  "en": "negative likelihood ratio",
+  "before": "negatives Likelihood-Ratio",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "negatives Wahrscheinlichkeitsverhältnis",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "l:prior weights": {
+  "en": "prior weights",
+  "before": "a-priori-Gewichte",
+  "jamovi": [
+   [
+    "prior",
+    "Vorannahme (prior)"
+   ]
+  ],
+  "after": "a-priori-Gewichte",
+  "why": "jamovi Vorannahme is a different sense"
+ },
+ "l:maximum n": {
+  "en": "maximum n",
+  "before": "maximales n",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ],
+  "after": "maximales n",
+  "why": "jamovi Maximum is generic qualifier"
+ },
+ "l:summary measure": {
+  "en": "summary measure",
+  "before": "Summenmaß",
+  "jamovi": [
+   [
+    "measure",
+    "Messung"
+   ],
+   [
+    "summary",
+    "Zusammenfassung"
+   ]
+  ],
+  "after": "Summenmaß",
+  "why": "no jamovi term for this sense"
+ },
+ "l:t ratio": {
+  "en": "t ratio",
+  "before": "t-Quotient",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ],
+  "after": "t-Quotient",
+  "why": "jamovi Verhältnis is generic"
+ },
+ "l:z ratio": {
+  "en": "z ratio",
+  "before": "z-Quotient",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ],
+  "after": "z-Quotient",
+  "why": "jamovi Verhältnis is generic"
+ },
+ "l:measure": {
+  "en": "measure",
+  "before": "Maß",
+  "jamovi": [
+   [
+    "measure",
+    "Messung"
+   ]
+  ],
+  "after": "Maß",
+  "why": "jamovi Messung is the measurement sense"
+ },
+ "l:range": {
+  "en": "range",
+  "before": "Bereich",
+  "jamovi": [
+   [
+    "range",
+    "Spannweite (<i>range</i>)"
+   ]
+  ],
+  "after": "Spannweite",
+  "why": "jamovi term for the same concept"
+ },
+ "l:dispersion": {
+  "en": "dispersion",
+  "before": "Dispersion",
+  "jamovi": [
+   [
+    "dispersion",
+    "Streuung"
+   ]
+  ],
+  "after": "Streuung",
+  "why": "jamovi term for the same concept"
+ },
+ "l:total": {
+  "en": "total",
+  "before": "Gesamt",
+  "jamovi": [
+   [
+    "total",
+    "Insgesamt"
+   ]
+  ],
+  "after": "Insgesamt",
+  "why": "jamovi term for the same concept"
+ },
+ "m:pLess": {
+  "en": "< {value}",
+  "before": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "< {value}",
+  "why": "jamovi Wert is generic placeholder wording"
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "Alternativhypothese: wahres {name} ist ungleich {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Alternativhypothese: wahres {name} ist ungleich {value}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "Alternativhypothese: wahres {name} ist kleiner als {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Alternativhypothese: wahres {name} ist kleiner als {value}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "Alternativhypothese: wahres {name} ist größer als {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Alternativhypothese: wahres {name} ist größer als {value}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:confInt": {
+  "en": "{level} percent confidence interval:",
+  "before": "{level} Prozent-Konfidenzintervall:",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ],
+  "after": "{level} Prozent-Konfidenzintervall:",
+  "why": "jamovi Stufe is factor-level sense; this is confidence level"
+ },
+ "m:remlCriterion": {
+  "en": "REML criterion at convergence: {value}",
+  "before": "REML-Kriterium bei Konvergenz: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "REML-Kriterium bei Konvergenz: {value}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:likelihoodRatio": {
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "before": "Likelihood-Quotienten-Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ],
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Wahrscheinlichkeitsverhältnis-Test = {value} bei {df} df, p = {p}",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "m:waldTest": {
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "before": "Wald-Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Wald-Test = {value} bei {df} df, p = {p}",
+  "why": "no jamovi term; Wert is generic"
+ },
+ "m:scoreTest": {
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "before": "Score-(Log-Rank-)Test = {value} bei {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Score-(Log-Rank-)Test = {value} bei {df} df, p = {p}",
+  "why": "no jamovi term; Wert is generic"
+ },
+ "m:chisqLine": {
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "before": "Chi-Quadrat = {value} bei {df} Freiheitsgraden, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Chi-Quadrat = {value} bei {df} Freiheitsgraden, p = {p}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:rmaRandom": {
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "before": "Modell mit Zufallseffekten (k = {k}; tau²-Schätzer: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Methode"
+   ]
+  ],
+  "after": "Modell mit Zufallseffekten (k = {k}; tau²-Schätzer: {method})",
+  "why": "jamovi Methode is generic"
+ },
+ "m:heterogeneityTest": {
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "before": "Test auf Heterogenität: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Test auf Heterogenität: Q(df = {df}) = {value}, p = {p}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:moderatorsTest": {
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "before": "Test der Moderatoren: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Wert"
+   ]
+  ],
+  "after": "Test der Moderatoren: QM(df = {df}) = {value}, p = {p}",
+  "why": "jamovi Wert is generic"
+ },
+ "m:arimaFit": {
+  "en": "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
+  "before": "sigma² = {sigma2}, Log-Likelihood = {loglik}, AIC = {aic}",
+  "jamovi": [
+   [
+    "likelihood",
+    "Wahrscheinlichkeit"
+   ]
+  ],
+  "after": "sigma² = {sigma2}, Log-Wahrscheinlichkeit = {loglik}, AIC = {aic}",
+  "why": "consistent with jamovi likelihood term"
+ },
+ "t:One Sample t-test": {
+  "en": "One Sample t-test",
+  "before": "t-Test für eine Stichprobe",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "t-Test mit einer Stichprobe"
+   ]
+  ],
+  "after": "t-Test mit einer Stichprobe",
+  "why": "jamovi term for the same test"
+ },
+ "t:F test to compare two variances": {
+  "en": "F test to compare two variances",
+  "before": "F-Test zum Vergleich zweier Varianzen",
+  "jamovi": [
+   [
+    "compare",
+    "Vergleichen"
+   ]
+  ],
+  "after": "F-Test zum Vergleich zweier Varianzen",
+  "why": "jamovi Vergleichen is a generic verb"
+ },
+ "t:Bartlett test of homogeneity of variances": {
+  "en": "Bartlett test of homogeneity of variances",
+  "before": "Bartlett-Test auf Varianzhomogenität",
+  "jamovi": [
+   [
+    "variances",
+    "Varianzen"
+   ]
+  ],
+  "after": "Bartlett-Test auf Varianzhomogenität",
+  "why": "no matching jamovi test name"
+ },
+ "t:Mood two-sample test of scale": {
+  "en": "Mood two-sample test of scale",
+  "before": "Mood-Zweistichprobentest auf Skalenparameter",
+  "jamovi": [
+   [
+    "scale",
+    "Skala"
+   ]
+  ],
+  "after": "Mood-Zweistichprobentest auf Skalenparameter",
+  "why": "jamovi Skala is a generic word"
+ },
+ "t:Wilcoxon signed rank test with continuity correction": {
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "before": "Wilcoxon-Vorzeichen-Rang-Test mit Stetigkeitskorrektur",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Wilcoxon-Rang-Vorzeichentest"
+   ]
+  ],
+  "after": "Wilcoxon-Rang-Vorzeichentest mit Stetigkeitskorrektur",
+  "why": "jamovi term for the same test"
+ },
+ "t:Wilcoxon signed rank test": {
+  "en": "Wilcoxon signed rank test",
+  "before": "Wilcoxon-Vorzeichen-Rang-Test",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "Wilcoxon-Rang-Vorzeichentest"
+   ]
+  ],
+  "after": "Wilcoxon-Rang-Vorzeichentest",
+  "why": "jamovi term for the same test"
+ },
+ "t:Shapiro-Wilk normality test": {
+  "en": "Shapiro-Wilk normality test",
+  "before": "Shapiro-Wilk-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Shapiro-Wilk-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Shapiro-Francia normality test": {
+  "en": "Shapiro-Francia normality test",
+  "before": "Shapiro-Francia-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Shapiro-Francia-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Anderson-Darling normality test": {
+  "en": "Anderson-Darling normality test",
+  "before": "Anderson-Darling-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Anderson-Darling-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Cramer-von Mises normality test": {
+  "en": "Cramer-von Mises normality test",
+  "before": "Cramer-von-Mises-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Cramer-von-Mises-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Lilliefors (Kolmogorov-Smirnov) normality test": {
+  "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
+  "before": "Lilliefors-(Kolmogorov-Smirnov)-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Lilliefors-(Kolmogorov-Smirnov)-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Pearson chi-square normality test": {
+  "en": "Pearson chi-square normality test",
+  "before": "Pearson-Chi-Quadrat-Normalverteilungstest",
+  "jamovi": [
+   [
+    "normality test",
+    "Test auf Normalverteilung"
+   ]
+  ],
+  "after": "Pearson-Chi-Quadrat-Test auf Normalverteilung",
+  "why": "jamovi pattern for normality tests"
+ },
+ "t:Fisher's Exact Test for Count Data": {
+  "en": "Fisher's Exact Test for Count Data",
+  "before": "Fisher-Exakttest für Häufigkeitsdaten",
+  "jamovi": [
+   [
+    "count",
+    "Anzahl"
+   ],
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ],
+  "after": "Fisher's exakter Test für Anzahldaten",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "before": "Zentraler Fisher-Exakttest (Mid-p-Version)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ],
+  "after": "Zentraler Fisher's exakter Test (Mid-p-Version)",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:One-sided Fisher's Exact Test (mid-p version)": {
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "before": "Einseitiger Fisher-Exakttest (Mid-p-Version)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's exakter Test"
+   ]
+  ],
+  "after": "Einseitiger Fisher's exakter Test (Mid-p-Version)",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:Log likelihood ratio (G-test) goodness of fit test": {
+  "en": "Log likelihood ratio (G-test) goodness of fit test",
+  "before": "Anpassungstest mit Log-Likelihood-Quotient (G-Test)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "Anpassungstest mit Log-Wahrscheinlichkeitsverhältnis (G-Test)",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "t:Log likelihood ratio (G-test) test of independence without correction": {
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "before": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) ohne Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "Unabhängigkeitstest mit Log-Wahrscheinlichkeitsverhältnis (G-Test) ohne Korrektur",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Williams' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "before": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Williams-Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "Unabhängigkeitstest mit Log-Wahrscheinlichkeitsverhältnis (G-Test) mit Williams-Korrektur",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Yates' correction": {
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "before": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Yates-Korrektur",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ],
+  "after": "Unabhängigkeitstest mit Log-Wahrscheinlichkeitsverhältnis (G-Test) mit Yates-Korrektur",
+  "why": "jamovi term for likelihood ratio"
+ },
+ "t:Linear regression test of funnel plot asymmetry": {
+  "en": "Linear regression test of funnel plot asymmetry",
+  "before": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ],
+  "after": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots",
+  "why": "already consistent with jamovi regression term"
+ },
+ "t:Linear regression test of funnel plot asymmetry (based on sample size)": {
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "before": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (auf Basis der Stichprobengröße)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ],
+   [
+    "sample size",
+    "Stichprobenumfang"
+   ]
+  ],
+  "after": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (auf Basis des Stichprobenumfangs)",
+  "why": "jamovi term sample size"
+ },
+ "t:Linear regression test of funnel plot asymmetry (efficient score)": {
+  "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+  "before": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Efficient Score)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ],
+  "after": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Efficient Score)",
+  "why": "no jamovi equivalent for score"
+ },
+ "t:Linear regression test of funnel plot asymmetry (methods of moment)": {
+  "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+  "before": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Momentenmethode)",
+  "jamovi": [
+   [
+    "linear regression",
+    "Lineare Regression"
+   ],
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ],
+  "after": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Momentenmethode)",
+  "why": "current term is precise"
+ },
+ "t:Rank correlation test of funnel plot asymmetry": {
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "before": "Rangkorrelationstest auf Asymmetrie des Funnel-Plots",
+  "jamovi": [
+   [
+    "plot",
+    "Diagramm"
+   ]
+  ],
+  "after": "Rangkorrelationstest auf Asymmetrie des Funnel-Plots",
+  "why": "plot sense differs; keep Funnel-Plot"
+ },
+ "t:KPSS Test for Level Stationarity": {
+  "en": "KPSS Test for Level Stationarity",
+  "before": "KPSS-Test auf Niveaustationarität",
+  "jamovi": [
+   [
+    "level",
+    "Stufe"
+   ]
+  ],
+  "after": "KPSS-Test auf Niveaustationarität",
+  "why": "level is stationarity sense, not factor level"
+ },
+ "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "why": "jamovi difference is generic; current is precise"
+ },
+ "t:difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  "why": "jamovi difference is generic; current is precise"
+ },
+ "t:difference in means": {
+  "en": "difference in means",
+  "before": "Mittelwertdifferenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "Mittelwertdifferenz",
+  "why": "current term is precise"
+ },
+ "t:mean difference": {
+  "en": "mean difference",
+  "before": "Mittelwertdifferenz",
+  "jamovi": [
+   [
+    "mean difference",
+    "Mittlere Differenz"
+   ]
+  ],
+  "after": "Mittlere Differenz",
+  "why": "jamovi term mean difference"
+ },
+ "t:mean difference (x - y)": {
+  "en": "mean difference (x - y)",
+  "before": "Mittelwertdifferenz (x - y)",
+  "jamovi": [
+   [
+    "mean difference",
+    "Mittlere Differenz"
+   ]
+  ],
+  "after": "Mittlere Differenz (x - y)",
+  "why": "jamovi term mean difference"
+ },
+ "t:difference in (pseudo)median": {
+  "en": "difference in (pseudo)median",
+  "before": "Differenz der (Pseudo-)Mediane",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "Differenz der (Pseudo-)Mediane",
+  "why": "current term is precise"
+ },
+ "t:ratio of variances": {
+  "en": "ratio of variances",
+  "before": "Varianzverhältnis",
+  "jamovi": [
+   [
+    "variances",
+    "Varianzen"
+   ]
+  ],
+  "after": "Varianzverhältnis",
+  "why": "current term fits"
+ },
+ "t:difference in proportions": {
+  "en": "difference in proportions",
+  "before": "Anteilsdifferenz",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "Unterschiede in den Proportionen"
+   ]
+  ],
+  "after": "Anteilsdifferenz",
+  "why": "jamovi term is a longer phrase"
+ },
+ "t:AUC difference": {
+  "en": "AUC difference",
+  "before": "AUC-Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "AUC-Differenz",
+  "why": "current term is precise"
+ },
+ "t:difference in AUC": {
+  "en": "difference in AUC",
+  "before": "AUC-Differenz",
+  "jamovi": [
+   [
+    "difference",
+    "Unterschied"
+   ]
+  ],
+  "after": "AUC-Differenz",
+  "why": "current term is precise"
+ },
+ "e:htest.estimate": {
+  "en": "Estimate(s) of the parameter being tested.",
+  "before": "Schätzwert(e) des getesteten Parameters.",
+  "jamovi": [
+   [
+    "estimate",
+    "Schätzung"
+   ]
+  ],
+  "after": "Schätzung(en) des getesteten Parameters.",
+  "why": "jamovi term estimate"
+ }
+}

@@ -1,0 +1,8 @@
+paired, x constant (n 2)           ok | warnings: the standard deviation is zero
+paired, x constant (n 5)           ok | warnings: the standard deviation is zero
+paired, y constant (n 5)           ok | warnings: the standard deviation is zero
+paired, both vary, log ratio constant error: data are essentially constant | warnings: 
+paired, both vary                  ok | warnings: 
+unpaired, x constant               ok | warnings: 
+unpaired, y constant               ok | warnings: 
+paired, x constant, MET            ok | warnings: the standard deviation is zero

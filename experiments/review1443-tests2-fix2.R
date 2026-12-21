@@ -1,0 +1,10 @@
+# 1.44.3 review of the tests, second part (U4): counts given as strings to the other tests of proportions.
+options(digits = 15)
+show <- function(label, expr) cat(label, ":", tryCatch(paste(format(expr, digits = 15), collapse = " "), error = function(e) paste("ERROR:", conditionMessage(e))), "\n")
+show("U4 prop character n", prop.test(c(7, 3), c("10", "10"))$statistic)
+show("U4 prop character matrix", prop.test(matrix(c("7", "3", "3", "7"), 2))$statistic)
+show("U4 prop.trend character x", prop.trend.test(c("1", "2", "3"), c(10, 10, 10))$statistic)
+show("U4 prop.trend character n", prop.trend.test(c(1, 2, 3), c("10", "10", "10"))$statistic)
+show("U4 poisson character pair", poisson.test(c("7", "3"))$p.value)
+show("U4 binom character n", binom.test(7, "10")$p.value)
+show("U4 prop numbers", prop.test(c(7, 3), c(10, 10))$statistic)

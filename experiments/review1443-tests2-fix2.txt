@@ -1,0 +1,7 @@
+U4 prop character n : ERROR: elements of 'x' must not be greater than those of 'n' 
+U4 prop character matrix : ERROR: 'x' must be numeric or complex 
+U4 prop.trend character x : ERROR: invalid 'type' (character) of argument 
+U4 prop.trend character n : ERROR: invalid 'type' (character) of argument 
+U4 poisson character pair : ERROR: non-numeric argument to mathematical function 
+U4 binom character n : ERROR: non-numeric argument to mathematical function 
+U4 prop numbers : 1.8 

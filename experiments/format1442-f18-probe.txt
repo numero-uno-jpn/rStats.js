@@ -1,0 +1,4 @@
+[1] "intrcpt" "mods"   
+[1] "intrcpt" "x"      
+[1] "intrcpt" "x"       ""       
+[1] "intrcpt" "mods"   

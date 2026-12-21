@@ -1,0 +1,29 @@
+ref_grid lm : A B x prediction SE df 
+ref_grid glm : A x prediction SE df 
+ref_grid lm type response : A B x response SE df 
+ref_grid regrid option : A x rate SE df 
+regrid(ref_grid) : A x rate SE df 
+ref_grid counterfactuals : actual_A A rate SE df 
+ref_grid mult.levs : A T prediction SE df 
+emmeans(ref_grid) : A emmean SE df lower.CL upper.CL 
+emmeans(ref_grid, ~ A * B) : A B emmean SE df lower.CL upper.CL 
+pairs(ref_grid) : contrast estimate SE df z.ratio p.value 
+ref_grid bias.adjust : A B x prediction SE df 
+update(ref_grid, infer) : A B x prediction SE df lower.CL upper.CL t.ratio p.value 
+ref_grid summary infer : A B x prediction SE df 
+summary(ref_grid, infer = TRUE): A B x prediction SE df lower.CL upper.CL t.ratio p.value 
+sqrt test null -0.5 : A response SE df t.ratio p.value 
+sqrt test null 0 : A response SE df t.ratio p.value 
+sqrt test null 0.5 : A response SE df null t.ratio p.value 
+ A  response        SE df t.ratio p.value
+ a1 3.406177 0.7079695  9  12.229 <0.0001
+ a2 5.215568 0.8760558  9  14.514 <0.0001
+ a3 5.297166 0.8828822  9  14.607 <0.0001
+
+Tests are performed on the sqrt scale 
+ A  response        SE df null t.ratio p.value
+ a1 3.406177 0.7079695  9 0.25   7.016 <0.0001
+ a2 5.215568 0.8760558  9 0.25   9.300 <0.0001
+ a3 5.297166 0.8828822  9 0.25   9.393 <0.0001
+
+Tests are performed on the sqrt scale 

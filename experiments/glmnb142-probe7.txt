@@ -1,0 +1,4 @@
+glm coef 1.00655504096107 0.539493329792515 
+svyglm coef 1.00655504096107 0.539493329792515 se 0.154296640856312 0.121162429374847 family Negative Binomial(2) 
+geeglm ERROR: variance invalid. 
+geeglm ind ERROR: variance invalid. 

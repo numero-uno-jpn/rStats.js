@@ -1,0 +1,38 @@
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+Computing bootstrap confidence intervals ...
+
+7 message(s): boundary (singular) fit: see help('isSingular')
+1 warning(s): convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error occurs in NEWUOA if one tries to achieve a tolerance too close to machine precision.)
+
+confint, no seed:
+                             25 %              75 %
+sd_(Intercept)|S 0.00000000000000 0.201985599564994
+(Intercept)      5.17262311272972 5.388362108225164
+position after 172 
+bootMer position after 172 
+             S.(Intercept)                        (Intercept)
+ [1,] 0.00000000000000e+00 1.082601743457971 5.38269691963503
+ [2,] 0.00000000000000e+00 1.062923058400446 5.17993669472398
+ [3,] 2.18224320441565e-01 1.144896239739096 5.22921466581627
+ [4,] 1.45669291338583e-08 0.950830752919202 5.17022228017287
+ [5,] 3.39858258422504e-01 1.046990477103023 5.20123592477014
+ [6,] 0.00000000000000e+00 1.120489096194092 5.17334042741880
+ [7,] 0.00000000000000e+00 1.082143279304702 5.15894570986080
+ [8,] 1.68423640811813e-01 1.114371626841354 5.35944314639832
+ [9,] 0.00000000000000e+00 1.076112836071714 5.44538799101239
+[10,] 0.00000000000000e+00 1.066853326855292 5.40732333879117
+simulate position after 172 
+Computing bootstrap confidence intervals ...
+
+7 message(s): boundary (singular) fit: see help('isSingular')
+1 warning(s): convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED: Roundoff errors led to a breakdown of the optimization algorithm. In this case, the returned minimum may still be useful. (e.g. this error occurs in NEWUOA if one tries to achieve a tolerance too close to machine precision.)
+
+confint, seed 295237:
+                        25 %              75 %
+.sig01      0.00000000000000 0.201985599564994
+(Intercept) 5.17262311272972 5.388362108225164
+bootMer after runif( 1 ) quantiles of theta and (Intercept): 0 0.237832695863628 5.19506915401457 5.28797754507447 
+bootMer after runif( 2 ) quantiles of theta and (Intercept): 0 0.189712711145354 5.1700418977445 5.40861747275632 
+bootMer after runif( 3 ) quantiles of theta and (Intercept): 0 0.22697510159189 5.19672173049654 5.31912182466431 
+bootMer no skip quantiles of theta and (Intercept): 0 0.180873810719251 5.17256089060731 5.38885352442406 

@@ -1,0 +1,132 @@
+---- A: a weighted glm fit
+ml(fit) 0.29895965759385162 
+ml(y, mu) weights 1 0.29895965759385162 
+ml(y, mu, weights = w) 0.26412250247925617 
+md(fit) 0.30848762039054639 md(y, mu, dfr) weights 1 0.30848762039054639 md weights w 0.12731508711838788 
+mm(fit) 0.32685463564995931 mm(y, mu, dfr) weights 1 0.32685463564995931 mm weights w 0.21854027723941688 
+glm.nb theta 0.26477274159550263 ml at its fit, weights w 0.26477274161752468 weights 1 0.29482616755113689 ml(nb) 0.29482616755113689 
+---- B: theta.md with no root (all responses 3, dfr 38)
+Poisson deviance 28.809565882911986 dfr 38
+md limit 1 : 1.4880623930478696 
+md limit 2 : 7.3346854613565124 
+md limit 3 : 30.859267991794574 
+md limit 4 : 214.8863784557735 
+md limit 5 : 6657.6900618710742 
+md limit 6 : 5826629.8985210964 
+md limit 7 : 4447506850201.0293 
+md limit 8 WARNING: estimate truncated at zero 
+md limit 8 : 0 
+md limit 9 : 3980886286053960 
+md limit 10 WARNING: estimate truncated at zero 
+md limit 10 : 0 
+md limit 11 WARNING: estimate truncated at zero 
+md limit 11 : 0 
+md limit 12 WARNING: estimate truncated at zero 
+md limit 12 : 0 
+md limit 13 WARNING: estimate truncated at zero 
+md limit 13 : 0 
+md limit 14 WARNING: estimate truncated at zero 
+md limit 14 : 0 
+md limit 15 WARNING: estimate truncated at zero 
+md limit 15 : 0 
+md limit 16 WARNING: estimate truncated at zero 
+md limit 16 : 0 
+md limit 17 : 47366458193542832 
+md limit 18 : 2106357393174424 
+md limit 19 WARNING: estimate truncated at zero 
+md limit 19 : 0 
+md limit 20 WARNING: estimate truncated at zero 
+md limit 20 : 0 
+md limit 21 WARNING: estimate truncated at zero 
+md limit 21 : 0 
+md limit 22 WARNING: estimate truncated at zero 
+md limit 22 : 0 
+md limit 23 WARNING: estimate truncated at zero 
+md limit 23 : 0 
+md limit 24 WARNING: estimate truncated at zero 
+md limit 24 : 0 
+md limit 25 WARNING: estimate truncated at zero 
+md limit 25 : 0 
+---- C: theta.ml of the 4-row fit
+mu 1.3470263989504907 6.5824578983678155 1.618813331840137 8.4517023708415699 
+ml limit 1 ERROR: object 'i' not found 
+ml limit 1 WARNING: iteration limit reached 
+ml limit 1 : SE 
+ml limit 2 WARNING: estimate truncated at zero 
+ml limit 2 WARNING: iteration limit reached 
+ml limit 2 : 0 SE 4.515477539393264 
+ml limit 3 WARNING: iteration limit reached 
+ml limit 3 WARNING: NaNs produced 
+ml limit 3 : 11.230580459639555 SE NaN 
+ml limit 4 WARNING: iteration limit reached 
+ml limit 4 WARNING: NaNs produced 
+ml limit 4 : 19.879304686807707 SE NaN 
+ml limit 5 WARNING: iteration limit reached 
+ml limit 5 WARNING: NaNs produced 
+ml limit 5 : 32.968183689554003 SE NaN 
+ml limit 6 WARNING: iteration limit reached 
+ml limit 6 WARNING: NaNs produced 
+ml limit 6 : 52.71313536562667 SE NaN 
+ml limit 7 WARNING: iteration limit reached 
+ml limit 7 WARNING: NaNs produced 
+ml limit 7 : 82.416107786199206 SE NaN 
+ml limit 8 WARNING: iteration limit reached 
+ml limit 8 WARNING: NaNs produced 
+ml limit 8 : 127.0316588914835 SE NaN 
+ml limit 9 WARNING: iteration limit reached 
+ml limit 9 WARNING: NaNs produced 
+ml limit 9 : 193.99728414442694 SE NaN 
+ml limit 10 WARNING: iteration limit reached 
+ml limit 10 WARNING: NaNs produced 
+ml limit 10 : 294.47455142554435 SE NaN 
+ml limit 11 WARNING: iteration limit reached 
+ml limit 11 WARNING: NaNs produced 
+ml limit 11 : 445.20993227714575 SE NaN 
+ml limit 12 WARNING: iteration limit reached 
+ml limit 12 WARNING: NaNs produced 
+ml limit 12 : 671.32610002773697 SE NaN 
+ml limit 13 WARNING: iteration limit reached 
+ml limit 13 WARNING: NaNs produced 
+ml limit 13 : 1010.5091297351212 SE NaN 
+ml limit 14 WARNING: iteration limit reached 
+ml limit 14 WARNING: NaNs produced 
+ml limit 14 : 1519.2895467273975 SE NaN 
+ml limit 15 WARNING: iteration limit reached 
+ml limit 15 WARNING: NaNs produced 
+ml limit 15 : 2282.4640963340435 SE NaN 
+ml limit 16 WARNING: iteration limit reached 
+ml limit 16 WARNING: NaNs produced 
+ml limit 16 : 3427.2285399602797 SE NaN 
+ml limit 17 WARNING: iteration limit reached 
+ml limit 17 WARNING: NaNs produced 
+ml limit 17 : 5144.3769524369218 SE NaN 
+ml limit 18 WARNING: iteration limit reached 
+ml limit 18 WARNING: NaNs produced 
+ml limit 18 : 7720.1007357577973 SE NaN 
+ml limit 19 WARNING: iteration limit reached 
+ml limit 19 WARNING: NaNs produced 
+ml limit 19 : 11583.687200276687 SE NaN 
+ml limit 20 WARNING: iteration limit reached 
+ml limit 20 WARNING: NaNs produced 
+ml limit 20 : 17379.067473324445 SE NaN 
+ml limit 21 WARNING: iteration limit reached 
+ml limit 21 WARNING: NaNs produced 
+ml limit 21 : 26072.138324365675 SE NaN 
+ml limit 22 WARNING: iteration limit reached 
+ml limit 22 WARNING: NaNs produced 
+ml limit 22 : 39111.745722325883 SE NaN 
+ml limit 23 WARNING: iteration limit reached 
+ml limit 23 WARNING: NaNs produced 
+ml limit 23 : 58671.154494173024 SE NaN 
+ml limit 24 WARNING: iteration limit reached 
+ml limit 24 WARNING: NaNs produced 
+ml limit 24 : 88010.257887651664 SE NaN 
+ml limit 25 WARNING: iteration limit reached 
+ml limit 25 WARNING: NaNs produced 
+ml limit 25 : 132018.96750883147 SE NaN 
+---- D: case 23 (the rank tolerance)
+glm.nb eps 1e-08 ERROR: missing value where TRUE/FALSE needed 
+glm.nb eps 1e-10 WARNING: glm.fit: algorithm did not converge 
+glm.nb eps 1e-10 : coef -8729599800.8055248 8.7295998530267775e+301 -37.375252972010415 theta 17027843677393.271 2ll -450000034.375 df.residual 0 
+glm.nb eps 1e-12 WARNING: glm.fit: algorithm did not converge 
+glm.nb eps 9.9999999999999998e-13 : coef -8729599800.8055248 8.7295998530267775e+301 -37.375252972010415 theta 17027843677393.271 2ll -450000034.375 df.residual 0 

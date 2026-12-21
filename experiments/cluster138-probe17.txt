@@ -1,0 +1,65 @@
+two groups k 2..4 (chosen = min)   k=2 size=3,3 withinss=0.02,0.02 BIC=-4.672804795,-10.35336142,-16.03391805
+   warnings: 'Min number of clusters used. Consider decreasing k!
+'
+two groups k 1..2 (chosen = max)   k=2 size=3,3 withinss=0.02,0.02 BIC=-29.03246852,-4.672804795
+   warnings: 'Max number of clusters used. Consider increasing k!
+'
+three groups k 1..2 (chosen = max) k=2 size=6,3 withinss=24.04,0.02 BIC=-51.30512584,-41.57183061
+   warnings: 'Max number of clusters used. Consider increasing k!
+'
+three groups k 2..3 (chosen = max) k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-41.57183061,-18.44717974
+   warnings: 'Max number of clusters used. Consider increasing k!
+'
+three groups k 3..5 (chosen = min) k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-18.44717974,-25.34413169,-32.24108364
+   warnings: 'Min number of clusters used. Consider decreasing k!
+'
+three groups k 1..9                k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.57183061,-18.44717974,-25.34413169,-32.24108364,-39.1380356,-46.20752362,-53.27701165,-60.34649967
+   warnings: 
+three groups k 3..3                k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-18.44717974
+   warnings: 
+three groups k 4..9 (chosen = min) k=4 size=3,3,2,1 withinss=0.02,0.02,0.005,0 BIC=-25.34413169,-32.24108364,-39.1380356,-46.20752362,-53.27701165,-60.34649967
+   warnings: 'Min number of clusters used. Consider decreasing k!
+'
+kmin > distinct                    k=3 size=1,2,1 withinss=0,0,0 BIC=-18.69968202
+   warnings: 'Min number of clusters is greater than the unique number of elements in
+the input vector, both k.min and k.max are set to the number of
+unique number of input values.
+'
+kmin > distinct, fixed             k=3 size=1,2,1 withinss=0,0,0 BIC=-18.69968202
+   warnings: 'Min number of clusters is greater than the unique number of elements in
+the input vector, both k.min and k.max are set to the number of
+unique number of input values.
+'
+y = 2 scalar                       k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.57183061,-18.44717974,-25.34413169,-32.24108364
+   warnings: 
+y = c(2) vector                    k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.57183061,-18.44717974,-25.34413169,-32.24108364
+   warnings: 
+y all 2                            k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.57183061,-18.44717974,-25.34413169,-32.24108364
+   warnings: 
+y all 0.5                          k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.57183061,-18.44717974,-25.34413169,-32.24108364
+   warnings: 
+y = 2, BIC 3.4.12                  k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.59044814,-18.44717974,-23.24747269,-28.04776564
+   warnings: 
+y all 2, BIC 3.4.12                k=3 size=3,3,3 withinss=0.02,0.02,0.02 BIC=-51.30512584,-41.59044814,-18.44717974,-23.24747269,-28.04776564
+   warnings: 
+single value y 3                   k=1 size=1 withinss=0 BIC=0
+   warnings: 'Max number of clusters is greater than the unique number of
+elements in the input vector, and k.max is set to the number of
+unique number of input values.
+'
+one group k 1..3 (chosen = 1 = min) k=1 size=30 withinss=17.1245 BIC=-75.13520169,-85.75628363,-91.91167476
+   warnings: 
+one group default k (1..9)         k=1 size=30 withinss=17.1245 BIC=-75.13520169,-85.75628363,-91.91167476,-95.93685654,-101.5388303,-104.5057421,-113.1573279,-116.7278128,-118.9224489
+   warnings: 
+two values k 1..9 (kmax reset, chosen 2 = new max) k=2 size=3,3 withinss=0,0 BIC=-40.01796563,-34.43373321
+   warnings: 'Max number of clusters is greater than the unique number of
+elements in the input vector, and k.max is set to the number of
+unique number of input values.
+' | 'Max number of clusters used. Consider increasing k!
+'
+three values k 2..9 (kmax reset to 3) k=3 size=2,2,2 withinss=0,0,0 BIC=-38.29774462,-36.35682669
+   warnings: 'Max number of clusters is greater than the unique number of
+elements in the input vector, and k.max is set to the number of
+unique number of input values.
+' | 'Max number of clusters used. Consider increasing k!
+'

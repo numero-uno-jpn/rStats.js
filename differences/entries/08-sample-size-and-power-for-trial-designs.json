@@ -1,0 +1,1461 @@
+{
+  "section": {
+    "en": "Sample size and power for trial designs",
+    "ja": "試験デザインの標本サイズと検出力"
+  },
+  "entries": [
+    {
+      "id": "D0658",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equivalence power (`epiSsequb`, `epiSsequc`):** epiR's power can be negative (`epi.ssequc(0.3, 0.3, sigma = 0.25,\n  delta = 0.05, n = 40)` gives -0.666, and many small samples) and, for proportions, does not follow the formula of its means version.\n  rStats.js returns the probability that both one-sided tests reject, in the normal approximation, floored at 0. The\n  sample size keeps epiR's formula (with $z_{1-(1-power)/2}$, which matches R), so the two are not exact inverses.",
+        "ja": "- **同等性の検出力 (`epiSsequb`・`epiSsequc`):** epiR の検出力は負になることがあり (`epi.ssequc(0.3, 0.3, sigma = 0.25,\n  delta = 0.05, n = 40)` で -0.666 など、小さい標本の多く)、比率の版は平均の版の式にも従いません。rStats.js は、2 つの片側検定が\n  どちらも棄却する確率を正規近似で求め、0 未満にはしません。標本サイズは epiR の式 ($z_{1-(1-power)/2}$ を使うもの。\n  R と一致) のままなので、両者は厳密には逆算の関係になりません。"
+      },
+      "functions": [
+        "epiSsequb",
+        "epiSsequc"
+      ],
+      "rFunctions": [
+        "epi.ssequc"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
+      },
+      "reports": [
+        "R038"
+      ],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D0659",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equality sample size for proportions with unequal allocation (`epiSsequb`, `type: \"equality\"`):** epiR leaves the\n  treatment group's size at the equal-allocation value and divides the control group's by `r`; rStats.js puts the\n  allocation ratio into the variance as in the other designs.",
+        "ja": "- **割付が不均等な場合の比率の equality の標本サイズ (`epiSsequb`、`type: \"equality\"`):** epiR は処置群の大きさを\n  均等割付の値のままにし、対照群を `r` で割ります。rStats.js は、ほかのデザインと同じく割付比を分散に入れます。"
+      },
+      "functions": [
+        "epiSsequb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D0660",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equality power for means (`epiSsequc`, `type: \"equality\"`):** epiR stops with an internal error\n  (`object 'n.treat' not found`); rStats.js returns the two-sided power.",
+        "ja": "- **平均の equality の検出力 (`epiSsequc`、`type: \"equality\"`):** epiR は内部のエラー (`object 'n.treat' not found`)\n  で止まります。rStats.js は両側の検出力を返します。"
+      },
+      "functions": [
+        "epiSsequc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
+      },
+      "reports": [
+        "R038"
+      ],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D0661",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Superiority power for proportions with unequal allocation (`epiSssupb`):** epiR's value follows no formula found\n  from its outputs; rStats.js uses the normal formula with the two groups' binomial variances (the same as epiR's for\n  means, and as epiR's for proportions when `r = 1`).",
+        "ja": "- **割付が不均等な場合の比率の優越性の検出力 (`epiSssupb`):** epiR の値は、出力から見つけたどの式にも従いません。\n  rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR の平均の版、および `r = 1` の比率の版と同じ式)。"
+      },
+      "functions": [
+        "epiSssupb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
+      },
+      "reports": [
+        "R038"
+      ],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D0662",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`power` 0 or 1** is a `RangeError` with a message of rStats.js's. epiR stops with \"Target power is not\n  reachable\" at power 0 and returns Inf at power 1; given `n` as well, it stops with the internal error\n  `object 'rval' not found`.",
+        "ja": "- **`power` が 0 か 1** のときは、rStats.js では独自の文言の `RangeError` です。epiR は power 0 では「Target power is\n  not reachable」で止まり、power 1 では Inf を返します。`n` も与えると内部のエラー `object 'rval' not found` で止まります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "reproduced on x86_64 R 4.6.2 with epiR 3.0.0 (experiments/issue579-check.R): 'object rval not found' comes only when both n and power are given; with n = NA, power 0 is 'Target power is not reachable' and power 1 gives Inf. A call that gives both is outside the function's use (an unhelpful message, not a wrong result)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0663",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with `errbound = 0`:** exact2x2's value is not the exact power (for `pb = 0.5`, `pc = 0.3`,\n  `npairs = 40` it is 0.2266969, 6.4e-7 below the exact 0.2266975378, which a rational computation confirms).\n  rStats.js computes it exactly. A positive `errbound` leaves out the tails of the number of discordant pairs, as in\n  exact2x2, and rStats.js's value is within `errbound` of R's. With pb > pc the errbound = 0 value is far from the exact power (pb = 0.3, pc = 0.1: 0 at npairs = 6, 0.0422 at 17, where the exact power, R's value with pb and pc swapped and R's errbound = 1e-12 give 0.000729 and 0.12935; found in 1.35.0, `ssizePaired2x2`).",
+        "ja": "- **`errbound = 0` の `powerPaired2x2`:** exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、\n  `npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に\n  計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`\n  以内で一致します。 pb > pc では errbound = 0 の値は正確な検出力から大きく外れます (pb = 0.3、pc = 0.1 で npairs = 6 のとき 0、17 のとき 0.0422。正確な検出力、pb と pc を入れ替えた R の値、R の errbound = 1e-12 はいずれも 0.000729 と 0.12935。1.35.0 の `ssizePaired2x2` で確認)。"
+      },
+      "functions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R039)"
+      },
+      "reports": [
+        "R039"
+      ],
+      "evidence": [
+        "experiments/issue579-log.md",
+        "experiments/feat135-diag3-mcnemar1.R",
+        "test/ssPaired2x2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:exact",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1073",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`ph2single`** (clinfun's ph2single, 1.35.0): the type I error is the binomial upper tail (clinfun's 1 − pbinom loses digits below 1e-4); inputs without a design (pu ≥ pa, ep1 = 0), for which clinfun does not return, are errors.",
+        "ja": "- **`ph2single`** (clinfun の ph2single、1.35.0): 第 1 種の過誤は二項分布の上側確率です (clinfun の 1 − pbinom は 1e-4 より下で桁を落とします)。clinfun が返らない、デザインのない入力 (pu ≥ pa、ep1 = 0) はエラーです。"
+      },
+      "functions": [
+        "ph2single"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/ph2single.R",
+        "experiments/feat135-diag-ph2single1.R",
+        "experiments/feat135-diag-log.md",
+        "test/ph2single.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "topic:cancellation",
+        "topic:tail",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1074",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **clinfun's gsdesign.normal, .binomial, .survival** (`gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`, 1.35.0): the roots are found to uniroot's default tolerance (about 1e-4) and, from three looks, the crossing probabilities by mvtnorm's randomised pmvnorm (tolerance 1e-5): the boundaries of two looks are about 1e-6 off (the type I error at clinfun's constant is 0.0499997), the sample sizes 2e-5 to 4e-4, and with three or more looks the values change between runs in the fourth digit. rStats.js computes the crossing probabilities by recursive numerical integration (about 1e-10) and the roots to 1e-13.",
+        "ja": "- **clinfun の gsdesign.normal・.binomial・.survival** (`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`、1.35.0): 根は uniroot の既定の許容 (約 1e-4) で、3 回以上の解析では交差確率を mvtnorm のランダム化された pmvnorm (許容 1e-5) で求めます。2 回の解析の境界は約 1e-6 ずれ (clinfun の定数での第 1 種の過誤は 0.0499997)、標本サイズは 2e-5 〜 4e-4 ずれ、3 回以上では実行ごとに 4 桁目が変わります。rStats.js は交差確率を再帰的な数値積分 (約 1e-10) で、根を 1e-13 まで求めます。"
+      },
+      "functions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/gsdesign.R",
+        "experiments/feat135-diag2-gsd2.R",
+        "experiments/feat135-diag2-log.md",
+        "test/gsdesign.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "pkg:mvtnorm",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1075",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **power.stratify** (`powerStratify`, 1.35.0): powerSurvEpi finds the power by optim on (ssize.stratify(power) − n)², which is flat where the rounded-up size equals n: it returns a point of that plateau (0.900399 for n = 146, where the formula gives 0.901213) and stops at its bounds 0.001 or 0.999 when the plateau is far from its start (n = 50 and 5000 of the fixture). rStats.js's powerStratify solves the formula exactly.",
+        "ja": "- **power.stratify** (`powerStratify`、1.35.0): powerSurvEpi は (ssize.stratify(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズが n になる所で目的関数は平らです。そのため台地の 1 点を返し (n = 146 で式の 0.901213 に対して 0.900399)、台地が開始点から遠いと探索範囲の端 0.001 か 0.999 で止まります (fixture の n = 50 と 5000)。rStats.js の powerStratify は式を厳密に解きます。"
+      },
+      "functions": [
+        "powerStratify"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/powersurvepi2.R",
+        "experiments/feat135-diag3-power1.R",
+        "experiments/feat135-diag3-log.md",
+        "test/powerSurvEpi2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi",
+        "topic:convergence"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1076",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the control group's first time counts the censorings at that time as failures ((d_1 + c_1) / n_1; at every later time d_i / n_i, as Rosner's definition), so pC and pE differ when a control is censored at the first time (0.5 instead of 0.25 for one event and one censoring among four). rStats.js uses d_1 / n_1; the other rows, delta and the event table are R's.",
+        "ja": "- **パイロットデータの powerCT と ssizeCT** (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。以降の時間は Rosner の定義どおり d_i / n_i)。そのため、対照が最初の時間に打ち切られると pC と pE が違います (4 人中イベント 1・打ち切り 1 で 0.25 でなく 0.5)。rStats.js は d_1 / n_1 を使い、ほかの行、delta、イベント表は R と同じです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the first time's failure probability is (d1 + c1) / n1 where every later one is d / n (Rosner's definition): 0.5 instead of 0.25 for one event and one censoring among four (experiments/feat135-diag3-pilotct1)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag3-pilotct1.R",
+        "experiments/feat135-diag3-log.md",
+        "test/powerSurvEpi2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi"
+      ]
+    },
+    {
+      "id": "D1077",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`epiSssimpleestc`** (epiR's epi.sssimpleestc, 1.35.0): with N, epiR uses Levy and Lemeshow's z² N σ² / (z² σ² + (N − 1) ε²) (not the help's n / (1 + n / N)), as rStats.js; without N it uses the same formula with N = 10^7 (34.5730133 where z² σ² / ε² = 34.5731294), and rStats.js the infinite population (3e-6 relative; the same rounded sizes in the fixture).",
+        "ja": "- **`epiSssimpleestc`** (epiR の epi.sssimpleestc、1.35.0): N があるとき epiR は Levy と Lemeshow の z² N σ² / (z² σ² + (N − 1) ε²) を使い (ヘルプの n / (1 + n / N) ではない)、rStats.js も同じです。N がないとき epiR は同じ式に N = 10^7 を入れ (z² σ² / ε² = 34.5731294 に対して 34.5730133)、rStats.js は無限母集団の式を使います (相対 3e-6。fixture では丸めた値は同じ)。"
+      },
+      "functions": [
+        "epiSssimpleestc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/episimpleest.R",
+        "experiments/feat135-diag3-log.md",
+        "test/epiSimpleest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D1078",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`ssizePaired2x2`** (1.35.0) is not an R function (exact2x2 has only the power, `powerPaired2x2`): the first n whose exact power reaches the target; the power is not monotone in n (pb 0.3, pc 0.6: 0.0607 at n = 7 and 0.0523 at 8), so a larger n can fall below the target again.",
+        "ja": "- **`ssizePaired2x2`** (1.35.0) は R の関数ではありません (exact2x2 には検出力 `powerPaired2x2` しかありません)。正確な検出力が目標に届く最初の n です。検出力は n について単調ではないため (pb 0.3、pc 0.6 で n = 7 が 0.0607、8 が 0.0523)、それより大きな n で目標を下回ることがあります。"
+      },
+      "functions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/sspaired2x2.R",
+        "experiments/feat135-diag3-mcnemar1.R",
+        "test/ssPaired2x2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2"
+      ]
+    },
+    {
+      "id": "D0664",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with `sigLevel = 1`:** where the conditional tail probability is exactly 1/2, exact2x2's value\n  matches neither the inclusive nor the exclusive rejection rule; rStats.js rejects when the tail is at most\n  `sigLevel / 2` (0.9115873521 for the example above, where R gives 0.8826434).",
+        "ja": "- **`sigLevel = 1` の `powerPaired2x2`:** 条件付きの裾の確率がちょうど 1/2 になる所で、exact2x2 の値は、境界を含める\n  規則にも含めない規則にも一致しません。rStats.js は裾の確率が `sigLevel / 2` 以下のとき棄却します (上の例で\n  0.9115873521。R は 0.8826434)。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D0665",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with rare discordant pairs:** for `pb = pc = 1e-10` and `npairs = 1000`, exact2x2 returns\n  2.39e-68; the exact power (a rational computation of the conditional binomial test) is 1.3681730464267324e-45,\n  which rStats.js returns.",
+        "ja": "- **不一致の対が非常にまれな場合の `powerPaired2x2`:** `pb = pc = 1e-10`、`npairs = 1000` で、exact2x2 は 2.39e-68 を\n  返します。正確な検出力 (条件付きの二項検定を有理数で計算したもの) は 1.3681730464267324e-45 で、rStats.js はこの\n  値を返します。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:exact"
+      ]
+    },
+    {
+      "id": "D1310",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **powerFree1wayTest's blocks and shifts** (`powerFree1wayTest`, 1.35.1): a strata ratio of 0 (an empty block) is an error, where R computes the power without that block; rStats.js returns the shifts given, where R's result often has no delta (always with more than two groups); and solving for the shift where the power asked for is below the significance level, which only a negative shift reaches, rStats.js searches positive shifts and fails (\"f() values at end points not of opposite sign\"; a limitation), where R returns a shift.",
+        "ja": "- **powerFree1wayTest のブロックとシフト** (`powerFree1wayTest`, 1.35.1): 層の比が 0 (空のブロック) はエラーですが、R はそのブロックなしで検出力を計算します。rStats.js は与えたシフトを返しますが、R の結果にはしばしば delta がありません (3 群以上では常にありません)。また、求める検出力が有意水準未満で、負のシフトでしか到達できないときのシフトの探索では、rStats.js は正のシフトを探して失敗します (\"f() values at end points not of opposite sign\"; 制限事項) が、R はシフトを返します。"
+      },
+      "functions": [
+        "powerFree1wayTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bpf.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1311",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Solving for a quantity the power reaches only in a limit** (`powerTTest`, the pwr functions; 1.35.1): a power of 0 for delta (one-sided) or equal to the level for sd is reached only as delta → −∞ or sd → ∞, and R and rStats.js stop at different ends of their searches; n where the power is reached below n = 2 differs (1.00026 and 1.000007); R returns a negative sd (−1.4e-11) for a negative delta and a one-sided alternative, where rStats.js searches the other way and returns the sd with that power; and where no finite effect size has the power asked for, pwr returns an end of its interval (1e-10, −5) where rStats.js says there is no root.",
+        "ja": "- **検出力が極限でしか到達しない量の探索** (`powerTTest`、pwr の関数; 1.35.1): delta (片側) について検出力 0、または sd について水準に等しい検出力は、delta → −∞ または sd → ∞ でしか到達せず、R と rStats.js は探索の別の端で停止します。n = 2 未満で検出力に到達する場合の n は異なります (1.00026 と 1.000007)。R は負の delta と片側対立仮説で負の sd (−1.4e-11) を返しますが、rStats.js は逆向きに探索し、その検出力を持つ sd を返します。求める検出力を持つ有限の効果量がないとき、pwr は区間の端 (1e-10、−5) を返しますが、rStats.js は根がないとします。"
+      },
+      "functions": [
+        "powerTTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bpower.json",
+        "experiments/fuzz1351-tests-Bpwr.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:convergence",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1312",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **esW2 of a matrix with an empty row or column** (`esW2`, 1.35.1): those cells (p0 = p = 0) add nothing in rStats.js; R's sum has 0/0 and gives NaN.",
+        "ja": "- **空の行または列を持つ行列の esW2** (`esW2`, 1.35.1): rStats.js ではそれらのセル (p0 = p = 0) は何も加えません。R の和には 0/0 があり、NaN になります。"
+      },
+      "functions": [
+        "esW2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bpwr.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1314",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **epiR's sample sizes and powers** (`epiSsequb`, `epiSssupb`, `epiSsninfb` and the other epiR sample sizes, 1.35.1): a power or alpha outside (0, 1), an r of 0 or less, and a total n of 0 or less or too small for a treatment group of at least one are errors, where epiR returns sizes for power 0, negative sizes or NaN; solving for n without nfractional, rStats.js rounds each group up to an integer, where epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r).",
+        "ja": "- **epiR の標本サイズと検出力** (`epiSsequb`、`epiSssupb`、`epiSsninfb` とそのほかの epiR の標本サイズ, 1.35.1): (0, 1) の外の検出力または alpha、0 以下の r、0 以下、または処理群が 1 以上になるには小さすぎる総 n はエラーですが、epiR は検出力 0 のサイズ、負のサイズ、または NaN を返します。nfractional なしで n を解くとき、rStats.js は各群を整数に切り上げますが、epiR のサイズは一貫しません (454.5 のような半端な値、または r の後に丸めた対照群)。"
+      },
+      "functions": [
+        "epiSsequb",
+        "epiSsninfb",
+        "epiSssupb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bss.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1332",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Pilot life tables with one distinct time in the control group** (1.35.1): powerSurvEpi stops (\"replacement has length zero\", \"non-character argument\"), also where survival's timefix merges nearly equal times; rStats.js gives the one-row life table.",
+        "ja": "- **対照群に相異なる時刻が 1 つのパイロットの生命表** (1.35.1): powerSurvEpi は停止します (\"replacement has length zero\"、\"non-character argument\")。survival の timefix がほぼ等しい時刻を併合する場合も同じです。rStats.js は 1 行の生命表を返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-pilot-ct1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi",
+        "pkg:survival",
+        "topic:cancellation",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1450",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **TrialSize's survival sample sizes at gamma = 0 and at gamma equal to a hazard** (`twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, 1.44.0): R's `TwoSampleSurvival.Equality`, `.Equivalence` and `.NIS` return NaN at `gamma = 0`, which their help calls uniform entry (its examples pass 0.00001), and at `gamma` equal to `lam1` or `lam2` (0/0 in the variance), and lose digits near both (6e-7 relative at gamma = 1e-12, up to 2.4e-3 at gamma = λ(1 − 1e-12)). rStats.js computes the limits of the variance (uniform entry; λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))] at gamma = λ) and keeps the digits near them; elsewhere R's values. R also prints the two variances, which rStats.js does not. experiments/ssize144-probe1.R, ssize144-log.md (stage 2). Also gamma × taccrual below −700 (entries crowded at the end of the accrual): R's e^(−γT0) overflows and the value is NaN; rStats.js gives the value (stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R). R's event probability, of the form 1 + a b, also loses about 1e-16 / P relative where the probability P of an event is small (a trial short against the hazard: 4e-8 at λT = 1e-8); rStats.js computes it as a sum of non-negative terms (within a few ulp).",
+        "ja": "- **gamma = 0 とハザードに等しい gamma での TrialSize の生存の標本サイズ** (`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、1.44.0): R の `TwoSampleSurvival.Equality`・`.Equivalence`・`.NIS` は、ヘルプが一様な登録と呼ぶ `gamma = 0` (ヘルプの例は 0.00001 を渡す) と、`gamma` が `lam1` か `lam2` に等しいとき (分散が 0/0) に NaN を返し、その近くで桁を失います (gamma = 1e-12 で相対 6e-7、gamma = λ(1 − 1e-12) で最大 2.4e-3)。rStats.js は分散の極限 (一様な登録。gamma = λ では λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))]) を計算し、その近くでも桁を保ちます。それ以外は R と同じ値です。R は 2 つの分散も表示しますが、rStats.js は表示しません。experiments/ssize144-probe1.R、ssize144-log.md (段階 2)。 gamma × taccrual が −700 未満 (登録期間の終わりに登録が集中) でも、R は e^(−γT0) が溢れて NaN を返し、rStats.js は値を返します (1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R)。 R の事象確率は 1 + a b の形のため、事象の確率 P が小さいところ (ハザードに比べて短い試験) でも相対で約 1e-16/P の桁を失います (λT = 1e-8 で 4e-8)。rStats.js は非負の項の和として計算します (数 ulp 以内)。"
+      },
+      "functions": [
+        "twoSampleSurvivalEquality",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-probe1.R",
+        "experiments/ssize144-probe1.txt",
+        "experiments/ssize144-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:cancellation",
+        "topic:overflow"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:survival"
+        ]
+      }
+    },
+    {
+      "id": "D1451",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **A true difference on the null side** (`twoSampleProportionEquivalence`, `twoSampleProportionNis`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquivalence`, `coxNis`, 1.44.0): TrialSize squares the distance between the true difference and the margin, so it returns a finite sample size also where the alternative cannot hold (non-inferiority with the true difference on the null side, equivalence with the true difference not inside the margin; the help's own example of `Cox.Equivalence`, log 2 against 0.5, is one). rStats.js returns R's value with the warning \"the true difference is on the null side: no sample size reaches the power\" (the owner's decision of 2026-12-11).",
+        "ja": "- **真の差が帰無仮説の側にあるとき** (`twoSampleProportionEquivalence`、`twoSampleProportionNis`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquivalence`、`coxNis`、1.44.0): TrialSize は真の差とマージンの距離を 2 乗するので、対立仮説が成り立ちえない所 (真の差が帰無仮説の側にある非劣性、真の差がマージンの内にない同等性。ヘルプの `Cox.Equivalence` の例の、0.5 に対する log 2 もそう) でも有限の標本サイズを返します。rStats.js は R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します (ユーザーの決定、2026-12-11)。"
+      },
+      "functions": [
+        "coxEquivalence",
+        "coxNis",
+        "twoSampleMeanEquivalence",
+        "twoSampleMeanNis",
+        "twoSampleProportionEquivalence",
+        "twoSampleProportionNis",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-probe2.R",
+        "experiments/ssize144-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:equivalence"
+        ]
+      }
+    },
+    {
+      "id": "D1452",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **Errors where R returns a number or NaN** (the TrialSize functions, `mcnemarSampleSize`, `wpRmanova`, `wpCorrelation`, 1.44.0): a power not above the significance level (alpha and beta both near 1, so that z(1 − alpha) + z(1 − beta) is not positive; R squares it); WebPower's degenerate designs: `wp.rmanova` with one group for the between effect or the interaction (R: NaN with qf's warning), n ≤ ng, nm < 2 or nscor outside [1/(nm − 1), 1]; `wp.correlation` with n ≤ 3 + p (R: 0 or NaN) or an absolute r above 1. Each error names its cause. At r = ±1 rStats.js gives R's limit of the power. The owner's decisions of 2026-12-11 (Choice 6). Also alpha 0 or 1 (`wpRmanova`, `wpCorrelation`) and rho0 = ±1 (`wpCorrelation`), where R computes a power (stage 3).",
+        "ja": "- **R が数か NaN を返す所でのエラー** (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova` (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や r の絶対値が 1 を超える `wp.correlation`。どのエラーも原因を示します。r = ±1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。 alpha が 0 か 1 (`wpRmanova`、`wpCorrelation`) と rho0 = ±1 (`wpCorrelation`) もエラーです。R はそこでも検出力を計算します (段階 3)。"
+      },
+      "functions": [
+        "mcnemarSampleSize",
+        "wpCorrelation",
+        "wpRmanova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "pkg:WebPower",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:validation"
+        ],
+        "remove": [
+          "topic:cancellation",
+          "topic:output"
+        ]
+      }
+    },
+    {
+      "id": "D1453",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **WebPower's solved values** (`wpRmanova`, `wpCorrelation`, 1.44.0): `wp.rmanova` and `wp.correlation` solve for the n, effect, correlation or level left out with R's root finder at its default tolerance (about 1.22e-4 absolute), so that a solved correlation of 0.3838 is 2e-5 off the root and a solved level of 1e-4 20 % off; rStats.js solves to the last digits (the power at its root equals the target to 1e-12). The tests compare WebPower's solved values at 1e-4 relative or 1.3e-4 absolute. experiments/ssize144-webpower-check.txt. R's search range: `wp.rmanova` stops where the solved n lies below its interval (ng = 1: n = 1.25; ng = 3: 3.56 and 6.38) and, solving f at n = 1e7, where the power at the interval's end is NA; rStats.js searches n > ng and f > 0, widening the interval (stage 3, experiments/fuzz1351-ssize-wp.R).",
+        "ja": "- **WebPower の求めた値** (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。 R の探索の範囲: `wp.rmanova` は、解いた n が探索区間より下にある所 (ng = 1 で n = 1.25、ng = 3 で 3.56 と 6.38) と、n = 1e7 で f を解くとき区間の端の検出力が NA になる所で止まります。rStats.js は区間を広げながら n > ng と f > 0 の範囲を探します (段階 3、experiments/fuzz1351-ssize-wp.R)。"
+      },
+      "functions": [
+        "wpCorrelation",
+        "wpRmanova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-webpower-check.R",
+        "experiments/ssize144-webpower-check.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:WebPower",
+        "topic:convergence",
+        "topic:intervals"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1454",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **TrialSize's sample sizes where the scale leaves the range of the squares** (`twoSampleMeanEquality`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquality`, `coxEquivalence`, `coxNis`, `mcnemarSampleSize`, 1.44.0): with sigma, the margins, the hazards, the trial's lengths, gamma, the log hazard ratio or psai beyond 1e150 or below 1e-150 in absolute value, R squares them and returns Inf, 0, NaN or a value that has lost the digits of subnormal numbers (`TwoSampleMean.Equality` with sigma 2.85e-160: 47.99259 for 47.99165; `McNemar.Test` with psai = 1e300: NaN); rStats.js forms the quotients first and gives the same size at every scale. Stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R.",
+        "ja": "- **尺度が 2 乗の範囲を超えるときの TrialSize の標本サイズ** (`twoSampleMeanEquality`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquality`、`coxEquivalence`、`coxNis`、`mcnemarSampleSize`、1.44.0): sigma・マージン・ハザード・試験の長さ・gamma・対数ハザード比・psai の絶対値が 1e150 を超えるか 1e-150 未満だと、R はそれらを 2 乗して Inf・0・NaN、または非正規化数で桁を失った値を返します (sigma 2.85e-160 の `TwoSampleMean.Equality` は 47.99165 に対して 47.99259。psai = 1e300 の `McNemar.Test` は NaN)。rStats.js は先に商を作るので、どの尺度でも同じ大きさを返します。1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R。"
+      },
+      "functions": [
+        "coxEquality",
+        "coxEquivalence",
+        "coxNis",
+        "mcnemarSampleSize",
+        "twoSampleMeanEquality",
+        "twoSampleMeanEquivalence",
+        "twoSampleMeanNis",
+        "twoSampleSurvivalEquality",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-ssize-trial.R",
+        "experiments/fuzz1351-ssize-trial.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:overflow",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:scale"
+        ]
+      }
+    },
+    {
+      "id": "D1455",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **Two equal proportions of 0 or 1** (`twoSampleProportionEquality`, 1.44.0): with p1 = p2 both 0 or both 1, R's 0/0 gives NaN; rStats.js returns Infinity as for any p1 = p2 (no sample size detects a difference of 0). Stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R.",
+        "ja": "- **ともに 0 かともに 1 の等しい 2 つの比率** (`twoSampleProportionEquality`、1.44.0): p1 = p2 がともに 0 かともに 1 のとき、R は 0/0 で NaN を返します。rStats.js は、ほかの p1 = p2 と同じく Infinity を返します (差 0 を検出できる標本サイズはない)。1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R。"
+      },
+      "functions": [
+        "twoSampleProportionEquality"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-ssize-trial.R",
+        "experiments/fuzz1351-ssize-trial.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:TrialSize",
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D1466",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Solving `pwrF2Test` for u or v, or `pwrAnovaTest` for k or n, with no effect** (`f2 = 0`, `f = 0`; `pwrF2Test`,\n  `pwrAnovaTest`, 1.44.3): the power is the level at every u, v, k and n, so rStats.js says that the quantity cannot be\n  determined, as the other pwr functions (before, with the power equal to the level, an end of the search interval was\n  returned: n 1e9, k 93.43, u and v 1). pwr stops with \"f() values at end points not of opposite sign\", except for u,\n  where its search stops at a point picked by the rounding of the power (`pwr.f2.test(v = 50, f2 = 0, power = 0.05)`:\n  u 1.438; with v = 20, 34.79). experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **効果がないとき (`f2 = 0`、`f = 0`) に `pwrF2Test` の u か v、`pwrAnovaTest` の k か n を求める場合** (`pwrF2Test`、\n  `pwrAnovaTest`、1.44.3): 検出力はどの u・v・k・n でも水準に等しいので、rStats.js はほかの pwr の関数と同じく、その量は\n  決まらないとエラーにします (それより前は、検出力が水準に等しいとき探索区間の端を返していました: n 1e9、k 93.43、u と v は\n  1)。pwr は \"f() values at end points not of opposite sign\" で止まりますが、u だけは検出力の丸めで決まる点で探索が止まります\n  (`pwr.f2.test(v = 50, f2 = 0, power = 0.05)` は u 1.438、v = 20 なら 34.79)。experiments/review1443-tests5-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "pwrAnovaTest",
+        "pwrF2Test"
+      ],
+      "rFunctions": [
+        "pwr.f2.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:convergence",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1467",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`powerTTest` solving for `sigLevel` where the root is outside [0, 1]** (`powerTTest`, 1.44.3): the value is R's (the\n  search extended beyond the interval: 1.7409678 for n 20, delta 1, power 0.99999), with the warning \"No significance\n  level [0, 1] can be found to achieve the desired power\", which R's power.prop.test gives in that case (and\n  `powerPropTest` with it); R's power.t.test warns only \"NaNs produced\", from the distribution functions at the trial\n  points of its search. Before, no warning. experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **根が [0, 1] の外にあるときの `powerTTest` の `sigLevel` の探索** (`powerTTest`、1.44.3): 値は R と同じ (区間の外へ広げた\n  探索。n 20、delta 1、power 0.99999 で 1.7409678) で、R の power.prop.test がこの場合に出す警告 (`powerPropTest` も同じ)\n  \"No significance level [0, 1] can be found to achieve the desired power\" を返します。R の power.t.test の警告は、探索の\n  試しの点での分布関数からの \"NaNs produced\" だけです。それより前は警告なしでした。experiments/review1443-tests5-fix1.R\n  (1.44.3)。"
+      },
+      "functions": [
+        "powerTTest"
+      ],
+      "rFunctions": [
+        "power.t.test",
+        "power.prop.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1468",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`gsdesignNormal`, `gsdesignBinomial` and `gsdesignSurvival` with a power at or below the one-sided level**\n  (`sigLevel / 2` two-sided, `sigLevel` one-sided; 1.44.3): the power with no effect is that level, so a power at or\n  below it needs a drift of 0 or less, no effect in the stated direction; rStats.js throws \"'power' must exceed the\n  one-sided significance level\". Before, it returned the negative drift and a tiny size (0.548 for power 0.01 with\n  `ifrac` [0.5, 1] and delta 1). clinfun is not consistent: it returns that value at power 0.01 (0.5479446) and at 0.02\n  one-sided (0.6944560), and stops at 0.025 (\"'upper' not specified or contains NA\").\n  experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **検出力が片側の水準以下のときの `gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`** (両側なら `sigLevel / 2`、\n  片側なら `sigLevel`。1.44.3): 効果がないときの検出力がその水準なので、それ以下の検出力にはドリフトが 0 以下、つまり述べた\n  向きの効果がないことが要ります。rStats.js は \"'power' must exceed the one-sided significance level\" で止まります。それより\n  前は負のドリフトと非常に小さな大きさを返していました (`ifrac` [0.5, 1]、delta 1、検出力 0.01 で 0.548)。clinfun は一貫せず、\n  検出力 0.01 (0.5479446) と片側の 0.02 (0.6944560) では値を返し、0.025 では止まります (\"'upper' not specified or contains\n  NA\")。experiments/review1443-tests5-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "topic:convergence",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:validation"
+        ],
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    }
+  ]
+}

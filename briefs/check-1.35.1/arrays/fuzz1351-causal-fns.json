@@ -1,0 +1,53 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-causal-fns.R (1.35.1 P2, causal inference). Every function on its options and input axes (largeN: one case per function outside the arrays). Extra factors: bal.tab strcov (a three-level string covariate), trim form (a vector or a weightit result), mediate tkind (binary or continuous treatment), mfam and yfam (the mediator's and the outcome's model), sim_slopes/johnson_neyman family (lm or a logit glm), wkind (a continuous or a binary moderator) and cov (a covariate in the model). get.w and summary.weightit are recorded from the rows of Match and weightit (their axes are those rows'). The two-group designs have no axis single in the arrays (one unit cannot have two groups or fit a model; R stops): one case per function after the arrays.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "Match": {
+      "export": "match",
+      "factors": ["estimand", "M", "caliper", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]
+    },
+    "bal.tab": {
+      "export": "balTab",
+      "factors": ["match", "weightit", "weights", "estimand", "levels", "binary", "strcov", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"],
+      "custom": ["match", "weightit", "weights", "levels"],
+      "extra": { "strcov": ["default", "yes"] },
+      "forbidden": [{ "levels": { "levels": "given", "strcov": "default" }, "reason": "levels order a string covariate (strcov yes)" }]
+    },
+    "ExtractSmd": {
+      "export": "tableOneSmd",
+      "factors": ["factor", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["factor"]
+    },
+    "weightit": {
+      "export": "weightit",
+      "factors": ["method", "link", "estimand", "stabilize", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]
+    },
+    "trim": {
+      "export": "trimWeights",
+      "factors": ["at", "lower", "treat", "form", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["at", "treat"],
+      "extra": { "form": ["default", "weightit"] },
+      "forbidden": [{ "levels": { "treat": "given", "form": "weightit" }, "reason": "treat is an argument of the vector form (a weightit result has its own)" }]
+    },
+    "mediate": {
+      "export": "mediate",
+      "factors": ["treat", "mediator", "treatValue", "controlValue", "covariates", "sims", "boot", "bootCiType", "confLevel", "robustSE", "tkind", "mfam", "yfam", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["treat", "mediator", "covariates", "sims"],
+      "r": { "treatValue": "treat.value", "controlValue": "control.value", "bootCiType": "boot.ci.type", "confLevel": "conf.level" },
+      "extra": { "tkind": ["default", "continuous"], "mfam": ["default", "logit", "probit"], "yfam": ["default", "logit", "probit"] }
+    },
+    "sim_slopes": {
+      "export": "simSlopes",
+      "factors": ["pred", "modx", "modxValues", "johnsonNeyman", "jnAlpha", "ciWidth", "robust", "family", "wkind", "cov", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["pred", "modx", "modxValues"],
+      "r": { "johnsonNeyman": "johnson_neyman", "jnAlpha": "jnalpha", "ciWidth": "ci.width" },
+      "extra": { "family": ["default", "logit"], "wkind": ["default", "binary"], "cov": ["default", "yes"] }
+    },
+    "johnson_neyman": {
+      "export": "johnsonNeyman",
+      "factors": ["pred", "modx", "alpha", "robust", "family", "wkind", "cov", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["pred", "modx", "robust"],
+      "extra": { "family": ["default", "logit"], "wkind": ["default", "binary"], "cov": ["default", "yes"] }
+    }
+  }
+}

@@ -1,0 +1,1049 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "anovaLoess",
+      "file": "functions/smoothing/anova-loess.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two loess fits are passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For anovaLoess, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two loess fits are passed\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        }
+      ]
+    },
+    {
+      "function": "backSpline",
+      "file": "functions/smoothing/back-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the spline has fewer than 4 knots",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "backSpline condition 0 (the spline has fewer than 4 knots): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the spline is not strictly monotone (it has an interior turning point)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Strict monotonicity is determined from the spline's derivative and interior turning points. This requires evaluating the fitted spline across its domain, not inspecting a fixed scalar argument."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bs",
+      "file": "functions/smoothing/bs.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the degree is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.degree < 1",
+            "requires": [
+              "options.degree"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has no non-missing value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "interpSpline",
+      "file": "functions/smoothing/interp-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than 4 points are given in x and y",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 4 or length(y) < 4",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "isoreg",
+      "file": "functions/smoothing/isoreg.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains a missing value (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "y contains a missing value (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the sum of y is infinite because y contains an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "isoreg condition 3 concerns an infinite response value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in y, so a safe exact guard is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ksmooth",
+      "file": "functions/smoothing/ksmooth.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "rangeX is decreasing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The two endpoints of `rangeX` must be read by position and compared in order. The DSL has no vector-indexing predicate for this two-element range."
+          }
+        },
+        {
+          "index": 2,
+          "when": "nPoints is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nPoints < 0",
+            "requires": [
+              "options.nPoints"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "kernel is neither \"box\" nor \"normal\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 and options.rangeX == null and options.xPoints == null",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "loessSmooth",
+      "file": "functions/smoothing/loess-smooth.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.evaluation is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.evaluation < 0",
+            "requires": [
+              "options.evaluation"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.evaluation is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "loessSmooth condition 1 (options.evaluation is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "fewer than two usable x values remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The guard counts x values that remain usable after missing-value removal and any paired response filtering. The DSL cannot perform that row-aligned filtering and count."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loess",
+      "file": "functions/smoothing/loess.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "only one observation is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 1",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the lengths of x and y differ",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "loess condition 1 (the lengths of x and y differ): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a predictor or the response is NaN or infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "loess condition 2 (a predictor or the response is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 3,
+          "when": "more than four predictors are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The predictor count comes from the number of columns in matrix x or the number of formula terms resolved against data. The DSL cannot inspect matrix column count or formula terms."
+          }
+        },
+        {
+          "index": 4,
+          "when": "degree is not 0, 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `degree` option accepts only 0, 1, or 2; validate this finite numeric choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "span is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.span == 0",
+            "requires": [
+              "options.span"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "family is neither \"gaussian\" nor \"symmetric\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 7,
+          "when": "iterations is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.iterations < 1",
+            "requires": [
+              "options.iterations"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ns",
+      "file": "functions/smoothing/ns.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has no non-missing values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an interior knot lies outside the boundary knots",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "ns condition 1 (an interior knot lies outside the boundary knots): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "periodicSpline",
+      "file": "functions/smoothing/periodic-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the order ord is below 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ord < 2",
+            "requires": [
+              "options.ord"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "there are fewer points than the order ord",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < options.ord",
+            "requires": [
+              "x",
+              "options.ord"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the range of x is not below the period",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition compares max(x) - min(x) with the period. The DSL has no min/max reduction over the x vector."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the period is not strictly positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.period <= 0",
+            "requires": [
+              "options.period"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppr",
+      "file": "functions/smoothing/ppr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nterms is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.nterms == 0",
+            "requires": [
+              "options.nterms"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxTerms is smaller than nterms",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.maxTerms < options.nterms",
+            "requires": [
+              "options.maxTerms",
+              "options.nterms"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a predictor value is missing (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of rows of x differs from the length of y",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "weights have a different length from the number of cases",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.weights, x)",
+            "requires": [
+              "options.weights",
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "all weights are zero",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(options.weights) > 0 and countNonZero(options.weights) == 0 and allFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "smMethod is not one of the allowed smoothers",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `smMethod` option accepts only \"gcvspline\", \"spline\", or \"supsmu\"; validate this finite method set with the ordinary form choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictLoess",
+      "file": "functions/smoothing/predict-loess.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument is not a result of loess(), for example a linear model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "predictLoess condition 0 (the fit argument is not a result of loess(), for example a linear model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictSmoothSpline",
+      "file": "functions/smoothing/predict-smooth-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "deriv is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.deriv < 0",
+            "requires": [
+              "options.deriv"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "deriv is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.deriv)",
+            "requires": [
+              "options.deriv"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictSpline",
+      "file": "functions/smoothing/predict-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.deriv is not an integer or lies outside 0..3",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.deriv) and options.deriv >= 0 and options.deriv <= 3)",
+            "requires": [
+              "options.deriv"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains a missing value (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "runmed",
+      "file": "functions/smoothing/runmed.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k < 0",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a missing value is present and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "runmed condition 1 (a missing value is present and naAction is \"fail\"): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 2,
+          "when": "k is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "runmed condition 2 (k is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 3,
+          "when": "endrule is not \"median\", \"keep\" or \"constant\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `endrule` option accepts only \"median\", \"keep\", or \"constant\"; validate this finite choice set with the ordinary form control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is not one of the four listed values",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "smoothEnds",
+      "file": "functions/smoothing/smooth-ends.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is even",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isInteger(k) and isInteger(k / 2)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k < 1",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "smoothSpline",
+      "file": "functions/smoothing/smooth-spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "both spar and lambda are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.spar != null and options.lambda != null",
+            "requires": [
+              "options.spar",
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has fewer than four unique values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(x) < 4",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an x or y value is infinite or missing",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.w) and not allNonNegativeFinite(options.w)",
+            "requires": [
+              "options.w"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "all weights are zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.w) > 0 and countNonZero(options.w) == 0 and allFinite(options.w)",
+            "requires": [
+              "options.w"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "controlSpar.maxit is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.controlSpar.maxit <= 0",
+            "requires": [
+              "options.controlSpar.maxit"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "lambda is not below 1e10",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda >= 10000000000",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "splineDesign",
+      "file": "functions/smoothing/spline-design.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a knot or an x value is missing (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(knots) or anyMissing(x)",
+            "requires": [
+              "knots",
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "ord is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.ord) and options.ord > 0)",
+            "requires": [
+              "options.ord"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "there are fewer than 2*ord - 1 knots",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(knots) < 2 * options.ord - 1",
+            "requires": [
+              "knots",
+              "options.ord"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "all knots are equal, so no interval exists",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(knots) == 1",
+            "requires": [
+              "knots"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a derivs value is not less than ord",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Every requested derivative order must be compared with `ord`; this is a vector-wide bound check, and the DSL has no all-elements-less-than predicate."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a derivs value is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(isFinite(options.derivs) and options.derivs < 0) or (allFinite(options.derivs) and not allNonNegativeFinite(options.derivs))",
+            "requires": [
+              "options.derivs"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "x lies outside the inner knots and outerOk is not true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check scans x against the inner knot interval and also depends on `outerOk`. It requires deriving knot boundaries and testing every x value against them."
+          }
+        },
+        {
+          "index": 7,
+          "when": "derivs is an empty array",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.derivs) == 0",
+            "requires": [
+              "options.derivs"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "splineOrder",
+      "file": "functions/smoothing/spline-order.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the spline argument object has a property that is not a known spline-order key",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "splineOrder condition 0 (the spline argument object has a property that is not a known spline-order key): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tukeySmooth",
+      "file": "functions/smoothing/tukey-smooth.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "kind is not one of the six listed smoothers",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains a NaN value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "endrule is neither \"Tukey\" nor \"copy\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    }
+  ]
+}

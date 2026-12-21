@@ -1,0 +1,11 @@
+glm no/yes                     -1.90858510043807 3.76589126728293
+glm yes/no                     1.90858510043807 -3.76589126728293 14.0567703917593
+glm quasi yes/no               1.90858510043807 -3.76589126728293 1.12647713332845
+svyglm yes/no                  1.19709726100323 -3.60558300227741 1.22744136826897 1.65211223541954
+glmnet binomial yes/no         2.1185283981966 -2.77825850022793 -0.173102141201307 yes no
+glmnet multinomial order       mid hi lo  [W] one multinomial or binomial class has fewer than 8  observations; dangerous ground
+glmnet multinomial a0          0.441789548839321 -0.567474656807856 0.125685107968535  [W] one multinomial or binomial class has fewer than 8  observations; dangerous ground
+glmnet multinomial a0 sorted   -0.567468795811044 0.125690968965347 0.441777826845698  [W] one multinomial or binomial class has fewer than 8  observations; dangerous ground
+geeglm factor                  ERROR: NA/NaN/Inf in 'y'  [W] using type = "numeric" with a factor response will be ignored | ‘-’ not meaningful for factors
+geeglm 0/1 no=1                1.98623686174473 -3.82049797256346 1.48295416071261 1.62519815936587
+clogit case                    1.28581871640243 -6.93147180559945 -5.45690065930445

@@ -1,0 +1,117 @@
+{
+ "l:random": {
+  "before": "aléatoire",
+  "after": "effets aléatoires",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "commun",
+  "after": "effet commun",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:level": {
+  "before": "modalité",
+  "after": "niveau",
+  "why": "level is a confidence level (a number) in the results; levels are a factor's levels (review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "hypothèse alternative : le {name} vrai est différent de {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est différente de {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "hypothèse alternative : le {name} vrai est inférieur à {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est inférieure à {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "hypothèse alternative : le {name} vrai est supérieur à {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est supérieure à {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "t:Log likelihood ratio (G-test) goodness of fit test": {
+  "before": "test d'adéquation du rapport de vraisemblance (test G)",
+  "after": "test d'adéquation du rapport de log-vraisemblance (test G)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence without correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) sans correction",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) sans correction",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Williams' correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Williams",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Williams",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Yates' correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Yates",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Yates",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "l:frequency": {
+  "before": "fréquence",
+  "after": "effectif",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: a count is effectif in French (fréquence is relative)"
+ },
+ "l:SE of fit": {
+  "before": "erreur type de l'ajustement",
+  "after": "erreur standard de l'ajustement",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: one term, erreur standard, in the whole file"
+ },
+ "l:SE of restricted mean": {
+  "before": "erreur type de la moyenne restreinte",
+  "after": "erreur standard de la moyenne restreinte",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:log SE": {
+  "before": "erreur type du log",
+  "after": "erreur standard du log",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:SE of cumulative hazard": {
+  "before": "erreur type du risque cumulé",
+  "after": "erreur standard du risque cumulé",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:SE of tau²": {
+  "before": "erreur type de tau²",
+  "after": "erreur standard de tau²",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "m:chisqLine": {
+  "before": "Khi-deux = {value} avec {df} degrés de liberté, p = {p}",
+  "after": "Khi-deux = {value} avec {df} ddl, p = {p}",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: ddl as in the other messages"
+ },
+ "t:One-way analysis of means": {
+  "before": "analyse à un facteur des moyennes",
+  "after": "analyse des moyennes à un facteur",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: French word order"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "analyse à un facteur des moyennes (sans hypothèse de variances égales)",
+  "after": "analyse des moyennes à un facteur (sans hypothèse de variances égales)",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "t:Mood two-sample test of scale": {
+  "before": "test de Mood de dispersion à deux échantillons",
+  "after": "test de Mood à deux échantillons sur le paramètre d'échelle",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: scale as the label échelle"
+ },
+ "m:moreRows": {
+  "before": "… {n} lignes de plus (format(x, { full: true }) les affiche)",
+  "after": "… {n} lignes de plus",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "Non affichés : {names} (format(x, { full: true }) les affiche)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "Degrés de liberté, intervalles de confiance et tests : format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ }
+}

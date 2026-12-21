@@ -1,0 +1,18 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-ssize-wp.R (1.44.0 stage 3): WebPower's wp.rmanova and wp.correlation on their options (briefs/check-1.35.1/factors/tests.json: exactly one of n, f or r, power, and for wp.correlation alpha = NULL, is left out and solved for; the forbidden combinations there). The numeric options are drawn by the experiment from pools of each level (custom): sizes from just above the number of groups (or 3 + p) to 1e7, effects and correlations near 0 and 1 (r and rho0 within 1e-12 of 1 and -1), nscor at its lower bound 1/(nm - 1) and at 1, levels below 1e-8 and near 1.",
+  "seeds": [1441311, 1441312, 1441313],
+  "functions": {
+    "wp.rmanova": {
+      "export": "wpRmanova",
+      "factors": ["n", "ng", "nm", "f", "nscor", "alpha", "power", "type"],
+      "custom": ["n", "ng", "nm", "f", "nscor", "alpha", "power"],
+      "r": {}
+    },
+    "wp.correlation": {
+      "export": "wpCorrelation",
+      "factors": ["n", "r", "power", "p", "rho0", "alpha", "alternative"],
+      "custom": ["n", "r", "power", "rho0", "alpha"],
+      "r": {}
+    }
+  }
+}

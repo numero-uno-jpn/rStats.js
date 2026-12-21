@@ -1,0 +1,1371 @@
+[
+{
+"function": "asDist",
+"file": "functions/multivariate/as-dist.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix is not square (a row length differs from the number of rows)",
+"message": "matrix must be square",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[1]]]}",
+"observedMessage": "matrix must be square",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the matrix is empty",
+"message": "matrix must be square",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "matrix must be square",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "labels is given with a length different from the number of rows",
+"message": "labels must have one entry per row",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[1,0]],{\"labels\":[\"a\"]}]}",
+"observedMessage": "labels must have one entry per row",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for asDist",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[1,0]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for asDist (known: labels, diag, upper)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "caCoord",
+"file": "functions/multivariate/ca-coord.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is not one of the listed coordinate types",
+"message": "invalid coordinate type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ca\",\"args\":[[[10,2,3],[3,8,1],[4,9,6]]]},{\"type\":\"bogus\"}]}",
+"observedMessage": "invalid coordinate type",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a dim entry is outside the range of retained dimensions",
+"message": "subscript out of bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"ca\",\"args\":[[[10,2,3],[3,8,1],[4,9,6]]]},{\"dim\":[99]}]}",
+"observedMessage": "subscript out of bounds",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ca",
+"file": "functions/multivariate/ca.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "An option name is not one of the known ca options",
+"message": "unknown option 'foo' for ca",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for ca (known: nd, suprow, supcol)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cancor",
+"file": "functions/multivariate/cancor.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different numbers of rows",
+"message": "x and y must have the same number of rows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,5],[4,1]],[[1],[2]]]}",
+"observedMessage": "x and y must have the same number of rows",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has fewer than two rows",
+"message": "at least two rows and one column are required",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]],[[1]]]}",
+"observedMessage": "at least two rows and one column are required",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains NaN, NA or infinite values",
+"message": "NA/NaN/Inf in foreign function call (arg 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3],[4,5]],[[1],[2],[3]]]}",
+"observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "tol is negative",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,5],[4,1]],[[1],[2],[4]],{\"tol\":-1}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "every column of x is constant, so x has rank 0",
+"message": "at least one non-constant column is required in each matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1],[1,1],[1,1]],[[1],[2],[4]]]}",
+"observedMessage": "at least one non-constant column is required in each matrix",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ckmeans",
+"file": "functions/multivariate/ckmeans.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is not an array",
+"message": "x must be an array of numbers",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"abc\"]}",
+"observedMessage": "x must be an array of numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x is empty",
+"message": "x must have at least one value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "x must have at least one value",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains a non-finite value",
+"message": "x must have finite values only",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3],2]}",
+"observedMessage": "x must have finite values only",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "method is not one of the allowed names",
+"message": "method must be \"linear\", \"loglinear\" or \"quadratic\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],2,{\"method\":\"cubic\"}]}",
+"observedMessage": "method must be \"linear\", \"loglinear\" or \"quadratic\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "estimateK is not one of the allowed names",
+"message": "estimateK must be \"BIC\" or \"BIC 3.4.12\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2],{\"estimateK\":\"AIC\"}]}",
+"observedMessage": "estimateK must be \"BIC\" or \"BIC 3.4.12\"",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "y has a number of weights different from the number of values and is not a single number",
+"message": "y must have one weight per value of x, or be one number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],2,{\"y\":[1,2]}]}",
+"observedMessage": "y must have one weight per value of x, or be one number",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a weight is negative or not finite",
+"message": "y must be finite and nonnegative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],2,{\"y\":[1,-1,1]}]}",
+"observedMessage": "y must be finite and nonnegative",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "k is not a whole number",
+"message": "k must be whole numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],2.5]}",
+"observedMessage": "k must be whole numbers",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "classIntervals",
+"file": "functions/multivariate/class-intervals.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known classIntervals options",
+"message": "unknown option 'foo' for classIntervals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for classIntervals (known: style, intervalClosure, dataPrecision, fixedBreaks, sdM, thr, iqrMult, type, method, algorithm, iterMax, nstart, rtimes, largeN, sampProp, warnLargeN, w…",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "style is not one of the 14 listed styles",
+"message": "style must be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],2,{\"style\":\"foo\"}]}",
+"observedMessage": "style must be one of \"fixed\", \"sd\", \"equal\", \"pretty\", \"quantile\", \"kmeans\", \"hclust\", \"bclust\", \"fisher\", \"jenks\", \"dpih\", \"headtails\", \"maximum\", \"box\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "intervalClosure is neither \"left\" nor \"right\"",
+"message": "intervalClosure must be \"left\" or \"right\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],2,{\"intervalClosure\":\"both\"}]}",
+"observedMessage": "intervalClosure must be \"left\" or \"right\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x has no finite values",
+"message": "var has no finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[null,null]]}",
+"observedMessage": "var has no finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x has exactly one finite value",
+"message": "single unique value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "single unique value",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "n is not a whole number of at least 1",
+"message": "n must be a whole number of classes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],0]}",
+"observedMessage": "n must be a whole number of classes",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "style is \"fixed\" and fixedBreaks has fewer than two values",
+"message": "style \"fixed\" needs fixedBreaks with at least two values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],2,{\"style\":\"fixed\",\"fixedBreaks\":[1]}]}",
+"observedMessage": "style \"fixed\" needs fixedBreaks with at least two values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cmdscale",
+"file": "functions/multivariate/cmdscale.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)",
+"message": "'k' must be in {1, 2, ..",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":3}]}",
+"observedMessage": "'k' must be in {1, 2, ..  2}",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "k is a non-integer value",
+"message": "'k' must be in {1, 2, ..",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":1.5}]}",
+"observedMessage": "'k' must be in {1, 2, ..  2}",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "k is NaN",
+"message": "'k' must be in {1, 2, ..",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the input has fewer than two objects",
+"message": "'k' must be in {1, 2, .. n - 1}",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0]],{}]}",
+"observedMessage": "'k' must be in {1, 2, ..  n - 1}",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an option name is not known to cmdscale",
+"message": "unknown option 'foo' for cmdscale",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[1,0]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for cmdscale (known: k, add, xRet)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "covWt",
+"file": "functions/multivariate/cov-wt.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a value of x is NaN or infinite",
+"message": "'x' must contain finite values only",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3],[4,3]]]}",
+"observedMessage": "'x' must contain finite values only",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a weight is negative",
+"message": "weights must be non-negative and not all zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[4,3]],{\"wt\":[1,-1,1]}]}",
+"observedMessage": "weights must be non-negative and not all zero",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "all weights are zero so their sum is not positive",
+"message": "weights must be non-negative and not all zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[4,3]],{\"wt\":[0,0,0]}]}",
+"observedMessage": "weights must be non-negative and not all zero",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the number of weights differs from the number of rows of x",
+"message": "length of 'wt' must equal the number of rows in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[4,3]],{\"wt\":[1,2]}]}",
+"observedMessage": "length of 'wt' must equal the number of rows in 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "method is neither \"unbiased\" nor \"ML\"",
+"message": "covWt: 'method' must be \"unbiased\" or \"ML\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[4,3]],{\"method\":\"foo\"}]}",
+"observedMessage": "covWt: 'method' must be \"unbiased\" or \"ML\"",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the centre vector length differs from the number of columns of x",
+"message": "length of 'center' must equal the number of columns in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2,3],[4,3]],{\"center\":[0,0,0]}]}",
+"observedMessage": "length of 'center' must equal the number of columns in 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cov2cor",
+"file": "functions/multivariate/cov2cor.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "V is not square, so some row length differs from the number of rows",
+"message": "'V' is not a square numeric matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[2]]]}",
+"observedMessage": "'V' is not a square numeric matrix",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cutree",
+"file": "functions/multivariate/cutree.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither k nor h is given",
+"message": "either 'k' or 'h' must be specified",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"hclust\",\"args\":[{\"$call\":\"dist\",\"args\":[[[1,2],[2,3],[5,6]]]}]},{}]}",
+"observedMessage": "either 'k' or 'h' must be specified",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "k is NaN",
+"message": "k and h must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"hclust\",\"args\":[{\"$call\":\"dist\",\"args\":[[[1,2],[2,3],[5,6]]]}]},{\"k\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "k is 0, below the minimum of 1",
+"message": "elements of 'k' must be between 1 and",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"hclust\",\"args\":[{\"$call\":\"dist\",\"args\":[[[1,2],[2,3],[5,6]]]}]},{\"k\":0}]}",
+"observedMessage": "elements of 'k' must be between 1 and 3",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "cutting by height on a tree whose height vector is not non-decreasing",
+"message": "the 'height' component of 'tree' is not sorted (increasingly)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"height\":[1,3,2]},{\"h\":2}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "dist",
+"file": "functions/multivariate/dist.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is minkowski and p is not finite or not positive",
+"message": "distance(): invalid p",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"method\":\"minkowski\",\"p\":0}]}",
+"observedMessage": "distance(): invalid p",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "method is minkowski and p is NaN",
+"message": "distance(): invalid p",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"method\":\"minkowski\",\"p\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "labels is given with a length different from the number of rows",
+"message": "labels must have one entry per row",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"labels\":[\"a\"]}]}",
+"observedMessage": "labels must have one entry per row",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "hclust",
+"file": "functions/multivariate/hclust.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "d is not a dist object (for example a plain square matrix)",
+"message": "d must be a dist object; use asDist() for a square matrix",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[0,1],[1,0]]]}",
+"observedMessage": "d must be a dist object; use asDist() for a square matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the dist object has fewer than 2 objects",
+"message": "must have n >= 2 objects to cluster",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"asDist\",\"args\":[[[0]]]}]}",
+"observedMessage": "must have n >= 2 objects to cluster",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the length of d.values does not equal n(n-1)/2",
+"message": "invalid dissimilarity object",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"values\":[1,2],\"size\":4}]}",
+"observedMessage": "invalid dissimilarity object",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a dissimilarity value is NaN or infinite",
+"message": "dissimilarities must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"values\":[1,{\"$num\":\"NaN\"},3],\"size\":3}]}",
+"observedMessage": "dissimilarities must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options.members has a length different from n",
+"message": "invalid length or values of members",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"asDist\",\"args\":[[[0,1],[1,0]]]},{\"members\":[1]}]}",
+"observedMessage": "invalid length or values of members",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "an entry of options.members is zero or negative",
+"message": "invalid length or values of members",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"asDist\",\"args\":[[[0,1],[1,0]]]},{\"members\":[1,0]}]}",
+"observedMessage": "invalid length or values of members",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "isoMDS",
+"file": "functions/multivariate/iso-mds.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not an integer, is below 1, or is not less than the number of objects n",
+"message": "'k' must be in {1, 2, ..",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":3}]}",
+"observedMessage": "'k' must be in {1, 2, ..  2}",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "p is not finite or is not positive",
+"message": "'p' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"p\":0}]}",
+"observedMessage": "'p' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "maxit is not an integer or is negative",
+"message": "'maxit' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"maxit\":-1}]}",
+"observedMessage": "'maxit' must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "tol is not finite or is not positive",
+"message": "'tol' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"tol\":0}]}",
+"observedMessage": "'tol' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the dissimilarities contain NA or infinite values and no initial configuration options.y is given",
+"message": "an initial configuration must be supplied with NA/Infs in 'd'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[0,{\"$num\":\"NaN\"},1],[{\"$num\":\"NaN\"},0,1],[1,1,0]]]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "options.y does not have n rows each with k columns",
+"message": "invalid initial configuration",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"y\":[[0,0]]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "options.y contains a non-finite value",
+"message": "initial configuration must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"y\":[[0,{\"$num\":\"NaN\"}],[1,0],[0,1]]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "kmeans",
+"file": "functions/multivariate/kmeans.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x contains a NaN or infinite value",
+"message": "NA/NaN/Inf in foreign function call (arg 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[{\"$num\":\"NaN\"},3],[5,6]],2]}",
+"observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "centersInput is a count below 1 or above the number of rows of x",
+"message": "centers must be between 1 and nrow(x)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],0]}",
+"observedMessage": "centers must be between 1 and nrow(x)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "centersInput is NaN",
+"message": "argument 'centers' is NaN (R's NA)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],{\"$num\":\"NaN\"}]}",
+"observedMessage": "argument 'centers' is NaN (R's NA)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "algorithm does not match exactly one known algorithm name",
+"message": "invalid algorithm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],2,{\"algorithm\":\"Foo\"}]}",
+"observedMessage": "invalid algorithm",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "iterMax is below 1",
+"message": "'iter.max' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],2,{\"iterMax\":0}]}",
+"observedMessage": "'iter.max' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "Hartigan-Wong is used with as many clusters as observations",
+"message": "number of cluster centres must lie between 1 and nrow(x)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],2]}",
+"observedMessage": "number of cluster centres must lie between 1 and nrow(x)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "two rows of the initial centers are identical",
+"message": "initial centers are not distinct",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],[[1,2],[1,2]]]}",
+"observedMessage": "initial centers are not distinct",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "initial centers have a different number of columns than x",
+"message": "must have same number of columns in 'x' and 'centers'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,6]],[[1,2,3]]]}",
+"observedMessage": "must have same number of columns in 'x' and 'centers'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ldaPredict",
+"file": "functions/multivariate/lda-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is given as a value other than \"plug-in\"",
+"message": "only method = 'plug-in' is supported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lda\",\"args\":[[[1,2],[2,3],[3,1],[4,5]],[\"a\",\"a\",\"b\",\"b\"]]},{\"method\":\"moment\"}]}",
+"observedMessage": "only method = 'plug-in' is supported",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a newdata row has a different number of columns from the fitted model",
+"message": "newdata must be a finite matrix with the fitted number of columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lda\",\"args\":[[[1,2],[2,3],[3,1],[4,5]],[\"a\",\"a\",\"b\",\"b\"]]},{\"newdata\":[[1,2,3]]}]}",
+"observedMessage": "newdata must be a finite matrix with the fitted number of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a newdata element is infinite",
+"message": "newdata must be a finite matrix with the fitted number of columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lda\",\"args\":[[[1,2],[2,3],[3,1],[4,5]],[\"a\",\"a\",\"b\",\"b\"]]},{\"newdata\":[[{\"$num\":\"Infinity\"},1]]}]}",
+"observedMessage": "newdata must be a finite matrix with the fitted number of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "dimen is 0",
+"message": "dimen must be between 1 and the number of discriminant dimensions",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lda\",\"args\":[[[1,2],[2,3],[3,1],[4,5]],[\"a\",\"a\",\"b\",\"b\"]]},{\"dimen\":0}]}",
+"observedMessage": "dimen must be between 1 and the number of discriminant dimensions",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lda",
+"file": "functions/multivariate/lda.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03",
+"sig-04"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is given a value other than \"moment\"",
+"message": "only method = 'moment' is supported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4]],[\"a\",\"b\",\"a\",\"b\"],{\"method\":\"plug-in\"}]}",
+"observedMessage": "only method = 'moment' is supported",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for lda",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4]],[\"a\",\"b\",\"a\",\"b\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for lda (known: naAction, method, prior, tol, CV, xNames, groupLevels, levels)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the predictor matrix contains an infinite value",
+"message": "infinite, NA or NaN values in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[{\"$num\":\"Infinity\"}],[3],[4]],[\"a\",\"b\",\"a\",\"b\"]]}",
+"observedMessage": "infinite, NA or NaN values in 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the formula response does not name a column of data",
+"message": "formula response must name a grouping column in data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"z ~ x\",{\"x\":[1,2,3,4],\"g\":[\"a\",\"b\",\"a\",\"b\"]}]}",
+"observedMessage": "formula response must name a grouping column in data",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a grouping label is NaN",
+"message": "missing value where TRUE/FALSE needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4]],[\"a\",{\"$num\":\"NaN\"},\"a\",\"b\"]]}",
+"observedMessage": "missing value where TRUE/FALSE needed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mahalanobis",
+"file": "functions/multivariate/mahalanobis.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the number of columns of x, the length of center, or the dimensions of cov do not agree",
+"message": "must have the same number of columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,1]],[2,1.5,1],[[1,0.2],[0.2,0.5]]]}",
+"observedMessage": "mahalanobis: 'x', 'center' and 'cov' must have the same number of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for mahalanobis",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]],[0,0],[[1,0],[0,1]],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for mahalanobis (known: inverted)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "manovaSummary",
+"file": "functions/multivariate/manova-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.tol is negative",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"manova\",\"args\":[\"cbind(y1, y2) ~ x\",{\"y1\":[1,2,3,4],\"y2\":[2,1,4,3],\"x\":[1,3,2,5]}]},{\"tol\":-1}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.tol is NaN",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"manova\",\"args\":[\"cbind(y1, y2) ~ x\",{\"y1\":[1,2,3,4],\"y2\":[2,1,4,3],\"x\":[1,3,2,5]}]},{\"tol\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options.tol is infinite",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"manova\",\"args\":[\"cbind(y1, y2) ~ x\",{\"y1\":[1,2,3,4],\"y2\":[2,1,4,3],\"x\":[1,3,2,5]}]},{\"tol\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options contains a key that is not a known option of manovaSummary",
+"message": "unknown option 'foo' for manovaSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"manova\",\"args\":[\"cbind(y1, y2) ~ x\",{\"y1\":[1,2,3,4],\"y2\":[2,1,4,3],\"x\":[1,3,2,5]}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for manovaSummary (known: tol, intercept)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "manova",
+"file": "functions/multivariate/manova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tol is negative or not finite",
+"message": "'tol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g\",{\"y1\":[1,2,3,4,5,6],\"y2\":[2,1,4,3,6,5],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"tol\":-1}]}",
+"observedMessage": "'tol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the formula contains an offset() term",
+"message": "offset() terms are not supported by manova",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g + offset(z)\",{\"y1\":[1,2,3,4,5,6],\"y2\":[2,1,4,3,6,5],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],\"z\":[0,0,0,0,0,0]}]}",
+"observedMessage": "offset() terms are not supported by manova",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a response value is infinite (after missing-value handling)",
+"message": "NA/NaN/Inf in foreign function call (arg 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g\",{\"y1\":[1,{\"$num\":\"Infinity\"},3,4,5,6],\"y2\":[2,1,4,3,6,5],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}",
+"observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "no complete cases remain after removing missing values",
+"message": "0 (non-NA) cases",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g\",{\"y1\":[null,null],\"y2\":[null,null],\"g\":[\"a\",\"a\"]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "the response has only one column",
+"message": "need multiple responses",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y1 ~ g\",{\"y1\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "the residual matrix has rank lower than the number of responses (for example, collinear responses)",
+"message": "residuals have rank",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g\",{\"y1\":[1,2,3,4,5,6],\"y2\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}",
+"observedMessage": "residuals have rank 1 < 2",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"cbind(y1, y2) ~ g\",{\"y1\":[1,2,null,4,5,6],\"y2\":[2,1,4,3,6,5],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"naAction\":\"fail\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "mjca",
+"file": "functions/multivariate/mjca.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lambda is JCA",
+"message": "lambda 'JCA' is not supported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"a\":[\"x\",\"y\",\"x\"],\"b\":[\"p\",\"q\",\"p\"]},{\"lambda\":\"JCA\"}]}",
+"observedMessage": "lambda 'JCA' is not supported",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lambda is neither adjusted, indicator nor Burt",
+"message": "invalid lambda",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"a\":[\"x\",\"y\",\"x\"],\"b\":[\"p\",\"q\",\"p\"]},{\"lambda\":\"foo\"}]}",
+"observedMessage": "invalid lambda",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "nd is not a positive integer",
+"message": "'nd' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"a\":[\"x\",\"y\",\"x\"],\"b\":[\"p\",\"q\",\"p\"]},{\"nd\":0}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the table has fewer than two categorical variables",
+"message": "at least two active categorical variables are required",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"a\":[\"x\",\"y\"]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "naiveBayesPredict",
+"file": "functions/multivariate/naive-bayes-predict.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is neither \"class\" nor \"raw\"",
+"message": "type must be \"class\" or \"raw\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"naiveBayes\",\"args\":[\"y ~ .\",{\"y\":[\"a\",\"a\",\"b\",\"b\",\"b\",\"a\"],\"x1\":[1,2,3,4,5.5,1.5],\"x2\":[\"u\",\"v\",\"u\",\"u\",\"v\",\"v\"]}]},{\"x1\":[1.2,4.8],\"x2\":[\"u\",\"v\"]},{\"type\":\"prob\"}]}",
+"observedMessage": "type must be \"class\" or \"raw\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known option of naiveBayesPredict",
+"message": "unknown option 'foo' for naiveBayesPredict",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"naiveBayes\",\"args\":[\"y ~ .\",{\"y\":[\"a\",\"a\",\"b\",\"b\",\"b\",\"a\"],\"x1\":[1,2,3,4,5.5,1.5],\"x2\":[\"u\",\"v\",\"u\",\"u\",\"v\",\"v\"]}]},{\"x1\":[1.2,4.8],\"x2\":[\"u\",\"v\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for naiveBayesPredict (known: type, threshold, eps)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "naiveBayes",
+"file": "functions/multivariate/naive-bayes.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contain a key that is not known to naiveBayes",
+"message": "unknown option 'lapace' for naiveBayes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ .\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]},{\"lapace\":1}]}",
+"observedMessage": "unknown option 'lapace' for naiveBayes (known: laplace, levels, naAction, names)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the formula string does not match the supported form",
+"message": "naiveBayes: not a formula:",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"not a formula\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]}]}",
+"observedMessage": "naiveBayes: not a formula: \"not a formula\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the response named in the formula is not a column of data",
+"message": "naiveBayes: no column named \"z\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"z ~ .\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]}]}",
+"observedMessage": "naiveBayes: no column named \"z\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a predictor named in the formula is not a column of data",
+"message": "naiveBayes: no column named \"z\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ z\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]}]}",
+"observedMessage": "naiveBayes: no column named \"z\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a column has a different number of values from the class column",
+"message": "values, the class",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x1\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2,3]}]}",
+"observedMessage": "naiveBayes: column \"x1\" has 3 values, the class 2",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "laplace is negative",
+"message": "laplace must be a nonnegative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ .\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]},{\"laplace\":-1}]}",
+"observedMessage": "laplace must be a nonnegative number",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "laplace is not a finite number",
+"message": "laplace must be a nonnegative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ .\",{\"y\":[\"a\",\"b\"],\"x1\":[1,2]},{\"laplace\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "laplace must be a nonnegative number",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "names does not give one name per predictor column of the matrix x",
+"message": "naiveBayes: names must have one name per column",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],[\"a\",\"b\"],{\"names\":[\"x1\"]}]}",
+"observedMessage": "naiveBayes: names must have one name per column",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "princompPredict",
+"file": "functions/multivariate/princomp-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the fit was made from a covariance matrix and has no centre",
+"message": "princompPredict: the fit has no centre",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"princomp\",\"args\":[null,{\"covmat\":[[1,0],[0,1]]}]},[[3,1]]]}",
+"observedMessage": "princompPredict: the fit has no centre (it was made from 'covmat')",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "princomp",
+"file": "functions/multivariate/princomp.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has fewer rows than columns",
+"message": "can only be used with more units than variables",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]]]}",
+"observedMessage": "'princomp' can only be used with more units than variables",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "covmat has a row whose length differs from the number of rows",
+"message": "'covmat' is not a valid covariance matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,{\"covmat\":[[1,0],[0]]}]}",
+"observedMessage": "'covmat' is not a valid covariance matrix",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "neither x nor covmat is supplied",
+"message": "give 'x' or 'covmat'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null]}",
+"observedMessage": "princomp: give 'x' or 'covmat'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "cor is true and a variable is constant",
+"message": "cannot use 'cor = TRUE' with a constant variable",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,1],[2,1],[3,1]],{\"cor\":true}]}",
+"observedMessage": "cannot use 'cor = TRUE' with a constant variable",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the covariance matrix has a negative eigenvalue",
+"message": "covariance matrix is not non-negative definite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,{\"covmat\":[[1,2],[2,1]]}]}",
+"observedMessage": "covariance matrix is not non-negative definite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "promax",
+"file": "functions/multivariate/promax.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the loadings matrix contains NaN or an infinite value",
+"message": "infinite or missing values in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},0],[0,1]]]}",
+"observedMessage": "infinite or missing values in 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.m is not greater than 1",
+"message": "'m' must be greater than 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,0],[0,1]],{\"m\":1}]}",
+"observedMessage": "promax: 'm' must be greater than 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sammon",
+"file": "functions/multivariate/sammon.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not an integer, is less than 1, or is not less than the number of objects n",
+"message": "'k' must be in 1..n-1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":3}]}",
+"observedMessage": "'k' must be in 1..n-1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "niter is not an integer or is negative",
+"message": "'niter' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"niter\":-1}]}",
+"observedMessage": "'niter' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "magic is not finite or lies outside (0, 0.5]",
+"message": "'magic' must be in (0, 0.5]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"magic\":0}]}",
+"observedMessage": "'magic' must be in (0, 0.5]",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "tol is not finite or is not positive",
+"message": "'tol' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"tol\":0}]}",
+"observedMessage": "'tol' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the initial configuration does not have n rows of k columns",
+"message": "invalid initial configuration",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":2,\"y\":[[0,0],[1,0]]}]}",
+"observedMessage": "invalid initial configuration",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the initial configuration contains a non-finite value",
+"message": "initial configuration must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":2,\"y\":[[0,0],[{\"$num\":\"NaN\"},0],[0,1]]}]}",
+"observedMessage": "initial configuration must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "two rows of the initial configuration are identical",
+"message": "duplicate points in initial configuration",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1,2],[1,0,1],[2,1,0]],{\"k\":2,\"y\":[[0,0],[0,0],[1,1]]}]}",
+"observedMessage": "duplicate points in initial configuration",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "silhouette",
+"file": "functions/multivariate/silhouette.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "clusters is neither an array nor a typed array",
+"message": "clusters must be an array of integer codes",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,{\"$call\":\"dist\",\"args\":[[[1],[2],[3]]]}]}",
+"observedMessage": "clusters must be an array of integer codes",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "d is not the result of dist() (not an object with a values array and a numeric size)",
+"message": "d must be the result of dist()",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,1,2,2],5]}",
+"observedMessage": "d must be the result of dist()",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the number of clusters entries differs from the number of observations in d",
+"message": "clusters and d are incompatible: the clustering has a different number of observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,2],{\"$call\":\"dist\",\"args\":[[[1],[2],[3],[4]]]}]}",
+"observedMessage": "clusters and d are incompatible: the clustering has a different number of observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a cluster code is missing (NaN)",
+"message": "clusters must not have missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},2],{\"$call\":\"dist\",\"args\":[[[1],[2],[3]]]}]}",
+"observedMessage": "clusters must not have missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a cluster code is not an integer",
+"message": "clusters must be integer codes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,2.5],{\"$call\":\"dist\",\"args\":[[[1],[2],[3]]]}]}",
+"observedMessage": "clusters must be integer codes",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "varimax",
+"file": "functions/multivariate/varimax.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a loading is NaN or infinite",
+"message": "infinite or missing values in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[{\"$num\":\"NaN\"},0.2],[0.7,0.3]]]}",
+"observedMessage": "infinite or missing values in 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "eps is zero, negative or NaN",
+"message": "varimax: 'eps' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.8,0.2],[0.7,0.3],[0.2,0.7]],{\"eps\":0}]}",
+"observedMessage": "varimax: 'eps' must be positive",
+"triggerStatus": "verified"
+}
+]
+}
+]

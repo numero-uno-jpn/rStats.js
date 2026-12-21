@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-tests-Bsvy","fn":"svyglm","index":334,"property":"null-vs-nan","opts":{"maxit":0.5},"detail":{"nan":"value","null":{"name":"RangeError","message":"NA/NaN/Inf in 'x'","at":"src/models/glm.ts:399"}}}
+{"experiment":"fuzz1351-tests-Bsvy","fn":"svyglm","index":334,"property":"length-mismatch-silent","opts":{"maxit":0.5},"detail":{"short":"data.y"}}

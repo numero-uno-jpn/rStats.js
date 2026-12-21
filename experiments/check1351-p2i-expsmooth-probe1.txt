@@ -1,0 +1,48 @@
+const 20 n20 default : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+const 20 n20 model ZZZ : ETS(A,N,N) alpha      l          0.20006    20         Inf         
+const 20 n20 model ANN : ETS(A,N,N) alpha      l          0.20006    20         Inf         
+const 20 n20 nmse -1 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+const 20 n20 alpha -1 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+const 20 n20 lambda 0.5 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+const 20 n20 damped TRUE : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+const 20 with NA : ETS(A,Ad,N) alpha       beta        phi         l           b           0.20006     0.020096    0.9782      20          0           Inf         [warnings: 1 missing value deleted ] 
+const 20 with NA inside : ETS(A,Ad,N) alpha       beta        phi         l           b           0.20006     0.020096    0.9782      20          0           Inf         [warnings: 1 missing value deleted ] 
+const 1e8 n20 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+const 1e8 n20 alpha -1 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+const 1e8 n20 nmse -1 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+20 * (1 + d), d = 1e-14 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+20 * (1 + d), d = 1e-12 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+20 * (1 + d), d = 1e-10 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+20 * (1 + d), d = 1e-09 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+20 * (1 + d), d = 1e-08 : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+20 * (1 + d), d = 1e-07 : ETS(M,N,N) alpha      l          1e-04      20.000001  246.3519    
+1e8 * (1 + d), d = 1e-14 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+1e8 * (1 + d), d = 1e-12 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+1e8 * (1 + d), d = 1e-10 : Simple exponential smoothing alpha                        l                            0.99999                      1e+08                        loglik NULL                   
+1e-305 const : Simple exponential smoothing alpha                        l                            0.99999                      0                            loglik NULL                   
+1e-305 varied : Simple exponential smoothing alpha                        l                            0.99999                      0                            loglik NULL                   
+1e-10 varied : Simple exponential smoothing alpha                        l                            0.99999                      0                            loglik NULL                   
+n1 : Simple exponential smoothing alpha                        l                            0.99999                      21                           loglik NULL                   
+n2 const : Simple exponential smoothing alpha                        l                            0.99999                      21                           loglik NULL                   
+const freq 4 ts : Simple exponential smoothing alpha                        l                            0.99999                      20                           loglik NULL                   
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ beta -1 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ beta 0 : error: No model able to be fitted  
+ZZZ beta 2 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ gamma -1 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ gamma 0 : error: No model able to be fitted  
+ZZZ gamma 2 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ phi -1 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ phi 0 : error: No model able to be fitted  
+Model: ETS(A,N,N)Model: ETS(A,Ad,N)Model: ETS(A,A,N)Model: ETS(M,N,N)Model: ETS(M,Ad,N)Model: ETS(M,A,N)ZZZ phi 2 : error: No model able to be fitted  
+ANN beta 0.1 gamma 0.1 phi 0.9 : ETS(A,N,N) alpha      l          beta       gamma      phi        0.1        20.580076  0.1        0.1        0.9        -46.3764    
+Model: ETS(A,N,N)ANN beta 0.5 alpha 0.2 : error: No model able to be fitted  
+Model: ETS(A,N,N)ANN gamma 0.9 alpha 0.5 : error: No model able to be fitted  
+Model: ETS(A,N,N)ANN phi 0.5 : error: No model able to be fitted  
+ANN damped TRUE : error: Forbidden model combination  
+ZZN damped TRUE : ETS(M,Ad,N) alpha       beta        phi         l           b           1e-04       1e-04       0.937082    21.153646   -0.089996   -44.3403     
+ANA freq 1 : error: Nonseasonal data  
+ANZ freq 1 : ETS(A,N,N) alpha      l          1e-04      20.379262  -45.6783    
+ANA freq 4 : ETS(A,N,A) alpha      gamma      l          s0         s1         s2         0.145367   1e-04      20.832044  0.508473   0.066588   -0.16146   -44.3539    
+AMN restrict : error: Forbidden model combination  
+AMN unrestricted : ETS(A,M,N) alpha      beta       l          b          0.0076     0.0076     20.746408  0.998238   -45.3938    
+MNM additive.only freq 4 : error: Forbidden model combination  

@@ -1,0 +1,63 @@
+t1 tTest x1 : 5.259616000 6.000000000 0.001902108 
+t2 tTest paired x,y1 : -4.032572  6.000000 
+t3 tTest welch x2,y1 : -1.962559  9.041741 
+t4 tTest xall : ERROR: not enough 'x' observations 
+t5 tTest xone : ERROR: not enough 'x' observations 
+t6 wilcox x1,y : 14.5000000  0.1277389 
+t7 corTest x1,y : 0.9909086 5.0000000 
+t8 shapiro x1 : 0.9434915 
+t9 kruskal g NA : 0.2142857 2.0000000 
+t10 kruskal x1 : 1.178571 2.000000 
+s1 mean x1 : NA 
+s2 mean x1 na.rm : 5.085714 
+s3 mean xall na.rm : NaN 
+s4 quantile x1 : ERROR: missing values and NaN's not allowed if 'na.rm' is FALSE 
+s5 quantile x1 na.rm : 1.20 3.65 5.00 7.00 8.10 
+s6 median x1 : NA 
+s7 sd xone na.rm : NA 
+s8 weighted.mean w NA : NA 
+p1 cumsum x1 : 1.2 3.7  NA  NA  NA  NA  NA  NA 
+p2 cor x1,y : NA 
+p3 cor x1,y complete : 0.9909086 
+p4 table x1 counts : 1 1 1 1 1 1 1 
+p5 rank x1 : 1 2 8 3 4 5 6 7 
+p6 fivenum x1 : 1.20 3.65 5.00 7.00 8.10 
+p7 sort x1 length : 7 
+p8 scale col NA : -1.51888200 -1.01072600          NA -0.11168250 -0.03350474  0.47465050  1.02189500  1.17825000 
+e1 smooth.spline y1 : ERROR: missing or infinite values in inputs are not allowed 
+e2 approx x1 : 3.207692 5.726087 
+e3 prcomp NA : ERROR: infinite or missing values in 'x' 
+e4 acf x1 : ERROR: missing values in object 
+e5 acf x1 pass : 1.0000000 0.6245756 0.1137284 
+e6 kmeans NA : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+m1 lm y NA : -0.5952747  1.9960510 
+m2 lm weight NA : -0.2677738  1.9578570 
+m3 lm factor NA : 8.900000 1.333333 2.250000 
+m4 lm all y NA : ERROR: 0 (non-NA) cases 
+m5 lm one row :  2 NA 
+m6 lm two rows : -1.0  0.8  0.0 
+m7 predict newdata NA : 3.444225       NA 7.439485 
+m8 lm resid length : 7 
+m9 glm offset NA : 0.8431128 0.2467901  [warn: non-integer x = 2.100000 | non-integer x = 3.900000 | non-integer x = 8.100000 | non-integer x = 9.800000 | non-integer x = 12.500000 | non-integer x = 13.900000 | non-integer x = 16.400000 | non-integer x = 2.100000 | non-integer x = 3.900000 | non-integer x = 8.100000 | non-integer x = 9.800000 | non-integer x = 12.500000 | non-integer x = 13.900000 | non-integer x = 16.400000] 
+m10 glm x NA : 0.8465541 0.2445600 
+m11 aov g NA : 0.09132952 
+boundary (singular) fit: see help('isSingular')
+m12 lmer group NA : -0.4739993  1.9868130 
+boundary (singular) fit: see help('isSingular')
+m13 lmer y NA nobs : 22 
+n1 mean NaN : NaN 
+n2 mean NA, NaN order : NA NA 
+n3 sum NaN : NaN 
+n4 unique NA NaN : 3 
+n5 table useNA : 1 2 1 
+n6 match NaN in NA : NA 
+n7 is.na NaN : TRUE FALSE 
+n8 tTest NaN : 5.259616 
+n9 lm NaN y : -0.5952747  1.9960510 
+n10 quantile NaN : ERROR: missing values and NaN's not allowed if 'na.rm' is FALSE 
+n11 cumsum NaN then NA :   1 NaN  NA 
+n12 cumsum NA then NaN :  1 NA NA 
+n13 rank NaN NA keep :  2 NA  1 NA 
+n14 cor NaN : NA 
+n15 factor levels NaN : 1 NaN 
+n16 is.na of mean NaN : TRUE 

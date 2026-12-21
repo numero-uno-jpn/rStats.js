@@ -1,0 +1,155 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-roc.R (1.35.1 P1, second part): pROC's smooth, multiclass.roc, ci.coords and roc.test (every method, Venkatraman's of 1.35.0 among them) and epiR's epi.tests (diagnosticTests). Extra factors: multiclass.roc form (default one predictor, scores a matrix of class scores); roc.test design (default paired: one response and two predictors, unpaired: two curves of their own samples); epi.tests cells (default positive counts, zero a cell 0, frac non-integer counts). The bootstraps and permutations run with set.seed right before the call, the next uniform recorded (rStats.js draws R's stream). ci.coords is left out for now (pROC killed at 1.2 GB on some rows).",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "smooth": {
+      "export": "smoothRoc",
+      "factors": [
+        "method",
+        "n",
+        "bw",
+        "adjust",
+        "kernel",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "multiclass.roc": {
+      "export": "multiclassRoc",
+      "factors": [
+        "levels",
+        "direction",
+        "form",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "levels"
+      ],
+      "extra": {
+        "form": [
+          "default",
+          "scores"
+        ]
+      }
+    },
+    "roc.test": {
+      "export": "rocTest",
+      "factors": [
+        "method",
+        "specificity",
+        "sensitivity",
+        "partialAuc",
+        "focus",
+        "correct",
+        "alternative",
+        "paired",
+        "confLevel",
+        "bootN",
+        "bootStratified",
+        "levels",
+        "direction",
+        "design",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "partialAuc",
+        "levels"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct",
+        "confLevel": "conf.level",
+        "bootN": "boot.n",
+        "bootStratified": "boot.stratified"
+      },
+      "extra": {
+        "design": [
+          "default",
+          "unpaired"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "levels": "given",
+            "design": "unpaired"
+          },
+          "reason": "the unpaired curves are made from controls and cases (no response, no levels)"
+        },
+        {
+          "levels": {
+            "direction": "<",
+            "design": "unpaired"
+          },
+          "reason": "the direction is given to the curves of the paired design only"
+        },
+        {
+          "levels": {
+            "direction": ">",
+            "design": "unpaired"
+          },
+          "reason": "the direction is given to the curves of the paired design only"
+        },
+        {
+          "levels": {
+            "direction": "auto",
+            "design": "unpaired"
+          },
+          "reason": "the direction is given to the curves of the paired design only"
+        },
+        {
+          "levels": {
+            "paired": "true",
+            "design": "unpaired"
+          },
+          "reason": "pROC and rStats.js refuse a paired test of unpaired curves: rows of it were errors only"
+        }
+      ]
+    },
+    "epi.tests": {
+      "export": "diagnosticTests",
+      "factors": [
+        "method",
+        "confLevel",
+        "cells"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      },
+      "extra": {
+        "cells": [
+          "default",
+          "zero",
+          "frac"
+        ]
+      }
+    }
+  }
+}

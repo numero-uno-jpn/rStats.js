@@ -1,0 +1,1796 @@
+[
+ {
+  "name": "balTab",
+  "class": "fit",
+  "file": "src/causal/balance.ts",
+  "returns": "BalTabResult"
+ },
+ {
+  "name": "match",
+  "class": "fit",
+  "file": "src/causal/match.ts",
+  "returns": "MatchResult"
+ },
+ {
+  "name": "mediate",
+  "class": "derived",
+  "file": "src/causal/mediate.ts",
+  "returns": "MediateResult"
+ },
+ {
+  "name": "mediationMonteCarlo",
+  "class": "derived",
+  "file": "src/causal/mediationProcedures.ts",
+  "returns": "MediationMonteCarloResult"
+ },
+ {
+  "name": "moderatedMediation",
+  "class": "derived",
+  "file": "src/causal/mediationProcedures.ts",
+  "returns": "ModeratedMediationResult"
+ },
+ {
+  "name": "sobelTest",
+  "class": "derived",
+  "file": "src/causal/mediationProcedures.ts",
+  "returns": "SobelTestResult"
+ },
+ {
+  "name": "johnsonNeyman",
+  "class": "derived",
+  "file": "src/causal/moderation.ts",
+  "returns": "JohnsonNeymanResult"
+ },
+ {
+  "name": "simSlopes",
+  "class": "derived",
+  "file": "src/causal/moderation.ts",
+  "returns": "SimSlopesResult"
+ },
+ {
+  "name": "trimWeights",
+  "class": "derived",
+  "file": "src/causal/weightit.ts",
+  "returns": "number[]"
+ },
+ {
+  "name": "weightit",
+  "class": "fit",
+  "file": "src/causal/weightit.ts",
+  "returns": "WeightitResult"
+ },
+ {
+  "name": "weightSummary",
+  "class": "derived",
+  "file": "src/causal/weightit.ts",
+  "returns": "WeightSummaryResult"
+ },
+ {
+  "name": "qccOverdispersionTest",
+  "class": "test",
+  "file": "src/descriptive/qccTools.ts",
+  "returns": "QccOverdispersionTestResult"
+ },
+ {
+  "name": "cronbachAlpha",
+  "class": "test",
+  "file": "src/htest/agreement.ts",
+  "returns": "CronbachAlphaResult"
+ },
+ {
+  "name": "icc",
+  "class": "test",
+  "file": "src/htest/agreement.ts",
+  "returns": "IccResult"
+ },
+ {
+  "name": "kappa2",
+  "class": "test",
+  "file": "src/htest/agreement.ts",
+  "returns": "Required<KappaResult>"
+ },
+ {
+  "name": "kappamFleiss",
+  "class": "test",
+  "file": "src/htest/agreement.ts",
+  "returns": "KappaResult"
+ },
+ {
+  "name": "ansariTest",
+  "class": "test",
+  "file": "src/htest/ansariTest.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "aov",
+  "class": "fit",
+  "file": "src/htest/aov.ts",
+  "returns": "LmFormulaResult | AovStrataFit"
+ },
+ {
+  "name": "TukeyHSD",
+  "class": "test",
+  "file": "src/htest/aov.ts",
+  "returns": "TukeyHSDResult"
+ },
+ {
+  "name": "zTest",
+  "class": "test",
+  "file": "src/htest/aov.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "binomCI",
+  "class": "test",
+  "file": "src/htest/binomCI.ts",
+  "returns": "BinomCIResult"
+ },
+ {
+  "name": "binomTest",
+  "class": "test",
+  "file": "src/htest/binomTest.ts",
+  "returns": "BinomTestResult"
+ },
+ {
+  "name": "blandAltman",
+  "class": "test",
+  "file": "src/htest/blandAltman.ts",
+  "returns": "BlandAltmanResult"
+ },
+ {
+  "name": "blandAltmanRegression",
+  "class": "test",
+  "file": "src/htest/blandAltmanMore.ts",
+  "returns": "BlandAltmanRegressionResult"
+ },
+ {
+  "name": "blandAltmanRepeated",
+  "class": "test",
+  "file": "src/htest/blandAltmanMore.ts",
+  "returns": "BlandAltmanRepeatedResult"
+ },
+ {
+  "name": "boschlooTest",
+  "class": "test",
+  "file": "src/htest/boschlooTest.ts",
+  "returns": "BoschlooTestResult"
+ },
+ {
+  "name": "brunnerMunzelTest",
+  "class": "test",
+  "file": "src/htest/brunnerMunzelTest.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "chisqTest",
+  "class": "test",
+  "file": "src/htest/chisqTest.ts",
+  "returns": "ChisqTestFactorsResult"
+ },
+ {
+  "name": "ciCoords",
+  "class": "derived",
+  "file": "src/htest/ciCoords.ts",
+  "returns": "CiCoordsResult"
+ },
+ {
+  "name": "frdAllPairsConoverTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "frdAllPairsNemenyiTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "frdManyOneNemenyiTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "kwAllPairsConoverTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "kwAllPairsNemenyiTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "kwManyOneConoverTest",
+  "class": "test",
+  "file": "src/htest/conoverNemenyi.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "corTest",
+  "class": "test",
+  "file": "src/htest/cor.ts",
+  "returns": "CorTestResult"
+ },
+ {
+  "name": "diagnosticTests",
+  "class": "test",
+  "file": "src/htest/diagnosticTests.ts",
+  "returns": "DiagnosticTestsResult"
+ },
+ {
+  "name": "cohensD",
+  "class": "test",
+  "file": "src/htest/effectSize.ts",
+  "returns": "CohensDResult"
+ },
+ {
+  "name": "epsilonSquared",
+  "class": "derived",
+  "file": "src/htest/effectSize.ts",
+  "returns": "AnovaEffectSizeTable"
+ },
+ {
+  "name": "etaSquared",
+  "class": "derived",
+  "file": "src/htest/effectSize.ts",
+  "returns": "AnovaEffectSizeTable"
+ },
+ {
+  "name": "hedgesG",
+  "class": "test",
+  "file": "src/htest/effectSize.ts",
+  "returns": "CohensDResult"
+ },
+ {
+  "name": "omegaSquared",
+  "class": "derived",
+  "file": "src/htest/effectSize.ts",
+  "returns": "AnovaEffectSizeTable"
+ },
+ {
+  "name": "binomDiffEquivalenceTest",
+  "class": "test",
+  "file": "src/htest/equivalence.ts",
+  "returns": "BinomDiffEquivalenceTestResult"
+ },
+ {
+  "name": "tost",
+  "class": "test",
+  "file": "src/htest/equivalence.ts",
+  "returns": "TostResult"
+ },
+ {
+  "name": "fisherTest",
+  "class": "test",
+  "file": "src/htest/fisherTest.ts",
+  "returns": "FisherTestResult"
+ },
+ {
+  "name": "free1way",
+  "class": "test",
+  "file": "src/htest/free1way.ts",
+  "returns": "Free1wayResult"
+ },
+ {
+  "name": "free1waySummary",
+  "class": "derived",
+  "file": "src/htest/free1way.ts",
+  "returns": "Free1waySummary"
+ },
+ {
+  "name": "grubbsTest",
+  "class": "test",
+  "file": "src/htest/grubbs.ts",
+  "returns": "GrubbsTestResult"
+ },
+ {
+  "name": "ICC",
+  "class": "test",
+  "file": "src/htest/iccPsych.ts",
+  "returns": "ICCResult"
+ },
+ {
+  "name": "ksTest",
+  "class": "test",
+  "file": "src/htest/ksTest.ts",
+  "returns": "KsTestResult"
+ },
+ {
+  "name": "leveneTest",
+  "class": "test",
+  "file": "src/htest/leveneTest.ts",
+  "returns": "LeveneTestResult"
+ },
+ {
+  "name": "mantelhaenTest",
+  "class": "test",
+  "file": "src/htest/mantelhaenTest.ts",
+  "returns": "MantelhaenTestResult"
+ },
+ {
+  "name": "mcnemarTest",
+  "class": "test",
+  "file": "src/htest/mcnemarTest.ts",
+  "returns": "McnemarTestResult"
+ },
+ {
+  "name": "mcreg",
+  "class": "test",
+  "file": "src/htest/mcreg.ts",
+  "returns": "McregResult"
+ },
+ {
+  "name": "multiclassRoc",
+  "class": "test",
+  "file": "src/htest/multiclassRoc.ts",
+  "returns": "MulticlassRocResult"
+ },
+ {
+  "name": "dscfAllPairsTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "dunnettTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "dunnTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "DunnTestResult"
+ },
+ {
+  "name": "gamesHowellTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "glhtDunnett",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "GlhtDunnettResult"
+ },
+ {
+  "name": "kwAllPairsDunnTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "kwManyOneDunnTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "manyOneUTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "tamhaneT2Test",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "tukeyTest",
+  "class": "test",
+  "file": "src/htest/multipleComparisons.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "adTest",
+  "class": "test",
+  "file": "src/htest/normalityTests.ts",
+  "returns": "NormalityTestResult"
+ },
+ {
+  "name": "cvmTest",
+  "class": "test",
+  "file": "src/htest/normalityTests.ts",
+  "returns": "CvmTestResult"
+ },
+ {
+  "name": "lillieTest",
+  "class": "test",
+  "file": "src/htest/normalityTests.ts",
+  "returns": "NormalityTestResult"
+ },
+ {
+  "name": "pearsonTest",
+  "class": "test",
+  "file": "src/htest/normalityTests.ts",
+  "returns": "NormalityTestResult"
+ },
+ {
+  "name": "sfTest",
+  "class": "test",
+  "file": "src/htest/normalityTests.ts",
+  "returns": "NormalityTestResult"
+ },
+ {
+  "name": "onewayTest",
+  "class": "test",
+  "file": "src/htest/onewayTest.ts",
+  "returns": "OnewayTestResult"
+ },
+ {
+  "name": "shapiroTest",
+  "class": "test",
+  "file": "src/htest/onewayTest.ts",
+  "returns": "Omit<HTest, \"alternative\">"
+ },
+ {
+  "name": "pairwisePropTest",
+  "class": "test",
+  "file": "src/htest/pairwise.ts",
+  "returns": "PairwiseResult"
+ },
+ {
+  "name": "pairwiseTTest",
+  "class": "test",
+  "file": "src/htest/pairwise.ts",
+  "returns": "PairwiseResult"
+ },
+ {
+  "name": "pairwiseWilcoxTest",
+  "class": "test",
+  "file": "src/htest/pairwise.ts",
+  "returns": "PairwiseResult"
+ },
+ {
+  "name": "poissonTest",
+  "class": "test",
+  "file": "src/htest/poissonTest.ts",
+  "returns": "PoissonTestResult"
+ },
+ {
+  "name": "polychor",
+  "class": "test",
+  "file": "src/htest/polycor.ts",
+  "returns": "PolycorResult"
+ },
+ {
+  "name": "polyserial",
+  "class": "test",
+  "file": "src/htest/polycor.ts",
+  "returns": "PolycorResult"
+ },
+ {
+  "name": "propTest",
+  "class": "test",
+  "file": "src/htest/propTest.ts",
+  "returns": "PropTestResult"
+ },
+ {
+  "name": "cochranQTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "ChisqStatTestResult"
+ },
+ {
+  "name": "flignerTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "ChisqStatTestResult"
+ },
+ {
+  "name": "friedmanTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "ChisqStatTestResult"
+ },
+ {
+  "name": "kruskalTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "ChisqStatTestResult"
+ },
+ {
+  "name": "moodTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "pageTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "quadeTest",
+  "class": "test",
+  "file": "src/htest/rankTests.ts",
+  "returns": "QuadeTestResult"
+ },
+ {
+  "name": "auc",
+  "class": "derived",
+  "file": "src/htest/roc.ts",
+  "returns": "AucResult"
+ },
+ {
+  "name": "coords",
+  "class": "derived",
+  "file": "src/htest/roc.ts",
+  "returns": "CoordsResult"
+ },
+ {
+  "name": "roc",
+  "class": "test",
+  "file": "src/htest/roc.ts",
+  "returns": "RocResult"
+ },
+ {
+  "name": "ciAuc",
+  "class": "derived",
+  "file": "src/htest/rocTest.ts",
+  "returns": "CiAucResult"
+ },
+ {
+  "name": "rocTest",
+  "class": "derived",
+  "file": "src/htest/rocTest.ts",
+  "returns": "RocTestResult"
+ },
+ {
+  "name": "covRoc",
+  "class": "derived",
+  "file": "src/htest/rocVar.ts",
+  "returns": "VarRocResult"
+ },
+ {
+  "name": "varRoc",
+  "class": "derived",
+  "file": "src/htest/rocVar.ts",
+  "returns": "VarRocResult"
+ },
+ {
+  "name": "kendallW",
+  "class": "test",
+  "file": "src/htest/scheffe.ts",
+  "returns": "KendallWResult"
+ },
+ {
+  "name": "scheffePostHoc",
+  "class": "test",
+  "file": "src/htest/scheffe.ts",
+  "returns": "ScheffePostHocResult"
+ },
+ {
+  "name": "scheffeTest",
+  "class": "test",
+  "file": "src/htest/scheffe.ts",
+  "returns": "PMCMRResult"
+ },
+ {
+  "name": "smoothRoc",
+  "class": "derived",
+  "file": "src/htest/smoothRoc.ts",
+  "returns": "SmoothRocResult"
+ },
+ {
+  "name": "goodmanKruskalGamma",
+  "class": "test",
+  "file": "src/htest/tableTests.ts",
+  "returns": "GoodmanKruskalGammaResult"
+ },
+ {
+  "name": "gTest",
+  "class": "test",
+  "file": "src/htest/tableTests.ts",
+  "returns": "GTestResult"
+ },
+ {
+  "name": "lblTest",
+  "class": "test",
+  "file": "src/htest/tableTests.ts",
+  "returns": "HTest"
+ },
+ {
+  "name": "stuartMaxwellTest",
+  "class": "test",
+  "file": "src/htest/tableTests.ts",
+  "returns": "StuartMaxwellTestResult"
+ },
+ {
+  "name": "seSpPPVNPV",
+  "class": "test",
+  "file": "src/htest/timeROC.ts",
+  "returns": "SeSpPPVNPVResult"
+ },
+ {
+  "name": "survivalROC",
+  "class": "test",
+  "file": "src/htest/timeROC.ts",
+  "returns": "SurvivalROCResult"
+ },
+ {
+  "name": "timeROC",
+  "class": "test",
+  "file": "src/htest/timeROC.ts",
+  "returns": "TimeROCResult"
+ },
+ {
+  "name": "timeROCAucCurve",
+  "class": "derived",
+  "file": "src/htest/timeROC.ts",
+  "returns": "TimeROCAucCurveResult"
+ },
+ {
+  "name": "timeROCAucDiff",
+  "class": "derived",
+  "file": "src/htest/timeROC.ts",
+  "returns": "TimeROCAucDiffResult"
+ },
+ {
+  "name": "timeROCCompare",
+  "class": "derived",
+  "file": "src/htest/timeROC.ts",
+  "returns": "TimeROCCompareResult"
+ },
+ {
+  "name": "timeROCConfint",
+  "class": "derived",
+  "file": "src/htest/timeROC.ts",
+  "returns": "TimeROCConfintResult"
+ },
+ {
+  "name": "bootTTOST",
+  "class": "test",
+  "file": "src/htest/tostExtra.ts",
+  "returns": "BootTTOSTResult"
+ },
+ {
+  "name": "logTOST",
+  "class": "test",
+  "file": "src/htest/tostExtra.ts",
+  "returns": "LogTOSTResult"
+ },
+ {
+  "name": "wilcoxTOST",
+  "class": "test",
+  "file": "src/htest/tostExtra.ts",
+  "returns": "WilcoxTOSTResult"
+ },
+ {
+  "name": "jonckheereTest",
+  "class": "test",
+  "file": "src/htest/trendTests.ts",
+  "returns": "JonckheereTestResult"
+ },
+ {
+  "name": "propTrendTest",
+  "class": "test",
+  "file": "src/htest/trendTests.ts",
+  "returns": "PropTrendTestResult"
+ },
+ {
+  "name": "tTest",
+  "class": "test",
+  "file": "src/htest/tTest.ts",
+  "returns": "TTestResult"
+ },
+ {
+  "name": "tTOST",
+  "class": "test",
+  "file": "src/htest/tTOST.ts",
+  "returns": "TTOSTResult"
+ },
+ {
+  "name": "binomDiffCI",
+  "class": "test",
+  "file": "src/htest/twoByTwo.ts",
+  "returns": "BinomDiffCIResult"
+ },
+ {
+  "name": "binomRatioCI",
+  "class": "test",
+  "file": "src/htest/twoByTwo.ts",
+  "returns": "BinomRatioCIResult"
+ },
+ {
+  "name": "oddsRatio",
+  "class": "test",
+  "file": "src/htest/twoByTwo.ts",
+  "returns": "OddsRatioResult"
+ },
+ {
+  "name": "bartlettTest",
+  "class": "test",
+  "file": "src/htest/varTest.ts",
+  "returns": "BartlettTestResult"
+ },
+ {
+  "name": "varTest",
+  "class": "test",
+  "file": "src/htest/varTest.ts",
+  "returns": "VarTestResult"
+ },
+ {
+  "name": "wilcoxTest",
+  "class": "test",
+  "file": "src/htest/wilcoxTest.ts",
+  "returns": "WilcoxTestResult"
+ },
+ {
+  "name": "shirleyWilliamsTest",
+  "class": "test",
+  "file": "src/htest/williams.ts",
+  "returns": "WilliamsTestResult"
+ },
+ {
+  "name": "williamsTest",
+  "class": "test",
+  "file": "src/htest/williams.ts",
+  "returns": "WilliamsTestResult"
+ },
+ {
+  "name": "metabin",
+  "class": "fit",
+  "file": "src/meta/metabin.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metabias",
+  "class": "test",
+  "file": "src/meta/metaextra.ts",
+  "returns": "MetabiasResult"
+ },
+ {
+  "name": "metacum",
+  "class": "derived",
+  "file": "src/meta/metaextra.ts",
+  "returns": "MetaInfluenceResult"
+ },
+ {
+  "name": "metainf",
+  "class": "derived",
+  "file": "src/meta/metaextra.ts",
+  "returns": "MetaInfluenceResult"
+ },
+ {
+  "name": "metareg",
+  "class": "fit",
+  "file": "src/meta/metaextra.ts",
+  "returns": "RmaResult"
+ },
+ {
+  "name": "metaSubgroup",
+  "class": "derived",
+  "file": "src/meta/metaextra.ts",
+  "returns": "MetaSubgroupResult"
+ },
+ {
+  "name": "trimfill",
+  "class": "derived",
+  "file": "src/meta/metaextra.ts",
+  "returns": "TrimfillResult"
+ },
+ {
+  "name": "metagen",
+  "class": "fit",
+  "file": "src/meta/metagen.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metacont",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metacor",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metainc",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metamean",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metaprop",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "metapropGlmm",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetapropGlmmResult"
+ },
+ {
+  "name": "metarate",
+  "class": "fit",
+  "file": "src/meta/metaother.ts",
+  "returns": "MetaResult"
+ },
+ {
+  "name": "decompDesign",
+  "class": "derived",
+  "file": "src/meta/netmeta.ts",
+  "returns": "DecompDesignResult"
+ },
+ {
+  "name": "discomb",
+  "class": "fit",
+  "file": "src/meta/netmeta.ts",
+  "returns": "NetcombResult"
+ },
+ {
+  "name": "netcomb",
+  "class": "derived",
+  "file": "src/meta/netmeta.ts",
+  "returns": "NetcombResult"
+ },
+ {
+  "name": "netmeasures",
+  "class": "derived",
+  "file": "src/meta/netmeta.ts",
+  "returns": "{ proportion: Record<string, number>; warnings: string[]; }"
+ },
+ {
+  "name": "netmeta",
+  "class": "fit",
+  "file": "src/meta/netmeta.ts",
+  "returns": "NetmetaResult"
+ },
+ {
+  "name": "netsplit",
+  "class": "derived",
+  "file": "src/meta/netmeta.ts",
+  "returns": "Record<\"direct.random\" | \"indirect.random\" | \"compare.random"
+ },
+ {
+  "name": "ranktest",
+  "class": "derived",
+  "file": "src/meta/ranktest.ts",
+  "returns": "RanktestResult"
+ },
+ {
+  "name": "rmaGlmm",
+  "class": "fit",
+  "file": "src/meta/rmaGlmm.ts",
+  "returns": "RmaGlmmResult"
+ },
+ {
+  "name": "rmaMh",
+  "class": "fit",
+  "file": "src/meta/rmaMh.ts",
+  "returns": "RmaMhResult"
+ },
+ {
+  "name": "rmaPeto",
+  "class": "fit",
+  "file": "src/meta/rmaMh.ts",
+  "returns": "RmaMhResult"
+ },
+ {
+  "name": "rmaMv",
+  "class": "fit",
+  "file": "src/meta/rmaMv.ts",
+  "returns": "RmaMvResult"
+ },
+ {
+  "name": "confintRmaMv",
+  "class": "derived",
+  "file": "src/meta/rmaMvProfile.ts",
+  "returns": "ConfintRmaMvResult"
+ },
+ {
+  "name": "profileRmaMv",
+  "class": "derived",
+  "file": "src/meta/rmaMvProfile.ts",
+  "returns": "ProfileRmaMvResult"
+ },
+ {
+  "name": "predictRmaMv",
+  "class": "derived",
+  "file": "src/meta/rmaRobust.ts",
+  "returns": "{ pred: number[]; se: number[]; \"ci.lb\": number[]; \"ci.ub\": "
+ },
+ {
+  "name": "robustRma",
+  "class": "derived",
+  "file": "src/meta/rmaRobust.ts",
+  "returns": "RobustRmaResult"
+ },
+ {
+  "name": "anova",
+  "class": "derived",
+  "file": "src/models/anovaSequential.ts",
+  "returns": "AnovaTable"
+ },
+ {
+  "name": "aovSummary",
+  "class": "derived",
+  "file": "src/models/anovaSequential.ts",
+  "returns": "AnovaTable | AovStrataSummary"
+ },
+ {
+  "name": "aovEz",
+  "class": "fit",
+  "file": "src/models/aovEz.ts",
+  "returns": "AovEzResult"
+ },
+ {
+  "name": "alias",
+  "class": "derived",
+  "file": "src/models/aovTables.ts",
+  "returns": "AliasResult"
+ },
+ {
+  "name": "modelTables",
+  "class": "derived",
+  "file": "src/models/aovTables.ts",
+  "returns": "ModelTablesResult"
+ },
+ {
+  "name": "proj",
+  "class": "derived",
+  "file": "src/models/aovTables.ts",
+  "returns": "ProjStrataResult"
+ },
+ {
+  "name": "replications",
+  "class": "derived",
+  "file": "src/models/aovTables.ts",
+  "returns": "ReplicationsResult"
+ },
+ {
+  "name": "betareg",
+  "class": "fit",
+  "file": "src/models/betareg.ts",
+  "returns": "BetaregResult"
+ },
+ {
+  "name": "betaregConfint",
+  "class": "derived",
+  "file": "src/models/betareg.ts",
+  "returns": "BetaregConfintResult"
+ },
+ {
+  "name": "betaregSummary",
+  "class": "derived",
+  "file": "src/models/betareg.ts",
+  "returns": "BetaregSummaryResult"
+ },
+ {
+  "name": "btm",
+  "class": "fit",
+  "file": "src/models/bradleyterry.ts",
+  "returns": "BtmResult"
+ },
+ {
+  "name": "Anova",
+  "class": "derived",
+  "file": "src/models/carAnova.ts",
+  "returns": "AnovaTable"
+ },
+ {
+  "name": "clm",
+  "class": "fit",
+  "file": "src/models/clm.ts",
+  "returns": "ClmResult"
+ },
+ {
+  "name": "clmAnova",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmAnovaResult"
+ },
+ {
+  "name": "clmConfint",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmConfintResult"
+ },
+ {
+  "name": "clmNominalTest",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmTestResult"
+ },
+ {
+  "name": "clmPredict",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmPredictResult"
+ },
+ {
+  "name": "clmScaleTest",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmTestResult"
+ },
+ {
+  "name": "clmSummary",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmSummaryResult"
+ },
+ {
+  "name": "clmVcov",
+  "class": "derived",
+  "file": "src/models/clm.ts",
+  "returns": "ClmVcovResult"
+ },
+ {
+  "name": "clmm",
+  "class": "fit",
+  "file": "src/models/clmm.ts",
+  "returns": "ClmmResult"
+ },
+ {
+  "name": "clmmAnova",
+  "class": "derived",
+  "file": "src/models/clmm.ts",
+  "returns": "ClmAnovaResult"
+ },
+ {
+  "name": "clmmPredict",
+  "class": "derived",
+  "file": "src/models/clmm.ts",
+  "returns": "ClmmPredictResult"
+ },
+ {
+  "name": "clmmSummary",
+  "class": "derived",
+  "file": "src/models/clmm.ts",
+  "returns": "ClmmSummaryResult"
+ },
+ {
+  "name": "clmmVcov",
+  "class": "derived",
+  "file": "src/models/clmm.ts",
+  "returns": "ClmmVcovResult"
+ },
+ {
+  "name": "clogit",
+  "class": "fit",
+  "file": "src/models/clogit.ts",
+  "returns": "ClogitResult"
+ },
+ {
+  "name": "coefci",
+  "class": "derived",
+  "file": "src/models/coeftest.ts",
+  "returns": "CoefciResult"
+ },
+ {
+  "name": "coeftest",
+  "class": "derived",
+  "file": "src/models/coeftest.ts",
+  "returns": "CoeftestResult"
+ },
+ {
+  "name": "crr",
+  "class": "fit",
+  "file": "src/models/competingRisks.ts",
+  "returns": "CrrResult"
+ },
+ {
+  "name": "cuminc",
+  "class": "fit",
+  "file": "src/models/competingRisks.ts",
+  "returns": "CumincResult"
+ },
+ {
+  "name": "timepoints",
+  "class": "derived",
+  "file": "src/models/competingRisks.ts",
+  "returns": "TimepointsResult"
+ },
+ {
+  "name": "coxme",
+  "class": "fit",
+  "file": "src/models/coxme.ts",
+  "returns": "CoxmeResult"
+ },
+ {
+  "name": "coxmeAnova",
+  "class": "derived",
+  "file": "src/models/coxme.ts",
+  "returns": "CoxmeAnovaResult"
+ },
+ {
+  "name": "coxph",
+  "class": "fit",
+  "file": "src/models/coxph.ts",
+  "returns": "CoxphFormulaResult"
+ },
+ {
+  "name": "coxZph",
+  "class": "derived",
+  "file": "src/models/coxZph.ts",
+  "returns": "CoxZphResult"
+ },
+ {
+  "name": "contrast",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "emmConfint",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmSummary"
+ },
+ {
+  "name": "emmeans",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "emmSummary",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmSummary"
+ },
+ {
+  "name": "emmTest",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmSummary"
+ },
+ {
+  "name": "emtrends",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "jointTests",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmSummary"
+ },
+ {
+  "name": "pairs",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "regrid",
+  "class": "derived",
+  "file": "src/models/emmeans.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "refGrid",
+  "class": "derived",
+  "file": "src/models/emmGrid.ts",
+  "returns": "EmmGrid"
+ },
+ {
+  "name": "emmprep",
+  "class": "derived",
+  "file": "src/models/emmRma.ts",
+  "returns": "EmmprepObject"
+ },
+ {
+  "name": "geeAnova",
+  "class": "derived",
+  "file": "src/models/gee.ts",
+  "returns": "GeeAnovaResult"
+ },
+ {
+  "name": "geeglm",
+  "class": "fit",
+  "file": "src/models/gee.ts",
+  "returns": "GeeResult"
+ },
+ {
+  "name": "geeQIC",
+  "class": "derived",
+  "file": "src/models/gee.ts",
+  "returns": "GeeQICResult"
+ },
+ {
+  "name": "geeSummary",
+  "class": "derived",
+  "file": "src/models/gee.ts",
+  "returns": "GeeSummaryResult"
+ },
+ {
+  "name": "geeVcov",
+  "class": "derived",
+  "file": "src/models/gee.ts",
+  "returns": "GeeVcovResult"
+ },
+ {
+  "name": "glm",
+  "class": "fit",
+  "file": "src/models/glm.ts",
+  "returns": "GlmResult"
+ },
+ {
+  "name": "glmPredict",
+  "class": "derived",
+  "file": "src/models/glm.ts",
+  "returns": "{ fit: number[]; seFit: number[]; nonEstimable?: number[] | "
+ },
+ {
+  "name": "glmSummary",
+  "class": "derived",
+  "file": "src/models/glm.ts",
+  "returns": "GlmSummary"
+ },
+ {
+  "name": "glmAnova",
+  "class": "derived",
+  "file": "src/models/glmAnova.ts",
+  "returns": "GlmAnovaResult"
+ },
+ {
+  "name": "glmConfint",
+  "class": "derived",
+  "file": "src/models/glmConfint.ts",
+  "returns": "{ lower: number[]; upper: number[]; }"
+ },
+ {
+  "name": "glmer",
+  "class": "fit",
+  "file": "src/models/glmer.ts",
+  "returns": "GlmerResult"
+ },
+ {
+  "name": "glmerAnova",
+  "class": "derived",
+  "file": "src/models/glmerAnova.ts",
+  "returns": "LmerCompareTable"
+ },
+ {
+  "name": "glmerSummary",
+  "class": "derived",
+  "file": "src/models/glmerSummary.ts",
+  "returns": "GlmerSummary"
+ },
+ {
+  "name": "glmNb",
+  "class": "fit",
+  "file": "src/models/glmNb.ts",
+  "returns": "GlmNbResult"
+ },
+ {
+  "name": "glmNbAnova",
+  "class": "derived",
+  "file": "src/models/glmNb.ts",
+  "returns": "GlmNbAnovaResult"
+ },
+ {
+  "name": "cvGlmnet",
+  "class": "fit",
+  "file": "src/models/glmnet.ts",
+  "returns": "CvGlmnetResult"
+ },
+ {
+  "name": "glmnet",
+  "class": "fit",
+  "file": "src/models/glmnet.ts",
+  "returns": "GlmnetMultinomialResult"
+ },
+ {
+  "name": "glmInfluence",
+  "class": "derived",
+  "file": "src/models/influenceMeasures.ts",
+  "returns": "LmInfluence"
+ },
+ {
+  "name": "glmInfluenceMeasures",
+  "class": "derived",
+  "file": "src/models/influenceMeasures.ts",
+  "returns": "InfluenceMeasures"
+ },
+ {
+  "name": "lmInfluence",
+  "class": "derived",
+  "file": "src/models/influenceMeasures.ts",
+  "returns": "LmInfluence"
+ },
+ {
+  "name": "lmInfluenceMeasures",
+  "class": "derived",
+  "file": "src/models/influenceMeasures.ts",
+  "returns": "InfluenceMeasures"
+ },
+ {
+  "name": "kenwardRoger",
+  "class": "derived",
+  "file": "src/models/kenwardRoger.ts",
+  "returns": "KenwardRoger"
+ },
+ {
+  "name": "confint",
+  "class": "derived",
+  "file": "src/models/lm.ts",
+  "returns": "{ lower: number[]; upper: number[]; }"
+ },
+ {
+  "name": "lm",
+  "class": "fit",
+  "file": "src/models/lm.ts",
+  "returns": "LmResult"
+ },
+ {
+  "name": "predict",
+  "class": "derived",
+  "file": "src/models/lm.ts",
+  "returns": "{ fit: number[]; seFit: number[]; lwr?: number[] | undefined"
+ },
+ {
+  "name": "lmer",
+  "class": "fit",
+  "file": "src/models/lmer.ts",
+  "returns": "LmerResult"
+ },
+ {
+  "name": "lmerAnova",
+  "class": "derived",
+  "file": "src/models/lmerAnova.ts",
+  "returns": "LmerCompareTable"
+ },
+ {
+  "name": "lmerContest",
+  "class": "derived",
+  "file": "src/models/lmerTest.ts",
+  "returns": "LmerContestF | LmerContestT"
+ },
+ {
+  "name": "lmerSummary",
+  "class": "derived",
+  "file": "src/models/lmerTest.ts",
+  "returns": "LmerSummary"
+ },
+ {
+  "name": "loglm",
+  "class": "fit",
+  "file": "src/models/loglin.ts",
+  "returns": "LoglmResult"
+ },
+ {
+  "name": "loglmAnova",
+  "class": "derived",
+  "file": "src/models/loglin.ts",
+  "returns": "LoglmAnovaResult"
+ },
+ {
+  "name": "mauchlyTest",
+  "class": "test",
+  "file": "src/models/mauchly.ts",
+  "returns": "MauchlyTestResult"
+ },
+ {
+  "name": "confintRma",
+  "class": "derived",
+  "file": "src/models/metaAnalysis.ts",
+  "returns": "{ random: { dim: number[]; rowNames: string[]; colNames: str"
+ },
+ {
+  "name": "predictRma",
+  "class": "derived",
+  "file": "src/models/metaAnalysis.ts",
+  "returns": "{ pred: number | number[]; se: number | number[]; \"ci.lb\": n"
+ },
+ {
+  "name": "regtest",
+  "class": "derived",
+  "file": "src/models/metaAnalysis.ts",
+  "returns": "{ model: string; predictor: string; zval: number; pval: numb"
+ },
+ {
+  "name": "rma",
+  "class": "fit",
+  "file": "src/models/metaAnalysis.ts",
+  "returns": "RmaResult"
+ },
+ {
+  "name": "bootMerGlmer",
+  "class": "derived",
+  "file": "src/models/mixedBoot.ts",
+  "returns": "MixedBootResult"
+ },
+ {
+  "name": "bootMerLmer",
+  "class": "derived",
+  "file": "src/models/mixedBoot.ts",
+  "returns": "MixedBootResult"
+ },
+ {
+  "name": "confintGlmer",
+  "class": "derived",
+  "file": "src/models/mixedConfint.ts",
+  "returns": "MixedConfintResult"
+ },
+ {
+  "name": "confintLmer",
+  "class": "derived",
+  "file": "src/models/mixedConfint.ts",
+  "returns": "MixedConfintResult"
+ },
+ {
+  "name": "glmerPredict",
+  "class": "derived",
+  "file": "src/models/mixedPredict.ts",
+  "returns": "MixedPrediction"
+ },
+ {
+  "name": "lmerPredict",
+  "class": "derived",
+  "file": "src/models/mixedPredict.ts",
+  "returns": "MixedPrediction"
+ },
+ {
+  "name": "simulateGlmer",
+  "class": "derived",
+  "file": "src/models/mixedSimulate.ts",
+  "returns": "MixedSimulations"
+ },
+ {
+  "name": "simulateLmer",
+  "class": "derived",
+  "file": "src/models/mixedSimulate.ts",
+  "returns": "MixedSimulations"
+ },
+ {
+  "name": "multinom",
+  "class": "fit",
+  "file": "src/models/multinom.ts",
+  "returns": "MultinomResult"
+ },
+ {
+  "name": "multinomAnova",
+  "class": "derived",
+  "file": "src/models/multinom.ts",
+  "returns": "MultinomAnovaResult"
+ },
+ {
+  "name": "multinomConfint",
+  "class": "derived",
+  "file": "src/models/multinom.ts",
+  "returns": "MultinomConfintResult"
+ },
+ {
+  "name": "multinomSummary",
+  "class": "derived",
+  "file": "src/models/multinom.ts",
+  "returns": "MultinomSummaryResult"
+ },
+ {
+  "name": "multinomVcov",
+  "class": "derived",
+  "file": "src/models/multinom.ts",
+  "returns": "MultinomVcovResult"
+ },
+ {
+  "name": "nls",
+  "class": "fit",
+  "file": "src/models/nls.ts",
+  "returns": "NlsResult"
+ },
+ {
+  "name": "nlsAnova",
+  "class": "derived",
+  "file": "src/models/nls.ts",
+  "returns": "NlsAnovaResult"
+ },
+ {
+  "name": "nlsConfint",
+  "class": "derived",
+  "file": "src/models/nls.ts",
+  "returns": "NlsConfintResult"
+ },
+ {
+  "name": "nlsSummary",
+  "class": "derived",
+  "file": "src/models/nls.ts",
+  "returns": "NlsSummaryResult"
+ },
+ {
+  "name": "polr",
+  "class": "fit",
+  "file": "src/models/polr.ts",
+  "returns": "PolrResult"
+ },
+ {
+  "name": "polrAnova",
+  "class": "derived",
+  "file": "src/models/polr.ts",
+  "returns": "PolrAnovaResult"
+ },
+ {
+  "name": "polrConfint",
+  "class": "derived",
+  "file": "src/models/polr.ts",
+  "returns": "PolrConfintResult"
+ },
+ {
+  "name": "polrPredict",
+  "class": "derived",
+  "file": "src/models/polr.ts",
+  "returns": "PolrPredictResult"
+ },
+ {
+  "name": "polrSummary",
+  "class": "derived",
+  "file": "src/models/polr.ts",
+  "returns": "PolrSummaryResult"
+ },
+ {
+  "name": "polrVcov",
+  "class": "derived",
+  "file": "src/models/polr.ts",
+  "returns": "PolrVcovResult"
+ },
+ {
+  "name": "rlm",
+  "class": "fit",
+  "file": "src/models/rlm.ts",
+  "returns": "RlmResult"
+ },
+ {
+  "name": "rlmSummary",
+  "class": "derived",
+  "file": "src/models/rlm.ts",
+  "returns": "RlmSummaryResult"
+ },
+ {
+  "name": "rlmVcov",
+  "class": "derived",
+  "file": "src/models/rlm.ts",
+  "returns": "RlmVcovResult"
+ },
+ {
+  "name": "rmst2",
+  "class": "fit",
+  "file": "src/models/rmst2.ts",
+  "returns": "Rmst2Result"
+ },
+ {
+  "name": "rq",
+  "class": "fit",
+  "file": "src/models/rq.ts",
+  "returns": "RqResult"
+ },
+ {
+  "name": "rqAnova",
+  "class": "derived",
+  "file": "src/models/rq.ts",
+  "returns": "RqWaldResult"
+ },
+ {
+  "name": "rqPredictInterval",
+  "class": "derived",
+  "file": "src/models/rq.ts",
+  "returns": "RqPredictResult"
+ },
+ {
+  "name": "rqSummary",
+  "class": "derived",
+  "file": "src/models/rq.ts",
+  "returns": "RqSummaryResult"
+ },
+ {
+  "name": "vcovCL",
+  "class": "derived",
+  "file": "src/models/sandwich.ts",
+  "returns": "VcovResult"
+ },
+ {
+  "name": "vcovHC",
+  "class": "derived",
+  "file": "src/models/sandwich.ts",
+  "returns": "VcovResult"
+ },
+ {
+  "name": "add1",
+  "class": "derived",
+  "file": "src/models/step.ts",
+  "returns": "AddDropTable"
+ },
+ {
+  "name": "drop1",
+  "class": "derived",
+  "file": "src/models/step.ts",
+  "returns": "AddDropTable"
+ },
+ {
+  "name": "step",
+  "class": "derived",
+  "file": "src/models/step.ts",
+  "returns": "StepResult<F>"
+ },
+ {
+  "name": "stepAIC",
+  "class": "derived",
+  "file": "src/models/step.ts",
+  "returns": "StepResult<F>"
+ },
+ {
+  "name": "survfitCoxph",
+  "class": "derived",
+  "file": "src/models/survfitCoxph.ts",
+  "returns": "SurvfitCoxphResult"
+ },
+ {
+  "name": "survdiff",
+  "class": "test",
+  "file": "src/models/survival.ts",
+  "returns": "SurvdiffResult"
+ },
+ {
+  "name": "survfit",
+  "class": "fit",
+  "file": "src/models/survival.ts",
+  "returns": "SurvfitCoxphResult"
+ },
+ {
+  "name": "survreg",
+  "class": "fit",
+  "file": "src/models/survreg.ts",
+  "returns": "SurvregResult"
+ },
+ {
+  "name": "svyglm",
+  "class": "fit",
+  "file": "src/models/svyglm.ts",
+  "returns": "SvyglmResult"
+ },
+ {
+  "name": "tobit",
+  "class": "fit",
+  "file": "src/models/tobit.ts",
+  "returns": "TobitResult"
+ },
+ {
+  "name": "tobitSummary",
+  "class": "derived",
+  "file": "src/models/tobit.ts",
+  "returns": "TobitSummaryResult"
+ },
+ {
+  "name": "lda",
+  "class": "fit",
+  "file": "src/multivariate/lda.ts",
+  "returns": "LdaCVResult"
+ },
+ {
+  "name": "ldaPredict",
+  "class": "derived",
+  "file": "src/multivariate/lda.ts",
+  "returns": "LdaPrediction"
+ },
+ {
+  "name": "manova",
+  "class": "fit",
+  "file": "src/multivariate/manova.ts",
+  "returns": "ManovaFit"
+ },
+ {
+  "name": "manovaSummary",
+  "class": "derived",
+  "file": "src/multivariate/manova.ts",
+  "returns": "ManovaSummary"
+ },
+ {
+  "name": "naiveBayes",
+  "class": "fit",
+  "file": "src/multivariate/naiveBayes.ts",
+  "returns": "NaiveBayesFit"
+ },
+ {
+  "name": "anovaLoess",
+  "class": "derived",
+  "file": "src/smoothing/loess.ts",
+  "returns": "AnovaLoessResult"
+ },
+ {
+  "name": "loess",
+  "class": "fit",
+  "file": "src/smoothing/loess.ts",
+  "returns": "LoessResult"
+ },
+ {
+  "name": "predictLoess",
+  "class": "derived",
+  "file": "src/smoothing/loess.ts",
+  "returns": "{ fit: number[]; se?: number[] | undefined; residualScale?: "
+ },
+ {
+  "name": "ppr",
+  "class": "fit",
+  "file": "src/smoothing/ppr.ts",
+  "returns": "PprResult"
+ },
+ {
+  "name": "checkresiduals",
+  "class": "test",
+  "file": "src/timeseries/forecastUtils.ts",
+  "returns": "{ statistic: number; parameter: number; pValue: number; lag:"
+ },
+ {
+  "name": "dmTest",
+  "class": "test",
+  "file": "src/timeseries/forecastUtils.ts",
+  "returns": "{ statistic: number; parameter: number; pValue: number; warn"
+ },
+ {
+  "name": "boxTest",
+  "class": "test",
+  "file": "src/timeseries/statsTs.ts",
+  "returns": "{ statistic: number; parameter: number; pValue: number; meth"
+ },
+ {
+  "name": "adfTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "jarqueBeraTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "kpssTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "poTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "ppTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "runsTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "terasvirtaTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ },
+ {
+  "name": "whiteTest",
+  "class": "test",
+  "file": "src/timeseries/tseries.ts",
+  "returns": "TseriesTest"
+ }
+]

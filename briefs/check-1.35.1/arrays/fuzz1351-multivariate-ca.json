@@ -1,0 +1,10 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-ca.R (1.35.1 P2g: ca, caSummary, caCoord, mjca of /multivariate, the ca package). ca's axes act on the cells of a table of counts; suprow and supcol are set by the maker (a valid index or two, and the error levels' values). caCoord's dim (given: a valid choice of dimensions) is set by the maker. mjca's axes act on a data frame of factors; its supcol, subsetcat and ps are set by the maker.",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "ca": {"export": "ca", "factors": ["nd", "suprow", "supcol", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["suprow", "supcol"]},
+  "summary.ca": {"export": "caSummary", "factors": ["@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "cacoord": {"export": "caCoord", "factors": ["type", "dim", "rows", "cols", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["dim"]},
+  "mjca": {"export": "mjca", "factors": ["lambda", "nd", "supcol", "subsetcat", "reti", "ps", "@na", "@smallN"], "custom": ["supcol", "subsetcat", "ps"]}
+ }
+}

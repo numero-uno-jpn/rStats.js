@@ -1,0 +1,1070 @@
+log_TOST                package:TOSTER                 R Documentation
+
+_T_O_S_T _w_i_t_h _l_o_g _t_r_a_n_s_f_o_r_m_e_d _t-_t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Stable]*
+
+     A function for TOST on the log-transformed data using parametric
+     t-tests.
+
+_U_s_a_g_e:
+
+     log_TOST(
+       x,
+       ...,
+       hypothesis = "EQU",
+       paired = FALSE,
+       var.equal = FALSE,
+       eqb = 1.25,
+       alpha = 0.05,
+       null = 1
+     )
+     
+     ## Default S3 method:
+     log_TOST(
+       x,
+       y = NULL,
+       hypothesis = c("EQU", "MET"),
+       var.equal = FALSE,
+       paired = FALSE,
+       eqb = 1.25,
+       alpha = 0.05,
+       null = 1,
+       ...
+     )
+     
+     ## S3 method for class 'formula'
+     log_TOST(formula, data, subset, na.action, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of data values.
+
+     ...: further arguments to be passed to or from methods.
+
+hypothesis: 'EQU' for equivalence (default), or 'MET' for minimal
+          effects test.
+
+  paired: a logical indicating whether you want a paired t-test.
+
+var.equal: a logical variable indicating whether to treat the two
+          variances as being equal. If TRUE then the pooled variance is
+          used to estimate the variance otherwise the Welch (or
+          Satterthwaite) approximation to the degrees of freedom is
+          used.
+
+     eqb: Equivalence bound; default is 1.25 (FDA guidelines). Can
+          provide 1 value (reciprocal value is taken as the lower
+          bound) or 2 specific values that represent the upper and
+          lower equivalence bounds.
+
+   alpha: alpha level (default = 0.05)
+
+    null: Null hypothesis value for a two-tailed test (default is 1).
+
+       y: an optional (non-empty) numeric vector of data values.
+
+ formula: a formula of the form lhs ~ rhs where lhs is a numeric
+          variable giving the data values and rhs either 1 for a
+          one-sample or paired test or a factor with two levels giving
+          the corresponding groups. If lhs is of class "Pair" and rhs
+          is 1, a paired test is done.
+
+    data: an optional matrix or data frame (or similar: see
+          model.frame) containing the variables in the formula formula.
+          By default the variables are taken from environment(formula).
+
+  subset: an optional vector specifying a subset of observations to be
+          used.
+
+na.action: a function which indicates what should happen when the data
+          contain NAs. Defaults to getOption("na.action").
+
+_D_e_t_a_i_l_s:
+
+     For details on the calculations in this function see
+     ‘vignette("robustTOST")’.
+
+     For two-sample tests, the test is of \bar{log(x)} - \bar{log(y)}
+     (mean of log(x) minus mean of log(y)). For paired samples, the
+     test is of the difference scores (z), wherein z = log(x) - log(y)
+     = log(x/y), and the test is of \bar{z} (mean of the
+     difference/ratio scores).
+
+     This approach is particularly useful for:
+
+        • Bioequivalence studies where FDA guidelines recommend
+          ratio-based bounds
+
+        • Data with a multiplicative nature, where ratio comparisons
+          are more meaningful
+
+        • Skewed data where log transformation helps normalize the
+          residuals
+
+_V_a_l_u_e:
+
+     An S3 object of class "TOSTt" is returned containing the following
+     slots:
+
+        • "TOST": A table of class ‘data.frame’ containing two-tailed
+          t-test and both one-tailed results.
+
+        • "eqb": A table of class ‘data.frame’ containing equivalence
+          bound settings.
+
+        • "effsize": table of class `data.frame`` containing effect
+          size estimates.
+
+        • "hypothesis": String stating the hypothesis being tested
+
+        • "smd": List containing the results of the means ratio
+          calculation.
+
+            • Items include: d (means ratio estimate), dlow (lower CI
+              bound), dhigh (upper CI bound), d_df (degrees of freedom
+              for SMD), d_sigma (SE), d_lambda (non-centrality), J
+              (bias correction), smd_label (type of SMD), d_denom
+              (denominator calculation)
+
+        • "alpha": Alpha level set for the analysis.
+
+        • "method": Type of t-test.
+
+        • "decision": List included text regarding the decisions for
+          statistical inference.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     He, Y., Deng, Y., You, C., & Zhou, X. H. (2022). Equivalence tests
+     for ratio of means in bioequivalence studies under crossover
+     design. Statistical Methods in Medical Research,
+     09622802221093721.
+
+     Food and Drug Administration (2014). Bioavailability and
+     Bioequivalence Studies Submitted in NDAs or INDs — General
+     Considerations. Center for Drug Evaluation and Research. Docket:
+     FDA-2014-D-0204.
+     https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-and-bioequivalence-studies-submitted-ndas-or-inds-general-considerations
+
+_S_e_e _A_l_s_o:
+
+     Other Robust tests: ‘boot_log_TOST()’, ‘boot_t_TOST()’,
+     ‘boot_t_test()’, ‘brunner_munzel()’, ‘wilcox_TOST()’
+
+_E_x_a_m_p_l_e_s:
+
+     data(mtcars)
+     # Default FDA bioequivalence bounds
+     log_TOST(mpg ~ am,
+     data = mtcars)
+     
+
+wilcox_TOST               package:TOSTER               R Documentation
+
+_T_O_S_T _w_i_t_h _W_i_l_c_o_x_o_n-_M_a_n_n-_W_h_i_t_n_e_y _t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Stable]*
+
+     A function for TOST using the non-parametric methods of the
+     Wilcoxon-Mann-Whitney family of tests. This function uses the
+     normal approximation and applies a continuity correction
+     automatically.
+
+_U_s_a_g_e:
+
+     wilcox_TOST(
+       x,
+       ...,
+       hypothesis = "EQU",
+       paired = FALSE,
+       eqb,
+       low_eqbound,
+       high_eqbound,
+       ses = "rb",
+       alpha = 0.05
+     )
+     
+     ## Default S3 method:
+     wilcox_TOST(
+       x,
+       y = NULL,
+       hypothesis = "EQU",
+       paired = FALSE,
+       eqb,
+       low_eqbound,
+       high_eqbound,
+       ses = c("rb", "odds", "logodds", "cstat"),
+       alpha = 0.05,
+       mu = 0,
+       ...
+     )
+     
+     ## S3 method for class 'formula'
+     wilcox_TOST(formula, data, subset, na.action, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of data values.
+
+     ...: further arguments to be passed to or from methods.
+
+hypothesis: 'EQU' for equivalence (default), or 'MET' for minimal
+          effects test.
+
+  paired: a logical indicating whether you want a paired t-test.
+
+     eqb: Equivalence bound. Can provide 1 value (symmetric bound,
+          negative value is taken as the lower bound) or 2 specific
+          values that represent the upper and lower equivalence bounds.
+
+low_eqbound: lower equivalence bounds (deprecated, use ‘eqb’ instead).
+
+high_eqbound: upper equivalence bounds (deprecated, use ‘eqb’ instead).
+
+     ses: Standardized effect size. Default is "rb" for rank-biserial
+          correlation. Options also include "cstat" for concordance
+          probability, or "odds" for Wilcoxon-Mann-Whitney odds
+          (otherwise known as Agresti's generalized odds ratio).
+
+   alpha: alpha level (default = 0.05)
+
+       y: an optional (non-empty) numeric vector of data values.
+
+      mu: number indicating the value around which (a-)symmetry (for
+          one-sample or paired samples) or shift (for independent
+          samples) is to be estimated. See stats::wilcox.test.
+
+ formula: a formula of the form lhs ~ rhs where lhs is a numeric
+          variable giving the data values and rhs either 1 for a
+          one-sample or paired test or a factor with two levels giving
+          the corresponding groups. If lhs is of class "Pair" and rhs
+          is 1, a paired test is done.
+
+    data: an optional matrix or data frame (or similar: see
+          model.frame) containing the variables in the formula formula.
+          By default the variables are taken from environment(formula).
+
+  subset: an optional vector specifying a subset of observations to be
+          used.
+
+na.action: a function which indicates what should happen when the data
+          contain NAs. Defaults to getOption("na.action").
+
+_D_e_t_a_i_l_s:
+
+     For details on the calculations in this function see
+     ‘vignette("robustTOST")’.
+
+     If only x is given, or if both x and y are given and paired is
+     TRUE, a Wilcoxon signed rank test of the null that the
+     distribution of x (in the one sample case) or of x - y (in the
+     paired two sample case) is symmetric about mu is performed.
+
+     Otherwise, if both x and y are given and paired is FALSE, a
+     Wilcoxon rank sum test (equivalent to the Mann-Whitney test: see
+     the Note) is carried out. In this case, the null hypothesis is
+     that the distributions of x and y differ by a location shift.
+
+_V_a_l_u_e:
+
+     An S3 object of class ‘"TOSTnp"’ is returned containing the
+     following slots:
+
+        • "TOST": A table of class ‘"data.frame"’ containing two-tailed
+          wilcoxon signed rank test and both one-tailed results.
+
+        • "eqb": A table of class ‘"data.frame"’ containing equivalence
+          bound settings.
+
+        • "effsize": table of class ‘"data.frame"’ containing effect
+          size estimates.
+
+        • "hypothesis": String stating the hypothesis being tested.
+
+        • "smd": List containing information on standardized effect
+          size.
+
+        • "alpha": Alpha level set for the analysis.
+
+        • "method": Type of non-parametric test.
+
+        • "decision": List included text regarding the decisions for
+          statistical inference.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     David F. Bauer (1972). Constructing confidence sets using rank
+     statistics. Journal of the American Statistical Association 67,
+     687–690. doi: 10.1080/01621459.1972.10481279.
+
+     Myles Hollander and Douglas A. Wolfe (1973). Nonparametric
+     Statistical Methods. New York: John Wiley & Sons. Pages 27–33
+     (one-sample), 68–75 (two-sample). Or second edition (1999).
+
+_S_e_e _A_l_s_o:
+
+     Other Robust tests: ‘boot_log_TOST()’, ‘boot_t_TOST()’,
+     ‘boot_t_test()’, ‘brunner_munzel()’, ‘log_TOST()’
+
+     Other TOST: ‘boot_log_TOST()’, ‘boot_t_TOST()’, ‘simple_htest()’,
+     ‘t_TOST()’, ‘tsum_TOST()’
+
+_E_x_a_m_p_l_e_s:
+
+     data(mtcars)
+     wilcox_TOST(mpg ~ am,
+     data = mtcars,
+     eqb = 3)
+     
+
+boot_t_TOST               package:TOSTER               R Documentation
+
+_B_o_o_t_s_t_r_a_p_p_e_d _T_O_S_T _w_i_t_h _t-_t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Stable]*
+
+     Performs equivalence testing using the Two One-Sided Tests (TOST)
+     procedure with bootstrapped t-tests. This provides a robust
+     alternative to traditional TOST when data may not meet all
+     parametric assumptions.
+
+_U_s_a_g_e:
+
+     boot_t_TOST(x, ...)
+     
+     ## Default S3 method:
+     boot_t_TOST(
+       x,
+       y = NULL,
+       hypothesis = "EQU",
+       paired = FALSE,
+       var.equal = FALSE,
+       eqb,
+       low_eqbound,
+       high_eqbound,
+       eqbound_type = "raw",
+       alpha = 0.05,
+       bias_correction = TRUE,
+       rm_correction = FALSE,
+       glass = NULL,
+       mu = 0,
+       R = 1999,
+       boot_ci = c("stud", "basic", "perc"),
+       ...
+     )
+     
+     ## S3 method for class 'formula'
+     boot_t_TOST(formula, data, subset, na.action, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of data values.
+
+     ...: further arguments to be passed to or from methods.
+
+       y: an optional (non-empty) numeric vector of data values.
+
+hypothesis: 'EQU' for equivalence (default), or 'MET' for minimal
+          effects test.
+
+  paired: a logical indicating whether you want a paired t-test.
+
+var.equal: a logical variable indicating whether to treat the two
+          variances as being equal. If TRUE then the pooled variance is
+          used to estimate the variance otherwise the Welch (or
+          Satterthwaite) approximation to the degrees of freedom is
+          used.
+
+     eqb: Equivalence bound. Can provide 1 value (symmetric bound,
+          negative value is taken as the lower bound) or 2 specific
+          values that represent the upper and lower equivalence bounds.
+
+low_eqbound: lower equivalence bounds (deprecated, use ‘eqb’ instead).
+
+high_eqbound: upper equivalence bounds (deprecated, use ‘eqb’ instead).
+
+eqbound_type: Type of equivalence bound. Can be 'SMD' for standardized
+          mean difference (i.e., Cohen's d) or 'raw' for the mean
+          difference. Default is 'raw'. Raw is strongly recommended as
+          SMD bounds will produce biased results.
+
+   alpha: alpha level (default = 0.05)
+
+bias_correction: Apply Hedges' correction for bias (default is TRUE).
+
+rm_correction: Repeated measures correction to make standardized mean
+          difference Cohen's d(rm). This only applies to
+          repeated/paired samples. Default is FALSE.
+
+   glass: Option to calculate Glass's delta instead of Cohen's d style
+          SMD ('glass1' uses first group's SD, 'glass2' uses second
+          group's SD).
+
+      mu: a number indicating the true value of the mean for the
+          two-tailed test (default = 0).
+
+       R: number of bootstrap replications (default = 1999).
+
+ boot_ci: method for bootstrap confidence interval calculation: "stud"
+          (studentized, default), "basic" (basic bootstrap), or "perc"
+          (percentile bootstrap).
+
+ formula: a formula of the form lhs ~ rhs where lhs is a numeric
+          variable giving the data values and rhs either 1 for a
+          one-sample or paired test or a factor with two levels giving
+          the corresponding groups. If lhs is of class "Pair" and rhs
+          is 1, a paired test is done.
+
+    data: an optional matrix or data frame (or similar: see
+          model.frame) containing the variables in the formula formula.
+          By default the variables are taken from environment(formula).
+
+  subset: an optional vector specifying a subset of observations to be
+          used.
+
+na.action: a function indicating what should happen when the data
+          contain NAs.
+
+_D_e_t_a_i_l_s:
+
+     The function implements a bootstrap method for TOST as described
+     in Chapter 16 of Efron and Tibshirani (1994). This approach
+     provides a robust alternative to traditional parametric TOST when
+     data distributions may not meet standard assumptions.
+
+     The bootstrap procedure follows these steps:
+
+        • Resample with replacement from the original data to create R
+          bootstrap samples
+
+        • For each bootstrap sample, calculate test statistics and
+          effect sizes
+
+        • Use the distribution of bootstrap results to compute p-values
+          and confidence intervals
+
+        • Combine results using the specified bootstrap confidence
+          interval method
+
+     Three types of bootstrap confidence intervals are available:
+
+        • Studentized ("stud"): Accounts for the variability in the
+          standard error estimate
+
+        • Basic/Empirical ("basic"): Uses the empirical distribution of
+          bootstrap estimates
+
+        • Percentile ("perc"): Uses percentiles of the bootstrap
+          distribution
+
+     For two-sample tests, the test is of \bar x - \bar y (mean of x
+     minus mean of y). For paired samples, the test is of the
+     difference scores (z), wherein z = x - y, and the test is of \bar
+     z (mean of the difference scores). For one-sample tests, the test
+     is of \bar x (mean of x).
+
+     For details on the calculations in this function see
+     ‘vignette("robustTOST")’.
+
+_V_a_l_u_e:
+
+     An S3 object of class ‘"TOSTt"’ is returned containing the
+     following slots:
+
+        • "TOST": A table of class "data.frame" containing two-tailed
+          t-test and both one-tailed results.
+
+        • "eqb": A table of class "data.frame" containing equivalence
+          bound settings.
+
+        • "effsize": Table of class "data.frame" containing effect size
+          estimates.
+
+        • "hypothesis": String stating the hypothesis being tested.
+
+        • "smd": List containing the results of the standardized mean
+          difference calculations (e.g., Cohen's d).
+
+            • Items include: d (estimate), dlow (lower CI bound), dhigh
+              (upper CI bound), d_df (degrees of freedom for SMD),
+              d_sigma (SE), d_lambda (non-centrality), J (bias
+              correction), smd_label (type of SMD), d_denom
+              (denominator calculation).
+
+        • "alpha": Alpha level set for the analysis.
+
+        • "method": Type of t-test.
+
+        • "decision": List included text regarding the decisions for
+          statistical inference.
+
+        • "boot": List containing the bootstrap samples for SMD and raw
+          effect sizes.
+
+_P_u_r_p_o_s_e:
+
+     Use this function when:
+
+        • You want more robust confidence intervals for your effect
+          sizes
+
+        • Sample sizes are small and parametric assumptions may not
+          hold
+
+        • You want to avoid relying on asymptotic approximations
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Efron, B., & Tibshirani, R. J. (1994). An introduction to the
+     bootstrap. CRC press.
+
+_S_e_e _A_l_s_o:
+
+     Other Robust tests: ‘boot_log_TOST()’, ‘boot_t_test()’,
+     ‘brunner_munzel()’, ‘log_TOST()’, ‘wilcox_TOST()’
+
+     Other TOST: ‘boot_log_TOST()’, ‘simple_htest()’, ‘t_TOST()’,
+     ‘tsum_TOST()’, ‘wilcox_TOST()’
+
+_E_x_a_m_p_l_e_s:
+
+     ## Not run:
+     
+     # Example 1: Two-Sample Test with Symmetric Bounds
+     set.seed(1234)
+     group1 <- rnorm(30, mean = 5, sd = 2)
+     group2 <- rnorm(30, mean = 5.5, sd = 2.2)
+     
+     # Using symmetric bounds of ±1.5
+     result <- boot_t_TOST(x = group1,
+                          y = group2,
+                          eqb = 1.5,
+                          R = 999)  # Using fewer replications for demonstration
+     
+     # Example 2: Paired Sample Test with Percentile Bootstrap
+     set.seed(5678)
+     pre <- rnorm(25, mean = 100, sd = 15)
+     post <- pre + rnorm(25, mean = 3, sd = 10)
+     
+     result <- boot_t_TOST(x = pre,
+                          y = post,
+                          paired = TRUE,
+                          eqb = c(-5, 8),  # Asymmetric bounds
+                          boot_ci = "perc")
+     
+     # Example 3: One Sample Test
+     set.seed(9101)
+     scores <- rnorm(40, mean = 0.3, sd = 1)
+     
+     # Testing if mean is equivalent to zero within ±0.5 units
+     result <- boot_t_TOST(x = scores,
+                          eqb = 0.5,
+                          boot_ci = "basic")
+     ## End(Not run)
+     
+
+boot_log_TOST              package:TOSTER              R Documentation
+
+_B_o_o_t_s_t_r_a_p_p_e_d _T_O_S_T _w_i_t_h _L_o_g _T_r_a_n_s_f_o_r_m_e_d _t-_t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Stable]*
+
+     Performs equivalence testing using the Two One-Sided Tests (TOST)
+     procedure with bootstrapped log-transformed t-tests. This approach
+     is particularly useful for ratio-scale data where the equivalence
+     bounds are expressed as ratios (e.g., bioequivalence studies).
+
+_U_s_a_g_e:
+
+     boot_log_TOST(x, ...)
+     
+     ## Default S3 method:
+     boot_log_TOST(
+       x,
+       y = NULL,
+       hypothesis = c("EQU", "MET"),
+       paired = FALSE,
+       var.equal = FALSE,
+       eqb = 1.25,
+       alpha = 0.05,
+       null = 1,
+       boot_ci = c("stud", "basic", "perc"),
+       R = 1999,
+       ...
+     )
+     
+     ## S3 method for class 'formula'
+     boot_log_TOST(formula, data, subset, na.action, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of positive data values on a
+          ratio scale.
+
+     ...: further arguments to be passed to or from methods.
+
+       y: an optional (non-empty) numeric vector of positive data
+          values on a ratio scale.
+
+hypothesis: 'EQU' for equivalence (default), or 'MET' for minimal
+          effects test.
+
+  paired: a logical indicating whether you want a paired t-test.
+
+var.equal: a logical variable indicating whether to treat the two
+          variances as being equal.
+
+     eqb: Equivalence bound expressed as a ratio. Can provide 1 value
+          (e.g., 1.25 for bounds of 0.8 and 1.25) or 2 specific values
+          that represent the lower and upper equivalence bounds (e.g.,
+          c(0.8, 1.25)).
+
+   alpha: alpha level (default = 0.05).
+
+    null: the ratio value under the null hypothesis (default = 1).
+
+ boot_ci: method for bootstrap confidence interval calculation: "stud"
+          (studentized, default), "basic" (basic bootstrap), or "perc"
+          (percentile bootstrap).
+
+       R: number of bootstrap replications (default = 1999).
+
+ formula: a formula of the form lhs ~ rhs where lhs is a numeric
+          variable giving the data values and rhs either 1 for a
+          one-sample or paired test or a factor with two levels giving
+          the corresponding groups. If lhs is of class "Pair" and rhs
+          is 1, a paired test is done.
+
+    data: an optional matrix or data frame (or similar: see
+          model.frame) containing the variables in the formula formula.
+          By default the variables are taken from environment(formula).
+
+  subset: an optional vector specifying a subset of observations to be
+          used.
+
+na.action: a function indicating what should happen when the data
+          contain NAs.
+
+_D_e_t_a_i_l_s:
+
+     The function implements a bootstrap method for log-transformed
+     TOST as recommended by He et al. (2022) and corresponds to the
+     proposal in Chapter 16 of Efron and Tibshirani (1994). This is
+     approximately equivalent to the percentile bootstrap method
+     mentioned by He et al. (2014).
+
+     For two-sample tests, the test is of \bar log(x) - \bar log(y)
+     which corresponds to testing the ratio of geometric means. For
+     paired samples, the test is of difference scores on the log scale,
+     z = log(x) - log(y) = log(x/y), which also corresponds to a ratio
+     test.
+
+     The bootstrap procedure follows these steps:
+
+        • Log-transform the data
+
+        • Perform resampling with replacement to generate bootstrap
+          samples
+
+        • For each bootstrap sample, calculate test statistics and
+          effect sizes
+
+        • Use the distribution of bootstrap results to compute p-values
+          and confidence intervals
+
+        • Back-transform for the ratio of means
+
+     Note that all input data must be positive (ratio scale with a true
+     zero) since log transformation is applied. The function will stop
+     with an error if any negative values are detected.
+
+     For details on the calculations in this function see
+     ‘vignette("robustTOST")’.
+
+_V_a_l_u_e:
+
+     An S3 object of class ‘"TOSTt"’ is returned containing the
+     following slots:
+
+        • "TOST": A table of class ‘"data.frame"’ containing two-tailed
+          t-test and both one-tailed results.
+
+        • "eqb": A table of class ‘"data.frame"’ containing equivalence
+          bound settings.
+
+        • "effsize": Table of class ‘"data.frame"’ containing effect
+          size estimates.
+
+        • "hypothesis": String stating the hypothesis being tested.
+
+        • "smd": List containing the results of the means ratio
+          calculation.
+
+            • Items include: d (means ratio estimate), dlow (lower CI
+              bound), dhigh (upper CI bound), d_df (degrees of freedom
+              for SMD), d_sigma (SE), d_lambda (non-centrality), J
+              (bias correction), smd_label (type of SMD), d_denom
+              (denominator calculation).
+
+        • "alpha": Alpha level set for the analysis.
+
+        • "method": Type of t-test.
+
+        • "decision": List included text regarding the decisions for
+          statistical inference.
+
+        • "boot": List containing the bootstrap samples.
+
+_P_u_r_p_o_s_e:
+
+     Use this function when:
+
+        • Your data is on a ratio scale (all values must be positive)
+
+        • You want to establish equivalence based on the ratio of means
+          rather than their difference
+
+        • Traditional parametric methods may not be appropriate due to
+          skewed distributions
+
+        • You need to analyze bioequivalence data where bounds are
+          expressed as ratios
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Efron, B., & Tibshirani, R. J. (1994). An introduction to the
+     bootstrap. CRC press.
+
+     He, Y., Deng, Y., You, C., & Zhou, X. H. (2022). Equivalence tests
+     for ratio of means in bioequivalence studies under crossover
+     design. Statistical Methods in Medical Research,
+     09622802221093721.
+
+     Food and Drug Administration (2014). Bioavailability and
+     Bioequivalence Studies Submitted in NDAs or INDs — General
+     Considerations. Center for Drug Evaluation and Research. Docket:
+     FDA-2014-D-0204.
+     https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-and-bioequivalence-studies-submitted-ndas-or-inds-general-considerations
+
+_S_e_e _A_l_s_o:
+
+     Other Robust tests: ‘boot_t_TOST()’, ‘boot_t_test()’,
+     ‘brunner_munzel()’, ‘log_TOST()’, ‘wilcox_TOST()’
+
+     Other TOST: ‘boot_t_TOST()’, ‘simple_htest()’, ‘t_TOST()’,
+     ‘tsum_TOST()’, ‘wilcox_TOST()’
+
+_E_x_a_m_p_l_e_s:
+
+     # Example 1: Two-Sample Test for Bioequivalence
+     # Generate ratio scale data (e.g., drug concentrations)
+     test_group <- rlnorm(30, meanlog = 3.5, sdlog = 0.4)
+     ref_group <- rlnorm(30, meanlog = 3.6, sdlog = 0.4)
+     
+     # FDA standard bioequivalence bounds (80% to 125%)
+     result <- boot_log_TOST(x = test_group,
+                             y = ref_group,
+                             eqb = 1.25,  # Creates bounds of 0.8 and 1.25
+                             R = 999)     # Reduce for demonstration
+     
+     # Example 2: Paired Sample Test
+     # Generate paired ratio scale data
+     n <- 20
+     baseline <- rlnorm(n, meanlog = 4, sdlog = 0.3)
+     followup <- baseline * rlnorm(n, meanlog = 0.05, sdlog = 0.2)
+     
+     # Test with asymmetric bounds
+     result <- boot_log_TOST(x = followup,
+                             y = baseline,
+                             paired = TRUE,
+                             eqb = c(0.85, 1.20),
+                             boot_ci = "perc")
+     
+
+ses_calc                package:TOSTER                 R Documentation
+
+_S_t_a_n_d_a_r_d_i_z_e_d _E_f_f_e_c_t _S_i_z_e (_S_E_S) _C_a_l_c_u_l_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Stable]*
+
+     Calculates non-SMD standardized effect sizes for group
+     comparisons. This function focuses on rank-based and
+     probability-based effect size measures, which are especially
+     useful for non-parametric analyses and when data do not meet
+     normality assumptions.
+
+_U_s_a_g_e:
+
+     ses_calc(x, ..., paired = FALSE, ses = "rb", alpha = 0.05)
+     
+     ## Default S3 method:
+     ses_calc(
+       x,
+       y = NULL,
+       paired = FALSE,
+       ses = c("rb", "odds", "logodds", "cstat"),
+       alpha = 0.05,
+       mu = 0,
+       ...
+     )
+     
+     ## S3 method for class 'formula'
+     ses_calc(formula, data, subset, na.action, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of data values.
+
+     ...: further arguments to be passed to or from methods.
+
+  paired: a logical indicating whether you want a paired t-test.
+
+     ses: a character string specifying the effect size measure to
+          calculate: - "rb": rank-biserial correlation (default) -
+          "odds": Wilcoxon-Mann-Whitney odds - "logodds":
+          Wilcoxon-Mann-Whitney log-odds - "cstat": concordance
+          statistic (C-statistic, equivalent to the area under the ROC
+          curve)
+
+   alpha: alpha level for confidence interval calculation (default =
+          0.05).
+
+       y: an optional (non-empty) numeric vector of data values.
+
+      mu: number indicating the value around which asymmetry (for
+          one-sample or paired samples) or shift (for independent
+          samples) is to be estimated (default = 0).
+
+ formula: a formula of the form lhs ~ rhs where lhs is a numeric
+          variable giving the data values and rhs either 1 for a
+          one-sample or paired test or a factor with two levels giving
+          the corresponding groups. If lhs is of class "Pair" and rhs
+          is 1, a paired test is done.
+
+    data: an optional matrix or data frame (or similar: see
+          model.frame) containing the variables in the formula formula.
+          By default the variables are taken from environment(formula).
+
+  subset: an optional vector specifying a subset of observations to be
+          used.
+
+na.action: a function which indicates what should happen when the data
+          contain NAs. Defaults to getOption("na.action").
+
+_D_e_t_a_i_l_s:
+
+     This function calculates standardized effect sizes that are not
+     standardized mean differences (SMDs). These effect sizes are
+     particularly useful for non-parametric analyses or when data
+     violate assumptions of normality.
+
+     The available effect size measures are:
+
+        • *Rank-biserial correlation ("rb")*: A correlation coefficient
+          based on ranks, ranging from -1 to 1. It can be interpreted
+          as the difference between the proportion of favorable pairs
+          and the proportion of unfavorable pairs. For independent
+          samples, this is equivalent to Cliff's delta.
+
+        • *Wilcoxon-Mann-Whitney odds ("odds")*: The ratio of the
+          probability that a randomly selected observation from group 1
+          exceeds a randomly selected observation from group 2, to the
+          probability of the reverse. Values range from 0 to infinity,
+          with 1 indicating no effect.
+
+        • *Wilcoxon-Mann-Whitney log-odds ("logodds")*: The natural
+          logarithm of the WMW odds. This transforms the odds scale to
+          range from negative infinity to positive infinity, with 0
+          indicating no effect.
+
+        • *Concordance statistic ("cstat")*: The probability that a
+          randomly selected observation from group 1 exceeds a randomly
+          selected observation from group 2. Also known as the common
+          language effect size or the area under the ROC curve. Values
+          range from 0 to 1, with 0.5 indicating no effect.
+
+     The function supports three study designs:
+
+        • One-sample design: Compares a single sample to a specified
+          value
+
+        • Two-sample independent design: Compares two independent
+          groups
+
+        • Paired samples design: Compares paired observations
+
+     For detailed information on calculation methods, see
+     ‘vignette("robustTOST")’.
+
+_V_a_l_u_e:
+
+     A data frame containing the following information:
+
+        • estimate: The effect size estimate
+
+        • lower.ci: Lower bound of the confidence interval
+
+        • upper.ci: Upper bound of the confidence interval
+
+        • conf.level: Confidence level (1-alpha)
+
+_P_u_r_p_o_s_e:
+
+     Use this function when:
+
+        • You want to report non-parametric effect size measures
+
+        • You need to quantify the magnitude of differences using ranks
+          or probabilities
+
+        • Your outcome variable is ordinal
+
+        • You want to complement results from Wilcoxon-Mann-Whitney
+          type test
+
+_S_e_e _A_l_s_o:
+
+     Other effect sizes: ‘boot_ses_calc()’, ‘boot_smd_calc()’,
+     ‘smd_calc()’
+
+_E_x_a_m_p_l_e_s:
+
+     # Example 1: Independent groups comparison (rank-biserial correlation)
+     set.seed(123)
+     group1 <- c(1.2, 2.3, 3.1, 4.6, 5.2, 6.7)
+     group2 <- c(3.5, 4.8, 5.6, 6.9, 7.2, 8.5)
+     ses_calc(x = group1, y = group2, ses = "rb")
+     
+     # Example 2: Using formula notation to calculate WMW odds
+     data(mtcars)
+     ses_calc(formula = mpg ~ am, data = mtcars, ses = "odds")
+     
+     # Example 3: Paired samples with concordance statistic
+     data(sleep)
+     with(sleep, ses_calc(x = extra[group == 1],
+                          y = extra[group == 2],
+                          paired = TRUE,
+                          ses = "cstat"))
+     
+
+rbs                   package:TOSTER                   R Documentation
+
+_N_o_n-_p_a_r_a_m_e_t_r_i_c _s_t_a_n_d_a_r_d_i_z_e_d _e_f_f_e_c_t _s_i_z_e_s (_r_e_p_l_i_c_a_t_e_s _o_f _s_e_s__c_a_l_c)
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     *[Superseded]*
+
+     Effect sizes for simple (one or two sample) non-parametric tests.
+     Suggested to use ses_calc function instead.
+
+_U_s_a_g_e:
+
+     rbs(x, y = NULL, mu = 0, conf.level = 0.95, paired = FALSE)
+     
+     np_ses(
+       x,
+       y = NULL,
+       mu = 0,
+       conf.level = 0.95,
+       paired = FALSE,
+       ses = c("rb", "odds", "logodds", "cstat")
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a (non-empty) numeric vector of data values.
+
+       y: an optional (non-empty) numeric vector of data values.
+
+      mu: a number indicating the value around which (a-)symmetry (for
+          one-sample or paired samples) or shift (for independent
+          samples) is to be estimated. See stats::wilcox.test.
+
+conf.level: confidence level of the interval.
+
+  paired: a logical indicating whether you want to calculate a paired
+          test.
+
+     ses: Rank-biserial (rb), odds (odds), and concordance probability
+          (cstat).
+
+_D_e_t_a_i_l_s:
+
+     This method was adapted from the effectsize R package. The
+     rank-biserial correlation is appropriate for non-parametric tests
+     of differences - both for the one sample or paired samples case,
+     that would normally be tested with Wilcoxon's Signed Rank Test
+     (giving the *matched-pairs* rank-biserial correlation) and for two
+     independent samples case, that would normally be tested with
+     Mann-Whitney's _U_ Test (giving *Glass'* rank-biserial
+     correlation). See stats::wilcox.test. In both cases, the
+     correlation represents the difference between the proportion of
+     favorable and unfavorable pairs / signed ranks (Kerby, 2014).
+     Values range from ‘-1’ indicating that all values of the second
+     sample are smaller than the first sample, to ‘+1’ indicating that
+     all values of the second sample are larger than the first sample.
+
+     In addition, the rank-biserial correlation can be transformed into
+     a concordance probability (i.e., probability of superiority) or
+     into a generalized odds (WMW odds or Agresti's generalized odds
+     ratio).
+
+  _T_i_e_s:
+
+       When tied values occur, they are each given the average of the
+       ranks that would have been given had no ties occurred. No other
+       corrections have been implemented yet.
+
+
+_V_a_l_u_e:
+
+     Returns a list of results including the rank biserial correlation,
+     logical indicator if it was a paired method, setting for mu, and
+     confidence interval.
+
+_C_o_n_f_i_d_e_n_c_e _I_n_t_e_r_v_a_l_s:
+
+     Confidence intervals for the standardized effect sizes are
+     estimated using the normal approximation (via Fisher's
+     transformation).
+
+_R_e_f_e_r_e_n_c_e_s:
+
+        • Cureton, E. E. (1956). Rank-biserial correlation.
+          Psychometrika, 21(3), 287-290.
+
+        • Glass, G. V. (1965). A ranking variable analogue of biserial
+          correlation: Implications for short-cut item analysis.
+          Journal of Educational Measurement, 2(1), 91-95.
+
+        • Kendall, M.G. (1948) Rank correlation methods. London:
+          Griffin.
+
+        • Kerby, D. S. (2014). The simple difference formula: An
+          approach to teaching nonparametric correlation. Comprehensive
+          Psychology, 3, 11-IT.
+
+        • King, B. M., & Minium, E. W. (2008). Statistical reasoning in
+          the behavioral sciences. John Wiley & Sons Inc.
+
+        • Cliff, N. (1993). Dominance statistics: Ordinal analyses to
+          answer ordinal questions. Psychological bulletin, 114(3),
+          494.
+
+        • Tomczak, M., & Tomczak, E. (2014). The need to report effect
+          size estimates revisited. An overview of some recommended
+          measures of effect size.
+
+

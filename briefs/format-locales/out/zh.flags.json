@@ -1,0 +1,1090 @@
+[
+ {
+  "id": "l:p-value",
+  "kind": "label",
+  "en": "p-value",
+  "current": "p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimate",
+  "kind": "label",
+  "en": "estimate",
+  "current": "估计值",
+  "jamovi": [
+   [
+    "estimate",
+    "系数"
+   ]
+  ]
+ },
+ {
+  "id": "l:estimates",
+  "kind": "label",
+  "en": "estimates",
+  "current": "估计值",
+  "jamovi": [
+   [
+    "estimates",
+    "系数"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of F",
+  "kind": "label",
+  "en": "p-value of F",
+  "current": "F 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:deviance",
+  "kind": "label",
+  "en": "deviance",
+  "current": "偏差",
+  "jamovi": [
+   [
+    "deviance",
+    "离差"
+   ]
+  ]
+ },
+ {
+  "id": "l:null deviance",
+  "kind": "label",
+  "en": "null deviance",
+  "current": "零偏差",
+  "jamovi": [
+   [
+    "deviance",
+    "离差"
+   ]
+  ]
+ },
+ {
+  "id": "l:log-likelihood",
+  "kind": "label",
+  "en": "log-likelihood",
+  "current": "对数似然",
+  "jamovi": [
+   [
+    "likelihood",
+    "似然法"
+   ]
+  ]
+ },
+ {
+  "id": "l:correlation",
+  "kind": "label",
+  "en": "correlation",
+  "current": "相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ]
+ },
+ {
+  "id": "l:observed",
+  "kind": "label",
+  "en": "observed",
+  "current": "观测值",
+  "jamovi": [
+   [
+    "observed",
+    "实际"
+   ]
+  ]
+ },
+ {
+  "id": "l:expected",
+  "kind": "label",
+  "en": "expected",
+  "current": "期望值",
+  "jamovi": [
+   [
+    "expected",
+    "理论"
+   ]
+  ]
+ },
+ {
+  "id": "l:group",
+  "kind": "label",
+  "en": "group",
+  "current": "组",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ]
+ },
+ {
+  "id": "l:scale",
+  "kind": "label",
+  "en": "scale",
+  "current": "尺度",
+  "jamovi": [
+   [
+    "scale",
+    "标度"
+   ]
+  ]
+ },
+ {
+  "id": "l:Mean Sq",
+  "kind": "label",
+  "en": "Mean Sq",
+  "current": "均方",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ]
+ },
+ {
+  "id": "l:linear predictors",
+  "kind": "label",
+  "en": "linear predictors",
+  "current": "线性预测值",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ],
+   [
+    "predictors",
+    "预测变量"
+   ]
+  ]
+ },
+ {
+  "id": "l:linear predictor",
+  "kind": "label",
+  "en": "linear predictor",
+  "current": "线性预测值",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ],
+   [
+    "predictor",
+    "预测变量"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QM",
+  "kind": "label",
+  "en": "p-value of QM",
+  "current": "QM 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QE",
+  "kind": "label",
+  "en": "p-value of QE",
+  "current": "QE 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of Q",
+  "kind": "label",
+  "en": "p-value of Q",
+  "current": "Q 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:factor levels",
+  "kind": "label",
+  "en": "factor levels",
+  "current": "因子水平",
+  "jamovi": [
+   [
+    "factor",
+    "因子分析"
+   ]
+  ]
+ },
+ {
+  "id": "l:difference",
+  "kind": "label",
+  "en": "difference",
+  "current": "差值",
+  "jamovi": [
+   [
+    "difference",
+    "差异"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum R-squared",
+  "kind": "label",
+  "en": "maximum R-squared",
+  "current": "最大 R²",
+  "jamovi": [
+   [
+    "maximum",
+    "最大值"
+   ]
+  ]
+ },
+ {
+  "id": "l:total sum of squares",
+  "kind": "label",
+  "en": "total sum of squares",
+  "current": "总平方和",
+  "jamovi": [
+   [
+    "total",
+    "合计"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "组内总平方和",
+  "jamovi": [
+   [
+    "total",
+    "合计"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value adjustment",
+  "kind": "label",
+  "en": "p-value adjustment",
+  "current": "p 值校正",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:adjusted p-value",
+  "kind": "label",
+  "en": "adjusted p-value",
+  "current": "校正后 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "l:Pearson residuals",
+  "kind": "label",
+  "en": "Pearson residuals",
+  "current": "Pearson 残差",
+  "jamovi": [
+   [
+    "pearson residuals",
+    "皮尔逊残差"
+   ]
+  ]
+ },
+ {
+  "id": "l:SE of restricted mean",
+  "kind": "label",
+  "en": "SE of restricted mean",
+  "current": "限制平均数的标准误",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ]
+ },
+ {
+  "id": "l:restricted mean",
+  "kind": "label",
+  "en": "restricted mean",
+  "current": "限制平均数",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ]
+ },
+ {
+  "id": "l:summary measure",
+  "kind": "label",
+  "en": "summary measure",
+  "current": "汇总指标",
+  "jamovi": [
+   [
+    "measure",
+    "估算值"
+   ],
+   [
+    "summary",
+    "摘要"
+   ]
+  ]
+ },
+ {
+  "id": "l:measure",
+  "kind": "label",
+  "en": "measure",
+  "current": "测度",
+  "jamovi": [
+   [
+    "measure",
+    "估算值"
+   ]
+  ]
+ },
+ {
+  "id": "l:hypothesis",
+  "kind": "label",
+  "en": "hypothesis",
+  "current": "假设",
+  "jamovi": [
+   [
+    "hypothesis",
+    "假设检验"
+   ]
+  ]
+ },
+ {
+  "id": "l:sensitivity",
+  "kind": "label",
+  "en": "sensitivity",
+  "current": "敏感度",
+  "jamovi": [
+   [
+    "sensitivity",
+    "灵敏度"
+   ]
+  ]
+ },
+ {
+  "id": "l:range",
+  "kind": "label",
+  "en": "range",
+  "current": "范围",
+  "jamovi": [
+   [
+    "range",
+    "全距"
+   ]
+  ]
+ },
+ {
+  "id": "l:degree",
+  "kind": "label",
+  "en": "degree",
+  "current": "次数",
+  "jamovi": [
+   [
+    "degree",
+    "度"
+   ]
+  ]
+ },
+ {
+  "id": "l:accuracy",
+  "kind": "label",
+  "en": "accuracy",
+  "current": "准确率",
+  "jamovi": [
+   [
+    "accuracy",
+    "准确度"
+   ]
+  ]
+ },
+ {
+  "id": "l:deviation",
+  "kind": "label",
+  "en": "deviation",
+  "current": "偏差",
+  "jamovi": [
+   [
+    "deviation",
+    "离差"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "备择假设: 真实{name}不等于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "备择假设: 真实{name}小于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "备择假设: 真实{name}大于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "{level}% 置信区间:",
+  "jamovi": [
+   [
+    "level",
+    "水平"
+   ]
+  ]
+ },
+ {
+  "id": "m:estimates",
+  "kind": "message",
+  "en": "sample estimates:",
+  "current": "样本估计值:",
+  "jamovi": [
+   [
+    "estimates",
+    "系数"
+   ]
+  ]
+ },
+ {
+  "id": "m:fStatistic",
+  "kind": "message",
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "current": "F 统计量: {value}，自由度为 {numdf} 和 {dendf}，p 值: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "收敛时的 REML 准则: {value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "似然比检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Wald 检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "得分(log-rank)检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "卡方 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "调节变量检验: QM(自由度 {df}) = {value}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ]
+ },
+ {
+  "id": "m:arimaFit",
+  "kind": "message",
+  "en": "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
+  "current": "sigma² = {sigma2}，对数似然 = {loglik}，AIC = {aic}",
+  "jamovi": [
+   [
+    "likelihood",
+    "似然法"
+   ]
+  ]
+ },
+ {
+  "id": "t:One Sample t-test",
+  "kind": "term",
+  "en": "One Sample t-test",
+  "current": "单样本 t 检验",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "单样本T检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:F test to compare two variances",
+  "kind": "term",
+  "en": "F test to compare two variances",
+  "current": "比较两个方差的 F 检验",
+  "jamovi": [
+   [
+    "compare",
+    "对比"
+   ],
+   [
+    "f test",
+    "F检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Bartlett test of homogeneity of variances",
+  "kind": "term",
+  "en": "Bartlett test of homogeneity of variances",
+  "current": "方差齐性的 Bartlett 检验",
+  "jamovi": [
+   [
+    "bartlett",
+    "Bartlett 法"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mood two-sample test of scale",
+  "kind": "term",
+  "en": "Mood two-sample test of scale",
+  "current": "尺度的 Mood 两样本检验",
+  "jamovi": [
+   [
+    "scale",
+    "标度"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum exact test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum exact test",
+  "current": "Wilcoxon 秩和精确检验",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Wilcoxon 秩和检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Friedman rank sum test",
+  "kind": "term",
+  "en": "Friedman rank sum test",
+  "current": "Friedman 秩和检验",
+  "jamovi": [
+   [
+    "friedman",
+    "Friedman检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Shapiro-Wilk normality test",
+  "kind": "term",
+  "en": "Shapiro-Wilk normality test",
+  "current": "Shapiro-Wilk 正态性检验",
+  "jamovi": [
+   [
+    "shapiro-wilk",
+    "Shapiro-Wilk检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson chi-square normality test",
+  "kind": "term",
+  "en": "Pearson chi-square normality test",
+  "current": "Pearson 卡方正态性检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's Chi-squared test",
+  "kind": "term",
+  "en": "Pearson's Chi-squared test",
+  "current": "Pearson 卡方检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's Chi-squared test with Yates' continuity correction",
+  "kind": "term",
+  "en": "Pearson's Chi-squared test with Yates' continuity correction",
+  "current": "Pearson 卡方检验 (Yates 连续性校正)",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's 'N-1' Chi-squared test",
+  "kind": "term",
+  "en": "Pearson's 'N-1' Chi-squared test",
+  "current": "Pearson 的 'N-1' 卡方检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Fisher's Exact Test for Count Data",
+  "kind": "term",
+  "en": "Fisher's Exact Test for Count Data",
+  "current": "计数数据的 Fisher 精确检验",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Central Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "current": "中心 Fisher 精确检验 (mid-p 版本)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:One-sided Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "current": "单侧 Fisher 精确检验 (mid-p 版本)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Exact binomial test",
+  "kind": "term",
+  "en": "Exact binomial test",
+  "current": "精确二项检验",
+  "jamovi": [
+   [
+    "binomial test",
+    "二项分布检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Cochran-Mantel-Haenszel test",
+  "kind": "term",
+  "en": "Cochran-Mantel-Haenszel test",
+  "current": "Cochran-Mantel-Haenszel 检验",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mantel-Haenszel chi-squared test with continuity correction",
+  "kind": "term",
+  "en": "Mantel-Haenszel chi-squared test with continuity correction",
+  "current": "Mantel-Haenszel 卡方检验 (连续性校正)",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mantel-Haenszel chi-squared test without continuity correction",
+  "kind": "term",
+  "en": "Mantel-Haenszel chi-squared test without continuity correction",
+  "current": "Mantel-Haenszel 卡方检验 (无连续性校正)",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear-by-Linear Association Test",
+  "kind": "term",
+  "en": "Linear-by-Linear Association Test",
+  "current": "线性与线性关联检验",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's product-moment correlation",
+  "kind": "term",
+  "en": "Pearson's product-moment correlation",
+  "current": "Pearson 积矩相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ],
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Spearman's rank correlation rho",
+  "kind": "term",
+  "en": "Spearman's rank correlation rho",
+  "current": "Spearman 秩相关 rho",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ],
+   [
+    "spearman",
+    "Spearman系数"
+   ]
+  ]
+ },
+ {
+  "id": "t:Kendall's rank correlation tau",
+  "kind": "term",
+  "en": "Kendall's rank correlation tau",
+  "current": "Kendall 秩相关 tau",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ]
+ },
+ {
+  "id": "t:Rank correlation test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "current": "漏斗图不对称性的秩相关检验",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "二项分布比例差的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ],
+   [
+    "difference",
+    "差异"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "二项分布比例差的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ],
+   [
+    "difference",
+    "差异"
+   ]
+  ]
+ },
+ {
+  "id": "t:proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "二项分布比例的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ]
+  ]
+ },
+ {
+  "id": "t:approximate correlation power calculation (arctangh transformation)",
+  "kind": "term",
+  "en": "approximate correlation power calculation (arctangh transformation)",
+  "current": "相关近似的功效计算 (反双曲正切变换)",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ]
+ },
+ {
+  "id": "t:One ROC curve power calculation",
+  "kind": "term",
+  "en": "One ROC curve power calculation",
+  "current": "单条 ROC 曲线的功效计算",
+  "jamovi": [
+   [
+    "roc curve",
+    "ROC曲线"
+   ]
+  ]
+ },
+ {
+  "id": "t:n is number in *each* group",
+  "kind": "term",
+  "en": "n is number in *each* group",
+  "current": "n 为*每组*的样本数",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ]
+ },
+ {
+  "id": "t:n is number in each group",
+  "kind": "term",
+  "en": "n is number in each group",
+  "current": "n 为每组的样本数",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in means",
+  "kind": "term",
+  "en": "difference in means",
+  "current": "均值之差",
+  "jamovi": [
+   [
+    "difference",
+    "差异"
+   ]
+  ]
+ },
+ {
+  "id": "t:correlation",
+  "kind": "term",
+  "en": "correlation",
+  "current": "相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in proportions",
+  "kind": "term",
+  "en": "difference in proportions",
+  "current": "比例差异",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "比例间的差异"
+   ]
+  ]
+ },
+ {
+  "id": "t:binomial",
+  "kind": "term",
+  "en": "binomial",
+  "current": "二项",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ]
+  ]
+ },
+ {
+  "id": "t:Gamma",
+  "kind": "term",
+  "en": "Gamma",
+  "current": "Gamma",
+  "jamovi": [
+   [
+    "gamma",
+    "Gamma系数"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.estimate",
+  "kind": "explain",
+  "en": "Estimate(s) of the parameter being tested.",
+  "current": "被检验参数的估计值。",
+  "jamovi": [
+   [
+    "estimate",
+    "系数"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.pValue",
+  "kind": "explain",
+  "en": "p-value of the test.",
+  "current": "检验的 p 值。",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,268 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bpwr.R (1.35.1 P3t, the tests area's group B: effect sizes and power): pwr's ten power functions on their options with an extra factor `solve`, the quantity left NULL (default: power; the others given typical values where their level is the default), and cohen.ES (test as an extra factor).",
+  "seeds": [
+    1351631,
+    1351632,
+    1351633,
+    1351634,
+    1351635,
+    1351636,
+    1351637
+  ],
+  "functions": {
+    "pwr.t.test": {
+      "export": "pwrTTest",
+      "factors": [
+        "n",
+        "d",
+        "sigLevel",
+        "power",
+        "type",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "n",
+          "d",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.t2n.test": {
+      "export": "pwrT2nTest",
+      "factors": [
+        "n1",
+        "n2",
+        "d",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "n1",
+          "n2",
+          "d",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.2p.test": {
+      "export": "pwr2pTest",
+      "factors": [
+        "h",
+        "n",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "h",
+          "n",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.2p2n.test": {
+      "export": "pwr2p2nTest",
+      "factors": [
+        "h",
+        "n1",
+        "n2",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "h",
+          "n1",
+          "n2",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.p.test": {
+      "export": "pwrPTest",
+      "factors": [
+        "h",
+        "n",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "h",
+          "n",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.norm.test": {
+      "export": "pwrNormTest",
+      "factors": [
+        "d",
+        "n",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "d",
+          "n",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.r.test": {
+      "export": "pwrRTest",
+      "factors": [
+        "n",
+        "r",
+        "sigLevel",
+        "power",
+        "alternative",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "n",
+          "r",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.chisq.test": {
+      "export": "pwrChisqTest",
+      "factors": [
+        "w",
+        "N",
+        "df",
+        "sigLevel",
+        "power",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "w",
+          "N",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.anova.test": {
+      "export": "pwrAnovaTest",
+      "factors": [
+        "k",
+        "n",
+        "f",
+        "sigLevel",
+        "power",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "k",
+          "n",
+          "f",
+          "sigLevel"
+        ]
+      }
+    },
+    "pwr.f2.test": {
+      "export": "pwrF2Test",
+      "factors": [
+        "u",
+        "v",
+        "f2",
+        "sigLevel",
+        "power",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "u",
+          "v",
+          "f2",
+          "sigLevel"
+        ]
+      }
+    },
+    "cohen.ES": {
+      "export": "cohenES",
+      "factors": [
+        "size",
+        "test"
+      ],
+      "extra": {
+        "test": [
+          "default",
+          "t",
+          "r",
+          "anov",
+          "chisq",
+          "f2"
+        ]
+      }
+    }
+  }
+}

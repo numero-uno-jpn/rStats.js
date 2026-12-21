@@ -1,0 +1,91 @@
+== a ==
+a poisson : 2ll -16.3260679055 coef 0.35539404 1.37475539  S -3.02388 
+a default WARNING: iteration limit reached 
+a default WARNING: alternation limit reached 
+a default : theta 7823.108839 SE 217282 2ll -16.3264534604 coef 0.3555523 1.3745300 iter 1 
+a tight   : theta 1423109261.46 SE 7.13457e+11 2ll -16.3260498047 coef 0.35539404 1.37475538 iter 2 
+a init    : theta 2.25158211573 SE 4.18081 2ll -16.1891846906 coef 0.55181689 1.09095059 iter 1 
+a theta.ml at the Poisson means: 1423109261.46 
+== b ==
+b poisson : 2ll -71.9975449326 coef 1.12346111 0.83412015  S -25.6305 
+b default WARNING: iteration limit reached 
+b default WARNING: alternation limit reached 
+b default : theta 682.011904255 SE 1994.21 2ll -72.02196367 coef 1.14978838 0.82589927 iter 1 
+b tight ERROR: missing value where TRUE/FALSE needed 
+b init    : theta 2.9287211067 SE 2.0792 2ll -70.6460942453 coef 1.84744008 0.57649698 iter 1 
+b theta.ml at the Poisson means ERROR: missing value where TRUE/FALSE needed 
+== c ==
+c poisson : 2ll -49.9249578291 coef 0.43696904 1.28126305  S -80.7382 
+c default WARNING: iteration limit reached 
+c default WARNING: alternation limit reached 
+c default : theta 15336.7333194 SE 134037 2ll -49.9295053583 coef 0.43349495 1.28209875 iter 1 
+c tight   : theta 121991151.171 SE 85338652792 2ll -49.9249601364 coef 0.43696859 1.28126316 iter 3 
+c init WARNING: alternation limit reached 
+c init    : theta 563.388483045 SE 1791.09 2ll -49.9221811787 coef 0.37114771 1.29699586 iter 1 
+c theta.ml at the Poisson means WARNING: estimate truncated at zero 
+c theta.ml at the Poisson means WARNING: iteration limit reached 
+c theta.ml at the Poisson means: 0 
+== d ==
+d poisson : 2ll -16.2686103259 coef -0.099326384  0.961682970  S -0.253512 
+d default WARNING: iteration limit reached 
+d default WARNING: alternation limit reached 
+d default : theta 1852.50349524 SE 88425.1 2ll -16.268743756 coef -0.098888729  0.961153218 iter 1 
+d tight WARNING: NaNs produced 
+d tight   : theta 2413893363 SE NaN 2ll -16.2686157227 coef -0.099326384  0.961682970 iter 2 
+d init    : theta 2.92061491939 SE 7.15764 2ll -16.1770759917 coef 0.026672508 0.802470670 iter 1 
+d theta.ml at the Poisson means WARNING: NaNs produced 
+d theta.ml at the Poisson means: 2413893363 
+== e ==
+e poisson : 2ll -73.3819981996 coef 1.1371026 0.9532189  S -43.3007 
+e default WARNING: iteration limit reached 
+e default WARNING: alternation limit reached 
+e default : theta 203.202672463 SE 340.324 2ll -73.4571932249 coef 1.21764731 0.92541192 iter 2 
+e tight WARNING: NaNs produced 
+e tight   : theta 14308578429.4 SE NaN 2ll -73.3817138672 coef 1.1371026 0.9532189 iter 2 
+e init    : theta 0.997016979989 SE 0.644876 2ll -69.1528634877 coef 2.15026847 0.54885864 iter 1 
+e theta.ml at the Poisson means WARNING: NaNs produced 
+e theta.ml at the Poisson means: 14308578429.4 
+== f ==
+f poisson : 2ll -73.6996812769 coef 1.05614916 0.85656102  S -33.9251 
+f default WARNING: iteration limit reached 
+f default WARNING: alternation limit reached 
+f default : theta 104.031385844 SE 178.464 2ll -73.7136860947 coef 1.18701399 0.81529231 iter 3 
+f tight   : theta 21855654901.2 SE 1.18071e+12 2ll -73.6997070312 coef 1.05614916 0.85656102 iter 2 
+f init    : theta 2.40588582338 SE 1.82617 2ll -71.9224963858 coef 1.82730327 0.58223641 iter 1 
+f theta.ml at the Poisson means: 21855654901.2 
+== g ==
+g poisson : 2ll -44.3847503731 coef 1.29205240 0.59611683  S -4.07286 
+g default WARNING: iteration limit reached 
+g default WARNING: alternation limit reached 
+g default : theta 3506.77413639 SE 56017.5 2ll -44.3858965968 coef 1.29264856 0.59565785 iter 1 
+g tight   : theta 1130448436.62 SE 2.63777e+11 2ll -44.384765625 coef 1.29205241 0.59611683 iter 2 
+g init WARNING: alternation limit reached 
+g init    : theta 4.49087148023 SE 6.11934 2ll -44.3085652942 coef 1.44716441 0.46591973 iter 1 
+g theta.ml at the Poisson means: 1130448436.62 
+== h ==
+h poisson : 2ll -83.6953779662 coef 0.95803578 1.02544571  S -151.173 
+h default ERROR: NA/NaN/Inf in 'x' 
+h default WARNING: step size truncated due to divergence 
+h tight ERROR: NA/NaN/Inf in 'x' 
+h tight WARNING: step size truncated due to divergence 
+h init    : theta 1.38020103943 SE 0.87972 2ll -78.8721136747 coef 2.17389493 0.62204992 iter 1 
+h theta.ml at the Poisson means: 8.21960211219e-05 
+== i ==
+i poisson : 2ll -41.5228874258 coef 0.40510033 1.10909992  S -58.9417 
+i default WARNING: alternation limit reached 
+i default : theta 6.25448721519 SE 6.48449 2ll -40.6526561371 coef 0.74552247 0.97807338 iter 1 
+i tight   : theta 6.25448719343 SE 6.48449 2ll -40.6526561371 coef 0.74552247 0.97807338 iter 1 
+i init    : theta 6.25448719343 SE 6.48449 2ll -40.6526561371 coef 0.74552247 0.97807338 iter 1 
+i theta.ml at the Poisson means: 9.87991743241 
+== j ==
+j poisson : 2ll -15.5374573644 coef -0.71833406  1.70394662  S -6.89977 
+j default : theta 1.28008416207 SE 2.36028 2ll -15.4073359161 coef -0.30020234  1.41666231 iter 1 
+j tight   : theta 1.28008416321 SE 2.36028 2ll -15.4073359161 coef -0.30020234  1.41666231 iter 1 
+j init    : theta 1.28008416321 SE 2.36028 2ll -15.4073359161 coef -0.30020234  1.41666231 iter 1 
+j theta.ml at the Poisson means: 1.22905154742 
+== k ==
+k poisson : 2ll -50.5738118252 coef -0.89436377  1.24417230  S 1.88794 
+k default : theta 4.2011167782 SE 3.28954 2ll -45.2750807364 coef 0.20248334 0.95813331 iter 1 
+k tight   : theta 4.20111678087 SE 3.28954 2ll -45.2750807364 coef 0.20248334 0.95813331 iter 1 
+k init    : theta 4.20111678087 SE 3.28954 2ll -45.2750807364 coef 0.20248334 0.95813331 iter 1 
+k theta.ml at the Poisson means: 7.20710234996 

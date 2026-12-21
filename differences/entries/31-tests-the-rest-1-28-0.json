@@ -1,0 +1,1048 @@
+{
+  "section": {
+    "en": "Tests, the rest (1.28.0)",
+    "ja": "検定の残り (1.28.0)"
+  },
+  "entries": [
+    {
+      "id": "D0885",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Exact simultaneous probabilities**: the single-step many-to-one p-values (`kwManyOneConoverTest`,\n  `frdManyOneNemenyiTest`) are the exact multivariate t and normal probabilities; R integrates them at random (pmvt,\n  and pmvnorm with abseps 1e−3: up to 1e−4 off, varying with the seed; exact for three groups). The studentized-range\n  p-values use rStats.js's ptukey (R's: about 8 digits; 0 below about 1e−12).",
+        "ja": "- **同時確率は厳密**: 多対一の single-step の p 値 (`kwManyOneConoverTest`・`frdManyOneNemenyiTest`) は多変量 t・正規の確率を\n  厳密に計算します。R は乱数で積分します (pmvt と、abseps 1e−3 の pmvnorm。最大 1e−4 ずれ、乱数の種で変わる。3 群では厳密)。\n  スチューデント化範囲の p 値は rStats.js の ptukey を使います (R のものは約 8 桁、1e−12 程度より小さいと 0)。"
+      },
+      "functions": [
+        "frdManyOneNemenyiTest",
+        "kwManyOneConoverTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:Exact",
+        "topic:p-values",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0886",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Conover's statistics with groups constant within**: the denominator is computed as the within-group sum of\n  squares of the ranks, exactly 0 there, so the statistics are infinite (R: 1.4e8, its N − 1 − H rounding to about\n  1e−15); the p-values are 0 in both.",
+        "ja": "- **群の中が一定のときの Conover の統計量**: 分母を順位の群内平方和として計算するので、そこでちょうど 0 になり、統計量は\n  無限大です (R は N − 1 − H が約 1e−15 に丸まり 1.4e8)。p 値はどちらも 0 です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D0887",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Where R stops or gives NA**: with two groups kwManyOneConoverTest, williamsTest and shirleyWilliamsTest (\"subscript\n  out of bounds\") and frdManyOneNemenyiTest (\"'sigma' not specified\") compute the single comparison; a group of one\n  observation in scheffeTest and williamsTest (R: NA everywhere) is left out of the pooled variance; character group\n  labels are accepted (R: \"all group levels must be finite\"). Groups constant within are an error in scheffeTest,\n  scheffePostHoc and williamsTest (\"the pooled within-group variance is 0\", as tukeyTest; R: Inf); missing values in a\n  block design are an error with a clear message (R: an error about dimnames).",
+        "ja": "- **R が止まるか NA を返す所**: 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest (\"subscript out of bounds\")\n  と frdManyOneNemenyiTest (\"'sigma' not specified\") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例\n  だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は \"all group levels must be\n  finite\")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した\n  群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0888",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Shirley-Williams's groups are selected by label**: R re-ranks the first observations in the data's order, which\n  gives NA and 0 for data not sorted by dose; for sorted data both agree. The permutation p-values follow R's random\n  stream after `setSeed`.",
+        "ja": "- **Shirley-Williams の群はラベルで選びます**: R はデータの並び順で先頭の観測を順位付けし直すので、用量の順に並んで\n  いないデータでは NA や 0 になります。並んだデータでは同じ値です。並べ替えの p 値は `setSeed` の後で R の乱数列に従います。"
+      },
+      "functions": [
+        "setSeed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:random-numbers"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:base-r",
+        "topic:output",
+        "topic:p-values",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0889",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Williams's critical values** are PMCMRplus's (Williams's tables read from its output: df 5 to 120 and ∞, doses 2 to\n  10, the β correction for n₀/nᵢ, linear interpolation in df); above df 1e6 the infinite-df value is used (R: NA). The\n  matrix form of the Friedman-type tests labels the groups \"1\", \"2\", ... (R: the column names).",
+        "ja": "- **Williams の臨界値**は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、\n  n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の\n  検定の行列の形は、群を \"1\"、\"2\"、… と呼びます (R は列の名前)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:lookup-table",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D0890",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  Obuchowski's variance is Obuchowski and McClish's equation 4, as pROC's var: it leaves out the A-B covariance term on\n  purpose, so that planned sample sizes are conservative (the paper's pp. 1532 and 1534); it therefore differs from\n  covRoc of the curve with itself (pROC's cov keeps the cross terms, equation 5): larger for a full AUC, and for a\n  partial AUC sometimes smaller. From 1.28.0 to 1.44.6 rStats.js added\n  the term, taking pROC's omission for an oversight (R005); 1.44.7 follows equation 4 again. For a corrected partial\n  AUC Obuchowski's variance is scaled by the correction (pROC returns the uncorrected one). powerRocTest of partial\n  curves uses the bootstrap by default, as pROC's help says (pROC stops with \"DeLong method is not supported for\n  partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a significance level outside (0, 1) and\n  a negative variance of the difference are errors (R: 1.68, NaN); a perfect curve (a variance of 0 under the\n  alternative) is an error since 1.34.0 (D0992).",
+        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。Obuchowski の分散は、pROC の var と同じく\n  Obuchowski と McClish の式 4 です。標本サイズの計画を保守的にするため A-B の共分散の項を意図して外しており (論文の\n  1532・1534 ページ)、そのため曲線自身との covRoc とは違います (pROC の cov は式 5 の交差項を含みます)。全体の AUC\n  では大きく、部分 AUC では小さくなることもあります。1.28.0 から\n  1.44.6 までの rStats.js は、pROC の省略を見落としとみなしてこの項を入れていました (R005)。1.44.7 から式 4 に戻しました。\n  補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の値を返します)。部分 AUC の\n  powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong method is not supported for\n  partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の有意水準と負になる差の\n  分散はエラーです (R は 1.68、NaN)。完全な曲線 (対立仮説の下の分散が 0) は 1.34.0 からエラーです (D0992)。"
+      },
+      "functions": [
+        "ciAuc",
+        "covRoc",
+        "powerRocTest",
+        "varRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "Obuchowski and McClish (1997) equation 4 leaves out the A-B covariance on purpose (pp. 1532, 1534), and pROC documents it (issue #168, 2026-11-27); confirmed in the paper by the outside reader on 2026-12-15 (experiments/r005-obuchowski-paper.md). rStats.js follows equation 4 again from 1.44.7."
+      },
+      "reports": [
+        "R005"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15",
+        "note": "1.44.7: the A-B term withdrawn (the paper's equation 4, as pROC: R005, experiments/r005-obuchowski-paper.md); the other points unchanged"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:hypothesis-tests"
+        ],
+        "remove": [
+          "area:descriptive-statistics"
+        ]
+      },
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:random",
+        "topic:scale",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0992",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`powerRocTest` with a variance of 0 under the alternative** (an AUC of 0 or 1, a perfect curve; one curve, two curves or parameters) is a RangeError (\"the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined\"); pROC's power.roc.test gives NaN (0 / 0). Before 1.34.0 rStats.js returned the limits (power 1).",
+        "ja": "- **対立仮説の下の分散が 0 の `powerRocTest`** (AUC 0 か 1、完全な曲線。1 曲線・2 曲線・パラメータのどの形でも) は RangeError です (\"the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined\")。pROC の power.roc.test は NaN (0 / 0) を返します。1.34.0 より前の rStats.js は極限 (検出力 1) を返していました。"
+      },
+      "functions": [
+        "powerRocTest"
+      ],
+      "rFunctions": [
+        "pROC::power.roc.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts",
+        "experiments/check134-final-log.md",
+        "test/tests128.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0891",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in\n  PMCMRplus either), power.williams.test, pROC's ci.se, ci.sp and ci.thresholds and the inputs sensitivity/specificity of coords and ci.coords, smoothing by fitdistr or logcondens; the plots\n  themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068.)",
+        "ja": "- 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定\n  (PMCMRplus にもない)、power.williams.test、pROC の ci.se・ci.sp・ci.thresholds と coords・ci.coords の input sensitivity/specificity、fitdistr・logcondens による平滑化、図そのもの。(pROC の Venkatraman の検定、平滑化した曲線、多クラスの曲線、ci.coords は 1.35.0 で足しました: D1067、D1068。)"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
+      },
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:DescTools",
+        "pkg:PMCMRplus",
+        "pkg:pROC",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1067",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **roc.test's unpaired Venkatraman test** (`rocTest` with `method: \"venkatraman\"`, 1.35.0): pROC pools the proportion of cases as (m₁ + m₂)/(2 N₁) instead of (m₁ + m₂)/(N₁ + N₂), so with curves of different sizes the statistic depends on which curve is first (0.1920 and 0.1639 for the two orders of one pair; 0.1866 for both with the right proportion). rStats.js uses (m₁ + m₂)/(N₁ + N₂); with N₁ = N₂ the values are pROC's.",
+        "ja": "- **roc.test の対応のない Venkatraman の検定** (`method: \"venkatraman\"` の `rocTest`、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) でなく (m₁ + m₂)/(2 N₁) でまとめるため、大きさの違う曲線ではどちらを先に渡すかで統計量が変わります (ある 1 組の 2 つの順で 0.1920 と 0.1639。正しい割合ではどちらも 0.1866)。rStats.js は (m₁ + m₂)/(N₁ + N₂) を使います。N₁ = N₂ なら pROC と同じ値です。"
+      },
+      "functions": [
+        "rocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the statistic changes with the order of two curves of different sizes (0.1920 and 0.1639), which a pooled proportion over both curves (0.1866) does not; pROC's values are reproduced with (m1 + m2)/(2 N1)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag-venk1.R",
+        "experiments/feat135-diag-log.md",
+        "oracle/rocvenkatraman.R",
+        "test/rocTest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC"
+      ]
+    },
+    {
+      "id": "D1068",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = \"omit\" pROC misaligns the replicates (the warning \"'drop' argument will be ignored\", a specificity interval [0.5, 1, 8]); rStats.js leaves the replicate out with the warning \"NA value(s) produced during bootstrap were ignored.\", as pROC's help says. The ties of the best threshold are found exactly, as in coords, so a replicate where pROC's rounded criterion misses a tie can give another threshold (\"random\": a lower limit −0.229 instead of −0.31 in one case). A non-stratified replicate without controls or cases is left out with the same warning (pROC stops, as in ci.auc).",
+        "ja": "- **最良の閾値での ci.coords** (`ciCoords`、1.35.0): best.policy = \"omit\" で pROC は反復の列をずらします (警告 \"'drop' argument will be ignored\"、特異度の区間 [0.5, 1, 8])。rStats.js はヘルプのとおりその反復を除き、警告 \"NA value(s) produced during bootstrap were ignored.\" を返します。最良の閾値の同順位は coords と同じく厳密に見つけるため、pROC の丸めた基準が同順位を見落とす反復では別の閾値になることがあります (\"random\" のある件で下限 −0.31 に対して −0.229)。層別しない反復で対照か症例がないものは同じ警告で除きます (pROC は ci.auc と同じく停止します)。"
+      },
+      "functions": [
+        "ciCoords"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "with best.policy \"omit\" the bootstrap's columns are misaligned (the warning \"'drop' argument will be ignored\" and a specificity interval [0.5, 1, 8])"
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/cicoords.R",
+        "experiments/feat135-diag-log.md",
+        "test/ciCoords.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:interface",
+        "topic:intervals",
+        "topic:output",
+        "topic:random",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D0991",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`manyOneUTest` with all values tied**: the U statistics are NaN; R's single-step adjustment (pmvnorm) fails on the NaN limits (\"'lower' not specified or contains NA\"), rStats.js returns NaN, as the other rank comparisons do.",
+        "ja": "- **すべて同順位の `manyOneUTest`**: U 統計量は NaN です。R の single-step の調整 (pmvnorm) は NaN の限界で失敗し (\"'lower' not specified or contains NA\")、rStats.js はほかの順位の比較と同じく NaN を返します。"
+      },
+      "functions": [
+        "manyOneUTest"
+      ],
+      "rFunctions": [
+        "PMCMRplus::manyOneUTest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:degenerate",
+        "topic:ties"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D0990",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`dunnettTest` and `williamsTest` with two groups** (one comparison): PMCMRplus fails with \"subscript out of bounds\"; rStats.js gives the single comparison.",
+        "ja": "- **2 群 (比較 1 つ) の `dunnettTest` と `williamsTest`**: PMCMRplus は \"subscript out of bounds\" で失敗します。rStats.js はその 1 つの比較を返します。"
+      },
+      "functions": [
+        "dunnettTest",
+        "williamsTest"
+      ],
+      "rFunctions": [
+        "PMCMRplus::dunnettTest",
+        "PMCMRplus::williamsTest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 2; PMCMRplus 1.9.12 and 1.9.13): with one treatment group dunnettTest builds the correlation matrix and williamsTest looks up its table of critical values as if there were two or more"
+      },
+      "reports": [
+        "R063"
+      ],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts",
+        "experiments/reports135-chatgpt-answer.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D1352",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The covariance of two ROC curves of one response with a missing predictor value** (`covRoc`, 1.35.1): rStats.js pairs the curves on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (1.6835e-4, where its value on the complete cases is rStats.js's 1.1185e-4).",
+        "ja": "- **予測変数に欠測値がある 1 つの応答の 2 つの ROC 曲線の共分散** (`covRoc`, 1.35.1): rStats.js は (rocTest や pROC の roc.test と同じく) 完全な観測で曲線を対にします。pROC の cov は停止する (\"incompatible dimensions\"、\"subscript out of bounds\") か、曲線をそのまま取ります (完全な症例での値が rStats.js の 1.1185e-4 のところ、1.6835e-4)。"
+      },
+      "functions": [
+        "covRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3u-covna1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1353",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with \"NaNs produced\"); rStats.js bootstraps var, var and cov.",
+        "ja": "- **ブートストラップを使った 2 つの ROC 曲線の検出力** (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は \"NaNs produced\" とともに NaN)。rStats.js は var、var、cov をブートストラップします。"
+      },
+      "functions": [
+        "powerRocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3u-powboot1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:random",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1354",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rocTest of two curves with partialAuc** (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054).",
+        "ja": "- **partialAuc を指定した 2 つの曲線の rocTest** (`rocTest`, 1.35.1): rStats.js は partialAuc を適用します (DeLong の検定では拒否します)。pROC の 2 つの roc オブジェクトの roc.test は各曲線自身の AUC を再利用するので (reuse.auc = TRUE: 曲線は部分 AUC なしで作られている)、全体の AUC を検定します (部分 AUC が 0.02 と 0.054 のところ、推定値は 0.5 と 0.645)。"
+      },
+      "functions": [
+        "rocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-roc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC"
+      ]
+    },
+    {
+      "id": "D1363",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Method comparison on an offset of 1e8** (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first.",
+        "ja": "- **1e8 のオフセットでの方法比較** (`mcreg`, 1.35.1): mcr の平均まわりの平方和は桁を失います (切片が相対で 1e-6 から 1e-1 ずれる)。rStats.js はまず基準値を引きます。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-agree.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr"
+      ]
+    },
+    {
+      "id": "D1364",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Deming regression with a negative error ratio** (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401).",
+        "ja": "- **誤差比が負の Deming 回帰** (`mcreg`, 1.35.1): 比には意味がありません。mcr と rStats.js はどちらも Deming の当てはめを返しますが、それらは異なります (rStats.js はエラーにすることがあります。D0401 と同じ)。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-agree.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr"
+      ]
+    },
+    {
+      "id": "D1365",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The nested bootstrap of equivariant Passing-Bablok with Student intervals** (`mcreg`, 1.35.1): mcr stops (\"missing value where TRUE/FALSE needed\"); rStats.js gives the intervals.",
+        "ja": "- **Student 区間を使う同変な Passing-Bablok の入れ子のブートストラップ** (`mcreg`, 1.35.1): mcr は停止します (\"missing value where TRUE/FALSE needed\")。rStats.js は区間を返します。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-agree.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:missing",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1306",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Cohen's d of data with a large common offset** (`cohensD` and the other standardized differences, 1.35.1): on 1e8 plus values of 1e-5 R's d is up to 1.5e-5 relative off; rStats.js's is the exact d.",
+        "ja": "- **共通のオフセットが大きいデータでの Cohen の d** (`cohensD` とそのほかの標準化された差, 1.35.1): 1e8 に 1e-5 の値を加えたデータでは、R の d は相対で最大 1.5e-5 ずれます。rStats.js のものは厳密な d です。"
+      },
+      "functions": [
+        "cohensD"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bes.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1307",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Effect sizes at the edges** (`hedgesG`, `etaSquared` and the others, 1.35.1): Hedges' J of 1 degree of freedom is 0, so R's open side of a one-sided interval is J times an infinity, NaN, where rStats.js keeps it ±Inf; and a term whose stratum has a residual sum of squares of 0 (F infinite) has rStats.js's limits as F grows (1), where effectsize gives NA (\"Some CIs could not be estimated due to non-finite F, df, or df_error values.\").",
+        "ja": "- **端での効果量** (`hedgesG`、`etaSquared` とそのほか, 1.35.1): 自由度 1 の Hedges の J は 0 なので、R の片側区間の開いた側は J 倍の無限大、すなわち NaN になりますが、rStats.js は ±Inf を保ちます。また層の残差平方和が 0 の項 (F が無限大) では、rStats.js の限界は F が大きくなるときの極限 (1) ですが、effectsize は NA を返します (\"Some CIs could not be estimated due to non-finite F, df, or df_error values.\")。"
+      },
+      "functions": [
+        "etaSquared",
+        "hedgesG"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Bes.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:effectsize",
+        "topic:intervals"
+      ]
+    }
+  ]
+}

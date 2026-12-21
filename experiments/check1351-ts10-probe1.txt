@@ -1,0 +1,8 @@
+BoxCox(x, 0) | warnings: NaNs produced | value: -1.7719568        NaN        NaN  2.0975270 
+BoxCox(abs(x), 0) | warnings: none | value: -1.77195684  1.64865863 -0.79628794  2.09752701 
+BoxCox(x, 0.5) | warnings: none | value: -1.1753789 -6.5607017 -3.3431307  3.7082397 
+auto.arima(x, lambda 0, stepwise FALSE) | warnings: NaNs produced | value: 0 0 0 0 
+auto.arima(x, lambda 0, stepwise TRUE) | warnings: NaNs produced | value: 0 0 0 0 
+auto.arima(abs(x), lambda 0, stepwise FALSE) | warnings: none | value: 0 0 0 0 
+Arima(x, c(0,0,0), lambda 0) | warnings: NaNs produced | value: 1.5244778 
+Arima(x, c(0,0,0), lambda 0, biasadj) | warnings: NaNs produced | value: 9.1199049       NaN       NaN 9.1199049 

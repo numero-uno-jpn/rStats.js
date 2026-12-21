@@ -1,0 +1,18 @@
+run 1 : warning: empty cluster: try a better set of initial centers 
+gc ok
+run 2 : warning: empty cluster: try a better set of initial centers 
+gc ok
+run 3 : warning: empty cluster: try a better set of initial centers 
+gc ok
+run 4 : warning: empty cluster: try a better set of initial centers 
+gc ok
+run 5 : warning: empty cluster: try a better set of initial centers 
+gc ok
+draw 1 n 20 : warning: empty cluster: try a better set of initial centers | gc ok
+draw 2 n 16 : warning: empty cluster: try a better set of initial centers | gc ok
+draw 3 n 16 : warning: empty cluster: try a better set of initial centers | gc ok
+draw 4 n 19 : warning: empty cluster: try a better set of initial centers | gc ok
+draw 5 n 13 : warning: empty cluster: try a better set of initial centers | gc ok
+Error in gc(full = TRUE) : 
+  GC encountered a node (0x4000357418) with an unknown SEXP type: 30 at memory.c:1840
+Execution halted

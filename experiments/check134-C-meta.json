@@ -1,0 +1,735 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "meta": "8.5.0",
+  "metafor": "5.2.1",
+  "res": {
+    "gen_REML_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_REML_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_DL_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_PM_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_ML_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_SJ_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HE_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_EB_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_TE": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_TE_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_TE_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_TE_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_het": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_het_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_het_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_het_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_same_BJ": {
+      "ok": true,
+      "warnings": []
+    },
+    "gen_HS_same_J": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_k1": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_k2": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_k2_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_k2_same_HK": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_tinyse": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_hugese": {
+      "ok": true,
+      "warnings": []
+    },
+    "metagen_level": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_MH": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_MH_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_MH_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_Inverse": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_Inverse_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RR_Inverse_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_MH": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_MH_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_MH_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Inverse": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Inverse_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Inverse_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Peto": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Peto_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_OR_Peto_allst": {
+      "ok": true,
+      "warnings": "Note, no continuity correction considered for method = \"Peto\"."
+    },
+    "bin_RD_MH": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RD_MH_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RD_MH_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RD_Inverse": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RD_Inverse_DL": {
+      "ok": true,
+      "warnings": []
+    },
+    "bin_RD_Inverse_allst": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_alldz": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_allevents": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_one": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_MHexact": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_if0all": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabin_all": {
+      "ok": true,
+      "warnings": []
+    },
+    "cont_MD": {
+      "ok": true,
+      "warnings": []
+    },
+    "cont_SMD": {
+      "ok": true,
+      "warnings": []
+    },
+    "cont_ROM": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacont_sd0": {
+      "ok": true,
+      "warnings": "Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis."
+    },
+    "metacont_n1": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacont_negmean_ROM": {
+      "ok": true,
+      "warnings": "NaNs produced"
+    },
+    "inc_default_MH": {
+      "ok": true,
+      "warnings": []
+    },
+    "inc_IRD_MH": {
+      "ok": true,
+      "warnings": []
+    },
+    "inc_default_Inverse": {
+      "ok": true,
+      "warnings": []
+    },
+    "inc_IRD_Inverse": {
+      "ok": true,
+      "warnings": []
+    },
+    "metainc_dz": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacor": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacor_COR": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacor_n3": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacor_one": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacor_n4": {
+      "ok": true,
+      "warnings": []
+    },
+    "metamean": {
+      "ok": true,
+      "warnings": []
+    },
+    "metamean_MLN": {
+      "ok": true,
+      "warnings": []
+    },
+    "metamean_MLN_neg": {
+      "ok": true,
+      "warnings": "NaNs produced"
+    },
+    "metamean_sd0": {
+      "ok": true,
+      "warnings": "Studies with non-positive standard deviation get no weight in meta-analysis."
+    },
+    "rate_IRLN": {
+      "ok": true,
+      "warnings": []
+    },
+    "rate_IR": {
+      "ok": true,
+      "warnings": []
+    },
+    "rate_IRS": {
+      "ok": true,
+      "warnings": []
+    },
+    "rate_IRFT": {
+      "ok": true,
+      "warnings": []
+    },
+    "prop_PLOGIT": {
+      "ok": true,
+      "warnings": []
+    },
+    "prop_PFT": {
+      "ok": true,
+      "warnings": []
+    },
+    "prop_PAS": {
+      "ok": true,
+      "warnings": []
+    },
+    "prop_PRAW": {
+      "ok": true,
+      "warnings": []
+    },
+    "prop_PLN": {
+      "ok": true,
+      "warnings": []
+    },
+    "metaprop_GLMM": {
+      "ok": true,
+      "warnings": []
+    },
+    "metaprop_GLMM_plain": {
+      "ok": true,
+      "warnings": []
+    },
+    "metaprop_GLMM_same": {
+      "ok": true,
+      "warnings": "Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : \n  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).\n  Using result of common effect model as fallback."
+    },
+    "metaprop_GLMM_allzero": {
+      "ok": true,
+      "warnings": []
+    },
+    "metaprop_GLMM_k2": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k6": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k6_kmin": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k12": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k12_Egger": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k12_Begg": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_k12_Thompson": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_bin_Harbord": {
+      "ok": true,
+      "warnings": []
+    },
+    "metabias_bin_Peters": {
+      "ok": true,
+      "warnings": []
+    },
+    "trimfill_k6": {
+      "ok": true,
+      "warnings": []
+    },
+    "trimfill_k2": {
+      "ok": true,
+      "warnings": "Minimal number of three studies for trim-and-fill method"
+    },
+    "trimfill_left": {
+      "ok": true,
+      "warnings": []
+    },
+    "trimfill_same": {
+      "ok": true,
+      "warnings": []
+    },
+    "metainf": {
+      "ok": true,
+      "warnings": []
+    },
+    "metainf_k2": {
+      "ok": true,
+      "warnings": []
+    },
+    "metacum": {
+      "ok": true,
+      "warnings": []
+    },
+    "subgroup": {
+      "ok": true,
+      "warnings": []
+    },
+    "subgroup_single": {
+      "ok": true,
+      "warnings": []
+    },
+    "subgroup_tau_common": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

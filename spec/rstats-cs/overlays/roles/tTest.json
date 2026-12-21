@@ -1,0 +1,39 @@
+{
+  "formatVersion": "0.1.0",
+  "function": "tTest",
+  "file": "functions/hypothesis-tests/t-test.json",
+  "overloads": [
+    {
+      "overload": "formula",
+      "columnRoles": [
+        {
+          "selector": {
+            "kind": "formula-side",
+            "side": "left"
+          },
+          "role": "response",
+          "acceptedScales": [
+            "continuous"
+          ],
+          "evidence": "The formula documentation explicitly describes y ~ g and y as the sample; the left-hand side is the measured sample."
+        },
+        {
+          "selector": {
+            "kind": "formula-term-column",
+            "side": "right"
+          },
+          "role": "group",
+          "acceptedScales": [
+            "binary",
+            "nominal",
+            "ordinal"
+          ],
+          "evidence": "The levels option explicitly identifies g as the grouping column and requires two ordered group levels."
+        }
+      ],
+      "keys": {
+        "options.levels": "group"
+      }
+    }
+  ]
+}

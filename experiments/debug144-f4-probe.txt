@@ -1,0 +1,62 @@
+== cov 0x2 matrix 
+VALUE:  num [1:2, 1:2] NA NA NA NA
+== cor 0x2 matrix 
+VALUE:  num [1:2, 1:2] NA NA NA NA
+== cov 0x0 matrix 
+VALUE:  num[0 , 0 ] 
+== cov(numeric(0), numeric(0)) 
+VALUE:  num NA
+== netmeta empty 
+ERROR: Missing data for estimates (argument 'TE') and standard errors (argument 'seTE') in all studies.
+  No network meta-analysis possible. 
+== discomb empty 
+WARNING: No information given for argument 'studlab'. Assuming that comparisons are from independent studies. 
+ERROR: Missing data for estimates (argument 'TE') and standard errors (argument 'seTE') in all studies.
+  No network meta-analysis possible. 
+== betareg empty 
+ERROR: empty model 
+== rq empty 
+ERROR: Singular design matrix 
+== rma.mv empty 
+ERROR: Processing terminated since k <= 1. 
+== rma.mv empty with mods 
+ERROR: Processing terminated since k <= 1. 
+== rma.glmm empty 
+ERROR: Cannot compute outcomes. Check that all of the required information is specified
+  via the appropriate arguments (i.e., ai, bi, ci, di or ai, n1i, ci, n2i). 
+== manova empty 
+ERROR: contrasts can be applied only to factors with 2 or more levels 
+== arima empty 
+ERROR: 'ts' object must have one or more observations 
+== terasvirta empty 
+ERROR: argument "y" is missing, with no default 
+== interpSpline empty 
+ERROR: must have at least 'ord'=4 points 
+== predict bs-spline empty newdata 
+VALUE: List of 2
+ $ x: num(0) 
+ $ y: num(0) 
+== arima order numeric(0) 
+ERROR: 'order' must be a non-negative numeric vector of length 3 
+== arima order c(1, 0) 
+ERROR: 'order' must be a non-negative numeric vector of length 3 
+== arima order c(-1, 0, 0) 
+ERROR: 'order' must be a non-negative numeric vector of length 3 
+== arima order c(1.5, 0, 0) 
+VALUE: List of 14
+ $ coef     : Named num [1:2] 0.574 2.413
+ $ sigma2   : num 0.197
+ $ var.coef : num [1:2, 1:2] 0.013488 0.000694 0.000694 0.021496
+ $ mask     : logi [1:2] TRUE TRUE
+ $ loglik   : num -29.4
+ $ aic      : num 64.8
+ $ arma     : int [1:7] 1 0 0 0 1 0 0
+ $ residuals: Time-Series [1:48] from 1 to 48: -0.01088 -0.00566 -0.00566 -0.20566 -0.19088 ...
+ $ call     : language arima(x = lh, order = c(1.5, 0, 0))
+ $ series   : chr "lh"
+ $ code     : int 0
+ $ n.cond   : int 0
+ $ nobs     : int 48
+ $ model    :List of 10
+== arima seasonal order numeric(0) 
+ERROR: 'seasonal$order' must be a non-negative numeric vector of length 3 

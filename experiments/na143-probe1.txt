@@ -1,0 +1,123 @@
+lm default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=- mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+lm omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=- mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+lm exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=12 dfbs=12 dffits=12 covr=12 infl=12 w=- mf=10 nobs=10 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+lm fail : ERROR: missing values in object 
+lm pass : ERROR: NA/NaN/Inf in 'x' 
+glm default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+glm omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+glm exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=12 dfbs=12 dffits=12 covr=12 infl=12 w=12 mf=10 nobs=10 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+glm fail : ERROR: missing values in object 
+glm pass : ERROR: missing value where TRUE/FALSE needed 
+aov default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=- mf=10 nobs=10 naact=10 newd=3 summ=2 observations deleted due to missingness 
+aov omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=- mf=10 nobs=10 naact=10 newd=3 summ=2 observations deleted due to missingness 
+aov exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=12 dfbs=12 dffits=12 covr=12 infl=12 w=- mf=10 nobs=10 naact=12 newd=3 summ=2 observations deleted due to missingness 
+aov fail : ERROR: missing values in object 
+aov pass : ERROR: NA/NaN/Inf in 'x' 
+glm.nb default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+glm.nb omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+glm.nb exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=12 dfbs=12 dffits=12 covr=12 infl=12 w=12 mf=10 nobs=10 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+glm.nb fail : ERROR: missing values in object 
+glm.nb pass : ERROR: missing value where TRUE/FALSE needed 
+rlm default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+rlm omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=10 dfbs=10 dffits=10 covr=10 infl=10 w=10 mf=10 nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+rlm exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=12 dfbs=12 dffits=12 covr=12 infl=12 w=12 mf=10 nobs=10 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+rlm fail : ERROR: missing values in object 
+rlm pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+nls default : res=10 rtypes=10/E/E/10 fit=10 pred=10 rsta=E rstu=E hat=10 cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+nls omit : res=10 rtypes=10/E/E/10 fit=10 pred=10 rsta=E rstu=E hat=10 cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=10 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+nls exclude : res=12 rtypes=12/E/E/12 fit=12 pred=12 rsta=E rstu=E hat=10 cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=10 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+nls fail : ERROR: missing values in object 
+nls pass : ERROR: Missing value or an infinity produced when evaluating the model 
+loess default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+loess omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+loess exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=12 mf=10 nobs=10 naact=12 newd=3 summ=(none) 
+loess fail : ERROR: missing values in object 
+loess pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+rq default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=10 newd=3 summ=(none) 
+rq omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=10 newd=3 summ=(none) 
+rq exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=12 newd=3 summ=(none) 
+rq fail : ERROR: missing values in object 
+rq pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+Warning messages:
+1: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+2: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+3: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+betareg default : res=10 rtypes=10/10/E/10 fit=10 pred=10 rsta=E rstu=E hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+betareg omit : res=10 rtypes=10/10/E/10 fit=10 pred=10 rsta=E rstu=E hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+betareg exclude : res=10 rtypes=10/10/E/10 fit=10 pred=10 rsta=E rstu=E hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+betareg fail : ERROR: missing values in object 
+betareg pass : ERROR: missing value where TRUE/FALSE needed 
+tobit default : res=10 rtypes=E/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=Observations: (2 observations deleted due to missingness) 
+tobit omit : res=10 rtypes=E/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=Observations: (2 observations deleted due to missingness) 
+tobit exclude : res=12 rtypes=E/12/12/12 fit=12 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=12 newd=3 summ=Observations: (2 observations deleted due to missingness) 
+tobit fail : ERROR: missing values in object 
+tobit pass : ERROR: data contains an infinite predictor 
+survreg default : res=10 rtypes=E/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=n=10 (2 observations deleted due to missingness) 
+survreg omit : res=10 rtypes=E/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=3 summ=n=10 (2 observations deleted due to missingness) 
+survreg exclude : res=12 rtypes=E/12/12/12 fit=12 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=12 newd=3 summ=n=10 (2 observations deleted due to missingness) 
+survreg fail : ERROR: missing values in object 
+survreg pass : ERROR: data contains an infinite predictor 
+coxph default : res=10 rtypes=E/10/E/E fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=6 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+coxph omit : res=10 rtypes=E/10/E/E fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=6 naact=10 newd=3 summ=(2 observations deleted due to missingness) 
+coxph exclude : res=12 rtypes=E/12/E/E fit=10 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=6 naact=12 newd=3 summ=(2 observations deleted due to missingness) 
+coxph fail : ERROR: missing values in object 
+coxph pass : ERROR: data contains an infinite predictor 
+polr default : ERROR: attempt to find suitable starting values failed 
+polr omit : ERROR: attempt to find suitable starting values failed 
+polr exclude : ERROR: attempt to find suitable starting values failed 
+polr fail : ERROR: missing values in object 
+polr pass : ERROR: missing value where TRUE/FALSE needed 
+clm default : res=- rtypes=-/-/-/- fit=10 pred=1 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=1 summ=(2 observations deleted due to missingness) 
+clm omit : res=- rtypes=-/-/-/- fit=10 pred=1 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=1 summ=(2 observations deleted due to missingness) 
+clm exclude : res=- rtypes=-/-/-/- fit=12 pred=1 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=12 newd=1 summ=(2 observations deleted due to missingness) 
+clm fail : ERROR: missing values in object 
+clm pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+multinom default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+multinom omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=10 newd=3 summ=(none) 
+multinom exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=12 mf=10 nobs=10 naact=12 newd=3 summ=(none) 
+multinom fail : ERROR: missing values in object 
+multinom pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+lda default : res=- rtypes=-/-/-/- fit=- pred=3 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=10 newd=3 summ=(none) 
+lda omit : res=- rtypes=-/-/-/- fit=- pred=3 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=10 newd=3 summ=(none) 
+lda exclude : res=- rtypes=-/-/-/- fit=- pred=3 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=E naact=12 newd=3 summ=(none) 
+lda fail : ERROR: missing values in object 
+lda pass : ERROR: infinite, NA or NaN values in 'x' 
+naiveBayes default : res=- rtypes=-/-/-/- fit=- pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=3 summ=(none) 
+naiveBayes omit : res=- rtypes=-/-/-/- fit=- pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=3 summ=(none) 
+naiveBayes exclude : res=- rtypes=-/-/-/- fit=- pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=3 summ=(none) 
+naiveBayes fail : ERROR: missing values in object 
+naiveBayes pass : res=- rtypes=-/-/-/- fit=- pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=3 summ=(none) 
+lmer default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=10 hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+lmer omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=E rstu=10 hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+lmer exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=E rstu=12 hat=12 cook=12 dfb=E dfbs=E dffits=E covr=E infl=E w=12 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+lmer fail : ERROR: missing values in object 
+lmer pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+glmer default : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+glmer omit : res=10 rtypes=10/10/10/10 fit=10 pred=10 rsta=10 rstu=10 hat=10 cook=10 dfb=E dfbs=E dffits=E covr=E infl=E w=10 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+glmer exclude : res=12 rtypes=12/12/12/12 fit=12 pred=12 rsta=12 rstu=12 hat=12 cook=12 dfb=E dfbs=E dffits=E covr=E infl=E w=12 mf=10 nobs=10 naact=E newd=3 summ=(none) 
+glmer fail : ERROR: missing values in object 
+glmer pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+clmm default : res=- rtypes=-/-/-/- fit=10 pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=E summ=(2 observations deleted due to missingness) 
+clmm omit : res=- rtypes=-/-/-/- fit=10 pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=10 newd=E summ=(2 observations deleted due to missingness) 
+clmm exclude : res=- rtypes=-/-/-/- fit=12 pred=E rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=10 nobs=10 naact=12 newd=E summ=(2 observations deleted due to missingness) 
+clmm fail : ERROR: missing values in object 
+Warning messages:
+1: In summary.clmm(f) :clmm pass : ERROR: NA/NaN/Inf in foreign function call (arg 1) 
+
+  Variance-covariance matrix of the parameters is not defined
+2: In summary.clmm(f) :
+  Variance-covariance matrix of the parameters is not defined
+3: In summary.clmm(f) :
+  Variance-covariance matrix of the parameters is not defined
+geeglm default : ERROR: nrow(zsca) and length(y) not match 
+geeglm omit : ERROR: nrow(zsca) and length(y) not match 
+geeglm exclude : ERROR: nrow(zsca) and length(y) not match 
+geeglm fail : ERROR: missing values in object 
+geeglm pass : ERROR: missing value where TRUE/FALSE needed 
+coxme default : res=- rtypes=-/-/-/- fit=- pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=E summ=events, n = 6, 10 (2 observations deleted due to missingness 
+coxme omit : res=- rtypes=-/-/-/- fit=- pred=10 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=10 newd=E summ=events, n = 6, 10 (2 observations deleted due to missingness 
+coxme exclude : res=- rtypes=-/-/-/- fit=- pred=12 rsta=E rstu=E hat=E cook=E dfb=E dfbs=E dffits=E covr=E infl=E w=- mf=E nobs=E naact=12 newd=E summ=events, n = 6, 10 (2 observations deleted due to missingness 
+coxme fail : ERROR: missing values in object 

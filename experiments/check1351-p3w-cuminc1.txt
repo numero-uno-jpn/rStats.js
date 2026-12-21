@@ -1,0 +1,12 @@
+rho 0 NA strata                  stat -1 1.18509
+rho 0 NA                         stat 1.5478 1.75025
+rho 0 strata                     stat -1 1.18509
+rho -1 NA strata                 stat -1 1.37887
+rho -1 NA                        stat 1.59639 1.78369
+rho -1 strata                    stat -1 1.37887
+rho 1 NA strata                  stat -1 1.05971
+rho 1 NA                         stat 1.49434 1.67251
+rho 1 strata                     stat -1 1.05971
+rho 0 NA status, strata          stat -1 1.18509
+rho 0 NA group, strata           stat -1 1.18509
+rho 0 NA strata value            stat -1 1.18509

@@ -1,0 +1,23 @@
+r7-auto.dta        rows   74 cols 12 label 1978 Automobile Data
+r8-auto.dta        rows   74 cols 12 label 1978 Automobile Data
+r8-nlsw88.dta      rows 2246 cols 17 label NLSW, 1988 extract
+r9-auto.dta        rows   74 cols 12 label 1978 Automobile Data
+r10-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r10-nlsw88.dta     rows 2246 cols 17 label NLSW, 1988 extract
+r11-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r12-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r12-nlsw88.dta     rows 2246 cols 17 label NLSW, 1988 extract
+r13-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r13-nlsw88.dta     rows 2246 cols 17 label NLSW, 1988 extract
+r14-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r14-nlsw88.dta     rows 2246 cols 17 label NLSW, 1988 extract
+r15-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r16-auto.dta       rows   74 cols 12 label 1978 Automobile Data
+r17-auto.dta       rows   74 cols 12 label 1978 automobile data
+r18-auto.dta       rows   74 cols 12 label 1978 automobile data
+Invalid timestamp string (length=17): 1 May 2220 22:52 
+r18-nlsw88.dta     rows 2246 cols 17 label NLSW, 1988 extract
+r18-sp500.dta      rows  248 cols  7 label S&P 500
+r18-census.dta     rows   50 cols 13 label 1980 Census data by state
+r18-lifeexp.dta    rows   68 cols  6 label Life expectancy, 1998
+r19-auto.dta       rows   74 cols 12 label 1978 automobile data

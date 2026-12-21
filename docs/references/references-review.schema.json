@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-review.schema.json",
+  "title": "rStats.js bibliographic and annotation review ledger",
+  "type": "object",
+  "required": [
+    "version",
+    "references"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "references": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "bibliography",
+          "annotation",
+          "translations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bibliography": {
+            "$ref": "#/$defs/review"
+          },
+          "annotation": {
+            "type": "object",
+            "required": [
+              "status",
+              "issues"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "$ref": "#/$defs/reviewStatus"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/issue"
+                }
+              }
+            }
+          },
+          "translations": {
+            "type": "object",
+            "required": [
+              "ja",
+              "en",
+              "de",
+              "es",
+              "fr",
+              "ko",
+              "pt",
+              "zh"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ja": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "en": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "de": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "es": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "fr": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "ko": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "pt": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              },
+              "zh": {
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "needs_review"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reviewStatus": {
+      "enum": [
+        "pending",
+        "in_progress",
+        "verified",
+        "verified_with_issues",
+        "unverifiable"
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "field",
+        "existingValue",
+        "proposedValue",
+        "explanation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "existingValue": {},
+        "proposedValue": {},
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source",
+        "url",
+        "checkedOn",
+        "supports",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "checkedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "checkedFields",
+        "issues",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/reviewStatus"
+        },
+        "checkedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    }
+  }
+}

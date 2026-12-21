@@ -1,0 +1,310 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-descriptive-tables.R (1.35.1 P3): contingency tables (xtabs, ftable, addmargins, prop.table, marginSums) and the grouping of data frames (tapply, split, aggregate, subset, merge). Extra factors: tdim (the number of dimensions of the table: 2, 1, 3), the margin of prop.table and marginSums (none, 1, c(1, 2), a name), tapply's index and fun, split's f (one or two factors; R's empty levels of a factor have no counterpart in rStats.js's labels), aggregate's by and fun, subset's keep.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013
+  ],
+  "functions": {
+    "ftable": {
+      "export": "ftable",
+      "factors": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "rowVars",
+        "colVars",
+        "@na",
+        "@single",
+        "@constant",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined",
+        "tdim"
+      ],
+      "custom": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "rowVars",
+        "colVars"
+      ],
+      "extra": {
+        "tdim": [
+          "default",
+          "one",
+          "three"
+        ]
+      }
+    },
+    "addmargins": {
+      "export": "addmargins",
+      "factors": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "margin",
+        "fun",
+        "name",
+        "@na",
+        "@single",
+        "@constant",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined",
+        "tdim"
+      ],
+      "custom": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "margin",
+        "fun",
+        "name"
+      ],
+      "extra": {
+        "tdim": [
+          "default",
+          "one",
+          "three"
+        ]
+      }
+    },
+    "proportions": {
+      "export": "propTable",
+      "factors": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "@na",
+        "@single",
+        "@constant",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined",
+        "tdim",
+        "margin"
+      ],
+      "custom": [
+        "counts",
+        "dim",
+        "names",
+        "levels"
+      ],
+      "extra": {
+        "tdim": [
+          "default",
+          "one",
+          "three"
+        ],
+        "margin": [
+          "default",
+          "one",
+          "two",
+          "name"
+        ]
+      }
+    },
+    "marginSums": {
+      "export": "marginTable",
+      "factors": [
+        "counts",
+        "dim",
+        "names",
+        "levels",
+        "@na",
+        "@single",
+        "@constant",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined",
+        "tdim",
+        "margin"
+      ],
+      "custom": [
+        "counts",
+        "dim",
+        "names",
+        "levels"
+      ],
+      "extra": {
+        "tdim": [
+          "default",
+          "one",
+          "three"
+        ],
+        "margin": [
+          "default",
+          "one",
+          "two",
+          "name"
+        ]
+      }
+    },
+    "xtabs": {
+      "export": "xtabs",
+      "factors": [
+        "weights",
+        "addNA",
+        "dropUnusedLevels",
+        "levels",
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@optionsCombined"
+      ],
+      "r": {
+        "dropUnusedLevels": "drop.unused.levels"
+      },
+      "custom": [
+        "weights",
+        "levels"
+      ]
+    },
+    "tapply": {
+      "export": "tapply",
+      "factors": [
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@ties",
+        "@scaleHuge",
+        "@scaleTiny",
+        "index",
+        "fun"
+      ],
+      "custom": [],
+      "extra": {
+        "index": [
+          "default",
+          "two",
+          "withNA"
+        ],
+        "fun": [
+          "default",
+          "mean",
+          "length"
+        ]
+      }
+    },
+    "split": {
+      "export": "split",
+      "factors": [
+        "drop",
+        "sep",
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@ties",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined",
+        "f"
+      ],
+      "custom": [
+        "sep"
+      ],
+      "extra": {
+        "f": [
+          "default",
+          "two"
+        ]
+      }
+    },
+    "aggregate": {
+      "export": "aggregate",
+      "factors": [
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@ties",
+        "@scaleHuge",
+        "@scaleTiny",
+        "by",
+        "fun"
+      ],
+      "custom": [],
+      "extra": {
+        "by": [
+          "default",
+          "two"
+        ],
+        "fun": [
+          "default",
+          "sum",
+          "length"
+        ]
+      }
+    },
+    "subset": {
+      "export": "subset",
+      "factors": [
+        "select",
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@ties",
+        "@scaleHuge",
+        "@scaleTiny",
+        "keep"
+      ],
+      "custom": [
+        "select"
+      ],
+      "extra": {
+        "keep": [
+          "default",
+          "all",
+          "none",
+          "withNA"
+        ]
+      }
+    },
+    "merge": {
+      "export": "merge",
+      "factors": [
+        "by",
+        "byX",
+        "byY",
+        "all",
+        "allX",
+        "allY",
+        "sort",
+        "suffixes",
+        "@na",
+        "@single",
+        "@smallN",
+        "@constant",
+        "@ties",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@optionsCombined"
+      ],
+      "r": {
+        "allX": "all.x",
+        "allY": "all.y"
+      },
+      "custom": [
+        "by",
+        "byX",
+        "byY",
+        "suffixes"
+      ]
+    }
+  }
+}

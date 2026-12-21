@@ -1,0 +1,33 @@
+# cluster138 probe 17: Ckmeans.1d.dp's warnings about the chosen k (at k.min, at k.max), k.min above the number of
+# distinct values, and the weights y of length 1 or all equal. Black box: public calls on data built here.
+suppressMessages(library(Ckmeans.1d.dp))
+p <- function(tag, x, k, y = 1, est = "BIC") {
+  w <- character(0)
+  r <- withCallingHandlers(Ckmeans.1d.dp(x, k = k, y = y, estimate.k = est), warning = function(c) { w <<- c(w, conditionMessage(c)); invokeRestart("muffleWarning") })
+  cat(sprintf("%-34s k=%d size=%s withinss=%s BIC=%s\n   warnings: %s\n", tag, length(r$centers), paste(r$size, collapse = ","),
+    paste(sprintf("%.6g", r$withinss), collapse = ","), paste(sprintf("%.10g", r$BIC), collapse = ","), paste(shQuote(w), collapse = " | ")))
+}
+two <- c(1, 1.1, 0.9, 5, 5.1, 4.9)
+three <- c(1, 1.1, 0.9, 5, 5.1, 4.9, 9, 9.1, 8.9)
+p("two groups k 2..4 (chosen = min)", two, c(2, 4))
+p("two groups k 1..2 (chosen = max)", two, c(1, 2))
+p("three groups k 1..2 (chosen = max)", three, c(1, 2))
+p("three groups k 2..3 (chosen = max)", three, c(2, 3))
+p("three groups k 3..5 (chosen = min)", three, c(3, 5))
+p("three groups k 1..9", three, c(1, 9))
+p("three groups k 3..3", three, 3)
+p("three groups k 4..9 (chosen = min)", three, c(4, 9))
+p("kmin > distinct", c(1, 2, 2, 3), c(5, 7))
+p("kmin > distinct, fixed", c(1, 2, 2, 3), 5)
+p("y = 2 scalar", three, c(1, 5), y = 2)
+p("y = c(2) vector", three, c(1, 5), y = c(2))
+p("y all 2", three, c(1, 5), y = rep(2, 9))
+p("y all 0.5", three, c(1, 5), y = rep(0.5, 9))
+p("y = 2, BIC 3.4.12", three, c(1, 5), y = 2, est = "BIC 3.4.12")
+p("y all 2, BIC 3.4.12", three, c(1, 5), y = rep(2, 9), est = "BIC 3.4.12")
+p("single value y 3", 7, c(1, 3), y = 3)
+set.seed(17); one <- round(rnorm(30), 2)
+p("one group k 1..3 (chosen = 1 = min)", one, c(1, 3))
+p("one group default k (1..9)", one, c(1, 9))
+p("two values k 1..9 (kmax reset, chosen 2 = new max)", c(0, 0, 0, 10, 10, 10), c(1, 9))
+p("three values k 2..9 (kmax reset to 3)", c(0, 0, 5, 5, 10, 10), c(2, 9))

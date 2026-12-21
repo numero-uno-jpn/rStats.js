@@ -1,0 +1,679 @@
+mcreg                   package:mcr                    R Documentation
+
+_C_o_m_p_a_r_i_s_o_n _o_f _T_w_o _M_e_a_s_u_r_e_m_e_n_t _M_e_t_h_o_d_s _U_s_i_n_g _R_e_g_r_e_s_s_i_o_n _A_n_a_l_y_s_i_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     ‘mcreg’ is used to compare two measurement methods by means of
+     regression analysis. Available methods comprise ordinary and
+     weighted linear regression, Deming and weighted Deming regression
+     and Passing-Bablok regression. Point estimates of regression
+     parameters are computed together with their standard errors and
+     confidence intervals.
+
+_U_s_a_g_e:
+
+     mcreg(
+       x,
+       y = NULL,
+       error.ratio = 1,
+       alpha = 0.05,
+       mref.name = NULL,
+       mtest.name = NULL,
+       sample.names = NULL,
+       method.reg = c("PaBa", "LinReg", "WLinReg", "Deming", "WDeming", "PaBaLarge", "PBequi",
+         "TS"),
+       method.ci = c("bootstrap", "jackknife", "analytical", "nestedbootstrap"),
+       method.bootstrap.ci = c("quantile", "Student", "BCa", "tBoot"),
+       nsamples = 999,
+       nnested = 25,
+       rng.seed = NULL,
+       rng.kind = "Mersenne-Twister",
+       iter.max = 30,
+       threshold = 1e-06,
+       na.rm = FALSE,
+       NBins = 1e+06,
+       slope.measure = c("radian", "tangent"),
+       methodlarge = TRUE
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: measurement values of reference method, or two column matrix.
+
+       y: measurement values of test method.
+
+error.ratio: ratio between squared measurement errors of reference and
+          test method, necessary for Deming regression (Default 1).
+
+   alpha: value specifying the 100(1-alpha)% confidence level for
+          confidence intervals (Default is 0.05).
+
+mref.name: name of reference method (Default "Method1").
+
+mtest.name: name of test Method (Default "Method2").
+
+sample.names: names of cases (Default "S##").
+
+method.reg: regression method.  It is possible to choose between five
+          regression methods: ‘"LinReg"’ - ordinary least square
+          regression.
+          ‘"WLinReg"’ - weighted ordinary least square regression.
+          ‘"Deming"’ - Deming regression.
+          ‘"WDeming"’ - weighted Deming regression.
+          ‘"TS"’ - Theil-Sen regression.
+          ‘"PBequi"’ - equivariant Passing-Bablok regression.
+          ‘"PaBa"’ - Passing-Bablok regression.
+          ‘"PaBaLarge"’ - approximative Passing-Bablok regression for
+          large datasets, operating on ‘NBins’ classes of constant
+          slope angle which each slope is classified to instead of
+          building the complete triangular matrix of all N*N/2 slopes.
+
+method.ci: method of confidence interval calculation. The function
+          contains four basic methods for calculation of confidence
+          intervals for regression coefficients.  ‘"analytical"’ - with
+          parametric method.
+          ‘"jackknife"’ - with leave one out resampling.
+          ‘"bootstrap"’ - with ordinary non-parametric bootstrap
+          resampling.
+          ‘"nested bootstrap"’ - with ordinary non-parametric bootstrap
+          resampling.
+
+method.bootstrap.ci: bootstrap based confidence interval estimation
+          method.
+
+nsamples: number of bootstrap samples.
+
+ nnested: number of nested bootstrap samples.
+
+rng.seed: integer number that sets the random number generator seed for
+          bootstrap sampling. If set to NULL currently in the R session
+          used RNG setting will be used.
+
+rng.kind: type of random number generator for bootstrap sampling. Only
+          used when rng.seed is specified, see set.seed for details.
+
+iter.max: maximum number of iterations for weighted Deming iterative
+          algorithm.
+
+threshold: numerical tolerance for weighted Deming iterative algorithm
+          convergence.
+
+   na.rm: remove measurement pairs that contain missing values (Default
+          is FALSE).
+
+   NBins: number of bins used when 'reg.method="PaBaLarge"' to classify
+          each slope in one of 'NBins' bins covering the range of all
+          slopes
+
+slope.measure: angular measure of pairwise slopes used for exact PaBa
+          regression (see below for details).
+          ‘"radian"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slope angles.
+          ‘"tangent"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slopes
+          (tan(angle)).
+
+methodlarge: Boolean. This parameter applies only to regmethod="PBequi"
+          and "TS". If TRUE, a quasilinear algorithm is used.  If
+          FALSE, a quadratic algorithm is used which is faster for less
+          than several hundred data pairs.
+
+_D_e_t_a_i_l_s:
+
+     The regression analysis yields regression coefficients 'Inercept'
+     and 'Slope' of the regression Testmethod = Intercept + Slope *
+     Referencemethod. There are methods for computing the systematical
+     bias between reference and test method at a decision point Xc,
+     Bias(Xc) = Intercept + (Slope-1) * Xc, accompanied by its
+     corresponding standard error and confidence interval. One can use
+     plotting method ‘plotBias’ for a comprehensive view of the
+     systematical bias.
+
+     Weighted regression for heteroscedastic data is available for
+     linear and Deming regression and implemented as a data point
+     weighting with the inverted squared value of the reference method.
+     Therefore calculation of weighted regression (linear and Deming)
+     is available only for positive values (>0). Passing-Bablok
+     regression is only available for non-negative values (>=0).
+
+     Confidence intervals for regression parameters and bias estimates
+     are calculated either by using analytical methods or by means of
+     resampling methods ("jackknife", "bootstrap", "nested bootstrap").
+     An analytical method is available for all types of regression
+     except for weighted Deming. For Passing-Bablok regression the
+     option "analytical" calculates confidence intervals for the
+     regression parameters according to the non-parametric approach
+     given in the original reference.
+
+     The "jackknife" (or leave one out resampling) method was suggested
+     by Linnet for calculating confidence intervals of regression
+     parameters of Deming and weighted Deming regression. It is
+     possible to calculate jackknife confidence intervals for all types
+     of regression. Note that we do not recommend this method for
+     Passing-Bablok since it has a tendency of underestimating the
+     variability (jackknife is known to yield incorrect estimates for
+     errors of quantiles).
+
+     The bootstrap method requires additionally choosing a value for
+     ‘method.bootstrap.ci’. If bootstrap is the method of choice,
+     "BCa", t-bootstrap ("tBoot") and simple "quantile" confidence
+     intervals are recommended (See Efron B. and Tibshirani
+     R.J.(1993),Carpenter J., Bithell J. (2000)). The "nestedbootstrap"
+     method can be very time-consuming but is necessary for calculating
+     t-bootstrap confidence intervals for weighted Deming or
+     Passing-Bablok regression. For these regression methods there are
+     no analytical solutions for computing standard errors, which
+     therefore have to be obtained by nested bootstrapping.
+
+     Note that estimating resampling based confidence intervals for
+     Passing-Bablok regressions can take very long time for larger data
+     sets due to the high computational complexity of the algorithm. To
+     mitigate this drawback an adaption of the Passing-Bablok algorithm
+     has been implemented (‘"PaBaLarge"’), which yields approximative
+     results. This approach does not build the complete upper
+     triangular matrix of all 'n*(n-1)/2' slopes. It subdivides the
+     range of slopes into 'NBins' classes, and sorts each slope into
+     one of these bins. The remaining steps are the same as for the
+     exact ‘"PaBa"’ algorithm, except that these are performed on the
+     binned slopes instead of operating on the matrix of slopes.
+
+     Our implementation of exact Passing-Bablok regression (‘"PaBa"’)
+     provides two alternative metrics for regression slopes which can
+     result in different regression estimates. As a robust regression
+     method PaBa is essentially invariant to the parameterization of
+     regression slopes, however in the case of an even number of all
+     pairwise slopes the two central slopes are averaged to estimate
+     the final regression slope. In this situation using an angle based
+     metric (‘slope.measure="radian"’) will result in a regression
+     estimate that is geometrically centered between the two central
+     slopes, whereas the tangent measure (‘slope.measure="tangent"’)
+     proposed in Passing and Bablok (1983) will be geometrically biased
+     towards a higher slope. See below for a pathological example. Note
+     that the difference between the two measures is negligible for
+     data sets with reasonable sample size (N>20) and correlation.
+
+     Equivariant Passing-Bablok regression as proposed by Bablok et al.
+     (1988) (see also Dufey 2020) is not bound to slopes near 1 and
+     therefore not only applicable for method comparison but also for
+     method transformation, i.e., when two methods yield results on a
+     different scale.  Like ordinary Passing-Bablok regression, the
+     method is robust.  This method should be preferred over the older
+     "PaBa" and "PaBalarge" algorithms.  Both slope measures "radian"
+     and "tangent" are available as are methods for the determination
+     of confidence intervals -analytical and bootstrap. By default
+     (methodlarge=TRUE), a modified algorithm (Dillencourt et al.,
+     1992) is used which scales quasilinearly and requires little
+     memory. Alternatively (methodlarge=F), a simpler implementation
+     which scales quadratically and is more memory intensive may be
+     called.  While point estimates coincide for both implementations,
+     analytic confidence intervals differ slightly.  Same holds true
+     for the Theil-Sen estimator, which is a robust alternative to
+     linear regression. Like linear regression, it assumes that
+     x-values are error free.
+
+_V_a_l_u_e:
+
+     "MCResult" object containing regression results. The function
+     ‘getCoefficients’ or ‘printSummary’ can be used to obtain or print
+     a summary of the results.  The function ‘getData’ allows to see
+     the original data.  An S4 object of class "MCResult" containing at
+     least the following slots:
+
+    data: measurement data in wide format, one pair of observations per
+          sample. Includes samples ID, reference measurement, test
+          measurement.
+
+    para: numeric matrix with estimates for slope and intercept,
+          corresponding standard deviations and confidence intervals.
+
+  mnames: character vector of length two containing names of analytical
+          methods.
+
+ regmeth: type of regression type used for parameter estimation.
+
+  cimeth: method used for calculation of confidence intervals.
+
+error.ratio: ratio between squared measurement errors of reference and
+          test method, necessary for Deming regression.
+
+   alpha: confidence level using for calculation of confidence
+          intervals.
+
+_A_u_t_h_o_r(_s):
+
+     Ekaterina Manuilova <mailto:ekaterina.manuilova@roche.com>, Andre
+     Schuetzenmeister <mailto:andre.schuetzenmeister@roche.com>, Fabian
+     Model <mailto:fabian.model@roche.com>, Sergej Potapov
+     <mailto:sergej.potapov@roche.com>, Florian Dufey
+     <mailto:florian.dufey@roche.com>, Jakob Raymaekers
+     <mailto:jakob.raymaekers@kuleuven.be>
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Bland, J. M., Altman, D. G. (1986) Statistical methods for
+     assessing agreement between two methods of clinical measurement.
+     _Lancet_, *i:* 307-310.
+
+     Linnet, K. (1993) Evaluation of Regression Procedures for Methods
+     Comparison Studies.  _CLIN. CHEM._ *39/3*, 424-432.
+
+     Linnet, K. (1990) Estimation of the Linear Relationship between
+     the Measurements of two Methods with Proportional Errors.
+     _Statistics in Medicine_, Vol. *9*, 1463-1473.
+
+     Neter, J., Wassermann, W., Kunter, M. (1985) _Applied Statistical
+     Models._ Richard D. Irwing, INC.
+
+     Looney, S. W. (2010) Statistical Methods for Assessing Biomarkers.
+     _Methods in Molecular Biology_, vol. *184*: _Biostatistical
+     Methods_. Human Press INC.
+
+     Passing, H., Bablok, W. (1983) A new biometrical procedure for
+     testing the equality of measurements from two different analytical
+     methods.  Application of linear regression procedures for method
+     comparison studies in clinical chemistry, Part I.  _J Clin Chem
+     Clin Biochem_.  Nov; *21(11)*:709-20.
+
+     Bablok, W., Passing, H., Bender, R., & Schneider, B. (1988) A
+     general regression procedure for method transformation.
+     Application of linear regression procedures for method comparison
+     studies in clinical chemistry, Part III.  _Clinical Chemistry and
+     Laboratory Medicine_, *26(11)*: 783-790.
+
+     Dillencourt, M. B., Mount, D. M., & Netanyahu, N. S. (1992) A
+     randomized algorithm for slope selection.  _International Journal
+     of Computational Geometry & Applications_, *2(01)*: 1-27.
+
+     Dufey, F. (2020) Derivation of Passing-Bablok regression from
+     Kendall's tau.  _The International Journal of Biostatistics_,
+     *16(2)*: 20190157.  https://doi.org/10.1515/ijb-2019-0157
+
+     Raymaekers, J., Dufey, F. (2022) Equivariant Passing-Bablok
+     regression in quasilinear time.  _arXiv preprint
+     arXiv:2202.08060_.  https://doi.org/10.48550/arXiv.2202.08060
+
+     Efron, B., Tibshirani, R.J. (1993) _An Introduction to the
+     Bootstrap_. Chapman and Hall.
+
+     Carpenter, J., Bithell, J. (2000) Bootstrap confidence intervals:
+     when, which, what? A practical guide for medical statisticians.
+     _Stat Med_, *19 (9)*, 1141-1164.
+
+     _CLSI EP9-A2_. Method Comparison and Bias Estimation Using Patient
+     Samples; Approved Guideline.
+
+_S_e_e _A_l_s_o:
+
+     ‘plotDifference’, ‘plot.mcr’, ‘getResiduals’, ‘plotResiduals’,
+     ‘calcResponse’, ‘calcBias’, ‘plotBias’, ‘compareFit’
+
+_E_x_a_m_p_l_e_s:
+
+     library("mcr")
+     data(creatinine,package="mcr")
+     x <- creatinine$serum.crea
+     y <- creatinine$plasma.crea
+     # Deming regression fit.
+     # The confidence intercals for regression coefficients
+     # are calculated with analytical method
+     model1<- mcreg(x,y,error.ratio=1,method.reg="Deming", method.ci="analytical",
+                    mref.name = "serum.crea", mtest.name = "plasma.crea", na.rm=TRUE)
+     # Results
+     printSummary(model1)
+     getCoefficients(model1)
+     plot(model1)
+     # Deming regression fit.
+     # The confidence intervals for regression coefficients
+     # are calculated with bootstrap (BCa) method
+     model2<- mcreg(x,y,error.ratio=1,method.reg="Deming",
+                    method.ci="bootstrap", method.bootstrap.ci = "BCa",
+                    mref.name = "serum.crea", mtest.name = "plasma.crea", na.rm=TRUE)
+     compareFit(model1, model2) 
+     
+     ## Pathological example of Passing-Bablok regression where measure for slope angle matters  
+     x1 <- 1:10; y1 <- 0.5*x1; x <- c(x1,y1); y <- c(y1,x1) 
+     m1 <- mcreg(x,y,method.reg="PaBa",method.ci="analytical",slope.measure="radian",
+                 mref.name="X",mtest.name="Y")
+     m2 <- mcreg(x,y,method.reg="PaBa",method.ci="analytical",slope.measure="tangent",
+                 mref.name="X",mtest.name="Y")
+     plot(m1, add.legend=FALSE,identity=FALSE,
+          main="Radian vs. tangent slope measures in Passing-Bablok regression\n(pathological example)",
+          ci.area=FALSE,add.cor=FALSE)
+     plot(m2, ci.area=FALSE,reg.col="darkgreen",reg.lty=2,identity=FALSE,add.legend=FALSE,
+          draw.points=FALSE,add=TRUE,add.cor=FALSE)
+     includeLegend(place="topleft",models=list(m1,m2),model.names=c("PaBa Radian","PaBa Tangent"),
+                   colors=c("darkblue","darkgreen"),lty=c(1,2),design="1",digits=2)
+     
+
+mc.linreg                 package:mcr                  R Documentation
+
+_C_a_l_c_u_l_a_t_e _o_r_d_i_n_a_r_y _l_i_n_e_a_r _R_e_g_r_e_s_s_i_o_n _a_n_d _E_s_t_i_m_a_t_e _S_t_a_n_d_a_r_d _E_r_r_o_r_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Calculate ordinary linear Regression and Estimate Standard Errors
+
+_U_s_a_g_e:
+
+     mc.linreg(X, Y)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       X: measurement values of reference method.
+
+       Y: measurement values of test method.
+
+_V_a_l_u_e:
+
+     a list with elements
+
+      b0: intercept.
+
+      b1: slope.
+
+   se.b0: respective standard error of intercept.
+
+   se.b1: respective standard error of slope.
+
+      xw: average of reference method values.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Neter J., Wassermann W., Kunter M.  Applied Statistical Models.
+     Richard D. Irwing, INC., 1985.
+
+
+mc.wlinreg                 package:mcr                 R Documentation
+
+_C_a_l_c_u_l_a_t_e _W_e_i_g_h_t_e_d _O_r_d_i_n_a_r_y _L_i_n_e_a_r _R_e_g_r_e_s_s_i_o_n _a_n_d _E_s_t_i_m_a_t_e _S_t_a_n_d_a_r_d
+_E_r_r_o_r_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     The weights of regression are taken as reverse squared values of
+     the reference method, that's why it is impossible to achieve the
+     calculations for zero values.
+
+_U_s_a_g_e:
+
+     mc.wlinreg(X, Y)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       X: measurement values of reference method.
+
+       Y: measurement values of test method.
+
+_V_a_l_u_e:
+
+     a list with elements.
+
+      b0: intercept.
+
+      b1: slope.
+
+   se.b0: respective standard error of intercept.
+
+   se.b1: respective standard error of slope.
+
+      xw: weighted average of reference method values.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Neter J., Wassermann W., Kunter M.  Applied Statistical Models.
+     Richard D. Irwing, INC., 1985.
+
+
+mc.PBequi                 package:mcr                  R Documentation
+
+_E_q_u_i_v_a_r_i_a_n_t _P_a_s_s_i_n_g-_B_a_b_l_o_k _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This is an implementation of the equivariant Passing-Bablok
+     regression.
+
+_U_s_a_g_e:
+
+     mc.PBequi(
+       X,
+       Y,
+       alpha = 0.05,
+       slope.measure = c("radian", "tangent"),
+       method.reg = c("PBequi", "TS"),
+       extended.output = FALSE,
+       calcCI = TRUE,
+       methodlarge = TRUE
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+       X: measurement values of reference method
+
+       Y: measurement values of test method
+
+   alpha: numeric value specifying the 100(1-alpha)% confidence level
+
+slope.measure: angular measure of pairwise slopes (see ‘mcreg’ for
+          details).
+          ‘"radian"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slope angles.
+          ‘"tangent"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slopes
+          (tan(angle)).
+
+method.reg: "PBequi" equivariant Passing-Bablok regression; "TS"
+          Theil-Sen regression
+
+extended.output: boolean. If TRUE, several intermediate results are
+          returned
+
+  calcCI: boolean. If TRUE, sd of intercept and slope as well as xw are
+          calculated
+
+methodlarge: If TRUE (default), quasilinear method is used, if FALSE,
+          quadratic method is used
+
+_V_a_l_u_e:
+
+     a list with elements.
+
+      b0: intercept.
+
+      b1: slope.
+
+   se.b0: respective standard error of intercept.
+
+   se.b1: respective standard error of slope.
+
+      xw: weighted average of reference method values.
+
+  weight: dummy values, only returned it extended.output=FALSE.
+
+     sez: variance of intercept for fixed slope (extended.output=TRUE,
+          only).
+
+  vartau: variance of Kendall's tau (extended.output=TRUE, only).
+
+   covtx: covariance of tau and zeta (extended.output=TRUE, only).
+
+      x0: "center of gravity" of x (extended.output=TRUE, only).
+
+    taui: "Inversion vector; Indicator of influence"
+
+
+mc.paba.LargeData             package:mcr              R Documentation
+
+_P_a_s_s_i_n_g-_B_a_b_l_o_k _R_e_g_r_e_s_s_i_o_n _f_o_r _L_a_r_g_e _D_a_t_a_s_e_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function represents an interface to a fast C-implementation
+     of an adaption of the Passing-Bablok algorithm for large datasets.
+     Instead of building the complete matrix of pair-wise slope values,
+     a pre-defined binning of slope-values is used (Default
+     NBins=1e06). This reduces the required memory dramatically and
+     speeds up the computation.
+
+_U_s_a_g_e:
+
+     mc.paba.LargeData(
+       X,
+       Y,
+       NBins = 1e+06,
+       alpha = 0.05,
+       posCor = TRUE,
+       calcCI = TRUE,
+       slope.measure = c("radian", "tangent")
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+       X: (numeric) vector containing measurement values of reference
+          method
+
+       Y: (numeric) vector containing measurement values of test method
+
+   NBins: (integer) value specifying the number of bins used to
+          classify slope-values
+
+   alpha: (numeric) value specifying the 100(1-alpha)% confidence level
+          for confidence intervals
+
+  posCor: (logical) should algorithm assume positive correlation, i.e.
+          symmetry around slope 1?
+
+  calcCI: (logical) should confidence intervals be computed?
+
+slope.measure: angular measure of pairwise slopes (see ‘mcreg’ for
+          details).
+          ‘"radian"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slope angles.
+          ‘"tangent"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slopes
+          (tan(angle)).
+
+_V_a_l_u_e:
+
+     Matrix of estimates and confidence intervals for intercept and
+     slope. No standard errors provided by this algorithm.
+
+_A_u_t_h_o_r(_s):
+
+     Andre Schuetzenmeister <mailto:andre.schuetzenmeister@roche.com>
+     (partly re-using code of function 'mc.paba')
+
+_E_x_a_m_p_l_e_s:
+
+      library("mcr")
+      data(creatinine,package="mcr")
+      
+     # remove any NAs
+     crea <- na.omit(creatinine)
+         
+     # call the approximative Passing-Bablok algorithm (Default NBins=1e06)
+     res1 <- mcreg(x=crea[,1], y=crea[,2], method.reg="PaBaLarge", method.ci="analytical") 
+     getCoefficients(res1)
+     
+     # now increase the number of bins and see whether this makes a difference
+     res2 <- mcreg(x=crea[,1], y=crea[,2], method.reg="PaBaLarge", method.ci="analytical", NBins=1e07) 
+     getCoefficients(res2)
+     getCoefficients(res1)-getCoefficients(res2)
+     
+
+mc.paba                  package:mcr                   R Documentation
+
+_P_a_s_s_i_n_g-_B_a_b_l_o_k _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Passing-Bablok Regression
+
+_U_s_a_g_e:
+
+     mc.paba(
+       angM = NULL,
+       X,
+       Y,
+       alpha = 0.05,
+       posCor = TRUE,
+       calcCI = TRUE,
+       slope.measure = c("radian", "tangent")
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+    angM: upper triangular matrix of slopes for all point combinations
+          (optional). Slopes in radian.
+
+       X: measurement values of reference method
+
+       Y: measurement values of test method
+
+   alpha: numeric value specifying the 100(1-alpha)% confidence level
+
+  posCor: should algorithm assume positive correlation, i.e. symmetry
+          around slope 1?
+
+  calcCI: should confidence intervals be computed?
+
+slope.measure: angular measure of pairwise slopes (see ‘mcreg’ for
+          details).
+          ‘"radian"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slope angles.
+          ‘"tangent"’ - for data sets with even sample numbers median
+          slope is calculated as average of two central slopes
+          (tan(angle)).
+
+_V_a_l_u_e:
+
+     Matrix of estimates and confidence intervals for intercept and
+     slope. No standard errors provided by this algorithm.
+
+
+mcr-package                package:mcr                 R Documentation
+
+_M_e_t_h_o_d _C_o_m_p_a_r_i_s_o_n _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Regression methods to quantify the relation between two
+     measurement methods are provided by this package.  In particular
+     it addresses regression problems with errors in both variables and
+     without repeated measurements.  It implements the CLSI
+     recommendations for analytical method comparison and bias
+     estimation using patient samples.
+
+     The main function for performing regression analysis is ‘mcreg’.
+     Various functions for summarizing and plotting regression results
+     are provided (see examples in ‘mcreg’).
+
+     For user site testing (installation verification) please use the
+     test case suite provided with the package.  The test case suite
+     can be run by sourcing the 'runalltests.R' script in the
+     'unitTests' folder. It requires the XML and Runit packages.
+
+_D_e_t_a_i_l_s:
+
+       Package:   mcr        
+       Type:      Package    
+       Version:   1.3.0      
+       Date:      2022-09-13 
+       License:   GPL 3      
+       LazyLoad:  yes        
+      
+_A_u_t_h_o_r(_s):
+
+     Sergej Potapov <sergej.potapov@roche.com>, Fabian Model
+     <fabian.model@roche.com>, Andre Schuetzenmeister
+     <andre.schuetzenmeister@roche.com>, Ekaterina Manuilova
+     <ekaterina.manuilova@roche.com>, Florian Dufey
+     <florian.dufey@roche.com>, Jakob Raymaekers
+     <jakob.raymaekers@kuleuven.com>
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     CLSI EP09 <https://clsi.org/>
+
+

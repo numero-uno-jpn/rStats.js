@@ -1,0 +1,59 @@
+[
+ {
+  "id": "G1",
+  "file": "src/io/delim.ts",
+  "line": 464,
+  "severity": "high",
+  "summary": "The 1.44.3 isInteger fix implements only half of the stated R 4.6.2 behaviour: \" 1\" is now read as an integer, but \"1 \" (trailing blank, which the same comment says R reads as a double) is accepted by neither isInteger nor parseDouble and falls into the COMPLEX branch, so the column is silently returned as complex \"0+1i\" instead of numbers.",
+  "expected": "A column of \"1 \", \"2 \" (stripWhite false) should convert to numeric 1, 2 as R 4.6.2 does; instead readTable returns type \"complex\" with values \"0+1i\", \"0+2i\" — a silently wrong type and value.",
+  "repro": "async (T) => {\n  const t = T.readTable(\"x\\n1 \\n2 \\n\", { header: true, sep: \",\", stripWhite: false });\n  return JSON.stringify(t.columns);\n}",
+  "r": "d <- read.table(text=\"x\\n1 \\n2 \\n\", header=TRUE, sep=\",\", strip.white=FALSE)\nd$x",
+  "output": "undefined\n",
+  "rOutput": "[1] 1 2\n",
+  "verdict": "script_error (twice)",
+  "reason": "The repro returned \"undefined\", so it never showed the claimed complex column; the property `t.columns` does not exist on the readTable result, so the claim was not actually tested.",
+  "fixedRepro": "async (T) => {\n  const t = T.readTable(\"x\\n1 \\n2 \\n\", { header: true, sep: \",\", stripWhite: false });\n  return JSON.stringify(t.columns);\n}"
+ },
+ {
+  "id": "G2",
+  "file": "src/meta/rmaGlmm.ts",
+  "line": 237,
+  "severity": "medium",
+  "summary": "The new check in rmaGlmm throws \"NA/NaN/Inf in 'x'\" for a missing (NaN) moderator, but its own comment says metafor leaves out the study with NA (only Inf stops), so valid input that R fits by dropping the row is now rejected.",
+  "expected": "A NaN moderator should drop that study (with the NAs-omitted note) and fit the rest, as metafor's rma.glmm does; only an infinite moderator should stop. Instead rmaGlmm errors for the NaN case.",
+  "repro": "async (T) => {\n  const base = { measure: \"OR\", ai: [2, 3], bi: [4, 5], ci: [6, 7], di: [8, 9] };\n  T.rmaGlmm({ ...base, mods: [[0], [1]] });\n  try {\n    T.rmaGlmm({ ...base, mods: [[0], [NaN]] });\n    return \"fitted\";\n  } catch (e) {\n    return String(e.message);\n  }\n}",
+  "r": "library(metafor)\nprint(rma.glmm(ai=2, bi=4, ci=6, di=8, measure=\"OR\", mods=~x, data=data.frame(x=c(0,NA))))",
+  "output": "undefined\n",
+  "rOutput": "\n[stderr] Loading required package: Matrix\nLoading required package: metadat\nLoading required package: numDeriv\n\nLoading the 'metafor' package (version 5.2-1). For an\nintroduction to the package please type: help(metafor)\n\nError in h(simpleError(msg, call)) : \n  error in evaluating the argument 'x' in selecting a method for function 'print': Number of rows in the model matrix (2) does not match the length of the the outcome vector (1).\nCalls: print -> rma.glmm\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "The R reference run itself fails: rma.glmm errors with 'Number of rows in the model matrix (2) does not match the length of the the outcome vector (1)', so R does not fit by dropping the NA-moderator row here, contradicting the claim's premise; the library output (undefined) also does not show the claimed error message."
+ },
+ {
+  "id": "G3",
+  "file": "src/io/delim.ts",
+  "line": 531,
+  "severity": "medium",
+  "summary": "The new full-width-number feature does not do what its documentation says for full-width blanks: halfWidth converts only digits/signs/point/comma, so a leading U+3000 (the case the documentation explicitly names) makes both isInteger and parseDouble fail and the column stays text, silently.",
+  "expected": "Per the added documentation (\"blanks around a number may be full-width (U+3000), and a column whose values are all numbers once full-width digits ... are read as ASCII ... is numeric, with a warning\"), \"　１２３\" should give a numeric column 123, 234 with a warning; instead the column is character with no warning, because halfWidth leaves U+3000 in place and neither isInteger ([ \\t] only) nor parseDouble accepts it.",
+  "repro": "async (T) => {\n  const t = T.readTable(\"x\\n\\u3000\\uff11\\uff12\\uff13\\n\\u3000\\uff12\\uff13\\uff14\\n\", { header: true, sep: \",\" });\n  return JSON.stringify(t.columns);\n}",
+  "r": "",
+  "output": "undefined\n",
+  "verdict": "script_error (twice)",
+  "reason": "The repro returned \"undefined\" rather than any column data, so the behaviour (character column, no warning) was never observed; `t.columns` is not a valid property of the result.",
+  "fixedRepro": "async (T) => {\n  const t = T.readTable(\"x\\n\\u3000\\uff11\\uff12\\uff13\\n\\u3000\\uff12\\uff13\\uff14\\n\", { header: true, sep: \",\" });\n  return JSON.stringify(t.columns);\n}"
+ },
+ {
+  "id": "H1",
+  "file": "src/io/delim.ts",
+  "line": 790,
+  "severity": "low",
+  "summary": "The rewritten strict error reports the data-record ordinal (i + 1, with header, skipped and blank lines dropped per the new comment), but the sibling fill-warning code two lines below still reports the record's actual text line (recLines[i]), so for the same short row the two messages now name different lines and one of them misreports where the problem is.",
+  "expected": "Both messages should use the same, R-accurate line for the record. Before the change the strict formula (i + 1 + skip + header) agreed with recLines[i] for ordinary headered files; after it, every headered file (and any file with blank or comment lines) gets an error line that disagrees with the warning's line for the identical row, so the change's own rule ('the header, skipped and blank lines not counted, as R') is applied in one place and contradicted in the other.",
+  "repro": "const src = \"x y\\n\\n1 2\\n3\\n\";\nlet err = \"\", warn = \"\", warnErr = \"\";\ntry { T.readTable(src, { header: true }); } catch (e) { err = String(e.message); }\ntry { warn = T.readTable(src, { header: true, strict: false }).warnings.join(\" | \"); } catch (e) { warnErr = String(e.message); }\nreturn { err, warn, warnErr };",
+  "r": "f <- tempfile(); writeLines(\"x y\\n\\n1 2\\n3\\n\", f)\ntryCatch(read.table(f, header = TRUE), error = function(e) conditionMessage(e))",
+  "output": "{\"err\":\"\",\"warn\":\"line 4 has fewer than 2 fields: the others were read as missing (as fill does)\",\"warnErr\":\"\"}\n",
+  "rOutput": "[1] \"line 2 did not have 2 elements\"\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows no error at all in strict mode (err is empty), so the claimed mismatch between the strict error's line number and the fill warning's line number is not demonstrated; the observed behaviour (a missing strict error, and a warning citing line 4 vs R's line 2) is a different issue than the one described."
+ }
+]

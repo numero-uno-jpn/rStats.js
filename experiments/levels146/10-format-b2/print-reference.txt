@@ -1,0 +1,380 @@
+== 1 glm summary (binomial, a numeric and a factor term)
+
+Call:
+glm(formula = y ~ x + g, family = binomial, data = d)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  0.11228    1.64945   0.068    0.946
+x            0.16192    0.76219   0.212    0.832
+gb          -0.08024    1.34717  -0.060    0.953
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 13.460  on 9  degrees of freedom
+Residual deviance: 13.415  on 7  degrees of freedom
+AIC: 19.415
+
+Number of Fisher Scoring iterations: 4
+
+-- with correlation = TRUE
+
+Call:
+glm(formula = y ~ x + g, family = binomial, data = d)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  0.11228    1.64945   0.068    0.946
+x            0.16192    0.76219   0.212    0.832
+gb          -0.08024    1.34717  -0.060    0.953
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 13.460  on 9  degrees of freedom
+Residual deviance: 13.415  on 7  degrees of freedom
+AIC: 19.415
+
+Number of Fisher Scoring iterations: 4
+
+Correlation of Coefficients:
+   (Intercept) x    
+x  -0.83            
+gb -0.14       -0.28
+
+== 2 forecast (Arima and ets)
+   Point Forecast    Lo 80    Hi 80     Lo 95    Hi 95
+25       137.2237 119.6764 154.7710 110.38740 164.0600
+26       135.4398 114.5823 156.2973 103.54101 167.3386
+27       134.2935 112.2136 156.3734 100.52524 168.0618
+28       133.5570 110.9917 156.1223  99.04637 168.0677
+   Point Forecast    Lo 80    Hi 80     Lo 95    Hi 95
+25       139.9974 120.9924 159.0023 110.93184 169.0629
+26       139.9974 113.1217 166.8731  98.89455 181.1002
+27       139.9974 107.0821 172.9127  89.65774 190.3370
+28       139.9974 101.9904 178.0044  81.87066 198.1241
+-- level = 90 only
+   Point Forecast    Lo 90    Hi 90
+25       137.2237 114.7020 159.7454
+26       135.4398 108.6695 162.2101
+27       134.2935 105.9543 162.6328
+== 3 cuminc (two groups, two causes)
+Tests:
+        stat        pv df
+1 0.08546911 0.7700183  1
+2 0.08322650 0.7729717  1
+Estimates and Variances:
+$est
+            2         4         6         8        10        12
+A 1 0.1428571 0.1428571 0.3142857 0.3142857 0.3142857 0.3142857
+B 1 0.0000000 0.1428571 0.1428571 0.2857143 0.4285714 0.5714286
+A 2 0.0000000 0.0000000 0.0000000 0.0000000 0.2285714 0.2285714
+B 2 0.1428571 0.1428571 0.2857143 0.2857143 0.2857143 0.2857143
+
+$var
+             2          4          6          8         10         12
+A 1 0.02040816 0.02040816 0.04244898 0.04244898 0.04244898 0.04244898
+B 1 0.00000000 0.02097506 0.02097506 0.03701247 0.04702948 0.05159297
+A 2 0.00000000 0.00000000 0.00000000 0.00000000 0.05696145 0.05696145
+B 2 0.02040816 0.02040816 0.03539683 0.03539683 0.03539683 0.03539683
+
+-- one group (no Gray test)
+Estimates and Variances:
+$est
+             2          4         6         8        10        12
+1 1 0.07142857 0.14935065 0.2272727 0.3163265 0.4053803 0.5241187
+1 2 0.07142857 0.07142857 0.1493506 0.1493506 0.2384045 0.2384045
+
+$var
+              2          4          6          8         10         12
+1 1 0.005102041 0.01039570 0.01469189 0.01961286 0.02323409 0.03010766
+1 2 0.005132230 0.00513223 0.01055608 0.01055608 0.01687901 0.01687901
+
+== 4 metagen with study labels, metainf, metacum (sm = OR)
+Number of studies: k = 5
+
+                         OR           95% CI     z p-value
+Common effect model  0.7829 [0.6581; 0.9314] -2.76  0.0057
+Random effects model 0.7828 [0.6574; 0.9320] -2.75  0.0060
+
+Quantifying heterogeneity (with 95% CIs):
+ tau^2 = 0.0003 [0.0000; 0.4109]; tau = 0.0182 [0.0000; 0.6410]
+ I^2 = 2.8% [0.0%; 79.8%]; H = 1.01 [1.00; 2.22]
+
+Test of heterogeneity:
+    Q d.f. p-value
+ 4.11    4  0.3907
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Q-Profile method for confidence interval of tau^2 and tau
+- Calculation of I^2 based on Q
+Leave-one-out meta-analysis
+
+                        OR           95% CI p-value    tau^2    tau   I^2
+Omitting Smith 2001 0.7936 [0.6539; 0.9632]  0.0193   0.0116 0.1077 25.4%
+Omitting Jones 2003 0.7246 [0.5843; 0.8985]  0.0033 < 0.0001 0.0011    0%
+Omitting Lee 2005   0.8122 [0.6745; 0.9779]  0.0281 < 0.0001 0.0018    0%
+Omitting Kim 2008   0.7576 [0.6317; 0.9086]  0.0028   0.0018 0.0419    0%
+Omitting Ito 2010   0.8228 [0.6740; 1.0044]  0.0553 < 0.0001 0.0007  4.2%
+                                                                         
+Common effect model 0.7829 [0.6581; 0.9314]  0.0057   0.0003 0.0182  2.8%
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Calculation of I^2 based on Q
+Cumulative meta-analysis
+
+                            OR           95% CI p-value    tau^2    tau  I^2
+Adding Smith 2001 (k=1) 0.7408 [0.5006; 1.0964]  0.1336        .      .    .
+Adding Jones 2003 (k=2) 0.8420 [0.6655; 1.0652]  0.1518        0      0   0%
+Adding Lee 2005 (k=3)   0.7918 [0.6405; 0.9788]  0.0310   0.0026 0.0509 1.9%
+Adding Kim 2008 (k=4)   0.8228 [0.6740; 1.0044]  0.0553 < 0.0001 0.0007 4.2%
+Adding Ito 2010 (k=5)   0.7829 [0.6581; 0.9314]  0.0057   0.0003 0.0182 2.8%
+                                                                            
+Common effect model     0.7829 [0.6581; 0.9314]  0.0057   0.0003 0.0182 2.8%
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Calculation of I^2 based on Q
+-- without study labels
+Leave-one-out meta-analysis
+
+                        OR           95% CI p-value    tau^2    tau   I^2
+Omitting 1          0.7936 [0.6539; 0.9632]  0.0193   0.0116 0.1077 25.4%
+Omitting 2          0.7246 [0.5843; 0.8985]  0.0033 < 0.0001 0.0011    0%
+Omitting 3          0.8122 [0.6745; 0.9779]  0.0281 < 0.0001 0.0018    0%
+Omitting 4          0.7576 [0.6317; 0.9086]  0.0028   0.0018 0.0419    0%
+Omitting 5          0.8228 [0.6740; 1.0044]  0.0553 < 0.0001 0.0007  4.2%
+                                                                         
+Common effect model 0.7829 [0.6581; 0.9314]  0.0057   0.0003 0.0182  2.8%
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Calculation of I^2 based on Q
+== 5 subgroups
+Number of studies: k = 5
+
+                         OR           95% CI     z p-value
+Common effect model  0.7829 [0.6581; 0.9314] -2.76  0.0057
+Random effects model 0.7828 [0.6574; 0.9320] -2.75  0.0060
+
+Quantifying heterogeneity (with 95% CIs):
+ tau^2 = 0.0003 [0.0000; 0.4109]; tau = 0.0182 [0.0000; 0.6410]
+ I^2 = 2.8% [0.0%; 79.8%]; H = 1.01 [1.00; 2.22]
+
+Test of heterogeneity:
+    Q d.f. p-value
+ 4.11    4  0.3907
+
+Results for subgroups (common effect model):
+               k     OR           95% CI    Q   I^2
+subgroup = x   2 0.8420 [0.6655; 1.0652] 0.64  0.0%
+subgroup = y   3 0.7177 [0.5548; 0.9283] 2.67 25.0%
+
+Test for subgroup differences (common effect model):
+                  Q d.f. p-value
+Between groups 0.81    1  0.3691
+Within groups  3.31    3  0.3465
+
+Results for subgroups (random effects model):
+               k     OR           95% CI   tau^2    tau
+subgroup = x   2 0.8420 [0.6655; 1.0652]       0      0
+subgroup = y   3 0.7177 [0.5548; 0.9284] <0.0001 0.0023
+
+Test for subgroup differences (random effects model):
+                  Q d.f. p-value
+Between groups 0.81    1  0.3692
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Q-Profile method for confidence interval of tau^2 and tau
+- Calculation of I^2 based on Q
+== 6 trimfill (back-transformed and not)
+Number of studies: k = 9 (with 2 added studies)
+
+                         OR           95% CI     z  p-value
+Random effects model 0.5819 [0.5114; 0.6621] -8.22 < 0.0001
+
+Quantifying heterogeneity (with 95% CIs):
+ tau^2 < 0.0001 [0.0000; 0.2052]; tau = 0.0015 [0.0000; 0.4530]
+ I^2 = 0.0% [0.0%; 64.8%]; H = 1.00 [1.00; 1.69]
+
+Test of heterogeneity:
+    Q d.f. p-value
+ 6.98    8  0.5384
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Q-Profile method for confidence interval of tau^2 and tau
+- Calculation of I^2 based on Q
+- Trim-and-fill method to adjust for funnel plot asymmetry (L-estimator)
+Number of studies: k = 9 (with 2 added studies)
+
+                        lnOR             95% CI     z  p-value
+Random effects model -0.5415 [-0.6706; -0.4123] -8.22 < 0.0001
+
+Quantifying heterogeneity (with 95% CIs):
+ tau^2 < 0.0001 [0.0000; 0.2052]; tau = 0.0015 [0.0000; 0.4530]
+ I^2 = 0.0% [0.0%; 64.8%]; H = 1.00 [1.00; 1.69]
+
+Test of heterogeneity:
+    Q d.f. p-value
+ 6.98    8  0.5384
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Q-Profile method for confidence interval of tau^2 and tau
+- Calculation of I^2 based on Q
+- Trim-and-fill method to adjust for funnel plot asymmetry (L-estimator)
+-- sm = MD (no back-transformation)
+Number of studies: k = 9 (with 2 added studies)
+
+                          MD             95% CI     z  p-value
+Random effects model -0.5415 [-0.6706; -0.4123] -8.22 < 0.0001
+
+Quantifying heterogeneity (with 95% CIs):
+ tau^2 < 0.0001 [0.0000; 0.2052]; tau = 0.0015 [0.0000; 0.4530]
+ I^2 = 0.0% [0.0%; 64.8%]; H = 1.00 [1.00; 1.69]
+
+Test of heterogeneity:
+    Q d.f. p-value
+ 6.98    8  0.5384
+
+Details of meta-analysis methods:
+- Inverse variance method
+- Restricted maximum-likelihood estimator for tau^2
+- Q-Profile method for confidence interval of tau^2 and tau
+- Calculation of I^2 based on Q
+- Trim-and-fill method to adjust for funnel plot asymmetry (L-estimator)
+== 7 manova summary
+          Df  Pillai approx F num Df den Df  Pr(>F)  
+g          2 0.71939   2.5279      4     18 0.07666 .
+Residuals  9                                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+          Df   Wilks approx F num Df den Df Pr(>F)  
+g          2 0.30247   3.2731      4     16 0.0385 *
+Residuals  9                                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== 8 ca
+
+ Principal inertias (eigenvalues):
+           1        2       
+Value      0.019353 0.006198
+Percentage 75.74%   24.26%  
+
+
+ Rows:
+               r1        r2        r3       r4
+Mass     0.391304  0.231884  0.130435 0.246377
+ChiDist  0.114224  0.094458  0.254036 0.201051
+Inertia  0.005105  0.002069  0.008418 0.009959
+Dim. 1  -0.710682  0.541282 -1.431338 1.377055
+Dim. 2  -0.726650 -0.724374  2.003797 0.775021
+
+
+ Columns:
+               c1        c2        c3
+Mass     0.318841  0.333333  0.347826
+ChiDist  0.165826  0.191278  0.114843
+Inertia  0.008768  0.012196  0.004587
+Dim. 1  -1.041061  1.356070 -0.345262
+Dim. 2  -1.025942 -0.401340  1.325064
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot               
+ 1      0.019353  75.7  75.7  *******************      
+ 2      0.006198  24.3 100.0  ******                   
+        -------- -----                                 
+ Total: 0.025551 100.0                                 
+
+
+Rows:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr  
+1 |   r1 |  391 1000  200 |  -99 749 198 |  -57 251 207 |
+2 |   r2 |  232 1000   81 |   75 636  68 |  -57 364 122 |
+3 |   r3 |  130 1000  329 | -199 614 267 |  158 386 524 |
+4 |   r4 |  246 1000  390 |  192 908 467 |   61  92 148 |
+
+Columns:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr  
+1 |   c1 |  319 1000  343 | -145 763 346 |  -81 237 336 |
+2 |   c2 |  333 1000  477 |  189 973 613 |  -32  27  54 |
+3 |   c3 |  348 1000  180 |  -48 175  41 |  104 825 611 |
+== 9 kmeans (fixed centres)
+K-means clustering with 3 clusters of sizes 3, 3, 3
+
+Cluster means:
+      [,1]     [,2]
+1 1.000000 2.000000
+2 5.066667 5.966667
+3 9.000000 1.066667
+
+Clustering vector:
+[1] 1 1 1 2 2 2 3 3 3
+
+Within cluster sum of squares by cluster:
+[1] 0.1600000 0.1333333 0.1666667
+ (between_SS / total_SS =  99.7 %)
+
+Available components:
+
+[1] "cluster"      "centers"      "totss"        "withinss"     "tot.withinss" "betweenss"   
+[7] "size"         "iter"         "ifault"      
+== 10 cmdscale
+$points
+              [,1]       [,2]
+[1,] -3.162278e+00 -0.6324555
+[2,] -1.581139e+00  0.9486833
+[3,] -4.163336e-16 -0.6324555
+[4,]  1.581139e+00  0.9486833
+[5,]  3.162278e+00 -0.6324555
+
+$eig
+[1]  2.500000e+01  3.000000e+00  1.930016e-15  8.340549e-16 -9.554856e-16
+
+$x
+NULL
+
+$ac
+[1] 0
+
+$GOF
+[1] 1 1
+
+== 11 isoMDS
+$points
+              [,1]       [,2]
+[1,] -3.162278e+00 -0.6324555
+[2,] -1.581139e+00  0.9486833
+[3,] -7.522083e-16 -0.6324555
+[4,]  1.581139e+00  0.9486833
+[5,]  3.162278e+00 -0.6324555
+
+$stress
+[1] 2.489617e-14
+
+== 12 sammon
+$points
+              [,1]       [,2]
+[1,] -3.162278e+00 -0.6324555
+[2,] -1.581139e+00  0.9486833
+[3,] -2.405467e-16 -0.6324555
+[4,]  1.581139e+00  0.9486833
+[5,]  3.162278e+00 -0.6324555
+
+$stress
+[1] 7.177528e-33
+
+$call
+sammon(d = dmat, trace = FALSE)
+

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "G1",
+  "file": "src/htest/timeROC.ts",
+  "line": 958,
+  "severity": "medium",
+  "summary": "The new 'same rows kept' check in timeROCCompare compares the kept index arrays positionally, so two fits on exactly the same subjects are rejected when the subject with the missing marker sits at a different row of the two inputs (the check's own rationale is 'markers missing at different rows', i.e. different subjects, but different kept arrays also occur for identical subjects).",
+  "expected": "The check should compare which subjects (their time/delta/marker values) were kept, not the raw index positions; two fits on the same subjects must remain comparable as R's compare() allows.",
+  "repro": "const t=[1,2,3,4], d=[1,0,1,0];\nconst x=T.timeROC(t,d,[0.5,NaN,0.9,0.3],{times:[2],iid:true});\nconst y=T.timeROC(t,d,[NaN,0.5,0.9,0.3],{times:[2],iid:true});\ntry { T.timeROCCompare(x,y); return \"compared\"; }\ncatch(e){ return String(e.message); }",
+  "r": "",
+  "output": "\"the two fits must come from the same subjects and times\"\n",
+  "verdict": "confirmed",
+  "reason": "The two fits use the same four subjects (only the position of the missing marker differs), yet timeROCCompare threw \"the two fits must come from the same subjects and times\", showing the positional index comparison wrongly rejects identical subjects."
+ },
+ {
+  "id": "G2",
+  "file": "src/htest/types.ts",
+  "line": 471,
+  "severity": "high",
+  "summary": "The U4 fix's own comment names chisqTest([['12','5'],['7','9']]) returning X-squared 328 as the bug, but checkNotCharacter is only wired into propTrendTest in this change; chisqTest still computes a silently wrong statistic from string counts.",
+  "expected": "chisqTest must reject character counts with R's \"invalid 'type' (character) of argument\" (R returns X-squared about 1.456 for the numeric table); returning 328 is a silently wrong number.",
+  "repro": "const r = T.chisqTest([[\"12\",\"5\"],[\"7\",\"9\"]]);\nreturn r.statistic;",
+  "r": "chisq.test(matrix(c(12,5,7,9), nrow=2, byrow=TRUE))",
+  "output": "THROWN TypeError invalid 'type' (character) of argument\n",
+  "rOutput": "\n\tPearson's Chi-squared test with Yates' continuity correction\n\ndata:  matrix(c(12, 5, 7, 9), nrow = 2, byrow = TRUE)\nX-squared = 1.456, df = 1, p-value = 0.2276\n\n",
+  "verdict": "not_confirmed",
+  "reason": "chisqTest([[\"12\",\"5\"],[\"7\",\"9\"]]) threw \"invalid 'type' (character) of argument\", which is exactly the expected R-style rejection; the claimed silently wrong statistic does not occur."
+ },
+ {
+  "id": "H1",
+  "file": "src/htest/webPower.ts",
+  "line": 170,
+  "severity": "medium",
+  "summary": "The X6 fix (null alpha is a missing value, not the default) was applied only to wpRmanova; wpCorrelation, which is listed in NULLABLE_OPTIONS with a nullable 'alpha' (so checkOptions lets null through), still takes null alpha as its default silently.",
+  "expected": "wpCorrelation({ alpha: null }) should error like wpRmanova's does (R's NA alpha is not the default 0.05); instead it silently computes with alpha = 0.05, the exact bug class the 1.44.3 null-option rule says was fixed in all 583 pairs.",
+  "repro": "const ok = T.wpCorrelation({ n: 50, r: 0.3 });\nlet nul;\ntry { nul = T.wpCorrelation({ n: 50, r: 0.3, alpha: null }); }\ncatch (e) { return \"error (correct): \" + e.message; }\nreturn { defaultPower: ok.power, nullAlphaPower: nul.power, silentlyDefaulted: ok.power === nul.power };",
+  "r": "",
+  "output": "\"error (correct): wpCorrelation: exactly one of 'n', 'r', 'power' and 'alpha' must be left out (or null)\"\n",
+  "verdict": "not_confirmed",
+  "reason": "wpCorrelation({alpha: null}) threw an error instead of silently defaulting, so the claimed silent default behaviour is absent."
+ },
+ {
+  "id": "H2",
+  "file": "src/htest/trendTests.ts",
+  "line": 88,
+  "severity": "low",
+  "summary": "The U4 fix wires checkNotCharacter into propTrendTest for x and n only, not for the third vector 'score', so a character score is still accepted and silently coerced numerically where R errors.",
+  "expected": "propTrendTest with a character score should throw R's non-numeric-argument error (the score enters the weighted statistic arithmetically, exactly like the counts the fix targets); instead the strings are coerced (\"2\"*w works in JS) and a statistic is returned silently.",
+  "repro": "try {\n  const r = T.propTrendTest([15, 10, 8, 4], [30, 30, 30, 30], { score: [\"1\", \"2\", \"3\", \"4\"] });\n  return { statistic: r.statistic, pValue: r.pValue, note: \"computed from a character score\" };\n} catch (e) { return \"error (correct): \" + e.message; }",
+  "r": "prop.trend.test(c(15,10,8,4), c(30,30,30,30), score=c(\"1\",\"2\",\"3\",\"4\"))\n# Error in score * w : non-numeric argument to binary operator",
+  "output": "\"error (correct): non-missing scores must be finite\"\n",
+  "rOutput": "\n\tChi-squared Test for Trend in Proportions\n\ndata:  c(15, 10, 8, 4) out of c(30, 30, 30, 30) ,\n using scores: 1 2 3 4\nX-squared = 9.8079, df = 1, p-value = 0.001738\n\n\n[stderr] Warning message:\nIn anova.lm(lm(freq ~ score, data = list(freq = x/n, score = as.vector(score)),  :\n  ANOVA F-tests on an essentially perfect fit are unreliable\n",
+  "verdict": "not_confirmed",
+  "reason": "propTrendTest with a character score threw an error (\"non-missing scores must be finite\") rather than silently coercing, so the claimed wrong behaviour does not occur."
+ }
+]

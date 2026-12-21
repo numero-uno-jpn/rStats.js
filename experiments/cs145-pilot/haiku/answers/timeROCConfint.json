@@ -1,0 +1,278 @@
+{
+ "name": "timeROCConfint",
+ "spec": "functions/hypothesis-tests/time-roc-confint.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 2232,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2450,
+  "completion_tokens": 2347,
+  "total_tokens": 4797,
+  "cost": 0.001453325,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 1393,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001453325,
+   "upstream_inference_prompt_cost": 0.000279825,
+   "upstream_inference_completions_cost": 0.0011735
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 946,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.001453325,
+ "ms": 9849,
+ "written": {
+  "labels": 3,
+  "applies": 2,
+  "constraints": 3,
+  "choices": 0,
+  "details": 5,
+  "errors": 4
+ },
+ "rejected": [],
+ "testValues": {
+  "options.level": 0.9,
+  "options.nSim": 500
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Time-dependent ROC result",
+     "ja": "時間依存 ROC の結果"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.level",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   },
+   {
+    "path": "options.nSim",
+    "label": {
+     "en": "Simulation count",
+     "ja": "シミュレーション回数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 500
+   }
+  ],
+  "details": [
+   "Pointwise intervals are computed for the time-dependent AUC from the iid representation of the fitted result.",
+   "The simultaneous band uses as its multiplier the level quantile of the maximum over the times of the standardized multiplier-bootstrap process, drawn from nSim sets of standard normal variates.",
+   "The random draws come from rStats.js's generator, so setSeed controls reproducibility; the same seed as R's set.seed reproduces R's band.",
+   "Results are reported in percent and are not rounded, whereas R rounds to 2 decimals.",
+   "The fit argument must be a result of timeROC computed with iid set to true."
+  ],
+  "errors": [
+   {
+    "when": "options.level is not strictly between 0 and 1",
+    "message": "'level' must be in (0, 1)",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.1,
+        0.8,
+        0.4,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "level": 1
+     }
+    ]
+   },
+   {
+    "when": "options.nSim is not an integer",
+    "message": "'nSim' must be a positive integer",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.1,
+        0.8,
+        0.4,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "nSim": 2.5
+     }
+    ]
+   },
+   {
+    "when": "options.nSim is less than 1",
+    "message": "'nSim' must be a positive integer",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.1,
+        0.8,
+        0.4,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "nSim": 0
+     }
+    ]
+   },
+   {
+    "when": "options contains a name that is not a known option",
+    "message": "unknown option 'foo' for timeROCConfint",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0.2,
+        0.5,
+        0.1,
+        0.8,
+        0.4,
+        0.9
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "foo": 1
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,3722 @@
+{
+ "generated": "2026-12-08",
+ "head": "94c27d4b",
+ "session": "session_01SEuAxZnCvKsqSE7TDvmstX",
+ "period": [
+  "2026-10-24",
+  "2026-11-09"
+ ],
+ "summary": {
+  "srcLines": 163140,
+  "periodLines": 59470,
+  "periodFiles": 221,
+  "sessionLines": 9130,
+  "sessionFiles": 78,
+  "sessionLinesOutsidePorts": 6901,
+  "byKind": {
+   "spec": {
+    "files": 62,
+    "periodLines": 28967
+   },
+   "port": {
+    "files": 4,
+    "periodLines": 1409
+   },
+   "published": {
+    "files": 60,
+    "periodLines": 7675
+   },
+   "none": {
+    "files": 17,
+    "periodLines": 1275
+   }
+  }
+ },
+ "specs": [
+  {
+   "spec": "oracle/agreement-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "76a91943",
+   "lines": 83,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "9 compute for Cohen's and Fleiss' kappa, the ICC, Cronbach's alpha and the partial correlation, in words, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/agreement.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/anova-behaviour.md",
+   "added": "2026-10-25",
+   "commit": "23dda2b4",
+   "lines": 450,
+   "fences": 1,
+   "fenceLanguages": [
+    "ts"
+   ],
+   "codeLikeFences": 0,
+   "role": "5-1 compute, for an implementation that must give the same results without reading their source.",
+   "implementations": [
+    {
+     "file": "src/models/anovaSequential.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/aovEz.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/aovStrata.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/carAnova.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/formula.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mauchly.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/modelFrame.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/modelMatrix.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/competing-behaviour.md",
+   "added": "2026-11-09",
+   "commit": "b1241960",
+   "lines": 395,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "crr`, written for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/models/competingRisks.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/contingency-behaviour.md",
+   "added": "2026-11-06",
+   "commit": "256a64b3",
+   "lines": 627,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "0): the behaviour to reproduce  This file describes, in words and formulas, what the R functions below compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/boschlooTest.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/fisherTest.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/htest/tableTests.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/coxph-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "734a386f",
+   "lines": 112,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "8-3's `coxph` computes for right-censored data, in words, for an implementation that must not read its source.",
+   "implementations": [
+    {
+     "file": "src/models/coxph.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/coxph2-behaviour.md",
+   "added": "2026-11-09",
+   "commit": "b1241960",
+   "lines": 447,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "zph` and `coxph` with counting-process data `Surv(start, stop, event)` compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/models/coxphResiduals.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/survival.ts",
+     "specFirst": false
+    }
+   ]
+  },
+  {
+   "spec": "oracle/dataframes-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "8bc61f80",
+   "lines": 62,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "frame`), `rbind` and `cbind` of data frames do, in words, for an implementation that must not read R's source.",
+   "implementations": [
+    {
+     "file": "src/descriptive/dataFrames.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/effectsize-behaviour.md",
+   "added": "2026-10-25",
+   "commit": "380eeb82",
+   "lines": 224,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "3 compute, for an implementation that must give the same results without reading their source.",
+   "implementations": [
+    {
+     "file": "src/htest/effectSize.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/power.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/pwr.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/factanal-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "609a0eec",
+   "lines": 46,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "",
+   "implementations": [
+    {
+     "file": "src/descriptive/factanal.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/formulatests-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "36c366e1",
+   "lines": 66,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "omit` do, in words, for an implementation that must not read R's source.",
+   "implementations": [
+    {
+     "file": "src/descriptive/missing.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/testFormula.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/glm-behaviour.md",
+   "added": "2026-10-25",
+   "commit": "6c3aff40",
+   "lines": 130,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "It was written by someone who read R's source, as a description of what R does, without its code; implementations must be written from this description, R's documentation and the fixtures, not from R's source (R is GPL; rStats.",
+   "implementations": [
+    {
+     "file": "src/models/glm.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmAnova.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmConfint.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmFamily.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/glmer-behaviour.md",
+   "added": "2026-11-05",
+   "commit": "802a077a",
+   "lines": 1302,
+   "fences": 6,
+   "fenceLanguages": [
+    "ts",
+    "plain"
+   ],
+   "codeLikeFences": 0,
+   "role": "2) computes, for an implementation that must give the same results without reading their source.",
+   "implementations": [
+    {
+     "file": "src/models/formula.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/models/glmer.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerAnova.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerDeviance.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerFamily.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerGradient.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerStructure.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/glmerSummary.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mixedPredict.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mixedStructure.ts",
+     "specFirst": false
+    }
+   ]
+  },
+  {
+   "spec": "oracle/grouping-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "7e65c9ab",
+   "lines": 50,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "2's `tapply`, `split` and `aggregate` do, in words, for an implementation that must not read R's source.",
+   "implementations": [
+    {
+     "file": "src/data/grouping.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/lmer-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "aae86311",
+   "lines": 398,
+   "fences": 1,
+   "fenceLanguages": [
+    "ts"
+   ],
+   "codeLikeFences": 0,
+   "role": "2) computes, for an implementation that must give the same results without reading their source.",
+   "implementations": [
+    {
+     "file": "src/models/formula.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/models/lmer.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mixedDeviance.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mixedStructure.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/lmertest-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "a2ae5233",
+   "lines": 201,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "It is written from reading those packages' behaviour; do not read their sources (GPL) or R's, and do not use their internal identifiers.",
+   "implementations": [
+    {
+     "file": "src/internal/fround.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/lmerAnova.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/lmerHypotheses.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/lmerTest.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/mixedDerivatives.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/matfn-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "d22d2f87",
+   "lines": 82,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "",
+   "implementations": [
+    {
+     "file": "src/linalg/expm.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/linalg/schur.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/mcomp-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "b027f714",
+   "lines": 113,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "4-32 compute, in words, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/multipleComparisons.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/methodcomparison-behaviour.md",
+   "added": "2026-11-08",
+   "commit": "9f6cfa0d",
+   "lines": 879,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "0): the behaviour to reproduce  This file describes, in words and formulas, what the R functions below compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/blandAltman.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/iccPsych.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/mcreg.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/tTOST.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/tostExtra.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/omega-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "3d269e89",
+   "lines": 99,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "8-2, `option = \"equal\"`, `flip = TRUE`), in words, for an implementation that must not read the source of R, psych or GPArotation.",
+   "implementations": [
+    {
+     "file": "src/descriptive/omega.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/optim-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "c27a6bc9",
+   "lines": 126,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "2's `optim` computes, in words, for an implementation that must not read R's source.",
+   "implementations": [
+    {
+     "file": "src/optim/optim.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/pivot-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "40bf6095",
+   "lines": 88,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "2's `pivot_longer` and `pivot_wider` do on data frames, in words, for an implementation that must not read tidyr's source.",
+   "implementations": [
+    {
+     "file": "src/descriptive/pivot.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/polycor-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "9ab7e0dc",
+   "lines": 88,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "",
+   "implementations": [
+    {
+     "file": "src/distributions/bvnorm.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/polycor.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/report-0.11.1-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "25819bfd",
+   "lines": 281,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "Behaviour is described here, not R's code: do not read R's sources (or any GPL package's), and do not use R's internal identifiers.",
+   "implementations": [
+    {
+     "file": "src/internal/levels.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/report-0.14.0-behaviour.md",
+   "added": "2026-10-27",
+   "commit": "91a0e2c5",
+   "lines": 235,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "Behaviour is described here, not R's code: do not read R's sources (or any GPL package's, lme4 and lmerTest included), and do not use R's internal identifiers.",
+   "implementations": []
+  },
+  {
+   "spec": "oracle/rm-tests-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "81041c12",
+   "lines": 126,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "2 compute, in words, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/effectSize.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/htest/leveneTest.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/normalityTests.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/rankTests.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/htest/trendTests.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/robust-behaviour.md",
+   "added": "2026-11-08",
+   "commit": "2831b0a7",
+   "lines": 492,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "0): the behaviour to reproduce  This file describes, in words and formulas, what the R functions below compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/models/coeftest.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/models/coxph.ts",
+     "specFirst": false
+    },
+    {
+     "file": "src/models/sandwich.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/roc-behaviour.md",
+   "added": "2026-11-08",
+   "commit": "9f6cfa0d",
+   "lines": 648,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "0): the behaviour to reproduce  This file describes, in words and formulas, what the R functions below compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/htest/ciCoords.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/diagnosticTests.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/multiclassRoc.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/roc.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/rocTest.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/rocVenkatraman.ts",
+     "specFirst": true
+    },
+    {
+     "file": "src/htest/smoothRoc.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/survfit2-behaviour.md",
+   "added": "2026-11-09",
+   "commit": "b1241960",
+   "lines": 410,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "0): the behaviour to reproduce  This file describes, in words and formulas, what the R functions below compute, for an implementation that must not read their source.",
+   "implementations": [
+    {
+     "file": "src/models/rmst2.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/survival-behaviour.md",
+   "added": "2026-10-26",
+   "commit": "5e6e8a9a",
+   "lines": 59,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "8-3 computes for `survdiff` and `survfit` (Kaplan-Meier), in words, for an implementation that must not read its source.",
+   "implementations": [
+    {
+     "file": "src/models/survival.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/survreg-behaviour.md",
+   "added": "2026-11-09",
+   "commit": "b1241960",
+   "lines": 418,
+   "fences": 3,
+   "fenceLanguages": [
+    "plain"
+   ],
+   "codeLikeFences": 0,
+   "role": "2) computes, with `summary`, `predict` and `residuals`, in words and formulas, for an implementation that must not read its source.",
+   "implementations": [
+    {
+     "file": "src/models/survreg.ts",
+     "specFirst": true
+    }
+   ]
+  },
+  {
+   "spec": "oracle/wilcox46-behaviour.md",
+   "added": "2026-11-06",
+   "commit": "f0e35352",
+   "lines": 429,
+   "fences": 0,
+   "fenceLanguages": [],
+   "codeLikeFences": 0,
+   "role": "2's results without reading R's source.",
+   "implementations": [
+    {
+     "file": "src/htest/wilcoxTest.ts",
+     "specFirst": false
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "src/api-reference.ts",
+   "created": "2026-10-27",
+   "lines": 17,
+   "before": 0,
+   "period": 3,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The entry point of the API reference (typedoc.json): the main entry point and the areas that are not in it (/mixed, /regression, /multivariate, /timeseries, /smoothing, /causal, /plot, /emmeans, /io). Not part of the build (tsconfig.build.json excludes it). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 a"
+  },
+  {
+   "file": "src/data/grouping.ts",
+   "created": "2026-10-26",
+   "lines": 419,
+   "before": 0,
+   "period": 419,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/grouping-behaviour.md"
+   ],
+   "header": "Grouped summaries: R's tapply, split and aggregate. Written for rStats.js (no ported code) from oracle/grouping-behaviour.md. Group labels are turned into factors with the library's level rules: the sorted distinct non-missing values (numbers by value, strings by code point, FALSE before TRUE); numbers with the same 15-digit text are one level, as in R's factor() (src/internal/levels.ts). With sev"
+  },
+  {
+   "file": "src/descriptive/basic.ts",
+   "created": "2026-10-24",
+   "lines": 510,
+   "before": 0,
+   "period": 507,
+   "session": 208,
+   "sessionByCommit": {
+    "f77fb8d2": 208
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Basic summaries of a numeric vector: R's sum, prod, mean (with trim), weighted.mean, var, sd, median, range, cumsum, cumprod, cummax, cummin and diff. Written for rStats.js (no ported code). R accumulates sums and products in long double (64-bit mantissa) and rounds once at the end; here they are accumulated in double-double (106 bits) and rounded once, which gives the correctly rounded result in "
+  },
+  {
+   "file": "src/descriptive/cov.ts",
+   "created": "2026-10-24",
+   "lines": 172,
+   "before": 0,
+   "period": 172,
+   "session": 127,
+   "sessionByCommit": {
+    "f77fb8d2": 127
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Covariance and correlation of vectors and matrices: R's cov and cor with `method` and `use`. Written for rStats.js (no ported code). A matrix is an array of rows, its columns the variables. Pearson covariances and correlations are computed in double-double (src/internal/summary.ts, src/htest/cor.ts); Spearman's are Pearson's of the ranks (ranked after missing values are dropped as `use` says); Ken"
+  },
+  {
+   "file": "src/descriptive/dataFrames.ts",
+   "created": "2026-10-26",
+   "lines": 501,
+   "before": 0,
+   "period": 501,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/dataframes-behaviour.md"
+   ],
+   "header": "Data frame operations: R's merge (merge.data.frame), subset (subset.data.frame), and rbind and cbind of data frames; and fromRows / toRows, the conversion to and from arrays of row objects (not R functions). Written for rStats.js (no ported code) from oracle/dataframes-behaviour.md. A data frame is an object of columns (the library's DataFrame); `null`, and `NaN` in a numeric column, is a missing "
+  },
+  {
+   "file": "src/descriptive/factanal.ts",
+   "created": "2026-10-26",
+   "lines": 324,
+   "before": 0,
+   "period": 303,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/factanal-behaviour.md"
+   ],
+   "header": "Maximum-likelihood factor analysis, R's factanal(), with the varimax and promax rotations. Written for rStats.js from the specification oracle/factanal-behaviour.md (no R code was read or used): the uniquenesses minimise the likelihood criterion by L-BFGS-B (this library's optim), the loadings come from the eigendecomposition of the scaled correlation matrix, and the rotations are Kaiser's varimax"
+  },
+  {
+   "file": "src/descriptive/hist.ts",
+   "created": "2026-10-24",
+   "lines": 398,
+   "before": 0,
+   "period": 398,
+   "session": 116,
+   "sessionByCommit": {
+    "f77fb8d2": 116
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Histogram counts and pretty break points: R's hist (with plot = FALSE), pretty and ecdf. Written for rStats.js to reproduce R's documented behaviour and output. pretty picks a unit of 1, 2, 5 or 10 times a power of ten close to range / n, preferring the larger units by the biases high.u.bias and u5.bias described in R's ?pretty, then extends to integer multiples of the unit that cover the data (wi"
+  },
+  {
+   "file": "src/descriptive/missing.ts",
+   "created": "2026-10-26",
+   "lines": 83,
+   "before": 0,
+   "period": 83,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/formulatests-behaviour.md"
+   ],
+   "header": "Missing values: R's complete.cases and na.omit for arrays and data frames. Written for rStats.js (no ported code) from oracle/formulatests-behaviour.md. A value is missing when it is `null`, or `NaN` (in a numeric column); a row is complete when no column of any argument is missing there."
+  },
+  {
+   "file": "src/descriptive/moments.ts",
+   "created": "2026-10-24",
+   "lines": 330,
+   "before": 0,
+   "period": 330,
+   "session": 149,
+   "sessionByCommit": {
+    "f77fb8d2": 149
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Shape and location summaries that R's base lacks, with the definitions of the packages they are checked against: skewness and kurtosis (e1071, types 1 to 3), geometricMean, modes, meanAD and cv (DescTools' Gmean, Mode, MeanAD and CoefVar). Also scale (R's base). Written for rStats.js from the published definitions (no ported code). With m_k the central moments (divisor n), g1 = m3 / m2^1.5 and g2 "
+  },
+  {
+   "file": "src/descriptive/omega.ts",
+   "created": "2026-10-26",
+   "lines": 444,
+   "before": 0,
+   "period": 439,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/omega-behaviour.md"
+   ],
+   "header": "McDonald's omega, psych's omega() with its defaults (minres factoring, varimax then oblimin, a Schmid-Leiman transformation, items with a negative general loading flipped). Written for rStats.js from the specification oracle/omega-behaviour.md (no R, psych or GPArotation code was read or used): the minres uniquenesses minimise the off-diagonal residuals by L-BFGS-B (this library's optim), the obli"
+  },
+  {
+   "file": "src/descriptive/pivot.ts",
+   "created": "2026-10-26",
+   "lines": 573,
+   "before": 0,
+   "period": 573,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/pivot-behaviour.md"
+   ],
+   "header": "Wide and long formats: tidyr's pivot_longer and pivot_wider. Written for rStats.js (no ported code) from oracle/pivot-behaviour.md. A data frame is the library's DataFrame (see dataFrames.ts): `null`, and `NaN` in a numeric column, is a missing value. Columns that are copied through (the columns not pivoted, the id columns) keep their kind (a Float64Array stays a Float64Array); a value column is a"
+  },
+  {
+   "file": "src/descriptive/quantile.ts",
+   "created": "2026-10-24",
+   "lines": 210,
+   "before": 0,
+   "period": 210,
+   "session": 92,
+   "sessionByCommit": {
+    "f77fb8d2": 92
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Sample quantiles and robust summaries: R's quantile (types 1 to 9), IQR, fivenum and mad. Written for rStats.js. The nine quantile definitions are those of Hyndman and Fan, \"Sample quantiles in statistical packages\", The American Statistician 50, 1996, numbered as in that paper and in R's ?quantile. Details that the paper leaves open follow R's documented behaviour and observed output: type 7 inte"
+  },
+  {
+   "file": "src/descriptive/rank.ts",
+   "created": "2026-10-24",
+   "lines": 101,
+   "before": 0,
+   "period": 101,
+   "session": 81,
+   "sessionByCommit": {
+    "f77fb8d2": 81
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Ranks with R's tie methods and placement of missing values (R's rank). Written for rStats.js (no ported code). Missing values (NaN) are ranked apart: kept as NaN, or given the ranks after (or before) all the others in their order of appearance. \"random\" breaks ties with R's uniform random numbers, one per non-missing value, so the result follows setSeed as R's follows set.seed."
+  },
+  {
+   "file": "src/descriptive/table.ts",
+   "created": "2026-10-24",
+   "lines": 284,
+   "before": 0,
+   "period": 284,
+   "session": 136,
+   "sessionByCommit": {
+    "f77fb8d2": 136
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Counting and binning: R's tabulate, table (for one vector), unique, cut (codes) and findInterval. Written for rStats.js. cut's generation of breaks from a number of intervals follows R's behaviour: equal spacing over the range, ends widened by 1/1000 of the range, and a special case for a zero range. NaN stands for R's NA: unique keeps one NaN; table counts it according to `useNA`; cut and findInt"
+  },
+  {
+   "file": "src/distributions/arcsine.ts",
+   "created": "2026-10-24",
+   "lines": 181,
+   "before": 0,
+   "period": 181,
+   "session": 54,
+   "sessionByCommit": {
+    "618606ca": 54
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Arcsine distribution darcsine / parcsine / qarcsine on (a, b): the beta(1/2, 1/2) distribution moved to (a, b). Written for rStats.js (no ported code). With z = (x - a) / (b - a): f(x) = dbeta(z, 1/2, 1/2) / (b - a) = 1 / (pi sqrt((x - a)(b - x))), P[X <= x] = pbeta(z, 1/2, 1/2) = (2/pi) asin(sqrt(z)), and q(p) = a + (b - a) qbeta(p, 1/2, 1/2). Near b, 1 - z would cancel once z is rounded, so the "
+  },
+  {
+   "file": "src/distributions/beta.ts",
+   "created": "2026-10-21",
+   "lines": 383,
+   "before": 240,
+   "period": 143,
+   "session": 19,
+   "sessionByCommit": {
+    "e1f824df": 19
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Beta distribution dbeta / pbeta / qbeta. The density uses the relation to the binomial probability (Loader 2000) (dbetaCore). The distribution function uses the incomplete beta function (src/special/incbet.ts), and quantiles use Newton's method in u = log x (src/internal/invert.ts). Upper-tail quantiles are computed as x = 1 - (lower quantile of Beta(b, a)) to avoid cancellation near 1. Passing nc"
+  },
+  {
+   "file": "src/distributions/binomial.ts",
+   "created": "2026-10-21",
+   "lines": 191,
+   "before": 130,
+   "period": 60,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Binomial distribution dbinom / pbinom / qbinom. Probabilities use Loader's (2000) dbinomRaw; the distribution function is P[X <= x] = 1 - I_p(x + 1, n - x) (regularized incomplete beta function) Quantiles use an integer search from a Cornish-Fisher starting value."
+  },
+  {
+   "file": "src/distributions/bvnorm.ts",
+   "created": "2026-10-26",
+   "lines": 137,
+   "before": 0,
+   "period": 137,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/polycor-behaviour.md"
+   ],
+   "header": "Rectangle probabilities of the standard bivariate normal distribution (what mvtnorm's pmvnorm gives in two dimensions). Written for rStats.js from oracle/polycor-behaviour.md and the method published by A. Genz, \"Numerical computation of rectangular bivariate and trivariate normal and t probabilities\", Statistics and Computing 14 (2004) 251-260 (after Drezner and Wesolowsky); no code was ported. T"
+  },
+  {
+   "file": "src/distributions/cauchy.ts",
+   "created": "2026-10-21",
+   "lines": 245,
+   "before": 122,
+   "period": 118,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Cauchy distribution dcauchy / pcauchy / qcauchy. With z = (x - location) / scale, f(x) = 1 / (π scale (1 + z^2)) and P[X <= x] = 1/2 + atan(z)/π. For |z| > 1 the smaller tail is computed directly as atan(1/|z|)/π, avoiding subtraction from 1/2 and overflow of z^2. Quantiles compute tan(π (p - 1/2)) as -1/tan(π p) for p < 1/4 and -tan(π (1/2 - p)) for 1/4 <= p <= 1/2. Provenance (audit of 2026-12-0"
+  },
+  {
+   "file": "src/distributions/chisq.ts",
+   "created": "2026-10-21",
+   "lines": 111,
+   "before": 72,
+   "period": 34,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "χ² distribution dchisq / pchisq / qchisq, computed as the gamma distribution with shape = df/2, scale = 2. Passing ncp gives the noncentral χ² (src/distributions/nchisq.ts). As in R, when ncp is omitted the central distribution is used. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of "
+  },
+  {
+   "file": "src/distributions/exponential.ts",
+   "created": "2026-10-21",
+   "lines": 151,
+   "before": 88,
+   "period": 58,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Exponential distribution dexp / pexp / qexp. f(x) = rate exp(-rate x), P[X > x] = exp(-rate x). rate x is formed in double-double (the relative error of exp(-t) equals the absolute error of t, and at t = 700 the rounding of the product alone gives 6e-14). Argument handling (rate = 0, Inf) is matched to R's output. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in "
+  },
+  {
+   "file": "src/distributions/f.ts",
+   "created": "2026-10-21",
+   "lines": 375,
+   "before": 179,
+   "period": 186,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "F distribution df / pf / qf. Passing ncp gives the noncentral F (src/distributions/nbeta.ts). The density uses the relation to the binomial probability. With p = m x/(n + m x) and q = n/(n + m x), m >= 2: f(x) = m q / 2 * dbinom((m-2)/2; (m+n-2)/2, p) (derived by rewriting the F density in terms of Gamma functions); m < 2 (or n < 2) is computed from the log of the density with the small-shape pref"
+  },
+  {
+   "file": "src/distributions/gamma.ts",
+   "created": "2026-10-21",
+   "lines": 374,
+   "before": 186,
+   "period": 183,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Gamma distribution dgamma / pgamma / qgamma. The density uses the relation to the Poisson probability (Loader 2000). With y = x/scale, f(x) = dpois(shape - 1; y) / scale (shape >= 1) = dpois(shape; y) * shape / x (shape < 1) The distribution function uses the incomplete gamma function (src/special/igam.ts); quantiles use Newton's method (src/internal/invert.ts) from the DiDonato & Morris starting "
+  },
+  {
+   "file": "src/distributions/geometric.ts",
+   "created": "2026-10-21",
+   "lines": 192,
+   "before": 97,
+   "period": 93,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Geometric distribution dgeom / pgeom / qgeom. P[X = x] = p q^x, P[X > x] = q^(x+1) (q = 1 - p). q^n is computed with Loader's (2000) building blocks (dbinomRawDD in src/special/loader.ts, as the binomial probability of 0 successes and n failures) (the exponent is kept in double-double so that the rounding of n log q is not amplified n times). Quantiles use a closed form, with the ratio of logs in "
+  },
+  {
+   "file": "src/distributions/hypergeometric.ts",
+   "created": "2026-10-21",
+   "lines": 386,
+   "before": 248,
+   "period": 138,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Hypergeometric distribution dhyper / phyper / qhyper (same arguments as R: k balls drawn from m white and n black). Probabilities use Loader's (2000) decomposition into binomial probabilities: p(x) = b(x; m, p) b(k - x; n, p) / b(k; m + n, p), p = k / (m + n) The exponents of the three binomial probabilities are added and subtracted in double-double before taking exp. The distribution function sum"
+  },
+  {
+   "file": "src/distributions/invgamma.ts",
+   "created": "2026-10-24",
+   "lines": 225,
+   "before": 0,
+   "period": 171,
+   "session": 72,
+   "sessionByCommit": {
+    "618606ca": 72
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Inverse gamma distribution dinvgamma / pinvgamma / qinvgamma, with extraDistr's parameters (alpha shape, beta scale). Written for rStats.js (no ported code). X = 1/Y with Y ~ Gamma(alpha, rate = beta), so with z = beta / x f(x) = f_Gamma(z; alpha, 1) z / x, P[X <= x] = P[Z >= z], q(p) = beta / q_Gamma(1 - p; alpha, 1) which keeps the gamma functions' accuracy in both tails. z is formed in double-d"
+  },
+  {
+   "file": "src/distributions/kumaraswamy.ts",
+   "created": "2026-10-24",
+   "lines": 224,
+   "before": 0,
+   "period": 224,
+   "session": 73,
+   "sessionByCommit": {
+    "618606ca": 73
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Kumaraswamy distribution dkumar / pkumar / qkumar (extraDistr's names). Written for rStats.js (no ported code). On [0, 1] with shapes a, b > 0: f(x) = a b x^(a-1) (1 - x^a)^(b-1), P[X > x] = (1 - x^a)^b, q(p) = (1 - (1 - p)^(1/b))^(1/a) 1 - x^a is formed as -expm1(a log x) when x^a is near 1, and the tails as exp / -expm1 of b log(1 - x^a)."
+  },
+  {
+   "file": "src/distributions/laplace.ts",
+   "created": "2026-10-24",
+   "lines": 139,
+   "before": 0,
+   "period": 139,
+   "session": 66,
+   "sessionByCommit": {
+    "618606ca": 66
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Laplace (double exponential) distribution dlaplace / plaplace / qlaplace (extraDistr's names mu, sigma). Written for rStats.js (no ported code). With z = (x - mu) / sigma formed in double-double and a = |z|: f(x) = exp(-a) / (2 sigma), probability of the smaller side exp(-a) / 2, q(p) = mu + sigma log(2p) for p <= 1/2 (and the mirror image above 1/2)."
+  },
+  {
+   "file": "src/distributions/logistic.ts",
+   "created": "2026-10-21",
+   "lines": 147,
+   "before": 93,
+   "period": 49,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Logistic distribution dlogis / plogis / qlogis. With z = (x - location) / scale, a = |z|, e = exp(-a), f(x) = e / (scale (1 + e)^2), probability of the larger side 1 / (1 + e), of the smaller side e / (1 + e) z is formed in double-double (the relative error of exp(-a) equals the absolute error of a). Quantiles compute logit(p) = log(p / (1 - p)) in a cancellation-free form. Provenance (audit of 20"
+  },
+  {
+   "file": "src/distributions/lognormal.ts",
+   "created": "2026-10-21",
+   "lines": 250,
+   "before": 158,
+   "period": 80,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Log-normal distribution dlnorm / plnorm / qlnorm. log X ~ N(meanlog, sdlog^2). z = (log x - meanlog) / sdlog is formed in double-double, and z^2 in exp(-z^2/2) is also computed in double-double (for large |log x|, the rounding of log x becomes an absolute error in z^2/2 and hence a relative error in the density and tail probabilities). Tail probabilities use Φ(-a) = erfcx(a/√2) exp(-a^2/2) / 2 (xs"
+  },
+  {
+   "file": "src/distributions/multinomial.ts",
+   "created": "2026-10-23",
+   "lines": 120,
+   "before": 0,
+   "period": 120,
+   "session": 57,
+   "sessionByCommit": {
+    "50c15b8a": 56,
+    "fef10e17": 1
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Multinomial probability dmultinom. P[X = x] = N! / (x_1! ... x_K!) p_1^x_1 ... p_K^x_K is computed as a product of binomial probabilities, P[X = x] = prod_k b(x_k; n_k, q_k), n_k = x_k + ... + x_K, q_k = p_k / (p_k + ... + p_K), each from Loader's dbinomRawDD with q_k and 1 - q_k = (p_(k+1) + ... + p_K) / (p_k + ... + p_K) formed separately. The sums of the weights are kept in double-double: q_k i"
+  },
+  {
+   "file": "src/distributions/nbeta.ts",
+   "created": "2026-10-21",
+   "lines": 937,
+   "before": 229,
+   "period": 708,
+   "session": 26,
+   "sessionByCommit": {
+    "e1a3eb43": 26
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Density, distribution function and quantile of the noncentral beta distribution (ncp = λ) and of the noncentral F distribution built on it. The noncentral beta is a mixture of central Beta(a + j, b) with weights Pois(j; λ/2) (Johnson, Kotz & Balakrishnan 1995, ch. 30). P[X <= x] = Σ_j w_j I_x(a + j, b), P[X > x] = Σ_j w_j (1 - I_x(a + j, b)) Consecutive components are linked by I_x(a+j, b) - I_x(a"
+  },
+  {
+   "file": "src/distributions/nchisq.ts",
+   "created": "2026-10-21",
+   "lines": 706,
+   "before": 144,
+   "period": 562,
+   "session": 20,
+   "sessionByCommit": {
+    "e1a3eb43": 20
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Density, distribution function and quantile of the noncentral χ² distribution (ncp = λ). The noncentral χ² with k degrees of freedom and noncentrality λ is a mixture of central χ²_{k+2j} with weights Pois(j; λ/2) (Johnson, Kotz & Balakrishnan 1995, ch. 29). With y = x/2 and a = k/2, P[X <= x] = Σ_j w_j P(a + j, y), P[X > x] = Σ_j w_j Q(a + j, y) f(x) = Σ_j w_j y^(a+j-1) e^-y / Gamma(a + j) / 2 Con"
+  },
+  {
+   "file": "src/distributions/negbinomial.ts",
+   "created": "2026-10-21",
+   "lines": 491,
+   "before": 299,
+   "period": 152,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Negative binomial distribution dnbinom / pnbinom / qnbinom (size and prob, or size and mu). Probabilities use the relation to the binomial probability (Loader 2000) P[X = x] = Γ(x + n) / (Γ(n) x!) p^n q^x = n / (n + x) · b(n; n + x, p) where b is dbinomRawDD from src/special/loader.ts (n need not be an integer). The distribution function is P[X <= x] = I_p(n, x + 1) (regularized incomplete beta fu"
+  },
+  {
+   "file": "src/distributions/normal.ts",
+   "created": "2026-10-21",
+   "lines": 243,
+   "before": 178,
+   "period": 56,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Normal distribution function pnorm and quantile function qnorm. The building blocks are ports of xsf (Cephes) erf / erfc / ndtri / ndtri_exp (src/special/). Argument handling (NaN, ±Inf, sd <= 0, lowerTail, logP) is matched to R's output (test/fixtures/). R's source code was not consulted. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repositor"
+  },
+  {
+   "file": "src/distributions/nt.ts",
+   "created": "2026-10-21",
+   "lines": 1219,
+   "before": 435,
+   "period": 784,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Density, distribution function and quantile of the noncentral t distribution (ncp = δ). T = (Z + δ) / S with Z ~ N(0, 1), S = sqrt(V / ν), V ~ χ²_ν (Z and V independent), so P[T <= t] = E[Φ(t S - δ)], P[T > t] = E[Φ(δ - t S)], f(t) = E[S φ(t S - δ)] All integrands are positive, so both tails are computed without cancellation regardless of the signs of t and δ (in the series of Lenth (1989) the ter"
+  },
+  {
+   "file": "src/distributions/pareto.ts",
+   "created": "2026-10-24",
+   "lines": 177,
+   "before": 0,
+   "period": 177,
+   "session": 58,
+   "sessionByCommit": {
+    "618606ca": 58
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Pareto distribution dpareto / ppareto / qpareto, with extraDistr's parameters (a shape, b scale). Written for rStats.js (no ported code). For x >= b: f(x) = (a / b) (b / x)^(a+1), P[X > x] = (b / x)^a, q(p) = b (1 - p)^(-1/a) r = x / b is formed in double-double and the powers taken with pow, whose rounding does not grow with a (the low part of r enters to first order). Where a power leaves the no"
+  },
+  {
+   "file": "src/distributions/poisson.ts",
+   "created": "2026-10-21",
+   "lines": 147,
+   "before": 94,
+   "period": 51,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Poisson distribution dpois / ppois / qpois. Probabilities use Loader's (2000) dpoisRaw; the distribution function is P[X <= x] = Q(x + 1, lambda) (regularized upper incomplete gamma function); quantiles use an integer search from a Cornish-Fisher starting value."
+  },
+  {
+   "file": "src/distributions/signrank.ts",
+   "created": "2026-10-21",
+   "lines": 326,
+   "before": 204,
+   "period": 117,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Distribution of the Wilcoxon signed rank statistic: dsignrank / psignrank / qsignrank. V = (sum of the ranks with positive sign). Under the null hypothesis each rank 1..n is included independently with probability 1/2, so P[V = s] = c_n(s) / 2^n, where c_n(s) is the number of subsets of {1, ..., n} summing to s. The coefficients of the generating function Π_{k=1}^{n} (1 + z^k) are obtained by dyna"
+  },
+  {
+   "file": "src/distributions/summary.ts",
+   "created": "2026-10-24",
+   "lines": 837,
+   "before": 0,
+   "period": 837,
+   "session": 270,
+   "sessionByCommit": {
+    "618606ca": 270
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Summaries of a distribution: mean, variance, standard deviation, median, mode, skewness and excess kurtosis. Written for rStats.js from the textbook closed forms (no ported code). Conventions: a moment that does not exist is NaN (the Cauchy mean; the variance when the mean is infinite), an infinite one is Infinity (the variance of t with 1 < df <= 2, the mean of a Pareto with a <= 1); the skewness"
+  },
+  {
+   "file": "src/distributions/t.ts",
+   "created": "2026-10-21",
+   "lines": 353,
+   "before": 224,
+   "period": 126,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "t distribution dt / pt / qt. Passing ncp gives the noncentral t (src/distributions/nt.ts). The density is assembled from Loader's (2000) building blocks. With h = n/2, Gamma((n+1)/2) / Gamma(n/2) = sqrt(h) exp(stirlerr(h + 1/2) - stirlerr(h) - bd0(h, h + 1/2)) (1 + x^2/n)^(-n/2) = exp(bd0(h, (n + x^2)/2) - x^2/2) give f(x) = exp(T + bd0(h, (n + x^2)/2) - x^2/2) / sqrt(2 pi (1 + x^2/n)), with no ca"
+  },
+  {
+   "file": "src/distributions/triangular.ts",
+   "created": "2026-10-24",
+   "lines": 213,
+   "before": 0,
+   "period": 205,
+   "session": 62,
+   "sessionByCommit": {
+    "618606ca": 62
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Triangular distribution dtriang / ptriang / qtriang (extraDistr's names: minimum a, maximum b, mode c). Written for rStats.js (no ported code). With w = b - a: f(x) = 2 (x - a) / (w (c - a)) left of c, 2 (b - x) / (w (b - c)) right of it; P[X <= x] = (x - a)^2 / (w (c - a)) left of c, P[X > x] = (b - x)^2 / (w (b - c)) right of it. Each tail is computed from its own end, and the quantile from the "
+  },
+  {
+   "file": "src/distributions/tukey.ts",
+   "created": "2026-10-21",
+   "lines": 1090,
+   "before": 961,
+   "period": 129,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Studentized range distribution ptukey / qtukey (used by Tukey's HSD). Q = R / s, where R is the range of nmeans samples from the standard normal (the maximum of nranges such ranges when nranges > 1), and df s^2 follows χ² with df degrees of freedom, independent of R. The distribution function is the double integral P[Q <= q] = ∫_0^∞ f_S(s) W(q s)^r ds, W(w) = k ∫ φ(z) {Φ(z) - Φ(z - w)}^(k-1) dz (k"
+  },
+  {
+   "file": "src/distributions/uniform.ts",
+   "created": "2026-10-21",
+   "lines": 139,
+   "before": 84,
+   "period": 50,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Uniform distribution dunif / punif / qunif. Formulas follow the definition. Argument handling (min = max, infinite ends, out of range) is matched to R's output. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from 2026-10-24 to 11-09 a"
+  },
+  {
+   "file": "src/distributions/weibull.ts",
+   "created": "2026-10-21",
+   "lines": 235,
+   "before": 124,
+   "period": 106,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Weibull distribution dweibull / pweibull / qweibull. With u = x / scale and t = u^shape, P[X > x] = exp(-t) and f(x) = (shape / scale) exp((shape - 1) log u - t). t is formed in double-double (the relative error of exp(-t) equals the absolute error of t, and the rounding of t^shape is amplified shape times). For infinite parameters the defining formula is evaluated as is, to match R's output (wher"
+  },
+  {
+   "file": "src/distributions/wilcox.ts",
+   "created": "2026-10-21",
+   "lines": 451,
+   "before": 251,
+   "period": 200,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Distribution of the Wilcoxon rank sum statistic (Mann-Whitney U): dwilcox / pwilcox / qwilcox. W = #{(i, j): y_j < x_i} (0..mn). Under the null hypothesis, P[W = s] is the coefficient of q^s in the q-binomial coefficient [m + n, m]_q = Π_{i=1}^{m} (1 - q^{n+i}) / (1 - q^i) divided by C(m + n, m). Following Harding (1984) \"An efficient, minimal-storage procedure for calculating the Mann-Whitney U, "
+  },
+  {
+   "file": "src/entries/descriptive.ts",
+   "created": "2026-10-24",
+   "lines": 65,
+   "before": 0,
+   "period": 41,
+   "session": 13,
+   "sessionByCommit": {
+    "f77fb8d2": 12,
+    "fb10db36": 1
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Descriptive statistics (rStats.js/descriptive): R's summaries of vectors and matrices, with naRm for missing values"
+  },
+  {
+   "file": "src/entries/distributions.ts",
+   "created": "2026-10-24",
+   "lines": 60,
+   "before": 0,
+   "period": 54,
+   "session": 50,
+   "sessionByCommit": {
+    "fb10db36": 36,
+    "618606ca": 9,
+    "e1a605a4": 4,
+    "f18175c9": 1
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Probability distributions and random numbers (rStats.js/distributions): d/p/q/r functions with R's names"
+  },
+  {
+   "file": "src/entries/linalg.ts",
+   "created": "2026-10-24",
+   "lines": 21,
+   "before": 0,
+   "period": 21,
+   "session": 15,
+   "sessionByCommit": {
+    "fb10db36": 11,
+    "c900cf80": 4
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Linear algebra (rStats.js/linalg): matrices are arrays of rows"
+  },
+  {
+   "file": "src/entries/mixed.ts",
+   "created": "2026-10-26",
+   "lines": 68,
+   "before": 0,
+   "period": 38,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Mixed models (rStats.js/mixed): linear mixed models fitted by REML or maximum likelihood, as lme4's lmer, lmerTest's Satterthwaite t- and F-tests and ANOVA tables of their fixed effects, the likelihood-ratio comparison of fits, and generalized linear mixed models, as lme4's glmer, with the predictions, simulations and confidence intervals of both; cumulative link mixed models (ordinal's clmm) and "
+  },
+  {
+   "file": "src/entries/numerics.ts",
+   "created": "2026-10-24",
+   "lines": 27,
+   "before": 0,
+   "period": 23,
+   "session": 10,
+   "sessionByCommit": {
+    "fb10db36": 3,
+    "880dea5b": 7
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Numerical methods (rStats.js/numerics): integration, optimisation, root finding, interpolation, ODEs and numerical derivatives"
+  },
+  {
+   "file": "src/entries/special.ts",
+   "created": "2026-10-24",
+   "lines": 12,
+   "before": 0,
+   "period": 12,
+   "session": 12,
+   "sessionByCommit": {
+    "fb10db36": 10,
+    "0de14094": 1,
+    "5c16d4dc": 1
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Special functions (rStats.js/special): gamma, beta and Bessel functions, erf, ..."
+  },
+  {
+   "file": "src/entries/tests.ts",
+   "created": "2026-10-24",
+   "lines": 576,
+   "before": 0,
+   "period": 343,
+   "session": 31,
+   "sessionByCommit": {
+    "fb10db36": 6,
+    "f18175c9": 7,
+    "f77fb8d2": 1,
+    "6d21486a": 16,
+    "3911aed7": 1
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Hypothesis tests and models (rStats.js/tests): R's htest results as plain objects"
+  },
+  {
+   "file": "src/htest/agreement.ts",
+   "created": "2026-10-26",
+   "lines": 504,
+   "before": 0,
+   "period": 504,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/agreement-behaviour.md"
+   ],
+   "header": "Agreement and reliability: Cohen's kappa for two raters (irr's kappa2, unweighted or weighted), Fleiss' kappa for several raters (irr's kappam.fleiss, with Conger's exact variant), the intraclass correlation (irr's icc) with its F test and confidence interval, Cronbach's alpha with Guttman's lambda 6 (psych's alpha), and the partial correlation of two variables given the others (psych's partial.r)"
+  },
+  {
+   "file": "src/htest/ansariTest.ts",
+   "created": "2026-10-23",
+   "lines": 397,
+   "before": 0,
+   "period": 397,
+   "session": 200,
+   "sessionByCommit": {
+    "2fa2fd37": 143,
+    "d9179144": 48,
+    "5c16d4dc": 3,
+    "3a984a72": 6
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Ansari-Bradley two-sample test of scale (R's ansari.test), with the confidence interval for the ratio of scales. Written for rStats.js from the published test (Ansari and Bradley, Ann. Math. Stat. 31, 1960; no ported code). Scores min(r, N + 1 - r) of the pooled ranks r (average ranks for ties); the statistic is the sum over the first sample. Small samples without ties use the exact null distribut"
+  },
+  {
+   "file": "src/htest/aov.ts",
+   "created": "2026-10-24",
+   "lines": 353,
+   "before": 0,
+   "period": 342,
+   "session": 128,
+   "sessionByCommit": {
+    "6d21486a": 128
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "aov from a model formula or from samples (the fit of src/models/lm.ts, with samples as the model y ~ g; its table is aovSummary in src/models/anovaSequential.ts), the one-way table that leveneTest uses, Tukey's honest significant differences (R's TukeyHSD) and the z test with known standard deviations (as BSDA's z.test). Written for rStats.js from the textbook formulas. The sums of squares of the "
+  },
+  {
+   "file": "src/htest/binomCI.ts",
+   "created": "2026-11-07",
+   "lines": 318,
+   "before": 0,
+   "period": 318,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Confidence intervals for one binomial proportion (DescTools' BinomCI), for one case per call. Written for rStats.js from the published intervals and DescTools' documented behaviour (no R or package code): the level of a one-sided interval (\"left\": [lower, 1], \"right\": [0, upper]) is that of the two-sided interval at 1 - 2(1 - confLevel); kappa = qnorm(1 - alpha/2). - wald: p ∓ kappa sqrt(p q / n) "
+  },
+  {
+   "file": "src/htest/binomTest.ts",
+   "created": "2026-10-23",
+   "lines": 180,
+   "before": 0,
+   "period": 180,
+   "session": 102,
+   "sessionByCommit": {
+    "b595c5b8": 101,
+    "3a984a72": 1
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Exact binomial test (R's binom.test). Written for rStats.js from the textbook construction and R's documented behaviour. The two-sided p-value adds the probabilities of all outcomes no more likely than the observed one, with a relative slack of 1e-7 on that comparison so that outcomes of equal probability are not split by rounding (R's convention). The observed side is taken as a tail of the distr"
+  },
+  {
+   "file": "src/htest/blandAltman.ts",
+   "created": "2026-11-09",
+   "lines": 221,
+   "before": 0,
+   "period": 221,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/methodcomparison-behaviour.md"
+   ],
+   "header": "Bland-Altman analysis of the agreement of two methods of measurement: the mean difference, the limits of agreement d̄ ± two·s and their confidence intervals, as BlandAltmanLeh's bland.altman.stats, with the exact interval of the limits as an alternative. Written for rStats.js from oracle/methodcomparison-behaviour.md (section 1) and the published methods (no R or package code was read): - Bland JM"
+  },
+  {
+   "file": "src/htest/boschlooTest.ts",
+   "created": "2026-11-07",
+   "lines": 401,
+   "before": 0,
+   "period": 401,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/contingency-behaviour.md"
+   ],
+   "header": "Boschloo's exact unconditional test of two independent binomial proportions (2 x 2 table, rows fixed). Written for rStats.js from Boschloo (1970, Statistica Neerlandica 24, 1-9) and the description in oracle/contingency-behaviour.md section 4 (the behaviour of Exact::exact.test(method = \"boschloo\")): - Model: X1 ~ Bin(n1, pi1), X2 ~ Bin(n2, pi2) independent; H0 pi1 = pi2 = pi with pi unknown. The "
+  },
+  {
+   "file": "src/htest/brunnerMunzelTest.ts",
+   "created": "2026-10-25",
+   "lines": 111,
+   "before": 0,
+   "period": 111,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Brunner-Munzel test for the relative effect of two samples (lawstat's brunner.munzel.test). Written for rStats.js from the published test (E. Brunner and U. Munzel, \"The nonparametric Behrens-Fisher problem: asymptotic theory and a small-sample approximation\", Biometrical Journal 42 (2000) 17-25; no ported code). With R_k the pooled (mid)ranks, R^(i)_k the ranks within sample i and m_i the mean po"
+  },
+  {
+   "file": "src/htest/chisqTest.ts",
+   "created": "2026-10-21",
+   "lines": 521,
+   "before": 151,
+   "period": 370,
+   "session": 149,
+   "sessionByCommit": {
+    "f18175c9": 148,
+    "5c16d4dc": 1
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Chi-squared test (R's chisq.test): goodness of fit and independence in contingency tables. The formulas for expected counts, degrees of freedom and the Yates continuity correction are the same as scipy.stats chisquare, chi2_contingency and contingency.expected_freq (scipy/stats/_stats_py.py, scipy/stats/contingency.py; SciPy commit a087e61, BSD-3-Clause, see THIRD_PARTY_NOTICES.md). Defaults, inpu"
+  },
+  {
+   "file": "src/htest/cor.ts",
+   "created": "2026-10-21",
+   "lines": 547,
+   "before": 431,
+   "period": 111,
+   "session": 2,
+   "sessionByCommit": {
+    "f77fb8d2": 2
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Correlation coefficient (R's cor for two vectors) and correlation test (R's cor.test). Sources and basis: - Pearson's t statistic, the Fisher z interval and Kendall's tie-corrected variance use the same formulas as scipy.stats pearsonr (scipy/stats/_stats_py.py) and kendalltau (scipy/stats/_mstats_basic.py; SciPy commit a087e61, BSD-3-Clause, see THIRD_PARTY_NOTICES.md) - Kendall's exact distribut"
+  },
+  {
+   "file": "src/htest/core/ansari.ts",
+   "created": "2026-10-23",
+   "lines": 195,
+   "before": 0,
+   "period": 195,
+   "session": 172,
+   "sessionByCommit": {
+    "661be50b": 114,
+    "2fa2fd37": 58
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Exact null distribution of the Ansari-Bradley statistic, for ansari.test. Written for rStats.js from the definition (Ansari and Bradley, Annals of Mathematical Statistics 31, 1960; no ported code). The N = m + n pooled observations get the scores a_i = min(i, N + 1 - i) by rank, and the statistic is the sum of the scores of the first sample. Without ties every set of m ranks is equally likely, so "
+  },
+  {
+   "file": "src/htest/core/kolmogorov.ts",
+   "created": "2026-10-23",
+   "lines": 319,
+   "before": 0,
+   "period": 319,
+   "session": 205,
+   "sessionByCommit": {
+    "260cae70": 203,
+    "e7a88185": 2
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Distribution of the one-sample Kolmogorov-Smirnov statistic D_n = sup |F_n(x) - F(x)|, for ks.test. Written for rStats.js from the published methods (no ported code): - Exact distribution: Marsaglia, Tsang and Wang, \"Evaluating Kolmogorov's distribution\", Journal of Statistical Software 8(18), 2003. P(D_n < d) = n! / n^n (H^n)_(k,k) with k = floor(n d) + 1 and an m x m matrix H, m = 2k - 1. - Limi"
+  },
+  {
+   "file": "src/htest/core/mantelhaen.ts",
+   "created": "2026-10-23",
+   "lines": 146,
+   "before": 0,
+   "period": 146,
+   "session": 58,
+   "sessionByCommit": {
+    "6ccb2f92": 58
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Exact conditional distribution for the Mantel-Haenszel test on 2 x 2 x K tables (mantelhaen.test with exact = TRUE). Written for rStats.js from the textbook construction and R's behaviour. With all margins fixed, the (1, 1) cell of stratum k follows Fisher's noncentral hypergeometric distribution with noncentrality psi, the common odds ratio (Mantel and Haenszel, JNCI 22, 1959; Birch, JRSS B 26, 1"
+  },
+  {
+   "file": "src/htest/core/scoreDistribution.ts",
+   "created": "2026-11-06",
+   "lines": 157,
+   "before": 0,
+   "period": 157,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Exact permutation distributions of sums of scores, for the conditional (tied or Pratt) exact Wilcoxon tests of wilcoxTest. Written for rStats.js from the definitions (the conditional distributions that Streitberg and Röhmel's shift algorithm computes, JASA 81, 1986; no ported code). The scores are mid-ranks, multiples of 1/2; with f = 1 when all are integers and f = 2 otherwise, the integer scores"
+  },
+  {
+   "file": "src/htest/core/shapiro.ts",
+   "created": "2026-10-23",
+   "lines": 148,
+   "before": 0,
+   "period": 148,
+   "session": 140,
+   "sessionByCommit": {
+    "1d2d786b": 101,
+    "3a984a72": 39
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Shapiro-Wilk W statistic and its p-value, for shapiro.test. Written for rStats.js from the published approximations (no ported code): Royston, \"Approximating the Shapiro-Wilk W-test for non-normality\", Statistics and Computing 2, 1992, and Royston, \"Remark AS R94: A remark on Algorithm AS 181: The W-test for normality\", Applied Statistics 44, 1995. Coefficients: m_i = qnorm((i - 3/8) / (n + 1/4)) "
+  },
+  {
+   "file": "src/htest/core/simulate.ts",
+   "created": "2026-10-24",
+   "lines": 36,
+   "before": 0,
+   "period": 36,
+   "session": 16,
+   "sessionByCommit": {
+    "f18175c9": 16
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Shared pieces of the Monte Carlo p-values of chisqTest and fisherTest."
+  },
+  {
+   "file": "src/htest/core/smirnov.ts",
+   "created": "2026-10-23",
+   "lines": 97,
+   "before": 0,
+   "period": 78,
+   "session": 78,
+   "sessionByCommit": {
+    "260cae70": 78
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Exact distribution of the two-sample Kolmogorov-Smirnov (Smirnov) statistic, for ks.test. Written for rStats.js from the published method (no ported code). Under the null hypothesis every arrangement of the m + n pooled observations is equally likely, i.e. every lattice path from (0, 0) to (m, n) (i steps for x, j steps for y). The statistic is the largest |i/m - j/n| (two-sided) or i/m - j/n (\"gr"
+  },
+  {
+   "file": "src/htest/core/twoProportions.ts",
+   "created": "2026-11-07",
+   "lines": 461,
+   "before": 0,
+   "period": 461,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Score statistics of two independent binomial proportions x1/n1 and x2/n2 under a restriction (a given difference, ratio or odds ratio), and the roots that make their confidence limits. Shared by binomDiffCI, binomRatioCI and oddsRatio (src/htest/twoByTwo.ts); the statistics at a given difference are what a test of equivalence uses. Written for rStats.js from the papers: - Difference: the maximum l"
+  },
+  {
+   "file": "src/htest/diagnosticTests.ts",
+   "created": "2026-11-09",
+   "lines": 205,
+   "before": 0,
+   "period": 180,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/roc-behaviour.md"
+   ],
+   "header": "Diagnostic accuracy of a binary test from its 2 x 2 table (epiR's epi.tests): sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio and the prevalences, with intervals. Written for rStats.js from oracle/roc-behaviour.md, section 9 (no ported code; the source of epiR was not read): - The proportions' intervals are binomCI's: Clopper-Pearson (\"exact\"; Cl"
+  },
+  {
+   "file": "src/htest/dunnett.ts",
+   "created": "2026-10-26",
+   "lines": 103,
+   "before": 0,
+   "period": 92,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Probabilities of Dunnett's many-to-one statistics, computed exactly (to double precision) instead of by randomised multivariate integration. Written for rStats.js from the distribution's definition (no ported code). The statistics comparing groups i = 1..m with a control have, with lambda_i = n_i / (n_i + n_0), the representation T_i = (sqrt(lambda_i) Z_0 + sqrt(1 - lambda_i) Z_i) / U with indepen"
+  },
+  {
+   "file": "src/htest/effectSize.ts",
+   "created": "2026-10-25",
+   "lines": 614,
+   "before": 0,
+   "period": 598,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/effectsize-behaviour.md",
+    "oracle/rm-tests-behaviour.md"
+   ],
+   "header": "Effect sizes as the effectsize package computes them: the standardized differences Cohen's d and Hedges' g with their confidence intervals, and eta, omega and epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs (aov with Error() strata, aovEz). Written for rStats.js from oracle/effectsize-behaviour.md and oracle/rm-tests-behaviour.md (no ported code; ef"
+  },
+  {
+   "file": "src/htest/equivalence.ts",
+   "created": "2026-11-07",
+   "lines": 306,
+   "before": 0,
+   "period": 306,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Tests of equivalence: the two one-sided t tests (TOST) of the package equivalence's tost, and a test of equivalence of two proportions on counts with the score statistics of the difference. Written for rStats.js from the published methods and the package's documented behaviour (no R or package code): - TOST (Schuirmann, Journal of Pharmacokinetics and Biopharmaceutics 15, 1987): equivalence of the"
+  },
+  {
+   "file": "src/htest/fisherTest.ts",
+   "created": "2026-10-21",
+   "lines": 735,
+   "before": 361,
+   "period": 374,
+   "session": 49,
+   "sessionByCommit": {
+    "f18175c9": 49
+   },
+   "kind": "spec",
+   "specs": [
+    "oracle/contingency-behaviour.md"
+   ],
+   "header": "Fisher's exact test (R's fisher.test). 2x2 tables, written for rStats.js from the textbook construction and R's documented behaviour: with the margins fixed, the (1, 1) cell follows Fisher's noncentral hypergeometric distribution, the central hypergeometric density tilted by psi^x (noncentrality psi = odds ratio; Fisher 1935, Cornfield 1956). The conditional MLE is the psi whose mean equals the ob"
+  },
+  {
+   "file": "src/htest/groups.ts",
+   "created": "2026-10-23",
+   "lines": 103,
+   "before": 0,
+   "period": 103,
+   "session": 36,
+   "sessionByCommit": {
+    "5a922cc2": 36
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Grouped data for the k-sample tests: either an array of samples (R's list form) or a sample with a parallel array of group labels (R's x, g form). Pairs with a missing value or label are dropped, and groups are kept in order of the sorted labels (as R orders factor levels). Numeric labels with the same 15-digit text are one group, as in R's factor() (src/internal/levels.ts); the group's label is t"
+  },
+  {
+   "file": "src/htest/iccPsych.ts",
+   "created": "2026-11-09",
+   "lines": 613,
+   "before": 0,
+   "period": 397,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/methodcomparison-behaviour.md"
+   ],
+   "header": "The six intraclass correlations of Shrout and Fleiss (psych's ICC): one-way and two-way, single and average raters, with their F tests and confidence intervals, from the ANOVA mean squares or from REML variance components. Written for rStats.js from oracle/methodcomparison-behaviour.md, section 3 (no R or package code), and the papers: - Shrout PE, Fleiss JL (1979) Intraclass correlations: uses in"
+  },
+  {
+   "file": "src/htest/ksTest.ts",
+   "created": "2026-10-23",
+   "lines": 205,
+   "before": 0,
+   "period": 205,
+   "session": 115,
+   "sessionByCommit": {
+    "d8a33821": 96,
+    "3a984a72": 19
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Kolmogorov-Smirnov tests (R's ks.test): one sample against a continuous distribution function, or two samples. Written for rStats.js (no ported code); the distributions are in src/htest/core (kolmogorov.ts, smirnov.ts). One sample: D+ = max(i/n - F(x_(i))), D- = max(F(x_(i)) - (i - 1)/n); exact p-values (by default for n < 100 without ties) from Marsaglia, Tsang and Wang (two-sided) and Birnbaum a"
+  },
+  {
+   "file": "src/htest/leveneTest.ts",
+   "created": "2026-10-26",
+   "lines": 96,
+   "before": 0,
+   "period": 96,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/rm-tests-behaviour.md"
+   ],
+   "header": "Levene's test of equal variances as car's leveneTest computes it: the one-way analysis of variance of the absolute deviations of the values from the centre (median or mean) of their group (Brown and Forsythe's form with the median). Written for rStats.js from oracle/rm-tests-behaviour.md (no ported code; car's source was not read)."
+  },
+  {
+   "file": "src/htest/mantelhaenTest.ts",
+   "created": "2026-10-23",
+   "lines": 364,
+   "before": 0,
+   "period": 364,
+   "session": 171,
+   "sessionByCommit": {
+    "a185edf1": 167,
+    "3a984a72": 4
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Cochran-Mantel-Haenszel tests for stratified contingency tables (R's mantelhaen.test). Written for rStats.js from the published methods and R's behaviour: - 2 x 2 x K: the Mantel-Haenszel statistic (|sum a - sum E(a)| - c)^2 / sum Var(a) with E(a) = r1 c1 / t and Var(a) = r1 r2 c1 c2 / (t^2 (t - 1)) per stratum (Mantel and Haenszel, JNCI 22, 1959), continuity correction c = 1/2 unless |sum a - sum"
+  },
+  {
+   "file": "src/htest/mcnemarTest.ts",
+   "created": "2026-10-23",
+   "lines": 151,
+   "before": 0,
+   "period": 151,
+   "session": 86,
+   "sessionByCommit": {
+    "b595c5b8": 84,
+    "3a984a72": 2
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "McNemar's test of symmetry for a square contingency table (R's mcnemar.test). Written for rStats.js from the textbook construction (McNemar, Psychometrika 12, 1947; no ported code): sum over i < j of (n_ij - n_ji)^2 / (n_ij + n_ji), chi-squared with r (r - 1) / 2 degrees of freedom. For a 2 x 2 table the continuity correction replaces |n_12 - n_21| by max(0, |n_12 - n_21| - 1)."
+  },
+  {
+   "file": "src/htest/mcreg.ts",
+   "created": "2026-11-09",
+   "lines": 1415,
+   "before": 0,
+   "period": 870,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/methodcomparison-behaviour.md"
+   ],
+   "header": "Method comparison regression, as mcr's mcreg: Deming regression, weighted Deming regression (constant coefficient of variation) and Passing-Bablok regression, with analytical, jackknife and bootstrap intervals of the intercept and slope (quantile, Student, BCa and bootstrap-t, the last with nested resamples), and the CUSUM statistic of linearity of Passing and Bablok. Written for rStats.js from or"
+  },
+  {
+   "file": "src/htest/multipleComparisons.ts",
+   "created": "2026-10-26",
+   "lines": 723,
+   "before": 0,
+   "period": 639,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/mcomp-behaviour.md"
+   ],
+   "header": "Multiple comparisons after a one-way layout: PMCMRplus's dscfAllPairsTest, kwAllPairsDunnTest, kwManyOneDunnTest, dunnettTest, gamesHowellTest, tukeyTest and manyOneUTest, dunn.test's dunn.test and multcomp's Dunnett contrasts (summary(glht(aov(y ~ g), mcp(g = \"Dunnett\")))). Written for rStats.js from the published statistics and the behaviour described in oracle/mcomp-behaviour.md (no ported code"
+  },
+  {
+   "file": "src/htest/normalityTests.ts",
+   "created": "2026-10-26",
+   "lines": 256,
+   "before": 0,
+   "period": 256,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/rm-tests-behaviour.md"
+   ],
+   "header": "Tests of normality as the nortest package computes them: Anderson-Darling (ad.test), Cramer-von Mises (cvm.test), Lilliefors' Kolmogorov-Smirnov (lillie.test), Shapiro-Francia (sf.test) and the Pearson chi-square test (pearson.test), each with the composite hypothesis (mean and standard deviation estimated). Written for rStats.js from oracle/rm-tests-behaviour.md (no ported code; nortest's source "
+  },
+  {
+   "file": "src/htest/onewayTest.ts",
+   "created": "2026-10-23",
+   "lines": 258,
+   "before": 0,
+   "period": 258,
+   "session": 102,
+   "sessionByCommit": {
+    "5a922cc2": 93,
+    "3a984a72": 9
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "One-way analysis of means (R's oneway.test) and the Shapiro-Wilk normality test (R's shapiro.test). Written for rStats.js from the published formulas (no ported code). oneway.test: with equal variances the classical F = (sum n_i (m_i - m)^2 / (k - 1)) / (sum (n_i - 1) s_i^2 / (N - k)); otherwise Welch's (Biometrika 38, 1951) weighted statistic with w_i = n_i / s_i^2, F = sum w_i (m_i - m_w)^2 / (("
+  },
+  {
+   "file": "src/htest/pAdjust.ts",
+   "created": "2026-10-21",
+   "lines": 204,
+   "before": 154,
+   "period": 50,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "p-value adjustment for multiple comparisons (R's p.adjust). Formulas from the papers: Holm (1979), Hochberg (1988), Bonferroni, Benjamini & Hochberg (1995), Benjamini & Yekutieli (2001). The notion of adjusted p-values follows Wright (1992). The Hommel (1988) adjusted p-value procedure is the same as statsmodels multipletests (method = \"hommel\") (statsmodels/stats/multitest.py; statsmodels commit "
+  },
+  {
+   "file": "src/htest/pairwise.ts",
+   "created": "2026-10-23",
+   "lines": 278,
+   "before": 0,
+   "period": 278,
+   "session": 164,
+   "sessionByCommit": {
+    "d5ba52f1": 164
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Pairwise comparisons between groups with adjusted p-values (R's pairwise.t.test, pairwise.wilcox.test and pairwise.prop.test). Written for rStats.js (no ported code). Every pair of groups (i, j), i after j in the order of the sorted labels, is compared, and the p-values of the lower triangle are adjusted together with pAdjust. The pooled-SD t tests use the standard deviation pooled over all groups"
+  },
+  {
+   "file": "src/htest/poissonTest.ts",
+   "created": "2026-10-23",
+   "lines": 255,
+   "before": 0,
+   "period": 255,
+   "session": 109,
+   "sessionByCommit": {
+    "b595c5b8": 108,
+    "3a984a72": 1
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Exact Poisson tests (R's poisson.test): a rate against a hypothesized value, or the ratio of two rates. Written for rStats.js from the textbook construction and R's documented behaviour. One sample: the two-sided p-value adds the probabilities of all counts no more likely than the observed one (relative slack 1e-7, as in binomTest), the tail on the far side of the mode being located by a search ov"
+  },
+  {
+   "file": "src/htest/polycor.ts",
+   "created": "2026-10-26",
+   "lines": 663,
+   "before": 0,
+   "period": 661,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/polycor-behaviour.md"
+   ],
+   "header": "Polychoric and polyserial correlations (polycor's polychor and polyserial): the two-step estimates (the defaults ML = FALSE, std.err = FALSE), the maximum-likelihood estimates (ML = TRUE) and the standard errors (std.err = TRUE). Written for rStats.js from oracle/polycor-behaviour.md (no ported code; the source of polycor and mvtnorm was not read). Polychoric: the thresholds are the normal quantil"
+  },
+  {
+   "file": "src/htest/power.ts",
+   "created": "2026-10-25",
+   "lines": 497,
+   "before": 0,
+   "period": 488,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/effectsize-behaviour.md"
+   ],
+   "header": "Power calculations of R's stats package: power.t.test, power.prop.test and power.anova.test. Written for rStats.js from oracle/effectsize-behaviour.md (no ported code; R's source was not read). Each function computes the power of a test from the other quantities, or solves for the one quantity given as null with uniroot (src/numerics/integrate.ts), called with R's interval, tolerance and extendInt"
+  },
+  {
+   "file": "src/htest/propTest.ts",
+   "created": "2026-10-23",
+   "lines": 236,
+   "before": 0,
+   "period": 231,
+   "session": 86,
+   "sessionByCommit": {
+    "a2f5b1f4": 84,
+    "3a984a72": 2
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Test of proportions (R's prop.test): one proportion against a hypothesized value, equality of k proportions, or k proportions against given values. Written for rStats.js from the textbook construction and R's documented behaviour (groups with a missing count are dropped; a given p has one value per group before dropping). The statistic is Pearson's chi-squared on the k x 2 table of successes and f"
+  },
+  {
+   "file": "src/htest/pwr.ts",
+   "created": "2026-10-25",
+   "lines": 1047,
+   "before": 0,
+   "period": 1014,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/effectsize-behaviour.md"
+   ],
+   "header": "Power calculations of the pwr package (Cohen's effect sizes): pwr.t.test, pwr.t2n.test, pwr.2p.test, pwr.2p2n.test, pwr.p.test, pwr.norm.test, pwr.r.test, pwr.chisq.test, pwr.anova.test, pwr.f2.test, and the effect-size helpers ES.h, ES.w1, ES.w2 and cohen.ES. Written for rStats.js from oracle/effectsize-behaviour.md (no ported code; pwr's source was not read). The quantity given as null is solved"
+  },
+  {
+   "file": "src/htest/rankTests.ts",
+   "created": "2026-10-23",
+   "lines": 550,
+   "before": 0,
+   "period": 425,
+   "session": 216,
+   "sessionByCommit": {
+    "5a922cc2": 206,
+    "3a984a72": 10
+   },
+   "kind": "spec",
+   "specs": [
+    "oracle/rm-tests-behaviour.md"
+   ],
+   "header": "Rank-based k-sample and two-sample tests: R's kruskal.test, friedman.test, quade.test, fligner.test and mood.test, and DescTools' CochranQTest (the Friedman test of a 0/1 matrix, from oracle/rm-tests-behaviour.md). Written for rStats.js from the published statistics (no ported code), with ties handled by average ranks: - Kruskal and Wallis (JASA 47, 1952): H = (12 / (N (N + 1)) sum R_i^2 / n_i - 3"
+  },
+  {
+   "file": "src/htest/roc.ts",
+   "created": "2026-11-09",
+   "lines": 933,
+   "before": 0,
+   "period": 862,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/roc-behaviour.md"
+   ],
+   "header": "ROC curves of a numeric predictor of a binary outcome (pROC's roc, auc with the partial AUC, and coords). Written for rStats.js from oracle/roc-behaviour.md (no ported code; the source of pROC was not read): - The curve: the thresholds are the midpoints between consecutive distinct values, with -Inf and +Inf at the ends; for direction \"<\" an observation is positive when its value is at least the t"
+  },
+  {
+   "file": "src/htest/rocTest.ts",
+   "created": "2026-11-09",
+   "lines": 678,
+   "before": 0,
+   "period": 540,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/roc-behaviour.md"
+   ],
+   "header": "Confidence intervals of the AUC and tests comparing two ROC curves (pROC's ci.auc and roc.test, DeLong's and bootstrap methods). Written for rStats.js from oracle/roc-behaviour.md (no ported code; the source of pROC was not read): - DeLong, DeLong and Clarke-Pearson (Biometrics 44, 1988): the placements V10 of the cases and V01 of the controls, the variance S = var(V10)/m + var(V01)/n of the AUC, "
+  },
+  {
+   "file": "src/htest/tTOST.ts",
+   "created": "2026-11-09",
+   "lines": 695,
+   "before": 0,
+   "period": 680,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/methodcomparison-behaviour.md"
+   ],
+   "header": "Equivalence and minimal-effect t tests with standardised effect sizes (TOSTER's t_TOST and tsum_TOST), from data or from summary statistics. Written for rStats.js from oracle/methodcomparison-behaviour.md, section 4 (no R or package code), and the papers: - Schuirmann DJ (1987) J Pharmacokin Biopharm 15:657-680 (two one-sided tests); Lakens D (2017) Soc Psychol Personal Sci 8:355-362 (TOST and min"
+  },
+  {
+   "file": "src/htest/tTest.ts",
+   "created": "2026-10-21",
+   "lines": 268,
+   "before": 149,
+   "period": 114,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "t-test (R's t.test): one-sample, two-sample (Welch / equal variance) and paired. The statistic and degrees-of-freedom formulas are the same as scipy.stats ttest_1samp, ttest_ind (equal_var = False is Welch) and ttest_rel (scipy/stats/_stats_py.py; SciPy commit a087e61, BSD-3-Clause, see THIRD_PARTY_NOTICES.md). Defaults, confidence intervals and result names follow R's output. - Welch is the defau"
+  },
+  {
+   "file": "src/htest/tableTests.ts",
+   "created": "2026-11-07",
+   "lines": 752,
+   "before": 0,
+   "period": 748,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/contingency-behaviour.md"
+   ],
+   "header": "Tests and measures of r x c tables: the G-test (DescTools' GTest), the Stuart-Maxwell test (DescTools' StuartMaxwellTest), Goodman and Kruskal's gamma (DescTools' GoodmanKruskalGamma), the linear-by-linear association test (coin's lbl_test, asymptotic) and the Freeman-Tukey deviates used by chisqTest and gTest. Written for rStats.js from the published statistics and the packages' documented behavi"
+  },
+  {
+   "file": "src/htest/testFormula.ts",
+   "created": "2026-10-26",
+   "lines": 196,
+   "before": 0,
+   "period": 174,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/formulatests-behaviour.md"
+   ],
+   "header": "Formula forms of the hypothesis tests (R's formula methods of t.test, wilcox.test, kruskal.test, friedman.test, cor.test, ...): the data a formula selects from a data frame, which the tests then pass to their default forms. Written for rStats.js (no ported code) from oracle/formulatests-behaviour.md. Only the variables of the formula count: the rows where one of them is missing are dropped (src/mo"
+  },
+  {
+   "file": "src/htest/trendTests.ts",
+   "created": "2026-10-26",
+   "lines": 350,
+   "before": 0,
+   "period": 350,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/rm-tests-behaviour.md"
+   ],
+   "header": "Tests for a trend: the chi-squared test for trend in proportions (R's prop.trend.test) and the Jonckheere-Terpstra test for ordered alternatives (DescTools' JonckheereTerpstraTest and clinfun's jonckheere.test). Written for rStats.js from oracle/rm-tests-behaviour.md (no ported code; the source of R, DescTools and clinfun was not read): - prop.trend.test: the weighted regression sum of squares of "
+  },
+  {
+   "file": "src/htest/twoByTwo.ts",
+   "created": "2026-11-07",
+   "lines": 494,
+   "before": 0,
+   "period": 494,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Two independent binomial proportions and the 2 x 2 table: confidence intervals for the difference (DescTools' BinomDiffCI), the ratio (DescTools' BinomRatioCI) and the odds ratio (epitools' oddsratio, with epiR's score interval as an extra method). Written for rStats.js from the published methods and the packages' documented behaviour (no R or package code): - Difference: Wald; Agresti and Caffo ("
+  },
+  {
+   "file": "src/htest/types.ts",
+   "created": "2026-10-21",
+   "lines": 98,
+   "before": 67,
+   "period": 31,
+   "session": 7,
+   "sessionByCommit": {
+    "3a984a72": 7
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Test results (plain objects corresponding to R's htest). R's named values (statistic, parameter, estimate, null.value) are split into separate number and name fields. Only an estimate with two values (e.g. the means of two samples) is an array."
+  },
+  {
+   "file": "src/htest/varTest.ts",
+   "created": "2026-10-23",
+   "lines": 232,
+   "before": 0,
+   "period": 232,
+   "session": 118,
+   "sessionByCommit": {
+    "b595c5b8": 114,
+    "3a984a72": 4
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "F test comparing two variances (R's var.test) and Bartlett's test of homogeneity of variances (R's bartlett.test). Written for rStats.js from the textbook formulas (no ported code). var.test: F = (s_x^2 / s_y^2) / ratio with (n_x - 1, n_y - 1) degrees of freedom, and the interval for the ratio from F quantiles. Both tails of the p-value are computed directly (not as 1 - P), so small p-values keep "
+  },
+  {
+   "file": "src/htest/wilcoxTest.ts",
+   "created": "2026-10-21",
+   "lines": 1067,
+   "before": 264,
+   "period": 799,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/wilcox46-behaviour.md"
+   ],
+   "header": "Wilcoxon tests (R's wilcox.test, R 4.6): the one-sample / paired signed rank test and the two-sample rank sum test (Mann-Whitney). The statistics and normal approximation (mean, tie-corrected variance, direction of the continuity correction) use the same formulas as scipy.stats wilcoxon (zero_method = \"wilcox\") and mannwhitneyu (scipy/stats/_wilcoxon.py, _mannwhitneyu.py; SciPy commit a087e61, BSD"
+  },
+  {
+   "file": "src/index.ts",
+   "created": "2026-10-21",
+   "lines": 9,
+   "before": 0,
+   "period": 9,
+   "session": 9,
+   "sessionByCommit": {
+    "fb10db36": 9
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "rStats.js: R's numerical core in TypeScript. Each area is also available on its own as a subpath export (rStats.js/distributions, /tests, /linalg, /descriptive, /numerics, /special; see src/entries/)."
+  },
+  {
+   "file": "src/integrate/quadpack.ts",
+   "created": "2026-10-23",
+   "lines": 574,
+   "before": 0,
+   "period": 574,
+   "session": 544,
+   "sessionByCommit": {
+    "c5f026c9": 544
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Adaptive quadrature from QUADPACK: dqagse (finite interval) and dqagie (infinite interval), the routines behind R's integrate(). Ported from SciPy's C translation of QUADPACK, scipy/integrate/__quadpack.c (SciPy commit 5ccd743; Copyright (C) 2024 SciPy developers, BSD-3-Clause). QUADPACK itself (Piessens, de Doncker-Kapenga, Überhuber, Kahaner) is in the public domain. See THIRD_PARTY_NOTICES.md. "
+  },
+  {
+   "file": "src/internal/checkOptions.ts",
+   "created": "2026-11-05",
+   "lines": 41,
+   "before": 0,
+   "period": 32,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The check that an options object has no key the function does not know: a misspelt key ({ lowertail: false }) would otherwise be ignored and give a wrong result without a sign. The key lists are generated from the option types by scripts/option-keys.mjs. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are "
+  },
+  {
+   "file": "src/internal/covmat.ts",
+   "created": "2026-11-01",
+   "lines": 22,
+   "before": 0,
+   "period": 18,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The check of a covariance (or correlation) matrix given as `covmat` (factanal, omega). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation, made from R's output and the reports, not from R's source."
+  },
+  {
+   "file": "src/internal/ddexp.ts",
+   "created": "2026-10-21",
+   "lines": 209,
+   "before": 83,
+   "period": 118,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Double-double building blocks for location-scale distributions (logistic, Cauchy, Weibull, etc.). The relative error of exp(-t) equals the absolute error of t. At t = 700 the rounding of t (0.5 ulp ≈ 6e-14) becomes the relative error of the probability directly, so the parts that build t are computed in double-double. The method is the standard argument reduction (x = n log 2 + r, Taylor series on"
+  },
+  {
+   "file": "src/internal/discrete.ts",
+   "created": "2026-10-21",
+   "lines": 177,
+   "before": 83,
+   "period": 89,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Quantile search for discrete distributions (integer support). The quantile is \"the smallest integer y with P[X <= y] >= p\" (upper tail: \"the smallest y with P[X > y] <= p\"). So that floating-point rounding does not miss the boundary integer, the probability gets a relative slack of 64 ε, e.g. so that qpois(ppois(3, λ), λ) returns 3. The slack is applied to p on the scale the user supplied (lowerTa"
+  },
+  {
+   "file": "src/internal/dpq.ts",
+   "created": "2026-10-21",
+   "lines": 91,
+   "before": 82,
+   "period": 4,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Argument handling shared by the d/p/q functions (lowerTail, logP, endpoints). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentat"
+  },
+  {
+   "file": "src/internal/extremes.ts",
+   "created": "2026-10-31",
+   "lines": 29,
+   "before": 0,
+   "period": 25,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Largest and smallest values of an array, as Math.max(...v) and Math.min(...v) (NaN if any value is NaN) but without spreading the array into arguments, which overflows the call stack for large arrays. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/revie"
+  },
+  {
+   "file": "src/internal/fround.ts",
+   "created": "2026-10-27",
+   "lines": 92,
+   "before": 0,
+   "period": 92,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmertest-behaviour.md"
+   ],
+   "header": "R's round(x, digits) and zapsmall(x). Written for rStats.js (no ported code) from the description in oracle/lmertest-behaviour.md (\"Rounding\") and R's documentation of round (?Round: the candidates on either side of x at the given number of decimal digits, the one closer to x chosen, a tie to the even last digit; digits = 0 is rounding to the nearest integer, ties to even)."
+  },
+  {
+   "file": "src/internal/integer.ts",
+   "created": "2026-10-21",
+   "lines": 36,
+   "before": 18,
+   "period": 13,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Handling of integer parameters and arguments (matched to observed R output). - \"Not an integer\" means |x - round(x)| > 1e-9 max(1, |x|) (e.g. R's dhyper(2 + 2e-9, ...) is 0, while dhyper(2 + 1.1e-9, ...) is treated as an integer) - Parameters are rounded half to even (R's nearbyint: 4.5 -> 4, 5.5 -> 6) Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the prelimin"
+  },
+  {
+   "file": "src/internal/invert.ts",
+   "created": "2026-10-21",
+   "lines": 219,
+   "before": 146,
+   "period": 68,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Quantiles of continuous distributions from the distribution function and density, via a safeguarded Newton method. The target is \"the log probability of one tail\" (built by smallerTail). Root finding is done directly on log F(x), so deep tails such as p = 1e-300, and regions where the probability itself would underflow, are solved with the same accuracy. A bracketing interval [lo, hi] is maintaine"
+  },
+  {
+   "file": "src/internal/levels.ts",
+   "created": "2026-10-27",
+   "lines": 49,
+   "before": 0,
+   "period": 49,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/report-0.11.1-behaviour.md"
+   ],
+   "header": "Numbers as the levels of a factor, the way R's factor() makes them: the sorted distinct values are written as as.character writes them (15 significant digits, src/htest/core/simulate.ts's formatR), and the values with the same text are one level. So 0.1 + 0.2 and 0.3 are one level (\"0.3\"), and so are 1e15 and 1e15 + 1 (\"1e+15\"). Written for rStats.js (no ported code) from oracle/report-0.11.1-beha"
+  },
+  {
+   "file": "src/internal/noncentral.ts",
+   "created": "2026-10-21",
+   "lines": 164,
+   "before": 13,
+   "period": 146,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Options for noncentral distributions (dchisq / pchisq / qchisq, dt / pt / qt, df / pf / qf, dbeta / pbeta / qbeta), and numerical helpers shared by their implementations (src/distributions/nchisq.ts, nbeta.ts). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no"
+  },
+  {
+   "file": "src/internal/optionalArgs.ts",
+   "created": "2026-11-04",
+   "lines": 52,
+   "before": 0,
+   "period": 48,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Optional arguments that a function takes either by position (R's order) or in an options object: the object in place of the first optional argument, or after the positional ones. A value given both ways is a RangeError. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and"
+  },
+  {
+   "file": "src/internal/poissonMixture.ts",
+   "created": "2026-10-21",
+   "lines": 528,
+   "before": 393,
+   "period": 135,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Building block that sums a Poisson-weighted mixture Σ_j w_j F_j (w_j = μ^j e^-μ / j!) using positive terms only. Used by the distribution functions and densities of the noncentral χ² and noncentral beta (noncentral F). Noncentral distributions are Poisson mixtures of the central ones (Johnson, Kotz & Balakrishnan 1995, chapters 29 and 30). P_nc = Σ_j w_j P_j, Q_nc = 1 - P_nc = Σ_j w_j Q_j P_j (low"
+  },
+  {
+   "file": "src/internal/scaledInverse.ts",
+   "created": "2026-11-01",
+   "lines": 26,
+   "before": 0,
+   "period": 22,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "(R'R)^-1 of a triangular factor whose columns may be far from 1 (review 64). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation, made from R's output and the reports, not from R's source."
+  },
+  {
+   "file": "src/internal/seq.ts",
+   "created": "2026-10-24",
+   "lines": 23,
+   "before": 0,
+   "period": 23,
+   "session": 3,
+   "sessionByCommit": {
+    "f77fb8d2": 3
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Equally spaced values from `from` to `to`, both ends exact (R's seq(from, to, length.out = n)). A fractional `n` is rounded up, as R's seq does."
+  },
+  {
+   "file": "src/internal/summary.ts",
+   "created": "2026-10-21",
+   "lines": 1381,
+   "before": 85,
+   "period": 502,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Summary statistics used by the tests (mean, variance, covariance, ranks). R's mean and var accumulate sums in extended precision. Here sums are taken in double-double (src/special/dd.ts) and rounded to double at the end. The mean divides the first sum by n, then corrects it with the sum of deviations (so that rounding errors from adding double values do not remain). R's long double accumulator has"
+  },
+  {
+   "file": "src/internal/uniroot.ts",
+   "created": "2026-10-21",
+   "lines": 54,
+   "before": 15,
+   "period": 34,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Univariate root finding for internal callers (the confidence limits and estimates of fisherTest, wilcoxTest and mantelhaenTest): a thin wrapper around the public uniroot's body unirootCore (src/numerics/integrate.ts, Brent's method with R's conventions), returning just the root, and the root of an odds ratio on the log scale (logScaleRoot). Provenance (audit of 2026-12-08, briefs/precleanroom-audi"
+  },
+  {
+   "file": "src/internal/vectorize.ts",
+   "created": "2026-10-21",
+   "lines": 30,
+   "before": 22,
+   "period": 4,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation, made from R's output and the reports, not from R's source. Input accepted"
+  },
+  {
+   "file": "src/internal/warnings.ts",
+   "created": "2026-11-05",
+   "lines": 141,
+   "before": 0,
+   "period": 137,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "R's warnings: the collection of a call's warnings (each once, in order) and the handler that receives them when a public function returns (setWarningHandler). Every function that returns warnings in its result passes them to the handler at its end: `return reported(\"glm\", result)` (or `reportWarnings(\"pivotLonger\", warnings)` where the result has no `warnings`). A public function that calls anothe"
+  },
+  {
+   "file": "src/linalg/balance.ts",
+   "created": "2026-10-27",
+   "lines": 173,
+   "before": 0,
+   "period": 173,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Balancing of a general real matrix: a port of LAPACK 3.12.0's SRC/dgebal.f and SRC/dgebak.f (modified BSD; see THIRD_PARTY_NOTICES.md). Used by expm (jobs \"P\" then \"S\", as two calls) and by the nonsymmetric eigen (job \"B\", as dgeev does). - dgebal's DNRM2 is computed with the classic scaled sum of squares rather than reference BLAS 3.12's algorithm (it only decides between powers of 2 in the scali"
+  },
+  {
+   "file": "src/linalg/basic.ts",
+   "created": "2026-10-21",
+   "lines": 305,
+   "before": 205,
+   "period": 95,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Matrix products (R's crossprod, tcrossprod) and triangular systems (R's backsolve, forwardsolve). Triangular solves follow the same procedure as the LAPACK 3.12.0 reference BLAS/SRC/dtrsm.f (eliminate column by column, skipping zero right-hand-side elements). LAPACK is modified BSD; see THIRD_PARTY_NOTICES.md. Argument checks and result shapes follow observed R output. - A vector right-hand side g"
+  },
+  {
+   "file": "src/linalg/chol.ts",
+   "created": "2026-10-21",
+   "lines": 289,
+   "before": 230,
+   "period": 46,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Cholesky decomposition (R's chol) and the inverse from that decomposition (R's chol2inv). Same procedures as the LAPACK 3.12.0 reference implementation: unpivoted is SRC/dpotf2.f (UPLO = 'U'), pivoted is SRC/dpstf2.f, chol2inv is SRC/dpotri.f (dtrti2.f and dlauu2.f). LAPACK is modified BSD; see THIRD_PARTY_NOTICES.md. Argument checks and result shapes follow observed R output. - Only the upper tri"
+  },
+  {
+   "file": "src/linalg/dot.ts",
+   "created": "2026-11-03",
+   "lines": 130,
+   "before": 0,
+   "period": 126,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The fallback for an inner product whose plain sum is not finite, or is tiny with products that underflowed (#395), shared by matMul (ops.ts), crossprod and tcrossprod (basic.ts), the rows of weight 0 and predict for lm (models/lm.ts) and predict for glm (models/glm.ts). Written for rStats.js (no ported code). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js,"
+  },
+  {
+   "file": "src/linalg/eigen.ts",
+   "created": "2026-10-21",
+   "lines": 801,
+   "before": 693,
+   "period": 100,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Eigendecomposition (R's eigen). Symmetric matrices: tridiagonalise by Householder transformations, then diagonalise by the implicit QL method (same procedure as EISPACK's tred2 and tql2). Nonsymmetric matrices: reduce to Hessenberg form by Householder transformations, reach real Schur form by Francis's double-shift QR method, then compute eigenvectors by back substitution (same procedure as EISPAC"
+  },
+  {
+   "file": "src/linalg/expm.ts",
+   "created": "2026-10-26",
+   "lines": 427,
+   "before": 0,
+   "period": 427,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/matfn-behaviour.md"
+   ],
+   "header": "Matrix exponential (the expm package's expm, methods \"Higham08.b\", \"Higham08\", \"Pade\", \"Taylor\", \"PadeO\" and \"TaylorO\"). Written for rStats.js. Sources: the specification oracle/matfn-behaviour.md; the scaling and squaring method with Padé approximants of N. J. Higham, \"The scaling and squaring method for the matrix exponential revisited\", SIAM J. Matrix Anal. Appl. 26 (2005) 1179-1193 (degrees 3,"
+  },
+  {
+   "file": "src/linalg/kappa.ts",
+   "created": "2026-10-21",
+   "lines": 303,
+   "before": 186,
+   "period": 96,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Condition number (R's kappa) and generalised inverse (MASS's ginv). How kappa is computed follows R's documentation (?kappa) and observed output. - exact: true with norm \"2\" (the default): largest singular value / smallest positive singular value - exact: true with another norm: norm(z) × norm(solve(z)) - Singular (smallest singular value is 0): Inf - exact: false, method: \"direct\": 1 / rcond(z) ("
+  },
+  {
+   "file": "src/linalg/lu.ts",
+   "created": "2026-10-24",
+   "lines": 200,
+   "before": 0,
+   "period": 193,
+   "session": 97,
+   "sessionByCommit": {
+    "c900cf80": 97
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "LU decomposition with partial pivoting (Matrix::lu / LAPACK's dgetrf) and principal components (R's prcomp). Written for rStats.js (no ported code). lu: Gaussian elimination by columns; the pivot of each column is the first entry of largest absolute value at or below the diagonal (LAPACK's idamax rule), so the row exchanges are the same as dgetrf's, and the multipliers are formed as LAPACK does, a"
+  },
+  {
+   "file": "src/linalg/matrix.ts",
+   "created": "2026-10-21",
+   "lines": 118,
+   "before": 85,
+   "period": 28,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Shared linear algebra helpers: matrix input/output format and validation. Matrices in the public API are arrays of rows (number[][], as in chisqTest; rows may also be Float64Array). Internally, computation uses column-major Float64Array as in LAPACK (most traversals run along contiguous columns). An array of rows cannot express the column count of a 0-row matrix, so a 0-row matrix is treated as 0x"
+  },
+  {
+   "file": "src/linalg/norm.ts",
+   "created": "2026-10-21",
+   "lines": 135,
+   "before": 109,
+   "period": 21,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Matrix norms (R's norm). Computed with the same definitions as the LAPACK 3.12.0 reference SRC/dlange.f (NaN if any NaN). The Frobenius norm divides by the largest absolute value before squaring and summing, to avoid overflow and underflow (dlange does the same via dlassq). LAPACK is modified BSD; see THIRD_PARTY_NOTICES.md. Accepted type values follow observed R output (a single character, case-i"
+  },
+  {
+   "file": "src/linalg/ops.ts",
+   "created": "2026-10-24",
+   "lines": 628,
+   "before": 0,
+   "period": 566,
+   "session": 254,
+   "sessionByCommit": {
+    "c900cf80": 254
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Matrix arithmetic and construction: R's %*% (matMul), element-wise +, -, *, / with R's recycling (add, subtract, multiply, divide), outer, t, diag, cbind, rbind (also of data frames: src/descriptive/dataFrames.ts), matrix, kronecker and seq. Written for rStats.js (no ported code). Matrices are arrays of rows, as everywhere in rStats.js; a plain array is a vector, which R treats as a row or a colum"
+  },
+  {
+   "file": "src/linalg/qr.ts",
+   "created": "2026-10-21",
+   "lines": 827,
+   "before": 600,
+   "period": 222,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "QR decomposition (R's qr) and the functions that use it (R's qr.Q, qr.R, qr.X, qr.coef, qr.qy, qr.qty, qr.resid, qr.fitted, qr.solve). The default (lapack: false) is a LINPACK-style Householder decomposition (dqrdc, LINPACK Users' Guide chapter 9; compact form: transformation vectors below the diagonal, their leading elements in qraux) combined with R's \"limited pivoting\". The pivoting rules follo"
+  },
+  {
+   "file": "src/linalg/schur.ts",
+   "created": "2026-10-26",
+   "lines": 239,
+   "before": 0,
+   "period": 239,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "port",
+   "specs": [
+    "oracle/matfn-behaviour.md"
+   ],
+   "header": "Real Schur decomposition (Matrix's Schur, which calls LAPACK's dgees without sorting). Written for rStats.js. Sources: the specification oracle/matfn-behaviour.md; the Hessenberg reduction and Francis double-shift QR iteration of src/linalg/eigen.ts (EISPACK's orthes and hqr2 via JAMA, public domain), stopped at the real Schur form; the standardisation of the 2 x 2 diagonal blocks is a port of LAP"
+  },
+  {
+   "file": "src/linalg/solve.ts",
+   "created": "2026-10-21",
+   "lines": 586,
+   "before": 397,
+   "period": 184,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Linear systems and inverses (R's solve), determinants (R's det, determinant) and reciprocal condition number estimates (R's rcond). LU decomposition follows the LAPACK 3.12.0 reference SRC/dgetf2.f (partial pivoting), solving follows dgetrs.f, and condition estimation follows dgecon.f and dtrcon.f with their 1-norm estimator dlacn2.f (Higham's method). LAPACK is modified BSD; see THIRD_PARTY_NOTIC"
+  },
+  {
+   "file": "src/linalg/svd.ts",
+   "created": "2026-10-21",
+   "lines": 308,
+   "before": 260,
+   "period": 48,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Singular value decomposition (R's svd). Method of Golub & Reinsch (1970, Numer. Math. 14, 403-420): upper-bidiagonalise by Householder transformations, then diagonalise by the implicit QR method with Wilkinson shifts (same procedure as EISPACK's svd; EISPACK is public domain). R uses LAPACK's dgesdd (divide and conquer), so singular values agree to rounding error, while singular vectors may differ"
+  },
+  {
+   "file": "src/models/anovaSequential.ts",
+   "created": "2026-10-25",
+   "lines": 378,
+   "before": 0,
+   "period": 363,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Analysis of variance tables of linear models fitted from a formula: R's anova(fit) (sequential sums of squares), anova(fit1, fit2, ...) (comparison of models) and summary(aov(...)) for a fit without Error(). Written for rStats.js (no ported code) from oracle/anova-behaviour.md. The sequential sum of squares of a term is the sum of the squared effects (Q'y of the pivoted QR decomposition) of its co"
+  },
+  {
+   "file": "src/models/aovEz.ts",
+   "created": "2026-10-25",
+   "lines": 512,
+   "before": 0,
+   "period": 512,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Repeated-measures and mixed analysis of variance as afex's aov_ez computes it (its anova_table), with car's univariate tests, sphericity corrections and Mauchly tests for the multivariate linear model of the wide data. Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"aovEz\"); the source of afex and car was not read. The long data are put in wide form (one row per subject, on"
+  },
+  {
+   "file": "src/models/aovStrata.ts",
+   "created": "2026-10-25",
+   "lines": 255,
+   "before": 0,
+   "period": 231,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Analysis of variance with an Error() term (several error strata): R's aov(y ~ treatment + Error(e), data) and the tables of summary() for it. Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"Error strata\"). The error model y ~ e is coded with contr.helmert and decomposed by the pivoting QR of src/linalg/qr.ts (rank and aliased columns as lm); its orthonormal Q, computed in d"
+  },
+  {
+   "file": "src/models/carAnova.ts",
+   "created": "2026-10-25",
+   "lines": 178,
+   "before": 0,
+   "period": 178,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Type II and type III tests of linear models fitted from a formula, as car's Anova(fit, type = 2 or 3). Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"Anova(fit, { type })\"); car's source was not read. Both tests compare the least squares fit on a subset of the model matrix's columns with the fit that adds the columns of the term tested: type II drops the term and the terms"
+  },
+  {
+   "file": "src/models/coeftest.ts",
+   "created": "2026-11-09",
+   "lines": 336,
+   "before": 0,
+   "period": 333,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/robust-behaviour.md"
+   ],
+   "header": "Tests and confidence intervals of the coefficients of lm and glm fits with a given covariance matrix (such as one of vcovHC or vcovCL): the lmtest package's coeftest and coefci. Written for rStats.js (no ported code) from oracle/robust-behaviour.md (a description of the behaviour of lmtest 0.9-40): Wald statistics estimate / standard error with the standard errors from the diagonal of the covarian"
+  },
+  {
+   "file": "src/models/coxph.ts",
+   "created": "2026-10-26",
+   "lines": 1674,
+   "before": 0,
+   "period": 959,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/coxph-behaviour.md",
+    "oracle/robust-behaviour.md"
+   ],
+   "header": "Cox proportional hazards regression for right-censored and counting-process data with a matrix interface: R's coxph from the survival package (the fit, with Efron's or Breslow's handling of ties, case weights and strata) and the values of summary(fit): the coefficient table, the confidence intervals of exp(coef), the likelihood ratio, score and Wald tests and the R^2 of Nagelkerke's kind. Written "
+  },
+  {
+   "file": "src/models/ddLeastSquares.ts",
+   "created": "2026-10-25",
+   "lines": 101,
+   "before": 0,
+   "period": 101,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Least squares in double-double arithmetic for the fits from a formula and their analyses of variance. Written for rStats.js (no ported code): a textbook Householder QR decomposition (Golub and Van Loan, Matrix Computations, 5.2) of columns already known to be linearly independent (the columns kept, in pivoted order, by the double-precision decomposition of src/linalg/qr.ts, which decides the rank "
+  },
+  {
+   "file": "src/models/ddMatrix.ts",
+   "created": "2026-10-25",
+   "lines": 93,
+   "before": 0,
+   "period": 93,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Small dense matrices in double-double: products, traces, inverse and determinant (Gaussian elimination with partial pivoting), for the sums of squares and the sphericity statistics of the repeated-measures analyses. Written for rStats.js (no ported code), textbook algorithms (Golub and Van Loan, Matrix Computations, 3.2-3.4) on the arithmetic of src/special/dd.ts."
+  },
+  {
+   "file": "src/models/estimable.ts",
+   "created": "2026-10-31",
+   "lines": 70,
+   "before": 0,
+   "period": 66,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Estimability of predictions from a rank-deficient fit (R's predict.lm with rankdeficient = \"warnif\"). Written for rStats.js: a row x of the model matrix gives an estimable prediction when it is orthogonal to the null space of the fit's model matrix, whose basis follows from the pivoted QR decomposition: for each aliased column k (pivoted position >= rank), the vector with 1 at k and -R11^-1 R12[, "
+  },
+  {
+   "file": "src/models/formula.ts",
+   "created": "2026-10-25",
+   "lines": 685,
+   "before": 0,
+   "period": 497,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md",
+    "oracle/lmer-behaviour.md",
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "Model formulas: parsing `response ~ right-hand side` and expanding the right-hand side into terms, as R's terms(). Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"Formulas\" and \"Coding\"). The parser is an operator-precedence parser with R's precedences (^, then unary - and +, then :, then %in%, then * and /, then binary + and -). The expansion follows the rules listed there"
+  },
+  {
+   "file": "src/models/glm.ts",
+   "created": "2026-10-25",
+   "lines": 1500,
+   "before": 0,
+   "period": 1218,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glm-behaviour.md"
+   ],
+   "header": "Generalized linear models with a matrix interface: R's glm (the fit of glm.fit), summary.glm, the four kinds of residuals, hatvalues, rstandard, cooks.distance and predict (with standard errors). Written for rStats.js (no ported code) from oracle/glm-behaviour.md (a description of R's behaviour), R's help pages (?glm, ?glm.control, ?summary.glm, ?predict.glm, ?influence.measures) and McCullagh and"
+  },
+  {
+   "file": "src/models/glmAnova.ts",
+   "created": "2026-10-25",
+   "lines": 309,
+   "before": 0,
+   "period": 261,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glm-behaviour.md"
+   ],
+   "header": "Analysis of deviance for generalized linear models: R's anova for one glm fit (terms added in order) and for a comparison of several fits, with the chi-squared (likelihood ratio), F, Rao score and Cp columns. Written for rStats.js (no ported code) from oracle/glm-behaviour.md and R's help pages (?anova.glm, ?stat.anova) and McCullagh and Nelder (1989). The terms of a formula are added in order (fo"
+  },
+  {
+   "file": "src/models/glmConfint.ts",
+   "created": "2026-10-25",
+   "lines": 303,
+   "before": 0,
+   "period": 233,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glm-behaviour.md"
+   ],
+   "header": "Profile likelihood confidence intervals for the coefficients of a glm (R's confint for a glm fit, MASS's method before R 4.4), with the exact limits instead of R's spline interpolation of the profile. Written for rStats.js (no ported code) from oracle/glm-behaviour.md and R's help pages (?confint, ?profile.glm). The signed root of the likelihood ratio statistic (McCullagh and Nelder 1989) of coeff"
+  },
+  {
+   "file": "src/models/glmFamily.ts",
+   "created": "2026-10-25",
+   "lines": 689,
+   "before": 0,
+   "period": 674,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glm-behaviour.md"
+   ],
+   "header": "Families and links of R's glm: variance functions, links with their inverses and derivatives (with R's clamps), deviance contributions, the AIC, the checks of the response and the starting means. Written for rStats.js (no ported code) from the description in oracle/glm-behaviour.md, R's help pages (?family, ?glm) and McCullagh and Nelder (1989), Generalized Linear Models, 2nd ed., chapter 2 (the v"
+  },
+  {
+   "file": "src/models/glmer.ts",
+   "created": "2026-11-05",
+   "lines": 878,
+   "before": 0,
+   "period": 817,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "Generalized linear mixed models fitted by the Laplace approximation, by adaptive Gauss-Hermite quadrature or with the fixed effects from the penalised IRLS (lme4's glmer with nAGQ = 1, > 1 or 0): the exact minimiser of the deviance (Laplace or quadrature) computed at the exact conditional mode, and the fit's results at it (fixed effects and their covariance, the variance components, the conditiona"
+  },
+  {
+   "file": "src/models/glmerAnova.ts",
+   "created": "2026-11-05",
+   "lines": 217,
+   "before": 0,
+   "period": 217,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "ANOVA of generalized linear mixed models fitted by glmer (src/models/glmer.ts): lme4's table of the fixed-effects terms of one fit (sequential Wald sums of squares from R_X), and lme4's likelihood-ratio comparison of several fits of glmer, lmer and glm. Written for rStats.js (no ported code) from oracle/glmer-behaviour.md (\"glmerAnova (stage 3)\" and \"rStats.js's choices\", G15). The comparison is l"
+  },
+  {
+   "file": "src/models/glmerDeviance.ts",
+   "created": "2026-11-05",
+   "lines": 701,
+   "before": 0,
+   "period": 637,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The Laplace deviance of a generalised linear mixed model (lme4's glmer) at given parameters: the conditional mode of the spherical random effects by penalised iteratively reweighted least squares (PIRLS), the log determinant of L_θ at the mode, and the family's aic term. Nothing is optimised here. At the end of the file: the Gauss-Hermite rule and the adaptive Gauss-Hermite quadrature deviance of "
+  },
+  {
+   "file": "src/models/glmerFamily.ts",
+   "created": "2026-11-05",
+   "lines": 286,
+   "before": 0,
+   "period": 286,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The families and links of generalised linear mixed models as lme4's glmer computes them: its own inverse links, their derivatives and the variance functions, which clamp differently from R's family objects (and from glm's, src/models/glmFamily.ts, which is not changed); the link function itself, the deviance residuals, the checks of the response, the starting means and the aic term are those of gl"
+  },
+  {
+   "file": "src/models/glmerGradient.ts",
+   "created": "2026-11-05",
+   "lines": 333,
+   "before": 0,
+   "period": 333,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The analytic gradient of glmer's deviances at the exact conditional mode: the Laplace deviance d₁(θ, β) (nAGQ = 1) and d₀(θ) (nAGQ = 0, β from the joint mode), by implicit differentiation through the mode. The adaptive Gauss-Hermite deviance (nAGQ > 1) has its own, in src/models/glmerDeviance.ts next to the deviance. Written for rStats.js (no ported code; lme4 has no analytic gradient) from the de"
+  },
+  {
+   "file": "src/models/glmerStructure.ts",
+   "created": "2026-11-05",
+   "lines": 191,
+   "before": 0,
+   "period": 185,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The structure of a generalised linear mixed model (lme4's glmer): the structure of the mixed model (with glmer's checks, src/models/mixedStructure.ts), the family and its link, the prior weights and the offset, and the response as the family reads it, with the starting means. Nothing is fitted here. Written for rStats.js (no ported code) from oracle/glmer-behaviour.md (\"The model structure: what d"
+  },
+  {
+   "file": "src/models/glmerSummary.ts",
+   "created": "2026-11-05",
+   "lines": 175,
+   "before": 0,
+   "period": 164,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The summary of a generalized linear mixed model fitted by glmer (src/models/glmer.ts): lme4's summary() of a glmer fit, as numbers (the coefficient table with the normal p-values, the correlation of the fixed effects, the scaled residuals' quantiles, the information criteria, the variance components and the numbers of groups). Written for rStats.js (no ported code) from oracle/glmer-behaviour.md ("
+  },
+  {
+   "file": "src/models/inputRows.ts",
+   "created": "2026-11-09",
+   "lines": 30,
+   "before": 0,
+   "period": 26,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The number of input rows a fit was given (before the rows with a missing value were dropped), for the functions that take one value per input row of a fit (vcovCL's cluster). Kept beside the result, not in it. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (d"
+  },
+  {
+   "file": "src/models/lm.ts",
+   "created": "2026-10-24",
+   "lines": 779,
+   "before": 0,
+   "period": 707,
+   "session": 130,
+   "sessionByCommit": {
+    "3911aed7": 130
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Linear models: R's lm (with summary.lm's table) from a matrix or from a formula, confint and predict. Written for rStats.js (no ported code). The fit is the QR decomposition of the model matrix (a column of ones first unless `intercept` is false, rows scaled by sqrt(weights)) with R's LINPACK pivoting (src/linalg/qr.ts, tolerance 1e-7): columns that are linear combinations of earlier ones are move"
+  },
+  {
+   "file": "src/models/lmer.ts",
+   "created": "2026-10-26",
+   "lines": 693,
+   "before": 0,
+   "period": 585,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmer-behaviour.md"
+   ],
+   "header": "Linear mixed models fitted by REML or maximum likelihood (lme4's lmer): the estimate of θ that minimises the profiled REML criterion or ML deviance, and the fit's results at it (fixed effects and their covariance, σ, the variance components, the conditional modes of the random effects, fitted values, log-likelihood and information criteria). Written for rStats.js (no ported code) from oracle/lmer-"
+  },
+  {
+   "file": "src/models/lmerAnova.ts",
+   "created": "2026-10-27",
+   "lines": 398,
+   "before": 0,
+   "period": 398,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmertest-behaviour.md"
+   ],
+   "header": "ANOVA tables of linear mixed models fitted by lmer (src/models/lmer.ts): lmerTest's Type I, II and III tables of one fit (each term's hypothesis tested jointly with Satterthwaite's denominator degrees of freedom), and lme4's likelihood-ratio comparison of several fits. Written for rStats.js (no ported code) from oracle/lmertest-behaviour.md (sections 2 and 3). The hypothesis matrices come from src"
+  },
+  {
+   "file": "src/models/lmerHypotheses.ts",
+   "created": "2026-10-27",
+   "lines": 392,
+   "before": 0,
+   "period": 388,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmertest-behaviour.md"
+   ],
+   "header": "The hypothesis matrices of the Type I, II and III ANOVA tables of an lmer fit (lmerTest's anova): one matrix per term of the fixed-effects formula, its rows contrasts of the fixed effects. They depend only on the design (the model matrix X, the terms and the model frame), never on the fit. Written for rStats.js (no ported code) from oracle/lmertest-behaviour.md (section 2). Type I: the transposed "
+  },
+  {
+   "file": "src/models/lmerTest.ts",
+   "created": "2026-10-27",
+   "lines": 582,
+   "before": 0,
+   "period": 581,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmertest-behaviour.md"
+   ],
+   "header": "lmerTest's tests for the fixed effects of a linear mixed model fitted by lmer (src/models/lmer.ts): t- and F-tests of contrasts with Satterthwaite's approximation of the denominator degrees of freedom, the coefficient table of lmerTest's summary, and lmerTest's contest. Written for rStats.js (no ported code) from oracle/lmertest-behaviour.md (section 1, \"The Satterthwaite machinery\") and A. Kuznet"
+  },
+  {
+   "file": "src/models/mauchly.ts",
+   "created": "2026-10-25",
+   "lines": 187,
+   "before": 0,
+   "period": 187,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Mauchly's test of sphericity: R's mauchly.test(lm(y ~ 1 or y ~ group), X, M, idata), and the statistic and p-value shared with the repeated-measures analysis of aovEz. Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"mauchlyTest\") and Mauchly (1940), \"Significance test for sphericity of a normal n-variate distribution\", Annals of Mathematical Statistics 11, 204-209. The cont"
+  },
+  {
+   "file": "src/models/mixedDerivatives.ts",
+   "created": "2026-10-27",
+   "lines": 357,
+   "before": 0,
+   "period": 357,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmertest-behaviour.md"
+   ],
+   "header": "The derivatives that lmerTest's Satterthwaite approximation needs (oracle/lmertest-behaviour.md, section 1): the Hessian H of the deviance d(θ, σ) in the variance parameters varpar = (θ, σ), and the Jacobians J_k of the covariance of the fixed effects C(varpar) = σ² (R_X'R_X)⁻¹, at a given θ (σ from the penalised residual sum of squares). Computed analytically and sparsely; nothing is differentiat"
+  },
+  {
+   "file": "src/models/mixedDeviance.ts",
+   "created": "2026-10-26",
+   "lines": 1124,
+   "before": 0,
+   "period": 1124,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmer-behaviour.md"
+   ],
+   "header": "The profiled deviance of a linear mixed model (lme4's lmer) at a given θ: the penalised least-squares solution (β̂, û), the random effects b = Λ_θ û, the residual and penalty sums of squares, the log determinants of L_θ and R_X, and the REML criterion or the ML deviance. Nothing is optimised here. Written for rStats.js (no ported code) from oracle/lmer-behaviour.md (stage 1b, \"The profiled devianc"
+  },
+  {
+   "file": "src/models/mixedMinimiser.ts",
+   "created": "2026-11-05",
+   "lines": 538,
+   "before": 0,
+   "period": 479,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The minimiser of the mixed models (lmer's criterion over θ, glmer's Laplace deviance over θ or (θ, β)): a trust-region Newton method with lmer's treatment of the lower bounds of the diagonal elements of θ (the bounds are not enforced; columns of a block T_k whose diagonal element ends negative change sign; diagonal elements that reach 0 are held at exactly 0 and released when the derivative or a d"
+  },
+  {
+   "file": "src/models/mixedPredict.ts",
+   "created": "2026-11-05",
+   "lines": 712,
+   "before": 0,
+   "period": 609,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "Predictions of mixed models fitted by lmer and glmer (lme4's predict.merMod): at the fit's rows or at new data, with all, some or none of the random-effects terms, the random part only, on the link or the response scale, with the standard errors from the conditional covariance of (b, β). Written for rStats.js (no ported code) from oracle/glmer-behaviour.md (\"Prediction: glmerPredict and lmerPredic"
+  },
+  {
+   "file": "src/models/mixedStructure.ts",
+   "created": "2026-10-26",
+   "lines": 495,
+   "before": 0,
+   "period": 491,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/lmer-behaviour.md",
+    "oracle/glmer-behaviour.md"
+   ],
+   "header": "The structure of a linear mixed model (lme4's lmer): the formula with its random-effects terms `(lhs | group)` and `(lhs || group)`, the model frame, the fixed-effects model matrix X, the random-effects model matrix Z, the layout of the relative covariance factor Λ_θ, the initial θ and its lower bounds. Nothing is fitted here. Written for rStats.js (no ported code) from oracle/lmer-behaviour.md (s"
+  },
+  {
+   "file": "src/models/modelFrame.ts",
+   "created": "2026-10-25",
+   "lines": 193,
+   "before": 0,
+   "period": 176,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Model frames: the variables of a formula taken from a data frame, with the rows that have a missing value dropped and string and boolean columns turned into factors (R's model.frame with na.omit). Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"Data and missing values\"). A string column is a factor formed from the rows kept (R's factor() after na.omit): its levels are the d"
+  },
+  {
+   "file": "src/models/modelMatrix.ts",
+   "created": "2026-10-25",
+   "lines": 442,
+   "before": 0,
+   "period": 333,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/anova-behaviour.md"
+   ],
+   "header": "Model matrices from formulas: R's model.matrix(formula, data) with the attributes of terms(). Written for rStats.js (no ported code) from oracle/anova-behaviour.md (\"Coding\"). Each term contributes the products of one column of each of its variables, the first variable varying fastest: a numeric variable's values, or a factor's contrast columns (contr.treatment, contr.sum or contr.helmert; interna"
+  },
+  {
+   "file": "src/models/sandwich.ts",
+   "created": "2026-11-09",
+   "lines": 1092,
+   "before": 0,
+   "period": 1069,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/robust-behaviour.md"
+   ],
+   "header": "Heteroskedasticity-consistent and clustered covariance matrices of the coefficients of lm and glm fits: the sandwich package's vcovHC and vcovCL. Written for rStats.js (no ported code) from oracle/robust-behaviour.md (a description of the behaviour of sandwich 3.1-3) and the published methods: White (1980), \"A heteroskedasticity-consistent covariance matrix estimator and a direct test for heterosk"
+  },
+  {
+   "file": "src/models/scaledTables.ts",
+   "created": "2026-11-01",
+   "lines": 18,
+   "before": 0,
+   "period": 14,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Tables of sums of squares in the units of the response as fitted (divided by 2^k, so that 2^2k scales the tables that the functions return), kept by result object for the effect sizes: those are ratios of sums of squares, which the returned tables can no longer give where their sums of squares overflow (data around 1e154). Written for rStats.js. Provenance (audit of 2026-12-08, briefs/precleanroom"
+  },
+  {
+   "file": "src/models/survival.ts",
+   "created": "2026-10-26",
+   "lines": 765,
+   "before": 0,
+   "period": 300,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/survival-behaviour.md",
+    "oracle/coxph2-behaviour.md"
+   ],
+   "header": "Survival analysis: the G-rho family of tests (R's survdiff from the survival package: the log-rank test for rho = 0, Peto & Peto for rho = 1) and the Kaplan-Meier estimate with Greenwood's standard error, its pointwise confidence intervals and the median survival times (survival's survfit and summary(fit, censored = TRUE)). Written for rStats.js (no ported code) from oracle/survival-behaviour.md, "
+  },
+  {
+   "file": "src/models/tiedTimes.ts",
+   "created": "2026-11-01",
+   "lines": 35,
+   "before": 0,
+   "period": 31,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Times that differ by rounding error only, merged as R's survival does by default (timefix = TRUE, aeqSurv): coxph and survfit / survdiff (survival.ts). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation, made from R's outp"
+  },
+  {
+   "file": "src/numerics/deriv.ts",
+   "created": "2026-10-24",
+   "lines": 254,
+   "before": 0,
+   "period": 232,
+   "session": 149,
+   "sessionByCommit": {
+    "880dea5b": 149
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Numerical derivatives: numDeriv's grad, jacobian and hessian (methods \"Richardson\" and \"simple\"). Written for rStats.js from the textbook methods (no ported code); the defaults and the choice of steps follow numDeriv's documentation so the results agree with it. Richardson: central differences with steps h, h/2, ..., h/2^(r-1), h = d |x_i| (eps where |x_i| is below zeroTol), combined by Richardson"
+  },
+  {
+   "file": "src/numerics/integrate.ts",
+   "created": "2026-10-24",
+   "lines": 498,
+   "before": 0,
+   "period": 437,
+   "session": 170,
+   "sessionByCommit": {
+    "880dea5b": 170
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Numerical integration, minimisation and root finding of a function of one variable: R's integrate, optimize and uniroot. Written for rStats.js (the integration core is src/integrate/quadpack.ts, ported from SciPy's QUADPACK, and the minimiser src/optim/localmin.ts). integrate uses QUADPACK's dqags on finite ranges and dqagi on infinite ones with R's defaults (100 subdivisions, relative and absolut"
+  },
+  {
+   "file": "src/numerics/interp.ts",
+   "created": "2026-10-24",
+   "lines": 1131,
+   "before": 0,
+   "period": 1022,
+   "session": 206,
+   "sessionByCommit": {
+    "880dea5b": 206
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Interpolation: R's approx (linear and constant), spline and splinefun (cubic splines: \"fmm\", \"natural\", \"periodic\", \"hyman\", and \"monoH.FC\" for splinefun), splinefunH (cubic Hermite with given slopes), the barycentric Lagrange interpolation of pracma's barylag, and the global Hermite polynomial through values and derivatives. Sources. The \"fmm\" coefficients are a port of the public-domain netlib r"
+  },
+  {
+   "file": "src/numerics/ode.ts",
+   "created": "2026-10-24",
+   "lines": 130,
+   "before": 0,
+   "period": 130,
+   "session": 55,
+   "sessionByCommit": {
+    "880dea5b": 55
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Fixed-step solvers of ordinary differential equations: deSolve's ode with method \"euler\" or \"rk4\", and its rkMethod(\"rk2\") (deSolve's ode() itself does not accept method = \"rk2\"). Written for rStats.js from the textbook formulas (no ported code). The step is the spacing of `times` (one step per interval), as in deSolve's fixed-step methods. rk2 is Heun's method (deSolve's rkMethod(\"rk2\")): the slo"
+  },
+  {
+   "file": "src/optim/lbfgsb.ts",
+   "created": "2026-10-26",
+   "lines": 1145,
+   "before": 0,
+   "period": 1137,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "port",
+   "specs": [],
+   "header": "L-BFGS-B: limited-memory quasi-Newton minimisation with bounds on the variables (the method \"L-BFGS-B\" of optim). Ported from the Fortran code of C. Zhu, R. H. Byrd, P. Lu-Chen and J. Nocedal, \"L-BFGS-B\" version 2.1 (routines.f, from the copy on Netlib, https://www.netlib.org/opt/lbfgs_bcm.shar; the authors distribute it under the 3-clause BSD license, see THIRD_PARTY_NOTICES.md), with the MINPACK"
+  },
+  {
+   "file": "src/optim/localmin.ts",
+   "created": "2026-10-23",
+   "lines": 110,
+   "before": 0,
+   "period": 98,
+   "session": 94,
+   "sessionByCommit": {
+    "76c2c244": 94
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "One-dimensional minimisation without derivatives (localmin from Brent 1973, \"Algorithms for Minimization without Derivatives\", chapter 5), the algorithm behind R's optimize(). Golden-section search combined with successive parabolic interpolation. The procedure follows the ALGOL 60 procedure in Brent's book (the same as netlib's fmin.f, public domain), written for rStats.js."
+  },
+  {
+   "file": "src/optim/optim.ts",
+   "created": "2026-10-26",
+   "lines": 801,
+   "before": 0,
+   "period": 770,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "spec",
+   "specs": [
+    "oracle/optim-behaviour.md"
+   ],
+   "header": "General-purpose optimisation, R's optim() and optimHess(): Nelder-Mead, BFGS (variable metric) and CG (conjugate gradients) are J. C. Nash's Algorithms 19, 21 and 22 (\"Compact Numerical Methods for Computers\", 2nd ed., Adam Hilger, 1990) with R's details as described in oracle/optim-behaviour.md; L-BFGS-B is the Netlib code of Zhu, Byrd, Lu and Nocedal (src/optim/lbfgsb.ts); SANN is Bélisle's simu"
+  },
+  {
+   "file": "src/random/beta.ts",
+   "created": "2026-10-21",
+   "lines": 170,
+   "before": 108,
+   "period": 62,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Beta random variates. Cheng (1978) \"Generating beta variates with nonintegral shape parameters\" (Comm. ACM 21(4)): algorithm BB (min(a, b) > 1) and BC (min(a, b) <= 1). These are the algorithms cited in R's ?rbeta, with the constants from the paper. The order in which uniforms are consumed and the parameter handling follow observed R output."
+  },
+  {
+   "file": "src/random/binomial.ts",
+   "created": "2026-10-21",
+   "lines": 263,
+   "before": 179,
+   "period": 74,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Binomial and multinomial random variates. Kachitvichyanukul & Schmeiser (1988) \"Binomial random variate generation\" (Comm. ACM 31(2)): algorithm BTPE. When n min(p, 1-p) < 30, inversion (BINV in the paper) is used. These are the algorithms cited in R's ?rbinom, with the constants from the paper. The order in which uniforms are consumed and the parameter handling follow observed R output."
+  },
+  {
+   "file": "src/random/continuous.ts",
+   "created": "2026-10-21",
+   "lines": 235,
+   "before": 131,
+   "period": 99,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Continuous random variates generated by inversion and similar: runif, rnorm, rexp, rlnorm, rlogis, rcauchy, rweibull. Parameter handling (whether a uniform is consumed for NaN, 0 or Inf) follows observed R output (verified by next in test/fixtures/random*.json). Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 "
+  },
+  {
+   "file": "src/random/extra.ts",
+   "created": "2026-10-24",
+   "lines": 169,
+   "before": 0,
+   "period": 169,
+   "session": 52,
+   "sessionByCommit": {
+    "618606ca": 52
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "Random variates of the distributions outside base R: rinvgamma, rkumar, rpareto, rtriang, rlaplace (as extraDistr draws them, so the same seed gives the same numbers) and rarcsine. Written for rStats.js (no ported code); the ways of drawing were taken from extraDistr's output and documentation: rinvgamma is 1 / rgamma(alpha, rate = beta); rkumar and rpareto invert the distribution function at 1 - "
+  },
+  {
+   "file": "src/random/gamma.ts",
+   "created": "2026-10-21",
+   "lines": 279,
+   "before": 202,
+   "period": 77,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Gamma random variates, and the χ², t and F variates built from them. For shape >= 1, algorithm GD from Ahrens & Dieter (1982) \"Generating gamma variates by a modified rejection technique\" (Comm. ACM 25(1)); for shape < 1, algorithm GS from Ahrens & Dieter (1974) \"Computer methods for sampling from gamma, beta, Poisson and binomial distributions\" (Computing 12). These are the algorithms cited in R'"
+  },
+  {
+   "file": "src/random/hyper.ts",
+   "created": "2026-10-21",
+   "lines": 239,
+   "before": 221,
+   "period": 18,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Hypergeometric random variates. Kachitvichyanukul & Schmeiser (1985) \"Computer generation of hypergeometric random variates\" (J. Statist. Comput. Simul. 22): algorithm HIN (inversion when the mode is near the lower end) and H2PE (rejection over three regions). These are the algorithms cited in R's ?rhyper, with the constants from the paper. The order in which uniforms are consumed and the paramete"
+  },
+  {
+   "file": "src/random/lecuyer.ts",
+   "created": "2026-10-25",
+   "lines": 71,
+   "before": 0,
+   "period": 71,
+   "session": 71,
+   "sessionByCommit": {
+    "e1a605a4": 71
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "L'Ecuyer's MRG32k3a combined multiple recursive generator (R's RNGkind(\"L'Ecuyer-CMRG\")). The recurrences and their constants are those of P. L'Ecuyer (1999) \"Good parameters and implementations for combined multiple recursive random number generators\" (Operations Research 47(1)). How set.seed() fills the six seeds, how the state maps to a uniform and which states R accepts were verified against R"
+  },
+  {
+   "file": "src/random/mt.ts",
+   "created": "2026-10-21",
+   "lines": 111,
+   "before": 95,
+   "period": 16,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Mersenne-Twister (MT19937) with initialisation compatible with R's set.seed(). The generation procedure follows Matsumoto & Nishimura (1998) \"Mersenne Twister: A 623-dimensionally equidistributed uniform pseudo-random number generator\" (ACM TOMACS 8(1)). How set.seed() expands the seed and maps to [0, 1) was verified against R's ?RNG documentation and observations of R's .Random.seed and runif() o"
+  },
+  {
+   "file": "src/random/poisson.ts",
+   "created": "2026-10-21",
+   "lines": 250,
+   "before": 195,
+   "period": 55,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Poisson random variates, and geometric and negative binomial variates built as gamma-Poisson mixtures. Ahrens & Dieter (1982) \"Computer generation of Poisson deviates from modified normal distributions\" (ACM TOMS 8(2)): algorithm PD. For mu < 10, table-based inversion (Case B in the paper); for mu >= 10, normal approximation with rejection (Case A). These are the algorithms cited in R's ?rpois, wi"
+  },
+  {
+   "file": "src/random/r2dtable.ts",
+   "created": "2026-10-24",
+   "lines": 169,
+   "before": 0,
+   "period": 169,
+   "session": 146,
+   "sessionByCommit": {
+    "f18175c9": 146
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Random two-way tables with given margins: r2dtable, and the generator behind the simulated p-values of chisqTest and fisherTest. Written for rStats.js from Patefield, W. M. (1981), \"Algorithm AS 159: An efficient method of generating random R x C tables with given row and column totals\", Applied Statistics 30, 91-97 (no ported code). The table is filled row by row, left to right. Given what is lef"
+  },
+  {
+   "file": "src/random/rank.ts",
+   "created": "2026-10-21",
+   "lines": 114,
+   "before": 52,
+   "period": 57,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Random Wilcoxon rank statistics: rsignrank and rwilcox. Generated by definition (signs chosen by uniforms; ranks sampled without replacement). Uniform consumption follows observed R output. Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lin"
+  },
+  {
+   "file": "src/random/rng.ts",
+   "created": "2026-10-21",
+   "lines": 343,
+   "before": 127,
+   "period": 216,
+   "session": 147,
+   "sessionByCommit": {
+    "e1a605a4": 147
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "RNG state and the basic generators underlying each distribution's variates. As in R, there is a single state (set by setSeed). The default is R's RNGkind(\"Mersenne-Twister\", \"Inversion\", \"Rejection\"); the uniform generator can be switched to \"L'Ecuyer-CMRG\" and the sample kind to \"Rounding\" (R before 3.6.0). The procedures were verified against R's ?RNG and ?Random documentation and observed outpu"
+  },
+  {
+   "file": "src/random/sample.ts",
+   "created": "2026-10-21",
+   "lines": 315,
+   "before": 224,
+   "period": 91,
+   "session": 19,
+   "sessionByCommit": {
+    "e1a605a4": 19
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Random sampling: sample and sampleInt. Uses uniforms the same way as R (with sample.kind \"Rejection\", the default, or \"Rounding\") and returns the same results as R. Weighted sampling sorts the weights in decreasing order and selects by cumulative probability (with replacement, when more than 200 candidates have large weights, Walker's (1977) alias method). The sort is a heapsort, and the order of "
+  },
+  {
+   "file": "src/random/streams.ts",
+   "created": "2026-10-25",
+   "lines": 94,
+   "before": 0,
+   "period": 94,
+   "session": 78,
+   "sessionByCommit": {
+    "e1a605a4": 78
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Independent streams and substreams of L'Ecuyer-CMRG: R's parallel::nextRNGStream() and nextRNGSubStream(). Jumping ahead by 2^127 (stream) or 2^76 (substream) steps multiplies each component's state vector by a power of its transition matrix, modulo the component's modulus. The matrices are those published in P. L'Ecuyer, R. Simard, E. J. Chen and W. D. Kelton (2002) \"An object-oriented random-num"
+  },
+  {
+   "file": "src/special/besselIK.ts",
+   "created": "2026-10-23",
+   "lines": 495,
+   "before": 0,
+   "period": 495,
+   "session": 293,
+   "sessionByCommit": {
+    "2b957cbd": 289,
+    "fef10e17": 4
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Modified Bessel functions I and K of real order: besselI, besselK. Ported from Boost.Math include/boost/math/special_functions/detail/bessel_ik.hpp, bessel.hpp and detail/bessel_jy_asym.hpp (Boost.Math commit 0a0fb4e). Copyright (c) 2006 Xiaogang Zhang, (c) 2007 John Maddock, (c) 2024 Matt Borland. Boost Software License 1.0. See THIRD_PARTY_NOTICES.md. Changes from Boost - Everything is computed "
+  },
+  {
+   "file": "src/special/besselJY.ts",
+   "created": "2026-10-23",
+   "lines": 614,
+   "before": 0,
+   "period": 614,
+   "session": 477,
+   "sessionByCommit": {
+    "2b957cbd": 475,
+    "fef10e17": 2
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Bessel functions J and Y of real order: besselJ, besselY. Ported from Boost.Math include/boost/math/special_functions/detail/bessel_jy.hpp, detail/bessel_jy_series.hpp and detail/bessel_jy_asym.hpp (Boost.Math commit 0a0fb4e). Copyright (c) 2006 Xiaogang Zhang, (c) 2007 John Maddock. Boost Software License 1.0. See THIRD_PARTY_NOTICES.md. Changes from Boost - Integer orders go through the same alg"
+  },
+  {
+   "file": "src/special/besselSeries.ts",
+   "created": "2026-10-23",
+   "lines": 80,
+   "before": 0,
+   "period": 80,
+   "session": 23,
+   "sessionByCommit": {
+    "2b957cbd": 23
+   },
+   "kind": "none",
+   "specs": [],
+   "header": "The power-series prefix shared by the Bessel functions I and J (besselIK.ts, besselJY.ts)."
+  },
+  {
+   "file": "src/special/beta.ts",
+   "created": "2026-10-21",
+   "lines": 176,
+   "before": 122,
+   "period": 54,
+   "session": 8,
+   "sessionByCommit": {
+    "6140b1ec": 8
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/beta.h (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md."
+  },
+  {
+   "file": "src/special/choose.ts",
+   "created": "2026-10-23",
+   "lines": 247,
+   "before": 0,
+   "period": 247,
+   "session": 151,
+   "sessionByCommit": {
+    "6140b1ec": 149,
+    "fef10e17": 2
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Binomial coefficients and factorials: choose, lchoose, factorial, lfactorial. Written for rStats.js from the definitions (no ported code): choose(n, k) = n (n - 1) ... (n - k + 1) / k! for integer k >= 1, 1 for k = 0, 0 for k < 0, with n any real number. For small k the product is formed in double-double. For larger k it is choose(n, k) = 1 / ((n + 1) B(n - k + 1, k + 1)) (n >= k - 1) choose(n, k)"
+  },
+  {
+   "file": "src/special/dd.ts",
+   "created": "2026-10-21",
+   "lines": 781,
+   "before": 682,
+   "period": 98,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "Double-double arithmetic (about 106 bits of precision from the sum hi + lo of two doubles). When Loader's method computes a probability as exp(-E), the absolute error of E becomes the relative error of the probability. In tails where E is in the hundreds (probabilities around 1e-300), double precision alone gives relative errors up to 1e-13, so only the parts that assemble E are computed at this p"
+  },
+  {
+   "file": "src/special/erf.ts",
+   "created": "2026-10-21",
+   "lines": 113,
+   "before": 73,
+   "period": 40,
+   "session": 32,
+   "sessionByCommit": {
+    "c6cd3a82": 32
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/ndtr.h (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md. Cephes' erfc has the form exp(-x^2) * P(x)/Q(x). P/Q (1 <= x < 8) and R/S (x >= 8) are the part without exp(-x^2), i.e. an approximation of erfcx(x) = exp(x^2) erfc(x) itself, so e"
+  },
+  {
+   "file": "src/special/extra.ts",
+   "created": "2026-10-24",
+   "lines": 265,
+   "before": 0,
+   "period": 248,
+   "session": 94,
+   "sessionByCommit": {
+    "0de14094": 94
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "The non-regularized incomplete gamma functions, the inverse error functions and the number of permutations: gammainc, erfinv, erfcinv, perm. Written for rStats.js from the definitions (no ported code). - gammainc: gamma(a) times the regularized P(a, x) and Q(a, x) of src/special/igam.ts. Where the product over- or underflows but the value does not (a above 171.6), the smaller tail is x^a e^-x time"
+  },
+  {
+   "file": "src/special/gamma.ts",
+   "created": "2026-10-21",
+   "lines": 265,
+   "before": 231,
+   "period": 30,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/gamma.h and include/xsf/cephes/unity.h (lgam1p) (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md."
+  },
+  {
+   "file": "src/special/igam.ts",
+   "created": "2026-10-21",
+   "lines": 561,
+   "before": 248,
+   "period": 313,
+   "session": 53,
+   "sessionByCommit": {
+    "eb19ab86": 52,
+    "ef9a1684": 1
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/igam.h (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md. Regularized incomplete gamma functions P(a, x) and Q(a, x) = 1 - P(a, x). Changes from xsf - Both tails and the log are returned by one function. The log is formed directly from th"
+  },
+  {
+   "file": "src/special/incbet.ts",
+   "created": "2026-10-21",
+   "lines": 1055,
+   "before": 284,
+   "period": 770,
+   "session": 534,
+   "sessionByCommit": {
+    "5ca088ed": 60,
+    "e1f824df": 452,
+    "ef9a1684": 15,
+    "f2ee8109": 7
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/incbet.h (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md. Regularized incomplete beta function I_x(a, b) and 1 - I_x(a, b). Changes from xsf - x and 1 - x are taken separately (the caller can often form 1 - x accurately, e.g. n/(n + t^2"
+  },
+  {
+   "file": "src/special/incbetLargeA.ts",
+   "created": "2026-10-25",
+   "lines": 241,
+   "before": 0,
+   "period": 241,
+   "session": 194,
+   "sessionByCommit": {
+    "ef9a1684": 194
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Asymptotic expansion of the incomplete beta function I_x(a, b) for large a and small b. Written from A. R. DiDonato and A. H. Morris, \"Algorithm 708: Significant digit computation of the incomplete beta function ratios\", ACM TOMS 18 (1992) 360-373, eq. 9 to 9.6 (the published formulas; no code was taken from TOMS 708 or R), and N. M. Temme, \"Special Functions\" (Wiley, 1996), section 11.3.3.1 (DLMF"
+  },
+  {
+   "file": "src/special/incbetPrefactor.ts",
+   "created": "2026-10-28",
+   "lines": 110,
+   "before": 0,
+   "period": 106,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "The factor x^a (1-x)^b / B(a, b) in front of the series, continued fractions and expansions of the incomplete beta function (incbet.ts, incbetLargeA.ts) where Loader's binomial form (loader.ts), used elsewhere, loses digits: when one shape is small, or one is huge and the other moderate. Derived from Γ(1 + s) = s Γ(s) and Stirling's series. Provenance (audit of 2026-12-08, briefs/precleanroom-audi"
+  },
+  {
+   "file": "src/special/incbetTemme.ts",
+   "created": "2026-10-24",
+   "lines": 263,
+   "before": 0,
+   "period": 263,
+   "session": 208,
+   "sessionByCommit": {
+    "f2ee8109": 207,
+    "ef9a1684": 1
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Uniform asymptotic expansion of the incomplete beta function I_x(a, b) for large a and b. Written from the method of N. M. Temme, \"Incomplete Laplace integrals: uniform asymptotic expansion with application to the incomplete beta function\", SIAM J. Math. Anal. 18 (1987) 1638-1663, and Temme, \"Special Functions: An Introduction to the Classical Functions of Mathematical Physics\" (Wiley, 1996), sect"
+  },
+  {
+   "file": "src/special/lgammaDiff.ts",
+   "created": "2026-10-21",
+   "lines": 55,
+   "before": 32,
+   "period": 18,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "published",
+   "specs": [],
+   "header": "lgamma(b + a) - lgamma(b), keeping relative accuracy even when a is small compared with b. Direct subtraction loses as many digits as the magnitude of lgamma (1e-5 relative at a = 1e-10, b = 100). Subtraction is avoided in two ways (both derived from properties of the gamma function). 1. From the recurrence Gamma(b + 1) = b Gamma(b), use D(a, b) = D(a, b + 1) - log1p(a / b) to push b above 15 2. F"
+  },
+  {
+   "file": "src/special/loader.ts",
+   "created": "2026-10-21",
+   "lines": 677,
+   "before": 313,
+   "period": 364,
+   "session": 146,
+   "sessionByCommit": {
+    "e1f824df": 146
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "Building blocks for computing binomial and Poisson probabilities (densities) without cancellation. The method follows Catherine Loader (2000) \"Fast and Accurate Computation of Binomial Probabilities\". b(x; n, p) is split into the form exp(-[difference of stirlerr(n)] - bd0(x, np) - bd0(n-x, nq)) / sqrt(2 pi x (n-x) / n) and the error term of Stirling's approximation, stirlerr, and the deviance bd0"
+  },
+  {
+   "file": "src/special/log1p.ts",
+   "created": "2026-10-24",
+   "lines": 95,
+   "before": 0,
+   "period": 95,
+   "session": 79,
+   "sessionByCommit": {
+    "5c16d4dc": 79
+   },
+   "kind": "published",
+   "specs": [],
+   "header": "log1p-type functions of R's C API (Rmath.h: log1pmx, lgamma1p, log1mexp, log1pexp), which R does not export to R code; the definitions are those of Rmath and the DPQ package. The kernels are the ones rStats.js uses internally (log1pmx: xsf's series, src/special/log1pmx.ts; lgamma1p: src/special/gamma.ts; log(1 - exp(x)): src/internal/ddexp.ts); this file adds the special values and domains. log1pe"
+  },
+  {
+   "file": "src/special/log1pmx.ts",
+   "created": "2026-10-21",
+   "lines": 24,
+   "before": 21,
+   "period": 3,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "port",
+   "specs": [],
+   "header": "Ported from xsf include/xsf/cephes/unity.h (log1pmx) (xsf commit c6a3afe). Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md."
+  },
+  {
+   "file": "src/special/psigamma.ts",
+   "created": "2026-10-23",
+   "lines": 327,
+   "before": 0,
+   "period": 327,
+   "session": 288,
+   "sessionByCommit": {
+    "4c463a48": 284,
+    "8a94e48b": 3,
+    "fef10e17": 1
+   },
+   "kind": "port",
+   "specs": [],
+   "header": "Digamma and polygamma functions: digamma, trigamma, psigamma. digamma is ported from xsf include/xsf/cephes/psi.h and include/xsf/digamma.h (xsf commit c6a3afe; the rational approximation on [1, 2] in psi.h is from Boost.Math, (C) John Maddock 2006, BSL-1.0). Cephes Math Library Release 2.8, Copyright 1984, 1987, 1992, 2000 by Stephen L. Moshier. xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See TH"
+  },
+  {
+   "file": "src/special/rCompatible.ts",
+   "created": "2026-10-24",
+   "lines": 15,
+   "before": 0,
+   "period": 12,
+   "session": 0,
+   "sessionByCommit": {},
+   "kind": "none",
+   "specs": [],
+   "header": "Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation, made from R's output and the reports, not from R's source. Option shared by functions whose edge cases R defines differently from the mathematical function @category Spec"
+  }
+ ]
+}

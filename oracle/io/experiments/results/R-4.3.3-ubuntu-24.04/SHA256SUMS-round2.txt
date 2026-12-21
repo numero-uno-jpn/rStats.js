@@ -1,0 +1,1 @@
+67d42480b390ce4664c1c0f0730bb21d91fff5da9e41fa620bf80edee4c20dd8  base-reader-compat-round2.txt

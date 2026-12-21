@@ -1,0 +1,132 @@
+{
+ "name": "discomb",
+ "spec": "functions/hypothesis-tests/discomb.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 2511,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1698,
+  "completion_tokens": 2158,
+  "total_tokens": 3856,
+  "cost": 0.000448724,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 896,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000448724,
+   "upstream_inference_prompt_cost": 0.000017124,
+   "upstream_inference_completions_cost": 0.0004316
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1706,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000448724,
+ "ms": 8467,
+ "written": {
+  "labels": 7,
+  "applies": 2,
+  "constraints": 0,
+  "choices": 0,
+  "details": 4,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.inactive": "control",
+  "options.sep": "-"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "TE",
+    "label": {
+     "en": "Treatment effects",
+     "ja": "治療効果"
+    },
+    "constraint": null
+   },
+   {
+    "path": "seTE",
+    "label": {
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat1",
+    "label": {
+     "en": "First treatment",
+     "ja": "第1治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat2",
+    "label": {
+     "en": "Second treatment",
+     "ja": "第2治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "studlab",
+    "label": {
+     "en": "Study labels",
+     "ja": "研究ラベル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.inactive",
+    "label": {
+     "en": "Inactive treatment",
+     "ja": "非活性治療"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "control"
+   },
+   {
+    "path": "options.sep",
+    "label": {
+     "en": "Component separator",
+     "ja": "成分の区切り文字"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "-"
+   }
+  ],
+  "details": [
+   "The separator defaults to '+'; combination-treatment labels are split into component names using it.",
+   "If inactive is supplied, that treatment's component is omitted from the component estimates.",
+   "TE and seTE are passed through naNumbers, so missing entries are represented as NA before fitting.",
+   "At least one comparison is required."
+  ],
+  "errors": [
+   {
+    "when": "TE is empty",
+    "message": "NO_COMPARISONS",
+    "kind": "RangeError",
+    "call": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ }
+}

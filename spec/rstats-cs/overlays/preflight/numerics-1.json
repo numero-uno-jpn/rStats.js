@@ -1,0 +1,991 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "approx",
+      "file": "functions/numerics/approx.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is linear and fewer than two non-NA pairs remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The guard counts paired x/y observations remaining after removing rows with a missing value in either vector. This requires aligned pairwise filtering, not independent length or missing-value checks."
+          }
+        },
+        {
+          "index": 1,
+          "when": "method is constant and no non-NA points remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The constant interpolation method requires at least one usable x/y pair after pairwise missing-value removal. The DSL cannot count aligned complete pairs."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is constant and f lies outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"constant\" and (options.f < 0 or options.f > 1)",
+            "requires": [
+              "options.method",
+              "options.f"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.n) and not anyMissing(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "n is not greater than zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n <= 0",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "method is neither a unique prefix of constant nor of linear",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 6,
+          "when": "rule is a value other than 1 or 2, or the pair has more or fewer than two elements",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "approx condition 6 (rule is a value other than 1 or 2, or the pair has more or fewer than two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "barylag",
+      "file": "functions/numerics/barylag.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "xi and yi have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(xi, yi)",
+            "requires": [
+              "xi",
+              "yi"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an evaluation point lies outside the range of the nodes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Each evaluation point must be compared with the minimum and maximum of the node vector. The DSL has no min/max reduction over an input vector."
+          }
+        }
+      ]
+    },
+    {
+      "function": "constrOptim",
+      "file": "functions/numerics/constr-optim.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the starting value is not strictly inside the feasible region",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The initial parameter vector must satisfy every linear inequality row of `ui * theta - ci` strictly. This requires matrix-vector multiplication and an all-rows positivity check."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of ui has a different length from theta",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "constrOptim condition 1 (a row of ui has a different length from theta): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "ci does not have one value per row of ui",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "constrOptim condition 2 (ci does not have one value per row of ui): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "method is BFGS or CG and no grad is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.method == \"BFGS\" or options.method == \"CG\") and options.grad == null",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "outerIterations is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.outerIterations < 1",
+            "requires": [
+              "options.outerIterations"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "the objective is not finite at the starting value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "constrOptim condition 5 (the objective is not finite at the starting value): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "hermiteInterp",
+      "file": "functions/numerics/hermite-interp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(xi, yi) or not sameLength(xi, di)",
+            "requires": [
+              "xi",
+              "yi",
+              "di"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "hessian",
+      "file": "functions/numerics/hessian.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.method is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `method` option for this Hessian operation accepts only \"Richardson\"; reject unsupported method values with the ordinary choice validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "integrate",
+      "file": "functions/numerics/integrate.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lower is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "upper is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(upper)",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "subdivisions is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.subdivisions < 1",
+            "requires": [
+              "options.subdivisions"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "relTol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.relTol < 0",
+            "requires": [
+              "options.relTol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "absTol is zero and relTol is below the minimum attainable tolerance",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "When absTol is zero, relTol is compared with the runtime's minimum attainable relative tolerance, which is tied to machine precision. Reproducing the exact platform tolerance requires runtime numeric-environment metadata."
+          }
+        },
+        {
+          "index": 5,
+          "when": "absTol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.absTol < 0",
+            "requires": [
+              "options.absTol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "jacobian",
+      "file": "functions/numerics/jacobian.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.r is greater than 512",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.r > 512",
+            "requires": [
+              "options.r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "Richardson method with a coordinate whose step d |x| + eps is 0",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "jacobian condition 1 (Richardson method with a coordinate whose step d |x| + eps is 0): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlm",
+      "file": "functions/numerics/nlm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the parameter vector p is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(p) == 0",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a starting value in p is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(p)",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the function value at the starting point is not finite",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "nlm condition 2 (the function value at the starting point is not finite): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "iterlim is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.iterlim < 1",
+            "requires": [
+              "options.iterlim"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "gradtol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gradtol < 0",
+            "requires": [
+              "options.gradtol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlminb",
+      "file": "functions/numerics/nlminb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "start is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(start) == 0",
+            "requires": [
+              "start"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "scale is zero, negative, or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countNonZero(options.scale) < length(options.scale) or not allNonNegativeFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a start value is NaN (missing)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(start)",
+            "requires": [
+              "start"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a lower bound is greater than the matching upper bound",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Each lower-bound element must be compared with the upper-bound element at the same index. The DSL has no paired element-wise vector comparison."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the objective is not finite at the start",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "nlminb condition 4 (the objective is not finite at the start): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the hessian returns a NaN entry",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "nlminb condition 5 (the hessian returns a NaN entry): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the gradient has the wrong length or contains missing values",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "nlminb condition 6 (the gradient has the wrong length or contains missing values): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ode",
+      "file": "functions/numerics/ode.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.method is null (R's NA)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.method is a string that is not one of the allowed methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "times contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(times)",
+            "requires": [
+              "times"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key that is not a known ODE option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "optim",
+      "file": "functions/numerics/optim.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is not one of the supported methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxit is infinite or beyond the integer range",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.control.maxit) or options.control.maxit > 2147483647",
+            "requires": [
+              "options.control.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "reltol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.control.reltol < 0",
+            "requires": [
+              "options.control.reltol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "tmax is less than 1 for SANN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"SANN\" and options.control.tmax < 1",
+            "requires": [
+              "options.method",
+              "options.control.tmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "temp is not positive for SANN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"SANN\" and not (isFinite(options.control.temp) and options.control.temp > 0)",
+            "requires": [
+              "options.method",
+              "options.control.temp"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "method Brent is used with more than one parameter",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"Brent\" and length(par) > 1",
+            "requires": [
+              "options.method",
+              "par"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "method Brent is used with an infinite lower or upper bound",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For the Brent method, either bound may be a scalar or a vector. The condition is specifically about infinite elements in either representation; the restricted DSL has no single predicate that safely tests Infinity across both scalar and vector inputs without conflating missing values."
+          }
+        },
+        {
+          "index": 7,
+          "when": "method L-BFGS-B evaluates fn to a non-finite value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "optim condition 7 (method L-BFGS-B evaluates fn to a non-finite value): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "optimize",
+      "file": "functions/numerics/optimize.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lower is not finite (including NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "upper is not finite (including NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(upper)",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lower is not less than upper",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lower >= upper",
+            "requires": [
+              "lower",
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.tol is not a positive finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "lower is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "polyroot",
+      "file": "functions/numerics/polyroot.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a coefficient is missing (null)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(z)",
+            "requires": [
+              "z"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a coefficient is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polyroot condition 1 concerns an infinite polynomial coefficient. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the coefficient vector, so a safe exact guard is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "function": "spline",
+      "file": "functions/numerics/spline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n <= 0",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is not finite (for example Infinity)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is not one of the listed spline methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "ties is \"ordered\" and x contains a repeated value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+            "requires": [
+              "options.ties",
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "no pair of x and y is free of NA",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The guard needs to know whether at least one x/y pair is jointly non-missing. The DSL cannot zip two vectors and count complete pairs."
+          }
+        }
+      ]
+    },
+    {
+      "function": "splinefunH",
+      "file": "functions/numerics/splinefun-h.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y or m has a different length from x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y) or not sameLength(x, m)",
+            "requires": [
+              "x",
+              "y",
+              "m"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Strict increase requires comparing every x[i] with its successor x[i+1]. The DSL has no adjacent-element or monotonic-sequence predicate."
+          }
+        }
+      ]
+    },
+    {
+      "function": "splinefun",
+      "file": "functions/numerics/splinefun.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no non-NA points remain after removing NA values from x and y",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check counts jointly non-missing x/y pairs after pairwise deletion. Separate missingness predicates cannot establish whether any aligned pair remains."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ties is \"ordered\" and x contains a repeated value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+            "requires": [
+              "options.ties",
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not one of the known splinefun options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "uniroot",
+      "file": "functions/numerics/uniroot.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tol is zero, negative, NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lower is not less than upper",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lower >= upper",
+            "requires": [
+              "lower",
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "f(lower) and f(upper) have the same sign and the interval is not extended",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "uniroot condition 2 (f(lower) and f(upper) have the same sign and the interval is not extended): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "f(lower) evaluates to NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "uniroot condition 3 (f(lower) evaluates to NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "maxiter is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.maxiter < 1",
+            "requires": [
+              "options.maxiter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "lower is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(lower) and not anyMissing(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    }
+  ]
+}

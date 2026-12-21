@@ -1,0 +1,171 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-regression-glmnet.R (1.35.1 P3, p3l: glmnet's glmnet, cv.glmnet, coef and predict). The data: x of 3 columns (30 rows; smallN 5, single 1, largeN 2000) and y of the family (gaussian, binomial 0/1, poisson counts, multinomial a/b/c); the axes act on x1 (ties: a grid of 0.5 on every column, outlier, offset + 1e8, scaleHuge, scaleTiny, pow2; no na: glmnet refuses a missing value in x, \"x has missing values; consider using makeX() to impute them\", exempt.json) or on y (constant; separation: y from x1's sign or thirds). The R control keys (dfmax, pmax, maxit, thresh, fdev, devmax) go in control = list(...) (R 5.1 warns once per session for them as arguments); thresh at its default is 1e-14 in R (rStats.js solves every lambda to its optimum: oracle/glmnet-behaviour.md, choice 1). lambda given is (0.5, 0.1, 0.01); penalty.factor given (0.5, 1, 2); lower.limits given (-0.5, -Inf, -1), upper.limits given (0.5, Inf, 1); offset given one small value per row. cv.glmnet's foldid given is 1..5 repeated (rStats.js requires foldid: oracle/glmnet-behaviour.md, choice 4; at its default R draws the folds). coef at s 0.1; predict on the first 3 rows of x (fam: the family of the fit, default gaussian).",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "glmnet": {
+      "export": "glmnet",
+      "factors": [
+        "family",
+        "typeMultinomial",
+        "alpha",
+        "lambda",
+        "nlambda",
+        "lambdaMinRatio",
+        "standardize",
+        "intercept",
+        "weights",
+        "offset",
+        "penaltyFactor",
+        "lowerLimits",
+        "upperLimits",
+        "dfmax",
+        "pmax",
+        "fdev",
+        "devmax",
+        "maxit",
+        "thresh",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@separation"
+      ],
+      "r": {
+        "typeMultinomial": "type.multinomial",
+        "lambdaMinRatio": "lambda.min.ratio",
+        "penaltyFactor": "penalty.factor",
+        "lowerLimits": "lower.limits",
+        "upperLimits": "upper.limits"
+      },
+      "custom": [
+        "lambda",
+        "weights",
+        "offset",
+        "penaltyFactor",
+        "lowerLimits",
+        "upperLimits",
+        "dfmax",
+        "pmax",
+        "fdev",
+        "devmax",
+        "maxit",
+        "thresh"
+      ]
+    },
+    "cv.glmnet": {
+      "export": "cvGlmnet",
+      "factors": [
+        "foldid",
+        "typeMeasure",
+        "grouped",
+        "keep",
+        "family",
+        "typeMultinomial",
+        "alpha",
+        "lambda",
+        "nlambda",
+        "lambdaMinRatio",
+        "standardize",
+        "intercept",
+        "weights",
+        "offset",
+        "penaltyFactor",
+        "lowerLimits",
+        "upperLimits",
+        "dfmax",
+        "pmax",
+        "fdev",
+        "devmax",
+        "maxit",
+        "thresh",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@separation"
+      ],
+      "r": {
+        "typeMeasure": "type.measure",
+        "typeMultinomial": "type.multinomial",
+        "lambdaMinRatio": "lambda.min.ratio",
+        "penaltyFactor": "penalty.factor",
+        "lowerLimits": "lower.limits",
+        "upperLimits": "upper.limits"
+      },
+      "custom": [
+        "foldid",
+        "lambda",
+        "weights",
+        "offset",
+        "penaltyFactor",
+        "lowerLimits",
+        "upperLimits",
+        "dfmax",
+        "pmax",
+        "fdev",
+        "devmax",
+        "maxit",
+        "thresh"
+      ]
+    },
+    "coef.glmnet": {
+      "export": "glmnetCoef",
+      "factors": [
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "predict.glmnet": {
+      "export": "glmnetPredict",
+      "factors": [
+        "s",
+        "type",
+        "offset",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "s",
+        "offset"
+      ],
+      "extra": {
+        "fam": [
+          "default",
+          "binomial",
+          "poisson",
+          "multinomial"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"experiment":"fuzz1351-tests-Croc","fn":"power.roc.test","index":529,"property":"data-usage-none","opts":{"power":0.8,"kappa":2,"alternative":"one.sided","A1":0.5,"B1":1.5,"A2":-0.3,"B2":0.5,"rn":0,"ra":0.4,"delta":-0.3,"FPR12":0,"FPR21":0,"FPR22":0.2},"detail":{"functions":["auc","roc"]}}

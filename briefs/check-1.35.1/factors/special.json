@@ -1,0 +1,125 @@
+{
+  "$comment": "The factors of the combinatorial coverage of the area special (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P2: the special functions take single numbers (R vectorizes them), so the input axes of vectors (ties, constant, smallN, outlier, ...) do not apply: axes [] (axesEdited); the classes of the arguments (negative integers, half integers, near overflow, 1e-300, Inf, NaN, ...) are extra factors of the arrays (briefs/check-1.35.1/arrays/fuzz1351-special.json), covered pairwise with the options there.",
+  "functions": {
+    "gamma": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "lgamma": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "beta": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "lbeta": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "choose": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "rCompatible": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "lchoose": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "rCompatible": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "factorial": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "lfactorial": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "digamma": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "trigamma": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "rCompatible": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "psigamma": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "rCompatible": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "besselI": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "exponScaled": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "besselK": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "exponScaled": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "besselJ": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "besselY": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "gammainc": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "erfinv": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    },
+    "erfcinv": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {}
+    }
+  }
+}

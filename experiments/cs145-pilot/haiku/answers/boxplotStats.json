@@ -1,0 +1,170 @@
+{
+ "name": "boxplotStats",
+ "spec": "functions/descriptive/boxplot-stats.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 1676,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2196,
+  "completion_tokens": 1876,
+  "total_tokens": 4072,
+  "cost": 0.00103223,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00103223,
+   "upstream_inference_prompt_cost": 0.00009423,
+   "upstream_inference_completions_cost": 0.000938
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 984,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00103223,
+ "ms": 7947,
+ "written": {
+  "labels": 4,
+  "applies": 3,
+  "constraints": 1,
+  "choices": 0,
+  "details": 5,
+  "errors": 2
+ },
+ "rejected": [],
+ "testValues": {
+  "options.coef": 2,
+  "options.doConf": false,
+  "options.doOut": false
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "x",
+    "label": {
+     "en": "Sample",
+     "ja": "標本"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.coef",
+    "label": {
+     "en": "Whisker length",
+     "ja": "ひげの長さ"
+    },
+    "applies": "always",
+    "testValue": 2,
+    "constraint": {
+     "min": 0,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.doConf",
+    "label": {
+     "en": "Compute notch interval",
+     "ja": "ノッチ区間を計算"
+    },
+    "applies": "always",
+    "testValue": false,
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      true,
+      false
+     ]
+    }
+   },
+   {
+    "path": "options.doOut",
+    "label": {
+     "en": "Return outliers",
+     "ja": "外れ値を返す"
+    },
+    "applies": "always",
+    "testValue": false,
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      true,
+      false
+     ]
+    }
+   }
+  ],
+  "details": [
+   "The result holds the five-number summary in `stats`: the lower whisker end, the lower hinge, the median, the upper hinge and the upper whisker end.",
+   "Whiskers extend to the most extreme data values within `coef` hinge spreads of the hinges; values beyond that range are reported in `out`.",
+   "With `coef` equal to 0 the whiskers reach the sample minimum and maximum, so no outliers are reported.",
+   "NaN values are removed before the summary is computed. Infinite values are kept and are treated as outliers.",
+   "Fields for `conf` and `out` are not computed when `doConf` or `doOut` is false."
+  ],
+  "errors": [
+   {
+    "when": "coef is negative",
+    "message": "'coef' must not be negative",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     {
+      "coef": -1
+     }
+    ]
+   },
+   {
+    "when": "coef is NaN (the check fails for any value that is not a number greater than or equal to 0)",
+    "message": "'coef' must not be negative",
+    "kind": "RangeError",
+    "call": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     {
+      "coef": {
+       "$num": "NaN"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

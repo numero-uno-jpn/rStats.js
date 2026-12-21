@@ -1,0 +1,12 @@
+z1 bartlett no NA : 1.20019 
+z2 bartlett x NA : 1.153006 
+z3 median all NA na.rm : NA 
+z4 cor one complete pair : NA 
+z5 wilcox all NA : ERROR: not enough (non-missing) 'x' observations 
+z6 kruskal all NA : ERROR: all observations are in the same group 
+z7 shapiro two values : ERROR: sample size must be between 3 and 5000 
+z8 table all NA : 0 
+z9 acf all NA pass : NA NA 
+z10 var two values : 2 
+z11 cumsum all NA : NA NA 
+z12 lm predict factor NA : 6.633333       NA 

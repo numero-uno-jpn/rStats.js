@@ -1,0 +1,287 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-regression-glmfam.R (1.42.1: R's glm with MASS's negative.binomial(theta) family crossed with glm's own options and the input axes). Data as fuzz1351-regression-glmnb (its comment): counts y ~ NB(mu, theta) on 40 rows (smallN 3 to 5), the dispersion of the data 2 (low 0.3, high 20), the mean on the row's link (log, sqrt, identity; a power link: the mean of its named neighbour) with x normal and a group effect of g; the axes on y (na, constant, outlier) and on x (ties, scaleHuge, scaleTiny, pow2, offset x + 1e8); singular adds x2 = 2 x. The family's theta: 2 (small 0.5, large 1000). glm: the formula y ~ x + g (form matrix: the columns x and x3, glm(x, y) in rStats.js, the formula y ~ x + x3 in R; intercept false is - 1 in R's formula); R's options as recorded: family = list(family = \"negative.binomial\", theta, link) (link a name or list(power = lambda), R's negative.binomial(theta, link = power(lambda))); epsilon and maxit go to glm.control (maxit 0 and below are R's error of the case, made inside run; a fractional maxit is an error level too, one row); offset is offset(lo) in R's formula, 'string' the column lo and 'given' the vector in rStats.js; weights 'string' the column w, 'given' the vector; start the coefficients of the mean's model, then zeros; contrasts contr.sum for g; levels g's levels as c, a, b. R's value of each case is computed in a forked child not waited for beyond 30 s.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003,
+    1351004,
+    1351005
+  ],
+  "functions": {
+    "glm": {
+      "export": "glm",
+      "factors": [
+        "family.link.power",
+        "start",
+        "weights",
+        "offset",
+        "contrasts",
+        "levels",
+        "epsilon",
+        "maxit",
+        "intercept",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@singular",
+        "link",
+        "form",
+        "theta",
+        "dispersion"
+      ],
+      "custom": [
+        "family.link.power",
+        "start",
+        "weights",
+        "offset",
+        "contrasts",
+        "levels",
+        "maxit",
+        "intercept"
+      ],
+      "extra": {
+        "link": [
+          "default",
+          "log",
+          "sqrt",
+          "identity"
+        ],
+        "form": [
+          "default",
+          "matrix"
+        ],
+        "theta": [
+          "default",
+          "small",
+          "large"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "link": "log",
+            "family.link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "family.link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "family.link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "family.link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "family.link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "family.link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "family.link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "family.link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "family.link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "family.link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "family.link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "family.link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "contrasts": "given"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "levels": "given"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "weights": "string"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "offset": "string"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "intercept": "true"
+          },
+          "reason": "intercept is an option of the matrix form (a formula writes - 1)"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "intercept": "false"
+          },
+          "reason": "intercept is an option of the matrix form (a formula writes - 1)"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link": "sqrt"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link": "identity"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "family.link.power": "(0,1)"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "family.link.power": ">=1"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "contrasts": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "levels": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "weights": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "offset": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "contrasts": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "levels": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "weights": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "offset": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+max rel diff of sim_1 (R vs rStats.js): 2.163621e-05 
+sim 1 : PIRLS loop resulted in NaN value 
+sim 2 : ok theta 0.127908 
+sim 3 : ok theta 0.102379 
+sim 4 : PIRLS loop resulted in NaN value 
+sim 5 : PIRLS loop resulted in NaN value 

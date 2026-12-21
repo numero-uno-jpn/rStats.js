@@ -1,0 +1,6 @@
+case 34 R                  alpha Miwa 0.00967723  GenzBretz 0.00967723
+case 34 rStats.js          alpha Miwa 0.01000000  GenzBretz 0.01000000
+case 61 R                  alpha Miwa 0.01028065  GenzBretz 0.01028065
+case 61 rStats.js          alpha Miwa 0.01000000  GenzBretz 0.01000001
+case 179 R                 alpha Miwa 0.00975070  GenzBretz 0.00975067
+case 179 rStats.js         alpha Miwa 0.01000000  GenzBretz 0.00999997

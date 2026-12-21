@@ -1,0 +1,62 @@
+{
+ "name": "getRandomSeed",
+ "spec": "functions/distributions/get-random-seed.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 922,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1235,
+  "completion_tokens": 535,
+  "total_tokens": 1770,
+  "cost": 0.000208675,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000208675,
+   "upstream_inference_prompt_cost": 0.000080275,
+   "upstream_inference_completions_cost": 0.0001284
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 367,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000208675,
+ "ms": 5830,
+ "written": {
+  "labels": 0,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 5,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "details": [
+   "Returns a copy of the generator state, so later draws do not change the returned array.",
+   "The first element is the kind code: 10403 for the default Mersenne-Twister, 403 when sampleKind is \"Rounding\", and 10407 for L'Ecuyer-CMRG.",
+   "It is followed by 625 integers for Mersenne-Twister or 6 integers for L'Ecuyer-CMRG, giving a total length of 626 or 7.",
+   "Unsigned seed values of 2^31 or more are represented as negative numbers, matching R's behaviour.",
+   "The returned state can be passed to setRandomSeed to restore the generator to this state."
+  ],
+  "errors": [
+   {
+    "when": "the random number generator has not been seeded yet",
+    "message": "the random number generator has not been seeded",
+    "kind": "Error",
+    "call": []
+   }
+  ]
+ }
+}

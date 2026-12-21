@@ -1,0 +1,32 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bsw.R (1.35.1 P3, the tests area's group B: sandwich's vcovHC and vcovCL, lmtest's coeftest and coefci). The fits: lm y ~ x1 + x2 (the axes on y) or a poisson or binomial glm (the axes on x1), optionally with prior weights in (0.5, 2) (extra factor weights). omega given: a vector of the fit's length in (0.5, 2). cluster given: a label of 2 to 5 levels, or with ways two a second one (two-way clustering). vcov given: sandwich's vcovHC(fit, type = \"HC0\"). parm: R's 1-based indices (the test passes index - 1, the truncation of R's fractional index; 0 or (0, 1) select none: []); a negative index (R's exclusion) has no rStats.js form (exempt). largeN is one case per function outside the arrays.",
+  "seeds": [1352901, 1352902, 1352903],
+  "functions": {
+    "vcovHC": {
+      "export": "vcovHC",
+      "factors": ["type", "omega", "sandwich", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "model", "weights"],
+      "custom": ["omega"],
+      "extra": { "model": ["default", "poisson", "binomial"], "weights": ["default", "given"] }
+    },
+    "vcovCL": {
+      "export": "vcovCL",
+      "factors": ["cluster", "type", "cadjust", "multi0", "fix", "sandwich", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "model", "weights", "ways"],
+      "custom": ["cluster"],
+      "extra": { "model": ["default", "poisson", "binomial"], "weights": ["default", "given"], "ways": ["default", "two"] },
+      "forbidden": [{ "levels": { "cluster": "default", "ways": "two" }, "reason": "two-way clustering needs the cluster given" }]
+    },
+    "coeftest": {
+      "export": "coeftest",
+      "factors": ["vcov", "df", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "model", "weights"],
+      "custom": ["vcov"],
+      "extra": { "model": ["default", "poisson", "binomial"], "weights": ["default", "given"] }
+    },
+    "coefci": {
+      "export": "coefci",
+      "factors": ["parm", "level", "vcov", "df", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "model", "weights"],
+      "custom": ["vcov", "parm"],
+      "levels": { "parm": ["default", "0", "(0,1)", ">=1", "string", "given"] },
+      "extra": { "model": ["default", "poisson", "binomial"], "weights": ["default", "given"] }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAnorm.R (1.35.1 P3n, the tests area's group A): nortest's ad.test, cvm.test, lillie.test, sf.test and pearson.test (n.classes, adjust) on the input axes, outliers' grubbs.test (type 10 only: rStats.js has no 11 and 20, exempt.json; opposite, two.sided) and pgrubbs / qgrubbs (the point and n as extra factors).",
+  "seeds": [1351031, 1351032, 1351033, 1351034],
+  "functions": {
+    "ad.test": { "export": "adTest", "factors": ["@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"] },
+    "cvm.test": { "export": "cvmTest", "factors": ["@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"] },
+    "lillie.test": { "export": "lillieTest", "factors": ["@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"] },
+    "sf.test": { "export": "sfTest", "factors": ["@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"] },
+    "pearson.test": { "export": "pearsonTest", "factors": ["nClasses", "adjust", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"nClasses": "n.classes"} },
+    "grubbs.test": { "export": "grubbsTest", "factors": ["type", "opposite", "twoSided", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"twoSided": "two.sided"}, "levels": {"type": ["default", "10"]} },
+    "pgrubbs": { "export": "pgrubbs", "factors": ["q", "n"], "extra": {"q": ["default", "near0", "nearMax", "atMax", "beyond", "zero", "negative", "nan"], "n": ["default", "3", "small", "large", "huge", "2", "frac"]} },
+    "qgrubbs": { "export": "qgrubbs", "factors": ["p", "n"], "extra": {"p": ["default", "tiny", "nearOne", "zero", "one", "outside", "nan"], "n": ["default", "3", "small", "large", "huge", "2", "frac"]} }
+  }
+}

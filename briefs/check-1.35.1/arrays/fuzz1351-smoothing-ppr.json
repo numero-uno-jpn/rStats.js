@@ -1,0 +1,8 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-smoothing-ppr.R (1.35.1 P2g: ppr and predict.ppr of /smoothing). The axes act on the predictor matrix (two columns; y a smooth function of them plus noise); weights (given: positive, with the weight axes) are set by the maker; predict.ppr's axes act on the new rows of a fit of the default options.",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "ppr": {"export": "ppr", "factors": ["nterms", "maxTerms", "optlevel", "smMethod", "bass", "span", "df", "gcvpen", "weights", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"], "r": {"maxTerms": "max.terms", "smMethod": "sm.method"}, "custom": ["weights"]},
+  "predict.ppr": {"export": "pprPredict", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]}
+ }
+}

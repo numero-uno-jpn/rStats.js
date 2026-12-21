@@ -1,0 +1,574 @@
+== log two 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 0.89442027894742338 7.0524929582128086 -5.2636524003179632 
+  SE 0.036235939868905408 0.036235939868905408 0.036235939868905408 
+  df 14.029477442110091 14.029477442110091 14.029477442110091 
+  p.value 0.38618457379200255 2.84226364757502e-06 5.949982095622466e-05 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type log(Means Ratio) | Means Ratio 
+  low_eq -0.22314355131420971 0.80000000000000004 
+  high_eq 0.22314355131420976 1.25 
+-- alpha 0.050000000000000003 
+-- method Log-transformed Welch Two Sample t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+log(Means Ratio),Means Ratio 
+  estimate 0.032410159445468434 1.0329410889750141 
+  SE 0.036235939868905408 NA 
+  lower.ci -0.031403094656415727 0.96908486140517724 
+  upper.ci 0.096223413547352601 1.1010050159547233 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 1.0329410889750141 len 1 
+  d_df 15 len 1 
+  dlow 0.96908486140517724 len 1 
+  dhigh 1.1010050159547233 len 1 
+  d_sigma 0.036235939868905408 len 1 
+  d_lambda  
+  smd_label Means Ratio 
+  J 4.0690769670233544e-05 len 1 
+  d_denom 1 len 1 
+  ntilde 1 len 1 
+  t_stat  
+  smd_ci t 
+-- decision 
+  TOST The equivalence test was significant, t(14.03) = -5.264, p = 5.95e-05 
+  ttest The null hypothesis test was non-significant, t(14.03) = 0.894, p = 3.86e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to one 
+TOST: reject null equivalence hypothesis 
+-- data.name x and y 
+-- call log_TOST.default | x | y 
+== log two var.equal 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 0.90223333251548765 3.8352571369016775 -4.1732303057425835 
+  SE 0.035922148159951831 0.035922148159951831 0.035922148159951831 
+  df 15 15 15 
+  p.value 0.38119267395442291 0.00081101961037330307 0.00040793365570690655 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type log(Means Ratio) | Means Ratio 
+  low_eq -0.10536051565782628 0.90000000000000002 
+  high_eq 0.18232155679395459 1.2 
+-- alpha 0.050000000000000003 
+-- method Log-transformed  Two Sample t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+log(Means Ratio),Means Ratio 
+  estimate 0.032410159445468434 1.0329410889750141 
+  SE 0.035922148159951831 NA 
+  lower.ci -0.030563175163576421 0.96989915659381642 
+  upper.ci 0.095383494054513282 1.1000806486315182 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 1.0329410889750141 len 1 
+  d_df 15 len 1 
+  dlow 0.96989915659381642 len 1 
+  dhigh 1.1000806486315182 len 1 
+  d_sigma 0.035922148159951831 len 1 
+  d_lambda  
+  smd_label Means Ratio 
+  J 4.0690769670233544e-05 len 1 
+  d_denom 1 len 1 
+  ntilde 1 len 1 
+  t_stat  
+  smd_ci t 
+-- decision 
+  TOST The equivalence test was significant, t(15) = 3.835, p = 8.11e-04 
+  ttest The null hypothesis test was non-significant, t(15) = 0.902, p = 3.81e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to one 
+TOST: reject null equivalence hypothesis 
+-- data.name x and y 
+-- call log_TOST.default | x | y | TRUE | c(0.9, 1.2) 
+== log paired 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 1.6089146589000844 16.199207285785189 -12.981377967985026 
+  SE 0.015293973672812402 0.015293973672812402 0.015293973672812402 
+  df 7 7 7 
+  p.value 0.15167035879298493 4.1563259512350785e-07 1.8727781439094287e-06 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type log(Means Ratio) | Means Ratio 
+  low_eq -0.22314355131420971 0.80000000000000004 
+  high_eq 0.22314355131420976 1.25 
+-- alpha 0.050000000000000003 
+-- method Log-transformed Paired t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+log(Means Ratio),Means Ratio 
+  estimate 0.024606698435019836 1.0249119417735428 
+  SE 0.015293973672812402 NA 
+  lower.ci -0.0043689368723003616 0.99564059304880403 
+  upper.ci 0.053582333742340039 1.0550438539005245 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 1.0249119417735428 len 1 
+  d_df 7 len 1 
+  dlow 0.99564059304880403 len 1 
+  dhigh 1.0550438539005245 len 1 
+  d_sigma 0.015293973672812402 len 1 
+  d_lambda  
+  smd_label Means Ratio 
+  J 2.8706178050746841e-05 len 1 
+  d_denom 1 len 1 
+  ntilde 1 len 1 
+  t_stat  
+  smd_ci t 
+-- decision 
+  TOST The equivalence test was significant, t(7) = -12.981, p = 1.87e-06 
+  ttest The null hypothesis test was non-significant, t(7) = 1.609, p = 1.52e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to one 
+TOST: reject null equivalence hypothesis 
+-- data.name x and y[1:8] 
+-- call log_TOST.default | x | y[1:8] | TRUE 
+== log MET 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 0.89442027894742338 2.240878087022649 -0.45203752912780215 
+  SE 0.036235939868905408 0.036235939868905408 0.036235939868905408 
+  df 14.029477442110091 14.029477442110091 14.029477442110091 
+  p.value 0.38618457379200255 0.97913565277227455 0.67092395909069824 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type log(Means Ratio) | Means Ratio 
+  low_eq -0.048790164169432056 0.95238095238095233 
+  high_eq 0.048790164169432049 1.05 
+-- alpha 0.050000000000000003 
+-- method Log-transformed Welch Two Sample t-test 
+-- hypothesis Hypothesis Tested: Minimal Effect 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+log(Means Ratio),Means Ratio 
+  estimate 0.032410159445468434 1.0329410889750141 
+  SE 0.036235939868905408 NA 
+  lower.ci -0.031403094656415727 0.96908486140517724 
+  upper.ci 0.096223413547352601 1.1010050159547233 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 1.0329410889750141 len 1 
+  d_df 15 len 1 
+  dlow 0.96908486140517724 len 1 
+  dhigh 1.1010050159547233 len 1 
+  d_sigma 0.036235939868905408 len 1 
+  d_lambda  
+  smd_label Means Ratio 
+  J 4.0690769670233544e-05 len 1 
+  d_denom 1 len 1 
+  ntilde 1 len 1 
+  t_stat  
+  smd_ci t 
+-- decision 
+  TOST The minimal effect test was non-significant, t(14.03) = 2.241, p = 6.71e-01 
+  ttest The null hypothesis test was non-significant, t(14.03) = 0.894, p = 3.86e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to one 
+TOST: don't reject null MET hypothesis 
+-- data.name x and y 
+-- call log_TOST.default | x | y | MET | 1.05 
+== log one 
+error One sample tests not supported at this time. 
+== log null 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t -1.7358462506124184 7.0524929582128086 -5.2636524003179632 
+  SE 0.036235939868905408 0.036235939868905408 0.036235939868905408 
+  df 14.029477442110091 14.029477442110091 14.029477442110091 
+  p.value 0.10449068938310786 2.84226364757502e-06 5.949982095622466e-05 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type log(Means Ratio) | Means Ratio 
+  low_eq -0.22314355131420971 0.80000000000000004 
+  high_eq 0.22314355131420976 1.25 
+-- alpha 0.050000000000000003 
+-- method Log-transformed Welch Two Sample t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+log(Means Ratio),Means Ratio 
+  estimate 0.032410159445468434 1.0329410889750141 
+  SE 0.036235939868905408 NA 
+  lower.ci -0.031403094656415748 0.96908486140517713 
+  upper.ci 0.096223413547352601 1.1010050159547233 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 1.0329410889750141 len 1 
+  d_df 15 len 1 
+  dlow 0.96908486140517713 len 1 
+  dhigh 1.1010050159547233 len 1 
+  d_sigma 0.036235939868905408 len 1 
+  d_lambda  
+  smd_label Means Ratio 
+  J 4.0690769670233544e-05 len 1 
+  d_denom 1 len 1 
+  ntilde 1 len 1 
+  t_stat  
+  smd_ci t 
+-- decision 
+  TOST The equivalence test was significant, t(14.03) = -5.264, p = 5.95e-05 
+  ttest The null hypothesis test was non-significant, t(14.03) = -1.736, p = 1.04e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to 1.1 
+TOST: reject null equivalence hypothesis 
+-- data.name x and y 
+-- call log_TOST.default | x | y | 1.1 
+== wilcox two 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 45 63.5 20.5 
+  p.value 0.41254651077402849 0.0046008566700038193 0.07395876659275491 
+-- eqb -0.5 0.5 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon rank sum test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+Median of Differences,Rank-Biserial Correlation 
+  estimate 0.19994688606281649 0.25 
+  lower.ci -0.19996237546238199 -0.21596092129993794 
+  upper.ci 0.59997650289423454 0.62321286292649003 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type rb 
+  est 0.25 len 1 
+  conf.int -0.21596092129993794 0.62321286292649003 len 2 
+  paired FALSE 
+  mu 0 len 1 
+-- decision 
+  TOST The equivalence test was non-significant W = 20.500, p = 7.4e-02 
+  test The null hypothesis test was non-significant W = 45.000, p = 4.13e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: don't reject null equivalence hypothesis 
+-- data.name x and y 
+-- call wilcox_TOST.default | x | y | 0.5 
+== wilcox paired 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 28 36 0 
+  p.value 0.17747527059623303 0.0068968504043105021 0.010769726214648383 
+-- eqb -0.5 0.5 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon signed rank test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+Median of Differences,Rank-Biserial Correlation 
+  estimate 0.10771024096845104 -0.55555555555555558 
+  lower.ci -0.049982440343668832 -0.85621041227550732 
+  upper.ci 0.30006755989692435 0.026201653475879223 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type rb 
+  est -0.55555555555555558 len 1 
+  conf.int -0.85621041227550732 0.026201653475879223 len 2 
+  paired TRUE 
+  mu 0 len 1 
+-- decision 
+  TOST The equivalence test was significant V = 0.000, p = 1.08e-02 
+  test The null hypothesis test was non-significant V = 28.000, p = 1.77e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: reject null equivalence hypothesis 
+-- data.name x and y[1:8] 
+-- call wilcox_TOST.default | x | y[1:8] | TRUE | 0.5 
+== wilcox one 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 36 34.5 1 
+  p.value 0.014266186701446859 0.012441997566982695 0.017305278757853673 
+-- eqb 5 6 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon signed rank test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+pseudomedian,Rank-Biserial Correlation 
+  estimate 5.5 -1 
+  lower.ci 5.1500196766128283 -1 
+  upper.ci 5.849990614060161 -1 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type rb 
+  est -1 len 1 
+  conf.int -1 -1 len 2 
+  paired FALSE 
+  mu 0 len 1 
+-- decision 
+  TOST The equivalence test was significant V = 1.000, p = 1.73e-02 
+  test The null hypothesis test was significant V = 36.000, p = 1.43e-02 
+  combined NHST: reject null significance hypothesis that the effect is equal to zero 
+TOST: reject null equivalence hypothesis 
+-- data.name x 
+-- call wilcox_TOST.default | x | c(5, 6) 
+messages Equivalence interval does not include zero.
+ 
+== wilcox one mu 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 18.5 36 36 
+  p.value 1 0.0071330933507234634 0.9952084216762741 
+-- eqb -0.5 0.5 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon signed rank test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+pseudomedian,Rank-Biserial Correlation 
+  estimate 5.5 -1 
+  lower.ci 5.1500196766128283 -1 
+  upper.ci 5.849990614060161 -1 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type rb 
+  est -1 len 1 
+  conf.int -1 -1 len 2 
+  paired FALSE 
+  mu 5.5 len 1 
+-- decision 
+  TOST The equivalence test was non-significant V = 36.000, p = 9.95e-01 
+  test The null hypothesis test was non-significant V = 18.500, p = 1e+00 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to 5.5 
+TOST: don't reject null equivalence hypothesis 
+-- data.name x 
+-- call wilcox_TOST.default | x | 0.5 | 5.5 
+== wilcox odds 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 45 63.5 20.5 
+  p.value 0.41254651077402849 0.0046008566700038193 0.07395876659275491 
+-- eqb -0.5 0.5 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon rank sum test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+Median of Differences,WMW Odds 
+  estimate 0.19994688606281649 1.6666666666666667 
+  lower.ci -0.19996237546238199 0.64478970085804677 
+  upper.ci 0.59997650289423454 4.3080368282577695 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type odds 
+  est 1.6666666666666667 len 1 
+  conf.int 0.64478970085804677 4.3080368282577695 len 2 
+  paired FALSE 
+  mu 0 len 1 
+-- decision 
+  TOST The equivalence test was non-significant W = 20.500, p = 7.4e-02 
+  test The null hypothesis test was non-significant W = 45.000, p = 4.13e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: don't reject null equivalence hypothesis 
+-- data.name x and y 
+-- call wilcox_TOST.default | x | y | 0.5 | odds 
+== wilcox logodds 
+error 'row.names' should specify one of the variables 
+== wilcox cstat 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 45 63.5 20.5 
+  p.value 0.41254651077402849 0.0046008566700038193 0.07395876659275491 
+-- eqb -0.5 0.5 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon rank sum test with continuity correction 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+Median of Differences,Concordance 
+  estimate 0.19994688606281649 0.625 
+  lower.ci -0.19996237546238199 0.39201953935003103 
+  upper.ci 0.59997650289423454 0.81160643146324496 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type cstat 
+  est 0.625 len 1 
+  conf.int 0.39201953935003103 0.81160643146324496 len 2 
+  paired FALSE 
+  mu 0 len 1 
+-- decision 
+  TOST The equivalence test was non-significant W = 20.500, p = 7.4e-02 
+  test The null hypothesis test was non-significant W = 45.000, p = 4.13e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: don't reject null equivalence hypothesis 
+-- data.name x and y 
+-- call wilcox_TOST.default | x | y | 0.5 | cstat 
+== wilcox MET 
+-- TOST statistic,p.value 
+NHST,TOST Lower,TOST Upper 
+  statistic 45 54.5 34 
+  p.value 0.41254651077402849 0.96641392890790689 0.59539756988381221 
+-- eqb -0.20000000000000001 0.20000000000000001 
+-- alpha 0.050000000000000003 
+-- method Wilcoxon rank sum test with continuity correction 
+-- hypothesis Hypothesis Tested: Minimal Effect 
+-- effsize estimate,lower.ci,upper.ci,conf.level 
+Median of Differences,Rank-Biserial Correlation 
+  estimate 0.19994688606281649 0.25 
+  lower.ci -0.19996237546238199 -0.21596092129993794 
+  upper.ci 0.59997650289423454 0.62321286292649003 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- seff 
+  type rb 
+  est 0.25 len 1 
+  conf.int -0.21596092129993794 0.62321286292649003 len 2 
+  paired FALSE 
+  mu 0 len 1 
+-- decision 
+  TOST The minimal effect test was non-significant W = 54.500, p = 5.95e-01 
+  test The null hypothesis test was non-significant W = 45.000, p = 4.13e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: don't reject null MET hypothesis 
+-- data.name x and y 
+-- call wilcox_TOST.default | x | y | MET | 0.2 
+== boot two stud 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 0.91042983518241005 3.4511642589472689 -1.6303045885824485 
+  SE 0.19679349219785841 0.19679349219785841 0.19679349219785841 
+  df 13.816474931234248 13.816474931234248 13.816474931234248 
+  p.value 0.29999999999999999 0 0.14999999999999999 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type Raw | Hedges's g(av) 
+  low_eq -0.5 -1.2406882411426856 
+  high_eq 0.5 1.2406882411426856 
+-- alpha 0.050000000000000003 
+-- method Bootstrapped Welch Two Sample t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+Raw,Hedges's g(av) 
+  estimate 0.17916666666666714 0.42062100582113321 
+  SE 0.19414987869680914 0.55573435783955283 
+  lower.ci -0.19930352855121242 -0.49461982816449307 
+  upper.ci 0.57776624083793859 1.2981123155078429 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 0.42062100582113321 len 1 
+  d_df 14.20885389092324 len 1 
+  dlow -0.44522958769022786 len 1 
+  dhigh 1.2864715993324942 len 1 
+  d_sigma 0.52639978374009233 len 1 
+  d_lambda  
+  smd_label Hedges's g(av) 
+  J 0.9461087998025538 len 1 
+  d_denom 0.40300212689974013 len 1 
+  ntilde 8.4705882352941178 len 1 
+  t_stat  
+  smd_ci z 
+-- decision 
+  TOST The equivalence test was non-significant, t(13.82) = -1.630, p = 1.5e-01 
+  ttest The null hypothesis test was non-significant, t(13.82) = 0.910, p = 3e-01 
+  combined NHST: don't reject null significance hypothesis that the effect is equal to zero 
+TOST: don't reject null equivalence hypothesis 
+-- boot 
+  SMD -0.46457355542982975 -0.36993499510949024 0.19109321730845583 0.73751248636292377 0.14677075515048893 1.4326605638781704 len 20 
+  raw -0.17499999999999982 -0.13750000000000018 0.081944444444444819 0.32500000000000018 0.06666666666666643 0.47638888888888875 len 20 
+-- data.name x and y 
+-- call boot_t_TOST.default | x | y | 0.5 | 20 | stud 
+next 0.16308547835797071 0.47618801845237613 
+== boot paired perc 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 1.6719388559255963 7.7517165138368576 -4.4078388019856645 
+  SE 0.082239849569067561 0.082239849569067561 0.082239849569067561 
+  df 7 7 7 
+  p.value 0 0 0 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type Raw | Hedges's g(z) 
+  low_eq -0.5 -2.1495260050077611 
+  high_eq 0.5 2.1495260050077611 
+-- alpha 0.050000000000000003 
+-- method Bootstrapped Paired t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+Raw,Hedges's g(z) 
+  estimate 0.13749999999999996 0.52503419313567434 
+  SE 0.074161984870956654 0.27578863002186738 
+  lower.ci 0.02374999999999991 0.11052352668364178 
+  upper.ci 0.21687500000000018 0.80133744416568375 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 0.52503419313567434 len 1 
+  d_df 7 len 1 
+  dlow 0.24993149431769013 len 1 
+  dhigh 0.80013689195365856 len 1 
+  d_sigma 0.16725056522375936 len 1 
+  d_lambda  
+  smd_label Hedges's g(z) 
+  J 0.88820290767275123 len 1 
+  d_denom 0.23260942125619674 len 1 
+  ntilde 8 len 1 
+  r12 0.84555460633122514 len 1 
+  t_stat  
+  smd_ci z 
+-- decision 
+  TOST The equivalence test was significant, t(7) = -4.408, p = 0e+00 
+  ttest The null hypothesis test was significant, t(7) = 1.672, p = 0e+00 
+  combined NHST: reject null significance hypothesis that the effect is equal to zero 
+TOST: reject null equivalence hypothesis 
+-- boot 
+  SMD 0.2804296475536226 0.15989479811664128 0.57231985401135743 0 0.214521382702445 0.55389182840797635 len 20 
+  raw 0.074999999999999956 0.024999999999999911 0.13750000000000007 0 0.04999999999999994 0.099999999999999978 len 20 
+-- data.name x and y[1:8] 
+-- call boot_t_TOST.default | x | y[1:8] | TRUE | 0.5 | 20 | perc 
+next 0.28479048097506166 0.89509410294704139 
+== boot one basic 
+-- TOST t,SE,df,p.value 
+t-test,TOST Lower,TOST Upper 
+  t 35.78664434467828 3.3271029889610202 -3.1648052821824315 
+  SE 0.15403791277289028 0.15403791277289028 0.15403791277289028 
+  df 7 7 7 
+  p.value 0 0 0 
+-- eqb type,low_eq,high_eq 
+1,2 
+  type Raw | Hedges's g 
+  low_eq 5 11.476180903416427 
+  high_eq 6 13.771417084099713 
+-- alpha 0.050000000000000003 
+-- method Bootstrapped One Sample t-test 
+-- hypothesis Hypothesis Tested: Equivalence 
+-- effsize estimate,SE,lower.ci,upper.ci,conf.level 
+Raw,Hedges's g 
+  estimate 5.5125000000000002 11.237977915250752 
+  SE 0.16243799424298541 3.36926717905434 
+  lower.ci 5.2407762097397415 -0.68704778368262254 
+  upper.ci 5.8209047378253249 12.945290642501341 
+  conf.level 0.90000000000000002 0.90000000000000002 
+-- smd 
+  d 11.237977915250752 len 1 
+  d_df 7 len 1 
+  dlow 5.6880398406259811 len 1 
+  dhigh 16.787915989875522 len 1 
+  d_sigma 2.8316530907720634 len 1 
+  d_lambda  
+  smd_label Hedges's g 
+  J 0.88820290767275123 len 1 
+  d_denom 0.43568501072613047 len 1 
+  ntilde 8 len 1 
+  t_stat  
+  smd_ci z 
+-- decision 
+  TOST The equivalence test was significant, t(7) = -3.165, p = 0e+00 
+  ttest The null hypothesis test was significant, t(7) = 35.787, p = 0e+00 
+  combined NHST: reject null significance hypothesis that the effect is equal to zero 
+TOST: reject null equivalence hypothesis 
+-- boot 
+  SMD 12.544960041177374 10.97433712425118 12.537327254501212 11.355704684030915 10.27607614176857 16.343712825609796 len 20 
+  raw 5.3250000000000002 5.5624999999999991 5.4375 5.625 5.5999999999999996 5.6875 len 20 
+-- data.name x 
+-- call boot_t_TOST.default | x | c(5, 6) | 20 | basic 
+messages Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ | Equivalence interval does not include zero.
+ 
+next 0.28479048097506166 0.89509410294704139 

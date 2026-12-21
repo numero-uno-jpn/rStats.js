@@ -1,0 +1,188 @@
+{
+ "name": "glmResiduals",
+ "spec": "functions/hypothesis-tests/glm-residuals.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 2244,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1837,
+  "completion_tokens": 3012,
+  "total_tokens": 4849,
+  "cost": 0.000410272,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 512,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000410272,
+   "upstream_inference_prompt_cost": 0.000109072,
+   "upstream_inference_completions_cost": 0.0003012
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2353,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000410272,
+ "ms": 12667,
+ "written": {
+  "labels": 3,
+  "applies": 1,
+  "constraints": 0,
+  "choices": 8,
+  "details": 4,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.type": "pearson"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted model",
+     "ja": "適合モデル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "type",
+    "label": {
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "pearson",
+      "deviance",
+      "working",
+      "response"
+     ]
+    },
+    "choices": [
+     {
+      "value": "pearson",
+      "en": "Pearson residuals",
+      "ja": "Pearson 残差"
+     },
+     {
+      "value": "deviance",
+      "en": "Deviance residuals (default)",
+      "ja": "逸脱度残差（既定）"
+     },
+     {
+      "value": "working",
+      "en": "Working residuals",
+      "ja": "作業残差"
+     },
+     {
+      "value": "response",
+      "en": "Response residuals",
+      "ja": "応答残差"
+     }
+    ]
+   },
+   {
+    "path": "options.type",
+    "label": {
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    "applies": "not type",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "pearson",
+      "deviance",
+      "working",
+      "response"
+     ]
+    },
+    "testValue": "pearson",
+    "choices": [
+     {
+      "value": "pearson",
+      "en": "Pearson residuals",
+      "ja": "Pearson 残差"
+     },
+     {
+      "value": "deviance",
+      "en": "Deviance residuals (default)",
+      "ja": "逸脱度残差（既定）"
+     },
+     {
+      "value": "working",
+      "en": "Working residuals",
+      "ja": "作業残差"
+     },
+     {
+      "value": "response",
+      "en": "Response residuals",
+      "ja": "応答残差"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "Returns one residual per row of the fitted generalized linear model.",
+   "The default residual kind is deviance.",
+   "The kind may be supplied as the second positional argument or as options.type; supplying both is a RangeError.",
+   "The four kinds are pearson, deviance, working and response."
+  ],
+  "errors": [
+   {
+    "when": "both a positional type and options.type are supplied",
+    "message": "both",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "glm",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       {
+        "family": "binomial"
+       }
+      ]
+     },
+     "pearson",
+     {
+      "type": "pearson"
+     }
+    ]
+   }
+  ]
+ }
+}

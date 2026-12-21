@@ -1,0 +1,127 @@
+{
+ "name": "netcomb",
+ "spec": "functions/hypothesis-tests/netcomb.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 1206,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1282,
+  "completion_tokens": 527,
+  "total_tokens": 1809,
+  "cost": 0.0004558,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0004558,
+   "upstream_inference_prompt_cost": 0.0001923,
+   "upstream_inference_completions_cost": 0.0002635
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 143,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.0004558,
+ "ms": 2795,
+ "written": {
+  "labels": 3,
+  "applies": 2,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.inactive": "placebo",
+  "options.sep": "+"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Network meta-analysis fit",
+     "ja": "ネットワークメタ分析の結果"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.inactive",
+    "label": {
+     "en": "Inactive label",
+     "ja": "非活性成分のラベル"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "placebo"
+   },
+   {
+    "path": "options.sep",
+    "label": {
+     "en": "Component separator",
+     "ja": "成分の区切り文字"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "+"
+   }
+  ],
+  "details": [
+   "netcomb is the discomb operation applied to a fitted network produced by netmeta, so all behaviour is inherited from discomb.",
+   "The options.inactive and options.sep strings control how component combination labels are formed; the material does not state their defaults or exact effects, so say less rather than guess.",
+   "The result is a NetcombResult; the material does not document its fields."
+  ],
+  "errors": [
+   {
+    "when": "an unknown option name is given in options",
+    "message": "unknown option 'x' for netcomb",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "netmeta",
+      "args": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        "A",
+        "B",
+        "A"
+       ],
+       [
+        "B",
+        "C",
+        "C"
+       ],
+       [
+        "s1",
+        "s2",
+        "s3"
+       ]
+      ]
+     },
+     {
+      "bogus": 1
+     }
+    ]
+   }
+  ]
+ }
+}

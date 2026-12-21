@@ -1,0 +1,12 @@
+unit deviance at mu = y: 0.693147180559945 0.64377516497364 0.189648928184087 0 0 0 
+saturated fit: deviance 2.03006952609353 fitted 0.5 1.5 0.2 2.5 4.5 0.5 
+glm y ~ x: deviance 5.79285730270115 null deviance 6.53684286752256 
+constant 0.5: deviance 2.77258872223978 
+glm.nb WARNING: non-integer x = 0.500000 
+glm.nb WARNING: non-integer x = 1.500000 
+glm.nb WARNING: non-integer x = 0.200000 
+glm.nb WARNING: non-integer x = 2.500000 
+glm.nb WARNING: non-integer x = 4.500000 
+glm.nb: theta 6.40747014483671 deviance 7.4155234267976 
+dnbinom WARNING: non-integer x = 0.500000 
+dnbinom(0.5): 0 

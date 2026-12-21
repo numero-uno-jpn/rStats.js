@@ -1,0 +1,28 @@
+{
+  "formatVersion": "0.1.0",
+  "description": "Reusable UI defaults for common rStats.js input aliases. These presets provide widget conventions, not statistical validation rules.",
+  "functionRoles": {},
+  "controlExclusions": {
+    "src/htest/tTest.ts#tTest::tTest": {
+      "sig-02": ["options.paired"]
+    }
+  },
+  "typeAliases": {
+    "Sample": {
+      "commonType": "numeric-vector",
+      "widget": "numeric-vector-input"
+    },
+    "DataFrame": {
+      "commonType": "data-frame",
+      "widget": "data-frame-picker"
+    },
+    "MatrixInput": {
+      "commonType": "matrix",
+      "widget": "matrix-picker"
+    },
+    "VectorOrMatrix": {
+      "commonType": "matrix",
+      "widget": "vector-or-matrix-input"
+    }
+  }
+}

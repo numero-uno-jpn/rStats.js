@@ -1,0 +1,22 @@
+=== rstats-oracle-amd64:4.6.2 (linux/amd64)
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+bclust returned
+
+ *** caught segfault ***
+address 0x70000001e, cause 'memory not mapped'
+
+Traceback:
+ 1: gc()
+An irrecoverable exception occurred. R is aborting now ...
+=== rstats-oracle:4.6.2 (linux/arm64)
+Error in stats::hclust(d, method = hclust.method) : 
+  NA/NaN/Inf in foreign function call (arg 10)
+bclust returned
+
+ *** caught segfault ***
+address 0x70000001e, cause 'memory not mapped'
+
+Traceback:
+ 1: gc()
+An irrecoverable exception occurred. R is aborting now ...

@@ -1,0 +1,68 @@
+[
+{
+"function": "localeDe",
+"file": "functions/locales/locale-de.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localeEs",
+"file": "functions/locales/locale-es.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localeFr",
+"file": "functions/locales/locale-fr.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localeKo",
+"file": "functions/locales/locale-ko.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localePt",
+"file": "functions/locales/locale-pt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localeZh",
+"file": "functions/locales/locale-zh.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+}
+]

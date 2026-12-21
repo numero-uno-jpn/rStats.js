@@ -1,0 +1,407 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.binom-test",
+    "name": "binomTest",
+    "area": "hypothesis-tests",
+    "aliases": [
+      "binom.test",
+      "exact binomial test"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "counts",
+        "description": "Test a binomial success count against a hypothesized probability, using either a scalar success count and trial count or a two-element success/failure count pair.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number-or-count-pair",
+            "required": true,
+            "description": "Number of successes, or a two-element pair [successes, failures].",
+            "tsType": "number | readonly [number, number]",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Number of successes, or a two-element pair [successes, failures]."
+            ],
+            "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "number-or-binomial-options",
+            "required": false,
+            "description": "Number of trials when x is scalar; when x is a pair, this position may instead contain the options object.",
+            "tsType": "BinomTestOptions | number | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "binomial-test-options",
+            "required": false,
+            "default": {},
+            "description": "Test options when using the scalar x/n form.",
+            "options": [
+              {
+                "id": "p",
+                "type": "number",
+                "required": false,
+                "default": 0.5,
+                "description": "Hypothesized probability of success.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "description": "Confidence level.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "BinomTestOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number | readonly [number, number], n?: BinomTestOptions | number, options?: BinomTestOptions): BinomTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs an exact binomial test of a hypothesized success probability and returns a Clopper-Pearson confidence interval.",
+    "details": [
+      "x may be a scalar number of successes with a separate number of trials n, or a two-element pair [successes, failures].",
+      "When x is a two-element pair, n may be omitted or may contain the options object; the total number of trials is successes plus failures.",
+      "Success and trial counts must be non-negative integers, the number of trials must be positive, and the number of successes cannot exceed the number of trials.",
+      "The hypothesized success probability p defaults to 0.5 and must lie in the closed interval [0, 1].",
+      "alternative defaults to two.sided; supported alternatives are two.sided, less, and greater, and unambiguous abbreviations are accepted.",
+      "confLevel defaults to 0.95 and must be finite and strictly between 0 and 1.",
+      "The two-sided p-value sums probabilities of outcomes no more likely than the observed outcome, allowing a relative comparison slack of 1e-7.",
+      "The confidence interval is the exact Clopper-Pearson interval obtained from beta-distribution quantiles; one-sided alternatives produce one-sided intervals.",
+      "The returned estimate is the observed proportion of successes; the null value is the hypothesized probability.",
+      "The result contains no warnings."
+    ],
+    "hypotheses": [
+      "H0: the probability of success is p.",
+      "H1: the probability of success differs from p for two.sided, is less than p for less, or is greater than p for greater."
+    ],
+    "statisticalNotes": [
+      "The two-sided p-value uses probability ordering, not simply twice the smaller one-sided tail.",
+      "The Clopper-Pearson interval is an exact interval with conservative coverage in discrete binomial settings."
+    ]
+  },
+  "result": {
+    "type": "binom-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "description": "Human-readable test method."
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "description": "Alternative hypothesis used."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "description": "Observed number of successes."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "description": "Name of the statistic; number of successes."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "description": "Number of trials."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "description": "Name of the parameter; number of trials.",
+        "required": false
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "description": "Exact binomial-test p-value."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "description": "Clopper-Pearson confidence interval."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "description": "Confidence level of the interval."
+      },
+      {
+        "id": "estimate",
+        "type": "number",
+        "description": "Observed proportion of successes."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-or-string-vector",
+        "description": "Label for the estimate.",
+        "required": false
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "description": "Hypothesized probability of success."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "description": "Label for the null value.",
+        "required": false
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "description": "Warnings emitted by the procedure; currently an empty array."
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x is a string or contains string-valued counts",
+        "message": "A TypeError reports a non-numeric argument.",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest check must distinguish the invalid type/value combination in x, string, contains, valued from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"A TypeError reports a non-numeric argument.\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "x is a two-element pair whose length is not 2",
+        "message": "A RangeError states that x has an incorrect length.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition is based on the retained set after x, two, element, pair are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that x has an incorrect length.\".",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "x or either count in the pair is negative or non-integer",
+        "message": "A RangeError states that x must be nonnegative and integer.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines a scalar-or-pair union with element-wise nonnegativity and integer checks. The current scalar comparison `x < 0` cannot inspect both counts in the pair or detect fractional values, so it is not a faithful guard.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "x is scalar and n is absent or is not numeric",
+        "message": "A TypeError states that n is required when x is a single number.",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition concerns x, scalar, n, absent, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"A TypeError states that n is required when x is a single number.\".",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
+        "message": "A RangeError states that n must be a positive integer at least as large as x.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines the scalar n bound, the success-count comparison, pair-total handling, and overflow protection. The expression only checked positivity/integer-ness of n and missed the x-versus-n and pair-overflow branches; no single fixed-path expression captures the union.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "p is outside the closed interval [0, 1]",
+        "message": "A RangeError states that p must be between 0 and 1.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition concerns p, outside, closed, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"A RangeError states that p must be between 0 and 1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "alternative is empty, invalid, or ambiguously abbreviated",
+        "message": "A RangeError describing the invalid alternative is raised.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is empty, invalid, or ambiguously abbreviated: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "confLevel is not finite or is outside the open interval (0, 1)",
+        "message": "A RangeError states that confLevel must be strictly between 0 and 1.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For binomTest, confLevel, finite, outside, open must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A RangeError states that confLevel must be strictly between 0 and 1.\".",
+          "provenance": "llm"
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-or-count-pair-input",
+        "label": "Success count or pair",
+        "help": "Enter the number of successes or a [successes, failures] pair.",
+        "order": 1
+      },
+      {
+        "argument": "n",
+        "widget": "integer-input",
+        "label": "Number of trials",
+        "help": "Required for a scalar success count; when x is a pair, omit n or use this argument position for the options object.",
+        "order": 2
+      },
+      {
+        "argument": "options.p",
+        "widget": "number-input",
+        "label": "Null probability",
+        "help": "Hypothesized probability of success; default 0.5.",
+        "group": "test-options",
+        "order": 3
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative hypothesis",
+        "help": "Choose the direction of the alternative hypothesis.",
+        "group": "test-options",
+        "order": 4,
+        "options": [
+          "two.sided",
+          "less",
+          "greater"
+        ]
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "label": "Confidence level",
+        "help": "Must be strictly between 0 and 1; default 0.95.",
+        "group": "test-options",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "binomTest",
+      "source": "src/htest/binomTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/htest-basic.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/binomTest.json"
+    ],
+    "oracle": [
+      "oracle/_fuzz135-htest.R",
+      "oracle/_degenerate134-htest.R"
+    ],
+    "comparisons": [
+      {
+        "test": "test/htest-basic.test.ts",
+        "fixture": "test/fixtures/binomTest.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nbinomTest(682, 925, { p: 0.75 }).pValue; // 0.3824916\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

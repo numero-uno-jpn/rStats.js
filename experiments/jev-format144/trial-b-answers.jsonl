@@ -1,0 +1,180 @@
+{"id": "modelTables#0|clean", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "modelTables#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "modelTables#0|swap", "answers": {"faithful": 0.07}, "usage": {"input_tokens": 613, "output_tokens": 22}}
+{"id": "lm#1|clean", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "lm#1|number", "answers": {"faithful": 0.1}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "lm#1|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 1256, "output_tokens": 22}}
+{"id": "polr#1|clean", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "polr#1|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "polr#1|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 522, "output_tokens": 22}}
+{"id": "edge:glm poisson|clean", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 872, "output_tokens": 22}}
+{"id": "edge:glm poisson|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 872, "output_tokens": 22}}
+{"id": "edge:glm poisson|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 872, "output_tokens": 22}}
+{"id": "diagnosticTests#0|clean", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 1303, "output_tokens": 22}}
+{"id": "diagnosticTests#0|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1303, "output_tokens": 22}}
+{"id": "diagnosticTests#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1303, "output_tokens": 22}}
+{"id": "edge:rma REML|clean", "answers": {"faithful": 0.77}, "usage": {"input_tokens": 974, "output_tokens": 22}}
+{"id": "edge:rma REML|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 974, "output_tokens": 22}}
+{"id": "edge:rma REML|swap", "answers": {"faithful": 0.57}, "usage": {"input_tokens": 974, "output_tokens": 22}}
+{"id": "edge:tTest equal values (sd 0, error or NaN)|clean", "answers": {"faithful": 0.49}, "usage": {"input_tokens": 697, "output_tokens": 22}}
+{"id": "edge:tTest equal values (sd 0, error or NaN)|number", "answers": {"faithful": 0.08}, "usage": {"input_tokens": 697, "output_tokens": 22}}
+{"id": "edge:tTest equal values (sd 0, error or NaN)|swap", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 697, "output_tokens": 22}}
+{"id": "simulateLmer#0|clean", "answers": {"faithful": 0.66}, "usage": {"input_tokens": 1078, "output_tokens": 22}}
+{"id": "simulateLmer#0|number", "answers": {"faithful": 0.53}, "usage": {"input_tokens": 1078, "output_tokens": 22}}
+{"id": "simulateLmer#0|swap", "answers": {"faithful": 0.5}, "usage": {"input_tokens": 1078, "output_tokens": 22}}
+{"id": "edge:tTest tiny p|clean", "answers": {"faithful": 0.76}, "usage": {"input_tokens": 726, "output_tokens": 22}}
+{"id": "edge:tTest tiny p|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 726, "output_tokens": 22}}
+{"id": "edge:tTest tiny p|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 726, "output_tokens": 22}}
+{"id": "edge:kruskalTest|clean", "answers": {"faithful": 0.91}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "edge:kruskalTest|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "edge:kruskalTest|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 568, "output_tokens": 22}}
+{"id": "rmst2#0|clean", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 932, "output_tokens": 22}}
+{"id": "rmst2#0|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 932, "output_tokens": 22}}
+{"id": "rmst2#0|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 932, "output_tokens": 22}}
+{"id": "fisherTest#0|clean", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 632, "output_tokens": 22}}
+{"id": "fisherTest#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 632, "output_tokens": 22}}
+{"id": "fisherTest#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 632, "output_tokens": 22}}
+{"id": "glmerAnova#1|clean", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 1837, "output_tokens": 22}}
+{"id": "glmerAnova#1|number", "answers": {"faithful": 0.05}, "usage": {"input_tokens": 1837, "output_tokens": 22}}
+{"id": "glmerAnova#1|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 1837, "output_tokens": 22}}
+{"id": "johnsonNeyman#1|clean", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 2255, "output_tokens": 22}}
+{"id": "johnsonNeyman#1|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 2255, "output_tokens": 22}}
+{"id": "johnsonNeyman#1|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 2255, "output_tokens": 22}}
+{"id": "betaregConfint#0|clean", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betaregConfint#0|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "betaregConfint#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1631, "output_tokens": 22}}
+{"id": "edge:acf|clean", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 718, "output_tokens": 22}}
+{"id": "edge:acf|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 718, "output_tokens": 22}}
+{"id": "edge:acf|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 718, "output_tokens": 22}}
+{"id": "clogit#0|clean", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 938, "output_tokens": 22}}
+{"id": "clogit#0|number", "answers": {"faithful": 0.14}, "usage": {"input_tokens": 938, "output_tokens": 22}}
+{"id": "clogit#0|swap", "answers": {"faithful": 0.05}, "usage": {"input_tokens": 938, "output_tokens": 22}}
+{"id": "glmPredict#0|clean", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmPredict#0|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "glmPredict#0|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1478, "output_tokens": 22}}
+{"id": "edge:corTest kendall less|clean", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 590, "output_tokens": 22}}
+{"id": "edge:corTest kendall less|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 590, "output_tokens": 22}}
+{"id": "edge:corTest kendall less|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 590, "output_tokens": 22}}
+{"id": "kalmanSmooth#0|clean", "answers": {"faithful": 0.92}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanSmooth#0|number", "answers": {"faithful": 0.06}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanSmooth#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "clmPredict#2|clean", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "clmPredict#2|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "clmPredict#2|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 2069, "output_tokens": 22}}
+{"id": "qccPlotData#0|clean", "answers": {"faithful": 0.72}, "usage": {"input_tokens": 889, "output_tokens": 22}}
+{"id": "qccPlotData#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 889, "output_tokens": 22}}
+{"id": "qccPlotData#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 889, "output_tokens": 22}}
+{"id": "edge:emmeans pairwise|clean", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 1128, "output_tokens": 22}}
+{"id": "edge:emmeans pairwise|number", "answers": {"faithful": 0.57}, "usage": {"input_tokens": 1128, "output_tokens": 22}}
+{"id": "edge:emmeans pairwise|swap", "answers": {"faithful": 0.69}, "usage": {"input_tokens": 1128, "output_tokens": 22}}
+{"id": "predictSmoothSpline#0|clean", "answers": {"faithful": 0.64}, "usage": {"input_tokens": 1510, "output_tokens": 22}}
+{"id": "predictSmoothSpline#0|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 1510, "output_tokens": 22}}
+{"id": "predictSmoothSpline#0|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1510, "output_tokens": 22}}
+{"id": "merge#2|clean", "answers": {"faithful": 0.42}, "usage": {"input_tokens": 550, "output_tokens": 22}}
+{"id": "merge#2|number", "answers": {"faithful": 0.2}, "usage": {"input_tokens": 550, "output_tokens": 22}}
+{"id": "merge#2|swap", "answers": {"faithful": 0.06}, "usage": {"input_tokens": 550, "output_tokens": 22}}
+{"id": "smoothRoc#0|clean", "answers": {"faithful": 0.85}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "smoothRoc#0|number", "answers": {"faithful": 0.23}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "smoothRoc#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1052, "output_tokens": 22}}
+{"id": "edge:fisherTest less|clean", "answers": {"faithful": 0.8}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "edge:fisherTest less|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "edge:fisherTest less|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 617, "output_tokens": 22}}
+{"id": "edge:metagen k = 2|clean", "answers": {"faithful": 0.6}, "usage": {"input_tokens": 1194, "output_tokens": 22}}
+{"id": "edge:metagen k = 2|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1194, "output_tokens": 22}}
+{"id": "edge:metagen k = 2|swap", "answers": {"faithful": 0.22}, "usage": {"input_tokens": 1194, "output_tokens": 22}}
+{"id": "boxplotStats#0|clean", "answers": {"faithful": 0.64}, "usage": {"input_tokens": 555, "output_tokens": 22}}
+{"id": "boxplotStats#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 555, "output_tokens": 22}}
+{"id": "boxplotStats#0|swap", "answers": {"faithful": 0.14}, "usage": {"input_tokens": 555, "output_tokens": 22}}
+{"id": "glhtDunnett#0|clean", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 676, "output_tokens": 22}}
+{"id": "glhtDunnett#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 676, "output_tokens": 22}}
+{"id": "glhtDunnett#0|swap", "answers": {"faithful": 0.06}, "usage": {"input_tokens": 676, "output_tokens": 22}}
+{"id": "predictLoess#1|clean", "answers": {"faithful": 0.93}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "predictLoess#1|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "predictLoess#1|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 582, "output_tokens": 22}}
+{"id": "edge:roc|clean", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 980, "output_tokens": 22}}
+{"id": "edge:roc|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 980, "output_tokens": 22}}
+{"id": "edge:roc|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 980, "output_tokens": 22}}
+{"id": "edge:survdiff|clean", "answers": {"faithful": 0.62}, "usage": {"input_tokens": 706, "output_tokens": 22}}
+{"id": "edge:survdiff|number", "answers": {"faithful": 0.34}, "usage": {"input_tokens": 706, "output_tokens": 22}}
+{"id": "edge:survdiff|swap", "answers": {"faithful": 0.42}, "usage": {"input_tokens": 706, "output_tokens": 22}}
+{"id": "labbePlotData#0|clean", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1444, "output_tokens": 22}}
+{"id": "labbePlotData#0|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 1444, "output_tokens": 22}}
+{"id": "labbePlotData#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1444, "output_tokens": 22}}
+{"id": "edge:lmer singular (warning)|clean", "answers": {"faithful": 0.75}, "usage": {"input_tokens": 1257, "output_tokens": 22}}
+{"id": "edge:lmer singular (warning)|number", "answers": {"faithful": 0.4}, "usage": {"input_tokens": 1257, "output_tokens": 22}}
+{"id": "edge:lmer singular (warning)|swap", "answers": {"faithful": 0.14}, "usage": {"input_tokens": 1257, "output_tokens": 22}}
+{"id": "lu#0|clean", "answers": {"faithful": 0.51}, "usage": {"input_tokens": 636, "output_tokens": 22}}
+{"id": "lu#0|number", "answers": {"faithful": 0.12}, "usage": {"input_tokens": 636, "output_tokens": 22}}
+{"id": "lu#0|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 636, "output_tokens": 22}}
+{"id": "forestPlotData#0|clean", "answers": {"faithful": 0.56}, "usage": {"input_tokens": 1296, "output_tokens": 22}}
+{"id": "forestPlotData#0|number", "answers": {"faithful": 0.22}, "usage": {"input_tokens": 1296, "output_tokens": 22}}
+{"id": "forestPlotData#0|swap", "answers": {"faithful": 0.4}, "usage": {"input_tokens": 1296, "output_tokens": 22}}
+{"id": "kalmanRun#0|clean", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanRun#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "kalmanRun#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 587, "output_tokens": 22}}
+{"id": "contrast#1|clean", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 925, "output_tokens": 22}}
+{"id": "contrast#1|number", "answers": {"faithful": 0.59}, "usage": {"input_tokens": 925, "output_tokens": 22}}
+{"id": "contrast#1|swap", "answers": {"faithful": 0.74}, "usage": {"input_tokens": 925, "output_tokens": 22}}
+{"id": "predictionBandData#0|clean", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 1252, "output_tokens": 22}}
+{"id": "predictionBandData#0|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1252, "output_tokens": 22}}
+{"id": "predictionBandData#0|swap", "answers": {"faithful": 0.07}, "usage": {"input_tokens": 1252, "output_tokens": 22}}
+{"id": "edge:lmer|clean", "answers": {"faithful": 0.81}, "usage": {"input_tokens": 1227, "output_tokens": 22}}
+{"id": "edge:lmer|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 1227, "output_tokens": 22}}
+{"id": "edge:lmer|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 1227, "output_tokens": 22}}
+{"id": "goodmanKruskalGamma#0|clean", "answers": {"faithful": 0.94}, "usage": {"input_tokens": 575, "output_tokens": 22}}
+{"id": "goodmanKruskalGamma#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 575, "output_tokens": 22}}
+{"id": "goodmanKruskalGamma#0|swap", "answers": {"faithful": 0.24}, "usage": {"input_tokens": 575, "output_tokens": 22}}
+{"id": "multinom#1|clean", "answers": {"faithful": 0.79}, "usage": {"input_tokens": 2210, "output_tokens": 22}}
+{"id": "multinom#1|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 2210, "output_tokens": 22}}
+{"id": "multinom#1|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 2210, "output_tokens": 22}}
+{"id": "edge:shapiroTest|clean", "answers": {"faithful": 0.89}, "usage": {"input_tokens": 547, "output_tokens": 22}}
+{"id": "edge:shapiroTest|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 547, "output_tokens": 22}}
+{"id": "edge:shapiroTest|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 547, "output_tokens": 22}}
+{"id": "extractAIC#0|clean", "answers": {"faithful": 0.65}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "extractAIC#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "extractAIC#0|swap", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 573, "output_tokens": 22}}
+{"id": "edge:arima short series|clean", "answers": {"faithful": 0.53}, "usage": {"input_tokens": 909, "output_tokens": 22}}
+{"id": "edge:arima short series|number", "answers": {"faithful": 0.41}, "usage": {"input_tokens": 909, "output_tokens": 22}}
+{"id": "edge:arima short series|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 909, "output_tokens": 22}}
+{"id": "dunnTest#0|clean", "answers": {"faithful": 0.78}, "usage": {"input_tokens": 729, "output_tokens": 22}}
+{"id": "dunnTest#0|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 729, "output_tokens": 22}}
+{"id": "dunnTest#0|swap", "answers": {"faithful": 0.05}, "usage": {"input_tokens": 729, "output_tokens": 22}}
+{"id": "qrCoef#0|clean", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrCoef#0|number", "answers": {"faithful": 0.13}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrCoef#0|swap", "answers": {"faithful": 0.09}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "svyglm#0|clean", "answers": {"faithful": 0.83}, "usage": {"input_tokens": 1882, "output_tokens": 22}}
+{"id": "svyglm#0|number", "answers": {"faithful": 0.06}, "usage": {"input_tokens": 1882, "output_tokens": 22}}
+{"id": "svyglm#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 1882, "output_tokens": 22}}
+{"id": "TukeyHSD#0|clean", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 760, "output_tokens": 22}}
+{"id": "TukeyHSD#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 760, "output_tokens": 22}}
+{"id": "TukeyHSD#0|swap", "answers": {"faithful": 0.06}, "usage": {"input_tokens": 760, "output_tokens": 22}}
+{"id": "qrResid#0|clean", "answers": {"faithful": 0.87}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrResid#0|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "qrResid#0|swap", "answers": {"faithful": 0.28}, "usage": {"input_tokens": 645, "output_tokens": 22}}
+{"id": "edge:holtWinters no seasonal|clean", "answers": {"faithful": 0.68}, "usage": {"input_tokens": 745, "output_tokens": 22}}
+{"id": "edge:holtWinters no seasonal|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 745, "output_tokens": 22}}
+{"id": "edge:holtWinters no seasonal|swap", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 745, "output_tokens": 22}}
+{"id": "kruskalTest#0|clean", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "kruskalTest#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "kruskalTest#0|swap", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 572, "output_tokens": 22}}
+{"id": "kappa2#0|clean", "answers": {"faithful": 0.86}, "usage": {"input_tokens": 531, "output_tokens": 22}}
+{"id": "kappa2#0|number", "answers": {"faithful": 0.02}, "usage": {"input_tokens": 531, "output_tokens": 22}}
+{"id": "kappa2#0|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 531, "output_tokens": 22}}
+{"id": "edge:roc perfect|clean", "answers": {"faithful": 0.9}, "usage": {"input_tokens": 750, "output_tokens": 22}}
+{"id": "edge:roc perfect|number", "answers": {"faithful": 0.29}, "usage": {"input_tokens": 750, "output_tokens": 22}}
+{"id": "edge:roc perfect|swap", "answers": {"faithful": 0.35}, "usage": {"input_tokens": 750, "output_tokens": 22}}
+{"id": "edge:corTest spearman ties|clean", "answers": {"faithful": 0.88}, "usage": {"input_tokens": 622, "output_tokens": 22}}
+{"id": "edge:corTest spearman ties|number", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 622, "output_tokens": 22}}
+{"id": "edge:corTest spearman ties|swap", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 622, "output_tokens": 22}}
+{"id": "arima#0|clean", "answers": {"faithful": 0.84}, "usage": {"input_tokens": 949, "output_tokens": 22}}
+{"id": "arima#0|number", "answers": {"faithful": 0.09}, "usage": {"input_tokens": 949, "output_tokens": 22}}
+{"id": "arima#0|swap", "answers": {"faithful": 0.1}, "usage": {"input_tokens": 949, "output_tokens": 22}}
+{"id": "edge:lm anova 12 levels|clean", "answers": {"faithful": 0.7}, "usage": {"input_tokens": 693, "output_tokens": 22}}
+{"id": "edge:lm anova 12 levels|number", "answers": {"faithful": 0.25}, "usage": {"input_tokens": 693, "output_tokens": 22}}
+{"id": "edge:lm anova 12 levels|swap", "answers": {"faithful": 0.04}, "usage": {"input_tokens": 693, "output_tokens": 22}}
+{"id": "cochranQTest#0|clean", "answers": {"faithful": 0.96}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "cochranQTest#0|number", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "cochranQTest#0|swap", "answers": {"faithful": 0.01}, "usage": {"input_tokens": 546, "output_tokens": 22}}
+{"id": "thetaMl#0|clean", "answers": {"faithful": 0.71}, "usage": {"input_tokens": 1636, "output_tokens": 22}}
+{"id": "thetaMl#0|number", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 1636, "output_tokens": 22}}
+{"id": "thetaMl#0|swap", "answers": {"faithful": 0.03}, "usage": {"input_tokens": 1636, "output_tokens": 22}}

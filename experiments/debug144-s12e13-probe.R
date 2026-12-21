@@ -1,0 +1,36 @@
+# Debugging stage after 1.44.0: S12 (survSplit with a 1/2 status) and E13 (nuisance with a factor in an interaction),
+# the user's decisions 3 and 4 of 2026-12-12 (experiments/debug144-log.md). Public calls only.
+suppressPackageStartupMessages({ library(survival); library(emmeans) })
+show <- function(label, e) {
+  cat("==", label, "\n")
+  r <- tryCatch(withCallingHandlers(e, warning = function(w) { cat("WARNING:", conditionMessage(w), "\n"); invokeRestart("muffleWarning") }),
+    error = function(err) { cat("ERROR:", conditionMessage(err), "\n"); NULL })
+  if (!is.null(r)) print(r)
+}
+d <- data.frame(time = c(5, 12, 20, 3, 9, 6), status = c(2, 1, 2, 2, 1, NA), x = 1:6)
+show("S12 1/2", survSplit(Surv(time, status) ~ ., data = d, cut = c(4, 7)))
+show("S12 1/2 class", class(survSplit(Surv(time, status) ~ ., data = d, cut = c(4, 7))$status))
+d01 <- transform(d, status = status - 1)
+show("S12 0/1", survSplit(Surv(time, status) ~ ., data = d01, cut = c(4, 7)))
+dall1 <- transform(d, status = c(1, 1, 1, 1, 1, NA))
+show("S12 all 1 (0/1 coding: events)", survSplit(Surv(time, status) ~ ., data = dall1, cut = c(4, 7)))
+dlog <- transform(d, status = c(TRUE, FALSE, TRUE, TRUE, FALSE, NA))
+show("S12 logical", survSplit(Surv(time, status) ~ ., data = dlog, cut = c(4, 7)))
+show("S12 logical class", class(survSplit(Surv(time, status) ~ ., data = dlog, cut = c(4, 7))$status))
+dc <- data.frame(t0 = c(0, 1, 2), time = c(5, 12, 20), status = c(2, 1, 2))
+show("S12 counting 1/2", survSplit(Surv(t0, time, status) ~ ., data = dc, cut = c(4, 7)))
+show("S12 1/2 with event name", survSplit(Surv(time, status) ~ ., data = d, cut = c(4, 7), event = "ev"))
+show("S12 expression status == 2", survSplit(Surv(time, status == 2) ~ ., data = d, cut = c(4, 7)))
+# E13
+set.seed(1)
+e <- expand.grid(A = c("a1", "a2"), B = c("b1", "b2", "b3"), C = c("c1", "c2"), rep = 1:2)
+e$y <- round(rnorm(nrow(e)), 2)
+f <- lm(y ~ A * B + C, data = e)
+show("E13 nuisance B, emmeans A", emmeans(ref_grid(f, nuisance = "B"), "A"))
+show("E13 nuisance B, emmeans A, by C", emmeans(ref_grid(f, nuisance = "B"), "A", by = "C"))
+show("E13 nuisance C (no interaction), emmeans A", emmeans(ref_grid(f, nuisance = "C"), "A"))
+show("E13 nuisance B, emmeans C", emmeans(ref_grid(f, nuisance = "B"), "C"))
+show("E13 plain emmeans A", emmeans(f, "A"))
+show("E13 nuisance B and C, emmeans A", emmeans(ref_grid(f, nuisance = c("B", "C")), "A"))
+show("E13 emmeans of emmeans (A, B) then A", emmeans(emmeans(f, c("A", "B")), "A"))
+show("E13 emmeans of emmeans (A, C) then A", emmeans(emmeans(f, c("A", "C")), "A"))

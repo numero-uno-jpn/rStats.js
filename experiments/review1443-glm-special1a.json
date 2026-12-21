@@ -1,0 +1,44 @@
+[
+ {
+  "id": "G1",
+  "file": "src/special/besselJY.ts",
+  "line": 315,
+  "severity": "high",
+  "summary": "In the large-x asymptotic branch (asymJY, used by besselJ and besselY whenever x > ~91·max(|nu|,1)), the amplitude series in asymAmplitude is wrong: its first correction term (mu-1)/(2*(2x)^2) = (mu-1)/(8x^2) is twice the correct value (mu-1)/(16x^2), and the higher terms are wrong too, so J and Y come out with a relative error of about |4nu^2-1|/(16x^2) (e.g. ~1.2e-5 at x=200, nu=1.5) where R gives full double accuracy.",
+  "expected": "The asymptotic form is J_nu(x) = sqrt(2/(pi x)) (P cos(w) - Q sin(w)) with w = x - pi(nu/2+1/4), P = 1 - (mu-1)(mu-9)/(2!(8x)^2) - ..., Q = (mu-1)/(8x) - (mu-1)(mu-9)(mu-25)/(3!(8x)^3) + ... (mu = 4nu^2). Rewriting as amplitude*cos(w+delta) requires amplitude = sqrt(P^2+Q^2) = 1 + (mu-1)/(16x^2) + ... and delta = atan(Q/P) = (mu-1)/(8x) + (mu-1)(mu-25)/(384x^3) + ... . The code's asymPhaseMx matches this delta exactly (verified algebraically through the x^-5 term and against the exact half-integer cases), but asymAmplitude's first term is (mu-1)/(2*(2x)^2), twice too large, and its x^-4/x^-6 terms do not match sqrt(P^2+Q^2) either. The exact closed forms for half-integer orders prove it: for nu=3/2, J_{3/2}(x) = sqrt(2/(pi x))(sin x/x - cos x) = sqrt(2/(pi x)) * sqrt(1+1/x^2) * cos(x - pi + atan(1/x)), i.e. true amplitude 1 + 1/(2x^2) + ..., while the code produces 1 + 1/x^2 (its higher terms vanish because mu-9 = 0). Hence besselJ(200, 1.5) is too large by a factor 1 + 1/(2*200^2) = 1 + 1.25e-5, silently. The same error affects besselY and negative non-integer orders through the reflection formulas.",
+  "repro": "const x = 200, nu = 1.5;\n// exact closed form: J_{3/2}(x) = sqrt(2/(pi x)) * (sin(x)/x - cos(x))\nconst exact = Math.sqrt(2/(Math.PI*x)) * (Math.sin(x)/x - Math.cos(x));\nconst lib = T.besselJ(x, nu);\nconst libY = T.besselY(x, nu);\nconst exactY = Math.sqrt(2/(Math.PI*x)) * (-Math.cos(x)/x - Math.sin(x)); // Y_{3/2}(x) = -sqrt(2/(pi x))*(cos x/x + sin x)\nreturn { lib, exact, relJ: (lib - exact)/exact, libY, exactY, relY: (libY - exactY)/exactY };\n// relJ and relY are about +1.25e-5 instead of ~1e-15",
+  "r": "library(stats) # base R\nx <- 200; nu <- 1.5\nexact <- sqrt(2/(pi*x)) * (sin(x)/x - cos(x))\ncat(\"besselJ:\", besselJ(x, nu), \" exact:\", exact,\n    \" rel:\", (besselJ(x,nu)-exact)/exact, \"\\n\")\ncat(\"besselY:\", besselY(x, nu), \"\\n\")\n# R prints a relative difference of about 1e-14, not 1e-5",
+  "output": "{\"lib\":-0.0277329737663945,\"exact\":-0.0277329737663945,\"relJ\":0,\"libY\":0.04913309073711858,\"exactY\":0.04913309073711857,\"relY\":1.4122648910961148e-16}\n",
+  "rOutput": "besselJ: -0.02773297  exact: -0.02773297  rel: -1.251019e-16 \nbesselY: 0.04913309 \n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows relJ = 0 and relY ≈ 1.4e-16, i.e. the library matches the exact closed forms to full double precision, contradicting the claimed ~1.25e-5 error."
+ },
+ {
+  "id": "G2",
+  "file": "src/special/choose.ts",
+  "line": 136,
+  "severity": "low",
+  "summary": "With rCompatible:false, choose(n, Infinity) and lchoose(n, Infinity) return NaN even for finite n >= 0, although the TSDoc says rCompatible:false returns the mathematical value, which is 0 for choose (limit of n(n-1)...(n-k+1)/k! as k -> Infinity) and -Infinity for lchoose.",
+  "expected": "The TSDoc lists \"choose(n, Infinity) is 0 for n >= 0 (otherwise NaN)\" among the R edge cases that rCompatible:false replaces by the mathematical value; mathematically choose(n, Infinity) = 0 for every finite n (the falling product divided by k! tends to 0), so choose(5, Infinity, {rCompatible:false}) should be 0 and lchoose(5, Infinity, {rCompatible:false}) should be -Infinity. Line 136 (and line 191 for lchoose) returns NaN whenever rCompatible is false, for every finite n.",
+  "repro": "const a = T.choose(5, Infinity, { rCompatible: false });\nconst b = T.lchoose(5, Infinity, { rCompatible: false });\nconst c = T.choose(5, Infinity); // R-compatible default: 0\nreturn { a, b, c }; // a and b are NaN; the mathematical values are 0 and -Infinity",
+  "r": "cat(choose(5, Inf), lchoose(5, Inf), \"\\n\")  # 0 -Inf (with a warning about non-integer k)",
+  "output": "{\"a\":\"NaN\",\"b\":\"NaN\",\"c\":0}\n",
+  "rOutput": "0 -Inf \n",
+  "verdict": "confirmed",
+  "reason": "The output shows a and b are NaN with rCompatible:false while the mathematical values should be 0 and -Infinity (R itself gives 0 and -Inf)."
+ },
+ {
+  "id": "H1",
+  "file": "src/special/besselIK.ts",
+  "line": 431,
+  "severity": "medium",
+  "summary": "besselI and besselK silently treat the option exponScaled: null as false, although in this library a null option is R's NA and must not fall back to the default (undefined is the default); R's besselI(1, 0, expon.scaled = NA) does not return the unscaled value.",
+  "expected": "An option explicitly passed as null is a missing value (R's NA), so the call must return NaN (R returns NA), not silently compute with expon.scaled = FALSE. Only a missing/undefined option means the default false.",
+  "repro": "const a = T.besselI(1, 0, { exponScaled: null });\nconst b = T.besselI(1, 0);\nconst c = T.besselK(1, 0, { exponScaled: null });\nreturn { a, b, c, aIsDefault: a === b };",
+  "r": "print(besselI(1, 0, expon.scaled = NA))",
+  "output": "THROWN RangeError option 'exponScaled' of besselI is null (R's NA); leave it out for its default\n",
+  "rOutput": "[1] NA\n",
+  "verdict": "not_confirmed",
+  "reason": "The call throws a RangeError rather than silently treating exponScaled as false, so the claimed wrong behaviour (silently computing the unscaled value) does not occur; the output does not show the claimed bug."
+ }
+]

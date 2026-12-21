@@ -1,0 +1,370 @@
+{
+  "$comment": "The factors of the combinatorial coverage of the area linalg (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P2 (linalg): axes edited (matrices: na, ties, constant, single = 1 x 1, smallN = 2 or 3 rows, scaleHuge, scaleTiny, pow2, outlier, singular; the element-wise and building functions: na, single, smallN and the scales; seq takes numbers: none); largeN is one case per function outside the arrays; the counts (k, size, ncol, nu, nv, order, nrow, rank, length.out) by integer classes.",
+  "functions": {
+    "crossprod": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "tcrossprod": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "backsolve": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "k": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "upperTri": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "transpose": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "forwardsolve": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "k": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "upperTri": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "transpose": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "norm": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "type": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]},{"level":"E","eq":["E"]},{"level":"F","eq":["F"]},{"level":"I","eq":["I"]},{"level":"M","eq":["M"]},{"level":"O","eq":["O"]},{"level":"e","eq":["e"]},{"level":"f","eq":["f"]},{"level":"i","eq":["i"]},{"level":"m","eq":["m"]},{"level":"o","eq":["o"]},{"level":"string","type":"string","error":true}],"edited":true}
+      }
+    },
+    "chol": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "pivot": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    },
+    "chol2inv": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "size": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "qr": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]},
+        "lapack": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qrQ": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "complete": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "dvec": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+      }
+    },
+    "qrR": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "complete": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qrX": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "complete": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncol": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "qrCoef": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "qrQy": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "qrQty": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "qrResid": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "qrFitted": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "k": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "qrSolve": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    },
+    "solve": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    },
+    "det": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "determinant": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "logarithm": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "rcond": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "norm": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"I","eq":["I"]},{"level":"O","eq":["O"]}]},
+        "triangular": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "uplo": {"levels":[{"level":"default","absent":true},{"level":"L","eq":["L"]},{"level":"U","eq":["U"]}]}
+      }
+    },
+    "svd": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "nu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "nv": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "kappa": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [["method","triangular"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "norm": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]},{"level":"E","eq":["E"]},{"level":"F","eq":["F"]},{"level":"I","eq":["I"]},{"level":"M","eq":["M"]},{"level":"O","eq":["O"]},{"level":"e","eq":["e"]},{"level":"f","eq":["f"]},{"level":"i","eq":["i"]},{"level":"m","eq":["m"]},{"level":"o","eq":["o"]}]},
+        "method": {"levels":[{"level":"default","absent":true},{"level":"direct","eq":["direct"]},{"level":"qr","eq":["qr"]}]},
+        "triangular": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "uplo": {"levels":[{"level":"default","absent":true},{"level":"L","eq":["L"]},{"level":"U","eq":["U"]}]}
+      }
+    },
+    "ginv": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    },
+    "eigen": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "symmetric": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "onlyValues": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "schur": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "expm": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"},{"levels":{"method":"Pade","@scaleHuge":"yes"},"reason":"expm::expm(method = \"Pade\") does not return on a matrix of entries near 1e300 (no answer in 60 s on a 2 x 2 matrix, 1.35.1 P2, experiments/check1351-p2-log.md; the loop is compiled code, which R's time limit does not stop): R gives nothing to compare with"},{"levels":{"method":"PadeO","@scaleHuge":"yes"},"reason":"expm::expm(method = \"PadeO\") does not return on a matrix of entries near 1e300 (no answer in 60 s on a 2 x 2 matrix, 1.35.1 P2, experiments/check1351-p2-log.md; the loop is compiled code, which R's time limit does not stop): R gives nothing to compare with"},{"levels":{"method":"Taylor","@scaleHuge":"yes"},"reason":"expm::expm(method = \"Taylor\") does not return on a matrix of entries near 1e300 (no answer in 60 s on a 2 x 2 matrix, 1.35.1 P2, experiments/check1351-p2-log.md; the loop is compiled code, which R's time limit does not stop): R gives nothing to compare with"},{"levels":{"method":"TaylorO","@scaleHuge":"yes"},"reason":"expm::expm(method = \"TaylorO\") does not return on a matrix of entries near 1e300 (no answer in 60 s on a 2 x 2 matrix, 1.35.1 P2, experiments/check1351-p2-log.md; the loop is compiled code, which R's time limit does not stop): R gives nothing to compare with"}],
+      "factors": {
+        "method": {"levels":[{"level":"default","absent":true},{"level":"Higham08","eq":["Higham08"]},{"level":"Higham08.b","eq":["Higham08.b"]},{"level":"Pade","eq":["Pade"]},{"level":"PadeO","eq":["PadeO"]},{"level":"Taylor","eq":["Taylor"]},{"level":"TaylorO","eq":["TaylorO"]}]},
+        "order": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "matMul": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "add": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "subtract": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "multiply": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "divide": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "outer": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {
+        "fun": {"levels":[{"level":"default","absent":true},{"level":"*","eq":["*"]},{"level":"+","eq":["+"]},{"level":"-","eq":["-"]},{"level":"/","eq":["/"]},{"level":"^","eq":["^"]},{"level":"given","type":"any"}]}
+      }
+    },
+    "t": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "diag": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [["ncol","nrow"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {
+        "nrow": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "ncol": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true}
+      }
+    },
+    "cbind": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "rbind": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "matrix": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [["ncol","nrow"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {
+        "nrow": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "ncol": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "byrow": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "kronecker": {
+      "axes": ["na","single","smallN","scaleHuge","scaleTiny","pow2"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"}],
+      "factors": {}
+    },
+    "seq": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "by": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lengthOut": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2},{"level":"noninteger","eq":[2.5,3.5],"rep":3.5}],"edited":true}
+      }
+    },
+    "lu": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {}
+    },
+    "prcomp": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a 1 x 1 matrix (or one value) is not of size 2 to 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant matrix has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant matrix has no outlier"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant matrix is singular anyway (rank 1)"}],
+      "factors": {
+        "center": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]},{"level":"given","type":"any"}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]},{"level":"given","type":"any"}]},
+        "rank": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2}],"edited":true},
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    }
+  }
+}

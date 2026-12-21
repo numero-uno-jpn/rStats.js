@@ -1,0 +1,30 @@
+Warning message:
+In coxme.control(...) : For numerical accuracy, tolerance should be < eps
+Warning message:
+In coxme.control(...) : For numerical accuracy, tolerance should be < eps
+Warning message:
+In coxme.control(...) : For numerical accuracy, tolerance should be < eps
+                     df         trace
+sparse    60.0851738826 60.2997603116
+dense     60.1439653271 60.1439653271
+intercept 31.6167248779 31.6167248779
+Cox mixed-effects model fit by maximum likelihood
+  Data: d
+  events, n = 295, 400
+  Iterations= 0 7 
+                    NULL Integrated    Fitted
+Log-likelihood -1466.592  -1451.049 -1384.639
+
+                   Chisq    df          p   AIC    BIC
+Integrated loglik  31.08  1.00 2.4701e-08 29.08   25.4
+ Penalized loglik 163.91 60.09 1.4451e-11 43.73 -177.8
+
+Model:  Surv(time, status) ~ x + (1 + x | g1) 
+Fixed coefficients
+       coef exp(coef)   se(coef)    z       p
+x 0.4524805  1.572207 0.09905745 4.57 4.9e-06
+
+Random effects
+ Group Variable  Std Dev   Variance  Corr     
+ g1    Intercept 0.4472136 0.2000000 0.1000000
+       x         0.5477226 0.3000000          

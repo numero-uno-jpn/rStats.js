@@ -1,0 +1,4150 @@
+[
+{
+"function": "alias",
+"file": "functions/models/alias.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmFormulaResult, options?: { complete?: boolean; partial?: boolean; }): AliasResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": "Fitted linear model whose coefficient aliasing is examined."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ complete?: boolean; partial?: boolean; }",
+"required": false,
+"description": "Set `complete` and `partial` to request exact dependencies and estimate correlations.",
+"options": [
+{
+"id": "complete",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+},
+{
+"id": "partial",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "betaregConfint",
+"file": "functions/models/betareg-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BetaregResult, options?: BetaregConfintOptions): BetaregConfintResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BetaregResult",
+"required": true,
+"description": "Result returned by {@link betareg}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BetaregConfintOptions",
+"required": false,
+"description": "See {@link BetaregConfintOptions}; `level` is the confidence level.",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level (default 0.95)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "betaregPredict",
+"file": "functions/models/betareg-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BetaregResult, options?: BetaregPredictOptions): number[] | number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BetaregResult",
+"required": true,
+"description": "Result returned by {@link betareg}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BetaregPredictOptions",
+"required": false,
+"description": "See {@link BetaregPredictOptions}; may include `newdata`, prediction `type`, and evaluation points `at`.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "New data (default: the rows of the fit)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"density\" | \"link\" | \"parameters\" | \"precision\" | \"probability\" | \"quantile\" | \"response\" | \"variance\"",
+"description": "`\"response\"` (the mean, default), `\"link\"`, `\"precision\"`, `\"variance\"`, `\"parameters\"` (rows of [mu, phi]),\n`\"density\"`, `\"probability\"` or `\"quantile\"` (at `at`)."
+},
+{
+"id": "at",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Where `\"density\"`, `\"probability\"` and `\"quantile\"` are evaluated (default 0.5)."
+},
+{
+"id": "elementwise",
+"type": "boolean",
+"tsType": "boolean",
+"description": "One value of `at` per row (a vector) or every value at every row (a matrix of rows x at). Default: per row when\n`at` has as many values as there are rows, else the matrix (as R)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "betaregResiduals",
+"file": "functions/models/betareg-residuals.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BetaregResult, options?: BetaregResidualsOptions): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BetaregResult",
+"required": true,
+"description": "Result returned by {@link betareg}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BetaregResidualsOptions",
+"required": false,
+"description": "See {@link BetaregResidualsOptions}; selects the residual definition.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"deviance\" | \"pearson\" | \"quantile\" | \"response\" | \"sweighted\" | \"sweighted2\" | \"weighted\"",
+"description": "`\"quantile\"` (default), `\"deviance\"`, `\"pearson\"`, `\"response\"`, `\"weighted\"`, `\"sweighted\"` or `\"sweighted2\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "betaregSummary",
+"file": "functions/models/betareg-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BetaregResult): BetaregSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BetaregResult",
+"required": true,
+"description": "Result returned by {@link betareg}."
+}
+]
+}
+]
+},
+{
+"function": "betareg",
+"file": "functions/models/betareg.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: BetaregOptions): BetaregResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the response and predictor columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BetaregOptions",
+"required": false,
+"description": "See {@link BetaregOptions}.",
+"options": [
+{
+"id": "link",
+"type": "string",
+"tsType": "BetaregLink",
+"description": "Link of the mean (default `\"logit\"`)."
+},
+{
+"id": "linkPhi",
+"type": "string",
+"tsType": "BetaregPhiLink",
+"description": "Link of the precision phi (default `\"identity\"` for `y ~ x`, `\"log\"` for `y ~ x | z`)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "BetaregType",
+"description": "Estimator: `\"ML\"` (default), `\"BC\"` (bias-corrected) or `\"BR\"` (bias-reduced), as Kosmidis and Firth (2010)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Case weights, one per row of `data` (non-negative), or the name of a column of `data`."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, DesignContrast>",
+"description": "A contrast per factor of the formula (default treatment contrasts)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "R's limit on the iterations of its optimiser (BFGS, default 5000), which R follows by up to 200 Fisher scoring\niterations (its `fsmaxit`), so that a small `maxit` does not stop the fit short of the ma…"
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "btAbilities",
+"file": "functions/models/bt-abilities.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BtmResult): BtAbilitiesResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BtmResult",
+"required": true,
+"description": "Bradley–Terry model result returned by the fitting function."
+}
+]
+}
+]
+},
+{
+"function": "btm",
+"file": "functions/models/btm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(contests: DataFrame, options: BtmOptions): BtmResult",
+"arguments": [
+{
+"id": "contests",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "one row per contest, or per pair with the numbers of wins"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BtmOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "outcome",
+"type": "typescript-type",
+"tsType": "readonly [string, string] | string",
+"description": "The outcome: two columns of wins (`[win1, win2]`, as `cbind(win1, win2)`) or one column, 1 when player1 won."
+},
+{
+"id": "player1",
+"type": "string",
+"tsType": "string",
+"description": "The column of the first player of each contest."
+},
+{
+"id": "player2",
+"type": "string",
+"tsType": "string",
+"description": "The column of the second player."
+},
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"description": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by th…"
+},
+{
+"id": "predictors",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "Player covariates: one row per player, in the order of `levels`."
+},
+{
+"id": "levels",
+"type": "level-list-or-map",
+"tsType": "Readonly<Record<string, readonly LevelValue[]>> | readonly LevelValue[]",
+"description": "The players in order (default: the sorted distinct players of both columns; players are matched by their text, so\nnumbers may be given). As an object (1.46.0), `{ players: [...], outcome: [<value when…",
+"keys": [
+{
+"key": "players",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The players in order (the distinct players of both player columns)."
+},
+{
+"key": "outcome",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary"
+},
+"description": "[<value when player1 lost>, <value when player1 won>], for a one-column outcome of labels."
+}
+],
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+}
+},
+{
+"id": "contestCovariates",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly [string, string]>>",
+"description": "Contest-level variables specific to each player: name -> [column for player1, column for player2]."
+},
+{
+"id": "refcat",
+"type": "string",
+"tsType": "string",
+"description": "The reference player, whose ability is 0 (default the first level)."
+},
+{
+"id": "link",
+"type": "string",
+"tsType": "\"cauchit\" | \"logit\" | \"probit\"",
+"description": "The link (default `\"logit\"`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clmAnova",
+"file": "functions/models/clm-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult, ...rest: (ClmAnovaOptions | OrdinalLikelihoodFit)[]): ClmAnovaResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+},
+{
+"id": "rest",
+"type": "typescript-type",
+"tsType": "(ClmAnovaOptions | OrdinalLikelihoodFit)[]",
+"required": true,
+"description": "More fits (likelihood-ratio tests), or the options of the one-fit table."
+}
+]
+}
+]
+},
+{
+"function": "clmConfint",
+"file": "functions/models/clm-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult, options?: ClmConfintOptions): ClmConfintResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClmConfintOptions",
+"required": false,
+"description": "The method, level and coefficients.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"profile\" | \"wald\"",
+"description": "`\"profile\"` (default: the location and scale coefficients) or `\"wald\"` (all)."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level. Default 0.95."
+},
+{
+"id": "parm",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "Coefficient names or 1-based positions among those of the method; omitted for all."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clmNominalTest",
+"file": "functions/models/clm-nominal-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult, options?: ClmTestOptions): ClmTestResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClmTestOptions",
+"required": false,
+"description": "The terms to test.",
+"options": [
+{
+"id": "scope",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The terms to test (labels of the location formula's terms); omitted for all."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clmPredict",
+"file": "functions/models/clm-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult, options?: ClmPredictOptions): ClmPredictResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClmPredictOptions",
+"required": false,
+"description": "New data, the type, standard errors, intervals and level.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "New data; omitted for the fitted rows. With the response in it, the predictions are for its categories."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"class\" | \"cum.prob\" | \"linear.predictor\" | \"prob\"",
+"description": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`."
+},
+{
+"id": "seFit",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Standard errors (delta method). Default false."
+},
+{
+"id": "interval",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Confidence intervals. Default false."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level. Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clmScaleTest",
+"file": "functions/models/clm-scale-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult, options?: ClmTestOptions): ClmTestResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClmTestOptions",
+"required": false,
+"description": "The terms to test.",
+"options": [
+{
+"id": "scope",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The terms to test (labels of the location formula's terms); omitted for all."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "clmSummary",
+"file": "functions/models/clm-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult): ClmSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+}
+]
+}
+]
+},
+{
+"function": "clmVcov",
+"file": "functions/models/clm-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult): ClmVcovResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult",
+"required": true,
+"description": "A fit returned by {@link clm}."
+}
+]
+}
+]
+},
+{
+"function": "clm",
+"file": "functions/models/clm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: ClmOptions): ClmResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"rating ~ temp + contact\"`; the response a factor (its levels in order)."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClmOptions",
+"required": false,
+"description": "The scale and nominal formulas, link, threshold structure, weights, start, contrasts and levels.",
+"options": [
+{
+"id": "scale",
+"type": "string",
+"tsType": "string",
+"description": "The scale model, a one-sided formula such as `\"~ temp\"` (an `offset()` allowed): σ_i = exp(z_iᵀζ)."
+},
+{
+"id": "nominal",
+"type": "string",
+"tsType": "string",
+"description": "The nominal effects, a one-sided formula such as `\"~ contact\"`: thresholds that depend on these variables (partial proportional odds)."
+},
+{
+"id": "link",
+"type": "string",
+"tsType": "ClmLink",
+"description": "The link. Default `\"logit\"` (the proportional odds model)."
+},
+{
+"id": "threshold",
+"type": "string",
+"tsType": "ClmThreshold",
+"description": "The structure of the thresholds. Default `\"flexible\"`."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Non-negative case weights, or the name of a data column."
+},
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Starting values c(alpha, beta, zeta), the aliased coefficients left out (R's order)."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, DesignContrast>",
+"description": "Contrasts for factors (all three formulas)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Explicit level orders (the response's too: the order of its categories).",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the response",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The categories lowest first (the order of the thresholds)."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "maxIter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199\n(the same fit as before 1.34.0); 0 evaluates the model at `start` without a step (R tak…"
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "countsToBinomial",
+"file": "functions/models/counts-to-binomial.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: readonly (readonly number[])[], levels: readonly string[]): CountsToBinomialResult",
+"arguments": [
+{
+"id": "table",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Pairwise outcome-count table."
+},
+{
+"id": "levels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"required": true,
+"description": "Ordered item or team labels corresponding to the rows and columns of `table`."
+}
+]
+}
+]
+},
+{
+"function": "cvGlmnet",
+"file": "functions/models/cv-glmnet.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CvGlmnetOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "foldid",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Fixed fold assignment for deterministic cross-validation."
+},
+{
+"id": "typeMeasure",
+"type": "string",
+"tsType": "\"auc\" | \"class\" | \"deviance\" | \"mae\" | \"mse\"",
+"description": "Loss or performance measure evaluated on held-out folds. One the family has not is replaced, with R's warning:\n\"class\" and \"auc\" by \"mse\" for gaussian and by \"deviance\" for poisson, \"auc\" by \"deviance…"
+},
+{
+"id": "grouped",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether fold-level scores are summarized before the cross-validation mean and standard error."
+},
+{
+"id": "keep",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether held-out predictions are retained."
+},
+{
+"id": "family",
+"type": "string",
+"tsType": "GlmnetFamily",
+"description": "Response distribution used for the penalized fit."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomi…",
+"keys": [
+{
+"key": "y",
+"appliesTo": "family binomial",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<0 value>, <1 value>]."
+},
+{
+"key": "y",
+"appliesTo": "family multinomial",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "y"
+},
+"description": "The order of the classes."
+}
+]
+},
+{
+"id": "typeMultinomial",
+"type": "string",
+"tsType": "GlmnetMultiType",
+"description": "Penalty structure used for a multinomial fit."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Elastic-net mixing parameter between ridge and lasso penalties."
+},
+{
+"id": "lambda",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them)."
+},
+{
+"id": "nlambda",
+"type": "number",
+"tsType": "number",
+"description": "Requested number of penalty values in the automatic path."
+},
+{
+"id": "lambdaMinRatio",
+"type": "number",
+"tsType": "number",
+"description": "Ratio of the final to initial penalty in the automatic path."
+},
+{
+"id": "standardize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R…"
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether an unpenalized intercept is included."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "penaltyFactor",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R)."
+},
+{
+"id": "lowerLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\")."
+},
+{
+"id": "upperLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\")."
+},
+{
+"id": "dfmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not…"
+},
+{
+"id": "pmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larg…"
+},
+{
+"id": "fdev",
+"type": "number",
+"tsType": "number",
+"description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "devmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path)."
+},
+{
+"id": "thresh",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the penalized optimization."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "foldid",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Fixed fold assignment for deterministic cross-validation."
+},
+{
+"id": "typeMeasure",
+"type": "string",
+"tsType": "\"auc\" | \"class\" | \"deviance\" | \"mae\" | \"mse\"",
+"description": "Loss or performance measure evaluated on held-out folds. One the family has not is replaced, with R's warning:\n\"class\" and \"auc\" by \"mse\" for gaussian and by \"deviance\" for poisson, \"auc\" by \"deviance…"
+},
+{
+"id": "grouped",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether fold-level scores are summarized before the cross-validation mean and standard error."
+},
+{
+"id": "keep",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether held-out predictions are retained."
+},
+{
+"id": "family",
+"type": "string",
+"tsType": "\"binomial\" | \"multinomial\"",
+"description": "Response distribution used for the penalized fit."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomi…",
+"keys": [
+{
+"key": "y",
+"appliesTo": "family binomial",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<0 value>, <1 value>]."
+},
+{
+"key": "y",
+"appliesTo": "family multinomial",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "y"
+},
+"description": "The order of the classes."
+}
+]
+},
+{
+"id": "typeMultinomial",
+"type": "string",
+"tsType": "GlmnetMultiType",
+"description": "Penalty structure used for a multinomial fit."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Elastic-net mixing parameter between ridge and lasso penalties."
+},
+{
+"id": "lambda",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them)."
+},
+{
+"id": "nlambda",
+"type": "number",
+"tsType": "number",
+"description": "Requested number of penalty values in the automatic path."
+},
+{
+"id": "lambdaMinRatio",
+"type": "number",
+"tsType": "number",
+"description": "Ratio of the final to initial penalty in the automatic path."
+},
+{
+"id": "standardize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R…"
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether an unpenalized intercept is included."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "penaltyFactor",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R)."
+},
+{
+"id": "lowerLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\")."
+},
+{
+"id": "upperLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\")."
+},
+{
+"id": "dfmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not…"
+},
+{
+"id": "pmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larg…"
+},
+{
+"id": "fdev",
+"type": "number",
+"tsType": "number",
+"description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "devmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path)."
+},
+{
+"id": "thresh",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the penalized optimization."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dummyCoef",
+"file": "functions/models/dummy-coef.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmFormulaResult, data: DataFrame, options?: DummyCoefOptions): Record<string, { names: string[]; values: number[]; }>",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": "Linear-model fit returned by {@link lm } using a formula."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame used to construct the model matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DummyCoefOptions",
+"required": false,
+"description": "See {@link DummyCoefOptions}; controls the factor and coefficient coding.",
+"options": [
+{
+"id": "useNa",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Aliased coefficients as NaN instead of 0. Default `false`."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, ContrastName>",
+"description": "The contrasts the fit used (as for {@link lm }). Default: those the fit records."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "geeAnova",
+"file": "functions/models/gee-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GeeResult, options?: GeeAnovaOptions | GeeResult): GeeAnovaResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GeeResult",
+"required": true,
+"description": "Full GEE fit to summarize or compare."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GeeAnovaOptions | GeeResult",
+"required": false,
+"description": "Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test."
+}
+]
+}
+]
+},
+{
+"function": "geePredict",
+"file": "functions/models/gee-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GeeResult, options?: GeePredictOptions): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GeeResult",
+"required": true,
+"description": "Result returned by {@link geeglm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GeePredictOptions",
+"required": false,
+"description": "See {@link GeePredictOptions}; may provide new data, prediction scale, and a new offset.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "Optional data frame used to construct predictions."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "Prediction scale or covariance selection."
+},
+{
+"id": "newoffset",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Offset values for new observations."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "geeQIC",
+"file": "functions/models/gee-qic.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GeeResult): GeeQICResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GeeResult",
+"required": true,
+"description": "Result returned by {@link geeglm}."
+}
+]
+}
+]
+},
+{
+"function": "geeSummary",
+"file": "functions/models/gee-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GeeResult, options?: Record<string, never>): GeeSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GeeResult",
+"required": true,
+"description": "Result returned by {@link geeglm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Record<string, never>",
+"required": false,
+"description": "Reserved empty options object; no summary options are currently supported."
+}
+]
+}
+]
+},
+{
+"function": "geeVcov",
+"file": "functions/models/gee-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GeeResult, options?: GeeVcovOptions): GeeVcovResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GeeResult",
+"required": true,
+"description": "Result returned by {@link geeglm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GeeVcovOptions",
+"required": false,
+"description": "Selects robust or model-based coefficient covariance.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"naive\" | \"robust\"",
+"description": "Covariance matrix to return: robust sandwich or model-based."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "geeglm",
+"file": "functions/models/geeglm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options: GeeOptions): GeeResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula specifying the response and marginal mean predictors."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the response, predictors, and any named cluster or wave columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GeeOptions",
+"required": true,
+"description": "See {@link GeeOptions}; `id` identifies clusters and the remaining fields configure the working correlation, family, weights, offsets, and fitting controls.",
+"options": [
+{
+"id": "id",
+"type": "typescript-type",
+"tsType": "GeeId | string",
+"description": "Cluster identifier column or values."
+},
+{
+"id": "waves",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4)."
+},
+{
+"id": "family",
+"type": "typescript-type",
+"tsType": "GlmFamilyName | GlmFamilySpec",
+"description": "Response distribution used by the estimating equations."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row drop…",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a binomial response",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary"
+},
+"description": "[<0 value>, <1 value>]; a value not listed is missing."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor of the mean model",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference."
+}
+]
+},
+{
+"id": "link",
+"type": "typescript-type",
+"tsType": "GlmLink",
+"description": "Link function for the response mean."
+},
+{
+"id": "corstr",
+"type": "string",
+"tsType": "GeeCorrelation",
+"description": "Working correlation structure."
+},
+{
+"id": "std.err",
+"type": "string",
+"tsType": "\"san.se\"",
+"description": "Standard-error estimator requested for the coefficient covariance."
+},
+{
+"id": "zcor",
+"type": "numeric-vector-or-matrix",
+"tsType": "Sample | readonly (readonly number[])[]",
+"description": "User-supplied or fixed pairwise working-correlation values."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Prior observation weights."
+},
+{
+"id": "offset",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "scale.fix",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to hold the scale parameter fixed at scale.value."
+},
+{
+"id": "scale.value",
+"type": "number",
+"tsType": "number",
+"description": "Fixed scale parameter value when scale.fix is enabled."
+},
+{
+"id": "epsilon",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance: the iterations stop when every change of the coefficients, the correlation parameters and the scale is at most epsilon (absolute, as geepack's)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of fitting iterations."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "getInitial",
+"file": "functions/models/get-initial.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame): Record<string, number>",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Nonlinear-model formula containing a self-starting model."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame supplying the variables used by the formula."
+}
+]
+}
+]
+},
+{
+"function": "glmNbAnova",
+"file": "functions/models/glm-nb-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: (GlmNbFormulaResult | GlmNbResult)[]): GlmNbAnovaResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "(GlmNbFormulaResult | GlmNbResult)[]",
+"required": true,
+"description": "Two or more fits of {@link glmNb} to the same responses."
+}
+]
+}
+]
+},
+{
+"function": "glmNb",
+"file": "functions/models/glm-nb.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: GlmNbFormulaOptions): GlmNbFormulaResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmNbFormulaOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Levels per factor, as in {@link modelMatrix }: the keys are columns, the values in order (numbers and booleans may\nbe given; values not listed are missing, their rows dropped, as in R). On a binomial …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+"description": "Prior weights: an array parallel to the rows of `data` (null for missing), or the name of a numeric column."
+},
+{
+"id": "offset",
+"type": "typescript-type",
+"tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+"description": "Offset added to the linear predictor: an array parallel to the rows of `data`, or the name of a numeric column."
+},
+{
+"id": "link",
+"type": "typescript-type",
+"tsType": "GlmLink",
+"description": "The link (overrides the family object's): a name such as `\"logit\"` or `{ power: lambda }` (the quasi and\nnegative.binomial families only). As in R, any named link may be used with any family except `q…"
+},
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Starting coefficients (intercept first)."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, import(\"./modelMatrix.js\").ContrastName> | undefined",
+"description": "Contrast per factor, as in {@link modelMatrix }."
+},
+{
+"id": "initTheta",
+"type": "number",
+"tsType": "number",
+"description": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-matrix-or-vector",
+"tsType": "MatrixInput | Sample",
+"required": true,
+"description": "Predictors: a matrix (array of rows) or a vector (one predictor)."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "The counts."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmNbOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's\n`glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1`…",
+"keys": []
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Prior weights (non-negative)."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Offset added to the linear predictor."
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include an intercept (a column of ones before the columns of `x`). Default `true`."
+},
+{
+"id": "link",
+"type": "typescript-type",
+"tsType": "GlmLink",
+"description": "The link (overrides the family object's): a name such as `\"logit\"` or `{ power: lambda }` (the quasi and\nnegative.binomial families only). As in R, any named link may be used with any family except `q…"
+},
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Starting coefficients (intercept first)."
+},
+{
+"id": "initTheta",
+"type": "number",
+"tsType": "number",
+"description": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "glm",
+"file": "functions/models/glm.json",
+"overloads": [
+{
+"overload": "formula",
+"tsSignature": "(formula: string, data: DataFrame, options?: GlmFormulaOptions): GlmFormulaResult",
+"arguments": [
+{
+"id": "formula",
+"type": "formula",
+"tsType": "string",
+"required": true,
+"description": "Model formula. Examples include y ~ x1 * f and cbind(successes, failures) ~ dose."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Object containing the columns referenced by the formula, weights, and offset."
+},
+{
+"id": "options",
+"type": "glm-formula-options",
+"tsType": "GlmFormulaOptions | undefined",
+"required": false,
+"description": "Family, link, missing-row action, fitting controls, weights, offset, and factor coding.",
+"options": [
+{
+"id": "family",
+"type": "glm-family-name-or-spec",
+"tsType": "GlmFamilyName | GlmFamilySpec",
+"description": "Error distribution and variance family."
+},
+{
+"id": "link",
+"type": "glm-link",
+"tsType": "GlmLink",
+"description": "Link function overriding the family object's link. Named links or a power-link object are accepted."
+},
+{
+"id": "weights",
+"type": "numeric-vector-with-missing-or-column-name",
+"tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+"description": "Non-negative prior weights as an array parallel to data rows or the name of a numeric column."
+},
+{
+"id": "offset",
+"type": "numeric-vector-with-missing-or-column-name",
+"tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+"description": "Offset added to the linear predictor, as an array parallel to data rows or a numeric column name."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "Handling of rows with missing values. Omit drops rows; exclude also pads per-row extractor outputs; fail raises an error."
+},
+{
+"id": "start",
+"type": "sample-vector",
+"tsType": "Sample",
+"description": "Starting coefficients in model-matrix column order, including the intercept when present."
+},
+{
+"id": "epsilon",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance on relative deviance change."
+},
+{
+"id": "maxit",
+"type": "integer",
+"tsType": "number",
+"description": "Maximum number of iterations. Default 25; positive fractional values are truncated to an integer."
+},
+{
+"id": "contrasts",
+"type": "factor-contrast-name-map",
+"tsType": "Record<string, import(\"./modelMatrix.js\").ContrastName> | undefined",
+"description": "Contrast coding per factor, using the model-matrix contrast definitions."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Explicit levels per factor, keyed by column, in order (R's `factor(x, levels = ...)`): values may be strings, numbers or booleans, matched by their text, and values not listed are missing (their rows …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a binomial response given as labels",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the failure, the others success."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+}
+]
+}
+]
+},
+{
+"overload": "matrix",
+"tsSignature": "(x: MatrixInput | Sample, y: MatrixInput | Sample | readonly (boolean | null | number | string)[], options?: GlmOptions): GlmResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-matrix-or-vector",
+"tsType": "MatrixInput | Sample",
+"required": true,
+"description": "Predictor design matrix or one-predictor vector. NaN values mark rows handled by naAction."
+},
+{
+"id": "y",
+"type": "numeric-vector-matrix-or-level-input",
+"tsType": "MatrixInput | Sample | readonly (boolean | null | number | string)[]",
+"required": true,
+"description": "Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction."
+},
+{
+"id": "options",
+"type": "glm-options",
+"tsType": "GlmOptions | undefined",
+"required": false,
+"description": "Family, link, weights, offset, starting coefficients, intercept, and fitting controls.",
+"options": [
+{
+"id": "family",
+"type": "glm-family-name-or-spec",
+"tsType": "GlmFamilyName | GlmFamilySpec",
+"description": "Error distribution and variance family."
+},
+{
+"id": "link",
+"type": "glm-link",
+"tsType": "GlmLink",
+"description": "Link function overriding the family object's link."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Non-negative prior weights, one per observation."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Offset added to the linear predictor, one per observation."
+},
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Starting coefficient values, intercept first."
+},
+{
+"id": "epsilon",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance on relative deviance change."
+},
+{
+"id": "maxit",
+"type": "integer",
+"tsType": "number",
+"description": "Maximum number of iterations. Default 25; positive fractional values are truncated to an integer."
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include an intercept column before the predictors."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "Handling of rows with missing values."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Binomial and quasibinomial families: the values of the response in order, `{ y: [<failure value>, <success value>] }`, as R's `glm(factor(y, levels = ...) ~ x)`; y may then hold strings, numbers or bo…",
+"keys": [
+{
+"key": "y",
+"appliesTo": "the binomial and quasibinomial families",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<failure value>, <success value>]."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "glmnetCoef",
+"file": "functions/models/glmnet-coef.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GlmnetScalarResult",
+"required": true,
+"description": ""
+},
+{
+"id": "s",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[] | undefined",
+"required": false,
+"description": ""
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: GlmnetMultinomialResult, s?: number | readonly number[]): Record<string, number[][]>",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GlmnetMultinomialResult",
+"required": true,
+"description": ""
+},
+{
+"id": "s",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[] | undefined",
+"required": false,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "glmnetPredict",
+"file": "functions/models/glmnet-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: GlmnetScalarResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GlmnetScalarResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newx",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmnetPredictOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "s",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Penalty value or values at which coefficients or predictions are requested."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "GlmnetPredictType",
+"description": "Prediction scale or output representation."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions & { type: \"class\"; }): string[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GlmnetMultinomialResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newx",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmnetPredictOptions & { type: \"class\"; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "s",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Penalty value or values at which coefficients or predictions are requested."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"class\"",
+"description": "Prediction scale or output representation."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }): number[][][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "GlmnetMultinomialResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newx",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }) | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "number | readonly number[]",
+"description": "Penalty value or values at which coefficients or predictions are requested."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"nonzero\" | \"response\"",
+"description": "Prediction scale or output representation."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "glmnet",
+"file": "functions/models/glmnet.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }): GlmnetScalarResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }) | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "family",
+"type": "string",
+"tsType": "\"binomial\" | \"gaussian\" | \"poisson\"",
+"description": "Response distribution used for the penalized fit."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomi…",
+"keys": [
+{
+"key": "y",
+"appliesTo": "family binomial",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<0 value>, <1 value>]."
+}
+]
+},
+{
+"id": "typeMultinomial",
+"type": "string",
+"tsType": "GlmnetMultiType",
+"description": "Penalty structure used for a multinomial fit."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Elastic-net mixing parameter between ridge and lasso penalties."
+},
+{
+"id": "lambda",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them)."
+},
+{
+"id": "nlambda",
+"type": "number",
+"tsType": "number",
+"description": "Requested number of penalty values in the automatic path."
+},
+{
+"id": "lambdaMinRatio",
+"type": "number",
+"tsType": "number",
+"description": "Ratio of the final to initial penalty in the automatic path."
+},
+{
+"id": "standardize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R…"
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether an unpenalized intercept is included."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "penaltyFactor",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R)."
+},
+{
+"id": "lowerLimits",
+"type": "typescript-type",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\")."
+},
+{
+"id": "upperLimits",
+"type": "typescript-type",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\")."
+},
+{
+"id": "dfmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not…"
+},
+{
+"id": "pmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larg…"
+},
+{
+"id": "fdev",
+"type": "number",
+"tsType": "number",
+"description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "devmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path)."
+},
+{
+"id": "thresh",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the penalized optimization."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmnetOptions & { family: \"binomial\"; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "family",
+"type": "string",
+"tsType": "\"binomial\"",
+"description": "Response distribution used for the penalized fit."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomi…",
+"keys": [
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "y"
+},
+"description": "[<0 value>, <1 value>]."
+}
+]
+},
+{
+"id": "typeMultinomial",
+"type": "string",
+"tsType": "GlmnetMultiType",
+"description": "Penalty structure used for a multinomial fit."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Elastic-net mixing parameter between ridge and lasso penalties."
+},
+{
+"id": "lambda",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them)."
+},
+{
+"id": "nlambda",
+"type": "number",
+"tsType": "number",
+"description": "Requested number of penalty values in the automatic path."
+},
+{
+"id": "lambdaMinRatio",
+"type": "number",
+"tsType": "number",
+"description": "Ratio of the final to initial penalty in the automatic path."
+},
+{
+"id": "standardize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R…"
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether an unpenalized intercept is included."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "penaltyFactor",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R)."
+},
+{
+"id": "lowerLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\")."
+},
+{
+"id": "upperLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\")."
+},
+{
+"id": "dfmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not…"
+},
+{
+"id": "pmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larg…"
+},
+{
+"id": "fdev",
+"type": "number",
+"tsType": "number",
+"description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "devmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path)."
+},
+{
+"id": "thresh",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the penalized optimization."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "GlmnetOptions & { family: \"multinomial\"; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "family",
+"type": "string",
+"tsType": "\"multinomial\"",
+"description": "Response distribution used for the penalized fit."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomi…",
+"keys": [
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "y"
+},
+"description": "The order of the classes."
+}
+]
+},
+{
+"id": "typeMultinomial",
+"type": "string",
+"tsType": "GlmnetMultiType",
+"description": "Penalty structure used for a multinomial fit."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Elastic-net mixing parameter between ridge and lasso penalties."
+},
+{
+"id": "lambda",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them)."
+},
+{
+"id": "nlambda",
+"type": "number",
+"tsType": "number",
+"description": "Requested number of penalty values in the automatic path."
+},
+{
+"id": "lambdaMinRatio",
+"type": "number",
+"tsType": "number",
+"description": "Ratio of the final to initial penalty in the automatic path."
+},
+{
+"id": "standardize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R…"
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether an unpenalized intercept is included."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative prior observation weights."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Known contribution to the linear predictor."
+},
+{
+"id": "penaltyFactor",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R)."
+},
+{
+"id": "lowerLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\")."
+},
+{
+"id": "upperLimits",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\")."
+},
+{
+"id": "dfmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not…"
+},
+{
+"id": "pmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larg…"
+},
+{
+"id": "fdev",
+"type": "number",
+"tsType": "number",
+"description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "devmax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path)."
+},
+{
+"id": "thresh",
+"type": "number",
+"tsType": "number",
+"description": "Convergence tolerance for the penalized optimization."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "line",
+"file": "functions/models/line.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y?: readonly number[], options?: { iter?: number; }): LineResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor values."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[] | undefined",
+"required": false,
+"description": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ iter?: number; }",
+"required": false,
+"description": "Controls the number of robust fitting iterations (`iter`).",
+"options": [
+{
+"id": "iter",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "loglin",
+"file": "functions/models/loglin.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(table: ArrayTable | NestedTable, margin: readonly (number | readonly (number | string)[] | string)[], options?: LoglinOptions): LoglinResult",
+"arguments": [
+{
+"id": "table",
+"type": "typescript-type",
+"tsType": "ArrayTable | NestedTable",
+"required": true,
+"description": "Contingency table, as an array or nested table."
+},
+{
+"id": "margin",
+"type": "typescript-type",
+"tsType": "readonly (number | readonly (number | string)[] | string)[]",
+"required": true,
+"description": "Margins defining the log-linear model, by dimension name or index."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoglinOptions",
+"required": false,
+"description": "See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.",
+"options": [
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Starting table (R's order, default all 1); zeros mark structural zeros, kept zero in the fit."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Convergence bound on the largest absolute difference between observed and fitted margins (default 0.1)."
+},
+{
+"id": "iter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of iterations (default 20)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "loglmAnova",
+"file": "functions/models/loglm-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: LoglmResult[]): LoglmAnovaResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "LoglmResult[]",
+"required": true,
+"description": "Two or more nested log-linear model fits to compare."
+}
+]
+}
+]
+},
+{
+"function": "loglmResiduals",
+"file": "functions/models/loglm-residuals.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LoglmResult, options?: LoglmResidualsOptions): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LoglmResult",
+"required": true,
+"description": "Result returned by {@link loglm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoglmResidualsOptions",
+"required": false,
+"description": "See {@link LoglmResidualsOptions}; selects the residual definition.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"deviance\" | \"pearson\" | \"response\"",
+"description": "`\"deviance\"` (default), `\"pearson\"` or `\"response\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "loglm",
+"file": "functions/models/loglm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: ArrayTable | DataFrame | NestedTable, options?: LoglmOptions): LoglmResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Log-linear model formula describing the margins to fit."
+},
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "ArrayTable | DataFrame | NestedTable",
+"required": true,
+"description": "Contingency table or data frame containing the variables."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoglmOptions",
+"required": false,
+"description": "See {@link LoglmOptions}; controls fitting and model-matrix construction.",
+"options": [
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Starting table (R's order of the table), zeros for structural zeros (each takes one degree of freedom off); with a\ntable `data` only."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "Convergence bound (default 0.1), passed to {@link loglin}."
+},
+{
+"id": "iter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of iterations (default 40)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the levels of factors of a data frame (default: sorted, a column of numbers numerically).",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "a factor (a column of the data frame)",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of its levels in the table."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mleConfint",
+"file": "functions/models/mle-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MleFit, options?: MleConfintOptions): { names: string[]; lower: number[]; upper: number[]; warnings: string[]; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MleFit",
+"required": true,
+"description": "Result returned by {@link mle}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MleConfintOptions",
+"required": false,
+"description": "See {@link MleConfintOptions}; selects parameters and the confidence level.",
+"options": [
+{
+"id": "parm",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"description": "The free parameters (names or 0-based indices). Default: all."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default `0.95`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"exact\" | \"spline\"",
+"description": "`\"exact\"` (default): the roots of the profile likelihood; `\"spline\"`: R's interpolation of its profile grid."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mleProfile",
+"file": "functions/models/mle-profile.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MleFit, options?: MleProfileOptions): MleProfile[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MleFit",
+"required": true,
+"description": "Result returned by {@link mle}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MleProfileOptions",
+"required": false,
+"description": "See {@link MleProfileOptions}; selects the parameter and profile-likelihood evaluation range.",
+"options": [
+{
+"id": "which",
+"type": "label-vector",
+"tsType": "readonly (number | string)[]",
+"description": "The free parameters to profile (names or 0-based indices). Default: all."
+},
+{
+"id": "maxsteps",
+"type": "number",
+"tsType": "number",
+"description": "The largest number of steps in each direction. Default `100`."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "zmax = qnorm(1 - alpha / 2). Default `0.01`."
+},
+{
+"id": "zmax",
+"type": "number",
+"tsType": "number",
+"description": "The largest |z| (default from `alpha`)."
+},
+{
+"id": "del",
+"type": "number",
+"tsType": "number",
+"description": "The step in standard errors. Default zmax / 5."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mleSummary",
+"file": "functions/models/mle-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MleFit): { names: string[]; estimate: number[]; stdError: number[]; m2logL: number; warnings: string[]; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MleFit",
+"required": true,
+"description": "Result returned by {@link mle}."
+}
+]
+}
+]
+},
+{
+"function": "mle",
+"file": "functions/models/mle.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(minuslogl: (p: MleParams) => number, options: MleOptions): MleFit",
+"arguments": [
+{
+"id": "minuslogl",
+"type": "typescript-type",
+"tsType": "(p: MleParams) => number",
+"required": true,
+"description": "Negative log-likelihood function evaluated at a named parameter record."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MleOptions",
+"required": true,
+"description": "See {@link MleOptions}; supplies starting values, bounds, fixed parameters, and optimizer controls.",
+"options": [
+{
+"id": "start",
+"type": "typescript-type",
+"tsType": "MleParams",
+"description": "The starting values of the parameters, by name (required: every parameter of the likelihood)."
+},
+{
+"id": "fixed",
+"type": "typescript-type",
+"tsType": "MleParams",
+"description": "Parameters held at given values."
+},
+{
+"id": "lower",
+"type": "typescript-type",
+"tsType": "MleParams",
+"description": "Lower bounds of free parameters (then L-BFGS-B)."
+},
+{
+"id": "upper",
+"type": "typescript-type",
+"tsType": "MleParams",
+"description": "Upper bounds of free parameters (then L-BFGS-B)."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "OptimMethod",
+"description": "optim's method. Default `\"BFGS\"`, or `\"L-BFGS-B\"` with bounds."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "OptimControl",
+"description": "optim's control."
+},
+{
+"id": "nobs",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations (for BIC): a whole number, as R's slot of class integer (a fraction is an error)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "modelTables",
+"file": "functions/models/model-tables.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: AovStrataFit | LmFormulaResult, data: DataFrame, options?: ModelTablesOptions): ModelTablesResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "AovStrataFit | LmFormulaResult",
+"required": true,
+"description": "Linear-model or stratified-ANOVA fit returned by the corresponding fitting function."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the observations used for the fit."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ModelTablesOptions",
+"required": false,
+"description": "See {@link ModelTablesOptions}; selects the terms and table statistics to report.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"effects\" | \"means\"",
+"description": "\"effects\" (default) or \"means\"."
+},
+{
+"id": "se",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also the standard errors (balanced designs). Default `false`."
+},
+{
+"id": "cterms",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The terms to tabulate. Default: all factor terms."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "multinomAnova",
+"file": "functions/models/multinom-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: MultinomResult[]): MultinomAnovaResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "MultinomResult[]",
+"required": true,
+"description": "At least two nested multinomial-model fits made from the same observations and response levels."
+}
+]
+}
+]
+},
+{
+"function": "multinomConfint",
+"file": "functions/models/multinom-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MultinomResult, options?: MultinomConfintOptions): MultinomConfintResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MultinomResult",
+"required": true,
+"description": "Result returned by {@link multinom}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MultinomConfintOptions",
+"required": false,
+"description": "See {@link MultinomConfintOptions}; sets the confidence level.",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level. Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "multinomPredict",
+"file": "functions/models/multinom-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MultinomResult, options?: MultinomPredictOptions): (null | string)[] | number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MultinomResult",
+"required": true,
+"description": "Result returned by {@link multinom}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MultinomPredictOptions",
+"required": false,
+"description": "See {@link MultinomPredictOptions}; may supply new data and choose class or probability output.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "New values of the predictors (default: the rows of the fit)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"class\" | \"probs\"",
+"description": "`\"class\"` (default): the most probable level; `\"probs\"`: the probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "multinomSummary",
+"file": "functions/models/multinom-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MultinomResult): MultinomSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MultinomResult",
+"required": true,
+"description": "Result returned by {@link multinom}."
+}
+]
+}
+]
+},
+{
+"function": "multinomVcov",
+"file": "functions/models/multinom-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MultinomResult): MultinomVcovResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MultinomResult",
+"required": true,
+"description": "Result returned by {@link multinom}."
+}
+]
+}
+]
+},
+{
+"function": "multinom",
+"file": "functions/models/multinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: MultinomOptions): MultinomResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Model formula with a categorical response and predictor terms."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the response and predictor columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MultinomOptions",
+"required": false,
+"description": "See {@link MultinomOptions}; includes weights, level order, contrasts, decay, and iteration limit.",
+"options": [
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`."
+},
+{
+"id": "decay",
+"type": "number",
+"tsType": "number",
+"description": "Weight decay: `decay` times the sum of squares of all coefficients (intercepts included) is added to −log L, as\nnnet's `decay`. Default 0."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the levels of factors (the response's first level is the reference category).",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the response or a factor",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference category (of the response: the base class)."
+}
+]
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, \"contr.helmert\" | \"contr.sum\" | \"contr.treatment\">",
+"description": "A contrast per factor predictor (default `\"contr.treatment\"`)."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of Newton iterations. Default 100."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "negativeBinomial",
+"file": "functions/models/negative-binomial.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(theta: number, link?: GlmLink): GlmFamilySpec",
+"arguments": [
+{
+"id": "theta",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "The shape (positive; `Infinity` is the Poisson limit)."
+},
+{
+"id": "link",
+"type": "typescript-type",
+"tsType": "GlmLink | undefined",
+"required": false,
+"description": "The link: `\"log\"` (default), `\"sqrt\"`, `\"identity\"`, another named link or a power link\n`{ power: lambda }` (R's `power(lambda)`)."
+}
+]
+}
+]
+},
+{
+"function": "nlsAnova",
+"file": "functions/models/nls-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: NlsResult[]): NlsAnovaResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "NlsResult[]",
+"required": true,
+"description": "Two or more nested fits to the same observations."
+}
+]
+}
+]
+},
+{
+"function": "nlsConfint",
+"file": "functions/models/nls-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NlsResult, options?: NlsConfintOptions): NlsConfintResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NlsResult",
+"required": true,
+"description": "A fitted nonlinear model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NlsConfintOptions",
+"required": false,
+"description": "Interval method, confidence level, and parameter names.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"profile\" | \"wald\"",
+"description": "Confidence-interval method; profile by default."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level between zero and one."
+},
+{
+"id": "parm",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Parameter names for which to compute intervals; omitted means all estimable parameters."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nlsPredict",
+"file": "functions/models/nls-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NlsResult, options: NlsPredictOptions): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NlsResult",
+"required": true,
+"description": "A fitted nonlinear model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NlsPredictOptions",
+"required": true,
+"description": "New predictor data.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "New data columns at which to evaluate the fitted expression."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nlsSummary",
+"file": "functions/models/nls-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NlsResult): NlsSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NlsResult",
+"required": true,
+"description": "A fitted nonlinear model."
+}
+]
+}
+]
+},
+{
+"function": "nlsVcov",
+"file": "functions/models/nls-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NlsResult): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NlsResult",
+"required": true,
+"description": "A fitted nonlinear model."
+}
+]
+}
+]
+},
+{
+"function": "nls",
+"file": "functions/models/nls.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: NlsOptions): NlsResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Response and nonlinear mean expression."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Numeric data columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NlsOptions",
+"required": false,
+"description": "Starting values, algorithm, weights, and convergence controls.",
+"options": [
+{
+"id": "start",
+"type": "typescript-type",
+"tsType": "Record<string, number>",
+"description": "Named initial parameter values."
+},
+{
+"id": "algorithm",
+"type": "string",
+"tsType": "NlsAlgorithm",
+"description": "Nonlinear least-squares algorithm."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row."
+},
+{
+"id": "lower",
+"type": "typescript-type",
+"tsType": "Record<string, number> | number | readonly number[]",
+"description": "Lower parameter bounds for the bounded algorithm."
+},
+{
+"id": "upper",
+"type": "typescript-type",
+"tsType": "Record<string, number> | number | readonly number[]",
+"description": "Upper parameter bounds for the bounded algorithm."
+},
+{
+"id": "control",
+"type": "typescript-type",
+"tsType": "NlsControl",
+"description": "Convergence controls."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "polrAnova",
+"file": "functions/models/polr-anova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: PolrResult[]): PolrAnovaResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "PolrResult[]",
+"required": true,
+"description": "Two or more nested fits, ordered from the smallest to the largest model."
+}
+]
+}
+]
+},
+{
+"function": "polrConfint",
+"file": "functions/models/polr-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PolrResult, options?: PolrConfintOptions): PolrConfintResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PolrResult",
+"required": true,
+"description": "A fit returned by {@link polr}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PolrConfintOptions",
+"required": false,
+"description": "The interval method, confidence level and selected slope parameters.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"profile\" | \"wald\"",
+"description": "Interval method. Default \"profile\"."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level. Default 0.95."
+},
+{
+"id": "parm",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "Slope names or 1-based slope positions. Omitted means all slopes."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "polrPredict",
+"file": "functions/models/polr-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PolrResult, options?: PolrPredictOptions): PolrPredictResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PolrResult",
+"required": true,
+"description": "A fit returned by {@link polr}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PolrPredictOptions",
+"required": false,
+"description": "New predictor columns, optional row labels, and the prediction type.",
+"options": [
+{
+"id": "newdata",
+"type": "data-frame",
+"tsType": "DataFrame",
+"description": "New predictor columns; omitted to return predictions for the fitted observations."
+},
+{
+"id": "rowNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Row labels for a new data frame (default: \"1\", \"2\", ...)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"class\" | \"probs\"",
+"description": "Return the most likely category (default) or the category probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "polrSummary",
+"file": "functions/models/polr-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PolrResult): PolrSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PolrResult",
+"required": true,
+"description": "A fit returned by {@link polr}."
+}
+]
+}
+]
+},
+{
+"function": "polrVcov",
+"file": "functions/models/polr-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PolrResult): PolrVcovResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PolrResult",
+"required": true,
+"description": "A fit returned by {@link polr}."
+}
+]
+}
+]
+},
+{
+"function": "polr",
+"file": "functions/models/polr.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: PolrOptions): PolrResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "A formula such as `\"rating ~ treatment + age\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data frame: an object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PolrOptions",
+"required": false,
+"description": "The link, weights, offset, starts, contrasts and optimisation controls.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "PolrMethod",
+"description": "Cumulative link. Default `\"logistic\"`."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "Sample | string",
+"description": "Non-negative prior weights, or the name of a data column."
+},
+{
+"id": "offset",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Offset added to the linear predictor."
+},
+{
+"id": "start",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Initial slopes followed by the ordered cut-points."
+},
+{
+"id": "contrasts",
+"type": "typescript-type",
+"tsType": "Record<string, \"contr.helmert\" | \"contr.sum\" | \"contr.treatment\">",
+"description": "Contrasts for categorical predictors."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "Explicit response and predictor levels.",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the response",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The categories lowest first (the order of the thresholds)."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum optimisation iterations, a positive integer (as multinom's; R's polr takes 0 or less and returns its start). Default `2000`."
+},
+{
+"id": "reltol",
+"type": "number",
+"tsType": "number",
+"description": "Relative optimisation tolerance. Default `1e-15`."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "proj",
+"file": "functions/models/proj.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmFormulaResult, options?: ProjOptions): ProjResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmFormulaResult",
+"required": true,
+"description": "Fitted linear-model or ANOVA-strata result."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ProjOptions | undefined",
+"required": false,
+"description": "See {@link ProjOptions}; controls the projection calculation.",
+"options": [
+{
+"id": "onedf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "One column per coefficient instead of per term. Default `false`."
+},
+{
+"id": "unweightedScale",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "AovStrataFit",
+"required": true,
+"description": "ANOVA-strata fit returned by {@link aov } with an Error() term."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ProjOptions | undefined",
+"required": false,
+"description": "See {@link ProjOptions}.",
+"options": [
+{
+"id": "onedf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "One column per coefficient instead of per term. Default `false`."
+},
+{
+"id": "unweightedScale",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "psiBisquare",
+"file": "functions/models/psi-bisquare.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(u: PsiInput, options?: RlmPsiBisquareOptions): number | number[]",
+"arguments": [
+{
+"id": "u",
+"type": "numeric-scalar-or-vector",
+"tsType": "PsiInput",
+"required": true,
+"description": "Standardised residuals."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RlmPsiBisquareOptions",
+"required": false,
+"description": "Tuning constant and output selection.",
+"options": [
+{
+"id": "deriv",
+"type": "number",
+"tsType": "0 | 1",
+"description": "Return the derivative of psi instead of psi(u)/u. Default 0."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Tuning constant. Default 4.685."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "psiHampel",
+"file": "functions/models/psi-hampel.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(u: PsiInput, options?: RlmPsiHampelOptions): number | number[]",
+"arguments": [
+{
+"id": "u",
+"type": "numeric-scalar-or-vector",
+"tsType": "PsiInput",
+"required": true,
+"description": "Standardised residuals."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RlmPsiHampelOptions",
+"required": false,
+"description": "Three tuning points and output selection.",
+"options": [
+{
+"id": "deriv",
+"type": "number",
+"tsType": "0 | 1",
+"description": "Return the derivative of psi instead of psi(u)/u. Default 0."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "First corner. Default 2."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Second corner. Default 4."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Rejection point. Default 8."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "psiHuber",
+"file": "functions/models/psi-huber.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(u: PsiInput, options?: RlmPsiHuberOptions): PsiResult",
+"arguments": [
+{
+"id": "u",
+"type": "numeric-scalar-or-vector",
+"tsType": "PsiInput",
+"required": true,
+"description": "Standardised residuals."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RlmPsiHuberOptions",
+"required": false,
+"description": "Tuning constant and output selection.",
+"options": [
+{
+"id": "deriv",
+"type": "number",
+"tsType": "0 | 1",
+"description": "Return the derivative of psi instead of psi(u)/u. Default 0."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Huber tuning constant. Default 1.345."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qvcalc",
+"file": "functions/models/qvcalc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(object: BtAbilitiesResult | { estimate: readonly number[]; vcov: readonly (readonly number[])[]; names?: readonly string[]; }): QvcalcResult",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "BtAbilitiesResult | { estimate: readonly number[]; vcov: readonly (readonly number[])[]; names?: readonly string[]; }",
+"required": true,
+"description": "Bradley–Terry ability result or a named estimate vector with its covariance matrix."
+}
+]
+}
+]
+},
+{
+"function": "replications",
+"file": "functions/models/replications.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame): ReplicationsResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula describing the factors whose cell replication counts are requested."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the factor columns."
+}
+]
+}
+]
+},
+{
+"function": "rlmSummary",
+"file": "functions/models/rlm-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RlmResult, options?: Record<string, never>): RlmSummaryResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RlmResult",
+"required": true,
+"description": "A fit returned by {@link rlm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Record<string, never>",
+"required": false,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "rlmVcov",
+"file": "functions/models/rlm-vcov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RlmResult, options?: Record<string, never>): RlmVcovResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RlmResult",
+"required": true,
+"description": "A fit returned by {@link rlm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Record<string, never>",
+"required": false,
+"description": ""
+}
+]
+}
+]
+}
+]

@@ -1,0 +1,20 @@
+# Issue #579 round 2: the items the outside reader left undecided, run on x86_64 R 4.6.2 (log: experiments/issue579-log.md)
+suppressPackageStartupMessages({ library(epiR); library(jsonlite) })
+out <- list()
+tryv <- function(expr) tryCatch(expr, error = function(e) paste("error:", conditionMessage(e)))
+# R027 / D0192: the reported 37, and the neighbourhood of the call
+out$qbinom <- qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)
+out$qbinom_logp <- sapply(c(-1e3, -1e4, -1e5, -1e6, -1e8, -1e10, -Inf), function(lp) qbinom(lp, 1e5, 0.01, log.p = TRUE))
+out$pbinom0_log <- pbinom(0, 1e5, 0.01, log.p = TRUE)
+out$pbinom37_log <- pbinom(37, 1e5, 0.01, log.p = TRUE)
+# R029 / D0231: besselY at large x, a fractional order, and its neighbours
+out$besselY <- sapply(c(-2.75, -2.5, -2, 0, 2.75), function(nu) besselY(1e6, nu))
+out$besselJ <- sapply(c(-2.75, 2.75), function(nu) besselJ(1e6, nu))
+out$versions <- c(R = R.version.string, epiR = as.character(packageVersion("epiR")))
+# R038 / D0662: the calls of the oracle (n and power both given) and the boundary powers with n to solve for
+out$ninfc_n_and_power0 <- tryv(epi.ssninfc(treat = .22, control = .20, sigma = .10, delta = .05, n = 120, power = 0, r = 1, nfractional = TRUE, alpha = .05))
+out$ninfc_n_and_power1 <- tryv(epi.ssninfc(treat = .22, control = .20, sigma = .10, delta = .05, n = 120, power = 1, r = 1, nfractional = TRUE, alpha = .05))
+out$ninfc_power0 <- tryv(unlist(epi.ssninfc(treat = .22, control = .20, sigma = .10, delta = .05, n = NA, power = 0, r = 1, nfractional = TRUE, alpha = .05)))
+out$ninfc_power1 <- tryv(unlist(epi.ssninfc(treat = .22, control = .20, sigma = .10, delta = .05, n = NA, power = 1, r = 1, nfractional = TRUE, alpha = .05)))
+out$ninfc_power_ok <- tryv(unlist(epi.ssninfc(treat = .22, control = .20, sigma = .10, delta = .05, n = NA, power = .8, r = 1, nfractional = TRUE, alpha = .05)))
+cat(toJSON(out, auto_unbox = TRUE, digits = NA, na = "string"))

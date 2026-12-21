@@ -1,0 +1,80 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-io-readxl.R (1.36.0, Issue #586): readxl's read_excel and excel_sheets on their options and the workbook read (extra factor dataset: the workbooks of test/fixtures/io/xlsx/ that oracle/io-xlsx.mjs wrote, and readxl's own examples).",
+  "seeds": [
+    1351001,
+    1351002
+  ],
+  "functions": {
+    "read_excel": {
+      "export": "readXlsx",
+      "factors": [
+        "sheet",
+        "range",
+        "colNames",
+        "colTypes",
+        "na",
+        "trimWs",
+        "skip",
+        "nMax",
+        "guessMax",
+        "dataset"
+      ],
+      "r": {
+        "colNames": "col_names",
+        "colTypes": "col_types",
+        "trimWs": "trim_ws",
+        "nMax": "n_max",
+        "guessMax": "guess_max"
+      },
+      "extra": {
+        "dataset": [
+          "default",
+          "date1904",
+          "names",
+          "layout",
+          "sheets",
+          "guess2",
+          "na",
+          "serials",
+          "stored",
+          "readxl-datasets",
+          "readxl-deaths",
+          "readxl-type-me",
+          "readxl-clippy",
+          "readxl-geometry"
+        ]
+      },
+      "custom": [
+        "sheet",
+        "range",
+        "colNames",
+        "colTypes",
+        "na"
+      ]
+    },
+    "excel_sheets": {
+      "export": "excelSheets",
+      "factors": [
+        "dataset"
+      ],
+      "extra": {
+        "dataset": [
+          "default",
+          "date1904",
+          "names",
+          "layout",
+          "sheets",
+          "guess2",
+          "na",
+          "serials",
+          "stored",
+          "readxl-datasets",
+          "readxl-deaths",
+          "readxl-type-me",
+          "readxl-clippy",
+          "readxl-geometry"
+        ]
+      }
+    }
+  }
+}

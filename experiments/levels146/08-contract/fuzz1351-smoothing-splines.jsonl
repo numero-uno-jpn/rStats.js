@@ -1,0 +1,9 @@
+{"experiment":"fuzz1351-smoothing-splines","fn":"bs","index":19,"property":"na-row","opts":{"df":2,"intercept":true},"detail":["basis: length 40 -> 45"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"ns","index":101,"property":"na-row","opts":{"intercept":false,"Boundary.knots":[0,0]},"detail":["basis: length 15 -> 18"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"ns","index":108,"property":"na-row","opts":{"knots":0,"Boundary.knots":[0,0]},"detail":["basis: length 20 -> 24"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"ns","index":115,"property":"na-row","opts":{"df":0,"intercept":true,"Boundary.knots":[1.62e+301,9.78e+301]},"detail":["basis: length 10 -> 12"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"ns","index":137,"property":"na-row","opts":{"df":2},"detail":["basis: length 8 -> 10"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"ns","index":159,"property":"na-row","opts":{"intercept":true,"knots":[1.00000010796384e+308,1.00000012e+308,1.00000012022078e+308],"Boundary.knots":[9.9999980574e+307,1.00000285686e+308]},"detail":["basis: length 50 -> 55"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"predict.basis","index":185,"property":"na-row","opts":[],"detail":["basis: length 30 -> 35"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"predict.basis","index":195,"property":"na-row","opts":[],"detail":["basis: length 16 -> 20"]}
+{"experiment":"fuzz1351-smoothing-splines","fn":"predict.spline","index":419,"property":"null-vs-nan","opts":{"deriv":2,"kind":"ppolySpline","period":["6.2831853071795858e-300"]},"detail":["y[0]: NaN -> 0","y[1]: NaN -> 0","y[2]: NaN -> 0","y[3]: NaN -> 0","y[4]: NaN -> 0"]}

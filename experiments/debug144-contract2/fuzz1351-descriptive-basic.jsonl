@@ -1,0 +1,132 @@
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":0,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":3,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":10,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":18,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":28,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"sum","index":32,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"prod","index":42,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"prod","index":45,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 9094.946728146173 -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"prod","index":56,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"prod","index":59,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"prod","index":63,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 0 -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mean","index":69,"property":"crash","opts":{"trim":1},"detail":{"call":"na-row null","error":{"name":"TypeError","message":"x is not iterable","at":"test/fuzz1351-descriptive-basic.test.ts:63"}}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mean","index":74,"property":"null-vs-nan","opts":{"trim":-0.1},"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mean","index":80,"property":"null-vs-nan","opts":{"na.rm":true,"trim":-0.1},"detail":["v[0]: 5.5e+300 -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mean","index":91,"property":"null-vs-nan","opts":{"trim":0.1},"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mean","index":97,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"weighted.mean","index":124,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 100000003.99999797 -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"weighted.mean","index":140,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"weighted.mean","index":143,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 0.00000823974609375 -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"weighted.mean","index":147,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 1.0637136606069712e-305 -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":230,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 6.132125854492188e-7"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":237,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1.0000000282700001e-292"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":244,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1e+308"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":248,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 100000000"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":255,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 95.36743259429932"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":258,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 9.536744117736817e+301"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"median","index":262,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.0000013246536254882813"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"range","index":282,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 100000398.52000001"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"range","index":286,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[1]: NaN -> 9.536770164867401e-299"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"range","index":293,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1.0000039852e-292"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":305,"property":"null-vs-nan","opts":[],"detail":["v[10]: NaN -> 1000000261.26"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":308,"property":"null-vs-nan","opts":[],"detail":["v[2]: NaN -> 199999999.19599998","v[3]: NaN -> 300000195.38448","v[4]: NaN -> 400000195.50048","v[5]: NaN -> 400000195.50048"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":311,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 4.0052e+302","v[2]: NaN -> 4.0452e+302","v[3]: NaN -> 4.0452e+302"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":314,"property":"null-vs-nan","opts":[],"detail":["v[50]: NaN -> 6.2252000000000005e-298"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":320,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> 1.3640000000000003e+300"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumsum","index":326,"property":"null-vs-nan","opts":[],"detail":["v[7]: NaN -> 667.5720645360947","v[8]: NaN -> 667.5720645360947"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":335,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":338,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> Infinity","v[4]: NaN -> Infinity","v[5]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":341,"property":"null-vs-nan","opts":[],"detail":["v[30]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":347,"property":"null-vs-nan","opts":[],"detail":["v[4]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":350,"property":"null-vs-nan","opts":[],"detail":["v[8]: NaN -> Infinity","v[9]: NaN -> Infinity","v[10]: NaN -> Infinity","v[11]: NaN -> Infinity","v[12]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cumprod","index":353,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> Infinity","v[2]: NaN -> Infinity","v[3]: NaN -> Infinity","v[4]: NaN -> Infinity","v[5]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":359,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 7.002","v[2]: NaN -> 7.002","v[3]: NaN -> 7.002","v[4]: NaN -> 7.002","v[5]: NaN -> 7.002"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":364,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 5.723000000000001"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":367,"property":"null-vs-nan","opts":[],"detail":["v[6]: NaN -> 9.536747741699219e+301","v[7]: NaN -> 9.536747741699219e+301","v[8]: NaN -> 9.536747741699219e+301"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":375,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 6.89983367919922e-306","v[6]: NaN -> 4.156482887268065e-304","v[7]: NaN -> 4.156482887268065e-304","v[8]: NaN -> 4.156482887268065e-304","v[9]: NaN -> 4.156482887268065e-304"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":378,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 95.36743450164795","v[2]: NaN -> 95.36743450164795","v[3]: NaN -> 95.36743450164795","v[4]: NaN -> 95.36743450164795","v[5]: NaN -> 95.36743450164795"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummax","index":384,"property":"null-vs-nan","opts":[],"detail":["v[20]: NaN -> 0.251"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cummin","index":389,"property":"null-vs-nan","opts":[],"detail":["v[50]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"fivenum","index":418,"property":"null-vs-nan","opts":[],"detail":["v[0]: 95.3674407749176 -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"fivenum","index":424,"property":"null-vs-nan","opts":[],"detail":["v[1]: 6.012916564941408e-7 -> 0","v[2]: 0.0000014805793762207033 -> 0.0000012378692626953128","v[3]: 0.00009613230228424072 -> 0.0000017232894897460937"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"fivenum","index":430,"property":"null-vs-nan","opts":[],"detail":["v[2]: 1.9926000000000002e+302 -> 0","v[3]: 3.9852000000000004e+302 -> 1.9926000000000002e+302"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"fivenum","index":435,"property":"null-vs-nan","opts":[],"detail":["v[0]: 2 -> 0","v[1]: 4 -> 0","v[2]: 8 -> 4","v[3]: 56 -> 10"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"fivenum","index":438,"property":"null-vs-nan","opts":[],"detail":["v[0]: 95.36743545532227 -> 0","v[1]: 95.36743927001953 -> 95.36743545532227"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"diff","index":498,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[2]: NaN -> 8","v[4]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"diff","index":507,"property":"null-vs-nan","opts":{"differences":2},"detail":["v[4]: NaN -> -1.935e+300","v[5]: NaN -> 3.87e+300","v[6]: NaN -> -1.935e+300","v[28]: NaN -> -1.935e+300"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"quantile","index":611,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[5]: NaN -> 99999998.391"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"IQR","index":638,"property":"null-vs-nan","opts":{"na.rm":false,"type":5},"detail":{"nan":{"name":"RangeError","message":"missing values and NaN's not allowed if 'na.rm' is FALSE","at":"src/descriptive/quantile.ts:122"},"null":"value"}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"IQR","index":643,"property":"null-vs-nan","opts":[],"detail":{"nan":{"name":"RangeError","message":"missing values and NaN's not allowed if 'na.rm' is FALSE","at":"src/descriptive/quantile.ts:122"},"null":"value"}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mad","index":669,"property":"na-row","opts":{"center":-1,"low":true,"high":false,"na.rm":false},"detail":["v[0]: NaN -> 1.482599970348e+308"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mad","index":688,"property":"null-vs-nan","opts":{"center":2,"constant":2,"low":false,"high":false},"detail":["v[0]: NaN -> 186.7348690032959"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mad","index":716,"property":"null-vs-nan","opts":{"constant":0.5,"low":false,"high":true,"na.rm":false},"detail":{"nan":{"name":"RangeError","message":"'partial' index 3 outside bounds","at":"src/descriptive/quantile.ts:225"},"null":"value"}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"mad","index":726,"property":"null-vs-nan","opts":{"constant":0,"low":false,"high":true,"na.rm":false},"detail":{"nan":{"name":"RangeError","message":"'partial' index 4 outside bounds","at":"src/descriptive/quantile.ts:225"},"null":"value"}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":763,"property":"null-vs-nan","opts":{"ties.method":"random","na.last":"keep"},"detail":["v[0]: 7 -> 9","v[1]: 14 -> 15","v[2]: 25 -> 27","v[3]: 48 -> 50","v[4]: 11 -> 12"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":807,"property":"na-row","opts":{"ties.method":"first","na.last":false},"detail":["v[0]: 12 -> 13","v[1]: 2 -> 3","v[2]: 14 -> 15","v[3]: 1 -> 2","v[4]: 17 -> 18"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":825,"property":"null-vs-nan","opts":{"ties.method":"max","na.last":true},"detail":["v[0]: 24 -> 25","v[1]: 24 -> 25","v[2]: 15 -> 16","v[3]: 15 -> 16","v[4]: 15 -> 16"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":834,"property":"na-row","opts":{"na.last":false},"detail":["v[0]: 3.5 -> 4.5","v[2]: 2 -> 3","v[3]: 3.5 -> 4.5"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":834,"property":"null-vs-nan","opts":{"na.last":false},"detail":["v[2]: 3 -> 2","v[4]: 2 -> 3"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cov","index":931,"property":"null-vs-nan","opts":{"method":"kendall"},"detail":["v[0]: NaN -> 8"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cor","index":966,"property":"null-vs-nan","opts":{"method":"spearman"},"detail":["v[0]: NaN -> 0.23124959432606407"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cor","index":988,"property":"null-vs-nan","opts":{"method":"spearman","use":"pairwise.complete.obs"},"detail":["v[0]: -0.6 -> -0.5454545454545454"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1133,"property":"null-vs-nan","opts":[],"detail":["values: length 4 -> 5","counts: length 4 -> 5"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1137,"property":"null-vs-nan","opts":{"useNA":"no"},"detail":["values: length 1 -> 2","counts: length 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1141,"property":"na-row","opts":{"useNA":"ifany"},"detail":["counts[1]: 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1141,"property":"null-vs-nan","opts":{"useNA":"ifany"},"detail":["values[1]: NaN -> 95.367431640625","counts[0]: 49 -> 2","counts[1]: 2 -> 49"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1154,"property":"null-vs-nan","opts":{"useNA":"ifany"},"detail":["values[2]: 4 -> 2","values[3]: 398.52000000000004 -> 4","values[4]: NaN -> 398.52000000000004","counts[1]: 4 -> 1","counts[3]: 1 -> 4"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1158,"property":"na-row","opts":{"useNA":"always"},"detail":["counts[4]: 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1158,"property":"null-vs-nan","opts":{"useNA":"always"},"detail":["values: length 5 -> 6","counts: length 5 -> 6"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1162,"property":"null-vs-nan","opts":{"useNA":"ifany"},"detail":["values[2]: 0.000095367431640625 -> 0.000003814697265625","values[3]: NaN -> 0.000095367431640625"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cut","index":1171,"property":"null-vs-nan","opts":{"include.lowest":false},"detail":["v[5]: NaN -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"cut","index":1211,"property":"null-vs-nan","opts":{"right":true,"include.lowest":false},"detail":["v[0]: 1 -> 2","v[2]: 3 -> 4","v[3]: 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"findInterval","index":1231,"property":"null-vs-nan","opts":{"rightmost.closed":true,"all.inside":true,"left.open":false},"detail":["v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"findInterval","index":1252,"property":"null-vs-nan","opts":{"rightmost.closed":false,"all.inside":false},"detail":["v[8]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"findInterval","index":1262,"property":"null-vs-nan","opts":{"rightmost.closed":false,"all.inside":true,"left.open":true},"detail":["v[2]: NaN -> 1","v[4]: NaN -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1483,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0.125"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1486,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0","v[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1489,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0","v[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1492,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0.2","v[6]: NaN -> 0.2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1495,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0","v[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1497,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0","v[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1500,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0.25","v[6]: NaN -> 0.25"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1503,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0","v[6]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ecdf","index":1506,"property":"null-vs-nan","opts":[],"detail":["v[5]: NaN -> 0.5","v[6]: NaN -> 0.5"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"density","index":1535,"property":"null-vs-nan","opts":{"from":-1,"to":0,"cut":-1,"na.rm":false,"bw":0.5,"kernel":"gaussian","weights":[4.99999720000157e-8,9.99999440000314e-9,3.99999776000125e-8,3.99999776000125e-8,1.99999888000063e-8,3.99999776000125e-8,9.99999440000314e-9,1.99999888000063e-8,0.999999440000314,2.99999832000094e-8,1.99999888000063e-8,3.99999776000125e-8,9.99999440000314e-9,3.99999776000125e-8,9.99999440000314e-9,3.99999776000125e-8,3.99999776000125e-8,4.99999720000157e-8,2.99999832000094e-8,1.99999888000063e-8]},"detail":{"nan":{"name":"RangeError","message":"'x' contains missing values","at":"src/descriptive/density.ts:216"},"null":"value"}}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ppoints","index":1719,"property":"na-row","opts":{"a":2},"detail":["v[0]: -0.5 -> -0.3333333333333333","v[2]: 0.5 -> 0.3333333333333333","v[3]: 1 -> 0.6666666666666666","v[4]: 1.5 -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ppoints","index":1725,"property":"na-row","opts":[],"detail":["v[0]: 0.19230769230769232 -> 0.14705882352941177","v[1]: 0.5 -> 0.38235294117647056","v[2]: 0.8076923076923077 -> 0.6176470588235294"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"qqnorm","index":1757,"property":"null-vs-nan","opts":[],"detail":["x[0]: -1.4941549086209047 -> -0.7478585947633022","x[1]: -0.9319713123431904 -> -0.4727891209922674","x[2]: -0.5716375251650858 -> -0.22988411757923205","x[3]: NaN -> -1.6906216295848977","x[4]: -0.2743914878600369 -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"qqnorm","index":1769,"property":"null-vs-nan","opts":[],"detail":["x[0]: -1.0491313979639707 -> -1.2815515655446004","x[1]: -0.2993069104656671 -> -0.643345405392917","x[2]: 1.0491313979639707 -> 1.2815515655446004","x[3]: NaN -> -0.20189347914185088","x[4]: 0.2993069104656671 -> 0.20189347914185074"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"qqnorm","index":1774,"property":"null-vs-nan","opts":[],"detail":["x[0]: -1.340755033690216 -> -1.2380803355471075","x[1]: -0.38532046640756773 -> -0.3511308347894644","x[2]: -1.1263911290388007 -> -1.0491313979639707","x[3]: -0.17637416478086135 -> -0.1479871097258389","x[4]: -1.0364333894937898 -> -0.967421566101701"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"qqnorm","index":1780,"property":"null-vs-nan","opts":[],"detail":["x[0]: 0.4399131656732339 -> 0.45785193101249516","x[1]: 0.4958503473474532 -> 0.5131546622659512","x[2]: -1.2265281200366098 -> -1.138523478460069","x[3]: -2.3263478740408408 -> -1.88950996033343","x[4]: 0.5533847195556727 -> 0.5700740851824606"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"boxplot.stats","index":1806,"property":"null-vs-nan","opts":{"coef":0.5,"do.conf":true,"do.out":true},"detail":["stats[1]: 100000000 -> 50000000","stats[4]: 100000000 -> 100000100","n: 3 -> 4","conf[0]: 99999954.38932873 -> 60499960.5","conf[1]: 100000045.61067127 -> 139500039.5"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"boxplot.stats","index":1829,"property":"null-vs-nan","opts":{"do.conf":true},"detail":["n: 5 -> 6","out: length 0 -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1840,"property":"null-vs-nan","opts":{"method":3},"detail":["v[0]: NaN -> -0.75"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1844,"property":"null-vs-nan","opts":[],"detail":["v[0]: 4.803528281055591 -> -3.3751191468865227"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1848,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1853,"property":"null-vs-nan","opts":[],"detail":["v[0]: 6.529470372473443 -> -4.608764982421588"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1862,"property":"null-vs-nan","opts":{"method":1},"detail":["v[0]: 0.7065380244866699 -> 1.1541368410494985"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Skew","index":1870,"property":"null-vs-nan","opts":[],"detail":["v[0]: 2.9754997156616843 -> -2.0585392163414475"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Kurt","index":1883,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> -0.08333333333333333"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Kurt","index":1887,"property":"null-vs-nan","opts":{"method":1},"detail":["v[0]: 0.24808847489422878 -> 1.1999999999931543"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Kurt","index":1892,"property":"null-vs-nan","opts":[],"detail":["v[0]: -1.4629120702303717 -> -1.4310051791231628"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Kurt","index":1901,"property":"null-vs-nan","opts":{"method":3},"detail":["v[0]: -1.68784135688415 -> -0.9207084208904243"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Kurt","index":1905,"property":"null-vs-nan","opts":{"method":1},"detail":["v[0]: 9.067102781906494 -> 3.1428571427612395"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Gmean","index":1927,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Gmean","index":1941,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 39.925931423073905 -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Gmean","index":1945,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Gmean","index":1952,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"Gmean","index":1955,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1963,"property":"null-vs-nan","opts":{"unbiased":true,"na.rm":true},"detail":["v[0]: 0.641633931076682 -> 1.7611930747616589"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1967,"property":"null-vs-nan","opts":{"unbiased":true,"na.rm":true},"detail":["v[0]: 7.342336914061915e-7 -> 0.2654912475194548"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1971,"property":"null-vs-nan","opts":{"unbiased":false,"na.rm":false},"detail":["v[0]: NaN -> 0.4944132324731755"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1975,"property":"null-vs-nan","opts":{"unbiased":false,"na.rm":true},"detail":["v[0]: 0.0000011009637388308412 -> 0.33166247903752993"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1979,"property":"null-vs-nan","opts":{"na.rm":false},"detail":["v[0]: NaN -> 0.6666666666666666"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1988,"property":"null-vs-nan","opts":{"na.rm":true},"detail":["v[0]: 8.251092118533287e-7 -> 0.494413232473867"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":1992,"property":"null-vs-nan","opts":{"unbiased":true},"detail":["v[0]: NaN -> 1.5075257028928846"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"CoefVar","index":2000,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 2.1213203435596424"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"MeanAD","index":2010,"property":"null-vs-nan","opts":[],"detail":["v[0]: 0 -> 2.7272727272727275"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"MeanAD","index":2017,"property":"null-vs-nan","opts":{"center":"mean"},"detail":["v[0]: 0 -> 3.995333333333334e+300"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"MeanAD","index":2024,"property":"null-vs-nan","opts":{"center":"mean"},"detail":["v[0]: 0.00000895500182593878 -> 90.82613091241745"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"MeanAD","index":2031,"property":"null-vs-nan","opts":{"center":0},"detail":["v[0]: 8.516693115234376e+295 -> 7.097244262695312e+295"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"MeanAD","index":2065,"property":"null-vs-nan","opts":{"center":0},"detail":["v[0]: 6.685256958007812e-7 -> 3.342628479003906e-7"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"qqline","index":2193,"property":"null-vs-nan","opts":{"datax":false,"distribution":"t3"},"detail":["intercept[0]: 9.536749297618866e+301 -> 4.768371772766113e+301","slope[0]: 7.769487655040834e+295 -> 6.2340431400501755e+301"]}

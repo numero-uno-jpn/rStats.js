@@ -1,0 +1,64 @@
+pretty n=2^31-1 : length ERROR cannot allocate vector of size 13.9 Gb 
+pretty n=2^24 : length 18600001 
+pretty n=1e6 : length 930001 
+pretty n=1e6 x=c(0,1) : length 1000001 
+pretty n=2^31-1 min.n=0 : length ERROR cannot allocate vector of size 13.9 Gb 
+tabulate 1, nbins 2^31-1 : length ERROR cannot allocate vector of size 8.0 Gb 
+tabulate 1, nbins 2^25 : length 33554432 
+tabulate bin 2^31-1 : length ERROR cannot allocate vector of size 8.0 Gb 
+tabulate bin 2^25 : length 33554432 
+smooth.spline nknots 4 : 5.990576299 
+smooth.spline nknots 4.000004 : WARNING bvalue()  mflag != 0: should never happen! 
+smooth.spline nknots 4.5 : WARNING bvalue()  mflag != 0: should never happen! 
+smooth.spline nknots 4.9 : WARNING bvalue()  mflag != 0: should never happen! 
+smooth.spline nknots 5 : 6.880850036 
+smooth.spline nknots 3.9 : WARNING bvalue()  mflag != 0: should never happen! 
+smooth.spline nknots 20.5 : ERROR cannot use more inner knots than unique 'x' values 
+diffinv lag 1 : 0 1 3 6 
+diffinv lag 1.000001 : 0 1 3 6 
+diffinv lag 1.5 : 0 1 3 6 
+diffinv lag 1.9 : 0 1 3 6 
+diffinv lag 2 : 0 0 1 2 4 6 
+diffinv lag 2.5 : 0 0 1 2 4 6 
+diffinv lag 0.5 : ERROR bad value for 'lag' or 'differences' 
+diffinv d 1.000001 : 0 1 3 6 
+diffinv d 1.5 : 0 1 3 6 
+diffinv d 2 :  0  0  1  4 10 
+diffinv d 2.5 :  0  0  1  4 10 
+diffinv lag 2 d 2 : 0 0 0 0 1 2 5 
+diffinv lag 1.5 xi 1 : 1 2 4 7 
+diffinv lag 1.5 xi 1:2 : ERROR 'xi' does not have the right length 
+diffinv d 1.5 xi 1 : 1 2 4 7 
+diffinv d 2.5 xi 1:2 :  1  2  4  8 15 
+mvrnorm n 1 : -0.1836433242 -0.6264538107 
+mvrnorm n 1.5 : ERROR non-conformable arguments 
+mvrnorm n 2 :  0.8356286124 -1.5952808021 -0.6264538107  0.1836433242 
+mvrnorm n 2.5 : WARNING data length [5] is not a sub-multiple or multiple of the number of rows [2] 
+mvrnorm n 3 : -1.5952808021 -0.3295077718  0.8204683841 -0.6264538107  0.1836433242 -0.8356286124 
+contrast trt.vs.ctrl ref 1 : b - a             c - a             0.666666666666666 4.33333333333333  
+contrast dunnett ref 1 : b - a             c - a             0.666666666666666 4.33333333333333  
+pairs ref 1 : a - b              a - c              b - c              -0.666666666666666 -4.33333333333333  -3.66666666666667  
+contrast trt.vs.ctrl ref 1 exclude 3 : b - a             0.666666666666666 
+contrast trt.vs.ctrl ref 1.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+contrast dunnett ref 1.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+pairs ref 1.5 : a - b              a - c              b - c              -0.666666666666666 -4.33333333333333  -3.66666666666667  
+contrast trt.vs.ctrl ref 1.5 exclude 3 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+contrast trt.vs.ctrl ref 2 : a - b              c - b              -0.666666666666666 3.66666666666667   
+contrast dunnett ref 2 : a - b              c - b              -0.666666666666666 3.66666666666667   
+pairs ref 2 : a - b              a - c              b - c              -0.666666666666666 -4.33333333333333  -3.66666666666667  
+contrast trt.vs.ctrl ref 2 exclude 3 : a - b              -0.666666666666666 
+contrast trt.vs.ctrl ref 2.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+contrast dunnett ref 2.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+pairs ref 2.5 : a - b              a - c              b - c              -0.666666666666666 -4.33333333333333  -3.66666666666667  
+contrast trt.vs.ctrl ref 2.5 exclude 3 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+contrast trt.vs.ctrl ref 3.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+contrast dunnett ref 3.5 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+pairs ref 3.5 : a - b              a - c              b - c              -0.666666666666666 -4.33333333333333  -3.66666666666667  
+contrast trt.vs.ctrl ref 3.5 exclude 3 : ERROR In trt.vs.ctrl.emmc(), 'ref' levels are out of range 
+clmm nAGQ 100.4 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ 100.5 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ 100.6 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ -100.4 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ -100.6 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ 3.5 : -41.39801917   4.00000000 
+clmm nAGQ -2.5 : -41.70270009  -2.00000000 

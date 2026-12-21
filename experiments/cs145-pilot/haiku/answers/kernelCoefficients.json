@@ -1,0 +1,87 @@
+{
+ "name": "kernelCoefficients",
+ "spec": "functions/timeseries/kernel-coefficients.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 1351,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2058,
+  "completion_tokens": 1075,
+  "total_tokens": 3133,
+  "cost": 0.00061793,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00061793,
+   "upstream_inference_prompt_cost": 0.00008043,
+   "upstream_inference_completions_cost": 0.0005375
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 706,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00061793,
+ "ms": 5770,
+ "written": {
+  "labels": 1,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "k",
+    "label": {
+     "en": "Kernel",
+     "ja": "核"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   }
+  ],
+  "details": [
+   "The result lists the kernel's coefficients for offsets -m through m, in that order, so its length is 2m + 1.",
+   "The function is not an R function. In R the same values are written k[-m:m].",
+   "The input k is validated with checkOptions against the known Kernel fields, so an object with an unrecognised field is rejected."
+  ],
+  "errors": [
+   {
+    "when": "the Kernel argument has a field that is not a known Kernel field",
+    "message": "unknown option 'extra' for kernelCoefficients",
+    "kind": "RangeError",
+    "call": [
+     {
+      "coef": [
+       0.5,
+       0.5
+      ],
+      "m": 1,
+      "name": "custom",
+      "extra": 1
+     }
+    ]
+   }
+  ]
+ }
+}

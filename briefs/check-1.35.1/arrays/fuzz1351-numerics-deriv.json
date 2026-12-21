@@ -1,0 +1,24 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-deriv.R (1.35.1 P2d: numDeriv's grad, hessian and jacobian of /numerics). The axes act on the point x. Extra factors: fn (the function, the same in R and in the test, by name; only +, -, *, / and sqrt, so that both sides evaluate it to the same bits: grad and hessian poly, rat, sqrt, rosen, nan (NaN for a larger first coordinate); jacobian lin, rat, sqrt, nan, len1 (one value)) and zero (one coordinate 0: the step eps where |x| < zeroTol).",
+ "seeds": [1351001, 1351002, 1351003],
+ "functions": {
+  "grad": {
+   "export": "grad",
+   "factors": ["method", "eps", "d", "zeroTol", "r", "fn", "zero", "@na", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+   "r": { "zeroTol": "zero.tol" },
+   "extra": { "fn": ["default", "rat", "sqrt", "rosen", "nan"], "zero": ["default", "yes"] }
+  },
+  "hessian": {
+   "export": "hessian",
+   "factors": ["method", "eps", "d", "zeroTol", "r", "fn", "zero", "@na", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+   "r": { "zeroTol": "zero.tol" },
+   "extra": { "fn": ["default", "rat", "sqrt", "rosen", "nan"], "zero": ["default", "yes"] }
+  },
+  "jacobian": {
+   "export": "jacobian",
+   "factors": ["method", "eps", "d", "zeroTol", "r", "fn", "zero", "@na", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+   "r": { "zeroTol": "zero.tol" },
+   "extra": { "fn": ["default", "rat", "sqrt", "nan", "len1"], "zero": ["default", "yes"] }
+  }
+ }
+}

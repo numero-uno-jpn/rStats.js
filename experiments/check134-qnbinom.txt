@@ -1,0 +1,27 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+qnbinom(0.5, 5e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.1999999999999999e+308
+qnbinom(0.5, 7e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.6800000000000001e+308
+qnbinom(0.5, 7.1e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.704e+308
+qnbinom(0.5, 7.2e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7280000000000001e+308
+qnbinom(0.5, 7.3e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7520000000000002e+308
+qnbinom(0.5, 7.34e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7616e+308
+qnbinom(0.5, 7.4e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7759999999999998e+308
+qnbinom(0.5, 7.48e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7952e+308
+qnbinom(0.5, 7.49e+306, prob = 0.04) = NaN; upper: NaN; 24 size = 1.7975999999999999e+308
+qnbinom(0.5, 7.5e+306, prob = 0.04) = NaN; upper: NaN; 24 size = Inf
+There were 20 warnings (use warnings() to see them)
+qnbinom(0.5, 1.2e+308, prob = 0.55) = 9.8181818181818176e+307
+qnbinom(0.5, 1.4e+308, prob = 0.45) = NaN
+Warning message:
+In qnbinom(0.5, s, prob = pr) : NaNs produced
+qnbinom(0.5, 7.3e306, mu = 24 * 7.3e306) = NaN
+Warning message:
+In qnbinom(0.5, 7.3e+306, mu = 24 * 7.3e+306) : NaNs produced
+qnbinom(0.5, 1e308, mu = 1e308) = NaN
+Warning message:
+In qnbinom(0.5, 1e+308, mu = 1e+308) : NaNs produced
+pnbinom(1.752e308, 7.3e306, prob = 0.04) = NaN
+Warning message:
+In pnbinom(1.752e+308, 7.3e+306, prob = 0.04) : NaNs produced
+pnbinom(1.68e308, 7e306, prob = 0.04) = 0.5
+R version 4.6.2 (2026-10-29) 

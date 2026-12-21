@@ -1,0 +1,61 @@
+a. confint boot nsim 1 perc : 
+            2.5 % 97.5 %
+.sig01         NA     NA
+.sigma         NA     NA
+(Intercept)    NA     NA
+a. confint boot nsim 1 norm : 
+            2.5 % 97.5 %
+.sig01         NA     NA
+.sigma         NA     NA
+(Intercept)    NA     NA
+a. confint boot nsim 2 norm : 
+                  2.5 %     97.5 %
+.sig01         8.338393  105.60984
+.sigma        45.907044   61.77952
+(Intercept) 1463.552541 1559.03273
+b. simulate newdata 0 rows : ERROR: Invalid grouping factor specification, Batch 
+c. newparams sigma 0 : 
+  sim_1
+1  1500
+2  1500
+3  1500
+c. newparams theta 0 : 
+     sim_1
+1 1504.874
+2 1507.383
+3 1505.758
+c. newparams theta negative : 
+     sim_1
+1 1511.139
+2 1513.648
+3 1512.022
+d. bootMer with failing FUN : 
+$t
+              (Intercept)
+[1,] 44.06234    1537.494
+[2,]       NA          NA
+[3,] 36.70607    1522.000
+[4,] 46.44667    1511.304
+[5,]       NA          NA
+[6,] 56.41872    1533.061
+
+$fail
+[1] 2
+
+$msgs
+
+odd statistic 
+            2 
+
+  warnings: some bootstrap runs failed (2/6) 
+e. confint boot parm by name, level 0.5 : 
+                  25 %     75 %
+.sigma        44.58791   51.803
+(Intercept) 1519.01329 1539.841
+f. confint boot nsim 0 : ERROR: (nsim <- as.integer(nsim[1])) > 0 is not TRUE 
+g. bootMer nsim 2.7 : 
+[1] 2 1
+h. simulate newdata missing Batch NA allow : 
+     sim_1
+1 1513.250
+2 1486.128

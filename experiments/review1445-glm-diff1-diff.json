@@ -1,0 +1,31 @@
+[
+ {
+  "id": "G1",
+  "file": "src/internal/nullableOptions.ts",
+  "line": 364,
+  "severity": "medium",
+  "summary": "The new NaN-as-NA check in checkOptions is applied to every numeric option, but NAN_OPTIONS omits several whole distribution families (dbinom/pbinom/qbinom/rbinom, dpois/ppois/qpois/rpois, dgeom/pgeom/qgeom/rgeom, dhyper/phyper/qhyper/rhyper, dsignrank/psignrank/qsignrank/rsignrank, dwilcox/pwilcox/qwilcox/rwilcox, dkumar/pkumar/qkumar/rkumar, and rmultinom), so a NaN parameter there now throws a RangeError even though the change's own rule says a distribution's parameter NaN must propagate (R returns NA).",
+  "expected": "T.dpois(1, {lambda: NaN}) and T.dbinom(1, {size: 10, prob: NaN}) should return NaN (R's NA), like the exempted dnorm/dexp/dgamma etc.; instead checkOptions throws \"option 'lambda' of dpois is NaN (R's NA)\". The exemption list is half done: every continuous distribution family is listed but these discrete/rank families were missed, so the same user action (passing NaN as a missing parameter) errors for one distribution and returns NA for another.",
+  "repro": "async (T) => {\n  const out = {};\n  try { out.pois = T.dpois(1, { lambda: NaN }); } catch (e) { out.pois = 'threw: ' + e.message; }\n  try { out.binom = T.dbinom(1, { size: 10, prob: NaN }); } catch (e) { out.binom = 'threw: ' + e.message; }\n  try { out.geom = T.dgeom(1, { prob: NaN }); } catch (e) { out.geom = 'threw: ' + e.message; }\n  return JSON.stringify(out);\n}",
+  "r": "print(dpois(1, NA))\nprint(dbinom(1, 10, NA))\nprint(dgeom(1, NA))",
+  "output": "undefined\n",
+  "rOutput": "[1] NA\n[1] NA\n[1] NA\n",
+  "verdict": "not_confirmed",
+  "reason": "The output is just \"undefined\" and shows neither the claimed RangeError (\"option 'lambda' of dpois is NaN\") nor any thrown messages; it does not demonstrate the described wrong behaviour, so the claim cannot be confirmed from this output.",
+  "fixedRepro": "async (T) => {\n  const out = {};\n  try { out.pois = T.dpois(1, { lambda: NaN }); } catch (e) { out.pois = 'threw: ' + e.message; }\n  try { out.binom = T.dbinom(1, { size: 10, prob: NaN }); } catch (e) { out.binom = 'threw: ' + e.message; }\n  try { out.geom = T.dgeom(1, { prob: NaN }); } catch (e) { out.geom = 'threw: ' + e.message; }\n  return JSON.stringify(out);\n}"
+ },
+ {
+  "id": "H1",
+  "file": "src/internal/nullableOptions.ts",
+  "line": 364,
+  "severity": "medium",
+  "summary": "The new NaN-as-NA check rejects NaN for wpCorrelation's and wpRmanova's solved-quantity options (r, f, n, power, alpha), which are NULLABLE_OPTIONS (null = solve for that quantity) and are the same kind of parameter whose NaN the change's own sweep allows elsewhere (e.g. powerTTest delta, powerAnovaTest groups, pwrTTest d are all in NAN_OPTIONS).",
+  "expected": "A NaN passed for the quantity to be solved/estimated is the same missing value as the null the library already accepts for those options, and the sweep treats a solved quantity's NaN as legitimate for the power*/pwr* functions; wpCorrelation({r: NaN}) and wpRmanova({f: NaN}) should behave like the null form (solve for it / propagate as a model parameter), not throw a RangeError from checkOptions.",
+  "repro": "const out = {};\ntry { T.wpCorrelation({ n: 50, power: 0.8, r: null }); out.nullR = 'accepted'; }\ncatch (e) { out.nullR = e.constructor.name + ': ' + e.message; }\ntry { T.wpCorrelation({ n: 50, power: 0.8, r: NaN }); out.nanR = 'accepted'; }\ncatch (e) { out.nanR = e.constructor.name + ': ' + e.message; }\ntry { T.wpRmanova({ n: 40, f: NaN, alpha: 0.05 }); out.nanF = 'accepted'; }\ncatch (e) { out.nanF = e.constructor.name + ': ' + e.message; }\nreturn out;",
+  "r": "library(WebPower)\nprint(wp.correlation(n = 50, r = NULL, power = 0.8))\nprint(wp.correlation(n = 50, r = NA, power = 0.8))",
+  "output": "{\"nullR\":\"accepted\",\"nanR\":\"RangeError: option 'r' of wpCorrelation is NaN (R's NA); leave it out for its default\",\"nanF\":\"RangeError: option 'f' of wpRmanova is NaN (R's NA); leave it out for its default\"}\n",
+  "rOutput": "Power for correlation\n\n     n         r alpha power\n    50 0.3838074  0.05   0.8\n\nURL: http://psychstat.org/correlation\n\n[stderr] Loading required package: MASS\nLoading required package: lme4\nLoading required package: Matrix\nLoading required package: lavaan\nThis is lavaan 0.7-3\nlavaan is FREE software! Please report any bugs.\nLoading required package: parallel\nLoading required package: PearsonDS\nError in h(simpleError(msg, call)) : \n  error in evaluating the argument 'x' in selecting a method for function 'print': exactly one of n, r, power, and alpha must be NULL\nCalls: print -> wp.correlation\nExecution halted\n",
+  "verdict": "confirmed",
+  "reason": "The output shows wpCorrelation with r: null accepted but r: NaN throwing \"RangeError: option 'r' of wpCorrelation is NaN (R's NA)\", and likewise wpRmanova with f: NaN throwing, exactly the inconsistent treatment of a solved-quantity NaN the finding describes."
+ }
+]

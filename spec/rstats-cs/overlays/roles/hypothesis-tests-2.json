@@ -1,0 +1,765 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "epiSssupc",
+      "file": "functions/hypothesis-tests/epi-sssupc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "escalc",
+      "file": "functions/hypothesis-tests/escalc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Study-level counts, means, standard deviations, sample sizes or correlations."
+            }
+          },
+          "options": {
+            "options.ni": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The sample sizes (ZCOR), or the group sizes of single groups (PLO; an alternative to `mi`)."
+            },
+            "options.mi": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Non-events of single groups (PLO; or give `ni`, the group sizes)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "flignerTest",
+      "file": "functions/hypothesis-tests/fligner-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`.\n\nThere is also a formula form, `flignerTest(\"y ~ g\", data)` (next overload)."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "frdAllPairsConoverTest",
+      "file": "functions/hypothesis-tests/frd-all-pairs-conover-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values, one per block-by-group combination."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "frdManyOneNemenyiTest",
+      "file": "functions/hypothesis-tests/frd-many-one-nemenyi-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values, one per block-by-group combination."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "free1way",
+      "file": "functions/hypothesis-tests/free1way.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "yIn": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values, one per observation."
+            }
+          },
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights (non-negative, fractional allowed)."
+            },
+            "options.nbins": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every row without a missing value, also t…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "friedmanTest",
+      "file": "functions/hypothesis-tests/friedman-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "gamesHowellTest",
+      "file": "functions/hypothesis-tests/games-howell-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glhtDunnett",
+      "file": "functions/hypothesis-tests/glht-dunnett.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmPredict",
+      "file": "functions/hypothesis-tests/glm-predict.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "See {@link GlmPredictOptions}; includes new predictor values and the prediction scale."
+            }
+          },
+          "options": {
+            "options.newdata": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its off…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "goodmanKruskalGamma",
+      "file": "functions/hypothesis-tests/goodman-kruskal-gamma.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "table": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "A table of counts (nonnegative, finite) as an array of rows; rows and columns in their order."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "grubbsTest",
+      "file": "functions/hypothesis-tests/grubbs-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "hedgesG",
+      "file": "functions/hypothesis-tests/hedges-g.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "jonckheereTest",
+      "file": "functions/hypothesis-tests/jonckheere-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`, in the order of the alternative."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kruskalTest",
+      "file": "functions/hypothesis-tests/kruskal-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`.\n\nThere is also a formula form, `kruskalTest(\"y ~ g\", data)` (next overload)."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "ksTest",
+      "file": "functions/hypothesis-tests/ks-test.json",
+      "overloads": [
+        {
+          "overload": "formula-data-frame",
+          "options": {
+            "options.exact": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Request exact p-value; omission selects exactness according to sample sizes and ties."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula of the form y ~ g, where g has exactly two levels."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Formula of the form y ~ g, where g has exactly two levels."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "kwAllPairsConoverTest",
+      "file": "functions/hypothesis-tests/kw-all-pairs-conover-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kwAllPairsDunnTest",
+      "file": "functions/hypothesis-tests/kw-all-pairs-dunn-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kwAllPairsNemenyiTest",
+      "file": "functions/hypothesis-tests/kw-all-pairs-nemenyi-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kwManyOneConoverTest",
+      "file": "functions/hypothesis-tests/kw-many-one-conover-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels; the first is the control)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kwManyOneDunnTest",
+      "file": "functions/hypothesis-tests/kw-many-one-dunn-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lblTest",
+      "file": "functions/hypothesis-tests/lbl-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "table": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "A table of counts (nonnegative, finite) as an array of rows."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "leveneTest",
+      "file": "functions/hypothesis-tests/levene-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `y`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lillieTest",
+      "file": "functions/hypothesis-tests/lillie-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted. At least 5 observations are required."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lm",
+      "file": "functions/hypothesis-tests/lm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B + x\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B + x\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "mantelhaenTest",
+      "file": "functions/hypothesis-tests/mantelhaen-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "strata": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "manyOneUTest",
+      "file": "functions/hypothesis-tests/many-one-u-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "mauchlyTest",
+      "file": "functions/hypothesis-tests/mauchly-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.group": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Between-subjects group labels, parallel to the rows of `y` (the residuals are taken from the group means)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "mcnemarTest",
+      "file": "functions/hypothesis-tests/mcnemar-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Square table of counts as an array of rows, or the first of two paired samples of category codes."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

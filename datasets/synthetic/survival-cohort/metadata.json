@@ -1,0 +1,45 @@
+{
+  "id": "survival-cohort",
+  "name": "Synthetic survival cohort",
+  "description": "Artificial right-censored time-to-event cohort with a known proportional-hazards data-generating mechanism.",
+  "format": "csv",
+  "file": "synthetic/survival-cohort/data.csv",
+  "rows": 800,
+  "columns": 6,
+  "columnNames": [
+    "subject_id",
+    "treatment",
+    "age_years",
+    "biomarker_z",
+    "follow_up_time",
+    "event"
+  ],
+  "missingValues": 0,
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "origin": "synthetic",
+  "generator": "scripts/generate-synthetic-datasets.py",
+  "randomSeed": 20261213,
+  "generationParameters": {
+    "n": 800,
+    "seed": 20261213,
+    "baseline_exponential_hazard": 0.075,
+    "true_log_hazard_ratio_treatment": -0.35,
+    "true_log_hazard_ratio_age_per_year": 0.025,
+    "true_log_hazard_ratio_biomarker_sd": 0.3,
+    "independent_exponential_censoring_rate": 0.025
+  },
+  "suggestedAnalyses": [
+    "Kaplan-Meier estimation",
+    "log-rank test",
+    "Cox proportional-hazards model",
+    "hazard ratios and confidence intervals",
+    "right-censoring diagnostics"
+  ],
+  "limitations": [
+    "Event and censoring times are conditionally independent given covariates.",
+    "The exponential baseline hazard is deliberately simple; this is a method-validation fixture, not a clinical prognosis model.",
+    "All records are artificial and must not be used for patient care."
+  ],
+  "localFileSha256": "c9195849d568977253c18f778cb666bb68878fa3b2a3b7b4dbd98f14e196e59a"
+}

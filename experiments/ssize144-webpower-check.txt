@@ -1,0 +1,23 @@
+n=50 r=0.3 p=0 rho0=0 alpha=0.05 two.sided: WebPower 0.57287310989345086 mine 0.57287310989345053 rel -5.55e-16
+n=50 r=0.3 p=0 rho0=0 alpha=0.05 greater: WebPower 0.69108537105887857 mine 0.69108537105887824 rel -4.44e-16
+n=50 r=0.3 p=0 rho0=0 alpha=0.05 less: WebPower 7.517833584522231e-05 mine 7.5178335845222581e-05 rel 3.55e-15
+n=50 r=-0.3 p=0 rho0=0 alpha=0.05 less: WebPower 0.69108537105887835 mine 0.69108537105887824 rel -1.11e-16
+n=50 r=0.3 p=2 rho0=0 alpha=0.05 two.sided: WebPower 0.55507837999038478 mine 0.55507837999038445 rel -5.55e-16
+n=50 r=0.3 p=0 rho0=0.1 alpha=0.05 two.sided: WebPower 0.30478721667570474 mine 0.30478721667570458 rel -5.55e-16
+n=10 r=0.5 p=0 rho0=0 alpha=0.05 two.sided: WebPower 0.33486477434320455 mine 0.33486477434320455 rel 0.00e+00
+n=50 r=0.3 p=0 rho0=0 alpha=0.01 two.sided: WebPower 0.33266546034247374 mine 0.33266546034247341 rel -9.99e-16
+n=50 r=0.3 p=0 rho0=0.5 alpha=0.05 two.sided: WebPower 0.38116655670202049 mine 0.38116655670202071 rel 6.66e-16
+n=50 r=0 p=0 rho0=0 alpha=0.05 two.sided: WebPower 0.049976957667374595 mine 0.049976957667374595 rel 0.00e+00
+n=5 r=0 p=0 rho0=0 alpha=0.05 two.sided: WebPower 0.035041883711272252 mine 0.035041883711272252 rel 0.00e+00
+n=5 r=0 p=0 rho0=0 alpha=0.05 greater: WebPower 0.03844829877956206 mine 0.03844829877956206 rel 0.00e+00
+n=5 r=0.5 p=0 rho0=0.5 alpha=0.05 two.sided: WebPower 0.032635871725275739 mine 0.032635871725275739 rel 0.00e+00
+n=10 r=0.6 p=0 rho0=0.2 alpha=0.05 greater: WebPower 0.39030894325579502 mine 0.39030894325579496 rel -1.11e-16
+n=1000 r=0.5 p=0 rho0=0.5 alpha=0.05 two.sided: WebPower 0.049985624655188667 mine 0.049985624655188667 rel 0.00e+00
+n=8 r=-0.7 p=3 rho0=0 alpha=0.05 two.sided: WebPower 0.26946000499627537 mine 0.26946000499627526 rel -4.44e-16
+n=30 r=-0.4 p=0 rho0=-0.1 alpha=0.05 less: WebPower 0.52542521423678112 mine 0.52542521423678135 rel 4.44e-16
+n=30 r=-0.4 p=0 rho0=0 alpha=0.05 two.sided: WebPower 0.61002639664740599 mine 0.61002639664740599 rel 0.00e+00
+worst relative difference: 3.552714e-15 
+solve n: WebPower 83.949316617505147 mine 83.949316315923269; solve r: WebPower 0.38380743139539009 mine 0.38381515376712716
+EZR k=1: power at the unrounded n: item3 0.8 item4 0.8 item8 0.8 item11 0.8
+EZR k=2: power at the unrounded n: item3 0.8 item4 0.8 item8 0.8 item11 0.8
+paired example (published 0.929): 0.928610

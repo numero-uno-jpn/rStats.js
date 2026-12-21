@@ -1,0 +1,1328 @@
+[
+{
+"function": "anovaLoess",
+"file": "functions/smoothing/anova-loess.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...fits: LoessResult[]): AnovaLoessResult",
+"arguments": [
+{
+"id": "fits",
+"type": "typescript-type",
+"tsType": "LoessResult[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "backSpline",
+"file": "functions/smoothing/back-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(s: SplineObject): PolySpline",
+"arguments": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "SplineObject",
+"required": true,
+"description": "Strictly monotone spline object to invert."
+}
+]
+}
+]
+},
+{
+"function": "bs",
+"file": "functions/smoothing/bs.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: SplineBasisOptions): SplineBasis",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor values."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplineBasisOptions",
+"required": false,
+"description": "See {@link SplineBasisOptions}; controls degree, degrees of freedom, knots, and boundary knots.",
+"options": [
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given)."
+},
+{
+"id": "knots",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The interior knots."
+},
+{
+"id": "degree",
+"type": "number",
+"tsType": "number",
+"description": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`."
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include the first B-spline (an intercept column). Default `false`."
+},
+{
+"id": "boundaryKnots",
+"type": "typescript-type",
+"tsType": "readonly [number, number] | readonly number[]",
+"description": "The boundary knots. Default: the range of the non-missing x."
+},
+{
+"id": "warnOutside",
+"type": "boolean",
+"tsType": "boolean",
+"description": "bs only: warn when x is outside the boundary knots. Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "interpSpline",
+"file": "functions/smoothing/interp-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: InterpSplineOptions): SplineObject",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor values, strictly increasing and without duplicates."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response values corresponding to `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "InterpSplineOptions",
+"required": false,
+"description": "See {@link InterpSplineOptions}; controls boundary conditions and whether a B-spline representation is returned.",
+"options": [
+{
+"id": "bSpline",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the B-spline form (nbSpline) instead of the polynomial form (npolySpline). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "isoreg",
+"file": "functions/smoothing/isoreg.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y?: readonly number[]): IsoregResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[] | undefined",
+"required": false,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "ksmooth",
+"file": "functions/smoothing/ksmooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: KsmoothOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KsmoothOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "kernel",
+"type": "string",
+"tsType": "\"box\" | \"normal\"",
+"description": "`\"box\"` (default) or `\"normal\"`."
+},
+{
+"id": "bandwidth",
+"type": "number",
+"tsType": "number",
+"description": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`."
+},
+{
+"id": "rangeX",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "The range of the evaluation points. Default: the range of `x`."
+},
+{
+"id": "nPoints",
+"type": "number",
+"tsType": "number",
+"description": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n)."
+},
+{
+"id": "xPoints",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "loessSmooth",
+"file": "functions/smoothing/loess-smooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: LoessSmoothOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoessSmoothOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "Default `2/3`."
+},
+{
+"id": "degree",
+"type": "number",
+"tsType": "0 | 1 | 2",
+"description": "Default `1`."
+},
+{
+"id": "family",
+"type": "string",
+"tsType": "\"gaussian\" | \"symmetric\"",
+"description": "Default `\"symmetric\"`."
+},
+{
+"id": "evaluation",
+"type": "number",
+"tsType": "number",
+"description": "The number of evaluation points. Default `50`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "loess",
+"file": "functions/smoothing/loess.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[] | readonly number[], y: readonly number[], options?: LoessOptions): LoessResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Predictor vector or matrix, with one row per observation."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response for each observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoessOptions | undefined",
+"required": false,
+"description": "See {@link LoessOptions}.",
+"options": [
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "The fraction of the data in each local fit (alpha). Default `0.75`."
+},
+{
+"id": "enpTarget",
+"type": "number",
+"tsType": "number",
+"description": "The equivalent number of parameters to aim at, instead of `span` (span = 1.2 k / enpTarget, k the local parameters)."
+},
+{
+"id": "degree",
+"type": "number",
+"tsType": "0 | 1 | 2",
+"description": "The degree of the local polynomials: 0, 1 or 2 (default)."
+},
+{
+"id": "parametric",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The predictors (0-based indices) that enter globally (conditionally parametric)."
+},
+{
+"id": "dropSquare",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The predictors (0-based indices) whose squares are left out of degree-2 fits."
+},
+{
+"id": "normalize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Divide each predictor by its 10%-trimmed standard deviation (with two or more predictors). Default `true`."
+},
+{
+"id": "family",
+"type": "string",
+"tsType": "\"gaussian\" | \"symmetric\"",
+"description": "`\"gaussian\"` (default, least squares) or `\"symmetric\"` (Tukey's biweight robustness iterations)."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior weights of the observations."
+},
+{
+"id": "surface",
+"type": "string",
+"tsType": "\"direct\" | \"interpolate\"",
+"description": "`\"interpolate\"` (default; one predictor only, else `\"direct\"`) or `\"direct\"` (a local fit at every point)."
+},
+{
+"id": "statistics",
+"type": "string",
+"tsType": "\"approximate\" | \"exact\" | \"none\"",
+"description": "`\"approximate\"` (default) and `\"exact\"` both give the exact statistics; `\"none\"` skips them."
+},
+{
+"id": "traceHat",
+"type": "string",
+"tsType": "\"approximate\" | \"exact\"",
+"description": "Accepted for R's `trace.hat`; the trace is always exact."
+},
+{
+"id": "cell",
+"type": "number",
+"tsType": "number",
+"description": "The cells of the k-d tree hold at most floor(n span cell) points. Default `0.2`."
+},
+{
+"id": "iterations",
+"type": "number",
+"tsType": "number",
+"description": "The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds; truncated, as R, and below 1 an error for either family). Default `4`."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: Record<string, readonly (null | number)[]>, options?: LoessOptions): LoessResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula with the numeric response on the left and predictors on the right."
+},
+{
+"id": "data",
+"type": "typescript-type",
+"tsType": "Record<string, readonly (null | number)[]>",
+"required": true,
+"description": "Data frame containing the formula variables."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LoessOptions | undefined",
+"required": false,
+"description": "See {@link LoessOptions}.",
+"options": [
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "The fraction of the data in each local fit (alpha). Default `0.75`."
+},
+{
+"id": "enpTarget",
+"type": "number",
+"tsType": "number",
+"description": "The equivalent number of parameters to aim at, instead of `span` (span = 1.2 k / enpTarget, k the local parameters)."
+},
+{
+"id": "degree",
+"type": "number",
+"tsType": "0 | 1 | 2",
+"description": "The degree of the local polynomials: 0, 1 or 2 (default)."
+},
+{
+"id": "parametric",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The predictors (0-based indices) that enter globally (conditionally parametric)."
+},
+{
+"id": "dropSquare",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The predictors (0-based indices) whose squares are left out of degree-2 fits."
+},
+{
+"id": "normalize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Divide each predictor by its 10%-trimmed standard deviation (with two or more predictors). Default `true`."
+},
+{
+"id": "family",
+"type": "string",
+"tsType": "\"gaussian\" | \"symmetric\"",
+"description": "`\"gaussian\"` (default, least squares) or `\"symmetric\"` (Tukey's biweight robustness iterations)."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior weights of the observations."
+},
+{
+"id": "surface",
+"type": "string",
+"tsType": "\"direct\" | \"interpolate\"",
+"description": "`\"interpolate\"` (default; one predictor only, else `\"direct\"`) or `\"direct\"` (a local fit at every point)."
+},
+{
+"id": "statistics",
+"type": "string",
+"tsType": "\"approximate\" | \"exact\" | \"none\"",
+"description": "`\"approximate\"` (default) and `\"exact\"` both give the exact statistics; `\"none\"` skips them."
+},
+{
+"id": "traceHat",
+"type": "string",
+"tsType": "\"approximate\" | \"exact\"",
+"description": "Accepted for R's `trace.hat`; the trace is always exact."
+},
+{
+"id": "cell",
+"type": "number",
+"tsType": "number",
+"description": "The cells of the k-d tree hold at most floor(n span cell) points. Default `0.2`."
+},
+{
+"id": "iterations",
+"type": "number",
+"tsType": "number",
+"description": "The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds; truncated, as R, and below 1 an error for either family). Default `4`."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nknotsSmspl",
+"file": "functions/smoothing/nknots-smspl.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "ns",
+"file": "functions/smoothing/ns.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: Omit<SplineBasisOptions, \"degree\" | \"warnOutside\">): SplineBasis",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor values."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Omit<SplineBasisOptions, \"degree\" | \"warnOutside\">",
+"required": false,
+"description": "See {@link SplineBasisOptions}; controls degrees of freedom, knots, and boundary knots for the natural spline.",
+"options": [
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include the first B-spline (an intercept column). Default `false`."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given)."
+},
+{
+"id": "knots",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The interior knots."
+},
+{
+"id": "boundaryKnots",
+"type": "typescript-type",
+"tsType": "readonly [number, number] | readonly number[]",
+"description": "The boundary knots. Default: the range of the non-missing x."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "periodicSpline",
+"file": "functions/smoothing/periodic-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: PeriodicSplineOptions): BSpline",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor values spanning less than one period."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response values corresponding to `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PeriodicSplineOptions",
+"required": false,
+"description": "See {@link PeriodicSplineOptions}; controls the period and spline order.",
+"options": [
+{
+"id": "period",
+"type": "number",
+"tsType": "number",
+"description": "The period. Default `2 pi`."
+},
+{
+"id": "ord",
+"type": "number",
+"tsType": "number",
+"description": "The order of the spline (at least 2). Default `4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "polySpline",
+"file": "functions/smoothing/poly-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(s: SplineObject): PolySpline",
+"arguments": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "SplineObject",
+"required": true,
+"description": "Spline object to convert to its piecewise-polynomial representation."
+}
+]
+}
+]
+},
+{
+"function": "pprPredict",
+"file": "functions/smoothing/ppr-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PprResult, newx: readonly (readonly number[])[]): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PprResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newx",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "ppr",
+"file": "functions/smoothing/ppr.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Predictor matrix, with one row per observation."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response for each observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PprOptions",
+"required": true,
+"description": "See {@link PprOptions}; `nterms` is required.",
+"options": [
+{
+"id": "nterms",
+"type": "number",
+"tsType": "number",
+"description": "The number of terms of the final model."
+},
+{
+"id": "maxTerms",
+"type": "number",
+"tsType": "number",
+"description": "The number of terms to build before removing them down to nterms. Default `nterms`."
+},
+{
+"id": "optlevel",
+"type": "number",
+"tsType": "number",
+"description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions)."
+},
+{
+"id": "smMethod",
+"type": "string",
+"tsType": "\"gcvspline\" | \"spline\" | \"supsmu\"",
+"description": "The smoother of the ridge functions: \"supsmu\" (default), \"spline\" (with `df`) or \"gcvspline\"."
+},
+{
+"id": "bass",
+"type": "number",
+"tsType": "number",
+"description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`."
+},
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`."
+},
+{
+"id": "gcvpen",
+"type": "number",
+"tsType": "number",
+"description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Case weights (non-negative). Default: equal."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(formula: string, data: DataFrame, options: PprOptions): PprResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula with the numeric response on the left and predictors on the right."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the formula variables."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PprOptions",
+"required": true,
+"description": "See {@link PprOptions}; `nterms` is required.",
+"options": [
+{
+"id": "nterms",
+"type": "number",
+"tsType": "number",
+"description": "The number of terms of the final model."
+},
+{
+"id": "maxTerms",
+"type": "number",
+"tsType": "number",
+"description": "The number of terms to build before removing them down to nterms. Default `nterms`."
+},
+{
+"id": "optlevel",
+"type": "number",
+"tsType": "number",
+"description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions)."
+},
+{
+"id": "smMethod",
+"type": "string",
+"tsType": "\"gcvspline\" | \"spline\" | \"supsmu\"",
+"description": "The smoother of the ridge functions: \"supsmu\" (default), \"spline\" (with `df`) or \"gcvspline\"."
+},
+{
+"id": "bass",
+"type": "number",
+"tsType": "number",
+"description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`."
+},
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`."
+},
+{
+"id": "gcvpen",
+"type": "number",
+"tsType": "number",
+"description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Case weights (non-negative). Default: equal."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictBasis",
+"file": "functions/smoothing/predict-basis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: SplineBasis, newx: readonly number[]): SplineBasis",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "SplineBasis",
+"required": true,
+"description": "Spline basis specification returned by {@link bs} or {@link ns}."
+},
+{
+"id": "newx",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "New predictor values at which to evaluate the stored basis."
+}
+]
+}
+]
+},
+{
+"function": "predictLoess",
+"file": "functions/smoothing/predict-loess.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; dataUsage?: DataUsage; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LoessResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newdata",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PredictLoessOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "se",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also the standard errors. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictSmoothSpline",
+"file": "functions/smoothing/predict-smooth-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: SmoothSplineResult, x: readonly number[], options?: PredictSmoothSplineOptions): number[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "SmoothSplineResult",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PredictSmoothSplineOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "deriv",
+"type": "number",
+"tsType": "number",
+"description": "The derivative: 0 (default), 1, 2 or 3 (and higher, which are 0)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictSpline",
+"file": "functions/smoothing/predict-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(s: SplineObject, x: readonly number[], options?: { deriv?: number; }): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "SplineObject",
+"required": true,
+"description": "Spline object to evaluate."
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Predictor values at which to evaluate the spline."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ deriv?: number; }",
+"required": false,
+"description": "Optional derivative order (`deriv`), default 0 for the function itself.",
+"options": [
+{
+"id": "deriv",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "runmed",
+"file": "functions/smoothing/runmed.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], k: number, options?: RunmedOptions): RunmedResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RunmedOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "endrule",
+"type": "string",
+"tsType": "\"constant\" | \"keep\" | \"median\"",
+"description": "How the k2 values at each end are smoothed: `\"median\"` (default, smoothEnds), `\"keep\"` or `\"constant\"`."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "\"+Big_alternate\" | \"-Big_alternate\" | \"fail\" | \"na.omit\"",
+"description": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "smoothEnds",
+"file": "functions/smoothing/smooth-ends.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], k?: number): number[]",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "smoothSpline",
+"file": "functions/smoothing/smooth-spline.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: SmoothSplineOptions): SmoothSplineResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SmoothSplineOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "w",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Weights of the observations (non-negative, some positive). Default: equal."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it."
+},
+{
+"id": "spar",
+"type": "number",
+"tsType": "number",
+"description": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"description": "The penalty coefficient itself; not with `spar`."
+},
+{
+"id": "cv",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation."
+},
+{
+"id": "allKnots",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them)."
+},
+{
+"id": "nknots",
+"type": "number",
+"tsType": "number",
+"description": "The number of inner knots (at most the number of unique x)."
+},
+{
+"id": "dfOffset",
+"type": "number",
+"tsType": "number",
+"description": "Added to the degrees of freedom in GCV (not negative). Default `0`."
+},
+{
+"id": "penalty",
+"type": "number",
+"tsType": "number",
+"description": "The weight of the degrees of freedom in GCV (positive). Default `1`."
+},
+{
+"id": "controlSpar",
+"type": "typescript-type",
+"tsType": "SmoothSplineControl",
+"description": "The control of the search for spar."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "x values closer than this are one value. Default 1e-6 IQR(x)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "splineDesign",
+"file": "functions/smoothing/spline-design.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(knots: readonly number[], x: readonly number[], options?: SplineDesignOptions): number[][]",
+"arguments": [
+{
+"id": "knots",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Non-decreasing knot sequence defining the B-spline basis."
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Evaluation points for the basis functions."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SplineDesignOptions",
+"required": false,
+"description": "See {@link SplineDesignOptions}; controls spline order, derivatives, and boundary behavior.",
+"options": [
+{
+"id": "ord",
+"type": "number",
+"tsType": "number",
+"description": "The order of the B-splines (degree + 1). Default `4`."
+},
+{
+"id": "derivs",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The derivative at each x (recycled; 0 to ord - 1). Default `0`."
+},
+{
+"id": "outerOk",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Allow x outside the inner knots (the partial B-splines; zero outside all knots). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "splineKnots",
+"file": "functions/smoothing/spline-knots.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(s: SplineObject): number[]",
+"arguments": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "SplineObject",
+"required": true,
+"description": "Spline object whose knot sequence is returned."
+}
+]
+}
+]
+},
+{
+"function": "splineOrder",
+"file": "functions/smoothing/spline-order.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(s: SplineObject): number",
+"arguments": [
+{
+"id": "s",
+"type": "typescript-type",
+"tsType": "SplineObject",
+"required": true,
+"description": "Spline object whose order is returned."
+}
+]
+}
+]
+},
+{
+"function": "tukeySmooth",
+"file": "functions/smoothing/tukey-smooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: TukeySmoothOptions): TukeySmoothResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TukeySmoothOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "kind",
+"type": "string",
+"tsType": "TukeySmoothKind",
+"description": "The smoother: `\"3RS3R\"` (default), `\"3RSS\"`, `\"3RSR\"`, `\"3R\"`, `\"3\"` or `\"S\"`."
+},
+{
+"id": "twiceit",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Smooth twice (\"twicing\"): the smooth plus the smooth of the residuals. Default `false`."
+},
+{
+"id": "endrule",
+"type": "string",
+"tsType": "\"Tukey\" | \"copy\"",
+"description": "The ends of the \"3\" stages: `\"Tukey\"` (default, Tukey's end-point rule) or `\"copy\"`."
+},
+{
+"id": "doEnds",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Split also the 2-flats next to the ends (the missing outer neighbour taken as the inner one). Default `false`."
+}
+]
+}
+]
+}
+]
+}
+]

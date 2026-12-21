@@ -1,0 +1,2738 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.emmeans",
+    "name": "emmeans",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\ncoxme), the result of {@link emmprep }, or a grid ({@link refGrid }, an earlier result).",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string-scalar-or-vector",
+            "required": true,
+            "tsType": "`~${string}` | readonly string[]",
+            "description": "The variables of the means.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "`by`, `weights` and, for a fitted model, the options of {@link refGrid }.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "conditional": "fitClass == \"lmer\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "conditional": "fitClass == \"manova\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "conditional": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "conditional": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "conditional": "not (fitClass == \"refGrid\" or fitClass == \"emmeans\")",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "conditional": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "conditional": "fitClass == \"manova\" and multName == \"rep.meas\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string",
+            "required": true,
+            "tsType": "`${string}~${string}`",
+            "description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "conditional": "fitClass == \"lmer\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "conditional": "fitClass == \"manova\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "conditional": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "conditional": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "conditional": "not (fitClass == \"refGrid\" or fitClass == \"emmeans\")",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "conditional": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "conditional": "fitClass == \"manova\" and multName == \"rep.meas\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string-scalar-or-vector",
+            "required": true,
+            "tsType": "readonly string[] | string",
+            "description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "conditional": "fitClass == \"lmer\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "conditional": "fitClass == \"manova\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "conditional": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "conditional": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "conditional": "not (fitClass == \"refGrid\" or fitClass == \"emmeans\")",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "conditional": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "conditional": "fitClass == \"manova\" and multName == \"rep.meas\"",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: readonly string[] | string, options?: EmmeansOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. A variable nested in the means' variables (a\ncovariate at two values or more of `y ~ A + B + A:x`) is averaged within each of their levels: the frequencies of\n\"proportional\" and \"outer\" are those within the levels, as R. On a counterfactual grid (the option\n`counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at\ntheir actual levels, as R. Equivalent to `emmeans::emmeans()` in R.\nEstimated marginal means and their contrasts, with a two-sided formula `\"method ~ specs\"` or `\"method ~ specs | by\"`\n(R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the\nmethod on the left; `adjust` is the contrasts' default adjustment.\nEstimated marginal means of the variables named in `specs` (see the first form).",
+    "details": [
+      "Defaults are weights \"equal\", covReduce \"mean\", covKeep 2, wtNuis \"equal\", lmerDf \"kenward-roger\", multName \"rep.meas\", mode \"latent\" and rescale [0, 1].",
+      "Nesting is detected from the data and model terms unless given, and cannot be supplied when the object is already a grid.",
+      "On a counterfactual grid the weights are always the cell frequencies and counterfactual variables outside specs stay at their actual levels.",
+      "A vector of weights is rejected when nested factors are present.",
+      "Options that belong to grid construction must be passed to refGrid or to the emmeans call that builds the grid, not to a later emmeans call on a grid."
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "A variable named in specs is not a variable of the grid.",
+        "message": "'h' is not a variable of the grid",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "h"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "emmeans: 'h' is not a variable of the grid (g)"
+      },
+      {
+        "when": "The nesting option is given when the object is already a grid.",
+        "message": "'nesting' is given when the grid is built from the fit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "g",
+            {
+              "nesting": "B %in% A"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid"
+      },
+      {
+        "when": "A grid-construction option is given when the object is already a grid.",
+        "message": "is an option of the grid: give it to refGrid",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "g",
+            {
+              "at": {
+                "g": [
+                  "a"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "emmeans: 'at' is an option of the grid: give it to refGrid (or to emmeans of the fit), not with a grid"
+      },
+      {
+        "when": "A vector of weights is given with nested factors.",
+        "message": "a vector of weights is not supported with nested factors",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ A + B",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "A": [
+                    "a1",
+                    "a1",
+                    "a2",
+                    "a2"
+                  ],
+                  "B": [
+                    "b1",
+                    "b1",
+                    "b2",
+                    "b2"
+                  ]
+                }
+              ]
+            },
+            "A",
+            {
+              "weights": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "emmeans: a vector of weights is not supported with nested factors"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "object",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Model or grid",
+        "help": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\ncoxme), the result of {@link emmprep }, or a grid ({@link refGrid }, an earlier result).",
+        "localized": {
+          "ja": {
+            "label": "モデルまたはグリッド",
+            "help": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、\n  coxme)、{@link emmprep} の結果、またはグリッド ({@link refGrid}、以前の結果)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "specs",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Mean variables",
+        "help": "The variables of the means.",
+        "localized": {
+          "ja": {
+            "label": "平均の変数",
+            "help": "平均の変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.by",
+        "widget": "union-input",
+        "order": 3,
+        "label": "By variables",
+        "help": "The `by` variables (conditioning, simple effects).",
+        "localized": {
+          "ja": {
+            "label": "条件付け変数",
+            "help": "`by` の変数です (条件付け、単純効果)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Averaging weights",
+        "help": "The weights of the averaging. Default \"equal\".",
+        "localized": {
+          "ja": {
+            "label": "平均化の重み",
+            "help": "平均化の重みです。既定は \"equal\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Multiplicity adjustment",
+        "help": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+        "localized": {
+          "ja": {
+            "label": "多重性の調整",
+            "help": "要約の既定の多重性の調整です: 両辺の式 (`\"pairwise ~ A\"`) では対比の、それ以外では平均の調整です\n(R の emmeans に与えた `adjust` と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.at",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Variable values",
+        "help": "Values of variables: factor levels or covariate values (R's `at`).",
+        "localized": {
+          "ja": {
+            "label": "変数の値",
+            "help": "変数の値です: 因子の水準または共変量の値 (R の `at`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.covReduce",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Covariate reduction",
+        "help": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+        "localized": {
+          "ja": {
+            "label": "共変量の縮約",
+            "help": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.covKeep",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Covariates kept",
+        "help": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+        "localized": {
+          "ja": {
+            "label": "残す共変量",
+            "help": "因子として残す共変量です: 名前、または数 n です。n 以下の相異なる値をもつ共変量が残ります\n(既定は 2 で、R の `cov.keep = \"2\"` と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.nuisance",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Nuisance factors",
+        "help": "Factors averaged over and left out of the grid (R's `nuisance`).",
+        "localized": {
+          "ja": {
+            "label": "除外因子",
+            "help": "平均をとってグリッドから除く因子です (R の `nuisance`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.wtNuis",
+        "widget": "select",
+        "order": 10,
+        "label": "Nuisance weights",
+        "help": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+        "localized": {
+          "ja": {
+            "label": "除外因子の重み",
+            "help": "グリッドから除く因子の重みです (\"equal\" または \"proportional\"。R の `wt.nuis`)。既定は \"equal\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "equal",
+            "help": "Weight nuisance factor levels equally",
+            "localized": {
+              "ja": {
+                "help": "除外因子の水準を等しく重み付け"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "proportional",
+            "help": "Weight by observed frequencies",
+            "localized": {
+              "ja": {
+                "help": "観測頻度で重み付け"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Offset",
+        "help": "An offset replacing the model's (R's `offset`, a number).",
+        "localized": {
+          "ja": {
+            "label": "オフセット",
+            "help": "モデルのオフセットを置き換えるオフセットです (R の `offset`、数値)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.lmerDf",
+        "widget": "select",
+        "order": 12,
+        "label": "lmer df method",
+        "help": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+        "localized": {
+          "ja": {
+            "label": "lmer の自由度法",
+            "help": "lmer の当てはめの自由度の方法 (R の `lmer.df`)。既定は \"kenward-roger\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "kenward-roger",
+            "help": "Kenward-Roger denominator df",
+            "localized": {
+              "ja": {
+                "help": "Kenward-Roger の分母自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "satterthwaite",
+            "help": "Satterthwaite denominator df",
+            "localized": {
+              "ja": {
+                "help": "Satterthwaite の分母自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "asymptotic",
+            "help": "Asymptotic normal df",
+            "localized": {
+              "ja": {
+                "help": "漸近正規の自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Fixed df",
+        "help": "A fixed df (R's `df`), Infinity for asymptotic results.",
+        "localized": {
+          "ja": {
+            "label": "固定自由度",
+            "help": "固定の自由度 (R の `df`)。漸近的な結果では Infinity。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 14,
+        "label": "Summary scale",
+        "help": "\"response\" makes summaries back-transform by default (R's `type`).",
+        "localized": {
+          "ja": {
+            "label": "要約の尺度",
+            "help": "\"response\" にすると、要約は既定で逆変換されます (R の `type`)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Summaries on the link scale",
+            "localized": {
+              "ja": {
+                "help": "リンク尺度で要約"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Summaries back-transformed to response scale",
+            "localized": {
+              "ja": {
+                "help": "応答尺度に逆変換して要約"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.regrid",
+        "widget": "select",
+        "order": 15,
+        "label": "Regrid transform",
+        "help": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+        "localized": {
+          "ja": {
+            "label": "再グリッド変換",
+            "help": "一度に regrid します (R の `regrid`): \"response\"、\"log\"、\"logit\"、..."
+          }
+        },
+        "choices": [
+          {
+            "value": "identity",
+            "help": "No transformation",
+            "localized": {
+              "ja": {
+                "help": "変換なし"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log",
+            "help": "Log transformation",
+            "localized": {
+              "ja": {
+                "help": "対数変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logit",
+            "help": "Logit transformation",
+            "localized": {
+              "ja": {
+                "help": "ロジット変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Probit transformation",
+            "localized": {
+              "ja": {
+                "help": "プロビット変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log transformation",
+            "localized": {
+              "ja": {
+                "help": "相補ログログ変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sqrt",
+            "help": "Square-root transformation",
+            "localized": {
+              "ja": {
+                "help": "平方根変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Back-transform to response scale",
+            "localized": {
+              "ja": {
+                "help": "応答尺度に逆変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.multName",
+        "widget": "text-input",
+        "order": 16,
+        "label": "Multivariate factor name",
+        "help": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+        "localized": {
+          "ja": {
+            "label": "多変量因子名",
+            "help": "多変量の応答の成分を表す因子の名前です (R の `mult.names`)。既定は \"rep.meas\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.mode",
+        "widget": "select",
+        "order": 17,
+        "label": "Ordinal mode",
+        "help": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+        "localized": {
+          "ja": {
+            "label": "順序モデルの尺度",
+            "help": "順序のあるモデル (clm、clmm、polr) の当てはめです。グリッドの尺度は、`\"latent\"` (既定)、`\"linear.predictor\"`、`\"cum.prob\"`、\n`\"exc.prob\"`、`\"prob\"`、`\"mean.class\"`、または `\"scale\"` (尺度モデルを持つ clm の場合) です。他のあてはめには使いません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "scale",
+            "help": "Scale parameter of clm scale model",
+            "localized": {
+              "ja": {
+                "help": "clm 尺度モデルの尺度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "prob",
+            "help": "Category probabilities",
+            "localized": {
+              "ja": {
+                "help": "カテゴリ確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cum.prob",
+            "help": "Cumulative probabilities",
+            "localized": {
+              "ja": {
+                "help": "累積確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "linear.predictor",
+            "help": "Linear predictor scale",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "latent",
+            "help": "Latent variable scale",
+            "localized": {
+              "ja": {
+                "help": "潜在変数の尺度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exc.prob",
+            "help": "Exceedance probabilities",
+            "localized": {
+              "ja": {
+                "help": "超過確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "mean.class",
+            "help": "Mean class score",
+            "localized": {
+              "ja": {
+                "help": "平均クラス得点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.rescale",
+        "widget": "tuple-input",
+        "order": 18,
+        "label": "Latent rescale",
+        "help": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+        "localized": {
+          "ja": {
+            "label": "潜在値の再尺度化",
+            "help": "順序のあるモデルで mode が `\"latent\"` の場合です: 潜在変数の値に `rescale[1]` を掛け、`rescale[0]` を足したものです。既定は [0, 1] です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.nesting",
+        "widget": "union-input",
+        "order": 19,
+        "label": "Nested factors",
+        "help": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+        "localized": {
+          "ja": {
+            "label": "入れ子の因子",
+            "help": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子。R と同じく、グリッドで 2 つ以上の値をとる共変量もここでは因子として扱います:\nx が 2 つの値をとる `y ~ A + A:x` では x %in% A) から見つけます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.sigma",
+        "widget": "number-input",
+        "order": 20,
+        "label": "Error SD",
+        "help": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+        "localized": {
+          "ja": {
+            "label": "誤差 SD",
+            "help": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `sigma`)。当てはめの残差の SD の代わりに使います\n(lm、lmer、gaussian の glm の当てはめ。他の当てはめにはありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.biasAdjust",
+        "widget": "checkbox",
+        "order": 21,
+        "label": "Bias adjustment",
+        "help": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+        "localized": {
+          "ja": {
+            "label": "偏りの補正",
+            "help": "要約で、逆変換した推定値の偏りを既定で補正します (R の `bias.adjust`: 要約の\nオプション `biasAdjust`)。`regrid` を与えたときは、regrid した推定値の偏りを補正します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.multLevs",
+        "widget": "record-input",
+        "order": 22,
+        "label": "Multivariate levels",
+        "help": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+        "localized": {
+          "ja": {
+            "label": "多変量の水準",
+            "help": "多変量の応答 (manova の当てはめ) の因子です。1 つの因子の代わりに使います (R の `mult.levs`): 各名前と\nその水準で、その組み合わせ (最初のものが最も速く変わる) が応答の 1 列ずつに対応します。`multName` とは併用できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.counterfactuals",
+        "widget": "union-input",
+        "order": 23,
+        "label": "Counterfactual variables",
+        "help": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+        "localized": {
+          "ja": {
+            "label": "反事実の変数",
+            "help": "反事実の変数です (R の `counterfactuals`、G 計算): グリッドは、その水準の組み合わせと、そのうち因子であるものの実際の水準\n(\"actual_A\") の組み合わせごとに、その実際の水準をもつ観測値の、応答の尺度での予測値の平均をもちます。各観測値の変数は\nその組み合わせに置き換え、他の変数は観測された値のままです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      }
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "emmeans",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10, 8, 12], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"a\", \"c\"], h: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] };\nconst emm = emmeans(lm(\"y ~ g + h\", d), \"g\");\nemmSummary(emm).data.emmean; // the means of g averaged over h\n```",
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nconst { emmeans: means, contrasts } = emmeans(lm(\"y ~ g\", d), \"pairwise ~ g\");\nemmSummary(contrasts).data.contrast; // [\"a - b\", \"a - c\", \"b - c\"]\n```",
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nemmSummary(emmeans(lm(\"y ~ g\", d), \"g\")).data.emmean; // [6, 7.5, 10.5]\n```"
+      ],
+      "returns": [
+        "The grid of the means."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/arrows135.test.ts",
+      "test/arrows135edge.test.ts",
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/debug144-emmeans.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fitState.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/fuzz1351-emmeans-krprep.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/guide02.test.ts",
+      "test/guide03.test.ts",
+      "test/guide04.test.ts",
+      "test/guide05.test.ts",
+      "test/guide13.test.ts",
+      "test/meta127.test.ts",
+      "test/mixfix135.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-krprep",
+        "rFunction": "emmprep",
+        "cases": 100
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "confint.emmGrid",
+        "cases": 97
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "emmeans.new",
+        "cases": 136
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "plot.emmGrid",
+        "cases": 79
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "regrid.new",
+        "cases": 143
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "summary.emmGrid",
+        "cases": 172
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "test.emmGrid",
+        "cases": 158
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

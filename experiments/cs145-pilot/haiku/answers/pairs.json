@@ -1,0 +1,254 @@
+{
+ "name": "pairs",
+ "spec": "functions/emmeans/pairs.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 3515,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 3045,
+  "completion_tokens": 3659,
+  "total_tokens": 6704,
+  "cost": 0.00200863,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00200863,
+   "upstream_inference_prompt_cost": 0.00017913,
+   "upstream_inference_completions_cost": 0.0018295
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2318,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00200863,
+ "ms": 15692,
+ "written": {
+  "labels": 8,
+  "applies": 7,
+  "constraints": 6,
+  "choices": 0,
+  "details": 5,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.exclude": "c",
+  "options.adjust": "bonferroni",
+  "options.by": [
+   "h"
+  ],
+  "options.simple": [
+   "g"
+  ],
+  "options.reverse": true,
+  "options.ref": 2,
+  "options.include": [
+   1,
+   2
+  ]
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "grid",
+    "label": {
+     "en": "Estimated means",
+     "ja": "推定周辺平均"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.exclude",
+    "label": {
+     "en": "Excluded levels",
+     "ja": "除外する水準"
+    },
+    "applies": "include == null",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": "c"
+   },
+   {
+    "path": "options.adjust",
+    "label": {
+     "en": "Adjustment method",
+     "ja": "調整方法"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": "bonferroni"
+   },
+   {
+    "path": "options.by",
+    "label": {
+     "en": "By variables",
+     "ja": "by の変数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.simple",
+    "label": {
+     "en": "Simple contrasts",
+     "ja": "単純な対比"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": [
+     "g"
+    ]
+   },
+   {
+    "path": "options.reverse",
+    "label": {
+     "en": "Reverse differences",
+     "ja": "差の順序を逆にする"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": true
+   },
+   {
+    "path": "options.ref",
+    "label": {
+     "en": "Reference level",
+     "ja": "参照水準"
+    },
+    "applies": "false",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 2
+   },
+   {
+    "path": "options.include",
+    "label": {
+     "en": "Included levels",
+     "ja": "対比に使う水準"
+    },
+    "applies": "exclude == null",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": [
+     1,
+     2
+    ]
+   }
+  ],
+  "details": [
+   "pairs(grid) is contrast(grid, \"pairwise\") and, with options.reverse, \"revpairwise\"; the default adjustment is tukey unless options.adjust is given.",
+   "options.ref applies only to trt.vs.ctrl contrasts and has no effect on pairwise comparisons.",
+   "options.exclude and options.include are complements: excluded levels get weight 0 in every contrast, and include leaves out all other levels.",
+   "Without options.by, the by variables of the grid are used; with options.simple, the variables not contrasted become by variables.",
+   "The interaction option is not accepted by pairs, so the overload omits it."
+  ],
+  "errors": [
+   {
+    "when": "an option name is not recognised by pairs",
+    "message": "unknown option 'bogus' for pairs",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "emmeans",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           5,
+           7,
+           6,
+           9,
+           11,
+           10
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b",
+           "c",
+           "c"
+          ]
+         }
+        ]
+       },
+       "g"
+      ]
+     },
+     {
+      "bogus": true
+     }
+    ]
+   }
+  ]
+ }
+}

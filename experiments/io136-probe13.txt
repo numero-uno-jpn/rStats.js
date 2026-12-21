@@ -1,0 +1,37 @@
+-- empty
+-- nrows
+header only nrows2             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows1             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows5             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only nrows6             0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+blank nrows2                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows3                   2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows1                   1x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+blank nrows10                  2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+NA nrows2                      2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+text nrows2                    2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]
+text NA nrows2                 2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]
+lgl nrows2                     2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+cc NA nrows2 skip all          0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+-- row names column
+rlabp NULL cc1                 2x3 names=[row.names,a,b] cls=[character,factor,factor] rn=[auto] warn=[]
+rlabp NULL cc2                 2x3 names=[row.names,a,b] cls=[character,character,factor] rn=[auto] warn=[]
+rlabp NULL cc3                 ERROR scan() expected 'a logical', got '2'
+rlabp NULL num                 2x3 names=[row.names,a,b] cls=[character,integer,integer] rn=[auto] warn=[]
+rlabp NULL num ccNA            2x3 names=[row.names,a,b] cls=[character,factor,factor] rn=[auto] warn=[]
+rlabp NULL num ccint           2x3 names=[row.names,a,b] cls=[integer,integer,integer] rn=[auto] warn=[]
+rlabp NULL num ccnamed         2x3 names=[row.names,a,b] cls=[integer,integer,integer] rn=[auto] warn=[]
+rlabp rn2 num                  2x2 names=[row.names,b] cls=[character,integer] rn=[1,3] warn=[]
+rlabp rn3 num                  2x2 names=[row.names,a] cls=[character,integer] rn=[2,4] warn=[]
+rlabp NULL nastr               2x3 names=[row.names,a,b] cls=[character,integer,integer] rn=[auto] warn=[]
+-- case 59 (its text has no single quote: the default quotes as its "")
+[1] 4 4 6 5 4
+59                             ERROR more columns than column names
+59 hdrF                        ERROR more columns than column names
+t flush 3of6                   2x3 names=[p,q,r] cls=[integer,integer,character] rn=[auto] warn=[]
+t flush 3of4,5                 ERROR more columns than column names
+t flush 3of4,5 hdrF            ERROR more columns than column names
+t flush 3of3,5                 ERROR more columns than column names
+t flush 3of4,4 hdrF            ERROR more columns than column names
+csv flush 3of5                 2x3 names=[p,q,r] cls=[integer,integer,character] rn=[auto] warn=[]
+csv flush 3of5,5               ERROR more columns than column names

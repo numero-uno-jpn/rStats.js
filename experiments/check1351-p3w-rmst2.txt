@@ -1,0 +1,13 @@
+default                                  ERROR invalid 'times' argument
+no covariates                            tau 9.8 est 1.8167636 1.7582486 0.75462404
+tau 6.8                                  ERROR invalid 'times' argument
+tau 6.9                                  ERROR invalid 'times' argument
+tau 6.95                                 ERROR invalid 'times' argument
+last of arm 0 censored                   ERROR invalid 'times' argument
+last of arm 0 at 6.95                    ERROR invalid 'times' argument
+arms swapped                             ERROR invalid 'times' argument
+covariate 1 only                         ERROR invalid 'times' argument
+covariate 2 only                         ERROR invalid 'times' argument
+times + 0.01 * rank (no ties)            tau 9.81 est 1.9148799 1.8234502 0.74516908
+first 40 rows                            tau 8.2 est 1.3008948 1.5610529 0.77964299
+ties of a censoring with an event: 2 

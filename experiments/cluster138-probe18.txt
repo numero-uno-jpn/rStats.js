@@ -1,0 +1,27 @@
+0, 1e-5, 1                         range 1        amount 0.20000000000000001 (min gap raw 1e-05)
+0, 1e-3, 1                         range 1        amount 0.00020000000000000006 (min gap raw 0.001)
+0, 4e-3, 1                         range 1        amount 0.00080000000000000004 (min gap raw 0.004)
+0, 6e-3, 1                         range 1        amount 0.0011999999999999992 (min gap raw 0.006)
+0, 0.04, 10                        range 10       amount 0.0080000000000000002 (min gap raw 0.04)
+0, 0.06, 10                        range 10       amount 0.012 (min gap raw 0.06)
+0, 0.4, 100                        range 100      amount 0.080000000000000016 (min gap raw 0.4)
+0, 0.6, 100                        range 100      amount 0.12 (min gap raw 0.6)
+0, 0.4, 579                        range 579      amount 0.079999999999999988 (min gap raw 0.4)
+0, 0.6, 579                        range 579      amount 0.11999999999999991 (min gap raw 0.6)
+7.991 12.654 12.095 15.921 587.103 15.232 range 579.112  amount 0.11999999999999958 (min gap raw 0.559)
+0, 0.04, 9.99                      range 9.99     amount 0.0080000000000000002 (min gap raw 0.04)
+0.00012, 0.00013, 0.002            range 0.00188  amount 1.9999999999999711e-06 (min gap raw 1e-05)
+1e8 + c(0, 0.4, 100)               range 100      amount 0.080000008131952918 (min gap raw 0.4)
+1, 1.04, 2 (range 1)               range 1        amount 0.000800000000000024 (min gap raw 0.004)
+Warning message:
+In min(diff(sort(unique(x)))) :constant 5,5                       range 0        amount 0.10000000000000048 (min gap raw Inf)
+
+  no non-missing arguments to min; returning Inf
+constant 0                         range 0        amount 0.020000000000000004 (min gap raw Inf)
+Warning message:
+In min(diff(sort(unique(x)))) :
+  no non-missing arguments to min; returning Inf
+Warning message:
+In min(diff(sort(unique(x)))) :
+  no non-missing arguments to min; returning Inf
+single 3                           range 0        amount 0.059999999999999762 (min gap raw Inf)

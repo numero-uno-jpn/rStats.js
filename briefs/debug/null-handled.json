@@ -1,0 +1,21 @@
+{
+ "$comment": "More options whose null a helper of the function deals with (scripts/option-keys.mjs merges them with HANDLED_ELSEWHERE): found by the tests of the reviews fixes, 1.44.3",
+ "handled": {
+  "smoothRoc": [
+   "method"
+  ],
+  "ciCoords": [
+   "bestPolicy"
+  ],
+  "diagnosticTests": [
+   "method",
+   "confLevel"
+  ],
+  "powerRocTest": [
+   "alternative"
+  ],
+  "tTest": [
+   "alternative"
+  ]
+ }
+}
