@@ -66,7 +66,7 @@ W9 の報告のない R の誤り 54 件はこの版の範囲の外 (送るの�
 **P9 公開 (HANDOFF の「公開の手順」1〜7 と同じ):**
 1. 文書: 手引きの章が要るものは英日で。日本語の API は haiku で訳す (`scripts/translate-api-ja.mjs`、1 回 $1 以下は確認なし、費用は報告)。format の 6 言語、デモの例も直す
 2. CHANGELOG 1.48.0 を各塊の changelog-lines.md から組み、版を上げる (VERSION v1.48.0 / PREVIOUS v1.47.0)
-3. 検査と試験: `npm run warning:audit`、fuzz-coverage (未照合 0)、differences check、api-ja (未訳 0・stale 0、重複キー 0)、demo-examples --check。全体の試験を Node 24・22 で、変わったファイルを Linux で
+3. 検査と試験: `npm run warning:audit`、fuzz-coverage (未照合 0)、differences check、api-ja (未訳 0・stale 0、重複キー 0)、`[ja-todo]` の印 0 (差異の DB・docs/ja/r-functions.json・手引き)、demo-examples --check。全体の試験を Node 24・22 で、変わったファイルを Linux で
 4. 独立レビューを haiku (`glm-review.mjs --model anthropic/claude-haiku-5.5`) で行い、確認された所見は Claude が点検してから直す
 5. rstats-ui 0.4.0: メタデータを 1.48.0 から作り直し、新しい文を haiku で訳す。peer を ^1.48.0 に上げ、KNOWN_FAILURES を見直す
 6. main への push とタグ、npm の承認はユーザー (`!`)

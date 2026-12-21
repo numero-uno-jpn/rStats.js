@@ -60,3 +60,7 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **ユーザーの決定 (B3 の判断待ち):** 項目 6 (glmer の .sigma のプロファイル) は今のまま (NaN と警告、D0674)。最適化の手法の control は受け取って何もしない
   (エージェントの案、依頼文の「エラー」から変更)。ほかの 5 件 (重み 0・offset の列・subset の番号・名前 lmerStep と lsMeans・デモの例) は推奨どおり。
   **網羅の配列は今、B4 の前に** → 新しい塊 B3b (依頼文 experiments/w148/request-agent-b3b.ja.md、目標は todo.json を B3 の前の状態に戻すこと)。
+- **ユーザーの方針 (2026-12-22): token を抑え、比較的単純で外注できるものは OpenRouter の haiku 5.5 へ。** 雛形 request-agent-template.ja.md に
+  「日本語の文は書かない」を足した (B4 から): 差異の DB の ja は `- [ja-todo] <英語>`、docs/ja/r-functions.json は `"[ja-todo] <英語>"`、手引きの日本語の版は
+  作らない。取り込みの後に Claude が haiku でまとめて訳す。P9 の検査に「`[ja-todo]` の印 0」を足した。一時の worktree で確かめた: 印つきの項目は
+  `differences add`・`render`・`check` を通る (試験の落ちは review の未記入だけで、印とは関係ない)。

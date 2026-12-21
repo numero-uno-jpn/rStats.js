@@ -38,6 +38,12 @@
 - TSDoc を書き、rStats-CS の契約の結果の欄の説明も合わせる。新しい警告は英語の文を src に書くだけにする (8 言語のカタログ・when・契約は公開の前に Claude がまとめて作る)。その代わり、新しい警告の文・出る関数と条件・src のファイルを changelog-lines.md の「## Warnings (to catalogue in P9)」の節に 1 行ずつ書く
 - TSDoc を変えたら `node scripts/r-index.mjs` と `node scripts/api-ja-extract.mjs` の数 (未訳・stale) を報告する。docs/ja/api の訳は Claude が後で haiku で作るので、戻してよい
 - 差異の DB の unsupported の項目は、実装したら直すか消す (`node scripts/differences.mjs set`・`check`)
+- **日本語の文は書かない** (token の節約、ユーザーの方針 2026-12-22: 訳は取り込みの後に Claude が haiku でまとめて作る)。代わりに印 `[ja-todo]` を付けた英語を入れる:
+  - 差異の DB: `--ja-file` には英語の文の先頭の `- ` (行の項目なら `| `) の直後に `[ja-todo] ` を足したものを渡す (例: `- [ja-todo] **Weights of 0:** ...`)。
+    既存の項目の en を書き直したときも、ja を同じ形 (印つきの新しい英語) にする
+  - docs/ja/r-functions.json の新しい関数の説明: `"[ja-todo] <英語の説明>"` (試験は説明があれば通る)。そのあと `node scripts/r-index.mjs --ja > docs/ja/r-functions.md`
+  - 手引きなど、ほかの日本語の文書も同じ (英語の版だけ書き、日本語の版は作らずログの「残り」に書く)
+  - ログ (日本語) と changelog-lines.md (英語) と最後の報告は今までどおり
 - CHANGELOG の行は experiments/w148/<塊>/changelog-lines.md に、Added・Changed・Fixed・Differences に分けて英語で書く
 
 **進め方:**
