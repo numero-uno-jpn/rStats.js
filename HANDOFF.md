@@ -18,7 +18,8 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
   D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
   A0 の差異 1 件は A1 の取り込みの後に番号を付ける (experiments/w148/a0/pending-differences.md の D-A0-1、コードと試験のコメントも)。
-- **A1 (照合の残り) のエージェントが作業中** (dev/w148-a1、差異は D1555 から)。終わったら検査して dev/1.48 に merge → B3 を起動。
+- **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ。
+  A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。次は B9 を起動。
 - **C:** ChatGPT への依頼 (ブランチ chatgpt/w148-c、指示書 briefs/w148/chatgpt-c.ja.md、依頼文 experiments/w148/request-chatgpt-c.ja.md) は
   push 済み、ユーザーが送る。答え experiments/w148/c/answer.md の SHA が来たら fetch して読み、R で確かめる。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。

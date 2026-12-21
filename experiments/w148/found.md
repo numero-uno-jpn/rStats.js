@@ -26,3 +26,13 @@ Each line: where it was found, the case, what R does, the block that takes it.
   - B8: D0909, supsmu's span "cv" with tied x (answer-b.md B2).
   - B3: lmer with two or more non-estimable fixed-effect directions, the dropped columns and lmerTest's df (answer-b.md B3).
   - B2: D1086 and D0504, mcr's Theil-Sen with tied x (answer-b.md B4); D0942, free1way with mu (answer-b.md B5).
+- **B8, from A1's rest (experiments/w148/a1/log.md, 残り):** ets AAN with alpha fixed stops at a worse point than R's
+  estimates (-53.74 against -52.81, without missing values too: c04b-ets-na-at.mts, the note in test/etsMissing.test.ts;
+  likely rStats.js's fault); stlm with a seasonal etsModel ("AAA" an error, "ZZZ" silently non-seasonal; R warns and
+  drops the season: c08-stlm-seasonal-model.mts); autoArima on one value ("Not enough data to proceed."; R's
+  auto.arima(5) fits: 04-forecast-messages.txt); ca's mjca(lambda = "adjusted") stopping with "non-conformable
+  arguments" on the 3-variable table of 09 (rStats.js returns: record it).
+- **A2 (after the feature blocks; the user's decision):** UNRESOLVED-W4-1 to W4-6 (experiments/w148/a1/log.md, 残り) and
+  the axes of values near 1e+-150 and of many levels in the covering arrays of every area (days: the arrays' specs, the
+  R runs, the sorting).
+

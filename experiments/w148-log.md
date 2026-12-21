@@ -27,4 +27,11 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **rStats Studio の 1.47.0 への意見** (rStats-Studio の work/vue3-dashboard-foundation の docs/rstats-ui/FEEDBACK_1.47.0.ja.md、写しは
   experiments/w148/studio/): 1 grubbsTest の両側の p (R の outliers も p = 0: R の誤り)、2 cor・cov に列の名前、3 netmeta の format() と exponentiate。
   **ユーザーの決定: 3 つとも 1.48.0 に、2 はデータフレームを渡す形** → 新しい塊 B9 (依頼文 experiments/w148/request-agent-b9.ja.md)、A1 の次に起動。
+- **A1 を取り込んだ** (merge a28d48d15: D1549 の両方の変更を合わせ、生成された文書は作り直し、stl.ts の TSDoc を合わせた)。A0 の差異を D1563 に。
+  forecast 9.1.0 でも nsdiffs の警告の形は同じ。短い系列の OCSB は 9.1.0 で変わった (13 個で 1 回目が失敗) → 試験と found.md (B8) を 9.1.0 に。
+  全体の試験 (Node 24、e0635ab1b): 13712 件のうち通過 13676・失敗 0。
+- **ユーザーの決定 (A1 の判断待ち 8 件):** R018 以外は推奨どおり。**R018 は外部の読み手に** (指示書 briefs/w148/chatgpt-c2.ja.md、
+  依頼文 experiments/w148/request-chatgpt-c2.ja.md、一時ブランチ chatgpt/w148-c2 = main + 指示書 + A1 の R018 の実験 3 ファイル)。
+- **ユーザーの決定 (A1 の残り):** 気づいた差のうち ets の AAN・stlm の季節の etsModel・autoArima の値 1 つ・mjca(adjusted) の R のエラーは B8 へ
+  (found.md)。W4-1〜6 と網羅の配列の 1e±150・多数の水準の軸は、機能の塊の後に新しい塊 A2 として 1 体で。
 
