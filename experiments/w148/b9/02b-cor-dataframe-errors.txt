@@ -1,0 +1,46 @@
+== cov(d, character y) 
+[1] "Error: is.numeric(y) || is.logical(y) is not TRUE"
+== cov(character x, d) 
+[1] "Error: is.numeric(x) || is.logical(x) is not TRUE"
+== cor(d, d[1:2, ]) 
+[1] "Error: incompatible dimensions"
+== cov(d, d[1:2, ]) 
+[1] "Error: incompatible dimensions"
+== cor(logical NA column) 
+   a  n
+a  1 NA
+n NA  1
+== cor(logical NA column, pairwise) 
+   a  n
+a  1 NA
+n NA NA
+== cov2cor(col names only) 
+[[1]]
+NULL
+
+[[2]]
+[1] "a" "b"
+
+== cor(d, kendall) of spearman with pairwise on cov 
+[1] "Error: cannot handle 'pairwise.complete.obs'"
+== cov.wt(d, wt with 0) 
+$cov
+    a   b
+a 0.5 1.5
+b 1.5 4.5
+
+$center
+  a   b 
+2.5 2.5 
+
+$n.obs
+[1] 3
+
+$wt
+[1] 0.0 0.5 0.5
+
+$cor
+  a b
+a 1 1
+b 1 1
+
