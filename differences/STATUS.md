@@ -202,9 +202,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `tail` | 105 | extreme tails and tiny probabilities | 54 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | digits lost by subtraction or near-equal values | 39 | 16 | 3 | 20 | 3 |  | 6 |
 | `overflow` | 325 | overflow and underflow beyond the double range | 52 | 196 | 6 | 65 | 2 |  | 4 |
-| `scale` | 173 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 46 |  |  | 2 |
+| `scale` | 174 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | ties and tied ranks | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 245 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 63 | 21 | 117 | 10 | 2 | 13 |
+| `degenerate` | 246 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 63 | 21 | 118 | 10 | 2 | 13 |
 | `missing` | 160 | missing values (NA, NaN in data) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 2 | 1 |

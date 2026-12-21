@@ -12763,8 +12763,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\").",
-        "ja": "- **geeglm の alpha のモーメント推定** (`geeglm`, 1.35.1): rStats.js はこれを [−0.99, 0.99] に制限し、作業相関が正定値のままになるようにします。2 行のクラスターが 3 つあるとき、推定値は境界に達しますが、geepack は alpha が −1 に達する、またはそれを超えることを許します (共分散が 1e-26 付近で alpha が −1.0000000000000002、anova の df が 0 で \"NaNs produced\")。"
+        "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\"). There geepack's variances and criteria are rounding noise that changes with the\n  units of a covariate (x1 times 2^20: a variance of 0.8177 becomes 1.6e-15; 1.47.0, experiments/w147/w3/44-gee-pow2.R).",
+        "ja": "- **geeglm の alpha のモーメント推定** (`geeglm`, 1.35.1): rStats.js はこれを [−0.99, 0.99] に制限し、作業相関が正定値のままになるようにします。2 行のクラスターが 3 つあるとき、推定値は境界に達しますが、geepack は alpha が −1 に達する、またはそれを超えることを許します (共分散が 1e-26 付近で alpha が −1.0000000000000002、anova の df が 0 で \"NaNs produced\")。 そこでの geepack の分散や基準は丸めの雑音で、共変量の単位で変わります (x1 を 2^20 倍すると分散\n  0.8177 が 1.6e-15 になる。1.47.0、experiments/w147/w3/44-gee-pow2.R)。"
       },
       "functions": [
         "geeglm"
@@ -12782,18 +12782,21 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p3k-geeprobe2.txt"
+        "experiments/check1351-p3k-geeprobe2.txt",
+        "experiments/w147/w3/44-gee-pow2.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:regression",
-        "pkg:geepack"
+        "pkg:geepack",
+        "topic:degenerate",
+        "topic:scale"
       ]
     },
     {

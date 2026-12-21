@@ -751,3 +751,19 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   of the probability modes), D1549's rule with regrid (#147: R = rStats.js's mean times e^-1), rows that rStats.js
   judges not estimable (an aliased x) where R gives values (#26, #57, #69, #157, #241), and rescale or regrid of latent
   on top. Not separated case by case: left (c), the reason rewritten. R experiments: 2 (46, 47).
+
+## reg-6: geeglm with x1 times 2^-20 and a degenerate axis (b: D1270, D0104, D1262, D1268)
+
+- The 11 cases (521, 534, 539, 563, 594 summary/vcov of three clusters of two rows; 614, 668, 722 binomial with an
+  outlier; 674, 700 Poisson with a response near 1e8; 718 QIC). 44-gee-pow2.R (from c64-gen-gee.mts; each case as
+  recorded and with x1 times 2^20, the axis undone exactly; the first run was stopped by hand after 12 minutes at #614
+  times 2^20, a separated binomial fit, and run again without it): geepack is not equivariant on most (#563's naive
+  variance of the intercept 0.8177 as recorded, 1.6e-15 rescaled; #594 8.7e-11 and 4.1e-6; #718's QIC 276.1 and
+  159.5), and on #668, #674, #700, #722 its results do not change with the units but are degenerate.
+- c65-gee-pow2.mts: rStats.js is equivariant on all 11. Its fits are of four degenerate kinds, all known: alpha at
+  its bound -0.99 where R's is -1 (#521, #534, #539, #563, #594: D1270; there R's covariances are rounding noise of a
+  singular working correlation), separated binomial data (#614, #668, #722: rStats.js's D0104 warning; R's
+  coefficients near 1e14 in #668), no convergence in 200 iterations (#718, D1262), and a Poisson response near 1e8
+  where R's starting glm does not converge and its Wald test reports df 0 (#674, #700; D1268's kind).
+- The KNOWN checks the kind on rStats.js's fit (alpha at +-0.99, the separation or maxit warning, or R's warning with
+  the offset axis) besides the equivariance; D1270's text extended. R experiments: 1 (44, run twice).

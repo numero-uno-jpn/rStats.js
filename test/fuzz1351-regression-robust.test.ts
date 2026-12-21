@@ -84,7 +84,7 @@ function rFirstStep(c: FuzzCase): boolean {
   const w = typeof raw.weights === "string" ? d.w : raw.weights === undefined ? undefined : nums(raw.weights);
   const ls = lm("y ~ x1 + x2", d, w === undefined ? {} : { weights: w });
   // (to 1e-5: with y near 1e8 times 1e-300 the slopes keep 7 or 8 digits in both, #111)
-  return same(Object.values(ls.coefficients as Record<string, number>), rc, 1e-5);
+  return same(ls.coefficients as number[], rc, 1e-5);
 }
 const scaled = (c: FuzzCase): boolean => has(c, "scaleHuge") || has(c, "scaleTiny");
 const PSI = ["psi.huber", "psi.hampel", "psi.bisquare"] as const;

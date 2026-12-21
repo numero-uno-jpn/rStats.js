@@ -272,8 +272,16 @@ const KNOWN: KnownFuzz[] = [
     fn,
     // (the 11 cases of seeds 1351001-04 that the narrowed NEW-reg-60 left: #521, #534, #539, #563, #594, #614, #668,
     // #674, #700, #718, #722 at 35c18e42 + p3l)
-    when: (c) => has(c, "pow2") && !has(c, "scaleHuge") && !has(c, "scaleTiny") && ["smallN", "constant", "outlier", "offset"].some((a) => has(c, a)) && equivariant(c),
-    reason: "UNRESOLVED-reg-6 (was NEW-reg-60b): x1 times 2^-20 with a degenerate axis (a few rows, a constant response, an outlier, a response near 1e8): rStats.js is equivariant (checked: its fit of x1 brought back agrees) but R's finite values differ (variances of 1e30 or 1e-13 against rStats.js's ordinary ones, its starting glm's \"algorithm did not converge\", or rStats.js's own warnings D0104 and \"did not converge\"); whether geepack's fit of x1 brought back agrees with rStats.js is not checked (scripts/fuzz-shrink.mjs with @pow2 put back: the next step)",
+    when: (c) => {
+      if (!(has(c, "pow2") && !has(c, "scaleHuge") && !has(c, "scaleTiny") && ["smallN", "constant", "outlier", "offset"].some((a) => has(c, a)) && equivariant(c))) return false;
+      // the degenerate kinds of experiments/w147/w3/44-gee-pow2.R: alpha at rStats.js's bound, separated binomial data,
+      // no convergence within maxit, or a response near 1e8 where R's starting glm does not converge
+      let f: GeeResult;
+      try { f = fitOf(c.input); } catch { return false; }
+      return f.alpha.some((a) => Math.abs(a) === 0.99) || f.warnings.some((w) => /separated|did not converge/.test(w))
+        || (has(c, "offset") && c.r.warnings.some((w) => /algorithm did not converge/.test(w)));
+    },
+    reason: "D1270, D0104, D1262, D1268 (UNRESOLVED-reg-6 until 1.47.0, was NEW-reg-60b): x1 times 2^-20 with a degenerate axis: geepack's results depend on x1's units there (experiments/w147/w3/44-gee-pow2.R: the same data with x1 times 2^20 give other variances, 0.8177 against 1.6e-15, or another QIC, 276.1 against 159.5), at fits that are degenerate in both: alpha at its bound with three clusters of two rows (R -1, rStats.js -0.99: D1270; #521, #534, #539, #563, #594), separated binomial data (D0104; #614, #668, #722), no convergence in 200 iterations (D1262; #718), and a Poisson response near 1e8 where R's starting glm does not converge and its Wald test has df 0 (D1268's kind; #674, #700). rStats.js is equivariant (checked: its fit of x1 brought back agrees) and its fit is one of these kinds (checked)",
   })),
   {
     fn: "geeglm",
