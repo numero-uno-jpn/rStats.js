@@ -2,25 +2,25 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1551 entries (1109 list items, 442 table rows) and 79 reports.
+1553 entries (1111 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 233 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 234 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 405 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 134 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 648 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 62 | rStats.js deliberately matches R, including R's quirks |
-| `unsupported` | 34 | a feature of R that rStats.js does not offer |
+| `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 35 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1404 | not a question of a bug in R |
+| `n/a` | 1406 | not a question of a bug in R |
 | `suspected` | 86 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1551 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1553 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 307 | 12 | 28 | 16 | 236 | 5 |  | 10 |
+| Deliberate differences | 309 | 13 | 28 | 16 | 236 | 5 | 1 | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -91,7 +91,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 138 | 14 | 30 | 4 | 77 | 6 | 1 | 6 |
+| Regression (`regression`) | 140 | 15 | 30 | 4 | 77 | 6 | 2 | 6 |
 | Mixed models (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
 | Survival analysis (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | Meta-analysis (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
@@ -168,6 +168,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
+| `quantreg` | 4 | 1 |  |  |  |  | 1 | 2 |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
@@ -180,7 +181,6 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `BSDA` | 2 |  | 1 |  | 1 |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
-| `quantreg` | 2 |  |  |  |  |  |  | 2 |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
 | `survey` | 2 |  |  |  | 1 |  | 1 |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
@@ -202,9 +202,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `tail` | 105 | extreme tails and tiny probabilities | 54 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | digits lost by subtraction or near-equal values | 39 | 16 | 3 | 20 | 3 |  | 6 |
 | `overflow` | 325 | overflow and underflow beyond the double range | 52 | 196 | 6 | 65 | 2 |  | 4 |
-| `scale` | 172 | invariance under the units: data scaled by powers of ten or two, a large common value | 22 | 101 | 1 | 46 |  |  | 2 |
+| `scale` | 173 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 46 |  |  | 2 |
 | `ties` | 70 | ties and tied ranks | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 243 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 62 | 21 | 117 | 10 | 1 | 13 |
+| `degenerate` | 244 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 62 | 21 | 117 | 10 | 2 | 13 |
 | `missing` | 160 | missing values (NA, NaN in data) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
@@ -214,7 +214,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `large` | 71 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  |  |
 | `interface` | 110 | the interface: names, arguments, options, the shape of results | 1 | 20 | 8 | 73 | 4 | 4 |  |
 | `output` | 218 | messages, warnings, printing and labels | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
-| `intervals` | 146 | confidence and prediction intervals | 16 | 36 | 18 | 61 | 8 | 5 | 2 |
+| `intervals` | 148 | confidence and prediction intervals | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
 | `p-values` | 100 | p-values and test statistics | 20 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 70 | depends on the version of R or of the package | 26 | 11 | 15 | 12 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 65 | 8 | 12 | 14 | 18 | 8 | 1 | 4 |
+| 1.47.0 | 67 | 9 | 12 | 14 | 18 | 8 | 2 | 4 |
 
 ## Reports to R and package authors
 

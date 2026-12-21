@@ -651,3 +651,21 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   (exact). The 4 rlm test files pass.
 - The KNOWN is now D1261's (its text extended): scaled, case weights, and R's fit is its first step (checked as above;
   all 7 cases). Test: unresolved147 (#203 converges as at 2^-1005). R experiments: 2 (41, 42).
+
+## reg-2: rq's rank intervals with one residual degree of freedom (b, D1552 and D1553)
+
+- The 2 cases: summary.rq #122 (5 complete rows of y ~ x1 + g, y near 95.367 with an outlier, x1 near 1e-5; level
+  0.5: rStats.js's upper bound of x1 0.4709, R's the estimate 0.2585) and #160 (a constant y on 5 rows; level 0.5:
+  rStats.js "rank inversion: no feasible restricted basis at the estimate", R the estimates as both endpoints).
+- 43-rq-rank-onedf.R (the item's third experiment after check1351-p3b-rqprobe4 and the fuzz record; designed: p = 2
+  on 3 rows, p = 3 on 4 rows, p = 2 on 5 rows, generic values; levels 0.5, 0.8, 0.9, 0.95) and c61-rq-rank.mts:
+  rStats.js's intervals are R's in every design and level (with one residual df at level 0.5 one endpoint is the
+  estimate, at 0.8 and above unbounded; iid FALSE: R "non-conformable arguments", rStats.js refuses the option).
+- #122 with y less 95.367431640625 and x1 times 2^17 (exact): R's x1 interval [1.972e-6, 3.593e-6] = [0.2585,
+  0.4709] scaled back, rStats.js's at both scales: R's point as recorded is its inaccuracy at these units: D1552
+  (r-inaccurate). The KNOWN checks each interval against R's, or, where R's is the estimate alone, that rStats.js's has
+  the estimate as one endpoint.
+- #160: the restricted problem at the estimate is a degenerate vertex (every row fitted exactly; the rows where x_j is
+  0 stay fitted for every b), which rStats.js's path-following does not handle; a search over the q-subsets of the
+  exactly fitted rows was tried and reverted (the dual of such a row is free in [0, 1], not 0 or 1). D1553
+  (unsupported); the KNOWN checks R's intervals are the estimates and rStats.js's error. R experiments: 1 here (43).

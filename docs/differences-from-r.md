@@ -21,10 +21,10 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (134)
 - [Where R fails and rStats.js returns a value](#r-fails) (405)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (233)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (234)
 - [Deliberate differences](#design-choice) (648)
 - [Behaviour matched to R](#matched) (62)
-- [Not supported](#unsupported) (34)
+- [Not supported](#unsupported) (35)
 - [Notes](#note) (35)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -1150,6 +1150,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1285 | 1.35.1 | polr's fits that stop short and its Hessian | (`polr`, `polrSummary`, `polrConfint`; 1.35.1; as D0985): R's BFGS takes no step with maxit below 1, stops early with reltol 1e-4, and on a covariate near 1e8 or a weight 1e8 times the others stops on its relative criterion; its finite-difference Hessian is further off where the third derivatives are large (a standard error 0.2 % apart), and with a weight of 1e8 its deviance is off by the heavy row's rounding times 1e8; rStats.js polishes with Newton steps and takes the exact Hessian (its deviance the larger by at most 1e-8 relative). |  |
 | D1289 | 1.35.1 | clm's profile intervals where R took too few steps | (`clmConfint` with method profile, 1.35.1): R warns "profile may be unreliable for x1 because only 5 steps were taken down" and its limits are those of a spline through those steps; rStats.js solves for the exact limits. |  |
 | D1300 | 1.35.1 | survreg's floor on a row's log-likelihood | (`survreg`, `tobit`; 1.35.1): R puts −200 for the log-likelihood of a row whose probability underflows (a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere (its reported log-likelihood is not the true one at its own estimates); rStats.js keeps the true likelihood. | Survival analysis |
+| D1552 | 1.47.0 | Rank intervals that depend on the units | (`rqSummary` with `se: "rank"`; 1.47.0): quantreg's rank-inversion intervals change with the units of the data where the response is a large common value plus small differences: on five rows of y ~ x1 + g (one residual degree of freedom), y near 95.367 with differences of 1e-6 and x1 near 1e-5, its interval of x1 at level 0.5 is the estimate alone (0.2585); on the same data shifted by 95.367431640625 and with x1 times 2^17 (both exact) it is [0.2585, 0.4709]. rStats.js's interval is [0.2585, 0.4709] at both scales; on designed data with one residual degree of freedom the two agree at every level. experiments/w147/w3/43-rq-rank-onedf.R. | R: quantreg |
 
 <a id="r-inaccurate-mixed-models"></a>
 
@@ -2347,6 +2348,7 @@ Features of R that rStats.js does not offer.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0862 | 1.25.0 | Left out | the flexible links (Aranda-Ordaz, log-gamma), `convergence()`, `slice()`, `clm2`/`clmm2`, scale and nominal effects in clmm (R's clmm has none either). | R: base R |
+| D1553 | 1.47.0 | Rank intervals of a response fitted exactly by every row | (`rqSummary` with `se: "rank"`; 1.47.0, a limitation): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose critical value the rank statistic passes at once (0.5), rStats.js stops with "rank inversion: no feasible restricted basis at the estimate": the restricted problem's vertex at the estimate is degenerate (rows that stay fitted exactly as the coefficient moves), which its path-following does not handle. quantreg gives the estimates as both endpoints. At higher levels both give unbounded intervals; with more rows R stops instead (D1297). | R: quantreg |
 
 <a id="unsupported-survival-analysis"></a>
 

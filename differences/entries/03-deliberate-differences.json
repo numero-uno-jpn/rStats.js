@@ -13195,6 +13195,108 @@
       ]
     },
     {
+      "id": "D1552",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Rank intervals that depend on the units** (`rqSummary` with `se: \"rank\"`; 1.47.0): quantreg's rank-inversion\n  intervals change with the units of the data where the response is a large common value plus small differences: on\n  five rows of y ~ x1 + g (one residual degree of freedom), y near 95.367 with differences of 1e-6 and x1 near 1e-5,\n  its interval of x1 at level 0.5 is the estimate alone (0.2585); on the same data shifted by 95.367431640625 and with\n  x1 times 2^17 (both exact) it is [0.2585, 0.4709]. rStats.js's interval is [0.2585, 0.4709] at both scales; on\n  designed data with one residual degree of freedom the two agree at every level. experiments/w147/w3/43-rq-rank-onedf.R.",
+        "ja": "- **単位で変わる順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0): 応答が大きな共通の値と小さな差からなるとき、quantreg の\n  順位の検定の反転による区間はデータの単位で変わります。y ~ x1 + g の 5 行 (残差の自由度 1)、y が 95.367 付近で差が 1e-6、\n  x1 が 1e-5 付近のデータで、水準 0.5 の x1 の区間は推定値だけ (0.2585) ですが、同じデータを 95.367431640625 ずらし x1 を 2^17 倍\n  する (どちらも厳密) と [0.2585, 0.4709] になります。rStats.js の区間はどちらの尺度でも [0.2585, 0.4709] です。残差の自由度が 1\n  の設計したデータでは、両者はどの水準でも一致します。experiments/w147/w3/43-rq-rank-onedf.R。"
+      },
+      "functions": [
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/43-rq-rank-onedf.txt",
+        "test/fuzz1351-regression-rq.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:intervals",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1553",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Rank intervals of a response fitted exactly by every row** (`rqSummary` with `se: \"rank\"`; 1.47.0, a\n  limitation): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose\n  critical value the rank statistic passes at once (0.5), rStats.js stops with \"rank inversion: no feasible restricted\n  basis at the estimate\": the restricted problem's vertex at the estimate is degenerate (rows that stay fitted exactly\n  as the coefficient moves), which its path-following does not handle. quantreg gives the estimates as both endpoints.\n  At higher levels both give unbounded intervals; with more rows R stops instead (D1297).",
+        "ja": "- **すべての行で厳密に当てはまる応答の順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0、制限): 定数の応答 (すべての行が\n  厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を越える水準 (0.5) では、rStats.js は \"rank inversion: no\n  feasible restricted basis at the estimate\" で止まります。推定値での制約つきの問題の頂点が退化していて (係数を動かしても\n  厳密に当てはまり続ける行がある)、rStats.js の経路の追跡はそれを扱いません。quantreg は推定値を両端として返します。\n  より高い水準では両者とも区間は有界でなく、行が多いと R のほうが止まります (D1297)。"
+      },
+      "functions": [
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/43-rq-rank-onedf.txt",
+        "test/fuzz1351-regression-rq.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:degenerate",
+        "topic:intervals"
+      ]
+    },
+    {
       "id": "D1298",
       "kind": "item",
       "section": {
