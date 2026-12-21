@@ -26582,18 +26582,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "sokal_braumann1980": {
@@ -27840,18 +27840,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "therneau_grambsch2000_book": {
@@ -28371,18 +28371,52 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "RMST regression source scope",
+            "existingValue": "The crosswalk describes this paper as an algorithm-or-method source for restricted-mean survival/event-time estimation, regression, and inference generally.",
+            "proposedValue": "Narrow the scope to covariate-adjusted RMET regression, prediction from baseline covariates, cross-validation for model selection, and inference for predicted RMET. Do not use it as the source for the unadjusted Kaplan–Meier area estimator or general between-arm contrast.",
+            "explanation": "The publisher abstract describes regression models that directly relate RMET to baseline covariates, cross-validation among candidate models, and inference for predicted RMETs. The `rmst2` implementation separately computes unadjusted arm RMST/RMTL from Kaplan–Meier curves and uses the regression model only for adjusted contrasts. The reference is direct for the adjusted prediction component, not the entire API.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/biostatistics/article-abstract/15/2/222/226606",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract identifies baseline-covariate regression, cross-validation, and inference for predicted restricted mean event times.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js RMST implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rmst2.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation computes unadjusted arm-specific RMST/RMTL from Kaplan–Meier curves and provides separate covariate-adjusted regression contrasts.",
+                "notes": "The file header identifies distinct sources for RMST regression and between-group interpretation."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The `rmst2` entry currently assigns both papers the same broad `algorithm-or-method-source` scope for RMST estimation, regression, and inference.",
+                "notes": "The protected crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "tibshirani1996": {
@@ -28952,18 +28986,52 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "RMST method-source role",
+            "existingValue": "The crosswalk assigns this paper the `algorithm-or-method-source` role for restricted-mean survival/event-time estimation, regression, and inference in `rmst2`.",
+            "proposedValue": "Reclassify this paper as `theoretical-background` and narrow its scope to clinical interpretation of between-group RMST contrasts and the rationale for prespecifying an interpretable, model-free measure. Retain separate method sources for Kaplan–Meier integration, variance estimation, and covariate-adjusted regression.",
+            "explanation": "The publisher abstract characterizes the article as a discussion and review of concerns about the hazard ratio and known alternatives; it does not derive the Kaplan–Meier area estimator or the adjusted RMST regression. The `rmst2` implementation uses Kaplan–Meier integration for unadjusted estimates and separate regression models for adjusted contrasts. This article supports the clinical rationale and interpretation, not those algorithms.",
+            "evidence": [
+              {
+                "source": "ASCO (official journal publisher)",
+                "url": "https://ascopubs.org/doi/abs/10.1200/jco.2014.55.2208",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract describes a review of limitations of the hazard ratio and discussion of known alternatives, including model-free measures; it does not present a new estimator.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js RMST implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rmst2.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation computes unadjusted arm-specific RMST/RMTL from Kaplan–Meier curves and provides separate covariate-adjusted regression contrasts.",
+                "notes": "The file header identifies distinct sources for RMST regression and between-group interpretation."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The `rmst2` entry currently assigns both papers the same broad `algorithm-or-method-source` scope for RMST estimation, regression, and inference.",
+                "notes": "The protected crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "vanbuuren2011": {
