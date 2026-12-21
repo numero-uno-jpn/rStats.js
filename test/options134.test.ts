@@ -352,8 +352,10 @@ describe("forecast: ets's npaths, ndiffs' max.d, nsdiffs' max.D, stlm's etsmodel
   it("stlm etsModel", () => {
     for (const c of F.stlm.cases) {
       if (c.etsmodel === "MAdN") {
-        // knownDifference: a four-letter (damped) model is an error; R warns that the model must be non-seasonal,
-        // replaces the third letter and fits ETS(M,A,N)
+        // a four-letter (damped) model is an error, as in forecast 9.1.0 ("`model` must be a three-character string or
+        // the output of a previous call to `ets()`."; 9.0.2 warned that the model must be non-seasonal and fitted
+        // ETS(M,A,N): experiments/w148/a1/05-stlm-etsmodel.txt)
+        expect(c.error).toMatch(/three-character string/);
         expect(() => stlm(F.stlm.y, { frequency: 4, etsModel: c.etsmodel })).toThrow(RangeError);
         continue;
       }

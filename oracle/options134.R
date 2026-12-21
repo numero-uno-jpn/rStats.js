@@ -234,7 +234,10 @@ out$ndiffs <- list(i2 = i2, i1 = i1, sea = sea,
 message(sprintf("[%6.1f s] %s", proc.time()[[3]], "stlm"))
 uk <- as.numeric(UKgas)
 st <- function(em) { f <- stlm(ts(uk, frequency = 4), etsmodel = em); list(etsmodel = em, method = f$model$method, loglik = f$model$loglik, fitted = as.numeric(fitted(f)), mean = as.numeric(forecast(f, h = 4)$mean)) }
-out$stlm <- list(y = uk, cases = list(st("ZZN"), st("ANN"), st("AAN"), st("MAdN")))
+# a four-letter (damped) model: forecast 9.0.2 warned and fitted ETS(M,A,N); 9.1.0 stops ("`model` must be a
+# three-character string ...", experiments/w148/a1/05-stlm-etsmodel.txt): its error is recorded
+stErr <- function(em) tryCatch(st(em), error = function(e) list(etsmodel = em, error = conditionMessage(e)))
+out$stlm <- list(y = uk, cases = list(st("ZZN"), st("ANN"), st("AAN"), stErr("MAdN")))
 message(sprintf("[%6.1f s] %s", proc.time()[[3]], "tsoutliers"))
 ol <- as.numeric(USAccDeaths); ol[c(10, 40, 41)] <- ol[c(10, 40, 41)] * c(1.6, 0.5, 0.55)
 on <- as.numeric(Nile); on[c(20, 60, 61, 62)] <- c(2500, 200, 250, 2400)
