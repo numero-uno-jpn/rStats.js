@@ -2,33 +2,33 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1548 entries (1106 list items, 442 table rows) and 79 reports.
+1554 entries (1112 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 233 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 405 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 133 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 647 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-inaccurate` | 234 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-fails` | 406 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 134 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 648 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 62 | rStats.js deliberately matches R, including R's quirks |
-| `unsupported` | 34 | a feature of R that rStats.js does not offer |
-| `note` | 34 | background or context, not a difference by itself |
+| `unsupported` | 35 | a feature of R that rStats.js does not offer |
+| `note` | 35 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1402 | not a question of a bug in R |
-| `suspected` | 85 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1407 | not a question of a bug in R |
+| `suspected` | 86 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1548 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1554 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 306 | 12 | 28 | 16 | 236 | 5 |  | 9 |
+| Deliberate differences | 309 | 13 | 28 | 16 | 236 | 5 | 1 | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -60,7 +60,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | Estimated marginal means (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
-| Estimated marginal means, continued (1.24.0) | 11 |  | 3 | 1 | 6 |  | 1 |  |
+| Estimated marginal means, continued (1.24.0) | 14 |  | 4 | 2 | 7 |  | 1 |  |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 50 | 10 | 10 | 2 | 21 | 3 | 2 | 2 |
@@ -91,16 +91,16 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 138 | 14 | 30 | 4 | 77 | 6 | 1 | 6 |
-| Mixed models (`mixed-models`) | 78 | 7 | 19 | 5 | 44 |  | 2 | 1 |
+| Regression (`regression`) | 141 | 15 | 31 | 4 | 77 | 6 | 2 | 6 |
+| Mixed models (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
 | Survival analysis (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | Meta-analysis (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
-| Estimated marginal means (`estimated-marginal-means`) | 46 | 6 | 10 | 3 | 21 |  | 5 | 1 |
+| Estimated marginal means (`estimated-marginal-means`) | 49 | 6 | 11 | 4 | 22 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 65 | 4 | 12 | 11 | 29 | 3 | 1 | 5 |
 | Time series (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
 | Smoothing (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
-| Plot data (`plot-data`) | 16 |  | 1 |  | 13 |  | 2 |  |
+| Plot data (`plot-data`) | 19 |  | 2 | 1 | 14 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
@@ -112,10 +112,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 458 | 59 | 112 | 40 | 220 | 13 | 6 | 8 |
-| `lme4` | 54 | 8 | 10 | 3 | 32 |  | 1 |  |
+| `base-r` | 459 | 59 | 112 | 40 | 221 | 13 | 6 | 8 |
+| `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `emmeans` | 37 | 7 | 9 | 2 | 15 |  | 3 | 1 |
+| `emmeans` | 40 | 7 | 10 | 3 | 16 |  | 3 | 1 |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
@@ -131,10 +131,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
+| `forecast` | 12 |  |  | 4 | 5 | 1 |  | 2 |
 | `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
-| `forecast` | 11 |  |  | 3 | 5 | 1 |  | 2 |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
@@ -168,6 +168,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
+| `quantreg` | 4 | 1 |  |  |  |  | 1 | 2 |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
@@ -180,7 +181,6 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `BSDA` | 2 |  | 1 |  | 1 |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
-| `quantreg` | 2 |  |  |  |  |  |  | 2 |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
 | `survey` | 2 |  |  |  | 1 |  | 1 |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
@@ -202,24 +202,24 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `tail` | 105 | extreme tails and tiny probabilities | 54 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | digits lost by subtraction or near-equal values | 39 | 16 | 3 | 20 | 3 |  | 6 |
 | `overflow` | 325 | overflow and underflow beyond the double range | 52 | 196 | 6 | 65 | 2 |  | 4 |
-| `scale` | 172 | invariance under the units: data scaled by powers of ten or two, a large common value | 22 | 101 | 1 | 46 |  |  | 2 |
+| `scale` | 174 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | ties and tied ranks | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 241 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 18 | 62 | 21 | 117 | 10 | 1 | 12 |
+| `degenerate` | 246 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 63 | 21 | 118 | 10 | 2 | 13 |
 | `missing` | 160 | missing values (NA, NaN in data) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
-| `convergence` | 238 | iterations and optimisers: where they stop, maxima, starting values | 47 | 51 | 17 | 96 | 11 | 3 | 13 |
-| `random` | 119 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 12 | 69 | 3 | 5 |  |
+| `convergence` | 240 | iterations and optimisers: where they stop, maxima, starting values | 48 | 51 | 17 | 96 | 11 | 3 | 14 |
+| `random` | 120 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 49 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 71 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  |  |
-| `interface` | 108 | the interface: names, arguments, options, the shape of results | 1 | 20 | 7 | 72 | 4 | 4 |  |
+| `interface` | 111 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 73 | 4 | 4 |  |
 | `output` | 218 | messages, warnings, printing and labels | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
-| `intervals` | 146 | confidence and prediction intervals | 16 | 36 | 18 | 61 | 8 | 5 | 2 |
+| `intervals` | 148 | confidence and prediction intervals | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
 | `p-values` | 100 | p-values and test statistics | 20 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 70 | depends on the version of R or of the package | 26 | 11 | 15 | 12 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 153 | weights (case, frequency, sampling) | 10 | 39 | 11 | 76 | 9 | 5 | 3 |
+| `weights` | 155 | weights (case, frequency, sampling) | 11 | 39 | 11 | 77 | 9 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 62 | 8 | 12 | 13 | 17 | 8 | 1 | 3 |
+| 1.47.0 | 68 | 9 | 13 | 14 | 18 | 8 | 2 | 4 |
 
 ## Reports to R and package authors
 
@@ -283,7 +283,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | wont-fix | 2026-11-30 | 2026-12-15 | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | sent | 2026-11-27 | 2026-12-15 | D0804 |
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | withdrawn |  | 2026-12-01 | D0804 |
-| [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | fixed | 2026-11-27 | 2026-12-01 | D0801 |
+| [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | fixed | 2026-11-27 | 2026-12-21 | D0801 |
 | R009 | forecast | croston() forecasts from the state before the last observation | withdrawn |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | draft |  | 2026-11-30 | D0242, D0244 |
 | [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | sent | 2026-12-01 | 2026-12-15 | D0574 |
@@ -319,7 +319,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | draft |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | draft |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | fixed | 2026-11-09 | 2026-12-07 | D0061 |
-| [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | fixed | 2026-11-27 | 2026-12-01 | D0801 |
+| [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | fixed | 2026-11-27 | 2026-12-21 | D0801 |
 | R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | draft |  |  | D0893 |
 | R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | draft |  |  | D0898 |
 | R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | draft |  |  | D0904 |
@@ -441,7 +441,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1525 | suspected | survival, survivalROC |  | survivalROC with a prediction time before every observed time (survivalROC with method: "KM"; 1.47.0) … |
 | D0799 | confirmed |  | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
 | D0800 | confirmed |  | R002 | stl with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even … |
-| D0801 | confirmed |  | R008, R044 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
+| D0801 | confirmed | forecast | R008, R044 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
 | D0803 | confirmed |  | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
 | D0804 | confirmed | forecast | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
 | D0805 | confirmed |  | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
@@ -456,6 +456,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1548 | suspected | emmeans, ordinal |  | emtrends of a clm with a scale model (emtrends; 1.47.0): emmeans' trends in the latent, linear.predictor and … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | suspected | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
+| D1549 | suspected | emmeans |  | emmeans' offset with regrid in the same call (refGrid, emmeans, emmipData with offset and regrid; 1.47.0) … |
 | D1096 | suspected | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D1357 | suspected | base-r |  | survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's status … |
@@ -507,7 +508,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R003 fixed in emmeans development version (GitHub main, merged 2026-12-01); not on CRAN: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R004 sent 2026-11-29: check for an answer (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
 - R006 sent 2026-11-27: check for an answer (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
-- R008 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
+- R008 fixed in forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 sent 2026-12-01: check for an answer (R (stats): The third derivative divides by h once instead of h^2)
 - R012 sent 2026-11-20: check for an answer (MASS: predict.polr ignores the offset of newdata)
@@ -533,7 +534,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R041 draft: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - R043 fixed in R-devel (Bug 19293 closed 2026-12-07); not yet in a release: update rStats.js's documents and fixtures if they depend on the old behaviour
-- R044 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
+- R044 fixed in forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
 - R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
 - R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
@@ -614,6 +615,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
 - D1548 r-bug (suspected) without a report: - **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends
+- D1549 r-bug (suspected) without a report: - **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmip
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea

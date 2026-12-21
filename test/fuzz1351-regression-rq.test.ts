@@ -221,14 +221,34 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => /^NA\/NaN\/Inf in foreign function call/.test(c.r.error ?? "") && has(c, "constant") && has(c, "smallN") && thrownBy(c) === "",
     reason: "D1297 (NEW-reg-33, r-fails): the rank intervals of a constant response with few rows (an exact fit, one residual degree of freedom): R stops (\"NA/NaN/Inf in foreign function call (arg 23)\", after \"NaNs produced\"); rStats.js returns them (unbounded at the levels whose critical value the rank statistic cannot reach)",
   },
+  // (UNRESOLVED-reg-2 until 1.47.0: its two cases settled by the two entries below; experiments/w147/w3/log.md, batch 4)
   {
     fn: "summary.rq",
     when: (c) => {
       const f = fitOfCase(c);
-      return f !== undefined && f.model.y.length - f.model.columnNames.length <= 1 && (raw.se === undefined || raw.se === "rank") && nums(raw.level)[0] === 0.5
-        && (has(c, "constant") || has(c, "outlier"));
+      if (f === undefined || f.model.y.length - f.model.columnNames.length > 1 || !has(c, "offset") || nums(raw.level)[0] !== 0.5) return false;
+      // every interval R's or, where R's is the estimate alone, rStats.js's with the estimate as one endpoint
+      const r = nums(rv(c).values);
+      let s;
+      try { s = rqSummary(f, { se: "rank", level: 0.5 }); } catch { return false; }
+      const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-7 * Math.max(Math.abs(a), Math.abs(b), 1e-300);
+      return s.coefficients.every((co, j) => {
+        const [est, lo, hi] = [r[3 * j]!, r[3 * j + 1]!, r[3 * j + 2]!];
+        if (near(co.lower!, lo) && near(co.upper!, hi)) return true;
+        return near(lo, est) && near(hi, est) && (near(co.lower!, est) || near(co.upper!, est));
+      });
     },
-    reason: "UNRESOLVED-reg-2: the rank intervals at level 0.5 with one residual degree of freedom and a degenerate estimate (a constant response fitted exactly, or ties with an outlier): R's endpoint is the estimate itself where rStats.js's path ends elsewhere (0.47 for R's 0.26) or finds no dual-feasible restricted basis at the estimate (\"no feasible restricted basis\"); R's rule for the rank scores there is not determined from its output (2 experiments: this one and experiments/check1351-p3b-rqprobe4.txt, where R's intervals at levels 0.5 to 0.9 are a point, finite or unbounded, coefficient by coefficient)",
+    reason: "D1552 (r-inaccurate): the rank intervals at level 0.5 with one residual degree of freedom, y near 95.367 with differences of 1e-6 and x1 near 1e-5 (#122): R's interval of x1 is the estimate alone (0.2585), on the same data shifted by 95.367431640625 and x1 times 2^17 (exact) R's is [0.2585, 0.4709], rStats.js's at both scales (experiments/w147/w3/43-rq-rank-onedf.R; on designed data with one residual df the two agree at every level). Checked: each interval R's, or where R's is the estimate alone rStats.js's with the estimate as one endpoint",
+  },
+  {
+    fn: "summary.rq",
+    when: (c) => {
+      if (!/^rank inversion: no feasible restricted basis at the estimate$/.test(thrownBy(c)) || !has(c, "constant")) return false;
+      const r = nums(rv(c).values);
+      // R's intervals: the estimates alone
+      return r.length % 3 === 0 && r.every((v, i) => v === r[i - (i % 3)]);
+    },
+    reason: "D1553 (unsupported): the rank intervals of a constant response fitted exactly by every row, with one residual degree of freedom, at level 0.5 (#160): rStats.js stops (\"rank inversion: no feasible restricted basis at the estimate\": a degenerate vertex whose rows stay fitted exactly as the coefficient moves); R gives the estimates as both endpoints (checked; at higher levels both give unbounded intervals)",
   },
   {
     fn: "summary.rq",

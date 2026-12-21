@@ -570,3 +570,221 @@ agree-1, mv-4, num-11, htestA-9).
   2^1000) for the variances to be represented". No warning text added or changed; seSpPPVNPV's two R warnings now
   come under R's condition (a time before every observed time). No line of the warning catalog supplement moved (none
   of its records is in a file changed here).
+
+# Batch 4 (2026-12-21: the 8 left, forecast 9.1.0)
+
+From 4d1396a10. Each item is given at most three R experiments; past that it is left (c) with its reason and the count.
+
+## plot-3: the 8 cases settled (b)
+
+- 37a-help-refgrid.R (the predecessor's, the help of ref_grid and regrid): the offset is "added" to the predictions
+  (or overrides the model's); nuisance factors "must not interact with other factors".
+- c54/c55-plot3-offset.mts: #264 (logit, offset 2, regrid "log", type response) R 7.389 = e^2 times rStats.js's
+  probability 1; #33 (poisson, offset 0.5, regrid "response") R's rates are rStats.js's with offset 0 plus 0.5 in all
+  six cells; the same rule fits #36 (lm, regrid "sqrt": (sqrt(mu0) + 0.5)^2) and #53 (log, regrid "logit", link
+  scale: + 2), which earlier entries (D1228) catch.
+- 38-emm-offset-regrid.R (designed: poisson, logit, lm of log(y) with offsets 0.5 / 2 / -1 and regrid response, log,
+  logit, sqrt; a model offset): within one call (ref_grid, emmeans or emmip) R regrids the estimates without the
+  offset and adds the offset on the new scale, standard errors those of offset 0 (P2 4.40 = 3.90 + 0.5; L2 3.97 = e^2
+  p0; L4 2.54 = p0 + 2); regrid() applied afterwards (P3 6.42 = exp(eta + 0.5)) and a model offset() term (O2) put
+  it on the link scale. New D1549 (r-bug, suspected): rStats.js always as R's regrid() afterwards.
+- 39-emm-offset-cases.R: #179 (lm of log(y), x near 1e294, at x = 3, 7, nuisance B with A * B): R's values do not
+  change with x and the at values times 2^-977; R's summary says "0 nuisance factors": B interacts with A, so R leaves
+  it out of the nuisance factors. c56-plot3-nuisance.mts: R's #179 at offset 0 is rStats.js's without the nuisance
+  factor to all digits (2.7019811, 9.0018265, 3.0005810; SE 0.9154964), rStats.js's with it 2.80 (averaged on the
+  linear predictor before regrid). Designed data: R's SE 0.210 = rStats.js's without (0.2104; with 0.2111). New D1550
+  (design-choice): rStats.js keeps the nuisance averaging, a well-defined average.
+- #269 (lmer of log(y), 7 complete rows, 7 fixed coefficients, x near 1e8): R and rStats.js both drop x as aliased
+  (6 fixed effects) but their fits differ (R theta 1.93, "Hessian is numerically singular"; rStats.js theta 1, no
+  warning). 40-lmer-269-ridge.R (the REML criterion by its formula, checked against REMLcrit at R's theta; lmer's
+  devFunOnly is refused by the checker): 5.232278068816875 at every theta from 0 to 100, each theta's fixed effects
+  those of the fit there (rStats.js's at 1, R's at 1.93). With n - p = 1 one residual contrast carries one variance
+  that sigma and theta share. New D1551 (note); rStats.js's NaN means are D0839 (the aliased x, its estimability check
+  with scaled columns). On x - 1e8 R stops ("objective in x0 returns NA"), rStats.js too (exact fit, D0988).
+- The other kinds: #20 differed only by rStats.js's separation warning carried in the plot's warnings (the test now
+  leaves it out there too, as from the fit's: a); #153 (a separated logit at x 1e8, probabilities 1 - 2e-16) R's SE =
+  2^-52 times rStats.js's link-scale SE to 5e-6 (D1110's digits): D0840 (R floors binomial mu.eta); #204 (mlm,
+  residuals of rank 0): D1111; #299 (poisson, x near 1e-306, at 3, 7, link scale 3.4e306): R's SE Inf, rStats.js's
+  3.49e306 and unchanged with x and at times 2^k: D1109's kind.
+- The test: five KNOWN entries replace UNRESOLVED-plot-3 (each checked by FUZZ_SKIP_KNOWN to catch only its cases: D1549
+  #33, #179 (and #264, which the D1109 entry would also take); D1551 #269; D0840 #153; D1111 #204; D1109 #299). R
+  experiments: 3 (38, 39, 40).
+
+## forecast 9.1.0: R008, R044 (D0801) and D1442 compared again
+
+- The image rstats-oracle-amd64:4.6.2-w147b (forecast91/Dockerfile: only forecast replaced, 9.0.2 -> 9.1.0; checked
+  with packageVersion). oracle/ets.R run on it (42 s) into f91/ets-9.1.0.json; c57-ets-f91.mts: at R's own estimates
+  rStats.js's means, intervals and amse agree with 9.1.0's in all 16 fits to 1.4e-12 of the series' scale (co2's
+  intervals; the others 2e-14 or less), air_MAdM's mean and intervals (class 3, R008), the ANA / MNA intervals
+  (usacc_ANA, usacc_MNA, ukgas_ANA, R044) and the damped amse (uspop_AAdN, uspop_MAdN, usacc_AAdA, air_MAdM) among
+  them. Against the 9.0.2 fixture only those fields changed (par and loglik identical in every fit, the ZZZ choices
+  and AICc the same). D0801 recorded; R008 and R044 `report reply` (fixed, resolved 2026-12-21).
+- fuzz1351-na-ts run on it (21 s) and the test with FUZZ_CASES_FILE: dm.test agrees in all 10 cases (D1442's KNOWN
+  stale; the k = 47 case 4.9304 = rStats.js's, 9.0.2 had 4.98), f91/na-ts-dmtest-9.1.0.json (the dm.test cases).
+  D1442 recorded. 9.1.0 also changes ets's message "No model able to be fitted" to "No model could be fitted." (15
+  cases of ses, holt, thetaf: D1242's KNOWN regular expression matches only the old one).
+- The fixtures keep 9.0.2 (no tag changed). The other forecast experiments and oracles on 9.1.0: below.
+
+## reg-1: rlm with case weights on 4 or 5 rows (b, D1261; a for case 203)
+
+- The 7 cases (FUZZ_SKIP_KNOWN): 46, 98, 111, 124, 201, 203, 208; every one has y and x1 near 1e-306, 1e-299, 1e-292
+  or 1e300 (scaleTiny or scaleHuge), 4 or 5 rows, 3 coefficients.
+- 41-rlm-case-weights.R (designed: 5 and 6 rows, integer weights, MAD and proposal 2, huber and bisquare; a weight 0;
+  fractional weights) and c58-rlm-case.mts: MASS's case weights are the rows replicated (coefficients and scale to its
+  acc), the MAD is the weighted median of |r| (the weight-0 design: 0.2749 weighted against 0.975 over the rows), and
+  rStats.js's fits are R's in every design (to R's acc 1e-4 stopping). So the rule of the weighted scale is not the
+  difference.
+- 42-rlm-scaled.R (from c59-gen-rlm.mts: the 7 cases as recorded and with y, x1 and init's intercept and x2 coefficient
+  times 2^k): as recorded MASS stops after one iteration in all 7 (#111 after none, its scale 0; #203 its scale Inf);
+  on the rescaled data it iterates (3, 1000, 66, 33, 3 iterations) to other fits: #98 rStats.js's (x1 -2.79336, the
+  same "failed to converge in 1000 steps"), #111 rStats.js's to R's acc (0.121027); #46, #201, #203 R declares
+  coefficients NA as the psi weights of all rows but the heavy ones fall to 1e-14 (the fits collapse onto them).
+- c60-rlm-first-step.mts: rStats.js's fit with maxit 1 has R's recorded coefficients (#46, #98, #201, to 10 digits) or
+  R's psi weights (#124, #208: bisquare, whose first step rStats.js halves, D1293); #111's and #203's R coefficients
+  are the weighted least-squares fit (lm with the case weights; R's scale 0 or Inf, psi weights 1). rStats.js is
+  equivariant under 2^k (as is = rescaled in 6 of 7); the test's equivariance check divides by 1e-300 (inexact) and
+  the degenerate fits (one or two residual df, the scale collapsing toward 0) move by more than its 1e-6.
+- #203: rStats.js stopped with "'x' is singular" as recorded and converged after 3 iterations on the rows times
+  2^-1005 (the same iterates at every scale): the stopping criterion's sums of x_ij psi(u) with x1 near 1e301 and a
+  case weight of 1e8 overflowed to NaN, so it never stopped. Fixed (a): the criterion takes each column over a power
+  of 2 (a ratio, unchanged), and weightedLeastSquares scales the weighted columns and the response by powers of 2
+  (exact). The 4 rlm test files pass.
+- The KNOWN is now D1261's (its text extended): scaled, case weights, and R's fit is its first step (checked as above;
+  all 7 cases). Test: unresolved147 (#203 converges as at 2^-1005). R experiments: 2 (41, 42).
+
+## reg-2: rq's rank intervals with one residual degree of freedom (b, D1552 and D1553)
+
+- The 2 cases: summary.rq #122 (5 complete rows of y ~ x1 + g, y near 95.367 with an outlier, x1 near 1e-5; level
+  0.5: rStats.js's upper bound of x1 0.4709, R's the estimate 0.2585) and #160 (a constant y on 5 rows; level 0.5:
+  rStats.js "rank inversion: no feasible restricted basis at the estimate", R the estimates as both endpoints).
+- 43-rq-rank-onedf.R (the item's third experiment after check1351-p3b-rqprobe4 and the fuzz record; designed: p = 2
+  on 3 rows, p = 3 on 4 rows, p = 2 on 5 rows, generic values; levels 0.5, 0.8, 0.9, 0.95) and c61-rq-rank.mts:
+  rStats.js's intervals are R's in every design and level (with one residual df at level 0.5 one endpoint is the
+  estimate, at 0.8 and above unbounded; iid FALSE: R "non-conformable arguments", rStats.js refuses the option).
+- #122 with y less 95.367431640625 and x1 times 2^17 (exact): R's x1 interval [1.972e-6, 3.593e-6] = [0.2585,
+  0.4709] scaled back, rStats.js's at both scales: R's point as recorded is its inaccuracy at these units: D1552
+  (r-inaccurate). The KNOWN checks each interval against R's, or, where R's is the estimate alone, that rStats.js's has
+  the estimate as one endpoint.
+- #160: the restricted problem at the estimate is a degenerate vertex (every row fitted exactly; the rows where x_j is
+  0 stay fitted for every b), which rStats.js's path-following does not handle; a search over the q-subsets of the
+  exactly fitted rows was tried and reverted (the dual of such a row is free in [0, 1], not 0 or 1). D1553
+  (unsupported); the KNOWN checks R's intervals are the estimates and rStats.js's error. R experiments: 1 here (43).
+
+## reg-4: tobit's stop after a cut-back step (a); reg-3 and the rest of reg-4 (b, D1303 and D1299)
+
+- 36-tobit-iter.txt's last lines (batch 3) read again: at rel.tolerance 0.5 R's results at maxiter 2 and 3 have the same
+  coefficients (154332.54 ...) and the log-likelihoods -92.7675 and -80.893: at maxiter 2 the coefficients are the next
+  full trial from the cut-back point (survreg's documented-by-experiment exit at maxiter, already in rStats.js) with
+  the cut-back point's log-likelihood; at iteration 3 that trial is evaluated and passes. So R evaluates the cut-back
+  trial (-92.77, within 0.5 of the last accepted -98.74) without stopping there.
+- c62-tobit-reltol.mts, the rule "a trial cut back from a worse one is taken without the convergence test" (no R run):
+  rStats.js then gives R's path at maxiter 1, 2, 3 and rel.tolerance 0.5, 0.1, 0.01, 0.001 (to the 7 digits of its
+  start: y of 1e8 plus small differences). But test/survreg.fixture.test.ts case 21 (rel.tolerance 0, R 6 iterations)
+  took 27: its null fit (tolerance 0) has cut-back trials 1 ulp below the last point and one that repeats it exactly,
+  where the old rule stops. The rule kept: skip the test only when the cut-back trial improves on the last accepted
+  point (one that repeats it or is worse is tested as before). All 28 survreg / tobit test files pass (1024 tests);
+  #998 then agrees to 1e-5 (coefficients) and 1e-7 (log-likelihood): a KNOWN of the offset's digits (D1110's kind).
+- c63-tobit-left.mts, the other cases (#259, #287 of reg-3; #632, #886, #1041): every one has contr.sum (R's tobit
+  ignores it, D1299) or toler.chol 0, 0.5 or 2 (aliasing on another scale in R, D1303) with maxiter 2 or rel.tolerance
+  0.5 or 2 (the first trial passes): another parameterization or other aliased columns give another start, so the fits
+  stop elsewhere; with R's settings (treatment contrasts, default toler.chol) #287 is R's fit to 3e-5 after one more
+  iteration (R "Ran out of iterations"). #259 (rel.tolerance 0, toler.chol 0, four rows): R aliases gb and gc both and
+  has the lower log-likelihood. One KNOWN (last in the list) for them; D1303's text extended. R experiments: 0 here
+  (reg-3), 1 before for reg-4 (36).
+
+## forecast 9.1.0: the other experiments and oracles (for the decision on the fixtures; nothing remade)
+
+- scratch/f91/run2.sh (not committed): the 8 other experiments that load forecast and the oracles forecastSimple,
+  autoArima, forecastArima, stl, options134 on 4.6.2-w147b (about 20 min; options134 stops: it reads
+  /out/netmeta.json, which the run did not provide). Each experiment's test with FUZZ_CASES_FILE (scratch/f91/cmp.sh)
+  and the oracle outputs against the fixtures (scratch/f91/jdiff.py):
+  - unchanged: timeseries-arima, -decomp, -filter, -fcstl (and its tslm part), forecastArima.
+  - timeseries-urtest: 22 new differences, all warning texts restyled in 9.1.0 (ndiffs 20: "Specified `alpha` value is
+    larger than the maximum, setting `alpha = 0.1`."; nsdiffs: "Seasonality is not supported for data with frequency
+    less than 1, ignoring it."; dm.test: "Variance is negative, proceeding with horizon `h = 1`. Try `varestimator =
+    \"bartlett\"`."). fcutil: 1 (BoxCox.lambda's "Guerrero's method ... (`lambda`) ..."), and D0807 (meanf's missing
+    value) stale: fixed in 9.1.0.
+  - timeseries-expsmooth: 6 new (ets 4: a given beta/gamma with lambda or another chosen model, "ETS(A,Ad,N)" with
+    loglik Inf; forecast.ets 1; ses 1: the mean 86.9039 against 86.8944), 6 known stale (D0957/D0812 a missing value
+    among the first observations, D0814 a constant series, D1242's message now "No model could be fitted.", D0805
+    croston's last state).
+  - timeseries-fcarima: 1 (Arima with lambda "auto" and biasadj); its auto parts 4 (auto.arima) and D1246 stale.
+  - timeseries-fcstl: stlm 2 (forecast.stlm's means 0.008 to 0.016 apart), 3 known stale (D1247, D0957/D0812).
+  - oracles: forecastSimple (calendar's easter in q2010_2 shifted, croston, tslm's interval shape), autoArima
+    (LakeHuron: another model, ARIMA(2,0,1) for (0,0,0), its trace 23 lines for 10), stl (6 nsdiffs with the OCSB test
+    0 <-> 1); forecastArima the same.
+  So moving the forecast fixtures to 9.1.0 is a review of about 40 new differences and 13 stale known ones (half of them
+  warning texts, the rest real changes of ets's estimation and model choice, stlm, auto.arima and ocsb), beside the
+  two settled here. Recommendation (judgement pending): keep 9.0.2 for 1.47.0, move in 1.47.x.
+
+## mv-2: mjca's subset analyses (narrowed, c; a part fixed)
+
+- The 3 cases: 513 (lambda indicator, subset of one category of each of the 4 variables: rStats.js no dimension), 566
+  (Burt: rStats.js "empty active category", a row without a subset category) and 577 (adjusted: other inertias).
+- 45a-help-mjca.R (the help: "Indices of subset categories", Greenacre and Pardo 2006; no more). c66-mjca-subset.mts
+  (the subset matrix S = D_r^-1/2 (P_sub - r c_sub') D_c^-1/2 with the full masses, and the full analysis): #566's
+  R singular values are S's squared, all 7 (J_sub; rStats.js kept J_sub - Q_sub = 3); #513's R values are the full
+  analysis's (0.7489 ... = the full indicator's, 5 = J - Q; S's are 0.5551, 0.4215, 0.2534); #577's R values 0.14125,
+  0.04254 fit neither (Q / (Q - 1)) (lambda - 1 / Q) of S's lambda (0.0932, 0.0423) nor of the full analysis's.
+- Fixed (a, part): a row without a subset category is kept (the full masses), and a subset analysis keeps up to
+  min(J_sub, J - Q) dimensions (numerically zero ones left out as before). #566 then has R's sv, inertias, column
+  masses, coordinates, contributions and correlations; its row coordinates differ (R's row without a subset category
+  0 in every dimension; for the others neither the barycentre of the subset categories' standard or principal
+  coordinates nor u / sqrt(r) gives R's). The mjca tests pass (the wg93 subset fixture unchanged).
+- Left (c), the reason rewritten with these facts. R experiments: 1 (the help).
+
+## plot-2: clm fits under combined options (b for 19 cases: D1279, D1554; 19 left, c)
+
+- The 38 cases (FUZZ_SKIP_KNOWN; 41 before batch 4's changes): 12 R errors "Argument eta must be a nonempty numeric
+  vector", 7 "infinite or missing values in 'x'", 19 values.
+- 46-clm-emmip-offset.R (designed: clm(ord ~ A + B + x) on 24 rows; every mode with offset absent, 0, 0.5; regrid of
+  the linear.predictor and latent modes): R adds the offset to latent, linear.predictor, cum.prob (1.356, beyond 1) and
+  exc.prob, and puts it in place of the mode's own offsets for prob (the value is the offset: 0 or 0.5) and mean.class
+  (the mean less 3 plus the offset); regrid of linear.predictor back-transforms each cut's predictor and re-links
+  before averaging (cloglog: mean of cloglog(plogis(eta_c))); regrid of latent: NA ("Invalid response predictions").
+- 47-clm-emmip-shrink.R (from c67-gen-clm.mts; seven cases with each option left out in turn): the "eta" error goes
+  only without the mode or without the x values (at, cov.reduce); in all 12 cases rStats.js's x coefficient is aliased
+  (constant x, or x of 1e8 plus small differences, or near 1e-300), so no grid row is estimable at those x values:
+  D1554 (r-fails), KNOWN with the alias checked. The "inf" error is clm's own fit (conv.check's eigen; the probe
+  stopped there at #24, an unguarded call), all 7 cases with x near 1e300: D1279 (r-fails), KNOWN.
+- c68-clm-values.mts (the 19 left): offsets with modes (R's rules above against rStats.js, which leaves the offset out
+  of the probability modes), D1549's rule with regrid (#147: R = rStats.js's mean times e^-1), rows that rStats.js
+  judges not estimable (an aliased x) where R gives values (#26, #57, #69, #157, #241), and rescale or regrid of latent
+  on top. Not separated case by case: left (c), the reason rewritten. R experiments: 2 (46, 47).
+
+## reg-6: geeglm with x1 times 2^-20 and a degenerate axis (b: D1270, D0104, D1262, D1268)
+
+- The 11 cases (521, 534, 539, 563, 594 summary/vcov of three clusters of two rows; 614, 668, 722 binomial with an
+  outlier; 674, 700 Poisson with a response near 1e8; 718 QIC). 44-gee-pow2.R (from c64-gen-gee.mts; each case as
+  recorded and with x1 times 2^20, the axis undone exactly; the first run was stopped by hand after 12 minutes at #614
+  times 2^20, a separated binomial fit, and run again without it): geepack is not equivariant on most (#563's naive
+  variance of the intercept 0.8177 as recorded, 1.6e-15 rescaled; #594 8.7e-11 and 4.1e-6; #718's QIC 276.1 and
+  159.5), and on #668, #674, #700, #722 its results do not change with the units but are degenerate.
+- c65-gee-pow2.mts: rStats.js is equivariant on all 11. Its fits are of four degenerate kinds, all known: alpha at
+  its bound -0.99 where R's is -1 (#521, #534, #539, #563, #594: D1270; there R's covariances are rounding noise of a
+  singular working correlation), separated binomial data (#614, #668, #722: rStats.js's D0104 warning; R's
+  coefficients near 1e14 in #668), no convergence in 200 iterations (#718, D1262), and a Poisson response near 1e8
+  where R's starting glm does not converge and its Wald test reports df 0 (#674, #700; D1268's kind).
+- The KNOWN checks the kind on rStats.js's fit (alpha at +-0.99, the separation or maxit warning, or R's warning with
+  the offset axis) besides the equivariance; D1270's text extended. R experiments: 1 (44, run twice).
+
+## Where batch 4 stopped (2026-12-21)
+
+- Settled: plot-3 (b: D1549, D1550, D1551; D0840, D1111, D1109's kind; a test fix for the separation warning), reg-1
+  (b: D1261; a: rlm's criterion and weighted least squares over powers of 2), reg-2 (b: D1552, D1553), reg-3 (b:
+  D1303, D1299), reg-4 (a: survreg's cut-back trial; the rest b with reg-3), reg-6 (b: D1270, D0104, D1262, D1268),
+  forecast 9.1.0 (D0801 and D1442 agree; R008, R044 fixed).
+- Narrowed, still UNRESOLVED: mv-2 (a part fixed: the Burt subset's sv, inertias and column results; its row
+  coordinates, the indicator subset (R's values those of the full analysis) and the adjusted subset inertias not
+  found), plot-2 (19 of its 38 cases: D1279 and D1554 took the other 19).
+- New differences: D1549 (r-bug, suspected), D1550 (design-choice), D1551 (note), D1552 (r-inaccurate), D1553
+  (unsupported), D1554 (r-fails). Texts extended: D0801, D1442, D1261, D1270, D1279 (evidence), D1303.
+- No new or changed warning or error text in rStats.js. One error no longer raised: mjca's "empty active category"
+  for a row without a category of the subset (subsetcat). forecast 9.1.0's restyled texts (not rStats.js's): see the
+  forecast section.
+
+## The whole suite (Node 24, batch 4, at 5aa27c2d3)
+
+- 1161 files (1 skipped), 13639 tests (36 skipped), 629 s: all pass (experiments/w147/w3/suite-batch4.log). tsc
+  --noEmit clean; differences check ok (1554 entries, 79 reports). No TSDoc changed (r-index and api-ja-extract not
+  run: nothing for them).

@@ -248,7 +248,9 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
   if (
     !(total > 0) ||
     rowTotals.some((v) => v <= 0) ||
-    activeRowTotals.some((v) => v <= 0) ||
+    // (a subset analysis keeps the full table's rows and masses: a row without a category of the subset is a row
+    // of the subset matrix like any other, as the ca package's; 1.47.0, W3 mv-2)
+    (selectedSet === null && activeRowTotals.some((v) => v <= 0)) ||
     colTotals.some((v) => v <= 0) ||
     rowColTotals.some((v) => v <= 0)
   )
@@ -260,7 +262,10 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
     row.map((v, j) => (v / total - rowMass[i]! * activeMass[j]!) / Math.sqrt(rowMass[i]! * activeMass[j]!)),
   );
   const dec = svd(S),
-    maxRank = Math.min(n, Math.max(0, activeJ - tableQ));
+    // (the subset matrix is centred with the full table's masses, not within each variable, so its rank is not
+    // J_sub - Q_sub: up to min(J_sub, J - Q) dimensions, the numerically zero ones left out below; the ca package's
+    // Burt subset analysis has J_sub of them; 1.47.0, W3 mv-2)
+    maxRank = selectedSet === null ? Math.min(n, Math.max(0, activeJ - tableQ)) : Math.min(n, activeJ, Math.max(0, rowCats.length - activeQ));
   const rawSingular = dec.d.slice(0, maxRank),
     largest = rawSingular[0] ?? 0;
   const singular = maxRank === n ? rawSingular : rawSingular.filter((v) => v > largest * 1e-12);

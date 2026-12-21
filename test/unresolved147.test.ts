@@ -6,6 +6,7 @@ import { chol, density, metagen, metareg, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
 import { dist, isoMDS, mjca } from "../src/entries/multivariate.js";
 import { powerRocTest, rmaGlmm, rmaMv, seSpPPVNPV, timeROC } from "../src/entries/tests.js";
+import { rlm } from "../src/entries/regression.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -282,5 +283,28 @@ describe("isoMDS is optim's BFGS with reltol = tol and abstol 0.01 (UNRESOLVED-m
     const f = isoMDS(dist(Array.from({ length: 12 }, (_, i) => v.slice(3 * i, 3 * i + 3))), { k: 2, tol: 1e-4 });
     expect(Math.abs(f.stress / 0.0019401678635110552 - 1)).toBeLessThan(1e-9);
     expect(f.trace.at(-1)).toMatchObject({ iteration: 1, converged: true });
+  });
+});
+
+describe("rlm with a column near 1e300 and a case weight of 1e8 (UNRESOLVED-reg-1, D1261)", () => {
+  // fuzz1351-regression-robust case 203: the stopping criterion overflowed to NaN, so the fit went on and stopped
+  // with "'x' is singular"; the same rows times 2^-1005 converge after 3 iterations
+  const d = {
+    y: [4.27e300, 9.089e300, 3.8604822e302, 6.167e300, 8.217e300],
+    x1: [5.32e300, 1.3695e301, 5.99e300, 8.484e300, 1.394e301],
+    x2: [-0.985, -0.758, -1.091, -1.07, -0.443],
+    w: [4, 2, 5, 1e8, 3],
+  };
+  const o = { method: "M", scaleEst: "proposal 2", wtMethod: "case", k: 0.5, k2: 2, acc: 1e-8, weights: "w" } as const;
+  it("converges, at the fit of the rows times 2^-1005 scaled back", () => {
+    const big = rlm("y ~ x1 + x2", d, o);
+    const k = 2 ** -1005;
+    const small = rlm("y ~ x1 + x2", { ...d, y: d.y.map((v) => v * k), x1: d.x1.map((v) => v * k) }, o);
+    expect(big.converged).toBe(true);
+    expect(big.iterations).toBe(small.iterations);
+    const [b0, b1, b2] = Object.values(big.coefficients), [s0, s1, s2] = Object.values(small.coefficients);
+    expect(b0).toBe(s0! / k);
+    expect(b1).toBe(s1);
+    expect(b2).toBe(s2! / k);
   });
 });

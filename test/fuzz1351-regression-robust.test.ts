@@ -5,6 +5,7 @@
 // defaults), so that both report the solution of the estimating equations.
 import { describe, expect, it } from "vitest";
 import { psiBisquare, psiHampel, psiHuber, rlm, rlmSummary, rlmVcov, type RlmResult } from "../src/entries/regression.js";
+import { lm } from "../src/entries/tests.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-regression-robust";
@@ -60,6 +61,31 @@ function thrownBy(c: FuzzCase): string {
   }
 }
 const has = (c: FuzzCase, axis: string): boolean => c.axes?.includes(axis) === true;
+/**
+ * R's rlm fit of a case is its first step (D1261's kind, W3 reg-1): rStats.js's fit with maxit 1 has R's coefficients
+ * or R's psi weights (the redescending psi, whose first step rStats.js halves: D1293), or R's scale is 0 or Inf and its
+ * coefficients are the weighted least-squares fit (its psi weights all 1)
+ */
+function rFirstStep(c: FuzzCase): boolean {
+  const r = c.r.value as Record<string, unknown> | undefined;
+  if (r === undefined) return false;
+  const rc = nums(r.coefficients), rw = nums(r.w), rs = nums(r.s)[0]!;
+  const same = (a: readonly number[], b: readonly number[], tol: number): boolean =>
+    a.length === b.length && a.every((v, i) => Math.abs(v - b[i]!) <= tol * Math.max(Math.abs(v), Math.abs(b[i]!)));
+  raw = c.opts;
+  try {
+    const f = fitOf(c.input, { ...camelOptions(c.opts), maxit: 1 });
+    if (same(Object.values(f.coefficients), rc, 1e-7) || same(f.workingWeights, rw, 1e-6)) return true;
+  } catch {
+    // (no first step: the comparison with the least-squares fit below)
+  }
+  if (rs !== 0 && Number.isFinite(rs)) return false;
+  const d = dataOf(c.input);
+  const w = typeof raw.weights === "string" ? d.w : raw.weights === undefined ? undefined : nums(raw.weights);
+  const ls = lm("y ~ x1 + x2", d, w === undefined ? {} : { weights: w });
+  // (to 1e-5: with y near 1e8 times 1e-300 the slopes keep 7 or 8 digits in both, #111)
+  return same(ls.coefficients as number[], rc, 1e-5);
+}
 const scaled = (c: FuzzCase): boolean => has(c, "scaleHuge") || has(c, "scaleTiny");
 const PSI = ["psi.huber", "psi.hampel", "psi.bisquare"] as const;
 const near = (a: number, b: number, tol = 1e-6): boolean => (Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b), Number.MIN_VALUE);
@@ -170,8 +196,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "rlm",
-    when: (c) => has(c, "smallN") && c.opts["wt.method"] === "case",
-    reason: "UNRESOLVED-reg-1: case weights (wt.method \"case\") on 4 or 5 rows, one or two residual degrees of freedom: rStats.js's weighted scale collapses toward 0 (one heavy or a few rows fitted almost exactly) where MASS's stays positive, and the fits differ; MASS's use of case weights in the MAD and proposal 2 scale on so few rows is not settled (experiments/check1351-p3b-log.md, two experiments)",
+    when: (c) => scaled(c) && c.opts["wt.method"] === "case" && rFirstStep(c),
+    reason: "D1261 (r-inaccurate; UNRESOLVED-reg-1 until 1.47.0): case weights on 4 or 5 rows near 1e±300: MASS's rlm stops after its first iteration (its stopping test on the residuals under- or overflows; on the same data times 2^k it iterates on, to rStats.js's fit in #98 and #111, experiments/w147/w3/42-rlm-scaled.R), so R's fit is its first step (checked: rStats.js's fit with maxit 1 has R's coefficients or psi weights, or, where R's scale is 0 or Inf at the start, R's coefficients are the weighted least-squares fit). The fits are degenerate (one or two residual degrees of freedom, the scale collapsing toward 0 as the heavy rows are fitted exactly; MASS's case weights are the rows replicated, as rStats.js's: 41-rlm-case-weights.R)",
   },
 ];
 

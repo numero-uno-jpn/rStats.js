@@ -75,7 +75,8 @@ const CALLS: Record<string, FuzzCall> = {
       const names = Object.keys(rows[0] ?? {});
       const out: Fields = { cols: names };
       for (const c of names) out[c] = rows.map((r) => r[c] as number | string);
-      return { ...out, warnings: [...new Set([...warnings, ...(p.meta.warnings ?? [])])] };
+      // (the separation warning left out of the plot's warnings too, which carry the fit's: 1.47.0, case 20)
+      return { ...out, warnings: [...new Set([...warnings, ...(p.meta.warnings ?? []).filter((w) => w !== SEPARATION)])] };
     },
   },
 };
@@ -117,6 +118,47 @@ const invariant = (c: FuzzCase): boolean => {
   });
 };
 const model = (c: FuzzCase): string => c.input.model as string;
+/** The link of regrid's new scale (identity for "response") */
+const NEW_LINK: Record<string, [(m: number) => number, (e: number) => number]> = {
+  response: [(m) => m, (e) => e],
+  log: [Math.log, Math.exp],
+  logit: [(m) => Math.log(m / (1 - m)), (e) => 1 / (1 + Math.exp(-e))],
+  sqrt: [Math.sqrt, (e) => e * e],
+};
+/** A nuisance factor that interacts with another factor of the model (B of A * B) */
+const nuisanceInteracts = (c: FuzzCase): boolean => has(c, "nuisance") && MODELS[model(c)]!.f.includes("A * B");
+/**
+ * emmeans' offset with regrid (D1549): R's plot data are rStats.js's with offset 0 (and, D1550, without a nuisance
+ * factor that interacts), the offset then added on the new scale: g⁻¹(g(value) + offset) with type "response", value +
+ * offset on the scale shown otherwise; the standard errors those of offset 0 where the shown scale is the new link's
+ */
+const offsetAfterRegrid = (c: FuzzCase): boolean => {
+  const off = c.opts.offset === undefined ? 0 : nums(c.opts.offset)[0]!;
+  const link = NEW_LINK[c.opts.regrid as string];
+  if (off === 0 || link === undefined || ["clm", "mlm"].includes(model(c))) return false;
+  const { nuisance: _, ...noNuisance } = c.opts;
+  const drop = nuisanceInteracts(c);
+  const { nuisance: __, ...soptsLeft } = (c.input.sopts ?? {}) as Record<string, unknown>;
+  const base = jsResult({ ...c, opts: { ...(drop ? noNuisance : c.opts), offset: 0 } }, drop ? { ...c.input, sopts: soptsLeft } : c.input);
+  const r = nums((c.r.value as Record<string, unknown> | undefined)?.yvar);
+  if (base === undefined || r.length === 0) return false;
+  const v = nums(base.yvar), se = nums(base.SE), rse = nums((c.r.value as Record<string, unknown>).SE);
+  const back = c.opts.type === "response";
+  const close = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+  return v.length === r.length && v.every((x, j) => close(back ? link[1](link[0](x) + off) : x + off, r[j]!))
+    // (the standard errors where they are on the scale shown and x is not 1e8 plus small differences, whose standard
+    // errors keep a few digits in R and rStats.js alike: D1110)
+    && ((back && c.opts.regrid !== "response") || axis(c, "offset") ? true : se.every((s, j) => close(s, rse[j]!)));
+};
+/** rStats.js's result with x and the `at` values times 2^k (k bringing x near 1): the same but for the x columns */
+const invariantAt = (c: FuzzCase): boolean => {
+  const x = nums(c.input.data.x), at = c.opts.at === undefined ? undefined : nums((c.opts.at as { x: unknown }).x);
+  const k = -Math.round(Math.log2(Math.max(...x.filter(Number.isFinite).map(Math.abs))));
+  const a = jsResult(c);
+  const b = jsResult({ ...c, input: { ...c.input, data: { ...c.input.data, x: x.map((v) => v * 2 ** k) } }, opts: { ...c.opts, ...(at === undefined ? {} : { at: { x: at.map((v) => v * 2 ** k) } }) } });
+  if (a === undefined || b === undefined) return false;
+  return ["yvar", "SE"].every((f) => nums(a[f]).every((v, j) => Math.abs(v - nums(b[f])[j]!) <= 1e-9 * Math.max(1e-300, Math.abs(v))));
+};
 const KNOWN: KnownFuzz[] = [
   {
     fn: "emmip",
@@ -158,12 +200,68 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1109 (NEW-plot-7, r-inaccurate, as test/fuzz1351-emmeans-new.test.ts): a covariate near 1e±300 or of 1e8 plus small differences: R's fits lose it (values, NA standard errors, its optimisers' failures); rStats.js's plot data do not depend on the units of x",
   },
   {
-    fn: "emmip", when: (c) => model(c) === "clm",
-    reason: "UNRESOLVED-plot-2 (not examined, time): clm fits under combined options (mode, rescale, regrid, offset, sigma, bias.adjust) and axes: R stops (\"Argument eta must be a nonempty numeric vector\", \"infinite or missing values in 'x'\") where rStats.js gives values, or the values differ; 41 cases of 3 seeds, for P4 with the emmeans owner",
+    fn: "emmip",
+    when: (c) => model(c) === "clm" && /^infinite or missing values in 'x'/.test(c.r.error ?? "") && axis(c, "scaleHuge") && jsResult(c) !== undefined,
+    reason: "D1279 (r-fails; part of UNRESOLVED-plot-2 until 1.47.0): x near 1e300: R's clm itself stops (\"infinite or missing values in 'x'\" in its convergence check's eigen; experiments/w147/w3/47-clm-emmip-shrink.txt); rStats.js fits with the columns divided by powers of 2",
   },
   {
-    fn: "emmip", when: (c) => axis(c, "smallN") || (axis(c, "na") && (axis(c, "scaleHuge") || axis(c, "scaleTiny"))),
-    reason: "UNRESOLVED-plot-3 (sorted in 1.47.0, not examined further): fits of 8 to 10 rows or with a missing row near 1e±300, 8 cases of these kinds: an offset with regrid or bias.adjust (#33, #179, #269: the response-scale values differ, #269 NaN for R's 3.25; #264, regrid log and offset 2: rStats.js 1 where R has 7.389 = e^2, R's values carrying the offset), standard errors at the extremes of the double range (#153: 4.8e-311 for R's 0.0022; #299: 3.5e306 for R's Inf), a separated glm whose warnings differ (#20), an mlm whose residuals have rank 0 (#204: rStats.js stops, R gives NA); the offset kind first in a next batch",
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "clm" || !/^Argument eta must be a nonempty numeric vector/.test(c.r.error ?? "") || !has(c, "mode")) return false;
+      // (rStats.js's fit has x aliased: a constant x, or x of 1e8 plus small differences or near 1e-300)
+      const f = fitOf(c.input).fit as { coefficients: number[]; coefNames: string[] };
+      return Number.isNaN(f.coefficients[f.coefNames.indexOf("x")] ?? 0) && jsResult(c) !== undefined;
+    },
+    reason: "D1554 (r-fails; part of UNRESOLVED-plot-2 until 1.47.0): an ordinal mode (prob, cum.prob, exc.prob, mean.class, linear.predictor) of a clm fit whose x is aliased (constant, or 1e8 plus small differences, or near 1e-300), at x values where the grid's rows are not estimable (at = 3, 7, cov.reduce range or a quantile): emmeans stops (\"Argument eta must be a nonempty numeric vector\"; without the mode or the x values it gives the grid: experiments/w147/w3/47-clm-emmip-shrink.txt); rStats.js gives the rows, NaN where not estimable",
+  },
+  {
+    fn: "emmip", when: (c) => model(c) === "clm",
+    reason: "UNRESOLVED-plot-2 (narrowed in 1.47.0; 2 R experiments, 46-clm-emmip-offset.R and 47-clm-emmip-shrink.R): 19 clm cases whose values differ, under combined options: the offset with an ordinal mode (R adds it after regrid on the new scale, D1549's kind, or in place of the mode's own offsets: on designed data prob gives the offset itself, mean.class the mean less 3 plus the offset, cum.prob 1.36; rStats.js leaves the offset out of the probability modes and adds it to latent and linear.predictor), rows of an aliased x that rStats.js judges not estimable where R gives values (D0839's kind), and regrid or rescale of the latent and linear.predictor modes on top; not separated case by case",
+  },
+  // (UNRESOLVED-plot-3 until 1.47.0: its 8 cases sorted and settled by the five entries below and the separation
+  // warning left out of the plot's warnings, case 20; experiments/w147/w3/log.md, batch 4)
+  {
+    fn: "emmip", when: offsetAfterRegrid,
+    reason: "D1549 (r-bug, suspected), D1550: emmeans' offset argument with regrid in the same call: R regrids the grid's estimates without the offset and adds the offset on the new scale (#33 rate + 0.5, #264 e^2 times a probability of 1; experiments/w147/w3/38-emm-offset-regrid.R, where regrid() afterwards puts the offset on the link scale as rStats.js does); in #179 R also leaves out the nuisance factor B, which interacts with A (D1550, 39-emm-offset-cases.R). Checked: R's values are rStats.js's with offset 0 (and without the interacting nuisance factor), the offset added on the new scale",
+  },
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "lmer") return false;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const f = fitOf(c.input).fit as any;
+      return f.REML === true && f.nObs - f.fixef.length === 1;
+    },
+    reason: "D1551 (note), D0839: REML with one residual degree of freedom (#269: 7 rows, 6 fixed effects after x near 1e8 is dropped as aliased): the criterion profiled over sigma does not depend on theta (5.232278068816875 from theta 0 to 100, experiments/w147/w3/40-lmer-269-ridge.R), so theta and the fixed effects are arbitrary (R 1.93 with \"Hessian is numerically singular\", rStats.js 1); rStats.js's means at x's mean are not estimable (D0839, the aliased x) where R gives values; with offset and regrid D1549 on top",
+  },
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "logit" || c.opts.type !== "response") return false;
+      const link = jsResult({ ...c, opts: { ...c.opts, type: "link" } });
+      const rse = nums((c.r.value as Record<string, unknown> | undefined)?.SE);
+      // (to 1e-4: the link-scale standard errors at x of 1e8 plus small differences keep a few digits, D1110)
+      return link !== undefined && rse.length > 0 && nums(link.SE).every((s, j) => Math.abs(rse[j]! - 2 ** -52 * s) <= 1e-4 * rse[j]!);
+    },
+    reason: "D0840: probabilities within 2.2e-16 of 1 (#153: a separated logit at x 1e8 from the data, D0104): R's binomial mu.eta is floored at 2.2e-16, so its standard errors on the response scale are 2.2e-16 times those on the link scale (checked), rStats.js's the exact derivative's (4.8e-311; checked to 1e-4, D1110's digits)",
+  },
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "mlm") return false;
+      try {
+        fitOf(c.input);
+        return false;
+      } catch (e) {
+        return /residuals have rank/.test((e as Error).message);
+      }
+    },
+    reason: "D1111 (unsupported): emmip of a multivariate lm whose residuals are not of full rank (#204: rank 0, two responses): rStats.js's fit is manova's, which stops; R's lm(cbind()) gives the grid (NA there)",
+  },
+  {
+    fn: "emmip",
+    when: (c) => nums((c.r.value as Record<string, unknown> | undefined)?.SE).some((s) => !Number.isFinite(s)) && invariantAt(c),
+    reason: "D1109's kind (r-inaccurate): a covariate near 1e-306 and the means at x = 3, 7 (#299: the linear predictor 3.4e306 in both): R's standard errors overflow to Inf (the slope's variance near 1e611); rStats.js's are finite, and the same with x and the at values times 2^k",
   },
 ];
 

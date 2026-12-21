@@ -1,0 +1,5 @@
+# W3 batch 4, plot-3: emmeans' help on the offset argument of ref_grid and on regrid (documentation only)
+options(help_type = "text", pager = "cat")
+suppressPackageStartupMessages(library(emmeans))
+print(help("ref_grid", package = "emmeans"))
+print(help("regrid", package = "emmeans"))
