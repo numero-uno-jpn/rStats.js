@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (134)
-- [Where R fails and rStats.js returns a value](#r-fails) (405)
+- [Where R fails and rStats.js returns a value](#r-fails) (406)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (234)
 - [Deliberate differences](#design-choice) (648)
 - [Behaviour matched to R](#matched) (62)
@@ -754,6 +754,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1114 | 1.35.1 | Counterfactual means of a fit with non-estimable combinations | : R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: base R |
 | D1229 | 1.35.1 | Counterfactual means of an lmer fit | (`emmeans` with counterfactuals, 1.35.1): emmeans stops ("argument \"options\" is missing, with no default"); rStats.js gives them. | R: emmeans |
 | D1544 | 1.47.0 | emmeans' joint_tests stops where jointTests tests | : with `regrid` (any transformation) and with the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) R stops with "numbers of columns of arguments do not match", with `nesting` given with "Nonexistent variables specified in 'nesting'"; rStats.js tests the terms. experiments/fuzz1351-gaps-emm.R. | R: emmeans, ordinal |
+| D1554 | 1.47.0 | Ordinal modes on a grid of rows that are not estimable | (`emmipData`, `emmeans` of a `clm` fit with `mode`; 1.47.0): where the fit's covariate is aliased (a constant x, or x of 1e8 plus small differences or near 1e-300) and the grid sets it to values at which no row is estimable (`at` x = 3, 7, `covReduce` range or a quantile), emmeans stops in its prob, cum.prob, exc.prob, mean.class and linear.predictor modes ("Argument eta must be a nonempty numeric vector"); without the mode, or with x at its mean, it gives the grid. rStats.js gives the rows, NaN where they are not estimable. experiments/w147/w3/47-clm-emmip-shrink.R. | Plot data, Regression; R: emmeans |
 
 <a id="r-fails-causal-inference"></a>
 

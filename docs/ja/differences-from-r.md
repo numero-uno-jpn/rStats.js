@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (134)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (406)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (234)
 - [意図的な違い](#design-choice) (648)
 - [R に合わせた挙動](#matched) (62)
@@ -755,6 +755,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1114 | 1.35.1 | 推定できない組み合わせがある当てはめの反事実の平均 | : R はグリッドのすべての平均と対比に NA を返し (NA の行があるグリッドの regrid。D1040 と同じ)、漸近の列があります。rStats.js は推定可能なものを返します。 | R: R 本体 |
 | D1229 | 1.35.1 | lmer の当てはめの反事実の平均 | (counterfactuals を指定する `emmeans`, 1.35.1): emmeans は停止します ("argument \"options\" is missing, with no default")。rStats.js は返します。 | R: emmeans |
 | D1544 | 1.47.0 | jointTests が検定するところで emmeans の joint_tests が止まる | : `regrid` (どの変換でも) と順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) で R は "numbers of columns of arguments do not match"、`nesting` を与えると "Nonexistent variables specified in 'nesting'" で止まります。rStats.js は項を検定します。experiments/fuzz1351-gaps-emm.R。 | R: emmeans, ordinal |
+| D1554 | 1.47.0 | 推定できない行の格子での順序のモード | (`mode` を与えた `clm` の `emmipData`・`emmeans`; 1.47.0): 当てはめの共変量が別名 (定数の x、1e8 と小さな差の x、1e-300 付近の x) で、格子がどの行も推定できない値に置く (`at` の x = 3, 7、`covReduce` のrange や分位点) とき、emmeans は prob・cum.prob・exc.prob・mean.class・linear.predictor のモードで止まります("Argument eta must be a nonempty numeric vector")。モードなし、または x を平均に置けば格子を返します。rStats.js は行を返し、推定できない行は NaN です。experiments/w147/w3/47-clm-emmip-shrink.R。 | 描画用のデータ, 回帰; R: emmeans |
 
 <a id="r-fails-causal-inference"></a>
 

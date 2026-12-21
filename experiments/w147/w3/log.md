@@ -732,3 +732,22 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   0 in every dimension; for the others neither the barycentre of the subset categories' standard or principal
   coordinates nor u / sqrt(r) gives R's). The mjca tests pass (the wg93 subset fixture unchanged).
 - Left (c), the reason rewritten with these facts. R experiments: 1 (the help).
+
+## plot-2: clm fits under combined options (b for 19 cases: D1279, D1554; 19 left, c)
+
+- The 38 cases (FUZZ_SKIP_KNOWN; 41 before batch 4's changes): 12 R errors "Argument eta must be a nonempty numeric
+  vector", 7 "infinite or missing values in 'x'", 19 values.
+- 46-clm-emmip-offset.R (designed: clm(ord ~ A + B + x) on 24 rows; every mode with offset absent, 0, 0.5; regrid of
+  the linear.predictor and latent modes): R adds the offset to latent, linear.predictor, cum.prob (1.356, beyond 1) and
+  exc.prob, and puts it in place of the mode's own offsets for prob (the value is the offset: 0 or 0.5) and mean.class
+  (the mean less 3 plus the offset); regrid of linear.predictor back-transforms each cut's predictor and re-links
+  before averaging (cloglog: mean of cloglog(plogis(eta_c))); regrid of latent: NA ("Invalid response predictions").
+- 47-clm-emmip-shrink.R (from c67-gen-clm.mts; seven cases with each option left out in turn): the "eta" error goes
+  only without the mode or without the x values (at, cov.reduce); in all 12 cases rStats.js's x coefficient is aliased
+  (constant x, or x of 1e8 plus small differences, or near 1e-300), so no grid row is estimable at those x values:
+  D1554 (r-fails), KNOWN with the alias checked. The "inf" error is clm's own fit (conv.check's eigen; the probe
+  stopped there at #24, an unguarded call), all 7 cases with x near 1e300: D1279 (r-fails), KNOWN.
+- c68-clm-values.mts (the 19 left): offsets with modes (R's rules above against rStats.js, which leaves the offset out
+  of the probability modes), D1549's rule with regrid (#147: R = rStats.js's mean times e^-1), rows that rStats.js
+  judges not estimable (an aliased x) where R gives values (#26, #57, #69, #157, #241), and rescale or regrid of latent
+  on top. Not separated case by case: left (c), the reason rewritten. R experiments: 2 (46, 47).

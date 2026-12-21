@@ -595,6 +595,65 @@
       }
     },
     {
+      "id": "D1554",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Ordinal modes on a grid of rows that are not estimable** (`emmipData`, `emmeans` of a `clm` fit with `mode`;\n  1.47.0): where the fit's covariate is aliased (a constant x, or x of 1e8 plus small differences or near 1e-300) and the\n  grid sets it to values at which no row is estimable (`at` x = 3, 7, `covReduce` range or a quantile), emmeans stops\n  in its prob, cum.prob, exc.prob, mean.class and linear.predictor modes (\"Argument eta must be a nonempty numeric\n  vector\"); without the mode, or with x at its mean, it gives the grid. rStats.js gives the rows, NaN where they are\n  not estimable. experiments/w147/w3/47-clm-emmip-shrink.R.",
+        "ja": "- **推定できない行の格子での順序のモード** (`mode` を与えた `clm` の `emmipData`・`emmeans`; 1.47.0): 当てはめの共変量が\n  別名 (定数の x、1e8 と小さな差の x、1e-300 付近の x) で、格子がどの行も推定できない値に置く (`at` の x = 3, 7、`covReduce` の\n  range や分位点) とき、emmeans は prob・cum.prob・exc.prob・mean.class・linear.predictor のモードで止まります\n  (\"Argument eta must be a nonempty numeric vector\")。モードなし、または x を平均に置けば格子を返します。rStats.js は行を返し、\n  推定できない行は NaN です。experiments/w147/w3/47-clm-emmip-shrink.R。"
+      },
+      "functions": [
+        "clm",
+        "emmeans",
+        "emmipData"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/47-clm-emmip-shrink.txt",
+        "test/fuzz1351-plot-emmip.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:plot-data",
+        "area:regression",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:overflow",
+          "topic:validation"
+        ]
+      }
+    },
+    {
       "id": "D1230",
       "kind": "item",
       "section": {

@@ -200,8 +200,23 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1109 (NEW-plot-7, r-inaccurate, as test/fuzz1351-emmeans-new.test.ts): a covariate near 1e±300 or of 1e8 plus small differences: R's fits lose it (values, NA standard errors, its optimisers' failures); rStats.js's plot data do not depend on the units of x",
   },
   {
+    fn: "emmip",
+    when: (c) => model(c) === "clm" && /^infinite or missing values in 'x'/.test(c.r.error ?? "") && axis(c, "scaleHuge") && jsResult(c) !== undefined,
+    reason: "D1279 (r-fails; part of UNRESOLVED-plot-2 until 1.47.0): x near 1e300: R's clm itself stops (\"infinite or missing values in 'x'\" in its convergence check's eigen; experiments/w147/w3/47-clm-emmip-shrink.txt); rStats.js fits with the columns divided by powers of 2",
+  },
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "clm" || !/^Argument eta must be a nonempty numeric vector/.test(c.r.error ?? "") || !has(c, "mode")) return false;
+      // (rStats.js's fit has x aliased: a constant x, or x of 1e8 plus small differences or near 1e-300)
+      const f = fitOf(c.input).fit as { coefficients: number[]; coefNames: string[] };
+      return Number.isNaN(f.coefficients[f.coefNames.indexOf("x")] ?? 0) && jsResult(c) !== undefined;
+    },
+    reason: "D1554 (r-fails; part of UNRESOLVED-plot-2 until 1.47.0): an ordinal mode (prob, cum.prob, exc.prob, mean.class, linear.predictor) of a clm fit whose x is aliased (constant, or 1e8 plus small differences, or near 1e-300), at x values where the grid's rows are not estimable (at = 3, 7, cov.reduce range or a quantile): emmeans stops (\"Argument eta must be a nonempty numeric vector\"; without the mode or the x values it gives the grid: experiments/w147/w3/47-clm-emmip-shrink.txt); rStats.js gives the rows, NaN where not estimable",
+  },
+  {
     fn: "emmip", when: (c) => model(c) === "clm",
-    reason: "UNRESOLVED-plot-2 (not examined, time): clm fits under combined options (mode, rescale, regrid, offset, sigma, bias.adjust) and axes: R stops (\"Argument eta must be a nonempty numeric vector\", \"infinite or missing values in 'x'\") where rStats.js gives values, or the values differ; 41 cases of 3 seeds, for P4 with the emmeans owner",
+    reason: "UNRESOLVED-plot-2 (narrowed in 1.47.0; 2 R experiments, 46-clm-emmip-offset.R and 47-clm-emmip-shrink.R): 19 clm cases whose values differ, under combined options: the offset with an ordinal mode (R adds it after regrid on the new scale, D1549's kind, or in place of the mode's own offsets: on designed data prob gives the offset itself, mean.class the mean less 3 plus the offset, cum.prob 1.36; rStats.js leaves the offset out of the probability modes and adds it to latent and linear.predictor), rows of an aliased x that rStats.js judges not estimable where R gives values (D0839's kind), and regrid or rescale of the latent and linear.predictor modes on top; not separated case by case",
   },
   // (UNRESOLVED-plot-3 until 1.47.0: its 8 cases sorted and settled by the five entries below and the separation
   // warning left out of the plot's warnings, case 20; experiments/w147/w3/log.md, batch 4)

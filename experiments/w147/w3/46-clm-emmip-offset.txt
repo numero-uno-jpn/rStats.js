@@ -1,0 +1,173 @@
+coef 3.381247441 5.311781166 3.426115559 1.080059288 0.9332616004 0.3311413037 
+== mode latent offset none 
+   A         yvar           SE
+1 a1 -2.164047243 0.9077668035
+2 a2  1.262068316 0.8108534271
+3 a3 -1.083987955 0.7492859527
+== mode latent offset 0 
+   A         yvar           SE
+1 a1 -2.164047243 0.9077668035
+2 a2  1.262068316 0.8108534271
+3 a3 -1.083987955 0.7492859527
+== mode latent offset 0.5 
+   A          yvar           SE
+1 a1 -1.6640472427 0.9077668035
+2 a2  1.7620683160 0.8108534271
+3 a3 -0.5839879548 0.7492859527
+== mode linear.predictor offset none 
+   A         yvar           SE
+1 a1  2.164047243 0.9077668035
+2 a2 -1.262068316 0.8108534271
+3 a3  1.083987955 0.7492859527
+== mode linear.predictor offset 0 
+   A         yvar           SE
+1 a1  2.164047243 0.9077668035
+2 a2 -1.262068316 0.8108534271
+3 a3  1.083987955 0.7492859527
+== mode linear.predictor offset 0.5 
+   A         yvar           SE
+1 a1  2.664047243 0.9077668035
+2 a2 -0.762068316 0.8108534271
+3 a3  1.583987955 0.7492859527
+== mode cum.prob offset none 
+   A         yvar            SE
+1 a1 0.8560815269 0.09440203535
+2 a2 0.2675724071 0.12575455074
+3 a3 0.7027527885 0.12569306958
+== mode cum.prob offset 0 
+   A         yvar            SE
+1 a1 0.8560815269 0.09440203535
+2 a2 0.2675724071 0.12575455074
+3 a3 0.7027527885 0.12569306958
+== mode cum.prob offset 0.5 
+   A         yvar            SE
+1 a1 1.3560815269 0.09440203535
+2 a2 0.7675724071 0.12575455074
+3 a3 1.2027527885 0.12569306958
+== mode exc.prob offset none 
+   A         yvar            SE
+1 a1 0.1439184731 0.09440203535
+2 a2 0.7324275929 0.12575455074
+3 a3 0.2972472115 0.12569306958
+== mode exc.prob offset 0 
+   A         yvar            SE
+1 a1 0.1439184731 0.09440203535
+2 a2 0.7324275929 0.12575455074
+3 a3 0.2972472115 0.12569306958
+== mode exc.prob offset 0.5 
+   A         yvar            SE
+1 a1 0.6439184731 0.09440203535
+2 a2 1.2324275929 0.12575455074
+3 a3 0.7972472115 0.12569306958
+== mode prob offset none 
+   A         yvar SE
+1 a1 0.3333333333  0
+2 a2 0.3333333333  0
+3 a3 0.3333333333  0
+== mode prob offset 0 
+   A yvar SE
+1 a1    0  0
+2 a2    0  0
+3 a3    0  0
+== mode prob offset 0.5 
+   A yvar SE
+1 a1  0.5  0
+2 a2  0.5  0
+3 a3  0.5  0
+== mode mean.class offset none 
+   A        yvar           SE
+1 a1 1.287836946 0.1888040707
+2 a2 2.464855186 0.2515091015
+3 a3 1.594494423 0.2513861392
+== mode mean.class offset 0 
+   A          yvar           SE
+1 a1 -1.7121630539 0.1888040707
+2 a2 -0.5351448143 0.2515091015
+3 a3 -1.4055055770 0.2513861392
+== mode mean.class offset 0.5 
+   A           yvar           SE
+1 a1 -1.21216305388 0.1888040707
+2 a2 -0.03514481428 0.2515091015
+3 a3 -0.90550557704 0.2513861392
+== mode linear.predictor regrid logit 
+   A         yvar           SE
+1 a1  2.164047243 0.9077668035
+2 a2 -1.262068316 0.8108534271
+3 a3  1.083987955 0.7492859527
+== mode linear.predictor regrid logit type response 
+   A         yvar            SE
+1 a1 0.8969741617 0.08388810551
+2 a2 0.2206180486 0.13942278059
+3 a3 0.7472479246 0.14151648680
+== mode linear.predictor regrid cloglog 
+   A          yvar           SE
+1 a1  0.7545635360 0.3656504859
+2 a2 -1.4437697013 0.7066714657
+3 a3  0.2311217677 0.4117625873
+== mode linear.predictor regrid cloglog type response 
+   A         yvar            SE
+1 a1 0.8807678803 0.09271760391
+2 a2 0.2102479892 0.13173072483
+3 a3 0.7163495642 0.14716524155
+== mode linear.predictor regrid log 
+   A          yvar           SE
+1 a1 -0.1650850889 0.1235225674
+2 a2 -1.6091471371 0.6199523229
+3 a3 -0.3973484327 0.2238780704
+== mode linear.predictor regrid log type response 
+   A         yvar           SE
+1 a1 0.8478215608 0.1047250959
+2 a2 0.2000581635 0.1240265232
+3 a3 0.6720998033 0.1504684071
+== mode latent regrid logit 
+Invalid response predictions are flagged as non-estimable
+   A yvar SE
+1 a1   NA NA
+2 a2   NA NA
+3 a3   NA NA
+== mode latent regrid logit type response 
+Invalid response predictions are flagged as non-estimable
+   A yvar SE
+1 a1   NA NA
+2 a2   NA NA
+3 a3   NA NA
+== mode latent regrid cloglog 
+Invalid response predictions are flagged as non-estimable
+   A yvar SE
+1 a1   NA NA
+2 a2   NA NA
+3 a3   NA NA
+== mode latent regrid cloglog type response 
+Invalid response predictions are flagged as non-estimable
+   A yvar SE
+1 a1   NA NA
+2 a2   NA NA
+3 a3   NA NA
+== mode latent regrid log 
+Invalid response predictions are flagged as non-estimable
+   A         yvar           SE
+1 a1           NA           NA
+2 a2 0.1592530941 0.7253851922
+3 a3           NA           NA
+== mode latent regrid log type response 
+Invalid response predictions are flagged as non-estimable
+   A        yvar           SE
+1 a1          NA           NA
+2 a2 1.172634696 0.8506118444
+3 a3          NA           NA
+== mode prob, at x = 3, 7 
+   A         yvar SE
+1 a1 0.3333333333  0
+2 a2 0.3333333333  0
+3 a3 0.3333333333  0
+4 a1 0.3333333333  0
+5 a2 0.3333333333  0
+6 a3 0.3333333333  0
+== mode cum.prob, at x = 3, 7, offset 0 
+   A         yvar            SE
+1 a1 0.9201706127 0.06937654068
+2 a2 0.3957002042 0.13887745214
+3 a3 0.8128072352 0.11579033821
+4 a1 0.7787666091 0.12381075283
+5 a2 0.1796648760 0.11883994284
+6 a3 0.5933279273 0.14250153849
