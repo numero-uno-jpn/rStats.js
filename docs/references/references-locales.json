@@ -442,7 +442,7 @@
         "ja": "2×2分割表に対するBarnardの無条件検定を提示した原著論文。独立した二項標本の成功確率の等しさを検定し、共通の nuisance parameter に関する扱いを含む。Fisherの条件付き検定とは異なり、両方の周辺度数を条件付けて固定しない。",
         "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter. Unlike Fisher's conditional test, it does not condition on and fix both margins.",
         "de": "Der Originalartikel führt Barnards unbedingten Test für 2×2-Kontingenztafeln ein. Er prüft die Gleichheit der Erfolgswahrscheinlichkeiten zweier unabhängiger Binomialstichproben und behandelt den gemeinsamen Störparameter. Anders als Fishers bedingter Test fixiert er nicht beide Randhäufigkeiten durch Konditionierung.",
-        "es": "Artículo original que introduce la prueba incondicional de Barnard para tablas de contingencia 2×2. Contrasta la igualdad de las probabilidades de éxito en dos muestras binomiales independientes y aborda el parámetro nuisance común. A diferencia de la prueba condicional de Fisher, no condiciona fijando ambos márgenes.",
+        "es": "Artículo original que introduce la prueba incondicional de Barnard para tablas de contingencia 2×2. Contrasta la igualdad de las probabilidades de éxito en dos muestras binomiales independientes y aborda el parámetro de molestia común. A diferencia de la prueba condicional de Fisher, no condiciona fijando ambos márgenes.",
         "fr": "Article original introduisant le test inconditionnel de Barnard pour les tableaux de contingence 2×2. Il teste l'égalité des probabilités de succès de deux échantillons binomiaux indépendants et traite le paramètre de nuisance commun. Contrairement au test conditionnel de Fisher, il ne conditionne pas sur les deux marges fixées.",
         "ko": "이 논문은 2×2 분할표에 대한 Barnard 비조건부 검정을 처음 제시한다. 서로 독립인 두 이항표본의 성공확률이 같은지를 검정하며 공통의 방해모수를 다룬다. Fisher 조건부 검정과 달리 두 주변합을 조건화하여 고정하지 않는다.",
         "pt": "Artigo original que introduz o teste incondicional de Barnard para tabelas de contingência 2×2. Testa a igualdade das probabilidades de sucesso em duas amostras binomiais independentes e trata o parâmetro de perturbação comum. Ao contrário do teste condicional de Fisher, não condiciona fixando ambas as margens.",
@@ -453,12 +453,12 @@
       "note": {
         "ja": "因子分析における因子得点の推定法の基礎となった論文。独自性（uniqueness）を考慮した重み付き推定に基づくBartlett法の歴史的出典である。",
         "en": "A foundational paper for estimating factor scores in factor analysis. It is the historical source of Bartlett's method, which uses weighted estimation accounting for uniquenesses.",
-        "de": "Diese Arbeit gehört zu den Grundlagen der Schätzung von Faktorwerten in der Faktorenanalyse. Sie ist die historische Quelle für Bartletts Methode, bei der die Einzigartigkeiten der Variablen in einer gewichteten Schätzung berücksichtigt werden.",
-        "es": "Este artículo es una de las fuentes fundamentales para la estimación de puntuaciones factoriales en el análisis factorial. Es la fuente histórica del método de Bartlett, que utiliza una estimación ponderada teniendo en cuenta las unicidades.",
-        "fr": "Cet article fait partie des travaux fondateurs sur l'estimation des scores factoriels en analyse factorielle. Il constitue la source historique de la méthode de Bartlett, qui repose sur une estimation pondérée tenant compte des spécificités.",
+        "de": "Diese Arbeit gehört zu den Grundlagen der Schätzung von Faktorwerten in der Faktorenanalyse. Sie ist die historische Quelle für Bartletts Methode, bei der die spezifischen Varianzen der Variablen in einer gewichteten Schätzung berücksichtigt werden.",
+        "es": "Este artículo es una de las fuentes fundamentales para la estimación de puntuaciones factoriales en el análisis factorial. Es la fuente histórica del método de Bartlett, que utiliza una estimación ponderada teniendo en cuenta las varianzas únicas.",
+        "fr": "Cet article fait partie des travaux fondateurs sur l'estimation des scores factoriels en analyse factorielle. Il constitue la source historique de la méthode de Bartlett, qui repose sur une estimation pondérée tenant compte des variances spécifiques.",
         "ko": "이 논문은 요인분석에서 요인점수를 추정하는 방법의 기초가 된 연구이다. 변수의 고유분산을 고려한 가중 추정을 사용하는 Bartlett 방법의 역사적 출처이다.",
         "pt": "Este artigo é uma das fontes fundamentais para a estimação de escores fatoriais na análise fatorial. É a fonte histórica do método de Bartlett, que utiliza estimação ponderada levando em conta as unicidades.",
-        "zh": "本文是因子分析中因子得分估计方法的基础文献之一，也是 Bartlett 方法的历史来源；该方法采用加权估计并考虑变量的独特方差。"
+        "zh": "本文是因子分析中因子得分估计方法的基础文献之一，也是 Bartlett 方法的历史来源；该方法采用加权估计并考虑变量的特殊方差。"
       }
     },
     "bartlett1937": {
