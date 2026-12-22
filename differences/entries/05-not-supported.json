@@ -15,10 +15,10 @@
           "未対応"
         ]
       },
-      "version": null,
+      "version": "1.48.0",
       "text": {
-        "en": "- Recycling of distribution parameters (`rnorm(3, mean = c(0, 10, 100))`).",
-        "ja": "- 分布パラメータのリサイクル (`rnorm(3, mean = c(0, 10, 100))`)。"
+        "en": "- Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws).",
+        "ja": "- [ja-todo] Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws)."
       },
       "functions": [
         "rnorm"
@@ -59,12 +59,14 @@
           "未対応"
         ]
       },
-      "version": null,
+      "version": "1.48.0",
       "text": {
-        "en": "- RNG kinds other than R's default.",
-        "ja": "- R の既定以外の RNG の種類。"
+        "en": "- The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage).",
+        "ja": "- [ja-todo] The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage)."
       },
-      "functions": [],
+      "functions": [
+        "RNGkind"
+      ],
       "rFunctions": [],
       "links": {
         "paths": [],
@@ -96,7 +98,99 @@
       },
       "tags": [
         "area:random-numbers",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1589",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R.",
+        "ja": "- [ja-todo] `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R."
+      },
+      "functions": [
+        "simulateGlm",
+        "simulateGlm"
+      ],
+      "rFunctions": [
+        "MASS::gamma.shape"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:MASS",
+        "topic:output",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1588",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does.",
+        "ja": "- [ja-todo] `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does."
+      },
+      "functions": [
+        "rnegbin",
+        "rnegbin"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
         "pkg:base-r",
+        "topic:interface",
         "topic:random"
       ]
     },

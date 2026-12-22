@@ -426,12 +426,13 @@
       },
       "version": "1.29.0",
       "text": {
-        "en": "- Not offered: psmirnov's and qsmirnov's `simulate` and `B` (Monte Carlo); qsmirnov's limiting form (`exact = FALSE`).",
-        "ja": "- 含めていないもの: psmirnov と qsmirnov の `simulate` と `B` (モンテカルロ)、qsmirnov の極限分布 (`exact = FALSE`)。"
+        "en": "- `psmirnov` and `qsmirnov` offer `simulate` and `B` (Monte Carlo, drawn as `rsmirnov` does; `simulate` takes precedence over `exact`) and `qsmirnov` offers `exact = false` since 1.48.0. The simulated lower tail counts the statistics below `q` less 1e-7 on the scale of m n D, as R does.",
+        "ja": "- [ja-todo] `psmirnov` and `qsmirnov` offer `simulate` and `B` (Monte Carlo, drawn as `rsmirnov` does; `simulate` takes precedence over `exact`) and `qsmirnov` offers `exact = false` since 1.48.0. The simulated lower tail counts the statistics below `q` less 1e-7 on the scale of m n D, as R does."
       },
       "functions": [
         "psmirnov",
-        "qsmirnov"
+        "qsmirnov",
+        "psmirnov"
       ],
       "rFunctions": [],
       "links": {
@@ -457,7 +458,8 @@
       "notes": "",
       "tags": [
         "area:distributions",
-        "topic:random"
+        "topic:random",
+        "topic:tail"
       ]
     },
     {
