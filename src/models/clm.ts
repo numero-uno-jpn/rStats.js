@@ -1546,9 +1546,9 @@ export interface ClmConvergenceResult extends DataUsageResult {
 /**
  * The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the
  * optimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the
- * fit's convergence message. Equivalent to R's `ordinal::convergence()` except for its columns `Cor.Dec` and `Sig.Dig`
+ * fit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`
  * (decimals and significant digits of the estimates, rounded from the predicted error, which is itself of the order of
- * 1e-13 and not reproducible), which are not given.
+ * 1e-13 and not reproducible) are not given.
  *
  * @param fit A fit returned by {@link clm}.
  *
@@ -1609,8 +1609,8 @@ export interface ClmSliceResult extends DataUsageResult {
 /**
  * Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood (relative to its
  * maximum) on a grid within `lambda` conditional standard errors of the estimate (1 / sqrt of the Hessian's diagonal),
- * the others held at their estimates, with the quadratic approximation. Equivalent to R's `ordinal::slice()` (its
- * `slice.clm`; the grid is `seq(est - lambda s, est + lambda s, length = grid)`).
+ * the others held at their estimates, with the quadratic approximation. Equivalent to R's `ordinal::slice.clm()`. The
+ * grid is `seq(est - lambda s, est + lambda s, length = grid)`.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The coefficients, `lambda`, `grid` and `quadApprox`.
