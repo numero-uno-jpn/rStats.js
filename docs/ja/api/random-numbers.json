@@ -12,7 +12,7 @@
   "NormalKindName#summary": {
     "hash": "b93f708e2d37",
     "en": "How normal variates are made from uniforms, R's `RNGkind(normal.kind)`. R's `\"Ahrens-Dieter\"` is not supported.",
-    "ja": ""
+    "ja": "一様乱数から正規乱数を作る方法です。R の `RNGkind(normal.kind)` です。R の `\"Ahrens-Dieter\"` には対応していません。"
   },
   "RNGKindName#summary": {
     "hash": "d3e898eac1c3",
@@ -27,13 +27,12 @@
   "RNGKindOptions.kind#summary": {
     "hash": "5e40c1d3077d",
     "en": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, `\"Wichmann-Hill\"`, `\"Marsaglia-Multicarry\"`,\n`\"Super-Duper\"`, `\"Knuth-TAOCP\"`, `\"Knuth-TAOCP-2002\"`, or `\"default\"`.",
-    "ja": "一様乱数生成器。`\"Mersenne-Twister\"` (R の既定)、`\"L'Ecuyer-CMRG\"`、または `\"default\"`。",
-    "stale": true
+    "ja": "一様乱数生成器です: `\"Mersenne-Twister\"` (R の既定)、`\"L'Ecuyer-CMRG\"`、`\"Wichmann-Hill\"`、`\"Marsaglia-Multicarry\"`、\n`\"Super-Duper\"`、`\"Knuth-TAOCP\"`、`\"Knuth-TAOCP-2002\"`、または `\"default\"` です。"
   },
   "RNGKindOptions.normalKind#summary": {
     "hash": "ef4990973ed0",
     "en": "Normal generator: `\"Inversion\"` (R's default), `\"Box-Muller\"`, `\"Kinderman-Ramage\"`, or `\"default\"`.",
-    "ja": ""
+    "ja": "正規乱数生成器です: `\"Inversion\"` (R の既定)、`\"Box-Muller\"`、`\"Kinderman-Ramage\"`、または `\"default\"` です。"
   },
   "RNGKindOptions.sampleKind#summary": {
     "hash": "beb44b17c608",
@@ -53,8 +52,7 @@
   "RNGKinds.normalKind#summary": {
     "hash": "d12a1915abf5",
     "en": "The normal generator.",
-    "ja": "常に `\"Inversion\"` (対応している正規乱数の種類はこれだけです)。",
-    "stale": true
+    "ja": "正規乱数生成器です。"
   },
   "RNGKinds.sampleKind#summary": {
     "hash": "693b1d74e13d",
@@ -299,8 +297,7 @@
   "rarcsine#@example": {
     "hash": "f383d3d0e00d",
     "en": "⟦code1⟧\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rarcsine#@param n": {
     "hash": "13f7b16c0357",
@@ -350,8 +347,7 @@
   "rbeta#summary": {
     "hash": "bc87a50f7cb4",
     "en": "Random numbers from the beta distribution. Equivalent to R's `rbeta()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "ベータ分布の乱数。R の `rbeta()` と同等です。",
-    "stale": true
+    "ja": "ベータ分布の乱数です。R の `rbeta()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rbeta.options.ncp#summary": {
     "hash": "61a3e2ad5cf7",
@@ -386,8 +382,7 @@
   "rbinom#summary": {
     "hash": "808abbeb34b7",
     "en": "Random numbers from the binomial distribution. Equivalent to R's `rbinom()`.\n\nFor `size * min(prob, 1 - prob) >= 30` (algorithm BTPE) the stream can depart from R's: R's final acceptance test has\ntwo Stirling corrections with the wrong sign, and here the signs are right (`setSeed(439); rbinom(1, 10000, 0.5)` is\n4879, R 5023). Below 30 (inversion) the stream is R's.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "二項分布の乱数。R の `rbinom()` と同等です。\n\n`size * min(prob, 1 - prob) >= 30` の場合 (アルゴリズム BTPE)、ストリームは R と異なることがあります。R の最終的な採択判定には符号の誤った Stirling 補正が 2 つ含まれていますが、ここでは符号が正しく設定されています (`setSeed(439); rbinom(1, 10000, 0.5)` の結果は\n4879 で、R では 5023 です)。30 未満 (逆関数法) の場合は、ストリームは R と同じです。",
-    "stale": true
+    "ja": "二項分布の乱数です。R の `rbinom()` と同等です。\n\n`size * min(prob, 1 - prob) >= 30` の場合 (アルゴリズム BTPE)、ストリームは R と異なることがあります。R の最終的な採択判定には符号の誤った Stirling 補正が 2 つ含まれていますが、ここでは符号が正しく設定されています (`setSeed(439); rbinom(1, 10000, 0.5)` の結果は\n4879 で、R では 5023 です)。30 未満 (逆関数法) の場合は、ストリームは R と同じです。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rcauchy#@example": {
     "hash": "f2167be5edf2",
@@ -412,8 +407,7 @@
   "rcauchy#summary": {
     "hash": "5ec705225fa4",
     "en": "Random numbers from the Cauchy distribution. Equivalent to R's `rcauchy()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "コーシー分布の乱数。R の `rcauchy()` と同等です。",
-    "stale": true
+    "ja": "コーシー分布の乱数です。R の `rcauchy()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rcauchy.options.location#summary": {
     "hash": "7a9e7b80d4a9",
@@ -453,8 +447,7 @@
   "rchisq#summary": {
     "hash": "3cbfb8140209",
     "en": "Random numbers from the chi-squared distribution. Equivalent to R's `rchisq()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "カイ二乗分布の乱数。R の `rchisq()` と同等です。",
-    "stale": true
+    "ja": "カイ二乗分布の乱数です。R の `rchisq()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rchisq.options.ncp#summary": {
     "hash": "61a3e2ad5cf7",
@@ -484,8 +477,7 @@
   "rexp#summary": {
     "hash": "1a7b13c74bab",
     "en": "Random numbers from the exponential distribution. Equivalent to R's `rexp()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "指数分布の乱数。R の `rexp()` と同等です。",
-    "stale": true
+    "ja": "指数分布の乱数です。R の `rexp()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rexp.options.rate#summary": {
     "hash": "25a75156b551",
@@ -525,8 +517,7 @@
   "rf#summary": {
     "hash": "b2b85ef32639",
     "en": "Random numbers from the F distribution. Equivalent to R's `rf()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "F 分布の乱数。R の `rf()` と同等です。",
-    "stale": true
+    "ja": "F 分布の乱数です。R の `rf()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rf.options.ncp#summary": {
     "hash": "61a3e2ad5cf7",
@@ -561,8 +552,7 @@
   "rgamma#summary": {
     "hash": "e96842928859",
     "en": "Random numbers from the gamma distribution. Equivalent to R's `rgamma()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "ガンマ分布の乱数。R の `rgamma()` と同等です。",
-    "stale": true
+    "ja": "ガンマ分布の乱数です。R の `rgamma()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rgamma.options.rate#summary": {
     "hash": "0f28223c1c09",
@@ -597,8 +587,7 @@
   "rgeom#summary": {
     "hash": "4951925aa035",
     "en": "Random numbers from the geometric distribution (number of failures before the first\nsuccess). Equivalent to R's `rgeom()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "幾何分布の乱数 (最初の\n成功までの失敗の回数)。R の `rgeom()` と同等です。",
-    "stale": true
+    "ja": "幾何分布の乱数です (最初の\n成功までの失敗の回数)。R の `rgeom()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rhyper#@example": {
     "hash": "f2167be5edf2",
@@ -633,8 +622,7 @@
   "rhyper#summary": {
     "hash": "9a4b521747b5",
     "en": "Random numbers from the hypergeometric distribution. Equivalent to R's `rhyper()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "超幾何分布の乱数。R の `rhyper()` と同等です。",
-    "stale": true
+    "ja": "超幾何分布の乱数です。R の `rhyper()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rinvgamma#@example": {
     "hash": "f2167be5edf2",
@@ -659,8 +647,7 @@
   "rinvgamma#summary": {
     "hash": "68110ada7038",
     "en": "Random numbers from the inverse gamma distribution. Equivalent to `extraDistr::rinvgamma(n, alpha, beta = 1)` in R.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "逆ガンマ分布の乱数。R の `extraDistr::rinvgamma(n, alpha, beta = 1)` と同等です。",
-    "stale": true
+    "ja": "逆ガンマ分布の乱数です。R の `extraDistr::rinvgamma(n, alpha, beta = 1)` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rinvgamma.options.beta#summary": {
     "hash": "ae847907afae",
@@ -670,8 +657,7 @@
   "rkumar#@example": {
     "hash": "f383d3d0e00d",
     "en": "⟦code1⟧\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rkumar#@param a": {
     "hash": "2427b2c1921a",
@@ -696,8 +682,7 @@
   "rlaplace#@example": {
     "hash": "f383d3d0e00d",
     "en": "⟦code1⟧\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rlaplace#@param n": {
     "hash": "13f7b16c0357",
@@ -737,8 +722,7 @@
   "rlnorm#summary": {
     "hash": "aed1f356625e",
     "en": "Random numbers from the log-normal distribution. Equivalent to R's `rlnorm()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "対数正規分布の乱数。R の `rlnorm()` と同等です。",
-    "stale": true
+    "ja": "対数正規分布の乱数です。R の `rlnorm()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rlnorm.options.meanlog#summary": {
     "hash": "36c6c4bfaf79",
@@ -773,8 +757,7 @@
   "rlogis#summary": {
     "hash": "b5af8bebcf4a",
     "en": "Random numbers from the logistic distribution. Equivalent to R's `rlogis()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "ロジスティック分布の乱数。R の `rlogis()` と同等です。",
-    "stale": true
+    "ja": "ロジスティック分布の乱数です。R の `rlogis()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rlogis.options.location#summary": {
     "hash": "7a9e7b80d4a9",
@@ -854,8 +837,7 @@
   "rnbinom#summary": {
     "hash": "96c22c0a5764",
     "en": "Random numbers from the negative binomial distribution. Equivalent to R's `rnbinom()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "負の二項分布の乱数。R の `rnbinom()` と同等です。",
-    "stale": true
+    "ja": "負の二項分布の乱数です。R の `rnbinom()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rnbinom.options.mu#summary": {
     "hash": "70598cec18b9",
@@ -870,32 +852,32 @@
   "rnegbin#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "rnegbin#@param mu": {
     "hash": "f7fb215bd972",
     "en": "Mean. `NaN` for a negative `mu`.",
-    "ja": ""
+    "ja": "平均です。`mu` が負のときは `NaN` です。"
   },
   "rnegbin#@param n": {
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
-    "ja": ""
+    "ja": "生成する値の数です (小数は R と同じく切り捨てます)。"
   },
   "rnegbin#@param theta": {
     "hash": "35b0cf4506d2",
     "en": "Shape, positive. `NaN` for a `theta` that is not positive and finite.",
-    "ja": ""
+    "ja": "形状で、正の値です。`theta` が正で有限でないときは `NaN` です。"
   },
   "rnegbin#@returns": {
     "hash": "055bfa844768",
     "en": "An array of `n` counts.",
-    "ja": ""
+    "ja": "`n` 個の度数の配列です。"
   },
   "rnegbin#summary": {
     "hash": "9d3e04322904",
     "en": "Random numbers from the negative binomial distribution with mean `mu` and variance `mu + mu^2 / theta`, made as in MASS:\na Poisson variate with mean `mu G / theta`, `G` a gamma variate of shape `theta`. Equivalent to `MASS::rnegbin()` in R.\n(`rnbinom(n, size = theta, mu = mu)` is the same distribution drawn another way, so its numbers differ.)\n\nAll the gamma variates are drawn first, then all the Poisson variates, as R does. `mu` and `theta` may be arrays,\nrecycled over the draws as in R; an empty array gives `NaN`. R's defaults (`mu = n`, `theta = runif(n)`) are not\noffered: both are required.",
-    "ja": ""
+    "ja": "平均 `mu`、分散 `mu + mu^2 / theta` の負の二項分布の乱数です。MASS と同じく、平均 `mu G / theta` のポアソン乱数 (`G` は形状 `theta` のガンマ乱数) として作ります。R の `MASS::rnegbin()` と同等です。\n(`rnbinom(n, size = theta, mu = mu)` は同じ分布を別の方法で引くので、値は異なります。)\n\nR と同じく、まずすべてのガンマ乱数を引き、次にすべてのポアソン乱数を引きます。`mu` と `theta` は配列でもよく、\nR と同じく乱数の数に対して再利用されます。空の配列は `NaN` を返します。R の既定 (`mu = n`、`theta = runif(n)`) は\n提供しません。どちらも必須です。"
   },
   "rnorm#@example": {
     "hash": "f2167be5edf2",
@@ -920,8 +902,7 @@
   "rnorm#summary": {
     "hash": "3b7bfd7ddcda",
     "en": "Random numbers from the normal distribution. Equivalent to R's `rnorm()`.\n\nUses inversion (R's default `\"Inversion\"` normal kind), so the output matches R for the same seed.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "正規分布の乱数。R の `rnorm()` と同等です。\n\n逆関数法を使います (R の既定の正規乱数の種類 `\"Inversion\"`)。そのため、同じ種であれば出力は R と一致します。",
-    "stale": true
+    "ja": "正規分布の乱数です。R の `rnorm()` と同等です。\n\n逆関数法を使います (R の既定の正規乱数の種類 `\"Inversion\"`)。そのため、同じ種であれば出力は R と一致します。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rnorm.options.mean#summary": {
     "hash": "0de81da293b0",
@@ -936,8 +917,7 @@
   "rpareto#@example": {
     "hash": "f383d3d0e00d",
     "en": "⟦code1⟧\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rpareto#@param n": {
     "hash": "13f7b16c0357",
@@ -977,8 +957,7 @@
   "rpois#summary": {
     "hash": "c566319068c9",
     "en": "Random numbers from the Poisson distribution. Equivalent to R's `rpois()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "ポアソン分布の乱数。R の `rpois()` と同等です。",
-    "stale": true
+    "ja": "ポアソン分布の乱数です。R の `rpois()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rsignrank#@example": {
     "hash": "f2167be5edf2",
@@ -1003,8 +982,7 @@
   "rsignrank#summary": {
     "hash": "8d1557e46979",
     "en": "Random numbers from the distribution of the Wilcoxon signed rank statistic.\nEquivalent to R's `rsignrank()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "Wilcoxon の符号付き順位統計量の分布からの乱数。\nR の `rsignrank()` と同等です。",
-    "stale": true
+    "ja": "Wilcoxon の符号付き順位統計量の分布からの乱数です。\nR の `rsignrank()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rsmirnov#@example": {
     "hash": "f2167be5edf2",
@@ -1059,8 +1037,7 @@
   "rt#summary": {
     "hash": "6187c481edf9",
     "en": "Random numbers from Student's t distribution. Equivalent to R's `rt()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "Student の t 分布の乱数。R の `rt()` と同等です。",
-    "stale": true
+    "ja": "Student の t 分布の乱数です。R の `rt()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rt.options.ncp#summary": {
     "hash": "61a3e2ad5cf7",
@@ -1070,8 +1047,7 @@
   "rtriang#@example": {
     "hash": "f383d3d0e00d",
     "en": "⟦code1⟧\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rtriang#@param n": {
     "hash": "13f7b16c0357",
@@ -1111,8 +1087,7 @@
   "runif#summary": {
     "hash": "1b36114ef3a5",
     "en": "Random numbers from the uniform distribution. Equivalent to R's `runif()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "一様分布の乱数。R の `runif()` と同等です。",
-    "stale": true
+    "ja": "一様分布の乱数です。R の `runif()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "runif.options.max#summary": {
     "hash": "b36e5e77c658",
@@ -1152,8 +1127,7 @@
   "rweibull#summary": {
     "hash": "d31f74d8e9f8",
     "en": "Random numbers from the Weibull distribution. Equivalent to R's `rweibull()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "ワイブル分布の乱数。R の `rweibull()` と同等です。",
-    "stale": true
+    "ja": "ワイブル分布の乱数です。R の `rweibull()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "rweibull.options.scale#summary": {
     "hash": "ae847907afae",
@@ -1193,8 +1167,7 @@
   "rwilcox#summary": {
     "hash": "ba99ceba2af7",
     "en": "Random numbers from the distribution of the Wilcoxon rank sum statistic.\nEquivalent to R's `rwilcox()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
-    "ja": "Wilcoxon の順位和統計量の分布からの乱数。\nR の `rwilcox()` と同等です。",
-    "stale": true
+    "ja": "Wilcoxon の順位和統計量の分布からの乱数です。\nR の `rwilcox()` と同等です。\n\n分布のパラメータは配列でもかまいません。R と同じく、乱数の数に対して再利用されます (`i` 番目の値は、長さを法とした `i` 番目の要素を使います)。空の配列は `NaN` を返します。"
   },
   "sample#@example": {
     "hash": "f2167be5edf2",
