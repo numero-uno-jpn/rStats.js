@@ -1,0 +1,16 @@
+ERR: system is computationally singular: reciprocal condition number = 1.9155e-17 
+[1] 52205726880478784
+[1] 52205726880478784
+[1] 37686844045067160
+[1] 21788414997218460
+[1] 8675056625322446
+[1] Inf
+[1] 6.8
+ERR: 'a' (4 x 3) must be square 
+[1] 6
+ERR: Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+[1] 41.328
+ERR: 'A' must be a numeric matrix 
+[1] NA
+[1] 13.776
+[1] 17.9967019200741

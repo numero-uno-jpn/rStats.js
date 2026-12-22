@@ -577,6 +577,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
 | `pROC::ci.auc()` | `ciAuc` | ROC 曲線の下の面積の信頼区間 (DeLong の方法またはブートストラップ) |
 | `pROC::ci.coords()` | `ciCoords` | ROC 曲線の座標 (閾値ごと、最良の閾値) のブートストラップ信頼区間 |
+| `pROC::ci.se()` | `ciSe` | [ja-todo] Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities |
+| `pROC::ci.sp()` | `ciSp` | [ja-todo] Bootstrap confidence intervals of the specificity of a ROC curve at given sensitivities |
+| `pROC::ci.thresholds()` | `ciThresholds` | [ja-todo] Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds |
 | `survival::clogit()` | `clogit` | 条件付きロジスティック回帰 (マッチした組) |
 | `DescTools::CochranQTest()` | `cochranQTest` | 反復のない完全ブロック計画での 2 値応答に対する Cochran の Q 検定 |
 | `lmtest::coefci()` | `coefci` | 与えた共分散行列による `lm` または `glm` の当てはめの係数の信頼区間 |

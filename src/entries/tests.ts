@@ -370,6 +370,7 @@ export {
 export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
 export { smoothRoc, type SmoothRocOptions, type SmoothRocResult } from "../htest/smoothRoc.js";
 export { ciCoords, type CiCoordsOptions, type CiCoordsResult, type CiCoordsRet } from "../htest/ciCoords.js";
+export { ciSe, ciSp, ciThresholds, type CiRocOptions, type CiRocResult, type CiThresholdsOptions, type CiThresholdsResult } from "../htest/ciRoc.js";
 export {
   ciAuc,
   rocTest,

@@ -513,10 +513,10 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 509273,
-  "uncoveredPairs": 87234,
-  "triples": 193537,
-  "uncoveredTriples": 57742,
+  "pairs": 510577,
+  "uncoveredPairs": 88201,
+  "triples": 194137,
+  "uncoveredTriples": 57940,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -598,10 +598,10 @@
    "uncoveredKeys": 0,
    "values": 44,
    "uncoveredValues": 0,
-   "pairs": 10109,
-   "uncoveredPairs": 0,
-   "triples": 1026,
-   "uncoveredTriples": 0,
+   "pairs": 10199,
+   "uncoveredPairs": 45,
+   "triples": 1044,
+   "uncoveredTriples": 9,
    "axisGaps": 84,
    "functionsWithAxisGaps": 42
   },
@@ -710,10 +710,10 @@
    "uncoveredKeys": 0,
    "values": 1043,
    "uncoveredValues": 0,
-   "pairs": 180818,
-   "uncoveredPairs": 48062,
-   "triples": 55296,
-   "uncoveredTriples": 20245,
+   "pairs": 182032,
+   "uncoveredPairs": 48984,
+   "triples": 55878,
+   "uncoveredTriples": 20434,
    "axisGaps": 1483,
    "functionsWithAxisGaps": 234
   },
@@ -1286,6 +1286,10 @@
    "regrid": [
     134,
     "5ed853488db6"
+   ],
+   "kappa": [
+    45,
+    "57ab6928f58f"
    ],
    "bootMerGlmer": [
     43,
@@ -1880,8 +1884,8 @@
     "2facb83c8154"
    ],
    "ciCoords": [
-    23,
-    "72c1c421051e"
+    183,
+    "0bcc8dd32054"
    ],
    "clogit": [
     34,
@@ -1900,8 +1904,8 @@
     "cd95429ca444"
    ],
    "coords": [
-    2,
-    "f281904b2462"
+    106,
+    "6ebbc1b3dba8"
    ],
    "corTest": [
     335,
@@ -2200,8 +2204,8 @@
     "c5fde6f005ba"
    ],
    "pairwiseWilcoxTest": [
-    881,
-    "b8bb2f8f3558"
+    1159,
+    "19b6aa3a2b19"
    ],
    "poissonTest": [
     481,
@@ -2292,8 +2296,8 @@
     "527fcdf5c87b"
    ],
    "smoothRoc": [
-    20,
-    "e9adb98f0400"
+    140,
+    "99c6791c0c55"
    ],
    "ssizeCT": [
     25,
@@ -2376,8 +2380,8 @@
     "587102343a13"
    ],
    "wilcoxTest": [
-    646,
-    "11764009350c"
+    906,
+    "c313a8142c9b"
    ],
    "wilcoxTOST": [
     32,
@@ -2496,6 +2500,10 @@
    "refGrid": [
     3966,
     "9a26f4375995"
+   ],
+   "kappa": [
+    9,
+    "09d1dbe5bd2e"
    ],
    "confintGlmer": [
     157,
@@ -2762,8 +2770,8 @@
     "0c0a389f91aa"
    ],
    "wilcoxTest": [
-    220,
-    "17c7b3be7467"
+    409,
+    "329b4428a71a"
    ],
    "wilcoxTOST": [
     24,
@@ -14117,15 +14125,15 @@
    "axisGaps": [
     "offset"
    ],
-   "factors": 15,
+   "factors": 16,
    "groups": 1,
    "pairs": {
-    "total": 883,
-    "uncovered": 0
+    "total": 973,
+    "uncovered": 45
    },
    "triples": {
-    "total": 351,
-    "uncovered": 0
+    "total": 369,
+    "uncovered": 9
    }
   },
   "kronecker": {
@@ -25609,11 +25617,11 @@
     "single",
     "largeN"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 743,
-    "uncovered": 23
+    "total": 943,
+    "uncovered": 183
    },
    "triples": {
     "total": 0,
@@ -26055,11 +26063,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 12,
+   "factors": 13,
    "groups": 0,
    "pairs": {
-    "total": 305,
-    "uncovered": 2
+    "total": 435,
+    "uncovered": 106
    },
    "triples": {
     "total": 0,
@@ -32900,11 +32908,11 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 21,
+   "factors": 22,
    "groups": 0,
    "pairs": {
-    "total": 2094,
-    "uncovered": 881
+    "total": 2429,
+    "uncovered": 1159
    },
    "triples": {
     "total": 0,
@@ -35888,11 +35896,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 15,
+   "factors": 18,
    "groups": 0,
    "pairs": {
-    "total": 631,
-    "uncovered": 20
+    "total": 865,
+    "uncovered": 140
    },
    "triples": {
     "total": 0,
@@ -38220,15 +38228,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 22,
-   "groups": 1,
+   "factors": 23,
+   "groups": 2,
    "pairs": {
-    "total": 1874,
-    "uncovered": 646
+    "total": 2189,
+    "uncovered": 906
    },
    "triples": {
-    "total": 672,
-    "uncovered": 220
+    "total": 1254,
+    "uncovered": 409
    }
   },
   "wilcoxTOST": {
