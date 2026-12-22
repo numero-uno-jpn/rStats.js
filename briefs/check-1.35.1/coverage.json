@@ -509,8 +509,8 @@
  "totals": {
   "functions": 848,
   "uncoveredFunctions": 0,
-  "keys": 3152,
-  "uncoveredKeys": 3,
+  "keys": 3149,
+  "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
   "pairs": 509273,
@@ -566,8 +566,8 @@
   "emmeans": {
    "functions": 12,
    "uncoveredFunctions": 0,
-   "keys": 141,
-   "uncoveredKeys": 2,
+   "keys": 139,
+   "uncoveredKeys": 0,
    "values": 182,
    "uncoveredValues": 0,
    "pairs": 38452,
@@ -622,8 +622,8 @@
   "multivariate": {
    "functions": 30,
    "uncoveredFunctions": 0,
-   "keys": 107,
-   "uncoveredKeys": 1,
+   "keys": 106,
+   "uncoveredKeys": 0,
    "values": 51,
    "uncoveredValues": 0,
    "pairs": 18063,
@@ -1071,29 +1071,10 @@
  },
  "exemptReached": [],
  "factorFiles": [],
- "problems": [
-  "briefs/check-1.35.1/factors/emmeans.json: refGrid covReduce is not the machine's now (run --write-factors, or mark it edited)",
-  "briefs/check-1.35.1/factors/emmeans.json: emmeans covReduce is not the machine's now (run --write-factors, or mark it edited)",
-  "briefs/check-1.35.1/factors/emmeans.json: emtrends covReduce is not the machine's now (run --write-factors, or mark it edited)",
-  "briefs/check-1.35.1/factors/emmeans.json: jointTests covReduce is not the machine's now (run --write-factors, or mark it edited)",
-  "briefs/check-1.35.1/factors/plot.json: emmipData covReduce is not the machine's now (run --write-factors, or mark it edited)"
- ],
+ "problems": [],
  "uncovered": {
   "functions": [],
-  "options": [
-   [
-    "contrast",
-    "combine"
-   ],
-   [
-    "pairs",
-    "combine"
-   ],
-   [
-    "manova",
-    "singularResiduals"
-   ]
-  ],
+  "options": [],
   "values": []
  },
  "combos": {
@@ -11902,7 +11883,6 @@
     "reverse": 149,
     "interaction": 260,
     "simple": 193,
-    "combine": 0,
     "exclude": 137,
     "include": 140
    },
@@ -12530,7 +12510,6 @@
     "ref": 27,
     "reverse": 30,
     "simple": 29,
-    "combine": 0,
     "exclude": 24,
     "include": 24
    },
@@ -17249,7 +17228,6 @@
    "via": 89,
    "keys": {
     "tol": 56,
-    "singularResiduals": 0,
     "naAction": 18
    },
    "values": {

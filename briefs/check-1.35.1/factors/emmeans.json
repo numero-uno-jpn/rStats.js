@@ -6,7 +6,7 @@
       "groups": [["mode","rescale"],["nesting","nuisance","regrid"]],
       "factors": {
         "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},
@@ -33,7 +33,7 @@
         "weights": {"levels":[{"level":"default","absent":true},{"level":"cells","eq":["cells"]},{"level":"equal","eq":["equal"]},{"level":"flat","eq":["flat"]},{"level":"outer","eq":["outer"]},{"level":"proportional","eq":["proportional"]},{"level":"given","type":"any"}]},
         "adjust": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
         "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},
@@ -62,6 +62,7 @@
         "reverse": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "interaction": {"levels":[{"level":"default","absent":true},{"level":"consec","eq":["consec"]},{"level":"del.eff","eq":["del.eff"]},{"level":"dunnett","eq":["dunnett"]},{"level":"eff","eq":["eff"]},{"level":"identity","eq":["identity"]},{"level":"mean_chg","eq":["mean_chg"]},{"level":"pairwise","eq":["pairwise"]},{"level":"poly","eq":["poly"]},{"level":"revpairwise","eq":["revpairwise"]},{"level":"trt.vs.ctrl","eq":["trt.vs.ctrl"]},{"level":"trt.vs.ctrl1","eq":["trt.vs.ctrl1"]},{"level":"trt.vs.ctrlk","eq":["trt.vs.ctrlk"]},{"level":"given","type":"any"}]},
         "simple": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
+        "combine": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "exclude": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "include": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"string","type":"string"},{"level":"given","type":"any"}]}
       }
@@ -75,6 +76,7 @@
         "ref": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"string","type":"string"}]},
         "reverse": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "simple": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
+        "combine": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "exclude": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "include": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"string","type":"string"},{"level":"given","type":"any"}]}
       }
@@ -87,7 +89,7 @@
         "deltaVar": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "maxDegree": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},
@@ -116,7 +118,7 @@
         "by": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "showconf": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},
