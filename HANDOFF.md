@@ -5,53 +5,24 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 の作業中 (2026-12-22、セッション 92。次のセッションはここから)
+## 今の状態: 1.48.0 の公開の準備が済んだ (2026-12-22、セッション 92。次のセッションはここから)
 
-**ユーザーの決定 (2026-12-21):** 1.47.0 の後の残りを全部 1 回で **1.48.0** に (機能の追加を再開)。実装は Claude の独立エージェントが分野ごとに
-1 体ずつ。rstats-ui 0.4.0 を同じ日に公開。emmeans の報告 D1548・D1549・D1554 の裏取りは ChatGPT (送るのはユーザー)。
-計画 **briefs/w148/plan.ja.md** (塊 A0・A1・B1〜B8・C・P9)、記録 **experiments/w148-log.md**、Issue #597。
+**1.48.0 は main に載せる前まで済み** (dev/1.48 の先端。計画 briefs/w148/plan.ja.md、記録 experiments/w148-log.md、Issue #597)。機能の塊 B9・B3・B3b・B4・B7・B5・B2・B6・
+B1・B10a〜B10d と P9a (CHANGELOG・警告の 8 言語・rStats-CS の契約)・P9b (日本語の API) を取り込み、版上げ (1.48.0、デモの VERSION v1.48.0 / PREVIOUS v1.47.0)、大きさの表、
+README の表、独立レビュー (文脈なしの Claude のエージェント: 所見 7 件、6 件を直した。残る 1 件は lmer・glmer の dataUsage で offset の欠測が「重みの欠測」と記録される
+理由の名前だけで、次の版)。全体の試験 Node 24 14471 件・Node 22 失敗 0、Linux x86_64 Node 24 で変わった 92 ファイル (数の違いの失敗 0。時間切れ 3 と、約 3.9 GB の
+fuzz1351-mixed-w148-post-large が docker の 6 GB で落ちた)。ユーザーの決定 (2026-12-22): 1.48.0 の残りは絞り、ほかは「対応しない」で閉じた。外部委託 (haiku) は
+しない (訳は Claude か Sonnet のエージェント)。エージェントは Sonnet 5.5 で 1 体ずつ、雛形 experiments/w148/request-agent-template.ja.md。
 
-- 作業ブランチ **dev/1.48** (worktree `.claude/worktrees/w148`。2026-12-22 から origin にも push: rStats Studio が決定を読めるように、ユーザーの指示。
-  dev/** の push では Actions は動かない)。エージェント用の worktree `.claude/worktrees/w148a` (塊ごとのブランチ
-  dev/w148-<塊> を dev/1.48 の先端から)。node_modules は本体への symlink。
-- 依頼文: 共通の雛形 experiments/w148/request-agent-template.ja.md + 塊ごとの experiments/w148/request-agent-<塊>.ja.md (ブランチ・土台・差異の
-  ID の始まりは起動のときに書く)。順序 A1 → B9 (Studio の 1.47.0 への意見、12-21 に追加) → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
-- **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
-  D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
-  A0 の差異は D1563 (nsdiffs の警告の中の行)。
-- **B9 (Studio の 1.47.0 への意見) は取り込み済み** (merge a5cab283f、D1564〜D1566、報告 R084 は下書き)。判断待ち 7 件は推奨どおり (ユーザー)。
-  Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
-- **B3 (混合) は取り込み済み** (merge e59385d62、D1567〜D1573。merge の後の全体の試験は fuzzCoverage の登録漏れ 6 件だけで、直した: 8e3c5c395)。
-  ユーザーの決定: 判断待ちはすべて推奨どおり、項目 6 (glmer の .sigma のプロファイル) は今のまま、最適化の control は受け取って何もしない。
-  ほかの塊への項目は found.md (A2: confintLmer の sig01、B5: joint_tests の df2、道具: na-normalize.mjs)。dev/w148-b3 は消した (ユーザーの指示 2026-12-22)。
-- **B3b は取り込み済み** (merge 0ae3a8673、D1574〜D1580、誤り 6 件を直した。判断待ちは推奨どおり)。残りは found.md (A2・B5・P9 の報告)。手元の dev/w148-b3b は残してある。
-- **B4 は取り込み済み** (merge 05a450b50、Sonnet 5.5 で 31 分、D1581・D1582。取り込みの直しと残りは experiments/w148-log.md。全体の試験 13937 件で失敗 0)。
-- **B7・B5・B2・B6・B1 は取り込み済み** (Sonnet 5.5 でそれぞれ約 30〜37 分。中身と残りは experiments/w148-log.md)。
-- **ユーザーの決定 (2026-12-22): 残りを絞る** (briefs/w148/plan.ja.md の末尾)。入れるのは B10a (glmer の極端な入力・confintLmer の sig01・R018)、B10b (層と計数過程の
-  Cox からの survfit)、B10c (d・p・q の使い回し)、B10d (found.md の時系列の件) だけ。各塊のほかの残り・元の B8・A2 の網羅の軸は「対応しない」で閉じた。
-- **機能の塊はすべて取り込み済み** (B10a〜B10d も、2026-12-22。中身は experiments/w148-log.md)。
-- **P9a (CHANGELOG・警告の 8 言語のカタログ・rStats-CS の契約) のエージェントが作業中** (dev/w148-p9a、土台 4217c9947、Sonnet 5.5、依頼文
-  experiments/w148/request-agent-p9a.ja.md)。次は P9b (日本語の API、request-agent-p9b.ja.md)。その後 Claude: 版上げ (VERSION v1.48.0 / PREVIOUS v1.47.0)、
-  build・size-tables、検査 (fuzz-coverage・differences check・api-ja・[ja-todo] 0・demo-examples --check)、全体の試験 Node 24・22、変わったファイルを Linux で、
-  独立レビュー (文脈なしの Claude のエージェント)、rstats-ui 0.4.0。外部委託 (haiku) はしない。ユーザーは離席中: push・タグ・npm・ブランチの削除は戻ってから。
-  手元の dev/w148-* (b3b・b4・b7・b5・b2・b6・b1・b10a〜b10d) は残してある。
-- **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
-  (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
-- **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
-  区切り B の 5 件と R018 は各塊へ (found.md)。
-- **2026-12-22 夕方に置き換え (ユーザー): token は潤沢、外部委託 (haiku) はしない。訳は Claude か Sonnet のエージェント、独立レビューも Claude のエージェントで。** (以下は前の決まり)
-  **token の節約 (ユーザー、2026-12-22): 比較的単純で外注できるものは OpenRouter の haiku 5.5 へ。** B4 から、エージェントは日本語の文を書かず印
-  `[ja-todo]` つきの英語を入れる (差異の DB の ja、docs/ja/r-functions.json。雛形に書いた)。取り込みの後に Claude が haiku でまとめて訳す
-  (道具は B4 の取り込みのときに作る: translate-api-ja.mjs と同じ作り、印のある項目だけ)。P9 で印 0 を確かめる。
-- **エージェントの効率 (ユーザーの決定 2026-12-22、B3 88 分・B3b 2 時間超と分野の fixture の作り直しに 1 時間以上かかったため):** 雛形を直した。
-  照合は新しい関数・選択肢・値を最低 1 回 (pairs・triples は todo へ)、数値を変えない選択肢は単体の試験と exempt、fixture は fuzz-fixture-splice.mjs で
-  差し込む (分野の作り直しをしない)、largeN は関数ごとに 1 件、全体の試験はエージェントが最後に 1 回 (Claude は取り込みの後に登録と網羅の試験だけ)、
-  塊ごとに約 2 時間・tool 約 150 回、ログは短く、塊を 2 段に分けない。**B4 からエージェントのモデルは Sonnet 5.5 を試す** (質は取り込みで見る)。
-- 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
-- 途中で見つけた他の塊の項目: experiments/w148/found.md。
-- **ブランチの片づけ (2026-12-22、ユーザーの決定):** archive/* のブランチ 29 本を同じ名前のタグに移した (SHA は確かめた、`git show archive/<名前>` はそのまま使える)。
-  chatgpt/w148-c・c2 と手元の dev/w148-a1 は消した。chatgpt/lean-foundations・chatgpt/statistical-glossary・docs/statistical-references はユーザーの別の作業なので触らない。
-- emmeans への報告 R080〜R083 (D1548 の 2 件・D1554・D1549 のヘルプの提案) は下書きのまま。**送るのはユーザーが後日** (2026-12-21 の決定)。
+**次にやること (公開の手順 3〜7):**
+1. ユーザーが main に push (`git push origin <sha>:refs/heads/main`、sha は `git commit-tree dev/1.48^{tree} -p origin/main -F <文>` で作った公開のコミット)。
+   dev/1.48 も origin に push (rStats Studio が読むため)。CI (約 25 分) を待つ。fuzz1351-mixed-w148-post-large (約 3.9 GB) が CI で落ちたら、その試験の n を見直す
+2. CI が緑ならタグ v1.48.0 を Claude が付けて push、ユーザーが `npm stage approve <id>`
+3. 公開後の確認: experiments/w147/release/ の cdn-check.py・live-demo.mjs (版を 1.48.0 に)、Pages の API 英日
+4. archive/w-1.48 のタグ、Issue #597 を閉じる、HANDOFF に公開の記録、手元の dev/w148-* (b3b・b4・b7・b5・b2・b6・b1・b10a〜b10d・p9a・p9b) と worktree w148a は聞いてから消す
+5. rstats-ui 0.4.0: メタデータは公開済みのタグからしか作れない (scripts/build-metadata.mjs --ref v1.48.0)。新しい文の 7 言語は Sonnet のエージェントで訳す
+   (scripts/translate-locales.mjs は OpenRouter を呼ぶので使わない)、peer を ^1.48.0、KNOWN_FAILURES を見直す
+6. 次の版の候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)
 
 ## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
 
