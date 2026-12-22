@@ -425,4 +425,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.hessian-inversion-failed": "Fehler beim Versuch, die Hesse-Matrix zu invertieren.",
   "models.simulate.prior-weights-ignored": "A-priori-Gewichte werden ignoriert",
   "timeseries.stlm.ets-seasonal-ignored": "Das ETS-Modell muss nicht saisonal sein; die angegebene saisonale Komponente wird ignoriert.",
+  "models.lmer.negative-eigenvalues": "Das Modell ist nicht konvergiert: {count} negative Eigenwerte: {message}",
+  "models.lmer.negative-eigenvalue": "Das Modell ist nicht konvergiert: {count} negativer Eigenwert: {message}",
 };

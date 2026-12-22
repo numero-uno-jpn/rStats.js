@@ -2671,6 +2671,34 @@
         }
       },
       {
+        "id": "models.lmer.negative-eigenvalue",
+        "when": "the Hessian of the fitted criterion has one negative eigenvalue",
+        "message": "Model failed to converge with {count} negative eigenvalue: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalues",
+        "when": "the Hessian of the fitted criterion has several negative eigenvalues",
+        "message": "Model failed to converge with {count} negative eigenvalues: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.lmer.observations-not-above-random-effects",
         "when": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
         "message": "number of observations (={n}) <= number of random effects (={count}) for term ({term}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",

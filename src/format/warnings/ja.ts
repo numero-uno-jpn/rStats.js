@@ -425,4 +425,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.hessian-inversion-failed": "ヘッセ行列の逆行列を求める際にエラーが発生しました。",
   "models.simulate.prior-weights-ignored": "事前重みを無視します",
   "timeseries.stlm.ets-seasonal-ignored": "ETS モデルは季節性のないものでなければなりません。指定された季節成分は無視します。",
+  "models.lmer.negative-eigenvalues": "モデルが収束しませんでした。負の固有値が {count} 個あります: {message}",
+  "models.lmer.negative-eigenvalue": "モデルが収束しませんでした。負の固有値が {count} 個あります: {message}",
 };

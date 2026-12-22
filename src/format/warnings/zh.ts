@@ -425,4 +425,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.hessian-inversion-failed": "尝试对 Hessian 矩阵求逆时出错。",
   "models.simulate.prior-weights-ignored": "忽略先验权重",
   "timeseries.stlm.ets-seasonal-ignored": "ETS 模型必须是非季节性的,已忽略指定的季节成分。",
+  "models.lmer.negative-eigenvalues": "模型未能收敛:有 {count} 个负特征值:{message}",
+  "models.lmer.negative-eigenvalue": "模型未能收敛:有 {count} 个负特征值:{message}",
 };

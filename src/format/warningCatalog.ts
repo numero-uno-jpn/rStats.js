@@ -435,6 +435,8 @@ export const warningTemplates = {
   "meta.rma-mv.hessian-inversion-failed": "Error when trying to invert the Hessian.",
   "models.simulate.prior-weights-ignored": "ignoring prior weights",
   "timeseries.stlm.ets-seasonal-ignored": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
+  "models.lmer.negative-eigenvalues": "Model failed to converge with {count} negative eigenvalues: {message}",
+  "models.lmer.negative-eigenvalue": "Model failed to converge with {count} negative eigenvalue: {message}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1083,13 +1085,15 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "smoothing.spline.endpoint-y-mismatch", expression: /^(spline|splinefun): first and last y values differ - using y\[(\d+L?)\] for both$/, placeholders: [{ name: "function", kind: "identifier" }, { name: "index", kind: "text" }] },
   { id: "meta.escalc.large-smd", expression: /^One or more SMD values are unusually large \(i\.e\., abs\(yi\) > (.+)\)\.\nMaybe SEs were used in place of SDs to compute them\?$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "smoothing.supsmu.nonfinite-observations-deleted", expression: /^(\d+) observations with NAs, NaNs and\/or Infs deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
-  { id: "timeseries.nsdiffs.test-failed", expression: /^The chosen seasonal unit root test encountered an error when testing for the (first|second|third|\d+th) difference\.\nFrom (\w+)\(\): ([\s\S]+)\n(\d+) seasonal differences will be used\. Consider using a different unit root test\.$/, placeholders: [{ name: "nth", kind: "text" }, { name: "function", kind: "identifier" }, { name: "message", kind: "text" }, { name: "count", kind: "integer" }] },
+  { id: "timeseries.nsdiffs.test-failed", expression: /^The chosen seasonal unit root test encountered an error when testing for the (first|second|third|\d+th) difference\.\nFrom ([\w.]+)\(\): ([\s\S]+)\n(\d+) seasonal differences will be used\. Consider using a different unit root test\.$/, placeholders: [{ name: "nth", kind: "text" }, { name: "function", kind: "identifier" }, { name: "message", kind: "text" }, { name: "count", kind: "integer" }] },
   { id: "models.mixed.levels-not-below-observations", expression: /^number of levels of each grouping factor must be < number of observations \(problems: (.+)\)$/, placeholders: [{ name: "names", kind: "list" }] },
   { id: "models.lmer.observations-not-above-random-effects", expression: /^number of observations \(=(\d+)\) <= number of random effects \(=(\d+)\) for term \((.+)\); the random-effects parameters and the residual variance \(or scale parameter\) are probably unidentifiable$/, placeholders: [{ name: "n", kind: "integer" }, { name: "count", kind: "integer" }, { name: "term", kind: "text" }] },
   { id: "models.glmer.observations-below-random-effects", expression: /^number of observations \(=(\d+)\) < number of random effects \(=(\d+)\) for term \((.+)\); the random-effects parameters are probably unidentifiable$/, placeholders: [{ name: "n", kind: "integer" }, { name: "count", kind: "integer" }, { name: "term", kind: "text" }] },
   { id: "models.lmer.observations-not-above-rank-z", expression: /^number of observations \(=(\d+)\) <= rank\(Z\) \(=(\d+)\); the random-effects parameters and the residual variance \(or scale parameter\) are probably unidentifiable$/, placeholders: [{ name: "n", kind: "integer" }, { name: "count", kind: "integer" }] },
   { id: "models.glmer.observations-below-rank-z", expression: /^number of observations \(=(\d+)\) < rank\(Z\) \(=(\d+)\); the random-effects parameters are probably unidentifiable$/, placeholders: [{ name: "n", kind: "integer" }, { name: "count", kind: "integer" }] },
   { id: "models.mixed.rank-deficient-columns", expression: /^fixed-effect model matrix is rank deficient so dropping (\d+) columns \/ coefficients$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "models.lmer.negative-eigenvalues", expression: /^Model failed to converge with (\d+) negative eigenvalues: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.lmer.negative-eigenvalue", expression: /^Model failed to converge with (\d+) negative eigenvalue: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
   // (thetaf: "1 missing value deleted", "2 missing values deleted", R's words for the values its ets skips; 1.47.0)
   { id: "timeseries.thetaf.missing-values-deleted", expression: /^(\d+) missing values? deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];

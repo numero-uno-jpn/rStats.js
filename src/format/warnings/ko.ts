@@ -425,4 +425,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.hessian-inversion-failed": "헤세 행렬의 역행렬을 구하는 중 오류가 발생했습니다.",
   "models.simulate.prior-weights-ignored": "사전 가중치를 무시합니다",
   "timeseries.stlm.ets-seasonal-ignored": "ETS 모형은 비계절형이어야 합니다. 지정한 계절 성분은 무시합니다.",
+  "models.lmer.negative-eigenvalues": "모형이 수렴하지 않았습니다. 음의 고유값이 {count}개 있습니다: {message}",
+  "models.lmer.negative-eigenvalue": "모형이 수렴하지 않았습니다. 음의 고유값이 {count}개 있습니다: {message}",
 };

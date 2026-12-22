@@ -425,4 +425,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.hessian-inversion-failed": "Error when trying to invert the Hessian.",
   "models.simulate.prior-weights-ignored": "ignoring prior weights",
   "timeseries.stlm.ets-seasonal-ignored": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
+  "models.lmer.negative-eigenvalues": "Model failed to converge with {count} negative eigenvalues: {message}",
+  "models.lmer.negative-eigenvalue": "Model failed to converge with {count} negative eigenvalue: {message}",
 };

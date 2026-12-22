@@ -291,6 +291,8 @@
   "models.lmer-anova.generic-names": "the supplied model names are not distinct so generic names are used",
   "models.lmer-anova.mixed-reml": "the compared models mix REML and ML fits without refitting",
   "models.lmer-test.rank-deficient-contrast": "the contrast matrix is rank deficient and the right-hand side is nonzero",
+  "models.lmer.negative-eigenvalue": "the Hessian of the fitted criterion has one negative eigenvalue",
+  "models.lmer.negative-eigenvalues": "the Hessian of the fitted criterion has several negative eigenvalues",
   "models.lmer.observations-not-above-random-effects": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
   "models.lmer.observations-not-above-rank-z": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations do not exceed rank(Z)",
   "models.lmer.reml-one-residual-df": "lmer under REML with one residual degree of freedom (n - p = 1) and at least one random-effect parameter",

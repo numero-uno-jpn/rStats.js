@@ -1,5 +1,5 @@
 {
-  "recordCount": 132,
+  "recordCount": 133,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1587,6 +1587,19 @@
         "htest.roc.ci-sp-perfect-auc"
       ],
       "rationale": "1.48.0: ciSe and ciSp of a ROC curve with AUC 1 (the function's name is in the text)."
+    },
+    {
+      "file": "src/models/lmerTest.ts",
+      "line": 97,
+      "function": "hessianWarnings",
+      "kind": "template",
+      "text": "Model failed to converge with ${negative.length} negative",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.lmer.negative-eigenvalue",
+        "models.lmer.negative-eigenvalues"
+      ],
+      "rationale": "The warning of the Hessian's negative eigenvalues (lmerSummary), found untranslated by the 1.48.0 runtime audit; the zero-eigenvalue warning beside it was catalogued in 1.47.0."
     }
   ]
 }
