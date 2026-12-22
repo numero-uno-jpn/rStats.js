@@ -1146,7 +1146,13 @@ examples <- list(
          { s <- stl(ts(d$CO.GT., frequency = 24), s.window = "periodic"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }
        }),
   list(id = "clm-slice-convergence", title = "Slice of the log-likelihood of a cumulative link model (slice) and the eigenvalues of its Hessian (convergence)",
-       value = function() { d <- data.frame(rating = factor(strsplit("233444551213235423325544323232532343333332322454112223232223333412323244", "")[[1]], levels = 1:5), temp = rep(rep(c("cold", "warm"), each = 4), 9), contact = rep(rep(c("no", "yes"), each = 2), 18)); fit <- ordinal::clm(rating ~ temp + contact, data = d); c(ordinal::slice(fit, parm = "tempwarm", lambda = 2, grid = 5)$tempwarm$logLik, ordinal::convergence(fit)$eigen.values) })
+       value = function() { d <- data.frame(rating = factor(strsplit("233444551213235423325544323232532343333332322454112223232223333412323244", "")[[1]], levels = 1:5), temp = rep(rep(c("cold", "warm"), each = 4), 9), contact = rep(rep(c("no", "yes"), each = 2), 18)); fit <- ordinal::clm(rating ~ temp + contact, data = d); c(ordinal::slice(fit, parm = "tempwarm", lambda = 2, grid = 5)$tempwarm$logLik, ordinal::convergence(fit)$eigen.values) }),
+  list(id = "rnegbin", title = "Negative binomial random numbers as MASS makes them (mean and shape recycled)",
+       value = function() { set.seed(1); MASS::rnegbin(6, mu = c(2, 5), theta = 3) }),
+  list(id = "simulate-lm", title = "Responses simulated from a linear model (two replicates, seed 1)",
+       value = function() { d <- data.frame(x = 1:10, y = c(1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9)); as.vector(as.matrix(simulate(lm(y ~ x, d), nsim = 2, seed = 1))) }),
+  list(id = "simulate-glm", title = "Counts simulated from a Poisson regression (two replicates, seed 1)",
+       value = function() { d <- data.frame(x = 1:10, y = c(1, 0, 3, 2, 5, 4, 9, 8, 14, 20)); as.vector(as.matrix(simulate(glm(y ~ x, family = poisson, data = d), nsim = 2, seed = 1))) })
 )
 
 if (!exists(".rstats_oracle")) {
