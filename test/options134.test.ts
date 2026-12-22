@@ -202,8 +202,8 @@ describe("metafor's regtest: ret.fit (retFit), the fit's method and test, ni", (
     check({ ...regtest(rma(g.yi, g.vi), { predictor: "ninv", ni: g.ni }), fit: undefined }, { ...g.ninv_fit.value, fit: undefined });
   });
   it("model lm (the weighted regression on the predictor)", () => {
-    // knownDifference: R's ret.fit returns the lm fit here; rStats.js returns a fit only for model "rma"
-    check(regtest(rma(g.yi, g.vi), { model: "lm", retFit: true }), { ...g.lm.value, fit: undefined });
+    // since 1.48.0 R's ret.fit lm fit is returned (compared in test/w148b7misc.test.ts); here the rest of the result
+    check({ ...regtest(rma(g.yi, g.vi), { model: "lm", retFit: true }), fit: undefined }, { ...g.lm.value, fit: undefined });
     check(regtest(g.yi, g.vi, { model: "lm", predictor: "ninv", ni: g.ni }), { ...g.ninv_lm.value, fit: undefined });
     if (g.vi_lm !== undefined) check(regtest(g.yi, g.vi, { model: "lm", predictor: "vi" }), { ...g.vi_lm.value, fit: undefined });
   });
