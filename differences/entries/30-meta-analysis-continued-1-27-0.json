@@ -631,7 +631,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -686,7 +688,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
