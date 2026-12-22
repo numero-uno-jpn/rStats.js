@@ -11311,7 +11311,7 @@
       "version": null,
       "text": {
         "en": "- **Robust regression:** MM uses a deterministic S-estimator start, and `init: \"lts\"` uses a deterministic subset search;\n  MASS's MM start and LTS search depend on random sampling. `init` is ignored for method \"MM\", as R's (1.48.0). MM with\n  case weights is rejected here. If more than half the observations lie exactly on a line, the fit has scale 0 and\n  inference is NaN with a warning; MASS reports a rounding-size scale and computes standard errors from it.",
-        "ja": "- [ja-todo] **Robust regression:** MM uses a deterministic S-estimator start, and `init: \"lts\"` uses a deterministic subset search;\n  MASS's MM start and LTS search depend on random sampling. `init` is ignored for method \"MM\", as R's (1.48.0). MM with\n  case weights is rejected here. If more than half the observations lie exactly on a line, the fit has scale 0 and\n  inference is NaN with a warning; MASS reports a rounding-size scale and computes standard errors from it."
+        "ja": "- **ロバスト回帰:** MM は決定的な S 推定量を出発点に使い、`init: \"lts\"` は決定的な部分集合の探索を使います。MASS の MM の出発点と LTS の探索は乱数抽出に依ります。`init` は method \"MM\" では無視されます (R と同じく 1.48.0 から)。観測値の重みを付けた MM はここでは断ります。観測値の半分より多くが厳密に 1 本の直線上にあると、当てはめの尺度は 0 になり、推論は警告付きで NaN になります。MASS は丸め誤差程度の尺度を報告し、そこから標準誤差を計算します。"
       },
       "functions": [],
       "rFunctions": [],
@@ -11994,7 +11994,7 @@
       "version": null,
       "text": {
         "en": "- **Not supported:** summary standard errors `se: \"iid\"` (the definition of R's sparsity could not be established from\n  public output: not the Siddiqui estimate at the mean design row, nor the residual quantile difference, nor the harmonic\n  mean of the row densities; experiments/w148/b7/01-03) and rank intervals with `iid: false`. They are rejected with an\n  explicit unsupported-option error. `\"rank\"`, `\"nid\"`, `\"ker\"` and `\"boot\"` are supported; `\"ker\"` and `\"boot\"`\n  (1.48.0) are not offered with case weights, and `\"boot\"` takes `bsmethod: \"xy\"` only (R's pwy, mcmb, wxy, wild and\n  cluster are not offered); its replicates come from the package's random stream (`setSeed(s)` for R's `set.seed(s)`).",
-        "ja": "- [ja-todo] **Not supported:** summary standard errors `se: \"iid\"` (the definition of R's sparsity could not be established from\n  public output: not the Siddiqui estimate at the mean design row, nor the residual quantile difference, nor the harmonic\n  mean of the row densities; experiments/w148/b7/01-03) and rank intervals with `iid: false`. They are rejected with an\n  explicit unsupported-option error. `\"rank\"`, `\"nid\"`, `\"ker\"` and `\"boot\"` are supported; `\"ker\"` and `\"boot\"`\n  (1.48.0) are not offered with case weights, and `\"boot\"` takes `bsmethod: \"xy\"` only (R's pwy, mcmb, wxy, wild and\n  cluster are not offered); its replicates come from the package's random stream (`setSeed(s)` for R's `set.seed(s)`)."
+        "ja": "- **未対応:** 要約の標準誤差 `se: \"iid\"` (R の sparsity の定義を公開された出力から確かめられませんでした。平均の計画行での Siddiqui 推定量でも、残差の分位点の差でも、行の密度の調和平均でもありません。experiments/w148/b7/01-03) と、`iid: false` の場合の順位の区間。これらは明示的な未対応オプションのエラーで断ります。`\"rank\"`・`\"nid\"`・`\"ker\"`・`\"boot\"` は対応しています。`\"ker\"` と `\"boot\"` (1.48.0) は観測値の重みの場合には提供しておらず、`\"boot\"` は `bsmethod: \"xy\"` のみを受け付けます (R の pwy・mcmb・wxy・wild・cluster は提供しません)。その反復は、パッケージの乱数列から作られます (R の `set.seed(s)` に対応するのは `setSeed(s)`)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -12134,7 +12134,7 @@
       "version": null,
       "text": {
         "en": "- **Not supported:** the helpers `genZcor` and `fixed2Zcor` are not exported; validated `zcor` input is accepted. The\n  delete-cluster standard errors `\"jack\"`, `\"j1s\"` and `\"fij\"` are supported since 1.48.0 (`\"jack\"` and `\"j1s\"` are one value, as in R;\n  the factor (K - q) / K with q the coefficients, the scale and the correlation parameters, about the fit's estimate), but\n  not with `scale.fix` (not checked against R) and `\"fij\"` not with `zcor`.",
-        "ja": "- [ja-todo] **Not supported:** the helpers `genZcor` and `fixed2Zcor` are not exported; validated `zcor` input is accepted. The\n  delete-cluster standard errors `\"jack\"`, `\"j1s\"` and `\"fij\"` are supported since 1.48.0 (`\"jack\"` and `\"j1s\"` are one value, as in R;\n  the factor (K - q) / K with q the coefficients, the scale and the correlation parameters, about the fit's estimate), but\n  not with `scale.fix` (not checked against R) and `\"fij\"` not with `zcor`."
+        "ja": "- **未対応:** 補助関数 `genZcor` と `fixed2Zcor` は公開していません。検証済みの `zcor` の入力は受け付けます。クラスターを除いた標準誤差 `\"jack\"`・`\"j1s\"`・`\"fij\"` は 1.48.0 から対応しています (`\"jack\"` と `\"j1s\"` は R と同じく 1 つの値です。係数・尺度・相関パラメータの数を q とした因子 (K - q) / K を、当てはめの推定値について使います)。ただし `scale.fix` の場合は対応しておらず (R で確かめていません)、`\"fij\"` は `zcor` の場合に対応しません。"
       },
       "functions": [],
       "rFunctions": [],

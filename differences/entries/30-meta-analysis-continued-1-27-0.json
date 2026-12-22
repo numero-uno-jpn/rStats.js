@@ -1267,7 +1267,7 @@
       "version": "1.34.0",
       "text": {
         "en": "- `regtest`'s `retFit` with `model: \"lm\"` returns the weighted lm fit, as R (1.48.0); with `model: \"rma\"` it returns the rma fit.",
-        "ja": "- [ja-todo] `regtest`'s `retFit` with `model: \"lm\"` returns the weighted lm fit, as R (1.48.0); with `model: \"rma\"` it returns the rma fit."
+        "ja": "- `model: \"lm\"` のとき、`regtest` の `retFit` は R と同じく (1.48.0)、重み付きの lm の当てはめを返します。`model: \"rma\"` のときは rma の当てはめを返します。"
       },
       "functions": [
         "regtest"
