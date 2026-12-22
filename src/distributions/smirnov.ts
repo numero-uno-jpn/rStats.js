@@ -117,7 +117,7 @@ export function psmirnov(q: number | readonly number[], sizes: readonly number[]
   checkOptions(options, PSMIRNOV_KEYS, "psmirnov"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
-  options = naOptions(options, ["z"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["z"], ["B"]); // generated: na-normalize.mjs
   const [m, n] = checkSizes(sizes, "psmirnov");
   const alternative = checkAlternative(options.alternative, "psmirnov");
   if (options.z !== undefined && options.z.length !== m + n) throw new RangeError("psmirnov: 'z' must have m + n values");
@@ -212,7 +212,7 @@ export function qsmirnov(p: number | readonly number[], sizes: readonly number[]
   checkOptions(options, QSMIRNOV_KEYS, "qsmirnov"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
-  options = naOptions(options, ["z"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["z"], ["B"]); // generated: na-normalize.mjs
   const [m, n] = checkSizes(sizes, "qsmirnov");
   const alternative = checkAlternative(options.alternative, "qsmirnov");
   const N = m + n;
