@@ -160,7 +160,7 @@
   B3 の関数の組は B3 の前の文の部分集合 (lmer 304 → 35、glmer 1252 → 89・三つ組 4186 → 299、lmerPredict 419 → 42、
   lmerSummary 174 → 38、lmerAnova 320 → 82、lmerContest 62 → 45、bootMer 188/186 → 43、glmerPredict は同じ 179・87、
   lmerStep・lsMeans・ranova は 0)。ほかの分野の項目は B3 の前と同じ。fuzzCoverage の試験は通る。
-- 全体の試験 (Node 24、7f… の後の todo のコミット): 13821 件、失敗 0。変えた分野の試験は Node 22 でも通る (72 件)。
+- 全体の試験 (Node 24、todo のコミット 36b33a5be): 13821 件、失敗 0。変えた分野の試験は Node 22 でも通る (72 件)。
 - spec:validate の 22 件の不一致 (B3 の新しい選択肢と ranova・lsMeans・lmerStep の契約がない) は B3 からのもの (P9 で
   Claude が作る)。この塊で直したのは lmerAnova・lmerContest の Sum Sq・Mean Sq の説明だけ。
 - api-ja-extract: 未訳 114・stale 50 (B3 の後は 114・47。mixed-models 88・31、estimated-marginal-means 1・1)。docs/ja/api は戻した。
