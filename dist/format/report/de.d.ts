@@ -1,0 +1,21 @@
+export declare const messages: {
+    period: string;
+    comma: string;
+    pEqual: string;
+    pLess: string;
+    ci: string;
+    meanDiffCiNoLevel: string;
+    meanDiffCi: string;
+    ciNoLevel: string;
+    forTerm: string;
+    forTermInStratum: string;
+    welch: string;
+    logrank: string;
+    d: string;
+    se: string;
+    effectCiNoLevel: string;
+    effectCi: string;
+    unsupported: string;
+    pooledRequired: string;
+    regression: string;
+};
