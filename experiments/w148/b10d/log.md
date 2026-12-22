@@ -19,3 +19,18 @@
 - R 9.1.0 (04, 04b, 04c): 1 つの値は定数の系列として ARIMA(0,0,0) (平均 = その値、sigma2 0、loglik Inf、予測は値のまま)。その後ろに NA があるときは平均なしの ARIMA(0,0,0) (sigma2 = 値の 2 乗)。観測が 0 個はエラー。
 - 実装: src/timeseries/autoArima.ts (観測 1 個の分岐と sigma2 0)。test/check1351Fixes-p2f.test.ts の「1 つの値はエラー」を R の値に直した。
 - 残り (4c で見つけた別の件、触っていない): 定数の系列に内部・末尾の NA があるとき (5, NA, 5, 5 や 20.1, 20.1, NA) R は平均なしの ARIMA(0,0,0) (sigma2 25 や 404.01) を当てはめ、rStats.js は平均つきの定数の系列 (sigma2 0)。差異の DB に記録。
+
+## 5. mjca adjusted (記録のみ、済)
+- D1592。3 変数の表 (12 行) で R は adjusted が全部 "non-conformable arguments"、rStats.js は返す。原因は調べていない。
+- 別に D1593 (4c: 定数の系列に NA があると R は平均なしの ARIMA(0,0,0))。D1555 は matched に。
+
+## 結果
+- 全体の試験: 1 件失敗 (test/differences.test.ts: 新しい差異 2 件の review が未記入) → review を入れて直し、そのファイルを再実行して通した。ほかは 1207 ファイル通過。
+- TSDoc を変えた: r-index は差分なし、api-ja-extract は未訳 380・stale 181 (docs/ja/api は戻した)。
+
+## 判断待ち
+- なし。ocsbTest を R と同じ -Inf の選び方にしたので、AICc の「分母が 0 以下の候補を除く」を外した (R は除かない)。
+## 残り
+- ocsbTest を n = m + 5 (9 個) で直接呼ぶと R は ts() の内部エラー、こちらは "too few" の別文言のエラー (nsdiffs は先に捕まえる)。
+- 定数の系列に内部・末尾の NA (D1593) は未対応。
+- 日本語: 差異 D1592/D1593/D1555 の ja は [ja-todo] 印つき。
