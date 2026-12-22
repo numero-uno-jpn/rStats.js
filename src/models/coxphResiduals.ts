@@ -103,6 +103,10 @@ export function coxphResidualsRows(fit: CoxphResult, options: CoxphResidualsOpti
   if (type !== "score" && type !== "dfbeta" && type !== "dfbetas" && !COXPH_MORE_TYPES.includes(type as string)) {
     throw new RangeError("'type' must be \"score\", \"dfbeta\", \"dfbetas\", \"martingale\", \"deviance\", \"schoenfeld\", \"scaledsch\" or \"partial\"");
   }
+  const exactTies = (fit as { residualInputs?: { options?: { ties?: string } } }).residualInputs?.options?.ties === "exact";
+  if (exactTies && type !== "martingale" && type !== "deviance" && type !== "partial") {
+    throw new RangeError(`${type} residuals are not available for the exact method`);
+  }
   const weighted = options.weighted ?? (type === "dfbeta" || type === "dfbetas");
   if (typeof weighted !== "boolean") throw new TypeError("'weighted' must be true or false");
   if (COXPH_MORE_TYPES.includes(type as string)) {

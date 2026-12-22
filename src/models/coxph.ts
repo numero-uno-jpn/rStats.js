@@ -95,8 +95,14 @@ export interface CoxphOptions {
    * `cluster` is given, with or without `start` (as R; before 1.46.0 only with `start`).
    */
   id?: readonly (GroupLabel | null)[];
-  /** Handling of tied event times. Default `"efron"`. */
-  ties?: "efron" | "breslow";
+  /**
+   * Handling of tied event times. Default `"efron"`. `"exact"` is the exact (discrete-time, conditional logistic)
+   * partial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,
+   * d tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and
+   * scaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an
+   * error.
+   */
+  ties?: "efron" | "breslow" | "exact";
   /** Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`). */
   weights?: readonly number[];
   /** Stratum labels, one per observation: a separate baseline hazard per stratum. */
@@ -165,7 +171,7 @@ export interface CoxphZphData {
   betaScaled: number[];
   inverseCovariateScale: number[];
   weightExp: number;
-  ties: "efron" | "breslow";
+  ties: "efron" | "breslow" | "exact";
 }
 
 /**
@@ -467,6 +473,91 @@ function evaluate(data: SortedData, beta: readonly number[], efron: boolean): Ev
     k = j;
   }
   for (let i = 0; i < p; i++) for (let l = 0; l < i; l++) info[l]![i] = info[i]![l]!;
+  return { loglik, score, info };
+}
+
+/**
+ * Log partial likelihood, score and information of the exact partial likelihood of tied events (survival's
+ * `ties = "exact"`; the discrete-time conditional logistic model): at an event time with d deaths among the m rows at
+ * risk, the denominator is the sum over all subsets of d of the m rows of exp(sum of their linear predictors). It is
+ * built with the recursion of the elementary symmetric functions of the exp(eta) and of its first and second
+ * derivatives in beta, O(m d p^2) per event time. The risk sums are held as e^-shift of the largest linear predictor;
+ * the denominator is a sum of up to C(m, d) terms and an overflow of it (about m = 1000 with d = 500) is an error.
+ * No case weights (as R).
+ */
+function evaluateExact(data: SortedData, beta: readonly number[]): Evaluation {
+  const { time, event, x, stratumEnd, start: startTime, offset } = data;
+  const n = time.length;
+  const p = beta.length;
+  const score = new Array<number>(p).fill(0);
+  const info = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+  let loglik = 0;
+  const etaOf = (r: number): number => {
+    let value = offset?.[r] ?? 0;
+    for (let i = 0; i < p; i++) value += beta[i]! * x[r]![i]!;
+    return value;
+  };
+  for (let lo = 0; lo < n; ) {
+    let hi = lo;
+    while (!stratumEnd[hi]) hi++;
+    for (let k = lo; k <= hi; ) {
+      const t = time[k]!;
+      let end = k;
+      while (end < hi && time[end + 1] === t) end++;
+      const deaths: number[] = [];
+      for (let r = k; r <= end; r++) if (event[r]) deaths.push(r);
+      if (deaths.length > 0) {
+        const risk: number[] = [];
+        let top = -Infinity;
+        for (let r = lo; r <= hi; r++) {
+          if ((startTime === undefined || startTime[r]! < t) && time[r]! >= t) {
+            risk.push(r);
+            top = Math.max(top, etaOf(r));
+          }
+        }
+        const shift = Number.isFinite(top) ? top : 0;
+        const d = deaths.length;
+        // D[j] (j = 0..d): the sum over the j-subsets of exp(eta - shift); D1[j] its derivative (p), D2[j] (p x p)
+        const D = new Array<number>(d + 1).fill(0);
+        D[0] = 1;
+        const D1 = Array.from({ length: d + 1 }, () => new Array<number>(p).fill(0));
+        const D2 = Array.from({ length: d + 1 }, () => Array.from({ length: p }, () => new Array<number>(p).fill(0)));
+        let seen = 0;
+        for (const r of risk) {
+          const a = Math.exp(etaOf(r) - shift);
+          const xr = x[r]!;
+          seen++;
+          for (let j = Math.min(seen, d); j >= 1; j--) {
+            const d1 = D1[j - 1]!;
+            const d2 = D2[j - 1]!;
+            const dj1 = D1[j]!;
+            const dj2 = D2[j]!;
+            for (let u = 0; u < p; u++) {
+              dj1[u]! += a * (d1[u]! + D[j - 1]! * xr[u]!);
+              for (let v = 0; v < p; v++) dj2[u]![v]! += a * (d2[u]![v]! + d1[u]! * xr[v]! + xr[u]! * d1[v]! + D[j - 1]! * xr[u]! * xr[v]!);
+            }
+            D[j]! += a * D[j - 1]!;
+          }
+        }
+        const denom = D[d]!;
+        if (!(denom > 0 && Number.isFinite(denom))) {
+          throw new RangeError("the exact partial likelihood of a time with so many tied events overflows (too many subsets)");
+        }
+        for (const r of deaths) {
+          loglik += etaOf(r);
+          for (let u = 0; u < p; u++) score[u]! += x[r]![u]!;
+        }
+        loglik -= Math.log(denom) + d * shift;
+        const mean = D1[d]!.map((v) => v / denom);
+        for (let u = 0; u < p; u++) {
+          score[u]! -= mean[u]!;
+          for (let v = 0; v < p; v++) info[u]![v]! += D2[d]![u]![v]! / denom - mean[u]! * mean[v]!;
+        }
+      }
+      k = end + 1;
+    }
+    lo = hi + 1;
+  }
   return { loglik, score, info };
 }
 
@@ -999,6 +1090,7 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
   const fr = f.frailty!;
   const spec = frailtySpec(fr.call, fr.label);
   const { ties = "efron", confLevel = 0.95 } = options;
+  if (ties === "exact") throw new RangeError("ties \"exact\" is not supported with a frailty term");
   if (options.robust === true) throw new RangeError("a frailty term implies a mixed effects model and cannot use the robust (cluster) variance");
   const r = fitFrailty(f.time, f.status, f.x, fr.codes, fr.levels, spec, {
     ...(f.start === undefined ? {} : { start: f.start }),
@@ -1260,7 +1352,12 @@ export function fitCoxph(
     throw new TypeError("'timefix' must be a boolean");
   }
   const timefix = control.timefix ?? true;
-  if (ties !== "efron" && ties !== "breslow") throw new RangeError(`invalid 'ties': ${String(ties)}`);
+  if (ties !== "efron" && ties !== "breslow" && ties !== "exact") throw new RangeError(`invalid 'ties': ${String(ties)}`);
+  if (ties === "exact") {
+    // survival's coxexact.fit and residuals.coxph (oracle: experiments/w148/b4/03-exact.txt)
+    if (weights !== undefined) throw new RangeError("Case weights are not supported for the exact method");
+    if (robust === true || cluster !== undefined) throw new RangeError("the robust (cluster) variance is not available for the exact method");
+  }
   if (!(eps > 0 && eps < Infinity)) throw new RangeError("'eps' must be a positive finite number");
   if (!(tolerChol > 0 && tolerChol < Infinity)) throw new RangeError("'tolerChol' must be a positive finite number");
   if (!(tolerInf > 0 && tolerInf < Infinity)) throw new RangeError("'tolerInf' must be a positive finite number");
@@ -1438,10 +1535,12 @@ export function fitCoxph(
     ...(offset === undefined ? {} : { offset: order.map((k) => offset[keep[k]!]!) }),
   };
   const efron = ties === "efron";
+  const exact = ties === "exact";
+  const evalAt = (b: readonly number[]): Evaluation => (exact ? evaluateExact(data, b) : evaluate(data, b, efron));
 
   // 3.-5. Newton-Raphson on the scaled coefficients
   let beta = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
-  let ev = evaluate(data, beta, efron);
+  let ev = evalAt(beta);
   const loglik: [number, number] = [ev.loglik, ev.loglik];
   let factor = ev.info.map((row) => row.slice());
   let rank = cholFactor(factor, tolerChol);
@@ -1476,7 +1575,7 @@ export function fitCoxph(
     let halvings = 0;
     converged = false;
     for (iter = 1; iter <= iterMax; iter++) {
-      ev = evaluate(data, next, efron);
+      ev = evalAt(next);
       factor = ev.info.map((row) => row.slice());
       rank = cholFactor(factor, tolerChol);
       const finite =
@@ -1508,7 +1607,7 @@ export function fitCoxph(
       ranOut = true;
       if (start !== undefined) {
         // Counting-process fits use the information at the last accepted coefficient, including iter.max = 1.
-        ev = evaluate(data, beta, efron);
+        ev = evalAt(beta);
         loglik[1] = ev.loglik;
         factor = ev.info.map((row) => row.slice());
         rank = cholFactor(factor, tolerChol);
@@ -1516,7 +1615,7 @@ export function fitCoxph(
       } else if (iterMax > 1) {
         // R recomputes at the last accepted point and applies the inverse step without factorising: that step reads
         // the triangle the accumulation leaves at zero, so only the diagonal survives (off-diagonal entries -0)
-        ev = evaluate(data, beta, efron);
+        ev = evalAt(beta);
         loglik[1] = ev.loglik;
         inverse = ev.info.map((row, i) => row.map((_, j) => (i === j ? (row[i]! > 0 ? 1 / row[i]! : 0) : -0)));
       } else {
@@ -1599,7 +1698,7 @@ export function fitCoxph(
   let rscore = 0;
   let residuals: { scoreResiduals: number[][]; dfbeta: number[][] } | undefined;
   // (also without the robust variance when the residuals are asked for: coxphResiduals)
-  if ((useRobust && k > 0) || collectResiduals) {
+  if (((useRobust && k > 0) || collectResiduals) && !exact) {
     // the cluster of each sorted observation (each its own without a cluster); numeric labels as R's factor()
     let clusterOf: number[] = order.map((_, r) => r);
     let nClusters = n;
