@@ -145,3 +145,11 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   D1593 (どちらも R に合わせない)。日本語は私が訳した。**これで 1.48.0 の機能の塊はすべて取り込み済み。** 次は P9a (CHANGELOG・警告のカタログ・契約) → P9b (日本語の API)。
 - **P9a を取り込んだ** (merge 4c31f071a、Sonnet 5.5 で 46 分、全体の試験 14429 件で失敗 0): CHANGELOG 1.48.0 の節、新しい警告 24 種の 8 言語のカタログ (forecast 9.1.0 の文の 6 件の訳も直した、warning:audit で訳のない警告 0)、rStats-CS の契約 (不一致 194 → 0、新しい 14 関数、d・p・q のベクトルの overload)。CHANGELOG の Fixed から 1.48.0 で新しいコードの 2 行 (concordance の null、recycleDpq の速い道) を消した。**P9b (日本語の API) を起動** (dev/w148-p9b、土台 5cac57902、未訳 380・stale 181)。
 - **P9b を取り込んだ** (merge cb79ac39d、Sonnet 5.5 で 6 分): 日本語の API の未訳 380・stale 181 を訳した (未訳 0・stale 0・重複キー 0)。抜き取りで見て、recycle の訳「再利用」を差異の DB と同じ「使い回し」にそろえた。版上げ・大きさの表・README の表は Claude が済ませた。
+- **独立レビュー** (文脈なしの Claude のエージェント、Opus、18 分・tool 118 回): 高・中の誤りなし。確かめた低い所見 4 件 (F1 bootMer の type を調べない、F2 lmer の
+  offset の欠測が dataUsage で「重みの欠測」と記録される、F3 `subset: undefined` が TypeError、F4 stlm の小文字の etsModel で余計な警告) と疑い 3 件 (S1 digitsRank の
+  丸め、S2 mu が 0 以外のときの正確な条件つき区間、S3 clmSlice の grid 1)。Claude が R で確かめた (experiments/w148/p9/01〜03): **S1 は本物** (R の signif は桁を
+  そろえた値を偶数へ丸める: 2.5→2、0.15→0.2、0.125→0.12。toPrecision は違う。digitsRank の例で W 21.5 → R の 21)、**S2 は本物** (R-devel は x - mu の得点の帰無
+  分布を使う: x = -0.5, 1.5, 2, 3, 4, 6、mu 0.5 で R-devel [0.5, 5]、rStats.js は [-0.5, 6] だった。B10a の 126 例はすべて mu 0 だったので見えなかった。B10a の試験の
+  mu 0.5 の期待値も R-devel ではなかったので R-devel の値に直した)、**S3 は本物** (R の slice の grid 1 は下端)。F1・F3・F4・S1・S2・S3 を直し試験 (test/review148.test.ts
+  など) をつけた。F2 は dataUsage の理由の名前だけの誤りで、直すには混合モデルの model frame に offset の列を通す必要があるので次の版に回す (glmer も 1.44.3 から同じ)。
+  D0079 と CHANGELOG に mu の扱いとレビューの一文を書いた。

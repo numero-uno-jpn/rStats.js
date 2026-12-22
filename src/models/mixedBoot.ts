@@ -212,6 +212,10 @@ function bootstrap<F extends { messages: string[]; warnings: string[] }>(
   refit: (fit: F, y: MixedSimulations[number]) => F,
 ): MixedBootResult {
   if (typeof statistic !== "function") throw new TypeError("the statistic must be a function of a fit");
+  // (R's match.arg: a misspelt type was taken as "parametric"; 1.48.0's review F1)
+  if (options.type !== undefined && options.type !== "parametric" && options.type !== "semiparametric") {
+    throw new RangeError(`'type' should be one of "parametric", "semiparametric", not ${JSON.stringify(options.type)}`);
+  }
   const nsim = replicateCount(options.nsim);
   const t0 = statisticValues(statistic(fit), "the statistic");
   const simOptions: MixedSimulateOptions = { nsim };

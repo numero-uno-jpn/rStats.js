@@ -144,7 +144,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:generalized-linear-models",
         "pkg:MASS",
         "topic:output",
         "topic:random",
@@ -192,7 +192,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:random-numbers",
         "pkg:base-r",
         "topic:interface",
         "topic:random"

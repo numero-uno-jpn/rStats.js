@@ -1,0 +1,9 @@
+x9.mu0.5.ci 1.1899999999999999 2.3700000000000001 
+x9.mu0.5.level 0.953125 
+x9.mu0.5.est 1.7250000000000001 
+x9.mu0.5.greater.ci 1.425   Inf 
+x9.greater.ci 1.425   Inf 
+l.ci -Inf  Inf 
+l.level 1 
+l.est 3 
+version R Under development (unstable) (2026-12-19 r91121) 

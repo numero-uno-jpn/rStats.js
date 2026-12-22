@@ -120,8 +120,9 @@ function conditionalReference(a: HTestCase["args"]): Reference | undefined {
       if (new Set(midRanks([...x.map((v) => v - mu), ...y])).size === N) return undefined;
       const diffs = x.flatMap((xi) => y.map((yj) => xi - yj)).sort((p, q) => p - q);
       // P(W >= w) and P(W <= w) at the shift t; the null distribution is that of the shifted data's own scores (R 4.6.2)
-      // or of the original data's (R-devel r91087, rStats.js): the counts over the original scores, doubled to integers
-      const orig = midRanks([...x, ...y]);
+      // or of the data's at mu, the null's (R-devel r91087, rStats.js; at mu, not 0: 1.48.0's review,
+      // experiments/w148/p9/02-review-s2-rdevel.txt): the counts over those scores, doubled to integers
+      const orig = midRanks([...x.map((v) => v - mu), ...y]);
       const origCounts = subsetCounts(orig.map((v) => v * 2), m);
       const tails = (own: boolean) => (t: number): [number, number] => {
         const r = midRanks([...x.map((v) => v - t), ...y]);
@@ -152,10 +153,11 @@ function conditionalReference(a: HTestCase["args"]): Reference | undefined {
     for (let i = 0; i < n; i++) for (let j = i; j < n; j++) walsh.push((x[i]! + x[j]!) / 2);
     walsh.sort((p, q) => p - q);
     // R 4.6.2: P(V > v) and P(V <= v) under the shifted data's own scores at the shift t. R-devel r91087 (rStats.js):
-    // P(V >= v) and P(V <= v) under the original data's scores (the zeros keep their ranks and never flip)
-    const r00 = midRanks(x.map(Math.abs));
-    const origCounts = signCounts(r00.filter((_, i) => x[i] !== 0).map((v) => v * 2));
-    const nFlip = x.filter((v) => v !== 0).length;
+    // P(V >= v) and P(V <= v) under the scores of x - mu, the null's (the zeros of x - mu keep their ranks and never
+    // flip; at mu, not 0: 1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt and 03-review-s2-zero-rdevel.txt)
+    const r00 = midRanks(d.map(Math.abs));
+    const origCounts = signCounts(r00.filter((_, i) => d[i] !== 0).map((v) => v * 2));
+    const nFlip = d.filter((v) => v !== 0).length;
     const tails = (own: boolean) => (t: number): [number, number] => {
       const e = x.map((v) => v - t);
       const r = midRanks(e.map(Math.abs));

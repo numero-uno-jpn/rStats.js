@@ -79,7 +79,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Area | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | Distributions (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
-| Random numbers (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
+| Random numbers (`random-numbers`) | 45 |  | 15 |  | 26 |  | 3 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
@@ -89,7 +89,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
-| Generalized linear models (`generalized-linear-models`) | 92 | 11 | 30 | 8 | 33 | 7 |  | 3 |
+| Generalized linear models (`generalized-linear-models`) | 93 | 11 | 30 | 8 | 33 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 143 | 16 | 31 | 4 | 77 | 7 | 1 | 7 |
 | Mixed models (`mixed-models`) | 95 | 8 | 23 | 12 | 46 |  | 3 | 3 |
@@ -104,7 +104,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear algebra (`linear-algebra`) | 59 | 3 | 22 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 76 | 4 | 34 | 14 | 13 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
-| General (the whole library) (`general`) | 10 |  |  |  | 4 |  | 6 |  |
+| General (the whole library) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
 ## By R package
 

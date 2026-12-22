@@ -270,9 +270,27 @@ export function wilcoxTest(
 /** digitsRank of the call being computed (set by wilcoxTest, reset after it) */
 let digitsRank = Infinity;
 
-/** R's signif(v, digitsRank) */
+/**
+ * R's signif(v, digitsRank): the value scaled to digitsRank digits before the point is rounded half to even, as R's
+ * outputs show (signif(c(0.5, 1.5, 2.5, 3.5, 0.15, 0.25, 0.35, -2.5), 1) is 0.5 2 2 4 0.2 0.2 0.4 -2, signif(0.125, 2)
+ * 0.12, signif(1234568.5, 7) 1234568: experiments/w148/p9/01-review-s1-s3.txt). JavaScript's toPrecision rounds the
+ * binary value's decimal expansion half away from zero ((2.5).toPrecision(1) "3", (0.15).toPrecision(1) "0.1"), which
+ * changed ranks of such values (1.48.0's review S1)
+ */
 function signifRank(v: number): number {
-  return v === 0 || !Number.isFinite(v) || digitsRank > 21 ? v : Number(v.toPrecision(digitsRank));
+  if (v === 0 || !Number.isFinite(v) || digitsRank > 21) return v;
+  const p = digitsRank - 1 - Math.floor(Math.log10(Math.abs(v)));
+  const halfEven = (t: number): number => {
+    const f = Math.floor(t);
+    const d = t - f;
+    return d > 0.5 || (d === 0.5 && f % 2 !== 0) ? f + 1 : f;
+  };
+  if (p >= 0) {
+    const m = 10 ** p;
+    return Number.isFinite(m) ? halfEven(v * m) / m : v;
+  }
+  const m = 10 ** -p;
+  return halfEven(v / m) * m;
 }
 
 /** The ranks of the values rounded to digitsRank significant digits (R's rank(signif(v, digits.rank))) */
@@ -761,9 +779,12 @@ function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
     walshAverages(x),
     at,
     (() => {
-      // the original data's scores: the ranks of |x| over all n values, the zeros keeping theirs but never flipping
-      const { ranks } = ranksAndKey(x.map(Math.abs));
-      return ranks.filter((_, i) => x[i] !== 0);
+      // the scores of the data under the null, x - mu (as the test's): the ranks of |x - mu| over all n values, the
+      // zeros keeping theirs but never flipping. R-devel r91121 builds them at mu: with x = -0.5, 1.5, 2, 3, 4, 6 and
+      // mu = 0.5 (ties in |x - mu| that |x| has not) its interval is 0.5 .. 5, the ranks of |x| gave -0.5 .. 6
+      // (1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt)
+      const { ranks } = ranksAndKey(x.map((v) => Math.abs(v - ctx.mu)));
+      return ranks.filter((_, i) => x[i] !== ctx.mu);
     })(),
     signedScoreDistribution,
     (s) => checkedCost(signedScoreCost(s), "interval"),
@@ -1038,7 +1059,8 @@ function rankSumConditionalCI(x: readonly number[], y: readonly number[], ctx: C
   return conditionalCI(
     differences(x, y, true),
     at,
-    pooledRanksAndKey(x, y, 0).ranks,
+    // (the pooled ranks of x - mu and y, the null's: R-devel r91121, as the one-sample scores above)
+    pooledRanksAndKey(x, y, ctx.mu).ranks,
     (s) => rankSumScoreDistribution(s, nx),
     (s) => checkedCost(rankSumScoreCost(s, nx), "interval"),
     (d, w) => upperTail(d, w - 0.25),

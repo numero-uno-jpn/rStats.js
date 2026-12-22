@@ -74,7 +74,8 @@ export function withSubset<T extends { subset?: unknown; weights?: unknown; offs
   options: T | undefined,
   fn: string,
 ): { data: DataFrame; options: T | undefined } {
-  if (options === undefined || !Object.hasOwn(options, "subset")) return { data, options };
+  // (subset: undefined is the default, as for the other options: 1.48.0's review F3)
+  if (options?.subset === undefined) return { data, options };
   const { subset, ...rest } = options;
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const n = rowCount(data);

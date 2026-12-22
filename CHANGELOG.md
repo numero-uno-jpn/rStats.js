@@ -15,7 +15,9 @@ models' residuals and exact ties, the ROC and meta-analysis functions that were 
 generators, vector parameters of the distribution functions, the comparisons with forecast 9.1.0 and the fixes they found.
 What the ledger of unsupported items still held (about 35 entries) was narrowed to what a request or a comparison asked
 for; the rest is closed as not supported, each with its reason in the differences database. An independent review of the
-change: (to be written).
+change (a Claude agent without the work's context, reading the diff of src and calling the functions) found four
+minor faults and three suspicions, two of them confirmed with R and R-devel, all fixed before the release
+(experiments/w148-log.md).
 
 ### Added
 
@@ -38,7 +40,7 @@ change: (to be written).
 - The types of the `r` functions' distribution parameters are `number | readonly number[] | Float64Array`; `RNGkind()` returns the normal kind in effect (it was always `"Inversion"`).
 - `emmSummary` and the functions on it: a row whose df is NaN is tested with the normal distribution while the other rows keep their df, as emmeans.
 - `rlm` with `method: "MM"` ignores `init`, as R does (it was refused).
-- `wilcoxTest`: the exact conditional confidence interval (ties, or zeros for one sample) follows R-devel r91087 (PR#19404); R 4.6.2 gives other ends and levels in many such cases (D0079). The distribution is built once, so large exact intervals are faster. Kendall's pair count (`cor`, `cov` and the correlation tests) takes O(n log n) from 64 observations, with the same integers.
+- `wilcoxTest`: the exact conditional confidence interval (ties, or zeros for one sample) follows R-devel r91087 (PR#19404; the null distribution of the scores of the data at `mu`); R 4.6.2 gives other ends and levels in many such cases (D0079). The distribution is built once, so large exact intervals are faster. Kendall's pair count (`cor`, `cov` and the correlation tests) takes O(n log n) from 64 observations, with the same integers.
 - `lmer`: a fit whose minimiser stopped on the way to theta = infinity now gives the error "the criterion decreases without bound as theta grows" (D0988); under REML with one residual degree of freedom it warns that the parameters are not uniquely determined (D1551). `glmer`'s error "pwrssUpdate did not converge in (maxit) iterations" says what it means and what to do (D1591). The R keys `weights`, `offset`, `subset`, `control`, `start`, `mustart` and `etastart` are no longer "not supported" errors.
 - The forecast functions give forecast 9.1.0's wording of its messages (the alpha limits, seasonality, differences, damping and the errors of `nsdiffs`, `ocsbTest`, `seasonaldummy`, `stlm`, `stlf`, `dmTest`, `croston` and `autoArima`), and `croston`'s fitted values are missing up to and including the first demand, as 9.1.0's. `autoArima` fits one observed value as 9.1.0 does (ARIMA(0,0,0) with the value as its mean), `ets` with a model string that is not three characters stops with 9.1.0's message, and `stlm` with a seasonal `etsModel` fits the non-seasonal model with its warning.
 

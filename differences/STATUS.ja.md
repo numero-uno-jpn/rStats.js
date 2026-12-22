@@ -79,7 +79,7 @@
 | 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | 確率分布 (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
-| 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
+| 乱数 (`random-numbers`) | 45 |  | 15 |  | 26 |  | 3 | 1 |
 | 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
 | 記述統計 (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
 | データフレーム (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
@@ -89,7 +89,7 @@
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
-| 一般化線形モデル (`generalized-linear-models`) | 92 | 11 | 30 | 8 | 33 | 7 |  | 3 |
+| 一般化線形モデル (`generalized-linear-models`) | 93 | 11 | 30 | 8 | 33 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | 回帰 (`regression`) | 143 | 16 | 31 | 4 | 77 | 7 | 1 | 7 |
 | 混合モデル (`mixed-models`) | 95 | 8 | 23 | 12 | 46 |  | 3 | 3 |
@@ -104,7 +104,7 @@
 | 線形代数 (`linear-algebra`) | 59 | 3 | 22 | 1 | 21 | 8 | 2 | 2 |
 | 数値計算 (`numerical-methods`) | 76 | 4 | 34 | 14 | 13 | 8 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
-| 全般 (ライブラリ全体) (`general`) | 10 |  |  |  | 4 |  | 6 |  |
+| 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
 ## R のパッケージごと
 

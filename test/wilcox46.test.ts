@@ -126,20 +126,21 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     expect(l.confLevel).toBe(1);
   });
 
-  it("one sample with ties or zeros: the conditional interval of R-devel (the original data's null distribution)", () => {
-    // without ties, a zero (x9 - 0.5) takes the conditional path; the interval is the classical one of the same data
-    // (R 4.6.2: [1.19, 2.37])
+  it("one sample with ties or zeros: the conditional interval of R-devel (the null distribution of x - mu)", () => {
+    // without ties, a zero (x9 - 0.5) takes the conditional path (R-devel r91121: [1.19, 2.37] at 0.953125, as R 4.6.2;
+    // experiments/w148/p9/03-review-s2-zero-rdevel.txt)
     const z = wilcoxTest(x9, { mu: 0.5, confInt: true });
-    expect(z.confInt).toEqual([1.165, 2.37]);
-    expect(z.confLevel).toBe(0.9609375);
+    expect(z.confInt).toEqual([1.19, 2.37]);
+    expect(z.confLevel).toBe(0.953125);
     const g = wilcoxTest(x9, { mu: 0.5, confInt: true, alternative: "greater" });
     expect(g.confInt![0]).toBe(wilcoxTest(x9, { confInt: true, alternative: "greater" }).confInt![0]);
     // the lower end can be -Inf (R 4.6.2: [1, Inf] at level 1)
     const t = wilcoxTest([1, 2, 2, 3], { confInt: true });
     expect([...t.confInt!, t.confLevel]).toEqual([-Infinity, Infinity, 1]);
-    // the upper end as R's (the tails are symmetric; R 4.6.2: (-Inf, 4] at 0.953125)
+    // the upper end as R-devel r91121's ((-Inf, Inf) at level 1, estimate 3: 03-review-s2-zero-rdevel.txt; R 4.6.2:
+    // (-Inf, 4] at 0.953125)
     const l = wilcoxTest([1, 2, 2, 3, 4, 5], { mu: 2, confInt: true, alternative: "less" });
-    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, 4, 0.96875, 3]);
+    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, Infinity, 1, 3]);
   });
 
   it("infinite observations: an error where the shifted data are undefined (R stops too)", () => {

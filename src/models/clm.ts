@@ -1657,7 +1657,7 @@ export function clmSlice(fit: ClmResult, options: ClmSliceOptions = {}): ClmSlic
   const wScale = 2 ** s.wExp;
   const slices = pick.map((k) => {
     const sd = 1 / Math.sqrt(HR[k]![k]!);
-    const value = Array.from({ length: grid }, (_, i) => (grid === 1 ? est[k]! : est[k]! - lambda * sd + (2 * lambda * sd * i) / (grid - 1)));
+    const value = Array.from({ length: grid }, (_, i) => (grid === 1 ? est[k]! - lambda * sd : est[k]! - lambda * sd + (2 * lambda * sd * i) / (grid - 1)));
     const logLik = value.map((v) => {
       const theta = est.slice();
       theta[k] = v;

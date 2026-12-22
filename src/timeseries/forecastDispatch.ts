@@ -127,7 +127,8 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   // ZZN; B10d, experiments/w148/a1/05-stlm-etsmodel.txt)
   const stlmWarnings: string[] = [];
   let etsModel = options.etsModel ?? "ZZN";
-  if (options.method !== "arima" && etsModel.length >= 3 && etsModel[2] !== "N") {
+  // (in upper case, as the model is read: "aan" is non-seasonal; 1.48.0's review F4)
+  if (options.method !== "arima" && etsModel.length >= 3 && etsModel[2]!.toUpperCase() !== "N") {
     stlmWarnings.push("The ETS model must be non-seasonal, ignoring the specified seasonal component.");
     etsModel = etsModel.slice(0, 2) + "N" + etsModel.slice(3);
   }

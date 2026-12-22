@@ -39,6 +39,11 @@ describe("clmSlice", () => {
   it("all the coefficients", () => like("logit", fm, { lambda: 2, grid: 5 }));
   it("a coefficient, without the quadratic approximation", () => like("parm-nquad", fm, { parm: "tempwarm", lambda: 3, grid: 7, quadApprox: false }));
   it("by position", () => expect(clmSlice(fm, { parm: 5, lambda: 1, grid: 3 }).slices[0]!.name).toBe("tempwarm"));
+  it("grid 1 is the lower end, as R's seq(lo, hi, length.out = 1) (1.48.0's review S3; R: experiments/w148/p9/01-review-s1-s3.txt)", () => {
+    const v = clmSlice(fm, { parm: 1, grid: 1 }).slices[0]!.value;
+    expect(v.length).toBe(1);
+    expect(Math.abs(v[0]! - -2.7489462502643907)).toBeLessThan(1e-5);
+  });
   it("scale and nominal effects with the probit link", () => like("scale-nominal-probit", clm("rating ~ temp", wine, { levels, scale: "~ contact", nominal: "~ contact", link: "probit" }), { lambda: 1.5, grid: 5 }));
   it("symmetric thresholds", () => like("symmetric", clm("rating ~ temp + contact", wine, { levels, threshold: "symmetric" }), { lambda: 2, grid: 5 }));
   it("checks its arguments", () => {
