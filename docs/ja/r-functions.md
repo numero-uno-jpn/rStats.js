@@ -217,7 +217,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
 | `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
-| `simulate.lm()` | `simulateGlm` | 一般化線形モデルの当てはめからシミュレートした応答 (gaussian, poisson, binomial, 負の二項) |
+| `simulate.lm()` | `simulateGlm` | 一般化線形モデルの当てはめからシミュレートした応答 (gaussian・poisson・binomial・負の二項) |
 | `simulate.lm()` | `simulateLm` | 線形モデルの当てはめからシミュレートした応答 |
 | `ordinal::slice.clm()` | `clmSlice` | 累積リンクモデルの対数尤度のスライス: 2 次近似つき |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |

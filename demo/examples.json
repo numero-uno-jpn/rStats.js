@@ -2206,7 +2206,7 @@
       "tab": "random",
       "title": {
         "en": "Negative binomial random numbers as MASS makes them (mean and shape recycled)",
-        "ja": "MASS と同じ負の二項乱数 (平均と形状のリサイクル)"
+        "ja": "MASS と同じ負の二項乱数 (平均と形状の使い回し)"
       },
       "js": "(setSeed(1), rnegbin(6, [2, 5], 3))",
       "r": "{ set.seed(1); MASS::rnegbin(6, mu = c(2, 5), theta = 3) }"
