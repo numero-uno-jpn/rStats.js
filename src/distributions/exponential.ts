@@ -12,6 +12,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, mulDD } from "../internal/ddexp.js";
 import { ddLog, ddSub } from "../special/dd.js";
@@ -92,6 +93,8 @@ export function qexp1(p: number, rate: number, lowerTail: boolean, logP: boolean
 /**
  * Density of the exponential distribution. Equivalent to R's `dexp(x, rate = 1, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}) and `log` (see {@link DensityOptions}).
  * @returns The density (or log density).
@@ -104,8 +107,15 @@ export function qexp1(p: number, rate: number, lowerTail: boolean, logP: boolean
  *
  * @category Distributions
  */
-export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
+export function dexp<T extends Vectorizable>(x: T, options?: ExponentialParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dexp<T extends Vectorizable>(x: T, options?: Recycled<ExponentialParams & DensityOptions>): RecycledOut<T>;
+export function dexp(x: Vectorizable, options: Recycled<ExponentialParams & DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DEXP_KEYS, "dexp"); // generated: option-keys.mjs
+  return recycleDpq(dexpScalar, x, [], options);
+}
+
+function dexpScalar<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, log = false } = options;
@@ -114,6 +124,8 @@ export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & 
 
 /**
  * Distribution function of the exponential distribution. Equivalent to R's `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -127,8 +139,15 @@ export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & 
  *
  * @category Distributions
  */
-export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
+export function pexp<T extends Vectorizable>(q: T, options?: ExponentialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pexp<T extends Vectorizable>(q: T, options?: Recycled<ExponentialParams & TailOptions>): RecycledOut<T>;
+export function pexp(q: Vectorizable, options: Recycled<ExponentialParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PEXP_KEYS, "pexp"); // generated: option-keys.mjs
+  return recycleDpq(pexpScalar, q, [], options);
+}
+
+function pexpScalar<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;
@@ -137,6 +156,8 @@ export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & 
 
 /**
  * Quantile function of the exponential distribution. Equivalent to R's `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -150,8 +171,15 @@ export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & 
  *
  * @category Distributions
  */
-export function qexp<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
+export function qexp<T extends Vectorizable>(p: T, options?: ExponentialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qexp<T extends Vectorizable>(p: T, options?: Recycled<ExponentialParams & TailOptions>): RecycledOut<T>;
+export function qexp(p: Vectorizable, options: Recycled<ExponentialParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QEXP_KEYS, "qexp"); // generated: option-keys.mjs
+  return recycleDpq(qexpScalar, p, [], options);
+}
+
+function qexpScalar<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;

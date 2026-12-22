@@ -17,8 +17,8 @@
       },
       "version": "1.48.0",
       "text": {
-        "en": "- Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws).",
-        "ja": "- `d`、`p`、`q` の関数での分布パラメータのリサイクル (`dnorm(x, mean = c(0, 10))` では `x` だけがベクトルです。`r` の関数はパラメータを 1.48.0 からリサイクルします)、および `r` の関数のベクトルの `n` (R はその長さを乱数の個数とします)。"
+        "en": "- A vector `n` of the `r` functions (R takes its length as the number of draws; here `n` is a number). Closed as not supported by decision on 2026-12-22. The `r` functions recycle their parameters since 1.48.0, and the `d`, `p` and `q` functions too since 1.48.0 (`pnorm(x, { mean: [0, 10], sd: [1, 2, 3] })`).",
+        "ja": "- [ja-todo] A vector `n` of the `r` functions (R takes its length as the number of draws; here `n` is a number). Closed as not supported by decision on 2026-12-22. The `r` functions recycle their parameters since 1.48.0, and the `d`, `p` and `q` functions too since 1.48.0 (`pnorm(x, { mean: [0, 10], sd: [1, 2, 3] })`)."
       },
       "functions": [
         "rnorm"

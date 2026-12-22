@@ -15,6 +15,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, standardizeDD } from "../internal/ddexp.js";
 import { ddDivNum, ddLog, ddMulNum, ddSub, type DD } from "../special/dd.js";
@@ -162,6 +163,8 @@ export function qweibull1(p: number, shape: number, scale: number, lowerTail: bo
 /**
  * Density of the Weibull distribution. Equivalent to R's `dweibull(x, shape, scale = 1, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
  * @param options - `scale` (see {@link WeibullParams}) and `log` (see {@link DensityOptions}).
@@ -175,12 +178,19 @@ export function qweibull1(p: number, shape: number, scale: number, lowerTail: bo
  *
  * @category Distributions
  */
-export function dweibull<T extends Vectorizable>(
+export function dweibull<T extends Vectorizable>(x: T, shape: number, options?: WeibullParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dweibull<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<WeibullParams & DensityOptions>): RecycledOut<T>;
+export function dweibull(x: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DWEIBULL_KEYS, "dweibull"); // generated: option-keys.mjs
+  return recycleDpq(dweibullScalar, x, [shape], options);
+}
+
+function dweibullScalar<T extends Vectorizable>(
   x: T,
   shape: number,
   options: WeibullParams & DensityOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, DWEIBULL_KEYS, "dweibull"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
@@ -192,6 +202,8 @@ export function dweibull<T extends Vectorizable>(
 
 /**
  * Distribution function of the Weibull distribution. Equivalent to R's `pweibull(q, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
@@ -206,12 +218,19 @@ export function dweibull<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pweibull<T extends Vectorizable>(
+export function pweibull<T extends Vectorizable>(q: T, shape: number, options?: WeibullParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pweibull<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
+export function pweibull(q: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PWEIBULL_KEYS, "pweibull"); // generated: option-keys.mjs
+  return recycleDpq(pweibullScalar, q, [shape], options);
+}
+
+function pweibullScalar<T extends Vectorizable>(
   q: T,
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PWEIBULL_KEYS, "pweibull"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
@@ -223,6 +242,8 @@ export function pweibull<T extends Vectorizable>(
 
 /**
  * Quantile function of the Weibull distribution. Equivalent to R's `qweibull(p, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
@@ -237,12 +258,19 @@ export function pweibull<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qweibull<T extends Vectorizable>(
+export function qweibull<T extends Vectorizable>(p: T, shape: number, options?: WeibullParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qweibull<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
+export function qweibull(p: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QWEIBULL_KEYS, "qweibull"); // generated: option-keys.mjs
+  return recycleDpq(qweibullScalar, p, [shape], options);
+}
+
+function qweibullScalar<T extends Vectorizable>(
   p: T,
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QWEIBULL_KEYS, "qweibull"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs

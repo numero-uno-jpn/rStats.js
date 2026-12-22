@@ -19,6 +19,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { midpoint } from "../internal/extremes.js";
 import { add, ddExpm1, ddLog1p, ddNum, div, expSc, logSc, mul, neg, norm, num, sc, scale, sqrt, sub, type Sc } from "../internal/scaled.js";
@@ -167,6 +168,8 @@ export function qtriang1(p: number, a: number, b: number, c: number, lowerTail: 
 /**
  * Density of the triangular distribution. Equivalent to `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` in R.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `a`, `b` and `c` (see {@link TriangParams}) and `log` (see {@link DensityOptions}).
  *
@@ -178,8 +181,15 @@ export function qtriang1(p: number, a: number, b: number, c: number, lowerTail: 
  *
  * @category Distributions
  */
-export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & DensityOptions = {}): VectorResult<T> {
+export function dtriang<T extends Vectorizable>(x: T, options?: TriangParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dtriang<T extends Vectorizable>(x: T, options?: Recycled<TriangParams & DensityOptions>): RecycledOut<T>;
+export function dtriang(x: Vectorizable, options: Recycled<TriangParams & DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DTRIANG_KEYS, "dtriang"); // generated: option-keys.mjs
+  return recycleDpq(dtriangScalar, x, [], options);
+}
+
+function dtriangScalar<T extends Vectorizable>(x: T, options: TriangParams & DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, log = false } = options;
@@ -196,12 +206,21 @@ export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & De
  * ptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the triangular distribution function.
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
-export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
+export function ptriang<T extends Vectorizable>(q: T, options?: TriangParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function ptriang<T extends Vectorizable>(q: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
+export function ptriang(q: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PTRIANG_KEYS, "ptriang"); // generated: option-keys.mjs
+  return recycleDpq(ptriangScalar, q, [], options);
+}
+
+function ptriangScalar<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, lowerTail = true, logP = false } = options;
@@ -218,12 +237,21 @@ export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & Ta
  * qtriang(0.9, { a: 0, b: 4, c: 1 });    // 2.904554884989668
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p Probabilities at which to evaluate the triangular quantile function.
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
-export function qtriang<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
+export function qtriang<T extends Vectorizable>(p: T, options?: TriangParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qtriang<T extends Vectorizable>(p: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
+export function qtriang(p: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QTRIANG_KEYS, "qtriang"); // generated: option-keys.mjs
+  return recycleDpq(qtriangScalar, p, [], options);
+}
+
+function qtriangScalar<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, lowerTail = true, logP = false } = options;

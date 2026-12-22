@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
 import { ddExpm1, ddLog1mExp, ddLog1p, ddNum, expSc, num, scale } from "../internal/scaled.js";
@@ -121,6 +122,8 @@ export function qkumar1(p: number, a: number, b: number, lowerTail: boolean, log
 /**
  * Density of the Kumaraswamy distribution. Equivalent to `extraDistr::dkumar(x, a, b, log = FALSE)` in R.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param a - First shape parameter.
  * @param b - Second shape parameter.
@@ -133,8 +136,15 @@ export function qkumar1(p: number, a: number, b: number, lowerTail: boolean, log
  *
  * @category Distributions
  */
-export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
+export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dkumar<T extends Vectorizable>(x: T, a: RecycledParam, b: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dkumar(x: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
+  return recycleDpq(dkumarScalar, x, [a, b], options);
+}
+
+function dkumarScalar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
@@ -151,14 +161,23 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
  * pkumar(0.5, 2, 3, { lowerTail: false }); // 0.421875
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the Kumaraswamy distribution function.
  * @param a First positive shape parameter.
  * @param b Second positive shape parameter.
  * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
-export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
+export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function pkumar<T extends Vectorizable>(q: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function pkumar(q: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
+  return recycleDpq(pkumarScalar, q, [a, b], options);
+}
+
+function pkumarScalar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
@@ -175,14 +194,23 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
  * qkumar([0.1, 0.9], 2, 3); // [0.18577032969333462, 0.7320116915997463]
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p Probabilities at which to evaluate the Kumaraswamy quantile function.
  * @param a First positive shape parameter.
  * @param b Second positive shape parameter.
  * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
-export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
+export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qkumar<T extends Vectorizable>(p: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qkumar(p: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
+  return recycleDpq(qkumarScalar, p, [a, b], options);
+}
+
+function qkumarScalar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs

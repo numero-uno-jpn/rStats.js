@@ -2332,7 +2332,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0612 | 1.48.0 |  | Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws). |  |
+| D0612 | 1.48.0 |  | A vector `n` of the `r` functions (R takes its length as the number of draws; here `n` is a number). Closed as not supported by decision on 2026-12-22. The `r` functions recycle their parameters since 1.48.0, and the `d`, `p` and `q` functions too since 1.48.0 (`pnorm(x, { mean: [0, 10], sd: [1, 2, 3] })`). |  |
 | D0613 | 1.48.0 | `RNGkind` | The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage). |  |
 
 <a id="unsupported-descriptive-statistics"></a>

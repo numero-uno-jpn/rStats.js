@@ -30,6 +30,7 @@
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -375,6 +376,8 @@ export function qwilcox1(p: number, m: number, n: number, lowerTail: boolean, lo
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.
  * @param n - Size of the second sample.
@@ -389,8 +392,15 @@ export function qwilcox1(p: number, m: number, n: number, lowerTail: boolean, lo
  *
  * @category Distributions
  */
-export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
+export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dwilcox<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dwilcox(x: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DWILCOX_KEYS, "dwilcox"); // generated: option-keys.mjs
+  return recycleDpq(dwilcoxScalar, x, [m, n], options);
+}
+
+function dwilcoxScalar<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -409,6 +419,8 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.
  * @param n - Size of the second sample.
@@ -423,8 +435,15 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
  *
  * @category Distributions
  */
-export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
+export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function pwilcox<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function pwilcox(q: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PWILCOX_KEYS, "pwilcox"); // generated: option-keys.mjs
+  return recycleDpq(pwilcoxScalar, q, [m, n], options);
+}
+
+function pwilcoxScalar<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -443,6 +462,8 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.
  * @param n - Size of the second sample.
@@ -457,8 +478,15 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
  *
  * @category Distributions
  */
-export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
+export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qwilcox<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qwilcox(p: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QWILCOX_KEYS, "qwilcox"); // generated: option-keys.mjs
+  return recycleDpq(qwilcoxScalar, p, [m, n], options);
+}
+
+function qwilcoxScalar<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs

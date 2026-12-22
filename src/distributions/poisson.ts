@@ -6,6 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { gammaInc } from "../special/igam.js";
@@ -85,6 +86,8 @@ export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: bool
 /**
  * Probability mass function of the Poisson distribution. Equivalent to R's `dpois(x, lambda, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.
  * @param options - `log` (see {@link DensityOptions}).
@@ -98,8 +101,15 @@ export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: bool
  *
  * @category Distributions
  */
-export function dpois<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
+export function dpois<T extends Vectorizable>(x: T, lambda: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dpois<T extends Vectorizable>(x: T, lambda: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dpois(x: Vectorizable, lambda: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
+  return recycleDpq(dpoisScalar, x, [lambda], options);
+}
+
+function dpoisScalar<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -108,6 +118,8 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options: Den
 
 /**
  * Distribution function of the Poisson distribution. Equivalent to R's `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.
@@ -122,8 +134,15 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options: Den
  *
  * @category Distributions
  */
-export function ppois<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
+export function ppois<T extends Vectorizable>(q: T, lambda: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function ppois<T extends Vectorizable>(q: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function ppois(q: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
+  return recycleDpq(ppoisScalar, q, [lambda], options);
+}
+
+function ppoisScalar<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -132,6 +151,8 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options: Tai
 
 /**
  * Quantile function of the Poisson distribution. Equivalent to R's `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.
@@ -146,8 +167,15 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options: Tai
  *
  * @category Distributions
  */
-export function qpois<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
+export function qpois<T extends Vectorizable>(p: T, lambda: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qpois<T extends Vectorizable>(p: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qpois(p: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
+  return recycleDpq(qpoisScalar, p, [lambda], options);
+}
+
+function qpoisScalar<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddDiv, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
 import { lgamma, lgamma1p } from "../special/gamma.js";
@@ -191,6 +192,8 @@ export function qinvgamma1(p: number, alpha: number, beta: number, lowerTail: bo
  * Density of the inverse gamma distribution. Equivalent to `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` in R.
  * f(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param alpha - Shape parameter.
  * @param options - `beta` (see {@link InvgammaParams}) and `log` (see {@link DensityOptions}).
@@ -203,8 +206,15 @@ export function qinvgamma1(p: number, alpha: number, beta: number, lowerTail: bo
  *
  * @category Distributions
  */
-export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
+export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options?: InvgammaParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dinvgamma<T extends Vectorizable>(x: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & DensityOptions>): RecycledOut<T>;
+export function dinvgamma(x: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DINVGAMMA_KEYS, "dinvgamma"); // generated: option-keys.mjs
+  return recycleDpq(dinvgammaScalar, x, [alpha], options);
+}
+
+function dinvgammaScalar<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
@@ -222,13 +232,22 @@ export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options: 
  * pinvgamma(0.5, 3, { beta: 2 }); // 0.23810330555354436
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the inverse-gamma distribution function.
  * @param alpha Shape parameter of the inverse-gamma distribution.
  * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
-export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
+export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pinvgamma<T extends Vectorizable>(q: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
+export function pinvgamma(q: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PINVGAMMA_KEYS, "pinvgamma"); // generated: option-keys.mjs
+  return recycleDpq(pinvgammaScalar, q, [alpha], options);
+}
+
+function pinvgammaScalar<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
@@ -246,13 +265,22 @@ export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: 
  * qinvgamma(0.95, 3, { beta: 2 }); // 2.445910382133402
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p Probabilities at which to evaluate the inverse-gamma quantile function.
  * @param alpha Shape parameter of the inverse-gamma distribution.
  * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
-export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
+export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qinvgamma<T extends Vectorizable>(p: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
+export function qinvgamma(p: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QINVGAMMA_KEYS, "qinvgamma"); // generated: option-keys.mjs
+  return recycleDpq(qinvgammaScalar, p, [alpha], options);
+}
+
+function qinvgammaScalar<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs

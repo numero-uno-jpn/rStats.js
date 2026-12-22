@@ -10,6 +10,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import type { DensityOptions, TailOptions } from "../internal/dpq.js";
 import { dgamma1, pgamma1, qgamma1 } from "./gamma.js";
 import type { NoncentralOption } from "../internal/noncentral.js";
@@ -26,6 +27,8 @@ const QCHISQ_KEYS = ["lowerTail", "logP", "ncp"] as const;
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}) and `log` (see {@link DensityOptions}).
@@ -39,12 +42,19 @@ const QCHISQ_KEYS = ["lowerTail", "logP", "ncp"] as const;
  *
  * @category Distributions
  */
-export function dchisq<T extends Vectorizable>(
+export function dchisq<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function dchisq<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function dchisq(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, DCHISQ_KEYS, "dchisq"); // generated: option-keys.mjs
+  return recycleDpq(dchisqScalar, x, [df], options);
+}
+
+function dchisqScalar<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, DCHISQ_KEYS, "dchisq"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -60,6 +70,8 @@ export function dchisq<T extends Vectorizable>(
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -73,12 +85,19 @@ export function dchisq<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pchisq<T extends Vectorizable>(
+export function pchisq<T extends Vectorizable>(q: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pchisq<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pchisq(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, PCHISQ_KEYS, "pchisq"); // generated: option-keys.mjs
+  return recycleDpq(pchisqScalar, q, [df], options);
+}
+
+function pchisqScalar<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, PCHISQ_KEYS, "pchisq"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -93,6 +112,8 @@ export function pchisq<T extends Vectorizable>(
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -106,12 +127,19 @@ export function pchisq<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qchisq<T extends Vectorizable>(
+export function qchisq<T extends Vectorizable>(p: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qchisq<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qchisq(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, QCHISQ_KEYS, "qchisq"); // generated: option-keys.mjs
+  return recycleDpq(qchisqScalar, p, [df], options);
+}
+
+function qchisqScalar<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, QCHISQ_KEYS, "qchisq"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
