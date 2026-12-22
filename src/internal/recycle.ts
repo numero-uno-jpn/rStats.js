@@ -46,8 +46,25 @@ export function recycleDpq(
 ): number | number[] | Float64Array {
   const call = impl as unknown as (...args: unknown[]) => number | number[] | Float64Array;
   const opts = options !== null && typeof options === "object" && !isVec(options) ? (options as Record<string, unknown>) : undefined;
+  // the fast path of the calls without a vector parameter (every call before 1.48.0): no array is made, so that a
+  // scalar pnorm costs about what it did (the filter and the spread made pnorm, dnorm and qnorm about 1.5 times slower)
+  let vector = false;
+  for (let i = 0; i < params.length && !vector; i++) vector = isVec(params[i]);
+  if (!vector && opts !== undefined) {
+    for (const k in opts) {
+      if (Object.hasOwn(opts, k) && !NOT_RECYCLED.has(k) && isVec(opts[k])) {
+        vector = true;
+        break;
+      }
+    }
+  }
+  if (!vector) {
+    if (params.length === 0) return call(x, options);
+    if (params.length === 1) return call(x, params[0], options);
+    if (params.length === 2) return call(x, params[0], params[1], options);
+    return call(x, ...params, options);
+  }
   const optKeys = opts === undefined ? [] : Object.keys(opts).filter((k) => !NOT_RECYCLED.has(k) && isVec(opts[k]));
-  if (!params.some(isVec) && optKeys.length === 0) return call(x, ...params, options);
 
   const lens = [x, ...params, ...optKeys.map((k) => opts![k])].map((v) => (isVec(v) ? v.length : 1));
   const len = lens.includes(0) ? 0 : Math.max(...lens);
