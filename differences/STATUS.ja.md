@@ -461,9 +461,9 @@
 | D0801 | 確定 | forecast | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 forecast 9.1.0 … |
 | D0803 | 確定 | forecast | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 forecast 9.1.0 はそう探索します … |
 | D1556 | 疑い | forecast |  | 鞍点で止まる auto.arima の候補の当てはめ (autoArima; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索 (今は rStats.js … |
-| D1593 | 疑い | forecast |  | [ja-todo] autoArima on a constant series with a missing value after its first observed value (autoArima … |
+| D1593 | 疑い | forecast |  | 最初の観測値の後に欠測値がある定数の系列の autoArima (autoArima、1.48.0、forecast 9.1.0): R は 5, NA, 5, 5 に平均なしの ARIMA(0,0,0) を当てはめ … |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
-| D1555 | 疑い | forecast |  | [ja-todo] nsdiffs and ocsb.test lag selection on a short series (nsdiffs, ocsbTest; 1.48.0, forecast 9.1.0) … |
+| D1555 | 疑い | forecast |  | 短い系列での nsdiffs と ocsb.test の遅れの選択 (nsdiffs、ocsbTest、1.48.0、forecast 9.1.0): B10d で解消しました。forecast … |
 | D0805 | 確定 | forecast | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D1518 | 疑い | metafor |  | 切片のない rma: yi を中心化したかのような Q_E と τ² (rma の intercept: false; 1.47.0): metafor の rma … |
 | D0807 | 確定 | forecast | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 forecast 9.1.0 も同じです (R014): 1.48.0 から照合は一致します。 |

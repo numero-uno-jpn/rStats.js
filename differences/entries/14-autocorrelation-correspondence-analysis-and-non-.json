@@ -1161,7 +1161,7 @@
       "version": "1.48.0",
       "text": {
         "en": "- **mjca with `lambda` \"adjusted\" on a 3-variable table** (`mjca`; 1.48.0): on the 12 rows of 3 variables of 2, 3 and 2 categories of experiments/w148/a1/09-mjca-subset.R every adjusted analysis, also the full one and those of the subsets, stops in R with \"non-conformable arguments\", where rStats.js returns the adjusted analysis (singular values 0.2887 and 0 for the full table). The cause in R was not examined; the 4-variable table of 09b gives two adjusted dimensions in both and they agree. Not imitated.",
-        "ja": "- [ja-todo] **mjca with `lambda` \"adjusted\" on a 3-variable table** (`mjca`; 1.48.0): on the 12 rows of 3 variables of 2, 3 and 2 categories of experiments/w148/a1/09-mjca-subset.R every adjusted analysis, also the full one and those of the subsets, stops in R with \"non-conformable arguments\", where rStats.js returns the adjusted analysis (singular values 0.2887 and 0 for the full table). The cause in R was not examined; the 4-variable table of 09b gives two adjusted dimensions in both and they agree. Not imitated."
+        "ja": "- **3 変数の表での `lambda` \"adjusted\" の mjca** (`mjca`、1.48.0): experiments/w148/a1/09-mjca-subset.R の、カテゴリ数 2・3・2 の 3 変数 12 行では、全体の分析も部分集合の分析も、R の adjusted の分析はすべて \"non-conformable arguments\" で止まります。rStats.js は adjusted の分析を返します (全体の表で特異値 0.2887 と 0)。R の原因は調べていません。09b の 4 変数の表では、どちらも adjusted の次元が 2 つで一致します。R には合わせていません。"
       },
       "functions": [
         "mjca"
