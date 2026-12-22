@@ -200,11 +200,62 @@ interface KendallStats {
   ty: number[];
 }
 
-/** Count concordant and discordant pairs (O(n^2)). Two Infs are tied */
+/**
+ * The number of concordant minus discordant pairs in O(n log n) (Knight 1966): the pairs not tied in x or y, less twice
+ * the inversions of y after sorting by (x, y). Integers throughout, so the value is the exact count of the O(n^2) loop.
+ */
+function kendallSFast(x: readonly number[], y: readonly number[]): number {
+  const n = x.length;
+  const idx = Array.from({ length: n }, (_, i) => i);
+  idx.sort((a, b) => (x[a]! < x[b]! ? -1 : x[a]! > x[b]! ? 1 : y[a]! < y[b]! ? -1 : y[a]! > y[b]! ? 1 : 0));
+  // the pairs tied in x, and in both
+  let n1 = 0;
+  let n3 = 0;
+  for (let i = 0; i < n; ) {
+    let j = i;
+    while (j + 1 < n && x[idx[j + 1]!]! === x[idx[i]!]!) j++;
+    n1 += ((j - i + 1) * (j - i)) / 2;
+    for (let k = i; k <= j; ) {
+      let m = k;
+      while (m + 1 <= j && y[idx[m + 1]!]! === y[idx[k]!]!) m++;
+      n3 += ((m - k + 1) * (m - k)) / 2;
+      k = m + 1;
+    }
+    i = j + 1;
+  }
+  let n2 = 0;
+  for (const t of tieCounts(y)) n2 += (t * (t - 1)) / 2;
+  // the inversions of y in that order (a merge sort that counts the pairs i < j with y_i > y_j, ties not counted)
+  let a = Float64Array.from(idx, (i) => y[i]!);
+  let b = new Float64Array(n);
+  let swaps = 0;
+  for (let w = 1; w < n; w *= 2) {
+    for (let lo = 0; lo < n; lo += 2 * w) {
+      const mid = Math.min(lo + w, n);
+      const hi = Math.min(lo + 2 * w, n);
+      let i = lo;
+      let j = mid;
+      let k = lo;
+      while (i < mid && j < hi) {
+        if (a[j]! < a[i]!) {
+          swaps += mid - i;
+          b[k++] = a[j++]!;
+        } else b[k++] = a[i++]!;
+      }
+      while (i < mid) b[k++] = a[i++]!;
+      while (j < hi) b[k++] = a[j++]!;
+    }
+    [a, b] = [b, a];
+  }
+  return (n * (n - 1)) / 2 - n1 - n2 + n3 - 2 * swaps;
+}
+
+/** Count concordant and discordant pairs (O(n log n) from 64 observations, else O(n^2)). Two Infs are tied */
 export function kendall(x: readonly number[], y: readonly number[]): KendallStats {
   const n = x.length;
   let s = 0;
-  for (let i = 0; i < n; i++) {
+  if (n >= 64) s = kendallSFast(x, y);
+  else for (let i = 0; i < n; i++) {
     const xi = x[i]!;
     const yi = y[i]!;
     for (let j = i + 1; j < n; j++) {
