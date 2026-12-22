@@ -2,7 +2,7 @@
 // coords(input = "specificity" / "sensitivity") (oracle/rocci.R, experiments/w148/b2/01 to 03): every limit and median
 // within 1e-13, the random stream after the call (next), R's warnings and errors.
 import { describe, expect, it } from "vitest";
-import { ciCoords, ciSe, ciSp, ciThresholds, coords, roc, runif, setSeed } from "../src/index.js";
+import { smoothRoc, ciCoords, ciSe, ciSp, ciThresholds, coords, roc, runif, setSeed } from "../src/index.js";
 import { loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
 
@@ -18,7 +18,7 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
     const a = c.args as Record<string, unknown>;
     it(`#${index} ${String(a.kind)}`, () => {
       const e = c.expected as Record<string, unknown> & { error?: string; warnings?: string[]; next?: string };
-      const r = roc({ controls: nums(a.controls), cases: nums(a.cases) });
+      const r = roc({ controls: nums(a.controls), cases: nums(a.cases) }, a.direction === undefined ? {} : { direction: a.direction as ">" });
       const common = {
         ...(a.confLevel === undefined ? {} : { confLevel: num(a.confLevel as string) }),
         ...(a.bootN === undefined ? {} : { bootN: num(a.bootN as string) }),
@@ -26,6 +26,14 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
       };
       const x = typeof a.x === "string" && Number.isNaN(Number(a.x)) ? a.x : a.x === undefined ? undefined : nums(a.x);
       const run = (): unknown => {
+        if (a.kind === "smooth") {
+          return smoothRoc(r, {
+            method: "fitdistr", n: num(a.n as string),
+            ...(a.density === undefined ? {} : { density: a.density as string }),
+            ...(a.densityControls === undefined ? {} : { densityControls: a.densityControls as string }),
+            ...(a.densityCases === undefined ? {} : { densityCases: a.densityCases as string }),
+          });
+        }
         if (a.kind !== "coords") setSeed(num(a.seed as string));
         if (a.kind === "se") return ciSe(r, x as number[] | undefined, common);
         if (a.kind === "sp") return ciSp(r, x as number[] | undefined, common);
@@ -51,6 +59,11 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
         expect(run).toThrow();
         return;
       }
+      // (R's fit of a constant sample gives NaN, rStats.js stops)
+      if (a.kind === "smooth" && nums(e.se).some(Number.isNaN)) {
+        expect(run).toThrow(/cannot be fitted/);
+        return;
+      }
       const t = run() as Record<string, unknown> & { warnings: string[] };
       if (a.kind === "coords") {
         const names: Record<string, string> = { lr_pos: "lrPos", lr_neg: "lrNeg", "closest.topleft": "closestTopleft" };
@@ -60,6 +73,18 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
           expect(got.length).toBe(want.length);
           got.forEach((g, i) => close(g, want[i]!, `${k}[${i}]`));
         }
+        return;
+      }
+      if (a.kind === "smooth") {
+        // the closed-form fits agree with R's to 1e-12; the fits by BFGS (logistic, Cauchy, gamma, Weibull) to the
+        // optimum of the likelihood, where R's optim stops short of it (D1584; the largest difference is 3e-6): 1e-5
+        const exact = !["logistic", "cauchy", "gamma", "weibull"].includes(String(a.density ?? "normal")) && a.densityControls === undefined;
+        const tol = exact ? 1e-12 : 1e-5;
+        const sm = t as unknown as { sensitivities: number[]; specificities: number[]; auc: number };
+        const want = { se: nums(e.se), sp: nums(e.sp), auc: num(e.auc as string) };
+        sm.sensitivities.forEach((v, i) => expect(Math.abs(v - want.se[i]!), `se[${i}]`).toBeLessThanOrEqual(tol));
+        sm.specificities.forEach((v, i) => expect(Math.abs(v - want.sp[i]!), `sp[${i}]`).toBeLessThanOrEqual(tol));
+        expect(Math.abs(sm.auc - want.auc)).toBeLessThanOrEqual(tol);
         return;
       }
       expect(runif(1)[0]!).toBe(num(e.next as string));

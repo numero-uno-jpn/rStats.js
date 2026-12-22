@@ -54,6 +54,22 @@ add(kind = "cc", controls = d2$controls, cases = d2$cases, x = c(0.3, 0.875, 1),
 add(kind = "cc", controls = d1$controls, cases = d1$cases, x = c(0.3, 0.8), input = "sensitivity", ret = c("threshold", "specificity", "sensitivity", "accuracy", "npv"), bootN = 40, seed = 2)
 add(kind = "cc", controls = d1$controls, cases = d1$cases, x = c(0.5), input = "specificity", ret = c("sensitivity", "youden"), bootN = 40, seed = 3, bootStratified = FALSE)
 add(kind = "cc", controls = d2$controls, cases = d2$cases, x = 1.5, input = "specificity", bootN = 10, seed = 1)
+p1 <- list(controls = round(rgamma(30, 3, 1), 2) + 0.1, cases = round(rgamma(25, 4.5, 1), 2) + 0.1)
+k1 <- list(controls = rpois(30, 2), cases = rpois(25, 3.5))
+for (dn in c("normal", "logistic", "lognormal", "exponential", "gamma", "weibull", "cauchy")) {
+  add(kind = "smooth", controls = p1$controls, cases = p1$cases, n = 40, density = dn)
+}
+add(kind = "smooth", controls = d2$controls, cases = d2$cases, n = 6, density = "normal")
+add(kind = "smooth", controls = d2$controls, cases = d2$cases, n = 512, density = "logistic")
+add(kind = "smooth", controls = d1$controls, cases = d1$cases, n = 100, density = "normal")
+add(kind = "smooth", controls = d1$controls, cases = d1$cases, n = 100, density = "cauchy")
+add(kind = "smooth", controls = -p1$controls, cases = -p1$cases, direction = ">", n = 30, density = "normal")
+add(kind = "smooth", controls = p1$controls, cases = p1$cases, n = 30, densityControls = "gamma", densityCases = "weibull")
+add(kind = "smooth", controls = k1$controls, cases = k1$cases, n = 30, density = "poisson")
+add(kind = "smooth", controls = k1$controls, cases = k1$cases, n = 21, density = "geometric")
+add(kind = "smooth", controls = k1$controls, cases = k1$cases, n = 20, density = "normal")
+add(kind = "smooth", controls = c(1, 2, 3), cases = c(2, 2, 2), n = 10, density = "normal")
+add(kind = "smooth", controls = d1$controls, cases = d1$cases, n = 20, density = "lognormal")
 write_htest_fixture("rocCi", cases, function(a) {
   r <- call_with(roc, list(controls = a$controls, cases = a$cases, direction = a$direction, quiet = TRUE))
   x <- if (is.character(a$x)) a$x else unclass(a$x)
@@ -62,6 +78,11 @@ write_htest_fixture("rocCi", cases, function(a) {
     allret <- c("threshold", "specificity", "sensitivity", "accuracy", "tn", "tp", "fn", "fp", "npv", "ppv", "fpr", "lr_pos", "lr_neg", "youden", "closest.topleft")
     cc <- coords(r, x, input = a$input, ret = allret, transpose = FALSE)
     return(lapply(as.list(cc), function(v) I(num2str(unname(v)))))
+  }
+  if (a$kind == "smooth") {
+    s <- call_with(smooth, list(roc = r, method = "fitdistr", n = a$n, density = a$density, density.controls = a$densityControls,
+                                density.cases = a$densityCases))
+    return(list(se = I(num2str(s$sensitivities)), sp = I(num2str(s$specificities)), auc = num2str(as.numeric(auc(s)))))
   }
   if (a$kind == "cc") {
     set.seed(a$seed)
