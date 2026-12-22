@@ -596,7 +596,7 @@ export {
 // metafor's rma.mh, rma.peto, rma.glmm, rma.mv and their companions (1.27.0)
 export {
   rmaMh, rmaPeto, type RmaMhOptions, type RmaPetoOptions, type RmaTableOptions, type RmaMhResult, type RmaMhMeasure,
-  type RmaCorrectionTo, type RmaFitStats,
+  type RmaCorrectionTo, type RmaFitStats, leave1outRmaMh, cumulRmaMh, type RmaMhStepsResult, type CumulRmaMhOptions,
 } from "../meta/rmaMh.js";
 export { rmaGlmm, type RmaGlmmOptions, type RmaGlmmResult, type RmaGlmmModel, type RmaGlmmMeasure, type RmaGlmmFitStats } from "../meta/rmaGlmm.js";
 export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats, type RmaMvNamedMatrix, type RmaMvDist } from "../meta/rmaMv.js";

@@ -1,0 +1,11 @@
+suppressPackageStartupMessages(library(metafor))
+options(digits = 15)
+lon <- c(0, 10, 139.69, -74, 151.2, 0, 90, 179.9, -179.9, 2.35, 0, 50)
+lat <- c(0, 0, 35.68, 40.7, -33.9, 89, 0, 0, 0, 48.85, 45, -80)
+k <- length(lon)
+dat <- data.frame(one = 1, id = 1:k, lon = lon, lat = lat, yi = seq(-0.2, 0.5, length.out = k) + sin(1:k) / 5, vi = rep(0.05, k))
+f <- rma.mv(yi, vi, random = ~ lon + lat | one, struct = "SPEXP", data = dat, dist = "gcd", rho = 5000, tau2 = 1, sigma2 = NULL)
+print(names(f))
+G <- f$G
+print(dim(G))
+print(-5000 * log(G))
