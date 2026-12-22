@@ -75,3 +75,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   誤ったエラー、KR の Sum Sq・Mean Sq、lmerStep の表、glmer の subset と mustart・etastart、glmer の start からのやり直し)。差異 D1574〜D1580。エージェントの
   全体の試験 (36b33a5be) は 13821 件で失敗 0、その後はログだけ。取り込みの後は登録と網羅の試験 (fuzzCoverage・differences・rIndexDoc、21 件) を流して通った。
   判断待ち 5 件は推奨どおり (ユーザーの指示: 離席中は推奨で)。残りは found.md へ (A2・B5・P9 の報告)。
+- **B4 (生存) のエージェントを起動** (dev/w148-b4、土台 4cde9fdbb、差異は D1581 から、**モデル Sonnet 5.5**、新しい決まりの雛形で)。
