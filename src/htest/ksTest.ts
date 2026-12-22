@@ -10,6 +10,7 @@
 // "p-value will be approximate in the presence of ties" for two samples with ties and the asymptotic p-value.
 
 // generated: na-normalize.mjs (import)
+import { allNumbers, sortNumbers } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
 import {
   checkKolmogorovExactSize,
@@ -118,7 +119,7 @@ export function ksTest(
   }
   withoutLevels(options, "ksTest", false);
   const usage = typeof y === "function" ? new Usage("row", x.length) : Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });
-  const xs = keptValues(x, typeof y === "function" ? usage : usage.sample("x"), "x").sort((a, b) => a - b);
+  const xs = sortNumbers(keptValues(x, typeof y === "function" ? usage : usage.sample("x"), "x"));
   const n = xs.length;
   if (n < 1) throw new RangeError("not enough 'x' data");
   const alternative = matchAlternative(options.alternative);
@@ -169,30 +170,49 @@ export function ksTest(
     }, usage));
   }
 
-  const ys = keptValues(y as Sample, usage.sample("y"), "y");
+  const given = keptValues(y as Sample, usage.sample("y"), "y");
+  const ys = allNumbers(given) ? sortNumbers(given) : given;
   const m = ys.length;
   if (m < 1) throw new RangeError("not enough 'y' data");
-  // walk the pooled sorted values, recording F_x - F_y after each run of equal values
-  const pooled = xs.map((v) => [v, 0] as [number, number]).concat(ys.map((v) => [v, 1] as [number, number]));
-  pooled.sort((a, b) => a[0] - b[0]);
+  // the pooled sorted values and whether each is of x: the two sorted samples merged, x first among equal values (values
+  // that are not all numbers, from untyped callers, sorted together by their differences)
+  const N = n + m;
+  let pooled = new Array<number>(N);
+  let ofX = new Array<boolean>(N);
+  const numeric = allNumbers(xs) && allNumbers(ys);
+  if (numeric) {
+    for (let i = 0, a = 0, b = 0; i < N; i++) {
+      ofX[i] = b >= m || (a < n && xs[a]! <= ys[b]!);
+      pooled[i] = ofX[i] ? xs[a++]! : ys[b++]!;
+    }
+  } else {
+    const all = [...xs.map((v) => ({ v, x: true })), ...ys.map((v) => ({ v, x: false }))].sort((a, b) => a.v - b.v);
+    pooled = all.map(({ v }) => v);
+    ofX = all.map(({ x: of }) => of);
+  }
+  // F_x - F_y after each run of equal values
+  let ties = false;
   let fx = 0;
   let fy = 0;
   let dplus = 0;
   let dminus = 0;
-  for (let i = 0; i < pooled.length; i++) {
-    if (pooled[i]![1] === 0) fx++;
+  for (let i = 0; i < N; i++) {
+    if (ofX[i]) fx++;
     else fy++;
-    if (i + 1 < pooled.length && pooled[i + 1]![0] === pooled[i]![0]) continue;
+    if (i + 1 < N && pooled[i + 1] === pooled[i]) {
+      ties = true;
+      continue;
+    }
     const diff = fx / n - fy / m;
     dplus = Math.max(dplus, diff);
     dminus = Math.max(dminus, -diff);
   }
+  if (!numeric) ties = new Set(pooled).size < N;
   const statistic = alternative === "two.sided" ? Math.max(dplus, dminus) : alternative === "greater" ? dplus : dminus;
-  const ties = new Set(pooled.map((p) => p[0])).size < pooled.length;
   const exact = options.exact ?? n * m < 10000;
   let pValue: number;
   if (exact) {
-    pValue = psmirnovUpper(statistic, n, m, ties ? { alternative, z: pooled.map((p) => p[0]) } : { alternative });
+    pValue = psmirnovUpper(statistic, n, m, ties ? { alternative, z: pooled } : { alternative });
   } else {
     const en = (n * m) / (n + m);
     pValue =

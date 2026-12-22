@@ -6,7 +6,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
-import { ldexp, mean, scaleToUnit } from "../internal/summary.js";
+import { ldexpAll, mean, scaleToUnit } from "../internal/summary.js";
 import { onewayTable } from "./aov.js";
 import { labelledGroups, median, toGroups, type GroupLabel } from "./groups.js";
 import { matchChoice } from "./power.js";
@@ -88,7 +88,7 @@ export function leveneTest(y: Sample, g: readonly GroupLabel[], options: LeveneT
     });
     const top = maxOf(own.map((o) => (o.d.some((v) => v > 0) ? Math.floor(Math.log2(maxOf(o.d))) + o.k : -Infinity)));
     const e = Number.isFinite(top) ? top : 0;
-    deviations = own.map((o) => o.d.map((v) => ldexp(v, o.k - e)));
+    deviations = own.map((o) => ldexpAll(o.d, o.k - e));
   }
   const r = onewayTable(toGroups(deviations));
   return attachUsage({

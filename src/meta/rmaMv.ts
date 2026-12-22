@@ -1244,7 +1244,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     const count = (g: string): number => params.filter((q) => q.group === g).length;
     vvcNames = free.map((q) => `${sym[q.group]}${count(q.group) > 1 ? `.${params.filter((z) => z.group === q.group).indexOf(q) + 1}` : ""}`);
   }
-  const ev = model.evaluate(opt.theta, false)!;
+  const ev = opt.cur; // (the evaluation at opt.theta)
   const ps = ev.ps;
   // coefficients on the original scale: beta_j = beta'_j c / s_j, the intercept less sum r_j beta_j
   const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? (i === icol ? 1 : 1 / xScale[j]!) : i === icol ? -xRef[j]! / xScale[j]! : 0)));

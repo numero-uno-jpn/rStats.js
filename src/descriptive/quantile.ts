@@ -12,6 +12,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { orderStatistics, sortNumbers } from "../internal/sortNumbers.js";
 import { median, values, type NaRmOptions } from "./basic.js";
 import type { Sample } from "../htest/types.js";
 import { midpoint } from "../internal/extremes.js";
@@ -44,10 +45,12 @@ const CONTINUOUS: Record<number, [number, number]> = {
   9: [3 / 8, 3 / 8],
 };
 
-/** Quantile of type `type` at probability `p` (in [0, 1]) of the ascending values `s` (non-empty) */
-function quantileOfSorted(s: readonly number[], p: number, type: number): number
+/** Up to this many probabilities the ordered values are selected, above it the data are sorted */
+const FEW = 8;
+
+/** Quantile of type `type` at probability `p` (in [0, 1]) of n > 0 values, at(i) the i-th (from 0) in ascending order */
+function quantileOfOrdered(at: (i: number) => number | undefined, n: number, p: number, type: number): number
  {
-  const n = s.length;
   let j: number;
   let g: number;
   if (type === 7) {
@@ -55,9 +58,9 @@ function quantileOfSorted(s: readonly number[], p: number, type: number): number
     const index = 1 + (n - 1) * p;
     j = Math.floor(index);
     g = index - j;
-    const a = s[j - 1]!;
+    const a = at(j - 1)!;
     if (g === 0 || j >= n) return a;
-    const b = s[j]!;
+    const b = at(j)!;
     if (a === b) return a;
     return between(a, b, g);
   }
@@ -81,8 +84,8 @@ function quantileOfSorted(s: readonly number[], p: number, type: number): number
   else if (type === 3) gamma = g <= 0 && j % 2 === 0 ? 0 : 1;
   else gamma = g > 0 ? g : 0;
   // (1 - gamma) X(j) + gamma X(j + 1), 1-based, with X(0) = X(1) and X(n + 1) = X(n)
-  const lo = s[Math.min(Math.max(j, 1), n) - 1]!;
-  const hi = s[Math.min(Math.max(j + 1, 1), n) - 1]!;
+  const lo = at(Math.min(Math.max(j, 1), n) - 1)!;
+  const hi = at(Math.min(Math.max(j + 1, 1), n) - 1)!;
   if (gamma === 0) return lo;
   if (gamma === 1) return hi;
   // (equal neighbours: the upper one, which gives the sign of a zero as R does more often)
@@ -132,8 +135,11 @@ export function quantile(
     if (p < -eps || p > 1 + eps) throw new RangeError("'probs' outside [0,1]");
     ps[i] = Math.min(1, Math.max(0, p));
   }
-  const s = v.sort((a, b) => a - b);
-  const out = ps.map((p) => (Number.isNaN(p) || s.length === 0 ? NaN : quantileOfSorted(s, p, type)));
+  const n = v.length;
+  // a few probabilities need a few of the ordered values, many are read from the sorted data
+  const s = ps.length > FEW ? sortNumbers(v) : undefined;
+  const at = s === undefined ? orderStatistics(v) : (i: number): number | undefined => s[i];
+  const out = ps.map((p) => (Number.isNaN(p) || n === 0 ? NaN : quantileOfOrdered(at, n, p, type)));
   return typeof probs === "number" ? out[0]! : out;
 }
 

@@ -323,13 +323,13 @@ function binomialVector(n: number, p: number, out: Float64Array): [number, numbe
 function supremum(region: Region, n1: number, n2: number, grid: number): { value: number; at: number } {
   const { starts, from, to } = region;
   const b1 = new Float64Array(n1 + 1);
-  const b2 = new Float64Array(n2 + 1);
+  const b2 = n1 === n2 ? b1 : new Float64Array(n2 + 1); // (equal groups have one vector)
   const below = new Float64Array(n2 + 1);
   const above = new Float64Array(n2 + 1);
   // (b1 and b2 are read on the ranges written by binomialVector only: 0 outside, as the cumulative sums there)
   const probability = (p: number): number => {
     const [lo1, hi1] = binomialVector(n1, p, b1);
-    const [lo2, hi2] = binomialVector(n2, p, b2);
+    const [lo2, hi2] = n1 === n2 ? [lo1, hi1] : binomialVector(n2, p, b2);
     let acc = 0;
     for (let j = lo2; j <= hi2; j++) below[j] = acc += b2[j]!;
     acc = 0;

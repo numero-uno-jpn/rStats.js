@@ -254,7 +254,15 @@ export function glmConfint(
   // the coefficients of the last restricted fit of each coefficient's profile, a start where the fit's linear
   // predictor is not one (a refit from it failed, BUG-models-4)
   const lastFit = new Map<number, number[]>();
+  // the signed roots already computed (1.49.1: the root search takes the ends of its bracket again), only of refits that
+  // converged from the first start, which do not depend on the fits before them; with the coefficients for lastFit
+  const known = cols.map(() => new Map<number, { z: number; coefficients: number[] }>());
   const zStat = (j: number, b: number): number => {
+    const seen = known[cols.indexOf(j)]?.get(b);
+    if (seen !== undefined) {
+      lastFit.set(j, seen.coefficients);
+      return seen.z;
+    }
     const others = cols.filter((c) => c !== j);
     const extraOffset = model.x.map((r) => r[j]! * b);
     const starts: RefitControl[] = [
@@ -263,7 +271,9 @@ export function glmConfint(
       { start: others.map((c) => B[c]!) },
     ];
     let restricted: IrlsFit | undefined;
+    let tried = 0;
     for (const st of starts) {
+      tried++;
       restricted = convergedRefit(model, others, new Warnings(), { ...st, qrTol, extraOffset });
       if (restricted !== undefined) break;
     }
@@ -271,12 +281,15 @@ export function glmConfint(
       unconverged = true;
       return NaN;
     }
-    lastFit.set(j, restricted.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)));
+    const coefficients = restricted.coefficients.map((v) => (Number.isNaN(v) ? 0 : v));
+    lastFit.set(j, coefficients);
     const stat =
       test === "LRT"
         ? restricted.deviance - full.fit.deviance
         : scoreStatistic(xFull, restricted.workingResiduals, restricted.workingWeights, false);
-    return Math.sign(b - B[j]!) * Math.sqrt(Math.max(stat / dispersion, 0));
+    const z = Math.sign(b - B[j]!) * Math.sqrt(Math.max(stat / dispersion, 0));
+    if (tried === 1) known[cols.indexOf(j)]?.set(b, { z, coefficients });
+    return z;
   };
 
   // (for alpha below 1e-8 the upper probability itself: 1 - alpha loses its digits and rounds to 1 below 1.1e-16; review 58)

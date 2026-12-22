@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.49.0.** The goal is to cover the numerical core of R's
+Status: **1.49.1.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -333,23 +333,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 4.7 KB |
 | `setSeed`, `rnorm` | 5.2 KB |
 | `solve` / `svd` / `eigen` | 4.9 / 4.9 / 7.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 32.7 / 32.4 / 46.2 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 33.2 / 32.4 / 46.5 KB |
 | `qbeta` / `pt` and `qt` | 47.4 / 44.0 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 57.2 / 75.5 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 37.2 / 91.5 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 65.8 / 86.6 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 66.2 / 28.7 / 16.6 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 35.6 / 73.4; 82.0 KB |
-| `coxme` with all its methods (from `/mixed`) | 63.9 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 37.3 / 83.1 / 121.9 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 58.6 / 22.4 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 52.7 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 52.6 / 7.2 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 57.4 / 75.7 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 37.4 / 91.6 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 65.9 / 86.7 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 66.4 / 28.8 / 16.6 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 35.8 / 73.7; 82.1 KB |
+| `coxme` with all its methods (from `/mixed`) | 64.0 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 37.3 / 83.2 / 122.0 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 59.0 / 22.8 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 52.8 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 52.6 / 7.6 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 20.8 / 29.7 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.9 / 18.7 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.9 / 65.5 KB |
-| everything in the main entry point (`dist/rstats.js`) | 557.7 KB |
-| everything in `/emmeans` | 146.0 KB |
+| everything in the main entry point (`dist/rstats.js`) | 560.2 KB |
+| everything in `/emmeans` | 146.7 KB |
 
 (`npm run size` measures these.)
 
@@ -367,7 +367,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.1/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

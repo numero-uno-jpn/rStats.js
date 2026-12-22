@@ -12,7 +12,7 @@ import { naNumber, naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pf, qf } from "../distributions/f.js";
 import { pt } from "../distributions/t.js";
-import { completePairs, dropNaN, groupMoments, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
+import { completePairs, dropNaN, groupMoments, ldexp, meanVariance, pairedDifferences, satterthwaiteDfSe, scaleToUnit } from "../internal/summary.js";
 import { anova, aovSummary, type AnovaTable, type AovStrataSummary } from "../models/anovaSequential.js";
 import type { AovEzResult } from "../models/aovEz.js";
 import type { AovStrataFit } from "../models/aovStrata.js";
@@ -138,8 +138,9 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
     }
     const n = v.length;
     if (n < 2) throw new RangeError(ys === undefined ? "not enough observations: at least 2 are needed" : "not enough complete pairs: at least 2 are needed");
-    d = mean(v);
-    s = Math.sqrt(variance(v));
+    const mv = meanVariance(v);
+    d = mv.mean;
+    s = Math.sqrt(mv.variance);
     se = s / Math.sqrt(n);
     h = 1 / n;
     df = n - 1;

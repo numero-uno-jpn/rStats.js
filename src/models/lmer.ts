@@ -62,7 +62,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
-import { ldexp } from "../internal/summary.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
 import { qr, qrCoef, qrQy } from "../linalg/qr.js";
 import { profiledDeviance } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -748,7 +748,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // β, b, σ and the residuals scale back by 2^ky, the variances by 4^ky, the criteria shift by 2 n ky log 2. Otherwise
   // ky = 0 and nothing changes (issue #9)
   const ky = ycMax > 2 ** 500 || ycMax < 2 ** -500 ? Math.floor(Math.log2(ycMax)) : 0;
-  const sResponse: MixedModelStructure = ky === 0 ? s : { ...s, y: yc.map((v) => ldexp(v, -ky)) };
+  const sResponse: MixedModelStructure = ky === 0 ? s : { ...s, y: ldexpAll(yc, -ky) };
   // Columns of X beyond 2^±500 (predictors times 1e160 or 1e-160: X'X overflowed to NaN in the minimiser, or was
   // subnormal and lost its digits, and (R_X'R_X)⁻¹ overflowed) are divided by their powers of 2 (exact; as Z's columns
   // in issue #11): θ does not depend on it, β_k scales back by 2^-f_k, vcov by 2^(-f_a - f_b), and the REML criterion

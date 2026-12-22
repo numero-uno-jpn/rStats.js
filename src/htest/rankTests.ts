@@ -18,11 +18,12 @@
 //   rank statistic, E = m mean(a), V = m n / (N (N - 1)) sum (a_i - mean(a))^2, and compared with the normal.
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
-import { rank, scaleToUnit, tieCounts, variance } from "../internal/summary.js";
+import { rank, scaleToUnit, variance } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { completeRows, median, labelledGroups, factorLabels, compareLabels, groupLevels, type GroupLabel } from "./groups.js";
 import { blockData, kSampleData, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
@@ -66,9 +67,10 @@ function chisqResult(method: string, name: string, statistic: number, df: number
   };
 }
 
-function sumTies(x: readonly number[]): number {
+/** sum (t^3 - t) over the sizes t of the groups of ties */
+function sumTies(sizes: readonly number[]): number {
   let s = 0;
-  for (const t of tieCounts(x)) s += t * t * t - t;
+  for (const t of sizes) s += t * t * t - t;
   return s;
 }
 
@@ -113,7 +115,7 @@ export function kruskalTest(x: Sample | readonly Sample[] | string, g?: readonly
   if (k < 2) throw new RangeError("all observations are in the same group");
   const all = groups.flat();
   const n = all.length;
-  const r = rank(all);
+  const { ranks: r, ties } = rankAndTies(all);
   let stat = 0;
   let pos = 0;
   for (const grp of groups) {
@@ -122,7 +124,7 @@ export function kruskalTest(x: Sample | readonly Sample[] | string, g?: readonly
     pos += grp.length;
     stat += (s * s) / grp.length;
   }
-  stat = ((12 * stat) / (n * (n + 1)) - 3 * (n + 1)) / (1 - sumTies(all) / (n * n * n - n));
+  stat = ((12 * stat) / (n * (n + 1)) - 3 * (n + 1)) / (1 - sumTies(ties) / (n * n * n - n));
   return attachUsage(chisqResult("Kruskal-Wallis rank sum test", "Kruskal-Wallis chi-squared", stat, k - 1), usage);
 }
 
@@ -171,9 +173,9 @@ export function friedmanTest(y: readonly (readonly number[])[] | string, data?: 
   const colSums = new Array<number>(k).fill(0);
   let ties = 0;
   for (const row of rows) {
-    const r = rank(row);
+    const { ranks: r, ties: sizes } = rankAndTies(row);
     for (let j = 0; j < k; j++) colSums[j]! += r[j]!;
-    ties += sumTies(row);
+    ties += sumTies(sizes);
   }
   let ss = 0;
   for (const s of colSums) ss += (s - (n * (k + 1)) / 2) ** 2;

@@ -16,12 +16,12 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { pt, pt1, qt, qt1 } from "../distributions/t.js";
-import { completePairs, dropNaN, ldexp, ldexpWide, mean, scaleToUnit, variance } from "../internal/summary.js";
-import { reported, unreported } from "../internal/warnings.js";
+import { completePairs, dropNaN, ldexp, ldexpWide, meanVariance, scaleToUnit } from "../internal/summary.js";
+import { reported } from "../internal/warnings.js";
 import { unirootCore } from "../numerics/integrate.js";
 import { hedgesJ } from "./effectSize.js";
 import { matchChoice } from "./power.js";
-import { tTest } from "./tTest.js";
+import { tTestMoments } from "./tTest.js";
 import type { Sample } from "./types.js";
 import { attachUsage, sampleUsage } from "../internal/dataUsage.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
@@ -548,40 +548,37 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
   if (paired && oneSample) throw new TypeError("'y' is required when paired is true");
   checkSample(x, "x");
   if (!oneSample) checkSample(y, "y");
-  // the t test: its errors, method and df (R's t.test)
-  const tt = unreported(() => (oneSample ? tTest(x, { mu }) : tTest(x, y, { paired, varEqual, mu })));
-  const df = tt.parameter!;
-  // the effect, its standard error (as tTest's) and the moments of the standardised difference, on the data scaled by
-  // the same power of 2 as in tTest (exact; the results are scaled back)
+  // the t test's errors, method, df and standard error (R's t.test, without its p-value and interval), and the moments of the standardised difference, on the
+  // data scaled by the same power of 2 as in tTest (exact; the results are scaled back)
+  let tt: ReturnType<typeof tTestMoments>;
   let m: Moments;
   let k: number;
   let effect: number;
-  let se: number;
   const pairWarnings: string[] = [];
   if (oneSample) {
     const sc = scaleToUnit([dropNaN(Array.from(x))]);
     k = sc.k;
     const v = sc.groups[0]!;
-    const vv = variance(v);
-    effect = mean(v) - ldexp(mu, -k);
-    se = Math.sqrt(vv / v.length);
-    m = { design: "one", n: v.length, delta: effect, s: Math.sqrt(vv) };
+    tt = tTestMoments(v, undefined, false, false);
+    effect = tt.mx - ldexp(mu, -k);
+    m = { design: "one", n: v.length, delta: effect, s: Math.sqrt(tt.vx) };
   } else if (paired) {
     const [a0, b0] = completePairs(Array.from(x), Array.from(y!));
     const sc = scaleToUnit([a0, b0]);
     k = sc.k;
     const [a, b] = sc.groups as [number[], number[]];
     const d = a.map((v, i) => v - b[i]!);
-    const s1 = Math.sqrt(variance(a));
-    const s2 = Math.sqrt(variance(b));
+    tt = tTestMoments(d, undefined, true, false);
+    const ma = meanVariance(a);
+    const mb = meanVariance(b);
+    const s1 = Math.sqrt(ma.variance);
+    const s2 = Math.sqrt(mb.variance);
     // the SD of the differences directly (s1² + s2² - 2 r s1 s2 cancels for r near 1), and 1 - r from it:
     // 1 - r = (sdif² - (s1 - s2)²) / (2 s1 s2)
-    const vd = variance(d);
-    const sdif = Math.sqrt(vd);
+    const sdif = Math.sqrt(tt.vx);
     const oneMinusR = ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
-    effect = mean(d) - ldexp(mu, -k);
-    se = Math.sqrt(vd / d.length);
-    m = { design: "paired", n: d.length, delta: mean(a) - mean(b) - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
+    effect = tt.mx - ldexp(mu, -k);
+    m = { design: "paired", n: d.length, delta: ma.mean - mb.mean - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
     // 1.44.3 (Y3): where x or y is constant, the correlation of the pairs (1 - r: 0/0) is undefined. TOSTER warns as
     // cor() does and stops (its SMD row is NA where it does not); here the correction that needs r is an error that
     // says so (before: the root finder's "lower < upper is not fulfilled"), and the standardised difference without it
@@ -599,16 +596,12 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     const sc = scaleToUnit([dropNaN(Array.from(x)), dropNaN(Array.from(y!))]);
     k = sc.k;
     const [a, b] = sc.groups as [number[], number[]];
+    tt = tTestMoments(a, b, false, varEqual);
     if (a.length < 2 || b.length < 2) throw new RangeError("not enough observations: at least 2 are needed in each sample");
-    const [n1, n2, v1, v2] = [a.length, b.length, variance(a), variance(b)];
-    effect = mean(a) - mean(b) - ldexp(mu, -k);
-    // (tTest's forms)
-    se = varEqual
-      ? Math.sqrt((((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2)) * (1 / n1 + 1 / n2))
-      : Math.sqrt(Math.sqrt(v1 / n1) ** 2 + Math.sqrt(v2 / n2) ** 2);
-    m = { design: "two", n1, n2, delta: effect, s1: Math.sqrt(v1), s2: Math.sqrt(v2) };
+    effect = tt.mx - tt.my! - ldexp(mu, -k);
+    m = { design: "two", n1: a.length, n2: b.length, delta: effect, s1: Math.sqrt(tt.vx), s2: Math.sqrt(tt.vy!) };
   }
-  return attachUsage(tostCore("tTOST", effect, k, se, k, df, tt.method, m, k, s, given, pairWarnings), sampleUsage(x, y, paired));
+  return attachUsage(tostCore("tTOST", effect, k, tt.stdErr, k, tt.df, tt.method, m, k, s, given, pairWarnings), sampleUsage(x, y, paired));
 }
 
 /**

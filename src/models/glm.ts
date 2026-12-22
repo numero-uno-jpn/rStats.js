@@ -1370,15 +1370,16 @@ export function glmHatvalues(fit: GlmResult): number[] {
   return padOut(fit, glmHatvaluesRows(fit), 0, fit.priorWeights);
 }
 
-/** glmHatvalues without the padding of naAction "exclude" (one value per row used), for the internal callers */
-export function glmHatvaluesRows(fit: GlmResult): number[] {
+/**
+ * glmHatvalues without the padding of naAction "exclude" (one value per row used), for the internal callers; `rowsOfQ`:
+ * the rows of Q (the first `rank` columns) where the caller has them
+ */
+export function glmHatvaluesRows(fit: GlmResult, rowsOfQ?: readonly number[][]): number[] {
   const out: number[] = [];
   const q = fit.qr;
   let h: number[] = [];
   if (q !== undefined && fit.rank > 0) {
-    const m = q.qr.length;
-    const e = Array.from({ length: m }, (_, i) => Array.from({ length: fit.rank }, (_, j) => (i === j ? 1 : 0)));
-    const Q = qrQy(q, e);
+    const Q = rowsOfQ ?? qrQy(q, q.qr.map((_, i) => Array.from({ length: fit.rank }, (_, j) => (i === j ? 1 : 0))));
     h = Q.map((r) => r.reduce((s, v) => s + v * v, 0));
   }
   // rows of the last least squares step, in order

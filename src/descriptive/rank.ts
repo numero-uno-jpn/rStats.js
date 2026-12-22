@@ -7,6 +7,7 @@
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 // generated: na-normalize.mjs (import)
+import { allNumbers, rankAndTies, ranksFromRuns, runsOf } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
 import { runif } from "../random/continuous.js";
 import type { Sample } from "../htest/types.js";
@@ -40,6 +41,10 @@ export interface RankOptions {
 /** Ranks of values without NaN */
 function rankValues(x: readonly number[], method: TiesMethod): number[]
  {
+  // the methods that give one rank to a run of ties need no order within it (values that are not all numbers: below)
+  const plain = allNumbers(x);
+  if (method === "average" && plain) return rankAndTies(x).ranks;
+  if ((method === "min" || method === "max") && plain) return ranksFromRuns(x, runsOf(x), method === "min" ? (first) => first + 1 : (_, last) => last + 1);
   const n = x.length;
   const idx = Array.from({ length: n }, (_, i) => i);
   if (method === "random") {

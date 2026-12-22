@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bits, summaryBitsInputs } from "./helpers/summaryBitsInputs.js";
-import { centered, covariance, groupMoments, meanDD, standardDeviation, standardize, variance } from "../src/internal/summary.js";
+import { centered, covariance, groupMoments, ldexp, ldexpAll, mean as meanInternal, meanDD, meanVariance, standardDeviation, standardize, variance } from "../src/internal/summary.js";
 import { tTest } from "../src/htest/tTest.js";
 import { pearsonDD } from "../src/htest/cor.js";
 import { mean, sd, variance as varianceExport } from "../src/descriptive/basic.js";
@@ -61,4 +61,46 @@ describe("mean, variance, sd, cov and cor keep their bits (1.37.1)", () => {
       }).toEqual(recorded.cases[i]);
     });
   });
+});
+
+// tTest, tTOST, cohensD and icc took the mean of a sample twice, by mean() and inside variance() (1.49.1)
+describe("meanVariance has the bits of mean and variance", () => {
+  const more = [
+    { name: "empty", x: [] },
+    { name: "one", x: [3.7] },
+    { name: "infinite", x: [1, Infinity, 2] },
+    { name: "both infinities", x: [-Infinity, Infinity, 2] },
+    { name: "negative zeros", x: [-0, -0] },
+    ...[-1074, -1060, -1000, -905, -899, 895, 905, 1000, 1020].map((k) => ({ name: `2^${k}`, x: [1.1, 2.3, 0.7, 1.9].map((v) => v * 2 ** k) })),
+  ];
+  for (const { name, x } of [...summaryBitsInputs(), ...more]) {
+    it(name, () => {
+      const r = meanVariance(x);
+      expect([bits(r.mean), bits(r.variance)]).toEqual([bits(meanInternal(x)), bits(variance(x))]);
+    });
+  }
+});
+
+describe("ldexpAll has the bits of ldexp", () => {
+  const x = [0, -0, 1, -1.1, 3.7e-5, 2 ** -1074, 2 ** -1022 * 1.3, 1.7e308, NaN, Infinity, -Infinity, 1 / 3];
+  it("for every power of 2", () => {
+    for (const k of [0, 1, -1, 2, -3, 52, -53, 511, -512, 1023, -1023, 1024, -1074, 1075, 2046, -2046]) {
+      expect(ldexpAll(x, k).map(bits)).toEqual(x.map((v) => bits(ldexp(v, k))));
+    }
+  });
+});
+
+// the matrix of cov and cor centres (and ranks) each column once and computes one side of the diagonal (1.49.1)
+describe("the entries of cov and cor of a matrix are those of the pairs", () => {
+  const X: readonly (readonly number[])[] = Array.from({ length: 23 }, (_, i) => [Math.sin(i) * 1e200, Math.cos(3 * i) + 1e6, Math.round(4 * Math.sin(7 * i)), (i % 5) * 1e-200]);
+  for (const method of ["pearson", "spearman"] as const) {
+    it(method, () => {
+      const [V, R] = [cov(X, undefined, { method }) as number[][], cor(X, undefined, { method }) as number[][]];
+      X[0]!.forEach((_, i) => X[0]!.forEach((__, j) => {
+        const [a, b] = [X.map((r) => [r[i]!]), X.map((r) => [r[j]!])];
+        expect(bits(V[i]![j]!)).toBe(bits((cov(a, b, { method }) as number[][])[0]![0]!));
+        expect(bits(R[i]![j]!)).toBe(bits((cor(a, b, { method }) as number[][])[0]![0]!));
+      }));
+    });
+  }
 });

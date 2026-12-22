@@ -415,6 +415,16 @@ function weightedFit(y: number[], v: number[], X: number[][], tau2: number) {
   const logLik = f.logLik - csc.reduce((s, c) => s + Math.log(c), 0);
   return { ...f, beta, cov, se, corr, logLik };
 }
+/** {@link weightedFit} of one set of studies as a function of tau2, each fit kept: the estimators of tau2, its standard error and the model return to the same values */
+type FitAt = (tau2: number) => ReturnType<typeof weightedFit>;
+function weightedFits(y: number[], v: number[], X: number[][]): FitAt {
+  const known = new Map<number, ReturnType<typeof weightedFit>>();
+  return (tau2) => {
+    let f = known.get(tau2);
+    if (f === undefined) known.set(tau2, (f = weightedFit(y, v, X, tau2)));
+    return f;
+  };
+}
 /**
  * The fit with user-defined weights a (1.35.0): b = (X'AX)^-1 X'A y with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1,
  * M = diag(v + tau2) (metafor's `weights`). As weightedFit, the columns other than the intercept are shifted and scaled
@@ -591,9 +601,10 @@ function tau2StandardError(
   method: MetaMethod,
   tau2: number,
   fit: ReturnType<typeof weightedFit>,
-  base: ReturnType<typeof weightedFit>,
+  fitAt: FitAt,
   a: readonly number[] | null = null,
 ): number {
+  const base = fitAt(0);
   const k = y.length,
     df = k - X[0]!.length,
     V = v.map((z) => z + tau2);
@@ -616,7 +627,7 @@ function tau2StandardError(
   if (method === "SJ") {
     const initial = sjCrudeStart(y);
     if (!(initial > 0) || df <= 0) return NaN;
-    const initialFit = weightedFit(y, v, X, initial);
+    const initialFit = fitAt(initial);
     return ((initial / df) * Math.sqrt(2 * tracePVPV(initialFit.P, V))) / initialFit.minVariance;
   }
   if (method === "EB" || method === "PM" || method === "PMM") {
@@ -651,11 +662,12 @@ function tauEstimate(
   method: MetaMethod,
   control: RmaControl,
   a: readonly number[] | null = null,
+  fitAt: FitAt = weightedFits(y, v, X),
 ) {
   const k = y.length,
     p = X[0]!.length,
     df = k - p;
-  const base = weightedFit(y, v, X, 0);
+  const base = fitAt(0);
 
   if (method === "EE" || method === "FE") return 0;
   // the generalized Q-statistic estimators with the user's weights (1.35.0): the method of moments (DerSimonian and
@@ -675,11 +687,11 @@ function tauEstimate(
   if (method === "HE") return he;
   if (method === "SJ") {
     const initial = sjCrudeStart(y);
-    const fit = weightedFit(y, v, X, initial);
+    const fit = fitAt(initial);
     const a = v.map((z) => initial / (z + initial));
     return Math.max(0, a.reduce((s, z, i) => s + z * fit.residuals[i]! * fit.residuals[i]!, 0) / Math.max(1, df));
   }
-  const qFunction = (t: number) => weightedFit(y, v, X, t).qe - df;
+  const qFunction = (t: number) => fitAt(t).qe - df;
   // EB and PM: no positive root when Q(0) <= df (heterogeneity below its expectation): tau2 = 0, as metafor
   // (before 1.20.0 the root search returned NaN here)
   if ((method === "EB" || method === "PM") && qFunction(0) <= 0) return 0;
@@ -700,7 +712,7 @@ function tauEstimate(
     // the median-unbiased Paule-Mandel estimator (Viechtbauer 2021): Q(tau2) is chi-squared on k - p df at the true
     // tau2, so Q(tau2) = its median; 0 when Q(0) is at or below the median (1.35.0)
     const median = qchisq(0.5, df);
-    const qMedian = (t: number) => weightedFit(y, v, X, t).qe - median;
+    const qMedian = (t: number) => fitAt(t).qe - median;
     if (!(df > 0) || qMedian(0) <= 0) return 0;
     let hi = control.tau2Max ?? Math.max(100, (10 * raw) / k);
     while (qMedian(hi) > 0 && hi < Number.MAX_VALUE / 4) hi *= 2;
@@ -712,7 +724,7 @@ function tauEstimate(
     stepadj = control.stepadj ?? 1;
   if (maxiter <= 1) return tau2;
   for (let i = 0; i < maxiter; i++) {
-    const fit = weightedFit(y, v, X, tau2);
+    const fit = fitAt(tau2);
     const score = method === "REML" ? fit.score : fit.mlScore;
     const information = method === "REML" ? 0.5 * fit.traceP2Norm : fit.mlInfo;
     if (!(information > 0) || !Number.isFinite(information)) return tau2;
@@ -722,7 +734,7 @@ function tauEstimate(
     // from the maximum). metafor halves in both cases, so at the boundary its tau2 stops at the rounding level (1e-14)
     let step = (stepadj * score) / information;
     if (tau2 + step < 0) {
-      const at0 = weightedFit(y, v, X, 0);
+      const at0 = fitAt(0);
       if ((method === "REML" ? at0.score : at0.mlScore) <= 0) step = -tau2;
       else for (let h = 0; h < 1100 && tau2 + step < 0; h++) step /= 2;
     }
@@ -1384,15 +1396,16 @@ export function rma(
       y,
       v,
     ));
-  if (method === "DL" && !Number.isFinite(weightedFit(y, v, X, 0).qe))
+  const fitAt = weightedFits(y, v, X);
+  if (method === "DL" && !Number.isFinite(fitAt(0).qe))
     throw new Error("NA/NaN/Inf in foreign function call (arg 1)");
-  const baseFit = weightedFit(y, v, X, 0);
-  const tau2 = tauEstimate(y, v, X, method, opts.control ?? {}, userWeights);
-  const fit = weightedFit(y, v, X, tau2);
+  const baseFit = fitAt(0);
+  const tau2 = tauEstimate(y, v, X, method, opts.control ?? {}, userWeights, fitAt);
+  const fit = fitAt(tau2);
   // the coefficients: inverse-variance weighted, or with the user's weights and the sandwich covariance (1.35.0)
   const est = userWeights === null ? fit : userWeightedFit(y, v, X, tau2, userWeights);
   const tau2Null =
-    opts.mods === undefined
+    opts.mods === undefined || (p === 1 && X.every((r) => r[0] === 1))
       ? tau2
       : tauEstimate(
           y,
@@ -1475,7 +1488,7 @@ export function rma(
         : tau2Null > 0
           ? 100 * Math.max(0, (tau2Null - tau2) / tau2Null)
           : 0;
-  const info = tau2StandardError(y, v, X, method, tau2, fit, baseFit, userWeights);
+  const info = tau2StandardError(y, v, X, method, tau2, fit, fitAt, userWeights);
   const out = withFormula(
     built,
     reported("rma", {

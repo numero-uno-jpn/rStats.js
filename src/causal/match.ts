@@ -4,7 +4,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { unifRand } from "../random/rng.js";
-import { ldexp } from "../internal/summary.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
 import { rescaled } from "./scale.js";
 import { reported } from "../internal/warnings.js";
 import { binaryLevels, checkLevelsKeys, type LevelsOption } from "../internal/levels.js";
@@ -153,7 +153,7 @@ export function match(tr: readonly (number | string | boolean | null)[], x: read
   let top = 0;
   for (const v of x) top = Math.max(top, Math.abs(v));
   const unitExp = top > 0 ? Math.floor(Math.log2(top)) : 0;
-  const xs = x.map((v) => ldexp(v, -unitExp));
+  const xs = ldexpAll(x, -unitExp);
   let ecaliper: number | null = null;
   let reach = Infinity; // the caliper in the units of xs
   if (caliper !== undefined) {

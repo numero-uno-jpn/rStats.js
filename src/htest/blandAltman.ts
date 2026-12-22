@@ -21,7 +21,7 @@
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { qnt1 } from "../distributions/nt.js";
 import { qt1 } from "../distributions/t.js";
-import { ldexp, mean, scaleToUnit, standardDeviation } from "../internal/summary.js";
+import { ldexp, meanVariance, scaleToUnit } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
 import { checkConfLevel, type Sample } from "./types.js";
@@ -179,8 +179,9 @@ export function blandAltman(x: Sample, y: Sample, options: BlandAltmanOptions = 
   const { groups, k: kd } = scaleToUnit([half ? first.map((u, i) => u / 2 - second[i]! / 2) : diffs]);
   const d = groups[0]!;
   const k = kd + (half ? 1 : 0);
-  const m = mean(d);
-  const s = standardDeviation(d);
+  // (d is near 1 in size, so the square root of the variance has the bits of standardDeviation)
+  const { mean: m, variance } = meanVariance(d);
+  const s = Math.sqrt(variance);
   const crit = two * s;
   const lower = m - crit;
   const upper = m + crit;

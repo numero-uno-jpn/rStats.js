@@ -4,6 +4,7 @@
 // the admissible region of chapter 10 and the forecast variances of chapter 6. No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { memoizeVector } from "../internal/memoize.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -353,7 +354,7 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
     return { alpha: v.alpha!, ...(trend !== "N" ? { beta: v.beta! } : {}), ...(season !== "N" ? { gamma: v.gamma! } : {}),
       ...(spec.damped ? { phi: v.phi! } : {}), l, ...(trend !== "N" ? { b } : {}), ...(season !== "N" ? { s } : {}) };
   };
-  const objective = (u: number[]): number => {
+  const evaluate = (u: number[]): number => {
     const p = decode(u); const al = p.alpha, be = p.beta ?? 0, ga = p.gamma ?? 0, ph = p.phi ?? 1;
     if (bounds === "simple") {
       if (!(al >= 0 && al <= 1) || (trend !== "N" && !(be >= 0 && be <= al)) || (season !== "N" && !(ga >= 0 && ga <= 1))) return Infinity;
@@ -373,6 +374,8 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
     const v = optCrit === "mse" ? etsMse(y, spec, p) : etsLik(y, spec, p, sbuf);
     return Number.isFinite(v) ? v : Infinity;
   };
+  // (kept by the parameters only for "mse", one or two of them: with more, the key costs more than the likelihood)
+  const objective = optCrit === "mse" ? memoizeVector(evaluate) : evaluate;
   const u0: number[] = [];
   for (const nm of names) u0.push(start?.[nm as "alpha"] ?? (nm === "alpha" ? 0.5 : nm === "beta" ? 0.05 : nm === "gamma" ? 0.05 : 0.95));
   if (!fixedInit) {

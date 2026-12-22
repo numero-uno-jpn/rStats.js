@@ -12,6 +12,7 @@
 // controlled by that prior) are left out of the likelihood. The innovations variance is concentrated out.
 
 // generated: na-normalize.mjs (import)
+import { memoizeVector } from "../internal/memoize.js";
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { optim, optimHess } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -722,7 +723,8 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     return f.nu > 0 ? 0.5 * Math.log(f.ssq / f.nu) + (0.5 * f.sumlog) / f.nu : Infinity;
   };
 
-  const tightBfgs = (fn: (par: number[]) => number, start: number[]): { par: number[]; code: number } => {
+  const tightBfgs = (objective: (par: number[]) => number, start: number[]): { par: number[]; code: number } => {
+    const fn = memoizeVector(objective);
     if (start.length === 0) return { par: [], code: 0 };
     let cur = start.slice(); let code = 0; let last = fn(cur);
     // BFGS to near the optimum (a stricter reltol runs to maxit on the objective's rounding noise), then Newton below

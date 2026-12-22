@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.49.1: 速さだけ (結果はビット単位で同じ)。1 回の呼び出しの中で 2 度計算していた平均・中心化・当てはめ・尤度と、長いデータの並べ替え
+(experiments/dup1491-log.md、数える道具は scripts/duplicate-work.mjs)。
+
 1.49.0: 用語と文献。`format` の表示で、英語の語の別の意味に訳されていた語を 8 言語で (英語そのものも) 直した。フォームの文を
 rStats-CS の中に 8 言語とも同じ扱いで置き、多義語の意味の表を付けた (spec/rstats-cs/locales)。関数ごとの文献を API のページに
 出した (docs/references)。`cumulRmaMh` の `order` の欠測を metafor と同じにした。experiments/usage-na、references、spec-locales、format-terms。

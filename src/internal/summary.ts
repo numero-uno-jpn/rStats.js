@@ -27,6 +27,7 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+import { rankAndTies, sortNumbers, tieSizes } from "./sortNumbers.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
 import type { DataDropReason, Usage } from "./dataUsage.js";
@@ -283,6 +284,21 @@ export function ldexp(v: number, k: number): number {
   return v * 2 ** a * 2 ** (k - a);
 }
 
+/**
+ * The two factors of {@link ldexp} for many values with one k: v * f * g has the bits of ldexp(v, k), multiplied in this
+ * order (f * g first could overflow or underflow). The powers are then taken once, not for every value (1.49.1)
+ */
+function ldexpFactors(k: number): [f: number, g: number] {
+  const a = Math.trunc(k / 2);
+  return [2 ** a, 2 ** (k - a)];
+}
+
+/** {@link ldexp} of every value of x with one k */
+export function ldexpAll(x: readonly number[], k: number): number[] {
+  const [f, g] = ldexpFactors(k);
+  return x.map((v) => v * f * g);
+}
+
 /** v 2^k for any integer k (beyond the +-2046 of ldexp), in steps of at most 2^1000 */
 export function ldexpWide(v: number, k: number): number {
   // an infinite exponent is the limit (the loops below would not end)
@@ -310,9 +326,13 @@ function nonFiniteSum(x: Values): number {
 
 /** Mean as double-double. x contains no NaN and has length >= 1 */
 export function meanDD(x: Values): DD {
-  const n = x.length;
   // With Inf present the double-double sum becomes NaN; the mean is the (infinite or NaN) sum divided by n
-  if (!allFinite(x)) return [nonFiniteSum(x) / n, 0];
+  return allFinite(x) ? meanOfFinite(x) : [nonFiniteSum(x) / x.length, 0];
+}
+
+/** {@link meanDD} of values known to be finite */
+function meanOfFinite(x: Values): DD {
+  const n = x.length;
   if (!isDoubleDouble()) {
     const acc = wideSum();
     for (const v of x) wideSumAdd(acc, v, n);
@@ -459,6 +479,26 @@ export function variance(x: readonly number[]): number {
 }
 
 /**
+ * The mean and the unbiased variance of x together, with the bits of {@link mean} and {@link variance}: the variance
+ * needs the mean, so the two calls take it twice (1.49.1). x contains no NaN
+ */
+export function meanVariance(x: readonly number[]): { mean: number; variance: number } {
+  const n = x.length;
+  const c = n < 2 ? undefined : center(x);
+  if (c === undefined) return { mean: mean(x), variance: NaN };
+  // The mean of the scaled values, scaled back, is that of x where no step on either scale rounds to a subnormal: every
+  // value 0 or a multiple of 2^-852 on both scales (values of 1 and -1 may cancel to a mean near 1e-308, review of
+  // 1.49.1), and none near the largest double
+  const least = 2 ** (Math.max(c.k, 0) - 800);
+  let inRange = Math.abs(c.k) <= 900;
+  for (let i = 0; i < n && inRange; i++) inRange = x[i] === 0 || Math.abs(x[i]!) >= least;
+  return {
+    mean: inRange ? ldexp(c.mean[0], c.k) : mean(x),
+    variance: ldexp(ddDivNum(sumProducts(c, c), n - 1)[0], 2 * c.k),
+  };
+}
+
+/**
  * Sample standard deviation from the scaled deviations: sqrt(sum d^2 / (n - 1)) in the coordinates 2^-k, times 2^k.
  * The same bits as sqrt(variance(x)) where the variance is a normal number (the square root of 4^k y is 2^k sqrt(y)),
  * and the right value where it overflows or underflows (sd of c(-1e308, -1e308, -1e308, -1e308, 1.5e308) is 1.118e308
@@ -479,18 +519,26 @@ export function covariance(x: readonly number[], y: readonly number[]): number {
   const cx = center(x);
   const cy = x === y ? cx : center(y);
   if (cx === undefined || cy === undefined) return NaN;
+  return covarianceOf(cx, cy);
+}
+
+/** {@link covariance} of two vectors given by their centerings (at least 2 values), for several pairs of the same vectors */
+export function covarianceOf(cx: Center, cy: Center): number {
   const s = sumProducts(cx, cy);
   // Scaled back by 2^(kx + ky) at once: by 2^kx first could overflow (or underflow) where 2^ky would bring it back,
   // and cov(x, y) would then differ from cov(y, x)
-  return ldexp(ddDivNum(s, n - 1)[0], cx.k + cy.k);
+  return ldexp(ddDivNum(s, cx.xs.length - 1)[0], cx.k + cy.k);
 }
 
 /** Binary exponent k that brings the largest finite absolute value into [1, 2) (0 when there is none) */
 function unitExponent(groups: readonly (readonly number[])[]): number {
   let m = 0;
   for (const g of groups) for (const v of g) if (Number.isFinite(v)) m = Math.max(m, Math.abs(v));
-  return m === 0 ? 0 : Math.floor(Math.log2(m));
+  return exponentOf(m);
 }
+
+/** The exponent of the largest size m of some values (0 where all are 0) */
+const exponentOf = (m: number): number => (m === 0 ? 0 : Math.floor(Math.log2(m)));
 
 
 /**
@@ -518,15 +566,23 @@ export interface Center {
 }
 
 export function center(x: readonly number[]): Center | undefined {
-  if (!allFinite(x)) return undefined;
-  const k = unitExponent([x]);
+  // (whether every value is finite, and the largest size, in one pass)
+  let m = 0;
+  for (let i = 0; i < x.length; i++) {
+    const v = x[i]!;
+    if (!Number.isFinite(v)) return undefined;
+    const a = Math.abs(v);
+    if (a > m) m = a;
+  }
+  const k = exponentOf(m);
   let xs: Values = x;
   if (k !== 0) {
     const t = new Float64Array(x.length);
-    for (let i = 0; i < x.length; i++) t[i] = ldexp(x[i]!, -k);
+    const [f, g] = ldexpFactors(-k);
+    for (let i = 0; i < x.length; i++) t[i] = x[i]! * f * g;
     xs = t;
   }
-  const mean = meanDD(xs);
+  const mean = meanOfFinite(xs);
   const [s6, e8] = subFromTerms(mean[1]);
   return { xs, k, mean, n1: -mean[0], s6, e8 };
 }
@@ -1277,33 +1333,12 @@ function exactSum(x: readonly number[]): number {
  * Equality is decided by exact comparison
  */
 export function rank(x: readonly number[]): number[] {
-  const n = x.length;
-  const idx = Array.from({ length: n }, (_, i) => i);
-  idx.sort((a, b) => x[a]! - x[b]! || a - b);
-  const r = new Array<number>(n);
-  let i = 0;
-  while (i < n) {
-    let j = i;
-    while (j + 1 < n && x[idx[j + 1]!] === x[idx[i]!]) j++;
-    const avg = (i + j + 2) / 2;
-    for (let k = i; k <= j; k++) r[idx[k]!] = avg;
-    i = j + 1;
-  }
-  return r;
+  return rankAndTies(x).ranks;
 }
 
 /** Size of each group of ties (only those of size 2 or more). x contains no NaN */
 export function tieCounts(x: readonly number[]): number[] {
-  const s = [...x].sort((a, b) => a - b);
-  const out: number[] = [];
-  let i = 0;
-  while (i < s.length) {
-    let j = i;
-    while (j + 1 < s.length && s[j + 1] === s[i]) j++;
-    if (j > i) out.push(j - i + 1);
-    i = j + 1;
-  }
-  return out;
+  return tieSizes(sortNumbers(x));
 }
 
 /**
@@ -1376,7 +1411,9 @@ export function productOver(a: number, b: number, n: number): number {
  */
 export function scaleToUnit(groups: readonly (readonly number[])[]): { groups: number[][]; k: number } {
   const k = unitExponent(groups);
-  return { groups: groups.map((g) => (k === 0 ? Array.from(g) : g.map((v) => ldexp(v, -k)))), k };
+  if (k === 0) return { groups: groups.map((x) => Array.from(x)), k };
+  const [f, g] = ldexpFactors(-k);
+  return { groups: groups.map((x) => x.map((v) => v * f * g)), k };
 }
 
 /**

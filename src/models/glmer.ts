@@ -38,7 +38,7 @@
 
 import { nonInteger } from "../distributions/poisson.js";
 import { potf2, potri } from "../linalg/chol.js";
-import { ldexp } from "../internal/summary.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { familyAic, type GlmLinkName } from "./glmFamily.js";
@@ -544,7 +544,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
   const sy: GlmerStructure =
     ky === 0
       ? s
-      : { ...s, y: s.y.map((v) => ldexp(v, -ky)), mustart: s.mustart.map((v) => ldexp(v, -ky)), offset: s.offset.map((o) => o - ky * Math.LN2) };
+      : { ...s, y: ldexpAll(s.y, -ky), mustart: ldexpAll(s.mustart, -ky), offset: s.offset.map((o) => o - ky * Math.LN2) };
   const sc = scaledStructure(sy, exponents.z, xExponents);
   const toScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, exponents.theta[k]!));
   const fromScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, -exponents.theta[k]!));
@@ -730,7 +730,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const fam = s.family;
     const { y, weights: w } = s;
     // (the means and the linear predictor of the response as given: 2^ky μ, η + ky log 2)
-    const mu = ky === 0 ? r.mu : r.mu.map((m) => ldexp(m, ky));
+    const mu = ky === 0 ? r.mu : ldexpAll(r.mu, ky);
     const eta = ky === 0 ? r.eta : r.eta.map((e) => e + ky * Math.LN2);
 
     const devResid = y.map((yi, i) => fam.devResid(yi, mu[i]!, w[i]!));

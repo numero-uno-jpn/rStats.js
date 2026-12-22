@@ -12,7 +12,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { values, type NaRmOptions } from "./basic.js";
-import { ldexp, meanDD, mean as meanOf, scaleToUnit, standardDeviation } from "../internal/summary.js";
+import { ldexp, meanDD, mean as meanOf, meanVariance, scaleToUnit, standardDeviation } from "../internal/summary.js";
 import { median } from "./basic.js";
 import type { Sample } from "../htest/types.js";
 import { maxOf } from "../internal/extremes.js";
@@ -285,7 +285,9 @@ export function cv(x: Sample, options: CvOptions = {}): number
   const n = v.length;
   // a ratio without units: from the data scaled by a power of 2 (subnormal data keep their digits)
   const u = scaleToUnit([v]).groups[0]!;
-  const r = standardDeviation(u) / meanOf(u);
+  // (the values are near 1 in size, so the square root of the variance has the bits of standardDeviation)
+  const s = meanVariance(u);
+  const r = Math.sqrt(s.variance) / s.mean;
   if (!options.unbiased) return r;
   // DescTools' correction (?CoefVar): CV (1 - 1/(4 (n - 1)) + CV^2 / n + 1/(2 (n - 1)^2))
   return r * (1 - 1 / (4 * (n - 1)) + (r * r) / n + 1 / (2 * (n - 1) ** 2));

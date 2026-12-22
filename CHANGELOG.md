@@ -7,6 +7,32 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.49.1 - 2026-12-23
+
+Speed only: work that a function did twice. No estimate, test or p-value changes, not in the last bit.
+
+### Changed
+
+- `tTest`, `tTOST`, `cohensD` and its relatives and `icc` take the mean and the variance of a sample in one pass; the mean was
+  computed twice (`tTOST` also ran the whole t test besides its own computation). The results have the same bits.
+- The scaling of the data by a power of 2 before the moments (`scaleToUnit`, `center`, used by most of the tests, `variance`, `cov` and
+  `cor`) takes the power once, not for every value. With the change above, `tTest` takes about a third less time from 1,000
+  observations on. The results have the same bits.
+- The same work done again inside one call is removed elsewhere, the results having the same bits: `cov`, `cor`, `cronbachAlpha` and
+  `partialR` of a matrix centre (and rank) each column once (500 rows, 10 columns: 5 to 12 times faster); `polychor` with `ML`
+  takes about a third of the time; also `clmConfint`, `rma` and what refits it, `cuminc` by group, `survfitCoxph`, `step` and
+  `stepAIC` when adding terms, the influence measures, `glmConfint`, `wilcoxTOST`, `ppr`, `arima`, `thetaf`, `sfTest`, `zTest` and `cv`,
+  by less, and for some of them hardly at all on the data tried.
+- `median` and `quantile` (up to 8 probabilities) select the values they need from long data (64 values or more) instead of sorting all of
+  them: about a tenth of the time from 1,000 values on. The trimmed `mean` sorts long data as a typed array. The results have the same
+  bits (data with a -0 are sorted as before, so that the sign of a zero stays). `blandAltman` takes the mean once.
+- `rank` and the rank tests (`wilcoxTest`, `kruskalTest`, `friedmanTest`, `dunnTest`, `corTest` with Spearman's rho, the all-pairs tests, ...)
+  take the ranks and the ties from one sort, and `ksTest` merges the two sorted samples: 100,000 values take a third to two thirds
+  less time.
+- `aov` and `lm` with a formula hold the double-double numbers of the fit in typed arrays instead of a pair per value, and read numeric
+  columns in one pass: 20 to 35% less time on long data. The rows of a model matrix are formed faster, which halves the time of
+  `mediate`.
+
 ## 1.49.0 - 2026-12-23
 
 Words and sources. An English word with several meanings (power, frequency, phase, order, ...) had been translated in the

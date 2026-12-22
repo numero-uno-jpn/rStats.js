@@ -17,12 +17,13 @@
 //   equicorrelated normal (exact here by src/htest/dunnett.ts; R integrates it at random, abseps 1e-3).
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pt } from "../distributions/t.js";
 import { ptukey } from "../distributions/tukey.js";
-import { rank, tieCounts } from "../internal/summary.js";
+import { rank } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { pDunnettUpper } from "./dunnett.js";
 import { compareLabels, factorLabels, groupLevels, type GroupLabel, type GroupLevelsOptions } from "./groups.js";
@@ -112,7 +113,7 @@ function adjustMethod(options: ConoverTestOptions): string {
 /** The ranks of all observations by group, the mean ranks, the within-group sum of squares of the ranks, ties */
 function oneWayRanks(d: Layout): { R: number[]; ssWithin: number; ties: boolean; tieSum: number } {
   const all = d.groups.flat();
-  const r = rank(all);
+  const { ranks: r, ties } = rankAndTies(all);
   const R: number[] = [];
   let ssWithin = 0;
   let pos = 0;
@@ -125,7 +126,7 @@ function oneWayRanks(d: Layout): { R: number[]; ssWithin: number; ties: boolean;
     R.push(m);
   }
   let tieSum = 0;
-  for (const t of tieCounts(all)) tieSum += t * t * t - t;
+  for (const t of ties) tieSum += t * t * t - t;
   return { R, ssWithin, ties: tieSum > 0, tieSum };
 }
 

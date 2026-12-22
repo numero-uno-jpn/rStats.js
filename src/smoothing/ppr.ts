@@ -223,9 +223,9 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
     return { alpha: [...alpha], f, beta: dot(w, t.map((v, i) => v * f[i]!)) / W, edf };
   };
   const lossOf = (t: readonly number[], term: Term): number => t.reduce((a, v, i) => a + w[i]! * (v - term.beta * term.f[i]!) ** 2, 0) / W;
-  /** one term fitted to t: Gauss-Newton steps on its direction */
-  const fitTerm = (t: readonly number[], alpha0: number[]): Term => {
-    let cur = ridgeOf(normalize(alpha0), t);
+  /** one term fitted to t: Gauss-Newton steps on its direction, from the ridge function `first` of t */
+  const fitTerm = (t: readonly number[], first: Term): Term => {
+    let cur = first;
     let loss = lossOf(t, cur);
     for (let it = 0; it < 20; it++) {
       const z = X.map((row) => dot(row, cur.alpha));
@@ -273,7 +273,7 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
     for (let cycle = 0; cycle < 10; cycle++) {
       for (let k = 0; k < terms.length; k++) {
         const t = residualOf(terms, k);
-        terms[k] = optlevel >= 2 ? fitTerm(t, terms[k]!.alpha) : ridgeOf(terms[k]!.alpha, t);
+        terms[k] = optlevel >= 2 ? fitTerm(t, ridgeOf(normalize(terms[k]!.alpha), t)) : ridgeOf(terms[k]!.alpha, t);
       }
       const now = totalLoss(terms);
       if ((prev - now) / Math.max(prev, 1e-300) < 0.005) break;
@@ -290,8 +290,8 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
     const diagonals: number[][] = [];
     if (p <= 6) for (let a = 0; a < p; a++) for (let b = a + 1; b < p; b++) for (const sgn of [1, -1]) diagonals.push(xNames.map((_, q) => (q === a ? 1 : q === b ? sgn : 0)));
     // the candidates ranked by the loss of their ridge function alone, the best three searched from
-    const ranked = [startDirection(t), ...axes, ...diagonals].map((a) => ({ a, l: lossOf(t, ridgeOf(normalize(a), t)) })).sort((u, v) => u.l - v.l);
-    const starts = ranked.slice(0, 3).map((c) => c.a);
+    const ranked = [startDirection(t), ...axes, ...diagonals].map((a) => { const term = ridgeOf(normalize(a), t); return { term, l: lossOf(t, term) }; }).sort((u, v) => u.l - v.l);
+    const starts = ranked.slice(0, 3).map((c) => c.term);
     let best: Term | null = null, bestLoss = Infinity;
     for (const s0 of starts) {
       const cand = fitTerm(t, s0);

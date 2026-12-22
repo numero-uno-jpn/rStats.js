@@ -9,6 +9,8 @@
 function hasMissing(x: readonly unknown[]): boolean {
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
+    // (nearly every value is a number: the first test, as this pass runs for every call of a public function)
+    if (typeof v === "number") continue;
     if (v === null || v === undefined) return true;
     if (Array.isArray(v) && hasMissing(v)) return true;
   }

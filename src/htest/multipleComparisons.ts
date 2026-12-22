@@ -16,12 +16,13 @@
 // - Tukey (1953), Tukey-Kramer: the pooled standard error, studentized range on N - k degrees of freedom.
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { ptukey } from "../distributions/tukey.js";
 import { pt } from "../distributions/t.js";
-import { groupMoments, ldexp, rank, satterthwaiteDfPM, tieCounts } from "../internal/summary.js";
+import { groupMoments, ldexp, rank, satterthwaiteDfPM } from "../internal/summary.js";
 import { pDunnettUpper } from "./dunnett.js";
 import { groupLevels, labelledGroups, type GroupLabel, type GroupLevelsOptions } from "./groups.js";
 import type { LevelsOption } from "../internal/levels.js";
@@ -153,7 +154,7 @@ export function levelsLayout(x: Sample, g: readonly GroupLabel[], levels: Levels
 /** Mean ranks of the groups in the ranking of all observations, and the tie term C */
 function meanRanks(d: Layout): { R: number[]; C: number } {
   const all = d.groups.flat();
-  const r = rank(all);
+  const { ranks: r, ties } = rankAndTies(all);
   const R: number[] = [];
   let pos = 0;
   for (const ni of d.n) {
@@ -163,7 +164,7 @@ function meanRanks(d: Layout): { R: number[]; C: number } {
     R.push(s / ni);
   }
   let t3 = 0;
-  for (const t of tieCounts(all)) t3 += t * t * t - t;
+  for (const t of ties) t3 += t * t * t - t;
   return { R, C: t3 / (12 * (d.N - 1)) };
 }
 
@@ -397,7 +398,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
   const z = idx.map((j) => {
     const nj = d.n[j]!;
     const pair = [...d.groups[0]!, ...d.groups[j]!];
-    const r = rank(pair);
+    const { ranks: r, ties } = rankAndTies(pair);
     let rankSumControl = 0;
     for (let a = 0; a < n1; a++) rankSumControl += r[a]!;
     const S = n1 + nj;
@@ -405,7 +406,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
     const uControl = n1 * nj + (n1 * (n1 + 1)) / 2 - rankSumControl;
     const uGroup = n1 * nj + (nj * (nj + 1)) / 2 - rankSumGroup;
     let t3 = 0;
-    for (const t of tieCounts(pair)) t3 += t * t * t - t;
+    for (const t of ties) t3 += t * t * t - t;
     const v = ((n1 * nj) / (S * (S - 1))) * ((S * S * S - S) / 12 - t3 / 12);
     const stat = (Math.min(uControl, uGroup) - (n1 * nj) / 2) / Math.sqrt(v);
     return rankSumControl < rankSumGroup ? -stat : stat;
@@ -440,14 +441,14 @@ export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[], options: G
     const ni = d.n[i]!;
     const nj = d.n[j]!;
     const both = [...d.groups[i]!, ...d.groups[j]!];
-    const r = rank(both);
+    const { ranks: r, ties } = rankAndTies(both);
     let ri = 0;
     for (let a = 0; a < ni; a++) ri += r[a]!;
     const ui = ri - (ni * (ni + 1)) / 2;
     const u = Math.min(ui, ni * nj - ui);
     const S = ni + nj;
     let t3 = 0;
-    for (const t of tieCounts(both)) t3 += t * t * t - t;
+    for (const t of ties) t3 += t * t * t - t;
     const v = ((ni * nj) / (S * (S - 1))) * ((S * S * S - S) / 12 - t3 / 12);
     return (Math.SQRT2 * (u - (ni * nj) / 2)) / Math.sqrt(v);
   });

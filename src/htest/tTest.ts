@@ -15,7 +15,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
-import { completePairs, dropNaN, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
+import { completePairs, dropNaN, ldexp, meanVariance, pairedDifferences, satterthwaiteDfSe, scaleToUnit } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
@@ -159,60 +159,22 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   }
   const muS = ldexp(mu, -k);
 
+  const { mx, my, df, stdErr: se, method } = tTestMoments(xs, yv, paired, varEqual);
+  let stdErr = se;
   let tstat: number;
-  let df: number;
-  let stdErr: number;
   let estimate: number | number[];
   let estimateNames: string | string[];
-  let method: string;
   let nullValueName: string;
-
-  const nx = xs.length;
-  // With equal variances a two-sample test needs only 1 observation per sample (3 in all); otherwise 2 in each
-  const pooled = yv !== undefined && varEqual;
-  if (nx < 1 || (!pooled && nx < 2)) throw new Error("not enough 'x' observations");
-  const mx = mean(xs);
-  const vx = nx > 1 ? variance(xs) : NaN;
-  if (yv === undefined) {
-    df = nx - 1;
-    stdErr = Math.sqrt(vx / nx);
-    // A standard error of 0 is constant data also when the mean is 0 (R's test 0 < 0 lets [0, 0] through to NaN; #314)
-    if (stdErr === 0 || stdErr < 10 * Number.EPSILON * Math.abs(mx)) throw new Error("data are essentially constant");
+  if (my === undefined) {
     tstat = (mx - muS) / stdErr;
-    method = paired ? "Paired t-test" : "One Sample t-test";
     estimate = mx;
     estimateNames = paired ? "mean difference" : "mean of x";
     nullValueName = paired ? "mean difference" : "mean";
   } else {
-    const ny = yv.length;
-    if (ny < 1 || (!varEqual && ny < 2)) throw new Error("not enough 'y' observations");
-    if (varEqual && nx + ny < 3) throw new Error("not enough observations");
-    const my = mean(yv);
-    const vy = ny > 1 ? variance(yv) : NaN;
-    method = `${varEqual ? "" : "Welch"} Two Sample t-test`;
+    tstat = (mx - my - muS) / stdErr;
     estimate = [mx, my];
     estimateNames = ["mean of x", "mean of y"];
     nullValueName = "difference in means";
-    if (varEqual) {
-      df = nx + ny - 2;
-      // A sample of size 1 contributes nothing to the pooled sum of squares
-      let v = 0;
-      if (nx > 1) v += (nx - 1) * vx;
-      if (ny > 1) v += (ny - 1) * vy;
-      v /= df;
-      stdErr = Math.sqrt(v * (1 / nx + 1 / ny));
-    } else {
-      const sx = vx / nx;
-      const sy = vy / ny;
-      // as R, the standard error from the two standard errors (sqrt of the scaled variances is exact: the scale is
-      // 2^-2k)
-      stdErr = Math.sqrt(Math.sqrt(sx) ** 2 + Math.sqrt(sy) ** 2);
-      df = satterthwaiteDfSe([sx, sy], [nx - 1, ny - 1]);
-    }
-    if (stdErr === 0 || stdErr < 10 * Number.EPSILON * Math.max(Math.abs(mx), Math.abs(my))) {
-      throw new Error("data are essentially constant");
-    }
-    tstat = (mx - my - muS) / stdErr;
   }
 
   // The ends are R's mu + (t ± q) stdErr (the same bits as R where its parts are). That cancels where mu or t stdErr is
@@ -262,6 +224,61 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
     stdError: stdErr,
     warnings: [],
   }, usage);
+}
+
+/** {@link tTestMoments}: my and vy for two samples only; a variance is NaN for one observation */
+interface TTestMoments {
+  mx: number;
+  vx: number;
+  my?: number;
+  vy?: number;
+  df: number;
+  stdErr: number;
+  method: string;
+}
+
+/**
+ * The means, variances, degrees of freedom and standard error of a t test, with its errors, from the samples (without
+ * NaN) already scaled by one power of 2; xs are the differences for the paired test. tTOST uses them too (1.49.1)
+ */
+export function tTestMoments(xs: readonly number[], yv: readonly number[] | undefined, paired: boolean, varEqual: boolean): TTestMoments {
+  const nx = xs.length;
+  // With equal variances a two-sample test needs only 1 observation per sample (3 in all); otherwise 2 in each
+  const pooled = yv !== undefined && varEqual;
+  if (nx < 1 || (!pooled && nx < 2)) throw new Error("not enough 'x' observations");
+  const { mean: mx, variance: vx } = meanVariance(xs);
+  if (yv === undefined) {
+    const stdErr = Math.sqrt(vx / nx);
+    // A standard error of 0 is constant data also when the mean is 0 (R's test 0 < 0 lets [0, 0] through to NaN; #314)
+    if (stdErr === 0 || stdErr < 10 * Number.EPSILON * Math.abs(mx)) throw new Error("data are essentially constant");
+    return { mx, vx, df: nx - 1, stdErr, method: paired ? "Paired t-test" : "One Sample t-test" };
+  }
+  const ny = yv.length;
+  if (ny < 1 || (!varEqual && ny < 2)) throw new Error("not enough 'y' observations");
+  if (varEqual && nx + ny < 3) throw new Error("not enough observations");
+  const { mean: my, variance: vy } = meanVariance(yv);
+  let df: number;
+  let stdErr: number;
+  if (varEqual) {
+    df = nx + ny - 2;
+    // A sample of size 1 contributes nothing to the pooled sum of squares
+    let v = 0;
+    if (nx > 1) v += (nx - 1) * vx;
+    if (ny > 1) v += (ny - 1) * vy;
+    v /= df;
+    stdErr = Math.sqrt(v * (1 / nx + 1 / ny));
+  } else {
+    const sx = vx / nx;
+    const sy = vy / ny;
+    // as R, the standard error from the two standard errors (sqrt of the scaled variances is exact: the scale is
+    // 2^-2k)
+    stdErr = Math.sqrt(Math.sqrt(sx) ** 2 + Math.sqrt(sy) ** 2);
+    df = satterthwaiteDfSe([sx, sy], [nx - 1, ny - 1]);
+  }
+  if (stdErr === 0 || stdErr < 10 * Number.EPSILON * Math.max(Math.abs(mx), Math.abs(my))) {
+    throw new Error("data are essentially constant");
+  }
+  return { mx, vx, my, vy, df, stdErr, method: `${varEqual ? "" : "Welch"} Two Sample t-test` };
 }
 
 /** t.test from a formula: the default form on the data the formula selects, with the estimates named after the levels */

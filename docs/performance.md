@@ -164,33 +164,33 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 |---|---|---|
 | `pnorm` | 13.5 KB | 4.7 KB |
 | `setSeed`, `rnorm` | 14.9 KB | 5.2 KB |
-| `solve` / `svd` / `eigen` | 14.9 / 14.5 / 22.0 KB | 4.9 / 4.9 / 7.6 KB |
-| `wilcoxTest` | 88.5 KB | 32.7 KB |
-| `fisherTest` | 76.5 KB | 32.4 KB |
-| `tTest` | 114.3 KB | 46.2 KB |
+| `solve` / `svd` / `eigen` | 15.0 / 14.5 / 22.0 KB | 4.9 / 4.9 / 7.6 KB |
+| `wilcoxTest` | 89.6 KB | 33.2 KB |
+| `fisherTest` | 76.6 KB | 32.4 KB |
+| `tTest` | 115.0 KB | 46.5 KB |
 | `qbeta` | 109.3 KB | 47.4 KB |
 | `pt`, `qt` | 100.7 KB | 44.0 KB |
-| `glm`, `glmSummary` / `glm` with all its methods | 149.7 / 193.1 KB | 57.2 / 75.5 KB |
-| everything in the main entry point | 1523.4 KB | 557.7 KB |
-| `@numero-uno-jpn/rstats/distributions` (all of it) | 290.8 KB | 111.6 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1287.6 KB | 477.5 KB |
+| `glm`, `glmSummary` / `glm` with all its methods | 150.1 / 193.6 KB | 57.4 / 75.7 KB |
+| everything in the main entry point | 1528.9 KB | 560.2 KB |
+| `@numero-uno-jpn/rstats/distributions` (all of it) | 290.9 KB | 111.6 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1293.2 KB | 480.1 KB |
 | `@numero-uno-jpn/rstats/linalg` (all of it) | 80.7 KB | 28.3 KB |
-| `@numero-uno-jpn/rstats/descriptive` (all of it) | 257.6 KB | 102.3 KB |
+| `@numero-uno-jpn/rstats/descriptive` (all of it) | 260.6 KB | 103.6 KB |
 | `@numero-uno-jpn/rstats/numerics` (all of it) | 108.6 KB | 42.1 KB |
 | `@numero-uno-jpn/rstats/special` (all of it) | 79.3 KB | 34.2 KB |
-| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 105.7 / 230.0 KB | 37.2 / 91.5 KB |
-| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 172.9 / 224.4 KB | 65.8 / 86.6 KB |
-| `@numero-uno-jpn/rstats/mixed` (all of it) | 575.8 KB | 221.4 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 172.3 / 212.6 KB | 66.2 / 83.9 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 80.7 / 81.2 KB | 28.7 / 28.9 KB |
+| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 106.1 / 230.4 KB | 37.4 / 91.6 KB |
+| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 173.3 / 224.8 KB | 65.9 / 86.7 KB |
+| `@numero-uno-jpn/rstats/mixed` (all of it) | 577.5 KB | 222.1 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 172.7 / 213.0 KB | 66.4 / 84.1 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 81.0 / 81.5 KB | 28.8 / 29.0 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 47.9 / 135.5 KB | 16.6 / 56.2 KB |
-| `@numero-uno-jpn/rstats/regression` (all of it) | 625.8 KB | 234.6 KB |
-| `@numero-uno-jpn/rstats/multivariate` (all of it) | 265.1 KB | 101.7 KB |
-| `@numero-uno-jpn/rstats/timeseries` (all of it) | 406.6 KB | 161.6 KB |
-| `@numero-uno-jpn/rstats/smoothing` (all of it) | 191.1 KB | 78.5 KB |
-| `@numero-uno-jpn/rstats/causal` (all of it) | 282.7 KB | 111.0 KB |
-| `@numero-uno-jpn/rstats/plot` (all of it) | 510.0 KB | 195.4 KB |
-| `@numero-uno-jpn/rstats/emmeans` (all of it) | 375.4 KB | 146.0 KB |
+| `@numero-uno-jpn/rstats/regression` (all of it) | 626.4 KB | 234.8 KB |
+| `@numero-uno-jpn/rstats/multivariate` (all of it) | 266.3 KB | 102.2 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 409.5 KB | 162.8 KB |
+| `@numero-uno-jpn/rstats/smoothing` (all of it) | 192.3 KB | 79.0 KB |
+| `@numero-uno-jpn/rstats/causal` (all of it) | 285.4 KB | 112.1 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 512.9 KB | 196.6 KB |
+| `@numero-uno-jpn/rstats/emmeans` (all of it) | 377.2 KB | 146.7 KB |
 | `@numero-uno-jpn/rstats/io` (all of it) | 191.9 KB | 59.2 KB |
 | `@numero-uno-jpn/rstats/format` (all of it) | 742.1 KB | 200.1 KB |
 | `@numero-uno-jpn/rstats/locales` (all of it) | 265.2 KB | 74.2 KB |

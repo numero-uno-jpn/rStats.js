@@ -48,6 +48,8 @@ interface InfluenceBase {
   /** each row's row in the QR (-1 for a row it left out) */
   qrRow: number[];
   qr: QR | undefined;
+  /** the rows of Q (qRows), for the leverages and the changes of the coefficients */
+  Q: number[][];
   rank: number;
   d: number;
   /** the dispersion is known (1): sigma(i) is 1 in dfbetas, dffits and rstudent */
@@ -82,7 +84,7 @@ function lmBase(fit: LmResult): InfluenceBase {
   const piv = fit.qr.pivot.slice(0, fit.rank).sort((a, b) => a - b);
   const names = (fit as LmResult & { coefNames?: string[] }).coefNames;
   return {
-    h, r: zeroTiny(r, fit.rank), rs: r, qrRow, qr: fit.qr, rank: fit.rank, d: fit.dfResidual, fixed: false, coefScale: 1,
+    h, r: zeroTiny(r, fit.rank), rs: r, qrRow, qr: fit.qr, Q, rank: fit.rank, d: fit.dfResidual, fixed: false, coefScale: 1,
     coefNames: piv.map((j) => names?.[j] ?? (fit.intercept && j === 0 ? "(Intercept)" : `x${fit.intercept ? j : j + 1}`)),
   };
 }
@@ -97,7 +99,8 @@ function zeroTiny(r: number[], rank: number): number[] {
 function glmBase(given: GlmResult): InfluenceBase {
   // on the scaled fit (scaledView): every measure but dfbeta has no units; dfbeta is scaled back by 2^k
   const { fit, k } = scaledView(given);
-  const h = glmHatvaluesRows(fit);
+  const Q = qRows(fit.qr, fit.rank);
+  const h = glmHatvaluesRows(fit, Q);
   const qrRow = glmQrRows(fit);
   const pearson = glmResidualsRows(fit, { type: "pearson" });
   const r: number[] = [], rs: number[] = [];
@@ -109,7 +112,7 @@ function glmBase(given: GlmResult): InfluenceBase {
   const piv = fit.qr === undefined ? [] : fit.qr.pivot.slice(0, fit.rank).sort((a, b) => a - b);
   const names = fit.model.columnNames;
   return {
-    h, r: zeroTiny(r, fit.rank), rs, qrRow, qr: fit.qr, rank: fit.rank, d: fit.dfResidual,
+    h, r: zeroTiny(r, fit.rank), rs, qrRow, qr: fit.qr, Q, rank: fit.rank, d: fit.dfResidual,
     // (binomial and poisson only: on a fit of glmNb, whose summary holds the dispersion at 1, R's rstudent, dffits,
     // covratio and dfbetas still divide by the leave-one-out sigma)
     fixed: familyOf(fit).fixedDispersion === true && fit.family !== "negative.binomial", coefScale: 2 ** k, coefNames: piv.map((j) => names[j] ?? `x${j}`),
@@ -134,9 +137,8 @@ function sigmaRatios(b: InfluenceBase): { s: number; ratio: number[] } {
 
 /** R^-1 q_i for each row, as columns of the coefficients in their order (the aliased ones left out) */
 function rInvQ(b: InfluenceBase): number[][] {
-  const { qr, rank, qrRow } = b;
+  const { qr, Q, rank, qrRow } = b;
   if (qr === undefined || rank === 0) return qrRow.map(() => []);
-  const Q = qRows(qr, rank);
   const R = qr.qr;
   // the order of the output columns: the pivoted positions sorted by their column
   const order = Array.from({ length: rank }, (_, j) => j).sort((a, c) => qr.pivot[a]! - qr.pivot[c]!);

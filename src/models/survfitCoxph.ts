@@ -278,7 +278,9 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   // (the maps from the rows the fit uses: experiments/debug144-log.md S6)
   const maps = (x[0] ?? []).map((_, j) => columnMap(rows.map((i) => x[i]![j]!)));
   const scaledX = x.map((r) => r.map((v, j) => maps[j]!(v ?? NaN)));
-  const work = unreported(() => coxph(time, status, scaledX, coxOptions));
+  // (columns that need no rescaling: the fit above is the same)
+  const same = scaledX.every((r, i) => r.every((v, j) => Object.is(v, x[i]![j] ?? NaN)));
+  const work = same ? fit : unreported(() => coxph(time, status, scaledX, coxOptions));
   const p = work.coefficients.length;
   const beta = work.coefficients.map((b) => (Number.isFinite(b) ? b : 0));
   // the variance of the fit as R keeps it in `var`: the robust one when the fit uses it

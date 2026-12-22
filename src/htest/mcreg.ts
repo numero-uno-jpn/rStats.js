@@ -47,7 +47,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { qt1 } from "../distributions/t.js";
 import { quantile } from "../descriptive/quantile.js";
 import { RNGkind, getRandomSeed, isRandomSeeded, setRandomSeed, setSeed, unifIndex } from "../random/rng.js";
-import { ldexp, ldexpWide, meanDD, scaleToUnit, standardDeviation } from "../internal/summary.js";
+import { ldexp, ldexpAll, ldexpWide, meanDD, scaleToUnit, standardDeviation } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { roundHalfEven } from "../internal/integer.js";
@@ -1138,8 +1138,8 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
   // scaled back by 2^(ky - kx), the intercept by 2^ky
   const common = scaleToUnit([xa, ya]);
   const [kx, ky] = !pabaLike ? [scaleToUnit([xa]).k, scaleToUnit([ya]).k] : [common.k, common.k];
-  const xs = !pabaLike ? xa.map((v) => ldexp(v, -kx)) : common.groups[0]!;
-  const ys = !pabaLike ? ya.map((v) => ldexp(v, -ky)) : common.groups[1]!;
+  const xs = !pabaLike ? ldexpAll(xa, -kx) : common.groups[0]!;
+  const ys = !pabaLike ? ldexpAll(ya, -ky) : common.groups[1]!;
   // the scaled error ratio, kept from 0 and Infinity (a ratio beyond 2^±1000 of the scaled data is the limit itself to
   // far below the rounding of the sums)
   const lambda = Math.min(Math.max(ldexpWide(errorRatio, 2 * (ky - kx)), Number.MIN_VALUE), 2 ** 1000);

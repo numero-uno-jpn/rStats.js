@@ -24,7 +24,7 @@ import { rangeExponent } from "../linalg/matrix.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { kenwardRoger, type KenwardRoger } from "./kenwardRoger.js";
 import { attachState, stateOf } from "../internal/fitState.js";
-import { ldexp } from "../internal/summary.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
 import { checkLmerOptions, extremeColumnExponents, lmerInternals, logicalOption, thetaColumnExponents, type LmerResult } from "./lmer.js";
 import { varparDerivatives } from "./mixedDerivatives.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
@@ -130,7 +130,7 @@ export function satterthwaiteAt(
   let top = 0;
   for (const v of structure.y) top = Math.max(top, Math.abs(v));
   const scale = top > 2 ** 500 || top < 2 ** -500 ? Math.floor(Math.log2(top)) : 0;
-  const scaledY = scale === 0 ? structure : { ...structure, y: structure.y.map((v) => ldexp(v, -scale)) };
+  const scaledY = scale === 0 ? structure : { ...structure, y: ldexpAll(structure.y, -scale) };
   // columns of X of extreme scale divided by powers of 2 (exact; see LmerSatterthwaite.xScale): otherwise nothing changes
   const xScale = extremeColumnExponents(structure.x, structure.xColNames.length);
   const st = xScale.every((e) => e === 0) ? scaledY : { ...scaledY, x: scaledY.x.map((row) => row.map((v, k) => ldexp(v, -xScale[k]!))) };

@@ -10,10 +10,11 @@ import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { chol, chol2inv } from "../linalg/chol.js";
-import { ldexp } from "../internal/summary.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
 import { eigen } from "../linalg/eigen.js";
 import { solve } from "../linalg/solve.js";
 import { reported, unreported } from "../internal/warnings.js";
+import { memoizeVector } from "../internal/memoize.js";
 import { uniroot } from "../internal/uniroot.js";
 import { formatDigits } from "../htest/core/simulate.js";
 import type { Sample } from "../htest/types.js";
@@ -27,7 +28,7 @@ import { lmerHypotheses, type FixedEffectsDescription, type HypothesisType } fro
 import {
   CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
-  type ClmLink, type ClmProblem, type ClmThreshold,
+  type ClmEvaluation, type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
 import { withoutNaAction } from "./naAction.js";
@@ -510,7 +511,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const S = Sraw.map((r) => sKeep.map((j, k) => ldexp(r[j]!, -sExp[k]!)));
   const wPos = weightsAll.filter((w) => w > 0);
   const wExp = Math.round(Math.log2(wPos.reduce((s, w) => s + w / wPos.length, 0)));
-  const weights = weightsAll.map((w) => ldexp(w, -wExp));
+  const weights = ldexpAll(weightsAll, -wExp);
   const problem: ClmProblem = { link, y, J, tJac, N, X, S, offset, scaleOffset, weights };
   const sizes = clmSizes(problem);
 
@@ -1290,11 +1291,11 @@ export interface ClmConfintResult extends DataUsageResult {
 }
 
 /** The negative log-likelihood (internal) maximised with one parameter fixed */
-function profileFit(s: ClmState, idx: number, value: number, start: readonly number[]): { value: number; psi: number[] } {
+function profileFit(s: ClmState, evaluate: (psi: readonly number[]) => ClmEvaluation, idx: number, value: number, start: readonly number[]): { value: number; psi: number[] } {
   const psi = start.slice();
   psi[idx] = value;
   const fixed = psi.map((_, j) => j === idx);
-  const r = newtonFit((p) => clmEvaluate(s.problem, p), psi, { fixed, ridge: ldexp(1, -s.wExp) });
+  const r = newtonFit(evaluate, psi, { fixed, ridge: ldexp(1, -s.wExp) });
   return { value: r.evaluation.value, psi: r.psi };
 }
 
@@ -1358,8 +1359,9 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     const seInt = Math.sqrt(s.vInternal[k]![k]!);
     if (!Number.isFinite(seInt)) return [NaN, NaN];
     let warm = s.psi.slice();
+    const evaluate = memoizeVector((p) => clmEvaluate(s.problem, p));
     const root = (b: number): number => {
-      const r = profileFit(s, k, b, warm);
+      const r = profileFit(s, evaluate, k, b, warm);
       warm = r.psi;
       const lr = Math.max(0, 2 * (r.value - nll0) * wScale);
       return Math.sign(b - hat) * Math.sqrt(lr);

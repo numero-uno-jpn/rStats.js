@@ -20,10 +20,10 @@ import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import { rangeExponent, type MatrixInput } from "../linalg/matrix.js";
 import { qr, qrCoef, qrResid, type QR } from "../linalg/qr.js";
-import { ldexp, norm2, scaleToUnit } from "../internal/summary.js";
+import { ldexp, ldexpAll, norm2, scaleToUnit } from "../internal/summary.js";
 import { maxOf } from "../internal/extremes.js";
 import { ddAdd, ddDiv, ddMul, ddMulNum, ddSub, type DD } from "../special/dd.js";
-import { ddLeastSquares, ddSqrt, ddSqrtWeights, ddSumSquares } from "./ddLeastSquares.js";
+import { addColumn, ddLeastSquaresSplit, ddSqrt, ddSqrtWeights, residualsOf, scaledSplit, split, sumSquaresSplit, weightedMean, weightedSquares, type Split } from "./ddLeastSquares.js";
 import type { Sample } from "../htest/types.js";
 import { offsetVariables, parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -313,7 +313,10 @@ function lmMatrix(x: MatrixInput | Sample, y: Sample, options: LmOptions): LmRes
   const Wall = wsAll?.filter((_, i) => keep[i]);
   // negative weights among the rows kept only, as the formula interface and R (#455)
   if (Wall?.some((w) => w < 0)) throw new RangeError("missing or negative weights not allowed");
-  const Xall = xr.filter((_, i) => keep[i]).map((r) => (intercept ? [1, ...r] : r));
+  const Xall: number[][] = [];
+  xr.forEach((r, i) => {
+    if (keep[i]) Xall.push(intercept ? [1, ...r] : r);
+  });
   const Yall = ys.filter((_, i) => keep[i]);
   const core = fitLm(Xall, Yall, Wall, intercept);
   const result = core.result;
@@ -345,57 +348,39 @@ export interface LmCore {
 function preciseFit(Xall: number[][], Yall: number[], WallGiven: number[] | undefined, kw: number, fitRows: number[], q: QR, intercept: boolean) {
   const rank = q.rank;
   const piv = q.pivot.slice(0, rank);
-  const Wall = WallGiven?.map((v) => ldexp(v, -kw));
+  const Wall = WallGiven && ldexpAll(WallGiven, -kw);
   // sqrt(w 2^-kw); where w 2^-kw falls below the normal range, sqrt(w) 2^(-kw/2) (#194: with weights 1e308 and
   // 1e-308, 1e-308 2^-1022 underflowed to 0 before the square root and the row was left out, its column aliased)
-  const sw = ddSqrtWeights(Wall === undefined ? undefined : fitRows.map((i) => Wall[i]!), fitRows.length).map((s, k) => {
-    if (WallGiven === undefined || Wall === undefined) return s;
+  const sw = WallGiven === undefined || Wall === undefined ? undefined : split(ddSqrtWeights(fitRows.map((i) => Wall[i]!), fitRows.length).map((s, k) => {
     const w = WallGiven[fitRows[k]!]!;
     if (w === 0 || Wall[fitRows[k]!]! >= MIN_NORMAL) return s;
     const r = ddSqrt([w, 0]);
     return [ldexp(r[0], -kw / 2), ldexp(r[1], -kw / 2)] as DD;
-  });
+  }));
   // a column whose largest entry is outside [2^-256, 2^256] divided by its power of 2 (exact; Q'y does not change, the
   // coefficient is divided back): its squares underflowed in the decomposition (#194, a column of 1e-308 sqrt(w)
   // gave the norm 0 and NaN coefficients)
   const cols = piv.map((j) => {
-    const c = fitRows.map((i, k) => ddMulNum(sw[k]!, Xall[i]![j]!));
-    const e = rangeExponent(c.map((d) => d[0]));
-    return { c: e === 0 ? c : c.map((d): DD => [ldexp(d[0], -e), ldexp(d[1], -e)]), e };
+    const c = scaledSplit(sw, fitRows.map((i) => Xall[i]![j]!));
+    const e = rangeExponent(c.h);
+    return { c: e === 0 ? c : { h: c.h.map((v) => ldexp(v, -e)), l: c.l.map((v) => ldexp(v, -e)) }, e };
   });
-  const { qty, coef: coefScaled } = ddLeastSquares(cols.map(({ c }) => c), fitRows.map((i, k) => ddMulNum(sw[k]!, Yall[i]!)));
+  const { qty, coef: coefScaled } = ddLeastSquaresSplit(cols.map(({ c }) => c), scaledSplit(sw, fitRows.map((i) => Yall[i]!)));
   const coef = coefScaled.map((b, k): DD => (cols[k]!.e === 0 ? b : [ldexp(b[0], -cols[k]!.e), ldexp(b[1], -cols[k]!.e)]));
   const coefficients = Xall[0]?.map(() => NaN) ?? [];
   piv.forEach((j, k) => (coefficients[j] = coef[k]![0]));
   // fitted values x'b of every row (aliased coefficients count as 0)
-  const fitted: DD[] = Xall.map((r) => {
-    let f: DD = [0, 0];
-    piv.forEach((j, k) => (f = ddAdd(f, ddMulNum(coef[k]!, r[j]!))));
-    return f;
-  });
-  const rss = ddSumSquares(qty, rank)[0];
+  const fitted: Split = { h: new Float64Array(Xall.length), l: new Float64Array(Xall.length) };
+  piv.forEach((j, k) => addColumn(fitted, coef[k]!, Xall, j));
+  const rss = sumSquaresSplit(qty, rank)[0];
   // model sum of squares (about the weighted mean with an intercept)
-  const w = fitRows.map((i) => Wall?.[i] ?? 1);
-  let center: DD = [0, 0];
-  if (intercept) {
-    let sw0: DD = [0, 0];
-    let sf: DD = [0, 0];
-    fitRows.forEach((i, k) => {
-      sw0 = ddAdd(sw0, [w[k]!, 0]);
-      sf = ddAdd(sf, ddMulNum(fitted[i]!, w[k]!));
-    });
-    center = ddDiv(sf, sw0);
-  }
-  let mss: DD = [0, 0];
-  fitRows.forEach((i, k) => {
-    const d = ddSub(fitted[i]!, center);
-    mss = ddAdd(mss, ddMulNum(ddMul(d, d), w[k]!));
-  });
+  const w = Wall && fitRows.map((i) => Wall[i]!);
+  const mss = weightedSquares(fitted, intercept ? weightedMean(fitted, fitRows, w) : [0, 0], fitRows, w);
   return {
     coefficients,
-    fittedValues: fitted.map((f) => f[0]),
-    residuals: fitted.map((f, i) => ddSub([Yall[i]!, 0], f)[0]),
-    effects: qty.map((e) => e[0]),
+    fittedValues: Array.from(fitted.h),
+    residuals: residualsOf(Yall, fitted),
+    effects: Array.from(qty.h),
     rss,
     mss: mss[0],
   };
@@ -412,16 +397,16 @@ function preciseFit(Xall: number[][], Yall: number[], WallGiven: number[] | unde
 export function fitLm(Xall: number[][], Yall: number[], Wall: number[] | undefined, intercept: boolean, precise = false): LmCore {
   const k = scaleToUnit([Yall.filter((_, i) => Wall === undefined || Wall[i]! !== 0)]).k;
   if (k === 0) return zeroWeightRows(fitLmUnit(Xall, Yall, Wall, intercept, precise), Xall, Yall, Wall);
-  const core = fitLmUnit(Xall, Yall.map((v) => ldexp(v, -k)), Wall, intercept, precise);
+  const core = fitLmUnit(Xall, ldexpAll(Yall, -k), Wall, intercept, precise);
   const r = core.result;
   const back = (v: number): number => ldexp(v, k);
   r.coefficients = r.coefficients.map(back);
-  r.residuals = r.residuals.map(back);
-  r.fittedValues = r.fittedValues.map(back);
+  r.residuals = ldexpAll(r.residuals, k);
+  r.fittedValues = ldexpAll(r.fittedValues, k);
   r.sigma = back(r.sigma);
   r.coefTable.estimate = r.coefTable.estimate.map(back);
   r.coefTable.stdError = r.coefTable.stdError.map(back);
-  return zeroWeightRows({ ...core, effects: core.effects.map(back), rss: ldexp(core.rss, 2 * k), yScale: k, rssScaled: core.rss }, Xall, Yall, Wall);
+  return zeroWeightRows({ ...core, effects: ldexpAll(core.effects, k), rss: ldexp(core.rss, 2 * k), yScale: k, rssScaled: core.rss }, Xall, Yall, Wall);
 }
 
 /**
@@ -467,8 +452,8 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
   if (Yall.length === 0) throw new RangeError("0 (non-NA) cases");
   // the fit uses the rows of non-zero weight only
   const fitRow = Yall.map((_, i) => Wall === undefined || Wall[i]! !== 0);
-  const X = Xall.filter((_, i) => fitRow[i]);
-  const Y = Yall.filter((_, i) => fitRow[i]);
+  const X = Wall === undefined ? Xall : Xall.filter((_, i) => fitRow[i]);
+  const Y = Wall === undefined ? Yall : Yall.filter((_, i) => fitRow[i]);
   const W = Wall?.filter((_, i) => fitRow[i]);
   const n = Y.length;
   if (n === 0) throw new RangeError("all weights are zero");

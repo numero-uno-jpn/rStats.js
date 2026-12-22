@@ -29,6 +29,9 @@ against R and are not a priority.
 
 ## Status
 
+1.49.1: speed only, the same bits: means, centrings, fits and likelihoods that one call computed twice, and the sorts of long data
+(experiments/dup1491-log.md; scripts/duplicate-work.mjs counts such work).
+
 1.49.0: words and sources. The words of `format`'s output that named the wrong meaning of an English word, corrected in eight
 languages (and in English itself); the texts of the forms in rStats-CS in eight languages on the same footing, with the
 meanings of the ambiguous words (spec/rstats-cs/locales); the bibliography of the functions on the API pages

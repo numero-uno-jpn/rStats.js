@@ -62,12 +62,12 @@ export function ddLeastSquaresMulti(
 // a third of it allocating and collecting the arrays; experiments/w147/w1num/c7-mm.mts)
 
 /** A column as its high and low parts */
-interface Split {
+export interface Split {
   h: Float64Array;
   l: Float64Array;
 }
 
-const split = (c: readonly DD[]): Split => {
+export const split = (c: readonly DD[]): Split => {
   const h = new Float64Array(c.length);
   const l = new Float64Array(c.length);
   c.forEach((v, i) => {
@@ -184,11 +184,23 @@ function ddLeastSquaresFast(
   y: readonly DD[],
   vectors: readonly (readonly DD[])[],
 ): { fit: DDLeastSquares; qtv: DD[][] } {
-  const n = y.length;
-  const p = Math.min(cols.length, n);
-  const a = cols.map(split);
   const b = split(y);
   const extra = vectors.map(split);
+  const coef = reflectInPlace(cols.map(split), b, extra);
+  return { fit: { qty: joined(b), coef }, qtv: extra.map(joined) };
+}
+
+/** {@link ddLeastSquares} of columns and a response held as high and low parts, which are overwritten: y becomes Q'y */
+export function ddLeastSquaresSplit(cols: readonly Split[], y: Split): { qty: Split; coef: DD[] } {
+  if (isDoubleDouble()) return { coef: reflectInPlace(cols, y, []), qty: y };
+  const { fit } = ddLeastSquaresPlain(cols.map(joined), joined(y), []);
+  return { coef: fit.coef, qty: split(fit.qty) };
+}
+
+/** The reflections of the columns a applied to a, b and extra in place; returns the coefficients of b on the columns */
+function reflectInPlace(a: readonly Split[], b: Split, extra: readonly Split[]): DD[] {
+  const n = b.h.length;
+  const p = Math.min(a.length, n);
   const diag: DD[] = [];
   for (let k = 0; k < p; k++) {
     const v = a[k]!;
@@ -211,7 +223,7 @@ function ddLeastSquaresFast(
       const f = ddDiv(dot(vh, vl, c.h, c.l, k, n), denom);
       axpy(f[0], f[1], vh, vl, c.h, c.l, k, n);
     };
-    for (let j = k + 1; j < cols.length; j++) reflect(a[j]!);
+    for (let j = k + 1; j < a.length; j++) reflect(a[j]!);
     reflect(b);
     for (const c of extra) reflect(c);
     diag.push([-alpha[0], -alpha[1]]);
@@ -222,7 +234,7 @@ function ddLeastSquaresFast(
     for (let k = j + 1; k < p; k++) s = ddSub(s, ddMul([a[k]!.h[j]!, a[k]!.l[j]!], coef[k]!));
     coef[j] = ddDiv(s, diag[j]!);
   }
-  return { fit: { qty: joined(b), coef }, qtv: extra.map(joined) };
+  return coef;
 }
 
 /** The decomposition on arrays of double-double numbers (and with double-double switched off, src/special/dd.ts) */
@@ -276,4 +288,160 @@ export function ddSumSquares(v: readonly DD[], from = 0, to = v.length): DD {
   let s: DD = ZERO;
   for (let i = from; i < to; i++) s = ddAdd(s, ddMul(v[i]!, v[i]!));
   return s;
+}
+
+// The steps of ddMulNum, ddAdd, ddSub and ddMul (src/special/dd.ts) on numbers, the result in H and L: the same
+// operations in the same order without an array per value, for the loops over the rows of a fit
+let H = 0;
+let L = 0;
+
+function mul(a0: number, a1: number, b0: number, b1: number, on: boolean): void {
+  const p = a0 * b0;
+  if (!on || !Number.isFinite(p)) {
+    H = p;
+    L = 0;
+    return;
+  }
+  const t = SPLITTER * a0;
+  const ah = t - (t - a0);
+  const al = a0 - ah;
+  const u = SPLITTER * b0;
+  const bh = u - (u - b0);
+  const bl = b0 - bh;
+  let e = ah * bh - p + ah * bl + al * bh + al * bl;
+  if (!Number.isFinite(e)) e = prodErrScaled(a0, b0);
+  const v = e + (a0 * b1 + a1 * b0);
+  H = p + v;
+  L = v - (H - p);
+}
+
+/** ddMulNum: the error term has a1 b alone (not a0 0 + a1 b, which is NaN for no finite value but may differ in a zero's sign) */
+function mulNum(a0: number, a1: number, b: number, on: boolean): void {
+  const p = a0 * b;
+  if (!on || !Number.isFinite(p)) {
+    H = p;
+    L = 0;
+    return;
+  }
+  const t = SPLITTER * a0;
+  const ah = t - (t - a0);
+  const al = a0 - ah;
+  const u = SPLITTER * b;
+  const bh = u - (u - b);
+  const bl = b - bh;
+  let e = ah * bh - p + ah * bl + al * bh + al * bl;
+  if (!Number.isFinite(e)) e = prodErrScaled(a0, b);
+  const v = e + a1 * b;
+  H = p + v;
+  L = v - (H - p);
+}
+
+/** ddAdd (ddSub(a, b) is add(a, -b): dd.ts forms it so) */
+function add(a0: number, a1: number, b0: number, b1: number, on: boolean): void {
+  const s = a0 + b0;
+  if (!on || !Number.isFinite(s)) {
+    H = s;
+    L = 0;
+    return;
+  }
+  const bb = s - a0;
+  const e = a0 - (s - bb) + (b0 - bb);
+  const t = a1 + b1;
+  const cc = t - a1;
+  const f = a1 - (t - cc) + (b1 - cc);
+  const u = e + t;
+  const v = s + u;
+  const w = u - (v - s) + f;
+  H = v + w;
+  L = w - (H - v);
+}
+
+/** The values s_k v_k: ddMulNum(s_k, v_k) for every k, s_k = 1 without s */
+export function scaledSplit(s: Split | undefined, v: ArrayLike<number>): Split {
+  const on = isDoubleDouble();
+  const n = v.length;
+  const h = new Float64Array(n);
+  const l = new Float64Array(n);
+  for (let k = 0; k < n; k++) {
+    mulNum(s === undefined ? 1 : s.h[k]!, s === undefined ? 0 : s.l[k]!, v[k]!, on);
+    h[k] = H;
+    l[k] = L;
+  }
+  return { h, l };
+}
+
+/** f_i = ddAdd(f_i, ddMulNum(c, x[i][j])) for every row i */
+export function addColumn(f: Split, c: DD, x: readonly (readonly number[])[], j: number): void {
+  const on = isDoubleDouble();
+  const [c0, c1] = c;
+  const { h, l } = f;
+  for (let i = 0; i < h.length; i++) {
+    mulNum(c0, c1, x[i]![j]!, on);
+    add(h[i]!, l[i]!, H, L, on);
+    h[i] = H;
+    l[i] = L;
+  }
+}
+
+/** The mean of f over rows with the weights w (1 without w): sum ddMulNum(f_i, w_k) / sum w_k */
+export function weightedMean(f: Split, rows: readonly number[], w: readonly number[] | undefined): DD {
+  const on = isDoubleDouble();
+  let w0 = 0;
+  let w1 = 0;
+  let s0 = 0;
+  let s1 = 0;
+  for (let k = 0; k < rows.length; k++) {
+    const i = rows[k]!;
+    const wk = w === undefined ? 1 : w[k]!;
+    add(w0, w1, wk, 0, on);
+    w0 = H;
+    w1 = L;
+    mulNum(f.h[i]!, f.l[i]!, wk, on);
+    add(s0, s1, H, L, on);
+    s0 = H;
+    s1 = L;
+  }
+  return ddDiv([s0, s1], [w0, w1]);
+}
+
+/** sum ddMulNum(d d, w_k), d = ddSub(f_i, center), over rows */
+export function weightedSquares(f: Split, center: DD, rows: readonly number[], w: readonly number[] | undefined): DD {
+  const on = isDoubleDouble();
+  let s0 = 0;
+  let s1 = 0;
+  for (let k = 0; k < rows.length; k++) {
+    const i = rows[k]!;
+    add(f.h[i]!, f.l[i]!, -center[0], -center[1], on);
+    mul(H, L, H, L, on);
+    mulNum(H, L, w === undefined ? 1 : w[k]!, on);
+    add(s0, s1, H, L, on);
+    s0 = H;
+    s1 = L;
+  }
+  return [s0, s1];
+}
+
+/** The high parts of ddSub([y_i, 0], f_i) */
+export function residualsOf(y: readonly number[], f: Split): number[] {
+  const on = isDoubleDouble();
+  const out = new Array<number>(y.length);
+  for (let i = 0; i < y.length; i++) {
+    add(y[i]!, 0, -f.h[i]!, -f.l[i]!, on);
+    out[i] = H;
+  }
+  return out;
+}
+
+/** {@link ddSumSquares} of values held as high and low parts */
+export function sumSquaresSplit({ h, l }: Split, from = 0): DD {
+  const on = isDoubleDouble();
+  let s0 = 0;
+  let s1 = 0;
+  for (let i = from; i < h.length; i++) {
+    mul(h[i]!, l[i]!, h[i]!, l[i]!, on);
+    add(s0, s1, H, L, on);
+    s0 = H;
+    s1 = L;
+  }
+  return [s0, s1];
 }

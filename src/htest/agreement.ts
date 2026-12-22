@@ -14,7 +14,7 @@ import { cor, cov } from "../descriptive/cov.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { pnorm } from "../distributions/normal.js";
 import { numberLevels } from "../internal/levels.js";
-import { mean, satterthwaiteDf, scaleToUnit, sum, variance } from "../internal/summary.js";
+import { mean, meanVariance, satterthwaiteDf, scaleToUnit, sum, variance } from "../internal/summary.js";
 import { eigen } from "../linalg/eigen.js";
 import { solve } from "../linalg/solve.js";
 import { qr, qrResid } from "../linalg/qr.js";
@@ -315,9 +315,10 @@ export function icc(ratings: readonly (readonly number[])[], options: IccOptions
   if (!(r0 >= -1 && r0 < 1)) throw new RangeError("'r0' must be in [-1, 1)");
   const alpha = 1 - confLevel;
   // mean squares from sample variances
-  const msr = variance(rows.map((r) => mean(r))) * k;
+  const byRow = rows.map((r) => meanVariance(r));
+  const msr = variance(byRow.map((r) => r.mean)) * k;
   const msc = variance(cols.map((c) => mean(c))) * n;
-  const msw = mean(rows.map((r) => variance(r)));
+  const msw = mean(byRow.map((r) => r.variance));
   const ssTotal = variance(rows.flat()) * (n * k - 1);
   // the residual sum of squares by subtraction; where it cancels to below 2^-20 of the total (or to 0 or less) it
   // is formed directly from the residuals in double-double (#392: subject and rater effects of 1e8 with an

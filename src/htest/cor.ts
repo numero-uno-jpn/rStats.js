@@ -29,11 +29,12 @@
 // Hence R's t statistic and p-value deviate strongly when r is near ±1 (judged against the oracle reference values)
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
-import { center, completePairs, rank, tieCounts, sumProducts3 } from "../internal/summary.js";
+import { center, completePairs, rank, tieCounts, sumProducts3, type Center } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { correlationData } from "./testFormula.js";
 import { reported } from "../internal/warnings.js";
@@ -156,6 +157,11 @@ export function pearsonDD(x: readonly number[], y: readonly number[]): DD {
   const dx = center(x);
   const dy = center(y);
   if (dx === undefined || dy === undefined) return [NaN, 0];
+  return pearsonOf(dx, dy);
+}
+
+/** {@link pearsonDD} of two vectors given by their centerings (at least 2 values), for several pairs of the same vectors */
+export function pearsonOf(dx: Center, dy: Center): DD {
   // (the sums sxy, sxx, syy of ddAdd and ddMul on the deviations, formed in one loop: 1.37.1)
   const [sxy, sxx, syy] = sumProducts3(dx, dy);
   if (sxx[0] === 0 || syy[0] === 0) return [NaN, 0];
@@ -547,8 +553,8 @@ function corTestSamples(x: Sample, y: Sample, options: CorTestOptions): CorTestR
   }
 
   // spearman
-  const rx = rank(xs);
-  const ry = rank(ys);
+  const { ranks: rx, ties: tx } = rankAndTies(xs);
+  const { ranks: ry, ties: ty } = rankAndTies(ys);
   const rho = pearsonDD(rx, ry);
   const n3 = n * n * n - n;
   const S = (n3 * (1 - rho[0])) / 6;
@@ -565,7 +571,7 @@ function corTestSamples(x: Sample, y: Sample, options: CorTestOptions): CorTestR
   };
   // rho is NaN only where the ranks of x or y are constant (n >= 2)
   if (Number.isNaN(rho[0])) return reported("corTest", { ...base, pValue: NaN, warnings: [SD_ZERO] });
-  const ties = tieCounts(xs).length > 0 || tieCounts(ys).length > 0;
+  const ties = tx.length > 0 || ty.length > 0;
   // R's exact is TRUE by default for Spearman, whatever n (above 1290 its pspearman takes the t approximation)
   if (ties && (options.exact ?? true)) base.warnings = [TIES];
   const exact = options.exact ?? n <= 1290;

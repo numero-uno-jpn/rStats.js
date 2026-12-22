@@ -228,12 +228,16 @@ export function cuminc(
     source: i,
   })).sort((a, b) => a.time - b.time);
   const curves: CumincCurve[] = [];
+  // the rows and the Kaplan-Meier curve (of any event) of each group: the same for every cause
+  const groups = gs.labels.map((_, g) => {
+    const rr = rows.filter((r) => r.group === g);
+    return { rr, km: kaplanMeierUnmerged(rr.map((r) => r.time), rr.map((r) => (r.status === cencodeValue ? 0 : 1))) };
+  });
   for (const cause of causes) {
     const causeText = levelText(cause);
     for (let g = 0; g < gs.labels.length; g++) {
-      const rr = rows.filter((r) => r.group === g);
+      const { rr, km } = groups[g]!;
       const maxTime = rr.reduce((m, r) => Math.max(m, r.time), -Infinity);
-      const km = kaplanMeierUnmerged(rr.map((r) => r.time), rr.map((r) => (r.status === cencodeValue ? 0 : 1)));
       const times = [0];
       const ests = [0];
       const vars = [0];

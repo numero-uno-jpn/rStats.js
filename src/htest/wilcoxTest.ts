@@ -28,6 +28,7 @@
 //   The two-sample interval is clamped at the ends and the confidence level is kept
 
 // generated: na-normalize.mjs (import)
+import { meanRank, rankAndTies, ranksFromRuns, runsOf, tiesOfRuns } from "../internal/sortNumbers.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { psignrank1, qsignrank1 } from "../distributions/signrank.js";
 import { pwilcox1, qwilcox1 } from "../distributions/wilcox.js";
@@ -36,7 +37,6 @@ import {
   completePairs,
   dropNaN,
   mean,
-  rank as rankPlain,
   tieCounts,
 } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -295,7 +295,12 @@ function signifRank(v: number): number {
 
 /** The ranks of the values rounded to digitsRank significant digits (R's rank(signif(v, digits.rank))) */
 function rank(v: readonly number[]): number[] {
-  return rankPlain(digitsRank === Infinity ? v : v.map(signifRank));
+  return ranked(v).ranks;
+}
+
+/** {@link rank} with the sizes of the groups of ties, in ascending order */
+function ranked(v: readonly number[]): { ranks: number[]; ties: number[] } {
+  return rankAndTies(digitsRank === Infinity ? v : v.map(signifRank));
 }
 
 interface Context {
@@ -419,16 +424,16 @@ function checkedCost(cost: { steps: number; size: number }, what: string): numbe
 
 // ---- One-sample / paired (signed rank test) ----
 
-/** Signed rank statistic of x - d (zeros removed): [V - expectation, standard deviation] */
-function signedRankStat(x: readonly number[]): [number, number, number] {
+/** Signed rank statistic of x - d (zeros removed): [V, V - expectation, standard deviation, whether there are ties] */
+function signedRankStat(x: readonly number[]): [number, number, number, boolean] {
   const n = x.length;
-  const r = rank(x.map(Math.abs));
+  const { ranks: r, ties: sizes } = ranked(x.map(Math.abs));
   let v = 0;
   for (let i = 0; i < n; i++) if (x[i]! > 0) v += r[i]!;
   let ties = 0;
-  for (const t of tieCounts(r)) ties += t * t * t - t;
+  for (const t of sizes) ties += t * t * t - t;
   const sigma = Math.sqrt((n * (n + 1) * (2 * n + 1)) / 24 - ties / 48);
-  return [v, v - (n * (n + 1)) / 4, sigma];
+  return [v, v - (n * (n + 1)) / 4, sigma, sizes.length > 0];
 }
 
 function signedRank(
@@ -461,8 +466,8 @@ function signedRank(
 
   if (exact) {
     // Pratt: the zeros take the smallest ranks of |x|, add nothing to V and are not among the scores
-    const r = rank(x.map(Math.abs));
-    const ties = tieCounts(r).length > 0;
+    const { ranks: r, ties: sizes } = ranked(x.map(Math.abs));
+    const ties = sizes.length > 0;
     let V = 0;
     for (let i = 0; i < x.length; i++) if (x[i]! > 0) V += r[i]!;
     const method = "Wilcoxon signed rank exact test";
@@ -499,8 +504,7 @@ function signedRank(
   const n = nonzero.length;
   // only zero differences: nothing to rank (R returns a p-value of NaN)
   if (n === 0) throw new RangeError("no non-zero differences for the signed rank test");
-  const [V, dz, sigma] = signedRankStat(nonzero);
-  const ties = tieCounts(rank(nonzero.map(Math.abs))).length > 0;
+  const [V, dz, sigma, ties] = signedRankStat(nonzero);
   // the Edgeworth terms only without ties and zeros (R)
   const terms = ties || zeroes ? Math.min(ctx.correct, 0) : ctx.correct;
   const z = (dz - correction(dz, alternative, terms >= 0)) / sigma;
@@ -602,37 +606,16 @@ interface Shifted {
  * Mid-ranks of v (no NaN) and a key of their multiset: the runs of ties in sorted order (the mid-ranks follow from
  * them). From a native sort and binary searches, as the interval's scan does this at every shift
  */
-function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string } {
+function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string; ties: number[] } {
   if (digitsRank !== Infinity) v = v.map(signifRank);
-  const n = v.length;
-  const sorted = Float64Array.from(v).sort();
-  const ranks = new Array<number>(n);
-  for (let i = 0; i < n; i++) {
-    const a = v[i]!;
-    let lo = 0;
-    let hi = n;
-    while (lo < hi) {
-      const m = (lo + hi) >>> 1;
-      if (sorted[m]! < a) lo = m + 1;
-      else hi = m;
-    }
-    let up = lo;
-    hi = n;
-    while (up < hi) {
-      const m = (up + hi) >>> 1;
-      if (sorted[m]! <= a) up = m + 1;
-      else hi = m;
-    }
-    ranks[i] = (lo + 1 + up) / 2;
-  }
+  const runs = runsOf(v);
   let key = "";
-  for (let i = 0; i < n; ) {
-    let j = i;
-    while (j + 1 < n && sorted[j + 1] === sorted[i]) j++;
+  for (let u = 0; u < runs.count; u++) {
+    const i = runs.first[u]!;
+    const j = runs.last[u]!;
     if (j > i) key += `${i}:${j - i + 1},`;
-    i = j + 1;
   }
-  return { ranks, key };
+  return { ranks: ranksFromRuns(v, runs, meanRank), key, ties: tiesOfRuns(runs) };
 }
 
 /**
@@ -858,14 +841,14 @@ function signedRankNormalCI(x: readonly number[], ctx: Context): CIPart {
 // ---- Two-sample (rank sum test) ----
 
 /** Rank sum statistic from the pooled mid-ranks r (x first): [W, W - expectation, standard deviation, ties] */
-function rankSumFromRanks(r: readonly number[], nx: number): [number, number, number, boolean] {
+function rankSumFromRanks({ ranks: r, ties: sizes = tieCounts(r) }: { ranks: readonly number[]; ties?: readonly number[] }, nx: number): [number, number, number, boolean] {
   const N = r.length;
   const ny = N - nx;
   let s = 0;
   for (let i = 0; i < nx; i++) s += r[i]!;
   const W = s - (nx * (nx + 1)) / 2;
   let ties = 0;
-  for (const t of tieCounts(r)) ties += t * t * t - t;
+  for (const t of sizes) ties += t * t * t - t;
   const sigma = Math.sqrt(((nx * ny) / 12) * (N + 1 - ties / (N * (N - 1))));
   return [W, W - (nx * ny) / 2, sigma, ties > 0];
 }
@@ -875,7 +858,7 @@ function rankSumStat(
   x: readonly number[],
   y: readonly number[],
 ): [number, number, number] {
-  const [W, dz, sigma] = rankSumFromRanks(rank([...x, ...y]), x.length);
+  const [W, dz, sigma] = rankSumFromRanks(ranked([...x, ...y]), x.length);
   return [W, dz, sigma];
 }
 
@@ -917,12 +900,8 @@ function pooledRanksHalf(h: readonly number[], y: readonly number[]): number[] {
  * at an infinite shift of the conditional interval's search) is ranked after all others, in order, as R's rank does
  * there (na.last = TRUE)
  */
-function pooledRanks(x: readonly number[], y: readonly number[], d: number): number[] {
-  return pooledRanksAndKey(x, y, d).ranks;
-}
-
-/** pooledRanks with the key of their multiset (ranksAndKey's, or the sorted ranks on the rare paths) */
-function pooledRanksAndKey(x: readonly number[], y: readonly number[], d: number): { ranks: number[]; key: string } {
+/** with the key of their multiset (ranksAndKey's, or the sorted ranks on the rare paths, without the sizes of the ties) */
+function pooledRanksAndKey(x: readonly number[], y: readonly number[], d: number): { ranks: number[]; key: string; ties?: number[] } {
   const e = x.map((v) => v - d);
   if (e.some((v) => Number.isNaN(v))) {
     const keep = e.map((v, i) => [v, i] as const).filter(([v]) => !Number.isNaN(v));
@@ -953,8 +932,9 @@ function rankSum(
   const nx = x.length;
   const ny = y.length;
   const exact = exactOpt ?? (nx < 50 && ny < 50);
-  const r = pooledRanks(x, y, mu);
-  const [W, dz, sigma, ties] = rankSumFromRanks(r, nx);
+  const pooled = pooledRanksAndKey(x, y, mu);
+  const r = pooled.ranks;
+  const [W, dz, sigma, ties] = rankSumFromRanks(pooled, nx);
 
   let pValue: number;
   let method: string;
@@ -1095,9 +1075,13 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
     );
     return (centre - correction(centre, alternative, corr)) / sigma;
   };
+  // the statistic at the two ends, once for each kind of correction
+  const ends = new Map<boolean, [number, number]>();
   const crossing = (z: number, corr: boolean): number => {
-    const fLo = stat(lo, corr) - z;
-    const fHi = stat(hi, corr) - z;
+    const [sLo, sHi] = ends.get(corr) ?? [stat(lo, corr), stat(hi, corr)];
+    ends.set(corr, [sLo, sHi]);
+    const fLo = sLo - z;
+    const fHi = sHi - z;
     if (Number.isNaN(fLo) || Number.isNaN(fHi)) {
       throw new Error("cannot compute the confidence interval because all observations are tied");
     }

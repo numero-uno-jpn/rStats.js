@@ -14,9 +14,9 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
-import { kendall, pearsonDD, type CorMethod } from "../htest/cor.js";
+import { kendall, pearsonDD, pearsonOf, type CorMethod } from "../htest/cor.js";
 import type { Sample } from "../htest/types.js";
-import { covariance } from "../internal/summary.js";
+import { center, covariance, covarianceOf, type Center } from "../internal/summary.js";
 import { rank } from "./rank.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import type { NamedMatrix } from "../models/aovTables.js";
@@ -181,7 +181,20 @@ function matrixOf(xc: readonly number[][], yc0: readonly number[][] | undefined,
     if (correlation) return pearsonDD(a, b)[0];
     return a.length < 2 ? NaN : covariance(a, b);
   };
-  return xc.map((a) => yc.map((b) => entry(a, b)));
+  if (method === "kendall" || (use === "pairwise.complete.obs" && anyMissing)) return xc.map((a) => yc.map((b) => entry(a, b)));
+  // the same rows for every pair: each variable is ranked and centred once, not once per pair, and a matrix against
+  // itself has its entries computed on one side of the diagonal (1.49.1; undefined: a missing or an infinite value)
+  const prepare = (c: readonly number[]): Center | undefined => {
+    const v = pick(c);
+    if (v.length < 2 || v.some((t) => Number.isNaN(t))) return undefined;
+    return center(method === "spearman" ? rank(v) : v);
+  };
+  const xs = xc.map(prepare);
+  const ys = yc0 === undefined ? xs : yc0.map(prepare);
+  const of = (a: Center | undefined, b: Center | undefined): number => (a === undefined || b === undefined ? NaN : correlation ? pearsonOf(a, b)[0] : covarianceOf(a, b));
+  const out: number[][] = [];
+  xs.forEach((a, i) => out.push(ys.map((b, j) => (yc0 === undefined && j < i ? out[j]![i]! : of(a, b)))));
+  return out;
 }
 
 /** cov and cor: the options in the place of `y`, data frames or arrays */

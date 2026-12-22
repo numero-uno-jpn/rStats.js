@@ -11,7 +11,7 @@
 
 import { pf1 } from "../distributions/f.js";
 import { levelText, numberLevels } from "../internal/levels.js";
-import { ldexp, scaleToUnit } from "../internal/summary.js";
+import { ldexp, ldexpAll, scaleToUnit } from "../internal/summary.js";
 import { chol } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr } from "../linalg/qr.js";
@@ -328,7 +328,7 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
   idOrder.forEach((id, k) => { if (removed.has(id)) subjects0.drop(k, "missing", options.id); });
   usage.parts.set("subject", subjects0);
   const dvExp = scaleToUnit([dvUsed.filter((_, i) => !removed.has(ids[i]!))]).k;
-  const dv = dvExp === 0 ? dvUsed : dvUsed.map((v) => ldexp(v, -dvExp));
+  const dv = dvExp === 0 ? dvUsed : ldexpAll(dvUsed, -dvExp);
   const unscale = (v: number): number => ldexp(v, 2 * dvExp);
   // 5. the wide data (means of the rows of an id and a cell)
   const nc = cells.length;

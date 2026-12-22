@@ -31,7 +31,7 @@ import { naNumbers, naOptions } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { logFactorialTable, MAX_TABLE_TOTAL, rcont2 } from "../random/r2dtable.js";
 import { sampleIntReplaceDrawer } from "../random/sample.js";
-import { ldexp, productOver, squareOver } from "../internal/summary.js";
+import { ldexp, ldexpAll, productOver, squareOver } from "../internal/summary.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import { ddAdd, ddDiv, ddMul, ddSub, type DD } from "../special/dd.js";
 import { simulatedMethod } from "./core/simulate.js";
@@ -309,7 +309,7 @@ function goodnessOfFit(x: number[], options: ChisqTestOptions): ChisqTestResult 
     // divided by Inf and became 0: p = c(1e308, 1e308) gave statistic Inf, p-value 0; R too; issue #303)
     const total = ddSum(p);
     const e = total < Infinity ? 0 : Math.ceil(Math.log2(k));
-    const ps = e === 0 ? p : p.map((v) => ldexp(v, -e));
+    const ps = e === 0 ? p : ldexpAll(p, -e);
     const s = e === 0 ? total : ddSum(ps);
     p = ps.map((v) => v / s);
   } else if (Math.abs(ddSum(p) - 1) > Math.sqrt(Number.EPSILON)) {
@@ -319,10 +319,10 @@ function goodnessOfFit(x: number[], options: ChisqTestOptions): ChisqTestResult 
   // cannot overflow; the statistic is scaled back by 2^s and the residuals by 2^(s/2). With s = 0 (the total finite)
   // the values are those of the plain counts
   const s = n < Infinity ? 0 : 2 * Math.ceil(Math.log2(k) / 2);
-  const xs = s === 0 ? x : x.map((v) => ldexp(v, -s));
+  const xs = s === 0 ? x : ldexpAll(x, -s);
   const ns = s === 0 ? n : ddSum(xs);
   const Es = p.map((v) => ns * v);
-  const E = s === 0 ? Es : Es.map((e) => ldexp(e, s));
+  const E = s === 0 ? Es : ldexpAll(Es, s);
   checkExpected(E);
   const Vs = p.map((v, i) => Es[i]! * (1 - v));
   const stat = ldexp(ddSum(xs.map((v, i) => squareOver(v - Es[i]!, Es[i]!))), s);
@@ -347,8 +347,8 @@ function goodnessOfFit(x: number[], options: ChisqTestOptions): ChisqTestResult 
     pValue,
     observed: x,
     expected: E,
-    residuals: xs.map((v, i) => ldexp((v - Es[i]!) / Math.sqrt(Es[i]!), s / 2)),
-    stdres: xs.map((v, i) => ldexp((v - Es[i]!) / Math.sqrt(Vs[i]!), s / 2)),
+    residuals: ldexpAll(xs.map((v, i) => (v - Es[i]!) / Math.sqrt(Es[i]!)), s / 2),
+    stdres: ldexpAll(xs.map((v, i) => (v - Es[i]!) / Math.sqrt(Vs[i]!)), s / 2),
     ftResiduals: freemanTukeyResiduals(x, E),
     warnings: Number.isFinite(df) && E.some((e) => e < 5) ? [APPROXIMATION] : [],
   };

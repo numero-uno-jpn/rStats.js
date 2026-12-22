@@ -11,11 +11,12 @@
 //   W_t = 12 S / (m^2 (n^3 - n) - m sum T_j), T_j = sum (t^3 - t) of rater j; chi-squared m (n - 1) W on n - 1 df.
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf, qf } from "../distributions/f.js";
-import { ldexp, rank, tieCounts } from "../internal/summary.js";
+import { ldexp, rank } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import type { GroupLabel, GroupLevelsOptions } from "./groups.js";
 import { allPairs, layout, levelsLayout, lowerTable, pooled, withLayoutUsage, type PMCMRResult } from "./multipleComparisons.js";
@@ -250,9 +251,9 @@ export function kendallW(ratings: readonly (readonly number[])[], options: Kenda
   let tieSum = 0;
   for (let j = 0; j < m; j++) {
     const col = rows.map((r) => r[j]!);
-    const rk = rank(col);
+    const { ranks: rk, ties } = rankAndTies(col);
     for (let i = 0; i < n; i++) sums[i]! += rk[i]!;
-    for (const t of tieCounts(col)) tieSum += t * t * t - t;
+    for (const t of ties) tieSum += t * t * t - t;
   }
   // the rank sums are multiples of 1/2 and their mean m (n + 1) / 2: the deviations are exact for moderate sizes
   const mean = (m * (n + 1)) / 2;

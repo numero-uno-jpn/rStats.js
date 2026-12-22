@@ -94,6 +94,20 @@ function convert(
     const values = Array.from(col);
     return { v: { kind: "numeric", values }, missing: values.map((x) => Number.isNaN(x)) };
   }
+  // a column of numbers (and missing values) in one pass
+  if (levels === undefined) {
+    const raw = col as ArrayLike<unknown>;
+    const values = new Array<number>(raw.length);
+    const missing = new Array<boolean>(raw.length);
+    let i = 0;
+    for (; i < raw.length; i++) {
+      const x = raw[i] ?? NaN;
+      if (typeof x !== "number") break;
+      values[i] = x;
+      missing[i] = Number.isNaN(x);
+    }
+    if (i === raw.length) return { v: { kind: "numeric", values }, missing };
+  }
   const vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
   // a missing value is null, NaN or undefined in a column of any kind (as the formula's own columns,
   // src/models/formulaExpr.ts; a NaN or undefined in a string column threw "mixes string and number values", 1.43.0)

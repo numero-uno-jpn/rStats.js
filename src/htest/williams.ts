@@ -18,10 +18,11 @@
 //   from it, p = mean(|t*| >= |t|); the first dose's p-value is the two-sided normal one), as PMCMRplus.
 
 // generated: na-normalize.mjs (import)
+import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
-import { rank, tieCounts } from "../internal/summary.js";
+import { rank } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { sample } from "../random/sample.js";
 import { formatR } from "./core/simulate.js";
@@ -266,7 +267,7 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
   for (let i = 1; i <= m; i++) {
     Ni += n[i]!;
     const sub = all.slice(0, Ni);
-    const r = rank(sub);
+    const { ranks: r, ties } = rankAndTies(sub);
     const R: number[] = [];
     let pos = 0;
     for (let j = 0; j <= i; j++) {
@@ -276,7 +277,7 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
       R.push(s / n[j]!);
     }
     let t3 = 0;
-    for (const t of tieCounts(sub)) t3 += t * t * t - t;
+    for (const t of ties) t3 += t * t * t - t;
     const v = (Ni * (Ni + 1)) / 12 - t3 / (12 * (Ni - 1));
     let best = alternative === "greater" ? -Infinity : Infinity;
     for (let u = 1; u <= i; u++) {

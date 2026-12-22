@@ -13,6 +13,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { orderStatistics, sortNumbers } from "../internal/sortNumbers.js";
 import {
   ldexp,
   scaleToUnit,
@@ -203,7 +204,7 @@ export function mean(x: Sample, options: MeanOptions = {}): number
     // ?mean: values of trim outside [0, 0.5] are taken as the nearest end; 0.5 trims to the median
     if (trim >= 0.5) return median(v);
     const lo = Math.floor(n * trim);
-    const s = v.slice().sort((a, b) => a - b);
+    const s = sortNumbers(v);
     return meanOf(s.slice(lo, n - lo));
   }
   return meanOf(v);
@@ -352,11 +353,11 @@ export function median(x: Sample, options: NaRmOptions = {}): number
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined || v.length === 0) return NaN;
-  const s = v.slice().sort((a, b) => a - b);
-  const h = Math.floor(s.length / 2);
-  if (s.length % 2 === 1) return s[h]!;
+  const at = orderStatistics(v);
+  const h = Math.floor(v.length / 2);
+  if (v.length % 2 === 1) return at(h)!;
   // the mean of the two middle values, without overflow
-  return meanOf([s[h - 1]!, s[h]!]);
+  return meanOf([at(h - 1)!, at(h)!]);
 }
 
 /**

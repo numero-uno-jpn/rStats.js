@@ -11,7 +11,7 @@
 import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
-import { covariance, dropNaN, scaleToUnit, standardize, variance } from "../internal/summary.js";
+import { center, covarianceOf, dropNaN, scaleToUnit, standardize, variance } from "../internal/summary.js";
 import type { HTest, Sample } from "./types.js";
 import { reported } from "../internal/warnings.js";
 import { attachUsage, sampleUsage } from "../internal/dataUsage.js";
@@ -195,7 +195,8 @@ export function sfTest(x: Sample): NormalityTestResult {
   const xu = scaleToUnit([xs]).groups[0]!;
   // a squared correlation: the three moments are rounded separately, so the quotient can exceed 1 by an ulp for data
   // almost affine in the scores, where log(1 - W) was NaN (#384); at most 1, as R's cor()
-  const w = Math.min(covariance(xu, q) ** 2 / (variance(xu) * variance(q)), 1);
+  const [cx, cq] = [center(xu)!, center(q)!];
+  const w = Math.min(covarianceOf(cx, cq) ** 2 / (covarianceOf(cx, cx) * covarianceOf(cq, cq)), 1);
   const u = Math.log(n);
   const v = Math.log(u);
   const mu = -1.2725 + 1.0521 * (v - u);

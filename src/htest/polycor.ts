@@ -22,6 +22,7 @@ import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
 import { pearsonDD } from "./cor.js";
 import { numberLevels } from "../internal/levels.js";
 import { ldexp, mean, scaleToUnit, sum, variance } from "../internal/summary.js";
+import { memoizeVector } from "../internal/memoize.js";
 import { optimize } from "../numerics/integrate.js";
 import { solve } from "../linalg/solve.js";
 import { formatR } from "./core/simulate.js";
@@ -551,10 +552,10 @@ export function polychor(
   const extend = (cuts: readonly number[]): number[] => [-Infinity, ...cuts, Infinity];
   const innerRow = rowCuts.slice(1, r);
   const innerCol = colCuts.slice(1, c);
-  const evaluate = (theta: readonly number[]): LogLikelihood =>
+  const evaluate = memoizeVector((theta): LogLikelihood =>
     ML
       ? polychoricLogLik(tab, extend(theta.slice(1, r)), extend(theta.slice(r)), theta[0]!, true)
-      : polychoricLogLik(tab, rowCuts, colCuts, theta[0]!, false);
+      : polychoricLogLik(tab, rowCuts, colCuts, theta[0]!, false));
   const { theta, at, bounded } = maximiseLogLik(evaluate, ML ? [twoStep, ...innerRow, ...innerCol] : [twoStep]);
   const rho = theta[0]!;
   if (bounded) warnings.push(inadmissibleWarning(rho));

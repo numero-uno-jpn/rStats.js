@@ -289,6 +289,10 @@ function refitTerms(ctx: Context, labels: readonly string[], rows?: readonly num
   return fit;
 }
 
+/** Whether rows are all the rows of the data (whose columns are of one length): a fit restricted to them is the fit of the data */
+const wholeData = (ctx: Context, rows: readonly number[]): boolean =>
+  rows.length === ctx.nAll && Object.values(ctx.data).every((c) => (c as ArrayLike<unknown> | undefined)?.length === ctx.nAll);
+
 const rowsOf = (fit: StepModel): number[] => (isGlmFit(fit) ? fit.model.rows : fit.rows);
 /** The number of residuals (rows used, weight-0 rows included) */
 const nResiduals = (fit: StepModel): number => rowsOf(fit).length;
@@ -511,7 +515,7 @@ function addRows(ctx: Context, fit: StepModel, adds: readonly Term[], k: number,
   if (isGlmFit(base) && base !== fit) none.aic = noneRow(fit, k, scale).aic;
   const out: Row[] = [none];
   for (const t of adds) {
-    const m = refitTerms(ctx, [...fit.termLabels, t.label], rows, fit);
+    const m = refitTerms(ctx, [...fit.termLabels, t.label], wholeData(ctx, rows) ? undefined : rows, fit);
     addWarnings(warnings, m);
     out.push(candidateRow(none, t.label, devianceOf(m), rankOf(m), m.dfResidual, true, k, scale, isGlmFit(m) ? NaN : logRss(m), m));
   }
@@ -766,7 +770,10 @@ function search<F extends StepModel>(fit: F, data: DataFrame, options: StepOptio
     const best = sorted[0]!;
     const dropped = best.label.startsWith("- ");
     const label = best.label.slice(2);
-    const next = dropped ? refitTerms(ctx, current.termLabels.filter((l) => l !== label)) : refitTerms(ctx, [...current.termLabels, label]);
+    // (an added term: add1's fit where it was made on the whole data, by the same call as here; not glmNb's, which
+    // holds theta there)
+    const added = !dropped && !ctx.nb && best.fit !== undefined && wholeData(ctx, rowsOf(best.fit)) ? best.fit : undefined;
+    const next = added ?? refitTerms(ctx, dropped ? current.termLabels.filter((l) => l !== label) : [...current.termLabels, label]);
     addWarnings(warnings, next);
     move(next, best.label, dropped);
     moves++;
