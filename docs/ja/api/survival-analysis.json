@@ -132,52 +132,52 @@
   "ConcordanceOptions#summary": {
     "hash": "412dd6aab1fd",
     "en": "Options of {@link concordance}.",
-    "ja": ""
+    "ja": "{@link concordance} のオプションです。"
   },
   "ConcordanceOptions.reverse#summary": {
     "hash": "0b5b6ada019b",
     "en": "`true` when a larger score means a shorter survival (a risk score, R's `reverse = TRUE`); the default `false` is\nfor a score that is larger for longer survival.",
-    "ja": ""
+    "ja": "スコアが大きいほど生存が短いとき (リスクスコア。R の `reverse = TRUE`) は `true` です。既定の `false` は、生存が長いほどスコアが大きい場合のものです。"
   },
   "ConcordanceOptions.strata#summary": {
     "hash": "400d1a386f5f",
     "en": "Strata (R's `strata()`): only the pairs within a stratum count.",
-    "ja": ""
+    "ja": "層です (R の `strata()`)。同じ層の中の組だけを数えます。"
   },
   "ConcordanceOptions.weights#summary": {
     "hash": "0ad8101ffe27",
     "en": "Case weights (R's `weights`): a pair has the weight of the product of the two. Default 1.",
-    "ja": ""
+    "ja": "観測値の重みです (R の `weights`)。組の重みは 2 つの重みの積です。既定は 1 です。"
   },
   "ConcordanceResult#summary": {
     "hash": "0557eeacac07",
     "en": "Result of {@link concordance}.",
-    "ja": ""
+    "ja": "{@link concordance} の結果です。"
   },
   "ConcordanceResult.concordance#summary": {
     "hash": "a0030f45a11b",
     "en": "The concordance, (concordant + tiedX / 2) / (concordant + discordant + tiedX)",
-    "ja": ""
+    "ja": "一致度です。(concordant + tiedX / 2) / (concordant + discordant + tiedX) です。"
   },
   "ConcordanceResult.count#summary": {
     "hash": "2d77b826cec4",
     "en": "The sums of the pair weights (the counts of pairs without weights)",
-    "ja": ""
+    "ja": "組の重みの合計です (重みがないときは組の数)。"
   },
   "ConcordanceResult.n#summary": {
     "hash": "f5d2c177012e",
     "en": "The number of observations used",
-    "ja": ""
+    "ja": "使われた観測値の数です。"
   },
   "ConcordanceResult.std#summary": {
     "hash": "aff3c5ea8313",
     "en": "The standard error, the square root of `var`",
-    "ja": ""
+    "ja": "標準誤差で、`var` の平方根です。"
   },
   "ConcordanceResult.var#summary": {
     "hash": "8eaec7b85413",
     "en": "The variance of `concordance` (the infinitesimal jackknife, R's `var`)",
-    "ja": ""
+    "ja": "`concordance` の分散です (無限小のジャックナイフ。R の `var`)。"
   },
   "CoxZphOptions#summary": {
     "hash": "56a1c697e03f",
@@ -387,7 +387,7 @@
   "CoxphFormulaResult.strataShort#summary": {
     "hash": "245d0941dc62",
     "en": "With strata() of factor or character variables only: the strata's labels by their levels alone (R's short labels, the names survfit uses).",
-    "ja": ""
+    "ja": "因子または文字の変数の strata() だけのとき: 水準だけで表した層のラベルです (R の短いラベル。survfit が使う名前)。"
   },
   "CoxphFormulaResult.survInfo#summary": {
     "hash": "81141b6d5497",
@@ -532,8 +532,7 @@
   "CoxphOptions.ties#summary": {
     "hash": "b021c4712020",
     "en": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror.",
-    "ja": "同順位のイベント時刻の扱い。既定は `\"efron\"`。",
-    "stale": true
+    "ja": "同順位のイベント時刻の扱いです。既定は `\"efron\"` です。`\"exact\"` は正確な (離散時間の条件付きロジスティックの) 部分尤度で、リスク集合のうち同順位の数のすべての部分集合にわたる和です。イベント時刻ごとに O(m d p^2) です (m はリスク集合の大きさ、d は同順位のイベント数)。観測値の重みとロバスト分散はエラーで、スコア、dfbeta、Schoenfeld、尺度化 Schoenfeld の各残差、`coxZph`、frailty の項もエラーです (R と同じ)。和が溢れるほど大きなリスク集合もエラーです。"
   },
   "CoxphOptions.weights#summary": {
     "hash": "7bf6493b04b2",
@@ -558,14 +557,12 @@
   "CoxphResidualsOptions.type#summary": {
     "hash": "0615666feccb",
     "en": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"`, `\"dfbetas\"`, `\"martingale\"`, `\"deviance\"`,\n`\"schoenfeld\"`, `\"scaledsch\"` or `\"partial\"`. Required.",
-    "ja": "残差の種類です (R の `type`)。`\"score\"`、`\"dfbeta\"`、`\"dfbetas\"` のいずれかです。必須です。",
-    "stale": true
+    "ja": "残差の種類です (R の `type`): `\"score\"`、`\"dfbeta\"`、`\"dfbetas\"`、`\"martingale\"`、`\"deviance\"`、\n`\"schoenfeld\"`、`\"scaledsch\"`、`\"partial\"` のいずれかです。必須です。"
   },
   "CoxphResidualsOptions.weighted#summary": {
     "hash": "526d89410afa",
     "en": "Multiply by the case weights (R's `weighted`). Default `true` for `\"dfbeta\"` and `\"dfbetas\"` and `false` for the\nothers, as R.",
-    "ja": "観測値の重みを掛けます (R の `weighted`)。既定は `\"score\"` では `false`、`\"dfbeta\"` と\n`\"dfbetas\"` では `true` です (R と同じ)。",
-    "stale": true
+    "ja": "観測値の重みを掛けます (R の `weighted`)。既定は `\"dfbeta\"` と `\"dfbetas\"` では `true`、\nほかでは `false` です (R と同じ)。"
   },
   "CoxphResult#summary": {
     "hash": "ecaaa3580a90",
@@ -1615,7 +1612,7 @@
   "SurvfitCoxphAt.strata#summary": {
     "hash": "1b8cf9dcdd0a",
     "en": "With strata: the stratum of each row (each stratum read at the times up to its last time).",
-    "ja": ""
+    "ja": "層があるとき: 各行の層です (各層は、その最後の時刻までの時刻で読みます)。"
   },
   "SurvfitCoxphAt.surv#summary": {
     "hash": "cd8de3398876",
@@ -1655,7 +1652,7 @@
   "SurvfitCoxphFitOptions.scale#summary": {
     "hash": "c48544722319",
     "en": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
-    "ja": ""
+    "ja": "結果の時刻をこの正の数で割ります (`summary.survfit` の R の `scale`。たとえば日から年なら 365.25): `time`、`median`、`at` の時刻が対象です。`times` はデータの単位のままです。既定は 1 です。"
   },
   "SurvfitCoxphFitOptions.times#summary": {
     "hash": "3223b29b0140",
@@ -1665,8 +1662,7 @@
   "SurvfitCoxphOptions#summary": {
     "hash": "af2044ba608c",
     "en": "Options for {@link survfitCoxph}: those of {@link coxph} for the fit (without `id` and `cluster`; `start` for\ncounting-process data and `strata` for a stratified baseline are supported), and of the curves.",
-    "ja": "{@link survfitCoxph} のオプションです: 当てはめのための {@link coxph} のもの (層の無い右側打ち切りのデータ) と、曲線のものです。",
-    "stale": true
+    "ja": "{@link survfitCoxph} のオプションです: 当てはめのための {@link coxph} のもの (`id` と `cluster` を除く。計数過程のデータの `start` と、層別のベースラインの `strata` には対応しています) と、曲線のものです。"
   },
   "SurvfitCoxphOptions.confInt#summary": {
     "hash": "2abc35e638fe",
@@ -1686,7 +1682,7 @@
   "SurvfitCoxphOptions.scale#summary": {
     "hash": "c48544722319",
     "en": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
-    "ja": ""
+    "ja": "結果の時刻をこの正の数で割ります (`summary.survfit` の R の `scale`。たとえば日から年なら 365.25): `time`、`median`、`at` の時刻が対象です。`times` はデータの単位のままです。既定は 1 です。"
   },
   "SurvfitCoxphOptions.times#summary": {
     "hash": "dcc255aa8a3a",
@@ -1726,8 +1722,7 @@
   "SurvfitCoxphResult.median#summary": {
     "hash": "92908db53f5e",
     "en": "One row of the median and its lower and upper limits (NaN when not reached) per curve, as R's `summary()$table`; with\nstrata, per curve and stratum (the strata of the first curve first: row `curve * strata + stratum`).",
-    "ja": "曲線ごとに、中央値とその下限・上限です (到達しないときは NaN)。R の `summary()$table` と同じです。",
-    "stale": true
+    "ja": "曲線ごとに、中央値とその下限・上限の 1 行です (到達しないときは NaN)。R の `summary()$table` と同じです。層があるときは曲線と層ごとです (最初の曲線の層が先: 行 `curve * strata + stratum`)。"
   },
   "SurvfitCoxphResult.nCensor#summary": {
     "hash": "cc9487aecc07",
@@ -1747,8 +1742,7 @@
   "SurvfitCoxphResult.nStart#summary": {
     "hash": "d2529aa2759c",
     "en": "The weighted number at the start (R's n.start; with strata, the sum over the strata).",
-    "ja": "開始時の重み付きの数です (R の n.max と n.start)。",
-    "stale": true
+    "ja": "開始時の重み付きの数です (R の n.start。層があるときは層ごとの和)。"
   },
   "SurvfitCoxphResult.records#summary": {
     "hash": "8343c26cb760",
@@ -1763,17 +1757,17 @@
   "SurvfitCoxphResult.strata#summary": {
     "hash": "7b4d338a2582",
     "en": "With strata: the stratum of each row of `time`, `surv` etc. (the curves of the strata one after another, as R).",
-    "ja": ""
+    "ja": "層があるとき: `time`、`surv` などの各行の層です (R と同じく、層ごとの曲線が順に続きます)。"
   },
   "SurvfitCoxphResult.strataNames#summary": {
     "hash": "8134204ffbe6",
     "en": "With strata: the names of the strata, in the order of their rows.",
-    "ja": ""
+    "ja": "層があるとき: 層の名前です。行の順に並びます。"
   },
   "SurvfitCoxphResult.strataSummary#summary": {
     "hash": "0bd66ac3ca97",
     "en": "With strata: R's table columns per stratum (records, n.max, n.start, events).",
-    "ja": ""
+    "ja": "層があるとき: 層ごとの R の表の列 (records、n.max、n.start、events) です。"
   },
   "SurvfitCoxphResult.surv#summary": {
     "hash": "7cbbc86d6d5f",
@@ -1948,7 +1942,7 @@
   "SurvfitResult.nId#summary": {
     "hash": "13d119e55262",
     "en": "With `id`: the number of subjects of each curve (R's `n.id`, which the table has in place of `n.max`); NaN without `id`.",
-    "ja": ""
+    "ja": "`id` があるとき: 各曲線の被験者の数です (R の `n.id`。表では `n.max` の代わりに入ります)。`id` がないときは NaN です。"
   },
   "SurvfitResult.nMax#summary": {
     "hash": "a476f6af61bf",
@@ -2168,7 +2162,7 @@
   "SurvregOptions.cluster#summary": {
     "hash": "bdd03d6d74a4",
     "en": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
-    "ja": ""
+    "ja": "各観測値のクラスターです (R の `cluster()`)。指定すると、分散はクラスターごとに合計したロバスト分散になります。\n式の形では `cluster(id)` の項です。"
   },
   "SurvregOptions.confLevel#summary": {
     "hash": "d481a450c564",
@@ -2218,7 +2212,7 @@
   "SurvregOptions.robust#summary": {
     "hash": "dde9d751df16",
     "en": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
-    "ja": ""
+    "ja": "ロバスト (サンドイッチ) 分散です (R の `robust`): `var` は、重み付き dfbeta 残差のクロス積の、観測値 (または `cluster`) にわたる和になり (モデルに基づく分散は `naiveVar` に残ります)、表の標準誤差、z、p もそれに従います。既定は `false` で、`cluster` があるときは `true` です。"
   },
   "SurvregOptions.scale#summary": {
     "hash": "95c442ab0c4d",
@@ -2428,12 +2422,12 @@
   "SurvregResult.nCluster#summary": {
     "hash": "cba353413d54",
     "en": "The number of clusters, only with a `cluster`.",
-    "ja": ""
+    "ja": "クラスターの数です。`cluster` があるときだけです。"
   },
   "SurvregResult.naiveVar#summary": {
     "hash": "48b8b3e07733",
     "en": "The model-based variance (R's `naive.var`), only when `usedRobust`.",
-    "ja": ""
+    "ja": "モデルに基づく分散です (R の `naive.var`)。`usedRobust` のときだけです。"
   },
   "SurvregResult.numericState#summary": {
     "hash": "7521e80afb38",
@@ -2518,7 +2512,7 @@
   "SurvregResult.usedRobust#summary": {
     "hash": "679426a97f01",
     "en": "Whether `var` is the robust variance (a `cluster` or `robust: true`; R's `robust`).",
-    "ja": ""
+    "ja": "`var` がロバスト分散かどうかです (`cluster` または `robust: true`。R の `robust`)。"
   },
   "SurvregResult.value#summary": {
     "hash": "277739e4aaab",
@@ -2528,8 +2522,7 @@
   "SurvregResult.var#summary": {
     "hash": "420595329d2c",
     "en": "Covariance of the coefficients and log scales (the robust one when `usedRobust`).",
-    "ja": "係数と対数尺度の共分散です。",
-    "stale": true
+    "ja": "係数と対数尺度の共分散です (`usedRobust` のときはロバストなもの)。"
   },
   "SurvregResult.warnings#summary": {
     "hash": "68a75becbd8c",
@@ -3204,57 +3197,57 @@
   "concordance(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "concordance(0)#@param options": {
     "hash": "3156b2829ee8",
     "en": "See {@link ConcordanceOptions}.",
-    "ja": ""
+    "ja": "{@link ConcordanceOptions} を参照してください。"
   },
   "concordance(0)#@param status": {
     "hash": "e046f52c1708",
     "en": "The event indicators (1 an event; with a fit: not given).",
-    "ja": ""
+    "ja": "イベントの指示変数です (1 がイベント。当てはめを与えたときは不要です)。"
   },
   "concordance(0)#@param time": {
     "hash": "a1ee8d9905df",
     "en": "The survival times, or a fit of {@link coxph} (not a counting-process fit or one with a frailty or tt() term).",
-    "ja": ""
+    "ja": "生存時間、または {@link coxph} の当てはめです (計数過程の当てはめ、frailty や tt() の項のある当てはめは不可)。"
   },
   "concordance(0)#@param x": {
     "hash": "5f06c1f9576a",
     "en": "The score of each observation (not given for a fit).",
-    "ja": ""
+    "ja": "各観測値のスコアです (当てはめを与えたときは不要です)。"
   },
   "concordance(0)#@returns": {
     "hash": "c02721bb9047",
     "en": "The concordance, the counts, the variance and standard error.",
-    "ja": ""
+    "ja": "一致度、度数、分散、標準誤差です。"
   },
   "concordance(0)#@throws": {
     "hash": "3c3a120eb06f",
     "en": "RangeError for arrays of different lengths, no comparable pair, or a fit that is unsupported.",
-    "ja": ""
+    "ja": "配列の長さが異なる、比較できる組がない、または対応していない当てはめのときは RangeError です。"
   },
   "concordance(0)#summary": {
     "hash": "21c1af5ff827",
     "en": "The concordance of a survival time and a score, and of a Cox fit with its linear predictor. Equivalent to `survival::concordance()` in R.\nThe default time weights are used (`ymin`, `ymax`, `timewt` and `cvar` are not supported). For a fit of {@link coxph}\nthe linear predictor is a risk score (R reverses it) and the fit's weights and strata are used.\nThe work is O(n^2): about 10^8 pairs for 10^4 observations.",
-    "ja": ""
+    "ja": "生存時間とスコアの一致度、および Cox の当てはめとその線形予測子の一致度です。R の `survival::concordance()` と同等です。\n既定の時間の重みを使います (`ymin`、`ymax`、`timewt`、`cvar` には対応していません)。{@link coxph} の当てはめでは、線形予測子はリスクスコアで (R は符号を反転します)、当てはめの重みと層を使います。\n計算量は O(n^2) で、観測値 10^4 個で約 10^8 組です。"
   },
   "concordance(1)#@param fit": {
     "hash": "dbe325e884fb",
     "en": "A fit of {@link coxph}.",
-    "ja": ""
+    "ja": "{@link coxph} の当てはめです。"
   },
   "concordance(1)#@param options": {
     "hash": "4451673f35a1",
     "en": "See {@link ConcordanceOptions} (only `reverse` is used).",
-    "ja": ""
+    "ja": "{@link ConcordanceOptions} を参照してください (`reverse` だけを使います)。"
   },
   "concordance(1)#summary": {
     "hash": "15c4e02708aa",
     "en": "The concordance of a Cox fit with its linear predictor: `reverse` is `true` by default,\nand the fit's weights and strata are used.",
-    "ja": ""
+    "ja": "Cox の当てはめとその線形予測子の一致度です: `reverse` は既定で `true` で、\n当てはめの重みと層を使います。"
   },
   "coxZph#@param fit": {
     "hash": "84e59f1f2192",
@@ -3364,8 +3357,7 @@
   "coxphResiduals#summary": {
     "hash": "3e609cbb6fa1",
     "en": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).\n\nThe martingale residual of a row is its event indicator minus its cumulative hazard over its interval times\nexp(linear predictor) (Efron's or Breslow's ties); `\"deviance\"` is the deviance residual of that (1990); one column.\n`\"schoenfeld\"` has one row per event (in the order of the strata and the event times; the rows of tied counting-process\nevents in reverse order), x minus the risk-set mean at the event time (Efron's mean over the steps for tied events);\n`\"scaledsch\"` is the Schoenfeld residual times the model-based variance times the number of events plus the\ncoefficients (Grambsch and Therneau 1994); `\"partial\"` is the martingale residual plus the centred part of the\nlinear predictor of each term, one column per term (per coefficient for a fit from arrays). `weighted` multiplies by\nthe case weights. These five are not collapsed.",
-    "ja": "Cox モデルの当てはめのスコア残差、dfbeta 残差、dfbetas 残差です。R の `residuals.coxph()` と同等です。\n使われた観測値ごとに 1 行 (データの順。式の形の当てはめの行はその `rows`) で、係数ごとに 1 列です。\n`\"score\"` は推定値でのスコアベクトルへの各観測値の寄与 (Efron または Breslow の同順位の扱いで、層の中で、\n計数過程データでは (start, stop] のリスク集合で) です。`\"dfbeta\"` はその観測値を除いたときの係数の\n近似的な変化で、スコア残差に観測値の重みとモデルに基づく分散 (ロバストな当てはめでは `naiveVar`、それ以外は `var`) を掛けたものです。`\"dfbetas\"` は dfbeta 残差を\nモデルに基づく標準誤差で割ったものです。縮退した (NaN の) 係数の dfbeta は 0、dfbetas は NaN です (R と同じ)。\n`collapse` では行をグループごとに合計します。当てはめのクラスターごとに合計した dfbeta 残差から\nロバスト分散が得られます (`var` はその積和です)。",
-    "stale": true
+    "ja": "Cox モデルの当てはめのスコア残差、dfbeta 残差、dfbetas 残差です。R の `residuals.coxph()` と同等です。\n使われた観測値ごとに 1 行 (データの順。式の形の当てはめの行はその `rows`) で、係数ごとに 1 列です。\n`\"score\"` は推定値でのスコアベクトルへの各観測値の寄与 (Efron または Breslow の同順位の扱いで、層の中で、\n計数過程データでは (start, stop] のリスク集合で) です。`\"dfbeta\"` はその観測値を除いたときの係数の\n近似的な変化で、スコア残差に観測値の重みとモデルに基づく分散 (ロバストな当てはめでは `naiveVar`、それ以外は `var`) を掛けたものです。`\"dfbetas\"` は dfbeta 残差を\nモデルに基づく標準誤差で割ったものです。縮退した (NaN の) 係数の dfbeta は 0、dfbetas は NaN です (R と同じ)。\n`collapse` では行をグループごとに合計します。当てはめのクラスターごとに合計した dfbeta 残差から\nロバスト分散が得られます (`var` はその積和です)。\n\n行のマルチンゲール残差は、そのイベント指示変数から、その区間の累積ハザードに exp(線形予測子) を掛けたもの (Efron または Breslow の同順位の扱い) を引いたものです。`\"deviance\"` はそのデビアンス残差 (1990) で、1 列です。\n`\"schoenfeld\"` はイベントごとに 1 行 (層とイベント時刻の順。同順位の計数過程のイベントの行は逆順) で、x からイベント時刻のリスク集合の平均 (同順位のイベントでは、ステップにわたる Efron の平均) を引いたものです。\n`\"scaledsch\"` は Schoenfeld 残差にモデルに基づく分散とイベント数に係数の数を加えたものを掛けたものです (Grambsch and Therneau 1994)。`\"partial\"` はマルチンゲール残差に各項の線形予測子の中心化した部分を加えたもので、項ごとに 1 列です (配列から当てはめたときは係数ごと)。`weighted` は観測値の重みを掛けます。この 5 つは行の合計 (collapse) をしません。"
   },
   "crr#@example": {
     "hash": "f2167be5edf2",
@@ -3680,8 +3672,7 @@
   "survfitCoxph(0)#summary": {
     "hash": "8618cb6a32f3",
     "en": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). With `strata`, one baseline hazard per stratum and the curves of every stratum for each profile (rows one stratum after another, as R);\nwith `start`, counting-process data ((start, stop] risk sets). Offsets and clusters are not supported.",
-    "ja": "Cox モデルの共変量の値の組ごとの予測生存曲線 (調整生存曲線) です。R の `survival::survfit.coxph()` と同等です。`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)` の呼び方に従います。\n\n基準の累積ハザードは、Breslow のもの (`ties: \"breslow\"` のとき) か、同時点のイベントに対するその Efron 形 (既定の `\"efron\"`) で、ケース重みを使います。値の組 z の曲線は exp(−exp((z − means) b) Λ0(t)) です。標準誤差は累積ハザードのもの (Tsiatis) で、係数の分散には当てはめのものを使います (R と同じく、当てはめが頑健な分散を使うときはそれを使います。整数でない重みでは coxph は既定でそれを使います)。層と計数過程のデータには対応していません。",
-    "stale": true
+    "ja": "Cox モデルの共変量の値の組ごとの予測生存曲線 (調整生存曲線) です。R の `survival::survfit.coxph()` と同等です。`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)` の呼び方に従います。\n\n基準の累積ハザードは、Breslow のもの (`ties: \"breslow\"` のとき) か、同時点のイベントに対するその Efron 形 (既定の `\"efron\"`) で、ケース重みを使います。値の組 z の曲線は exp(−exp((z − means) b) Λ0(t)) です。標準誤差は累積ハザードのもの (Tsiatis) で、係数の分散には当てはめのものを使います (R と同じく、当てはめが頑健な分散を使うときはそれを使います。整数でない重みでは coxph は既定でそれを使います)。`strata` があるときは層ごとに 1 つのベースラインハザードを持ち、値の組ごとにすべての層の曲線を返します (R と同じく、行は層ごとに続きます)。`start` があるときは計数過程のデータ ((start, stop] のリスク集合) です。オフセットとクラスターには対応していません。"
   },
   "survfitCoxph(1)#@example": {
     "hash": "f2167be5edf2",
@@ -3701,8 +3692,7 @@
   "survfitCoxph(1)#summary": {
     "hash": "5b8017bc2b50",
     "en": "Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata and counting-process data are supported; clusters and offsets are not.",
-    "ja": "式で当てはめた Cox モデルの予測生存曲線です (R の `survfit(fit, newdata)`): `newdata` は式の変数を持つ\nデータフレームです (その呼び出しは当てはめで学んだ値を使い回します)。ないときは平均での 1 本の\n曲線です。fit 自身のオプション (ties、weights) を使います。層、クラスター、計数過程のデータには対応しません。",
-    "stale": true
+    "ja": "式で当てはめた Cox モデルの予測生存曲線です (R の `survfit(fit, newdata)`): `newdata` は式の変数を持つ\nデータフレームです (その呼び出しは当てはめで学んだ値を使い回します)。ないときは平均での 1 本の\n曲線です。当てはめ自身のオプション (ties、weights) を使います。層と計数過程のデータには対応しています。クラスターとオフセットには対応していません。"
   },
   "survivalROC#@example": {
     "hash": "f2167be5edf2",
