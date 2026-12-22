@@ -101,3 +101,9 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   factors に 2 関数を足し (scripts/fuzz-factors-keep.py: 土台の factors のうち名前の関数だけ新しくする道具)、fixture w148b5clm で exempt、todo を書き直した (c10d4e960)。
   雛形に「comparisons.json に足したら fuzz-coverage を流し直す」と道具を足した。
 - **B2 (検定) のエージェントを起動** (dev/w148-b2、土台 2bac49f6a、差異は D1584 から、Sonnet 5.5)。found.md の B2 の 3 項 (mcr の Theil-Sen、free1way の mu、R018) も入れた。
+- **B2 を取り込んだ** (merge d4c49effc、Sonnet 5.5 で 33 分・tool 144 回・約 30 万 token)。済み: ciSe・ciSp・ciThresholds (新しい export、61 例、R の乱数の流れも同じ)、
+  coords・ciCoords の input、smoothRoc の fitdistr (最適化で当てる 4 分布は R の optim の止まりで 5e-4)、wilcox の digitsRank、Kendall の O(n log n) (同じ整数)、
+  kappa の invZ。epiR のほかの族・powerSurvEpi・survivalROC の NNE は既にあった。差異 D1584・D1585。[ja-todo] は haiku 3 回 ($0.0107、D1585 は 3 回目で通った。
+  道具に断った候補の保存を足した)、デモの題は手で。判断待ち 2 件は推奨どおり (fitdistr の許容 5e-4、digitsRank と正確な区間はエラー)。
+  **残り (1.48.0 の外へ):** fisher.test の hybrid (数日)、ScheffeTest の複数の項 (式とデータの入口、半日)、power.williams.test (R に見つからない)、logcondens の平滑化、
+  boot_log_TOST (1 日、R の出力は実験 10)、digitsRank の正確な区間、found.md の B2 の 3 項 (mcr の Theil-Sen、free1way の mu、R018)。
