@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.48.0 - 2026-12-23
+## 1.48.0 - 2026-12-22
 
 The release that takes up what 1.47.0 left open (the plan briefs/w148/plan.ja.md; the log is experiments/w148-log.md with one
 log per part under experiments/w148/): the requests of rStats Studio, the mixed models' control and options, the survival
