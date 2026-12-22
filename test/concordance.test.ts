@@ -48,3 +48,15 @@ describe("concordance against R", () => {
     });
   });
 });
+
+describe("concordance: null is a missing value (1.48.0, the lines of na-normalize.mjs put by hand)", () => {
+  it("a null score, time or weight leaves its row out, as NaN does", () => {
+    const status = [1, 1, 0, 1];
+    const withNaN = concordance([1, 2, 3, 4], status, [1, NaN, 3, 4]);
+    expect(withNaN.n).toBe(3);
+    const nullScore = concordance([1, 2, 3, 4], status, [1, null as unknown as number, 3, 4]);
+    expect(nullScore).toEqual(withNaN);
+    const nullTime = concordance([1, null as unknown as number, 3, 4], status, [1, 2, 3, 4]);
+    expect(nullTime).toEqual(concordance([1, NaN, 3, 4], status, [1, 2, 3, 4]));
+  });
+});

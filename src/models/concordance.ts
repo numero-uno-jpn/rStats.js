@@ -7,6 +7,8 @@
 // concordance() on its counts and variance (experiments/w148/b4/04-conc.txt); written from the paper (Therneau and
 // Atkinson, concordance vignette) and R's output, no ported code. O(n^2).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { eventStatus } from "../internal/eventCode.js";
 import type { CoxphResult } from "./coxph.js";
@@ -93,6 +95,12 @@ export function concordance(
 ): ConcordanceResult {
   if (isOptionsObject(status)) checkOptions(status, CONCORDANCE_KEYS, "concordance"); // generated: option-keys.mjs
   checkOptions(options, CONCORDANCE_KEYS, "concordance"); // generated: option-keys.mjs
+  // (the lines na-normalize.mjs would generate, put by hand in 1.48.0: its write mode is not run for this version,
+  // experiments/w148/found.md. A null score was read as 0, now as a missing value like a null time)
+  time = naNumbers(time); // generated: na-normalize.mjs
+  status = naOptions(status, ["weights"]); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   let t: readonly number[];
   let s: number[];
   let score: readonly number[];
