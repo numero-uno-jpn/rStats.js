@@ -582,6 +582,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwr::cohen.ES()` | `cohenES` | Cohen による効果量の慣用値 |
 | `effectsize::cohens_d()` | `cohensD` | Cohen の d: 2 標本、対応のある標本、または 1 標本と `mu` の平均の差を標準化した値と、非心 t 分布による信頼区間 |
 | `timeROC::compare()` | `timeROCCompare` | 同じ対象で測った 2 つのマーカーの時間依存 AUC の比較 (時点ごとの p 値と多重性を調整した p 値) |
+| `survival::concordance()` | `concordance` | [ja-todo] The concordance of a survival time with a score, or of a Cox fit with its linear predictor: the counts of pairs, the variance and the standard error. |
 | `timeROC::confint.ipcwsurvivalROC()` | `timeROCConfint` | 時間依存 AUC の点ごとの信頼区間と時点にわたる同時信頼帯 (乗数ブートストラップ) |
 | `metafor::confint.rma.mv()` | `confintRmaMv` | 多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間 |
 | `metafor::confint.rma()` | `confintRma` | 異質性の信頼区間 |
@@ -758,7 +759,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quade.test()` | `quadeTest` | 反復のない完全ブロック計画に対する Quade 検定 |
 | `metafor::ranktest()` | `ranktest` | ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar) |
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
-| `residuals.coxph()` | `coxphResiduals` | Cox モデルのスコア残差、dfbeta 残差、dfbetas 残差 (重み、クラスターごとの合計) |
+| `residuals.coxph()` | `coxphResiduals` | [ja-todo] The martingale, deviance, score, dfbeta, dfbetas, Schoenfeld, scaled Schoenfeld and partial residuals of a Cox fit. |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
 | `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |

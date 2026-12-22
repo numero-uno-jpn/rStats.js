@@ -52,9 +52,9 @@ export interface ConcordanceResult {
 }
 
 /**
- * The concordance of a survival time and a score, and of a Cox fit with its linear predictor. Equivalent to R's
- * `survival::concordance()` (the default time weights; `ymin`, `ymax`, `timewt` and `cvar` are not supported). For a
- * fit of {@link coxph} the linear predictor is a risk score (R reverses it) and the fit's weights and strata are used.
+ * The concordance of a survival time and a score, and of a Cox fit with its linear predictor. Equivalent to `survival::concordance()` in R.
+ * The default time weights are used (`ymin`, `ymax`, `timewt` and `cvar` are not supported). For a fit of {@link coxph}
+ * the linear predictor is a risk score (R reverses it) and the fit's weights and strata are used.
  * The work is O(n^2): about 10^8 pairs for 10^4 observations.
  *
  * @param time The survival times, or a fit of {@link coxph} (not a counting-process fit or one with a frailty or tt() term).
@@ -78,7 +78,7 @@ export function concordance(
   options?: ConcordanceOptions,
 ): ConcordanceResult;
 /**
- * The concordance of a Cox fit with its linear predictor (R's `concordance(fit)`): `reverse` is `true` by default,
+ * The concordance of a Cox fit with its linear predictor: `reverse` is `true` by default,
  * and the fit's weights and strata are used.
  *
  * @param fit A fit of {@link coxph}.
