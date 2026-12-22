@@ -319,7 +319,9 @@
       "groupsEdited": true,
       "forbidden": [{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant values have no outlier"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant values have only ties"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
-        "se": {"levels":[{"level":"default","absent":true},{"level":"nid","eq":["nid"]},{"level":"rank","eq":["rank"]}]},
+        "se": {"levels":[{"level":"default","absent":true},{"level":"boot","eq":["boot"]},{"level":"ker","eq":["ker"]},{"level":"nid","eq":["nid"]},{"level":"rank","eq":["rank"]}]},
+        "R": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
+        "bsmethod": {"levels":[{"level":"default","absent":true},{"level":"xy","eq":["xy"]}]},
         "covariance": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
         "iid": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false],"error":true}],"edited":true}
@@ -350,7 +352,7 @@
         "id": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "waves": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "corstr": {"levels":[{"level":"default","absent":true},{"level":"ar1","eq":["ar1"]},{"level":"exchangeable","eq":["exchangeable"]},{"level":"fixed","eq":["fixed"]},{"level":"independence","eq":["independence"]},{"level":"unstructured","eq":["unstructured"]},{"level":"userdefined","eq":["userdefined"]}]},
-        "std.err": {"levels":[{"level":"default","absent":true},{"level":"san.se","eq":["san.se"]}]},
+        "std.err": {"levels":[{"level":"default","absent":true},{"level":"fij","eq":["fij"]},{"level":"j1s","eq":["j1s"]},{"level":"jack","eq":["jack"]},{"level":"san.se","eq":["san.se"]}]},
         "zcor": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "weights": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "offset": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
