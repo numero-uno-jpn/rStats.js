@@ -513,8 +513,8 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 511136,
-  "uncoveredPairs": 88647,
+  "pairs": 511548,
+  "uncoveredPairs": 88977,
   "triples": 194477,
   "uncoveredTriples": 58261,
   "axisGaps": 3434,
@@ -556,8 +556,8 @@
    "uncoveredKeys": 0,
    "values": 21,
    "uncoveredValues": 0,
-   "pairs": 4506,
-   "uncoveredPairs": 40,
+   "pairs": 4918,
+   "uncoveredPairs": 370,
    "triples": 3252,
    "uncoveredTriples": 0,
    "axisGaps": 1084,
@@ -841,10 +841,6 @@
   "qnorm: sd=[\"NaN\"]": 1,
   "qnorm: mean=[\"NaN\"]": 1,
   "qnorm: mean=[\"NA\"]": 1,
-  "rnorm: mean=[\"NA\"]": 1,
-  "rnorm: sd=[\"NaN\"]": 1,
-  "rnorm: sd=[\"NA\"]": 1,
-  "rnorm: mean=[\"NaN\"]": 1,
   "dlnorm: sdlog=[\"NA\"]": 1,
   "dlnorm: sdlog=[\"NaN\"]": 1,
   "dlnorm: meanlog=[\"NaN\"]": 1,
@@ -857,10 +853,6 @@
   "qlnorm: meanlog=[\"NaN\"]": 1,
   "qlnorm: meanlog=[\"NA\"]": 1,
   "qlnorm: sdlog=[\"NaN\"]": 1,
-  "rlnorm: sdlog=[\"NA\"]": 1,
-  "rlnorm: meanlog=[\"NA\"]": 1,
-  "rlnorm: meanlog=[\"NaN\"]": 1,
-  "rlnorm: sdlog=[\"NaN\"]": 1,
   "dunif: min=[\"NA\"]": 1,
   "dunif: min=[\"NaN\"]": 1,
   "dunif: max=[\"NaN\"]": 1,
@@ -873,18 +865,12 @@
   "qunif: min=[\"NaN\"]": 1,
   "qunif: min=[\"NA\"]": 1,
   "qunif: max=[\"NA\"]": 1,
-  "runif: max=[\"NaN\"]": 1,
-  "runif: min=[\"NaN\"]": 1,
-  "runif: min=[\"NA\"]": 1,
-  "runif: max=[\"NA\"]": 1,
   "dexp: rate=[\"NaN\"]": 1,
   "dexp: rate=[\"NA\"]": 1,
   "pexp: rate=[\"NaN\"]": 1,
   "pexp: rate=[\"NA\"]": 1,
   "qexp: rate=[\"NA\"]": 1,
   "qexp: rate=[\"NaN\"]": 1,
-  "rexp: rate=[\"NA\"]": 1,
-  "rexp: rate=[\"NaN\"]": 1,
   "dlogis: location=[\"NA\"]": 1,
   "dlogis: scale=[\"NaN\"]": 1,
   "dlogis: location=[\"NaN\"]": 1,
@@ -897,10 +883,6 @@
   "qlogis: location=[\"NaN\"]": 1,
   "qlogis: scale=[\"NaN\"]": 1,
   "qlogis: scale=[\"NA\"]": 1,
-  "rlogis: scale=[\"NA\"]": 1,
-  "rlogis: location=[\"NA\"]": 1,
-  "rlogis: location=[\"NaN\"]": 1,
-  "rlogis: scale=[\"NaN\"]": 1,
   "dcauchy: scale=[\"NaN\"]": 1,
   "dcauchy: location=[\"NA\"]": 1,
   "dcauchy: location=[\"NaN\"]": 1,
@@ -913,42 +895,30 @@
   "qcauchy: location=[\"NaN\"]": 1,
   "qcauchy: location=[\"NA\"]": 1,
   "qcauchy: scale=[\"NaN\"]": 1,
-  "rcauchy: scale=[\"NA\"]": 1,
-  "rcauchy: location=[\"NA\"]": 1,
-  "rcauchy: location=[\"NaN\"]": 1,
-  "rcauchy: scale=[\"NaN\"]": 1,
   "dweibull: scale=[\"NaN\"]": 1,
   "dweibull: scale=[\"NA\"]": 1,
   "pweibull: scale=[\"NA\"]": 1,
   "pweibull: scale=[\"NaN\"]": 1,
   "qweibull: scale=[\"NaN\"]": 1,
   "qweibull: scale=[\"NA\"]": 1,
-  "rweibull: scale=[\"NA\"]": 1,
-  "rweibull: scale=[\"NaN\"]": 1,
   "dgamma: rate=[\"NaN\"]": 1,
   "dgamma: rate=[\"NA\"]": 1,
   "pgamma: rate=[\"NaN\"]": 1,
   "pgamma: rate=[\"NA\"]": 1,
   "qgamma: rate=[\"NaN\"]": 1,
   "qgamma: rate=[\"NA\"]": 1,
-  "rgamma: rate=[\"NaN\"]": 1,
-  "rgamma: rate=[\"NA\"]": 1,
   "dnbinom: prob=[\"NA\"]": 1,
   "dnbinom: prob=[\"NaN\"]": 1,
   "pnbinom: prob=[\"NaN\"]": 1,
   "pnbinom: prob=[\"NA\"]": 1,
   "qnbinom: prob=[\"NaN\"]": 1,
   "qnbinom: prob=[\"NA\"]": 1,
-  "rnbinom: prob=[\"NA\"]": 1,
-  "rnbinom: prob=[\"NaN\"]": 1,
   "dinvgamma: beta=[\"NA\"]": 1,
   "dinvgamma: beta=[\"NaN\"]": 1,
   "pinvgamma: beta=[\"NA\"]": 1,
   "pinvgamma: beta=[\"NaN\"]": 1,
   "qinvgamma: beta=[\"NaN\"]": 1,
   "qinvgamma: beta=[\"NA\"]": 1,
-  "rinvgamma: beta=[\"NaN\"]": 1,
-  "rinvgamma: beta=[\"NA\"]": 1,
   "dpareto: b=[\"NA\"]": 1,
   "dpareto: a=[\"NaN\"]": 1,
   "dpareto: b=[\"NaN\"]": 1,
@@ -961,10 +931,6 @@
   "qpareto: b=[\"NaN\"]": 1,
   "qpareto: a=[\"NaN\"]": 1,
   "qpareto: a=[\"NA\"]": 1,
-  "rpareto: b=[\"NA\"]": 1,
-  "rpareto: a=[\"NA\"]": 1,
-  "rpareto: a=[\"NaN\"]": 1,
-  "rpareto: b=[\"NaN\"]": 1,
   "dtriang: b=[\"NA\"]": 1,
   "dtriang: a=[\"NaN\"]": 1,
   "dtriang: b=[\"NaN\"]": 1,
@@ -983,12 +949,6 @@
   "qtriang: a=[\"NA\"]": 1,
   "qtriang: a=[\"NaN\"]": 1,
   "qtriang: b=[\"NA\"]": 1,
-  "rtriang: a=[\"NA\"]": 1,
-  "rtriang: a=[\"NaN\"]": 1,
-  "rtriang: b=[\"NaN\"]": 1,
-  "rtriang: b=[\"NA\"]": 1,
-  "rtriang: c=[\"NA\"]": 1,
-  "rtriang: c=[\"NaN\"]": 1,
   "dlaplace: mu=[\"NaN\"]": 1,
   "dlaplace: sigma=[\"NA\"]": 1,
   "dlaplace: sigma=[\"NaN\"]": 1,
@@ -1001,10 +961,6 @@
   "qlaplace: mu=[\"NaN\"]": 1,
   "qlaplace: mu=[\"NA\"]": 1,
   "qlaplace: sigma=[\"NA\"]": 1,
-  "rlaplace: sigma=[\"NA\"]": 1,
-  "rlaplace: sigma=[\"NaN\"]": 1,
-  "rlaplace: mu=[\"NA\"]": 1,
-  "rlaplace: mu=[\"NaN\"]": 1,
   "sample: size=[\"NaN\"]": 1,
   "sample: size=[\"NA\"]": 1,
   "sampleInt: size=[\"NA\"]": 1,
@@ -1235,9 +1191,61 @@
     20,
     "e867651386e2"
    ],
+   "psmirnov": [
+    104,
+    "e41815c18b76"
+   ],
    "qbirthday": [
     20,
     "e867651386e2"
+   ],
+   "qsmirnov": [
+    84,
+    "8133500da0cf"
+   ],
+   "rcauchy": [
+    9,
+    "9914aa09870d"
+   ],
+   "rgamma": [
+    10,
+    "232af011e010"
+   ],
+   "rlaplace": [
+    9,
+    "9914aa09870d"
+   ],
+   "rlnorm": [
+    9,
+    "51ec03ad95ae"
+   ],
+   "rlogis": [
+    9,
+    "9914aa09870d"
+   ],
+   "rnbinom": [
+    10,
+    "232af011e010"
+   ],
+   "RNGkind": [
+    32,
+    "768153058934"
+   ],
+   "rnorm": [
+    9,
+    "9914aa09870d"
+   ],
+   "rpareto": [
+    9,
+    "ea0c64a5c392"
+   ],
+   "rtriang": [
+    27,
+    "bcacc5fa0b30"
+   ],
+   "runif": [
+    9,
+    "9914aa09870d"
    ],
    "contrast": [
     1652,
@@ -8580,11 +8588,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 5,
+   "factors": 7,
    "groups": 0,
    "pairs": {
-    "total": 89,
-    "uncovered": 0
+    "total": 224,
+    "uncovered": 104
    },
    "triples": {
     "total": 0,
@@ -10011,11 +10019,11 @@
     "outlier",
     "optionsCombined"
    ],
-   "factors": 2,
+   "factors": 5,
    "groups": 0,
    "pairs": {
-    "total": 8,
-    "uncovered": 0
+    "total": 113,
+    "uncovered": 84
    },
    "triples": {
     "total": 0,
@@ -10491,8 +10499,8 @@
    "factors": 2,
    "groups": 1,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -10676,10 +10684,10 @@
     "optionsCombined"
    ],
    "factors": 2,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 10
    },
    "triples": {
     "total": 0,
@@ -10905,8 +10913,8 @@
    "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -10954,8 +10962,8 @@
    "factors": 2,
    "groups": 1,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -11003,8 +11011,8 @@
    "factors": 2,
    "groups": 1,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -11097,8 +11105,8 @@
    "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 10
    },
    "triples": {
     "total": 0,
@@ -11152,11 +11160,11 @@
     "outlier",
     "optionsCombined"
    ],
-   "factors": 2,
+   "factors": 3,
    "groups": 0,
    "pairs": {
-    "total": 16,
-    "uncovered": 0
+    "total": 56,
+    "uncovered": 32
    },
    "triples": {
     "total": 0,
@@ -11204,8 +11212,8 @@
    "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -11253,8 +11261,8 @@
    "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,
@@ -11491,8 +11499,8 @@
    "factors": 3,
    "groups": 0,
    "pairs": {
-    "total": 75,
-    "uncovered": 0
+    "total": 108,
+    "uncovered": 27
    },
    "triples": {
     "total": 0,
@@ -11540,8 +11548,8 @@
    "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 25,
-    "uncovered": 0
+    "total": 36,
+    "uncovered": 9
    },
    "triples": {
     "total": 0,

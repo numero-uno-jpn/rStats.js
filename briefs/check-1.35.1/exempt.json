@@ -43,6 +43,10 @@
     {
       "fn": "cumulRmaMh",
       "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); metafor's cumul() of rma.mh and rma.peto fits"
+    },
+    {
+      "fn": "rnegbin",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1); MASS::rnegbin"
     }
   ],
   "options": [
@@ -953,6 +957,36 @@
       "fn": "rmaMv",
       "key": "cvvc",
       "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = TRUE, the variance-covariance matrix vvc of the components"
+    },
+    {
+      "fn": "psmirnov",
+      "key": "simulate",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "psmirnov",
+      "key": "B",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "exact",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "simulate",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "B",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
     }
   ],
   "values": [
@@ -1405,6 +1439,60 @@
       "key": "cvvc",
       "value": "varcor",
       "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = \"varcor\", the same as TRUE"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Knuth-TAOCP",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Knuth-TAOCP-2002",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Marsaglia-Multicarry",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Super-Duper",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Wichmann-Hill",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Box-Muller",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Inversion",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Kinderman-Ramage",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "default",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
     }
   ],
   "axes": [
