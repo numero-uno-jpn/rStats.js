@@ -1,0 +1,40 @@
+reverse FALSE 
+concordant discordant     tied.x     tied.y    tied.xy 
+         3         16          1          1          0 
+[1] 0.175
+[1] 0.01250313
+[1] 0.03258036
+[1] "concordance" "count"       "n"           "var"         "cvar"       
+[6] "call"       
+reverse TRUE 
+concordant discordant     tied.x     tied.y    tied.xy 
+        16          3          1          1          0 
+[1] 0.825
+[1] 0.01250313
+[1] 0.03258036
+[1] "concordance" "count"       "n"           "var"         "cvar"       
+[6] "call"       
+concordant discordant     tied.x     tied.y    tied.xy 
+         9         43          2          3          0 
+[1] 0.1851852
+[1] 0.0167902
+    concordant discordant tied.x tied.y tied.xy
+g=1          1          3      1      0       0
+g=2          0          4      0      0       0
+[1] 0.1666667
+[1] 0.02743484
+concordant discordant     tied.x     tied.y    tied.xy 
+       892        800         45         29          1 
+[1] 0.5264824
+[1] 0.002532152
+  concordant   discordant       tied.x       tied.y      tied.xy  concordance 
+892.00000000 800.00000000  45.00000000  29.00000000   1.00000000   0.52648244 
+         std 
+  0.05032049 
+concordant discordant     tied.x     tied.y    tied.xy 
+       817        848         72         29          1 
+[1] 0.002025413
+[1] 0.4910766
+[1] 0.5271691
+[1] 0.4910766
+[1] 0.002025413
