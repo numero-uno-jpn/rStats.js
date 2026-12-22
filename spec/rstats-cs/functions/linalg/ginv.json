@@ -241,6 +241,7 @@
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue131.test.ts",
       "test/issue56.test.ts",
+      "test/kappaInvZ.test.ts",
       "test/svd.test.ts"
     ],
     "fixtures": [

@@ -187,15 +187,13 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(x: readonly (readonly number[])[], k: Kernel, options?: KernapplyOptions): number[][]",
+        "description": "The kernel applied to each column of a matrix given as an array of rows (the columns smoothed one by one).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -241,15 +239,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(x: Kernel, k: Kernel): Kernel",
+        "description": "The kernel of the convolution of two kernels (as R's `kernapply(k1, k2)`).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

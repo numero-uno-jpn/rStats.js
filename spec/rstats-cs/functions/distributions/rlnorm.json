@@ -39,14 +39,14 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ meanlog?: number; sdlog?: number; }",
+            "tsType": "{ meanlog?: Vectorizable; sdlog?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "meanlog",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 0,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -65,9 +65,9 @@
               },
               {
                 "id": "sdlog",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -98,7 +98,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { meanlog?: number; sdlog?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { meanlog?: Vectorizable; sdlog?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -108,7 +108,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the log-normal distribution. Equivalent to R's `rlnorm()`.",
+    "summary": "Random numbers from the log-normal distribution. Equivalent to R's `rlnorm()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "Fractional n is truncated to an integer count, as in R.",
       "meanlog defaults to 0 and sdlog defaults to 1 when omitted.",
@@ -242,7 +242,8 @@
   "verification": {
     "tests": [
       "test/debug144-na-options.test.ts",
-      "test/random.test.ts"
+      "test/random.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

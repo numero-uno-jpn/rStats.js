@@ -72,6 +72,27 @@
             "description": "See {@link CohensDOptions} (without `adjust`).",
             "options": [
               {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The difference (or mean) under the null hypothesis. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "alternative",
                 "type": "string",
                 "required": false,
@@ -97,27 +118,6 @@
                   "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "mu",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "default": 0,
-                "description": "The difference (or mean) under the null hypothesis. Default `0`.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

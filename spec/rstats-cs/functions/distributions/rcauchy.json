@@ -39,14 +39,14 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ location?: number; scale?: number; }",
+            "tsType": "{ location?: Vectorizable; scale?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "location",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 0,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -65,9 +65,9 @@
               },
               {
                 "id": "scale",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -98,7 +98,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { location?: number; scale?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { location?: Vectorizable; scale?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -108,7 +108,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the Cauchy distribution. Equivalent to R's `rcauchy()`.",
+    "summary": "Random numbers from the Cauchy distribution. Equivalent to R's `rcauchy()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The result is an array of n values; a fractional n is truncated, as in R.",
       "Invalid parameter values produce NaN elements in the result rather than throwing an error.",
@@ -242,7 +242,8 @@
   "verification": {
     "tests": [
       "test/debug144-na-options.test.ts",
-      "test/random.test.ts"
+      "test/random.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

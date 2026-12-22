@@ -140,7 +140,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "description": "Return the fitted model in the result's `fit`: the meta-regression (model \"rma\") or, since 1.48.0, the weighted lm (model \"lm\", columns: the intercept, the fit's moderators, the predictor).",
                 "conditional": "model == \"rma\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -305,7 +305,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "description": "Return the fitted model in the result's `fit`: the meta-regression (model \"rma\") or, since 1.48.0, the weighted lm (model \"lm\", columns: the intercept, the fit's moderators, the predictor).",
                 "conditional": "model == \"rma\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -365,7 +365,7 @@
             }
           }
         ],
-        "tsSignature": "(x: RmaResult | readonly number[], viOrOptions?: RegtestOptions | readonly number[], maybeOptions?: RegtestOptions): { model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; \"ci.lb\": number; \"ci.ub\": number; warnings: string[]; fit?: RmaResult; dataUsage?: DataUsage; }",
+        "tsSignature": "(x: RmaResult | readonly number[], viOrOptions?: RegtestOptions | readonly number[], maybeOptions?: RegtestOptions): { model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; \"ci.lb\": number; \"ci.ub\": number; warnings: string[]; fit?: LmResult | RmaResult; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -519,8 +519,8 @@
       {
         "id": "fit",
         "type": "typescript-type",
-        "tsType": "RmaResult",
-        "description": "The fitted meta-regression (model \"rma\" with retFit).",
+        "tsType": "LmResult | RmaResult",
+        "description": "The fitted model with retFit: the meta-regression (model \"rma\") or the weighted linear regression (model \"lm\", 1.48.0).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -815,6 +815,20 @@
         "id": "models.lm.complete-loss-accuracy-modulus",
         "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.perfect-fit",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
+        "message": "essentially perfect fit: summary may be unreliable",
         "evidence": [
           "static"
         ],

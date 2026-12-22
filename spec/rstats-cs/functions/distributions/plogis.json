@@ -83,7 +83,7 @@
                 }
               }
             ],
-            "tsType": "LocationScaleParams & TailOptions",
+            "tsType": "(LocationScaleParams & TailOptions) | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -91,6 +91,130 @@
         ],
         "tsSignature": "<T extends Vectorizable>(q: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true,
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<LocationScaleParams & TailOptions> | undefined",
+            "description": "- `location` and `scale` (see {@link LocationScaleParams}), `lowerTail` and `logP` (see {@link TailOptions}).",
+            "options": [
+              {
+                "id": "location",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 0,
+                "description": "Location. Default `0`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "scale",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 1,
+                "description": "Scale. Default `1`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>",
+        "description": "Vectorized distribution evaluation; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

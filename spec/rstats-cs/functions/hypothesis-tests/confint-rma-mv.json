@@ -349,6 +349,20 @@
         }
       },
       {
+        "id": "meta.rma-mv.hessian-inversion-failed",
+        "when": "cvvc is requested and the Hessian of the variance components cannot be inverted",
+        "message": "Error when trying to invert the Hessian.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "meta.rma-mv.inner-factor-single-level",
         "when": "a CAR random term has only one time level so its rho is fixed at zero",
         "message": "Inner factor has only a single level, so fixed value of rho to 0.",

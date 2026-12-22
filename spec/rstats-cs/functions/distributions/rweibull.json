@@ -37,9 +37,9 @@
           {
             "id": "shape",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Shape parameter (required, as in R).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -58,14 +58,14 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ scale?: number; }",
+            "tsType": "{ scale?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "scale",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -96,7 +96,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, shape: number, options?: { scale?: number; }): number[]",
+        "tsSignature": "(n: number, shape: Vectorizable, options?: { scale?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -106,7 +106,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the Weibull distribution. Equivalent to R's `rweibull()`.",
+    "summary": "Random numbers from the Weibull distribution. Equivalent to R's `rweibull()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The number of values n is truncated to an integer, as in R.",
       "shape is required and has no default; scale defaults to 1 when omitted.",
@@ -274,7 +274,8 @@
       "test/issue408.test.ts",
       "test/issue475.test.ts",
       "test/random.test.ts",
-      "test/review19.test.ts"
+      "test/review19.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

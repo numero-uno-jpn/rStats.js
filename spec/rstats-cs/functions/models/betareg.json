@@ -100,8 +100,8 @@
                 "default": "identity",
                 "description": "Link of the precision phi (default `\"identity\"` for `y ~ x`, `\"log\"` for `y ~ x | z`).",
                 "acceptedValues": [
-                  "identity",
                   "log",
+                  "identity",
                   "sqrt"
                 ],
                 "conditional": "always",

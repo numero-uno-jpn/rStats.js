@@ -327,15 +327,13 @@
         ],
         "resultType": "numeric-vector",
         "tsSignature": "(w: readonly number[], options: TrimWeightsOptions): number[]",
+        "description": "Trims (winsorises) a vector of weights: those above a quantile, and with `lower` those below the opposite one, are set to it (the array form).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

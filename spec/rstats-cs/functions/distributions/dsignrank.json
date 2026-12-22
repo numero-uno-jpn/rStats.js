@@ -58,8 +58,7 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "DensityOptions",
-            "default": {},
+            "tsType": "DensityOptions | undefined",
             "description": "- `log` (see {@link DensityOptions}).",
             "options": [
               {
@@ -75,7 +74,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -85,7 +84,6 @@
               }
             ],
             "provenance": {
-              "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -97,9 +95,96 @@
           }
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, n: number, options?: DensityOptions): VectorResult<T>",
+        "description": "Probability mass function of the distribution of the Wilcoxon signed rank statistic. Equivalent to R's `dsignrank(x, n, log = FALSE)`.",
+        "provenance": {
+          "arguments": "typescript",
+          "description": "tsdoc",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Number of observations.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<DensityOptions> | undefined",
+            "description": "- `log` (see {@link DensityOptions}).",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>",
+        "description": "Probability mass function of the distribution of the Wilcoxon signed rank statistic. Equivalent to R's `dsignrank(x, n, log = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }
@@ -256,7 +341,7 @@
         "The probability (or log probability)."
       ],
       "throws": [
-        "RangeError if `n` is so large that the required table cannot be allocated."
+        "RangeError if `n` is so large that the required table cannot be allocated.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam})."
       ]
     },
     "provenance": {
@@ -265,6 +350,7 @@
   },
   "verification": {
     "tests": [
+      "test/drecycle.test.ts",
       "test/issue37.test.ts",
       "test/rank.test.ts"
     ],

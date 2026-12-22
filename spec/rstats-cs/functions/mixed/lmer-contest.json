@@ -59,7 +59,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "(LmerContestOptions & { joint?: true; }) | undefined",
-            "description": "`rhs`, `joint`, `confint`, `level`.",
+            "description": "`rhs`, `joint`, `confint`, `level`, `ddf`.",
             "options": [
               {
                 "id": "rhs",
@@ -168,6 +168,32 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "ddf",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Kenward-Roger\" | \"Satterthwaite\"",
+                "default": "Satterthwaite",
+                "description": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+                "acceptedValues": [
+                  "Satterthwaite",
+                  "Kenward-Roger"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -182,7 +208,7 @@
           }
         ],
         "tsSignature": "(fit: LmerResult, L: readonly (readonly number[])[] | readonly number[], options?: LmerContestOptions & { joint?: true; }): LmerContestF",
-        "description": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.",
+        "description": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom, or with `ddf: \"Kenward-Roger\"` Kenward and Roger's (REML fits only). Equivalent to\n`lmerTest::contest()` in R.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -338,6 +364,32 @@
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ddf",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Kenward-Roger\" | \"Satterthwaite\"",
+                "default": "Satterthwaite",
+                "description": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+                "acceptedValues": [
+                  "Satterthwaite",
+                  "Kenward-Roger"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -522,6 +574,32 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "ddf",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Kenward-Roger\" | \"Satterthwaite\"",
+                "default": "Satterthwaite",
+                "description": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+                "acceptedValues": [
+                  "Satterthwaite",
+                  "Kenward-Roger"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -547,7 +625,7 @@
     ]
   },
   "semantics": {
-    "summary": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).\nTest the contrasts separately, one t-test per row, with optional confidence intervals.\nTest the contrasts jointly by an F-test, or separately by t-tests according to the options.",
+    "summary": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom, or with `ddf: \"Kenward-Roger\"` Kenward and Roger's (REML fits only). Equivalent to\n`lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).\nTest the contrasts separately, one t-test per row, with optional confidence intervals.\nTest the contrasts jointly by an F-test, or separately by t-tests according to the options.",
     "details": [
       "A single vector L is treated as one contrast row; a row set of rank 0 gives an empty table rather than an error.",
       "The length of rhs is checked against the number of rows of L, so a single number applies to every row.",
@@ -624,7 +702,7 @@
         "id": "denDF",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "R's `DenDF`: Satterthwaite's denominator degrees of freedom.",
+        "description": "R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom.",
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
           "conditional": "typescript",
@@ -638,7 +716,7 @@
         "id": "F",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "R's `F value`.",
+        "description": "R's `F value` (with `ddf: \"Kenward-Roger\"`, the Wald F of the adjusted covariance times Kenward and Roger's scaling).",
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
           "conditional": "typescript",
@@ -736,7 +814,7 @@
         "id": "df",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "R's `df`: Satterthwaite's degrees of freedom.",
+        "description": "R's `df`: Satterthwaite's (or Kenward and Roger's) degrees of freedom.",
         "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
         "provenance": {
           "conditional": "typescript",
@@ -1081,11 +1159,207 @@
     ],
     "warnings": [
       {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has more random effects than observations",
+        "message": "number of observations (={n}) < number of random effects (={count}) for term ({term}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations are fewer than rank(Z)",
+        "message": "number of observations (={n}) < rank(Z) (={count}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.lmer-test.rank-deficient-contrast",
         "when": "the contrast matrix is rank deficient and the right-hand side is nonzero",
         "message": "Contrast is rank deficient and test may be affected",
         "evidence": [
           "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalue",
+        "when": "the Hessian of the fitted criterion has one negative eigenvalue",
+        "message": "Model failed to converge with {count} negative eigenvalue: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalues",
+        "when": "the Hessian of the fitted criterion has several negative eigenvalues",
+        "message": "Model failed to converge with {count} negative eigenvalues: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
+        "message": "number of observations (={n}) <= number of random effects (={count}) for term ({term}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations do not exceed rank(Z)",
+        "message": "number of observations (={n}) <= rank(Z) (={count}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.reml-one-residual-df",
+        "when": "lmer under REML with one residual degree of freedom (n - p = 1) and at least one random-effect parameter",
+        "message": "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined",
+        "evidence": [
           "static"
         ],
         "provenance": {
@@ -1115,6 +1389,132 @@
         "message": "Model may not have converged with {count} eigenvalues close to zero: {message}",
         "evidence": [
           "runtime"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.boundary-singular-fit",
+        "when": "check.conv.singular is \"warning\" and a random-effect parameter is at its boundary",
+        "message": "boundary (singular) fit: see help('isSingular')",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.few-grouping-levels",
+        "when": "check.nlev.gtreq.5 is \"warning\" and a grouping factor has fewer than 5 levels",
+        "message": "grouping factors with < 5 sampled levels may give unreliable estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.levels-not-below-observations",
+        "when": "check.nobs.vs.nlev is \"warning\" and a grouping factor has as many levels as there are observations",
+        "message": "number of levels of each grouping factor must be < number of observations (problems: {names})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-rescaled",
+        "when": "check.scaleX is \"warn+rescale\" and predictors have very different scales",
+        "message": "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-warning",
+        "when": "predictor variables differ greatly in scale",
+        "message": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-columns",
+        "when": "check.rankX is \"warn+drop.cols\" and several columns of the fixed-effects matrix are aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping {count} columns / coefficients",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-one-column",
+        "when": "check.rankX is \"warn+drop.cols\" and one column of the fixed-effects matrix is aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping 1 column / coefficient",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.single-level-grouping",
+        "when": "check.nlev.gtr.1 is \"warning\" and a grouping factor has only one level",
+        "message": "grouping factors must have > 1 sampled level",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
         ],
         "provenance": {
           "evidence": "scaffold",
@@ -1277,6 +1677,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ddf",
+        "widget": "select",
+        "order": 7,
+        "label": "Degrees of freedom method",
+        "help": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+        "localized": {
+          "ja": {
+            "label": "自由度の方法"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1320,6 +1741,7 @@
       "test/issue58.test.ts",
       "test/lmerReport014.test.ts",
       "test/lmerTest.test.ts",
+      "test/lmerWeights148.test.ts",
       "test/rev27.test.ts",
       "test/review27.test.ts"
     ],

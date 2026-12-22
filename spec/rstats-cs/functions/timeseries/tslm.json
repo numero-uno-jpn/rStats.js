@@ -150,7 +150,7 @@
     ]
   },
   "semantics": {
-    "summary": "Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season\nthe baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:\ntrue` with a frequency of 1 or below is an error, as R's (\"Non-seasonal data cannot be modelled using a seasonal\nfactor\"). The frequency must be positive.\nEquivalent to `forecast::tslm()` in R.",
+    "summary": "Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season\nthe baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:\ntrue` with a frequency of 1 or below is an error, as R's (\"Non-seasonal data can't be modelled using a seasonal\nfactor.\"). The frequency must be positive.\nEquivalent to `forecast::tslm()` in R.",
     "details": [
       "The model is a linear regression of y on a trend index 1..n and, when seasonal, on season indicator variables; the first season is the baseline.",
       "The season option defaults to true when frequency is above 1 and to false otherwise; season true with frequency 1 or below is rejected.",

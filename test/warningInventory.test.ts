@@ -233,7 +233,7 @@ const warningSampleValues: Readonly<Record<string, string>> = {
   focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
   classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x", ignored: "x", argument: "c", measure: "OR", matrix: "V", function: "spline", index: "1L", token: "a",
   second: "second_x", target: "0.25", graph: "0.5", n: "97", responses: "response_a, response_b",
-  which: "which_x", rounding: "Mean relative difference: 2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
+  which: "which_x", nth: "second", rounding: "Mean relative difference: 2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
 };
 
 describe("warning inventory baseline (WA6)", () => {
@@ -399,7 +399,7 @@ describe("warning inventory baseline (WA6)", () => {
 
 
   // placeholders whose patterns accept only some forms: a value of that form (Claude, check-15)
-  const SAMPLE_VALUES: Record<string, string> = { type: "HC0", observations: "1, 2", function: "spline", index: "1L", method: "Deming" };
+  const SAMPLE_VALUES: Record<string, string> = { type: "HC0", observations: "1, 2", function: "spline", index: "1L", method: "Deming", nth: "second" };
   it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];

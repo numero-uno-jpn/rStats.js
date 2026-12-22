@@ -72,7 +72,7 @@
                 }
               }
             ],
-            "tsType": "DensityOptions & InvgammaParams",
+            "tsType": "(DensityOptions & InvgammaParams) | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -80,6 +80,111 @@
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, alpha: number, options?: DensityOptions & InvgammaParams): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true,
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "alpha",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Shape parameter.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<DensityOptions & InvgammaParams> | undefined",
+            "description": "- `beta` (see {@link InvgammaParams}) and `log` (see {@link DensityOptions}).",
+            "options": [
+              {
+                "id": "beta",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 1,
+                "description": "Scale (the rate of the gamma distribution of 1/X). Default `1`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, alpha: RecycledParam, options?: Recycled<DensityOptions & InvgammaParams>): RecycledOut<T>",
+        "description": "Vectorized density evaluation; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

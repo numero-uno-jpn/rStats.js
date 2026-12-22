@@ -1983,11 +1983,13 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/clmIterationLimit134.test.ts",
+      "test/clmSliceConvergence.test.ts",
       "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/degenerate134b-models.test.ts",
+      "test/emmRegridSigma.test.ts",
       "test/emtrendsOrdinalModes.test.ts",
       "test/fitState.test.ts",
       "test/formatAnova1451.test.ts",

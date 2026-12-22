@@ -1,0 +1,649 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.concordance",
+    "name": "concordance",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "description": "The concordance of a survival time and a score, and of a Cox fit with its linear predictor. Equivalent to `survival::concordance()` in R.\nThe default time weights are used (`ymin`, `ymax`, `timewt` and `cvar` are not supported). For a fit of {@link coxph }\nthe linear predictor is a risk score (R reverses it) and the fit's weights and strata are used.\nThe work is O(n^2): about 10^8 pairs for 10^4 observations.",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The survival times, or a fit of {@link coxph } (not a counting-process fit or one with a frailty or tt() term).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicators (1 an event; with a fit: not given).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "x",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The score of each observation (not given for a fit).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConcordanceOptions | undefined",
+            "description": "See {@link ConcordanceOptions}.",
+            "options": [
+              {
+                "id": "reverse",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "`true` when a larger score means a shorter survival (a risk score, R's `reverse = TRUE`); the default `false` is\nfor a score that is larger for longer survival.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Case weights (R's `weights`): a pair has the weight of the product of the two. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "strata",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly GroupLabel[]",
+                "description": "Strata (R's `strata()`): only the pairs within a stratum count.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], x: readonly number[], options?: ConcordanceOptions): ConcordanceResult",
+        "provenance": {
+          "arguments": "typescript",
+          "description": "tsdoc",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "description": "The concordance of a Cox fit with its linear predictor: `reverse` is `true` by default,\nand the fit's weights and strata are used.",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphResult",
+            "description": "A fit of {@link coxph }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConcordanceOptions | undefined",
+            "description": "See {@link ConcordanceOptions} (only `reverse` is used).",
+            "options": [
+              {
+                "id": "reverse",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "`true` when a larger score means a shorter survival (a risk score, R's `reverse = TRUE`); the default `false` is\nfor a score that is larger for longer survival.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Case weights (R's `weights`): a pair has the weight of the product of the two. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "strata",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly GroupLabel[]",
+                "description": "Strata (R's `strata()`): only the pairs within a stratum count.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: CoxphResult, options?: ConcordanceOptions): ConcordanceResult",
+        "provenance": {
+          "arguments": "typescript",
+          "description": "tsdoc",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The concordance of a survival time and a score, and of a Cox fit with its linear predictor. Equivalent to `survival::concordance()` in R.\nThe default time weights are used (`ymin`, `ymax`, `timewt` and `cvar` are not supported). For a fit of {@link coxph }\nthe linear predictor is a risk score (R reverses it) and the fit's weights and strata are used.\nThe work is O(n^2): about 10^8 pairs for 10^4 observations.\nThe concordance of a Cox fit with its linear predictor: `reverse` is `true` by default,\nand the fit's weights and strata are used.",
+    "details": [
+      "Harrell's concordance: the proportion of the comparable pairs in which the observation with the larger score has the longer survival (ties in the score count one half), with the numbers of concordant, discordant and tied pairs, the variance (infinitesimal jackknife) and its square root.",
+      "For a Cox fit, the score is its linear predictor and a larger score means a shorter survival, so that the concordance is the one of the model. Counting-process fits, frailty and tt() terms are not supported."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "concordance",
+        "type": "number",
+        "tsType": "number",
+        "description": "The concordance, (concordant + tiedX / 2) / (concordant + discordant + tiedX)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "count",
+        "type": "typescript-type",
+        "tsType": "{ concordant: number; discordant: number; tiedX: number; tiedY: number; tiedXY: number; }",
+        "description": "The sums of the pair weights (the counts of pairs without weights)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "var",
+        "type": "number",
+        "tsType": "number",
+        "description": "The variance of `concordance` (the infinitesimal jackknife, R's `var`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "std",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error, the square root of `var`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of observations used",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the lengths of time, status and x differ",
+        "message": "must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "when": "no pair is comparable (no events)",
+        "message": "there are no comparable pairs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Survival time",
+        "help": "The survival times, or a fit of {@link coxph } (not a counting-process fit or one with a frailty or tt() term).",
+        "localized": {
+          "ja": {
+            "label": "生存時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event indicator",
+        "help": "The event indicators (1 an event; with a fit: not given).",
+        "localized": {
+          "ja": {
+            "label": "イベント指示変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Score",
+        "help": "The score of each observation (not given for a fit).",
+        "localized": {
+          "ja": {
+            "label": "スコア"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.reverse",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Larger score is worse",
+        "help": "`true` when a larger score means a shorter survival (a risk score, R's `reverse = TRUE`); the default `false` is\nfor a score that is larger for longer survival.",
+        "localized": {
+          "ja": {
+            "label": "大きいスコアほど短い生存"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Case weights",
+        "help": "Case weights (R's `weights`): a pair has the weight of the product of the two. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "症例の重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.strata",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Strata",
+        "help": "Strata (R's `strata()`): only the pairs within a stratum count.",
+        "localized": {
+          "ja": {
+            "label": "層"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 7,
+        "label": "Cox fit",
+        "help": "A fit of {@link coxph }.",
+        "localized": {
+          "ja": {
+            "label": "Cox 回帰の当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "concordance",
+      "source": "src/models/concordance.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconcordance([1, 2, 2, 3, 3, 4, 5, 6], [1, 1, 0, 1, 1, 0, 1, 1], [5, 3, 3, 4, 6, 2, 2, 1]).concordance; // 0.175\n```"
+      ],
+      "returns": [
+        "The concordance, the counts, the variance and standard error."
+      ],
+      "throws": [
+        "RangeError for arrays of different lengths, no comparable pair, or a fit that is unsupported."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/concordance.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/concordance.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/concordance.test.ts",
+        "fixture": "test/fixtures/concordance.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

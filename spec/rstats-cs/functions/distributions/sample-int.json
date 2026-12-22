@@ -591,6 +591,7 @@
       "test/issue94.test.ts",
       "test/kmeans.test.ts",
       "test/random-kinds.test.ts",
+      "test/rngKinds.test.ts",
       "test/sampleIntAlloc145.test.ts"
     ],
     "fixtures": [

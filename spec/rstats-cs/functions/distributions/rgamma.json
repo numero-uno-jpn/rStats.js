@@ -37,9 +37,9 @@
           {
             "id": "shape",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Shape parameter.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -58,14 +58,14 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ rate?: number; scale?: number; }",
+            "tsType": "{ rate?: Vectorizable; scale?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "rate",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -84,9 +84,9 @@
               },
               {
                 "id": "scale",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -117,7 +117,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, shape: number, options?: { rate?: number; scale?: number; }): number[]",
+        "tsSignature": "(n: number, shape: Vectorizable, options?: { rate?: Vectorizable; scale?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -127,7 +127,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the gamma distribution. Equivalent to R's `rgamma()`.",
+    "summary": "Random numbers from the gamma distribution. Equivalent to R's `rgamma()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The count n is truncated to an integer, as in R, so fractional values are accepted.",
       "Invalid parameter values do not throw; the affected values are returned as NaN.",
@@ -315,7 +315,8 @@
       "test/issue409.test.ts",
       "test/random.test.ts",
       "test/review19.test.ts",
-      "test/review50.test.ts"
+      "test/review50.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

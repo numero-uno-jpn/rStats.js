@@ -37,9 +37,9 @@
           {
             "id": "df",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Degrees of freedom (may be `Infinity`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -58,14 +58,14 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ ncp?: number; }",
+            "tsType": "{ ncp?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "ncp",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -94,7 +94,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, df: number, options?: { ncp?: number; }): number[]",
+        "tsSignature": "(n: number, df: Vectorizable, options?: { ncp?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -104,7 +104,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from Student's t distribution. Equivalent to R's `rt()`.",
+    "summary": "Random numbers from Student's t distribution. Equivalent to R's `rt()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The result is an array of length n; a fractional n is truncated before generation.",
       "n and df are converted with naNumber, and invalid parameters produce NaN values in the result rather than an exception.",
@@ -269,7 +269,8 @@
   "verification": {
     "tests": [
       "test/debug144-na-options.test.ts",
-      "test/random.test.ts"
+      "test/random.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

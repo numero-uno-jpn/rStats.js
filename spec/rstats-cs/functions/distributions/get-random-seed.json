@@ -107,7 +107,8 @@
       "test/random-kinds.test.ts",
       "test/random.test.ts",
       "test/review19.test.ts",
-      "test/review20.test.ts"
+      "test/review20.test.ts",
+      "test/rngKinds.test.ts"
     ],
     "fixtures": [
       "test/fixtures/rngRounding.json"

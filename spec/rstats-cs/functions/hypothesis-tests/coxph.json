@@ -192,10 +192,11 @@
                 "id": "ties",
                 "type": "string",
                 "required": false,
-                "tsType": "\"breslow\" | \"efron\"",
+                "tsType": "\"breslow\" | \"efron\" | \"exact\"",
                 "default": "efron",
-                "description": "Handling of tied event times. Default `\"efron\"`.",
+                "description": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror.",
                 "acceptedValues": [
+                  "exact",
                   "efron",
                   "breslow"
                 ],
@@ -858,10 +859,11 @@
                 "id": "ties",
                 "type": "string",
                 "required": false,
-                "tsType": "\"breslow\" | \"efron\"",
+                "tsType": "\"breslow\" | \"efron\" | \"exact\"",
                 "default": "efron",
-                "description": "Handling of tied event times. Default `\"efron\"`.",
+                "description": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror.",
                 "acceptedValues": [
+                  "exact",
                   "efron",
                   "breslow"
                 ],
@@ -1794,6 +1796,22 @@
         "type": "string-vector",
         "tsType": "string[]",
         "description": "The names of the strata (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`), with strata() terms.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataShort",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "With strata() of factor or character variables only: the strata's labels by their levels alone (R's short labels, the names survfit uses).",
         "required": false,
         "conditional": "overload == \"sig-02\"",
         "provenance": {
@@ -3302,11 +3320,14 @@
   },
   "verification": {
     "tests": [
+      "test/concordance.test.ts",
       "test/coxZph.test.ts",
       "test/coxph.test.ts",
       "test/coxphCounting.test.ts",
+      "test/coxphExact.test.ts",
       "test/coxphId146.test.ts",
       "test/coxphResid.test.ts",
+      "test/coxphResid2.test.ts",
       "test/coxphRobust.test.ts",
       "test/coxphRobustScale.test.ts",
       "test/dataUsage146.test.ts",
@@ -3340,6 +3361,7 @@
       "test/review16.test.ts",
       "test/review26.test.ts",
       "test/review43.test.ts",
+      "test/survfitCoxStrata.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts",
       "test/unknownOptions.test.ts"

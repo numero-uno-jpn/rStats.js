@@ -227,7 +227,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "ReportEffectSize",
-                "description": "An effect-size result explicitly associated by the caller with the primary result.",
+                "description": "An effect-size result explicitly associated by the caller with the primary result. For the summary of a fit with\n`Error()` strata, an effect-size table of the same fit is matched by its rows' strata (`groups`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -290,7 +290,7 @@
     ]
   },
   "semantics": {
-    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic. The summary of a fit with `Error()` strata\n({@link aovSummary }) gives the F tests of each stratum, the terms named with their stratum (1.48.0).\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "details": [
       "The function only formats stored values; it never derives an effect size from a test estimate or recomputes a statistic.",
       "options.pooled is required for a MetaResult and selects the common-effects or random-effects estimate. The applicability expression cannot name the result type, so it is recorded as always; the requirement applies only to meta-analysis results.",
@@ -849,7 +849,8 @@
   "verification": {
     "tests": [
       "test/guide12.test.ts",
-      "test/report-w147.test.ts"
+      "test/report-w147.test.ts",
+      "test/reportStrata148.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

@@ -39,15 +39,15 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ mu?: number; sigma?: number; }",
+            "tsType": "{ mu?: Vectorizable; sigma?: Vectorizable; }",
             "default": {},
             "description": "Location `mu` and positive scale `sigma`.",
             "options": [
               {
                 "id": "mu",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 0,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -66,9 +66,9 @@
               },
               {
                 "id": "sigma",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -98,7 +98,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { mu?: number; sigma?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { mu?: Vectorizable; sigma?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -255,7 +255,7 @@
         "Random numbers"
       ],
       "examples": [
-        "```ts\nsetSeed(1);\nrlaplace(2, { mu: 0, sigma: 1 }); // [-0.7551818, 0.1457067]\n```"
+        "```ts\nsetSeed(1);\nrlaplace(2, { mu: 0, sigma: 1 }); // [-0.7551818, 0.1457067]\n```\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`."
       ]
     },
     "provenance": {
@@ -267,7 +267,8 @@
       "test/debug144-na-options.test.ts",
       "test/issue425.test.ts",
       "test/random.test.ts",
-      "test/rev24.test.ts"
+      "test/rev24.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

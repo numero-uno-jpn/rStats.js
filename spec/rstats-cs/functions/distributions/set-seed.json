@@ -310,6 +310,7 @@
       "test/issue92.test.ts",
       "test/issue93.test.ts",
       "test/issue94.test.ts",
+      "test/kendallFast.test.ts",
       "test/kmeans.test.ts",
       "test/linalg-invariants.test.ts",
       "test/match.test.ts",
@@ -339,8 +340,13 @@
       "test/review48.test.ts",
       "test/review50.test.ts",
       "test/review58.test.ts",
+      "test/rngKinds.test.ts",
+      "test/rocCi.test.ts",
       "test/rocTest.test.ts",
+      "test/rrecycle.test.ts",
       "test/sampleIntAlloc145.test.ts",
+      "test/simulateFit.test.ts",
+      "test/smirnovSim.test.ts",
       "test/smooth130spline.test.ts",
       "test/stepEdge.test.ts",
       "test/tdroc119Edge.test.ts",
@@ -352,7 +358,8 @@
       "test/ts132edge.test.ts",
       "test/ts132fft.test.ts",
       "test/ts132spectrum.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/w148b7rq.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/causal.json",

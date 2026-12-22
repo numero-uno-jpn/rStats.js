@@ -146,6 +146,7 @@
       "test/jstat-replacement.test.ts",
       "test/review47.test.ts",
       "test/special.test.ts",
+      "test/special1b1deep.test.ts",
       "test/thresholds.test.ts"
     ],
     "fixtures": [

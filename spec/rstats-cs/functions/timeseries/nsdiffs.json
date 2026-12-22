@@ -142,7 +142,7 @@
     ]
   },
   "semantics": {
-    "summary": "The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /\nvar(seasonal + remainder)), exceeds 0.64 (test \"seas\"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.\nAs forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to\nthe first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error (\"Non seasonal data\"), a frequency\nbelow 1 gives 0 with forecast's warning, and one of 0 or below is an error.",
+    "summary": "The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /\nvar(seasonal + remainder)), exceeds 0.64 (test \"seas\"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.\nAs forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to\nthe first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error (\"`x` must be a seasonal time series.\"), a frequency\nbelow 1 gives 0 with forecast's warning, and one of 0 or below is an error. A test that fails (a series too short\nfor it, an internal missing value for \"ocsb\") ends the differencing with forecast's warning \"The chosen seasonal unit\nroot test encountered an error when testing for the first difference. ...\" (1.48.0).",
     "details": [
       "The default test is \"seas\": the result is 1 when the seasonal strength exceeds 0.64, otherwise the OCSB test decides.",
       "A constant series (within the all.equal tolerance relative to its first value) returns 0.",
@@ -408,9 +408,23 @@
       {
         "id": "timeseries.nsdiffs.frequency-too-low",
         "when": "the frequency given is below 1",
-        "message": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+        "message": "Seasonality is not supported for data with frequency less than {count}, ignoring it.",
         "evidence": [
           "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.nsdiffs.test-failed",
+        "when": "the seasonal unit root test fails while differencing: a series too short for the test, an internal missing value for ocsb, fewer than two periods for seas",
+        "message": "The chosen seasonal unit root test encountered an error when testing for the {nth} difference.\nFrom {function}(): {message}\n{count} seasonal differences will be used. Consider using a different unit root test.",
+        "evidence": [
           "static"
         ],
         "provenance": {
@@ -579,6 +593,7 @@
       "test/check1351Fixes-p2f.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/naInterp147.test.ts",
+      "test/nsdiffsOcsbWarning148.test.ts",
       "test/options134.test.ts",
       "test/stl.test.ts",
       "test/tsEdge120.test.ts"

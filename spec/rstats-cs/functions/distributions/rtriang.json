@@ -39,15 +39,15 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ a?: number; b?: number; c?: number; }",
+            "tsType": "{ a?: Vectorizable; b?: Vectorizable; c?: Vectorizable; }",
             "default": {},
             "description": "Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.",
             "options": [
               {
                 "id": "a",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": -1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -66,9 +66,9 @@
               },
               {
                 "id": "b",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -87,9 +87,9 @@
               },
               {
                 "id": "c",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -117,7 +117,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { a?: number; b?: number; c?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { a?: Vectorizable; b?: Vectorizable; c?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -293,7 +293,7 @@
         "Random numbers"
       ],
       "examples": [
-        "```ts\nsetSeed(1);\nrtriang(2, { a: 0, b: 2, c: 1 }); // [0.6376326, 1.481061]\n```"
+        "```ts\nsetSeed(1);\nrtriang(2, { a: 0, b: 2, c: 1 }); // [0.6376326, 1.481061]\n```\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`."
       ]
     },
     "provenance": {
@@ -304,7 +304,8 @@
     "tests": [
       "test/debug144-na-options.test.ts",
       "test/issue428.test.ts",
-      "test/random.test.ts"
+      "test/random.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",
