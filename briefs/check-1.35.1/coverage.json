@@ -515,7 +515,7 @@
   "uncoveredValues": 0,
   "pairs": 511908,
   "uncoveredPairs": 89222,
-  "triples": 194477,
+  "triples": 194729,
   "uncoveredTriples": 58261,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
@@ -726,7 +726,7 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 16340,
+   "triples": 16592,
    "uncoveredTriples": 641,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
@@ -42168,13 +42168,13 @@
     "largeN"
    ],
    "factors": 17,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 1020,
     "uncovered": 0
    },
    "triples": {
-    "total": 0,
+    "total": 252,
     "uncovered": 0
    }
   },

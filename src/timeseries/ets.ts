@@ -613,6 +613,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const m0 = options.frequency ?? 1; const x = tsInput(y, "ets", { missing: "allow", minLength: 1 });
   const lambda = options.lambda ?? null; const z = lambda === null ? x.slice() : boxCox(x, lambda);
   const model = (options.model ?? "ZZZ").toUpperCase();
+  if (model.length !== 3) throw new RangeError("`model` must be a three-character string or the output of a previous call to `ets()`."); // forecast 9.1.0's message (B10d)
   if (!/^[AMZ][ANMZ][ANMZ]$/.test(model)) throw new RangeError(`ets: invalid model '${options.model}'`);
   const positive = z.every((v) => Number.isNaN(v) || v > 0);
   const restrict = options.restrict ?? true; const additiveOnly = options.additiveOnly ?? false;

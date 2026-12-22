@@ -9,3 +9,8 @@
 - 原因: alpha 固定のとき最初の自由な母数は beta で、開始点 (0.1, 0.9) が beta <= alpha で無効か同じ盆地。beta が下限 1e-4 にある R の最適に届かなかった。
 - 直し: src/timeseries/ets.ts fitModel。alpha 固定のとき beta/gamma の開始点を 1e-3・0.1・0.5 にし、beta を下限に固定した当てはめの状態から全体の最適化を始める開始点を足した。
 - 結果 (c02-ets-aan-alpha.mts): NA なし・@2・@3・@12 で R 以上の loglik (R の -52.812/-52.876/-52.399/-52.649 に対し -52.812/-52.697/-52.399/-52.649)。test/etsMissing.test.ts の AAN の除外を外した。
+
+## 3. stlm の季節の etsModel (済)
+- R 9.1.0 (03-ets-model-string, 03b): 3 文字目が N でなければ警告 "The ETS model must be non-seasonal, ignoring the specified seasonal component." して N にする (AAA→AAN、ZZZ→ZZN、MNA→MNN)。4 文字の "MAdN" は警告の後 ets の "`model` must be a three-character string or the output of a previous call to `ets()`." で止まる。
+- 実装: src/timeseries/forecastDispatch.ts stlm、src/timeseries/ets.ts (長さ 3 でないモデルの文言)。test/stlmSeasonalModel148.test.ts。stlm の groups を --write-factors で更新 (timeseries.json の stlm だけ残した)。
+- 注: ZZN など季節なしでも rStats.js の ets は R より loglik が高い (-150.17 対 -150.21)。触っていない。
