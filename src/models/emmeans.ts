@@ -1271,7 +1271,10 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const type = options.type ?? grid.type ?? "link";
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const adjustGiven = options.adjust ?? grid.adjust;
-  const { est, se, df, nonEst } = rowInference(grid, options.df);
+  const { est, se, df: dfShown, nonEst } = rowInference(grid, options.df);
+  // (a row whose df is missing is tested with the normal distribution, as R, while its df is shown as NaN; the
+  // columns are asymptotic only where every df is infinite or missing: experiments/w148/b5/12-df-nan.txt)
+  const df = dfShown.map((d) => (Number.isNaN(d) ? Infinity : d));
   const n = est.length;
   const nulls = options.null === undefined ? new Array<number>(n).fill(0) : typeof options.null === "number" ? new Array<number>(n).fill(options.null) : Array.from({ length: n }, (_, i) => (options.null as readonly number[])[i % (options.null as readonly number[]).length]!);
   const tran = grid.tran;
@@ -1280,7 +1283,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const warnings = grid.warnings.slice();
   const bias = back ? biasOf(tran!, options.biasAdjust ?? grid.biasAdjust ?? false, options.sigma ?? grid.sigma, n, warnings) : undefined;
   // (no finite df: asymptotic columns, also when every df is NaN as R, log124 2.8)
-  const asymp = df.every((d) => d === Infinity || Number.isNaN(d));
+  const asymp = df.every((d) => d === Infinity);
   const groups = familyGroups(grid, by.filter((b) => grid.variables.some((v) => v.name === b)), options.by !== undefined);
   const messages: string[] = [];
   const avg = grid.avgdOver.filter((a) => !grid.variables.some((v) => v.name === a));
@@ -1462,7 +1465,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const backEst = (x: number, i: number): number => (!back ? x : bias === undefined ? tran!.linkinv(x) : bias.value(x, i));
   put(estCol, est.map(backEst));
   put("SE", se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i)))));
-  put("df", df);
+  put("df", dfShown);
   columns.push(estCol, "SE", "df");
   if (infer[0]) {
     const [lo, hi] = asymp ? ["asymp.LCL", "asymp.UCL"] : ["lower.CL", "upper.CL"];

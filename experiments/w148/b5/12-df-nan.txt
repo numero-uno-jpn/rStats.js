@@ -1,0 +1,19 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+--- all NA df
+ A  emmean    SE df asymp.LCL asymp.UCL z.ratio p.value
+ a1   1.23 0.657 NA   -0.0629      2.51   1.864  0.0623
+ a2   1.90 0.657 NA    0.6101      3.19   2.888  0.0039
+ a3   2.80 0.657 NA    1.5121      4.09   4.260 <0.0001
+
+Results are averaged over the levels of: B 
+Confidence level used: 0.95 
+--- some NA df
+ A  emmean    SE df lower.CL upper.CL t.ratio p.value
+ a1   1.23 0.657 10   -0.239     2.69   1.864  0.0919
+ a2   1.90 0.657 NA    0.610     3.19   2.888  0.0039
+ a3   2.80 0.657 10    1.336     4.27   4.260  0.0017
+
+Results are averaged over the levels of: B 
+Confidence level used: 0.95 
