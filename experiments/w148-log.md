@@ -138,3 +138,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   (67 例、数の呼び出しはビットも型も同じ、src/internal/recycle.ts の recycleDpq)。判断待ち 2 件は推奨どおり (ベクトルの引数なら number[]、Float64Array は x のときだけ)。
   取り込みで速さを測った: 数だけの pnorm・dnorm・qnorm が 1 回あたり約 1.5 倍遅くなっていた (2e6 回で pnorm 167 → 253 ms)。recycleDpq に配列を作らない速い道を
   足して 190 ms に (重い関数は 4% 以内)。D0612 は私が訳した (外部委託はしない)。
+- B10c の後の全体の試験 (速い道の後): 14456 件で失敗 0。
