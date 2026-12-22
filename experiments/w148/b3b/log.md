@@ -150,3 +150,17 @@
 - D1576 (lmerTest の Type II の尺度) と D1580 (se.fit の長さ) は R の誤り: 報告の候補 (裏取りはまだ)。
 - 気づいたこと: emmSummary は df に NaN があると列の名前を z.ratio・asymp.LCL にする (lsMeans で見つけた。R の emmeans の
   同じ場合は調べていない: B5 の候補)。
+
+## 2026-12-22 — fixture・todo・全体の試験 (仕上げ)
+
+- oracle (FUZZ1351_ONLY='^fuzz1351-mixed-'、約 2 時間): mixed.json 3.8 → 14.0 MB、mixed-large.json.gz 1.1 → 2.7 MB。
+  fuzz-fixture-check: mixed の 5 実験すべて same (fuzz1351-mixed-w148 の 2790 件は差し込みの出力と同じ)。ほかの分野の DIFF
+  (numerics・smoothing・timeseries など) は前からのもの (触っていない)。
+- fuzz-coverage --write-todo: functions・options・values 0。pairs の関数 342・triples 87 (B3 の前と同じ関数の集まり)。
+  B3 の関数の組は B3 の前の文の部分集合 (lmer 304 → 35、glmer 1252 → 89・三つ組 4186 → 299、lmerPredict 419 → 42、
+  lmerSummary 174 → 38、lmerAnova 320 → 82、lmerContest 62 → 45、bootMer 188/186 → 43、glmerPredict は同じ 179・87、
+  lmerStep・lsMeans・ranova は 0)。ほかの分野の項目は B3 の前と同じ。fuzzCoverage の試験は通る。
+- 全体の試験 (Node 24、7f… の後の todo のコミット): 13821 件、失敗 0。変えた分野の試験は Node 22 でも通る (72 件)。
+- spec:validate の 22 件の不一致 (B3 の新しい選択肢と ranova・lsMeans・lmerStep の契約がない) は B3 からのもの (P9 で
+  Claude が作る)。この塊で直したのは lmerAnova・lmerContest の Sum Sq・Mean Sq の説明だけ。
+- api-ja-extract: 未訳 114・stale 50 (B3 の後は 114・47。mixed-models 88・31、estimated-marginal-means 1・1)。docs/ja/api は戻した。
