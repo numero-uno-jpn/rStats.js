@@ -92,3 +92,8 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   差異 D1583 と 7 項目の書き直し。[ja-todo] 8 件は haiku ($0.0082)。全体の試験 (e1f16f2ba): 13995 件で失敗 0。判断待ち 2 件は推奨どおり (regtest の fit を和の型に、
   D1583 の review)。**残り (1.48.0 の外へ):** rq の se "iid" (未解明、実験 3 回)・boot のほかの方法と重み、glm.nb の epsilon と高速化、weightit ipt の
   cauchit・cloglog、GEE jack の scale.fix と fij の zcor。rStats-CS の契約の選択肢の列挙は P9 で。
+- **B5 を取り込んだ** (merge fd590cae7、Sonnet 5.5 で 34 分・tool 142 回・約 26 万 token)。済み: D1541 (交互作用の対比の exclude・include、simple のリスト、combine)、
+  cov.reduce の式 (covReduce)、D1111 (manova の singularResiduals、R と 9 桁)、clmSlice・clmConvergence (新しい export、デモの例つき)、emmSummary の df が NaN の行。
+  D1230 は再現せず (注記)。新しい差異なし、5 項目を書き直し。[ja-todo] は haiku で 6 件 ($0.0094)、D1113 は haiku が 2 回とも inline code を変えたので手で訳した。
+  判断待ち 3 件は推奨どおり (singularResiduals の名前、cov.reduce の式を文字列で、interaction と poly はエラーのまま)。**残り (1.48.0 の外へ):** clm の柔軟な
+  リンク (2〜3 日)、fac.reduce、D1113 と joint_tests の (confounded) の df2 (R の零空間の基底)、scale のモデルの linear.predictor の平均、D1046、手引き、rStats-CS の契約 (P9)。
