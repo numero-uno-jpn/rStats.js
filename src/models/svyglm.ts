@@ -93,7 +93,8 @@ export interface SvyglmResult extends DataUsageResult {
  *
  * The coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times
  * n / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table
- * (binomial warns about the non-integer successes, as R). AIC is not given (R gives NA).
+ * (binomial warns about the non-integer successes, as R). AIC is not given (R gives NA). The negative binomial family
+ * (`negativeBinomial(theta)`) and the quasi family (`quasi(link, variance)`) are taken since 1.48.0.
  *
  * The rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n
  * (svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are
