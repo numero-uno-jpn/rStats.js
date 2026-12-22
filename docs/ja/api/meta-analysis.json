@@ -42,18 +42,17 @@
   "ConfintRmaOptions.type#summary": {
     "hash": "9a769738703e",
     "en": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM), \"PL\" (profile likelihood) or \"HT\" (the test-based method, method III of\nHiggins and Thompson 2002, for models without moderators; too narrow when the heterogeneity is large). Default:\n\"GENQ\" for the estimators GENQ and GENQM, otherwise \"QP\".",
-    "ja": "区間の種類です: \"QP\" (Q プロファイル)、\"GENQ\" (当てはめの重みによる Jackson 2013 の一般化 Q 統計量の区間。GENQ と GENQM による当てはめで使えます)、または \"PL\" (プロファイル尤度)。既定は、推定量が GENQ と GENQM のとき \"GENQ\"、それ以外は \"QP\" です。",
-    "stale": true
+    "ja": "区間の種類です: \"QP\" (Q プロファイル)、\"GENQ\" (当てはめの重みによる Jackson 2013 の一般化 Q 統計量の区間。GENQ と GENQM による当てはめで使えます)、\"PL\" (プロファイル尤度)、または \"HT\" (検定に基づく方法。Higgins と Thompson 2002 の方法 III で、モデレーターのないモデル用です。異質性が大きいと狭すぎます)。既定は、推定量が GENQ と GENQM のとき \"GENQ\"、それ以外は \"QP\" です。"
   },
   "CumulRmaMhOptions#summary": {
     "hash": "9c136433d028",
     "en": "Options of {@link cumulRmaMh}.",
-    "ja": ""
+    "ja": "{@link cumulRmaMh} のオプションです。"
   },
   "CumulRmaMhOptions.order#summary": {
     "hash": "8f4d2fb73a83",
     "en": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
-    "ja": ""
+    "ja": "研究を加える順序です。metafor の `order` と同じく、研究ごとのキー (たとえば公表年) で昇順に並べ、同じキーは与えた順になります (研究の添字ではありません)。既定は与えた順です。"
   },
   "DecompDesignResult#summary": {
     "hash": "8ed44ad10eb6",
@@ -1088,7 +1087,7 @@
   "NetmetaResult.sm#summary": {
     "hash": "4412a24049eb",
     "en": "The summary measure (`options.sm`, netmeta's `sm`; \"\" when not given, as netmeta). It only labels the results: with\na ratio measure (OR, RR, HR, IRR, ROM) {@link format} and {@link netleague} show the estimates exponentiated by\ndefault, as netmeta's printouts with `backtransf = TRUE` (1.48.0).",
-    "ja": ""
+    "ja": "要約の尺度です (`options.sm`、netmeta の `sm`。与えないときは netmeta と同じく \"\")。結果にラベルを付けるだけです。比の尺度 (OR、RR、HR、IRR、ROM) では、netmeta の `backtransf = TRUE` での出力と同じく、{@link format} と {@link netleague} は既定で推定値を指数変換して示します (1.48.0)。"
   },
   "NetmetaResult.studlab#summary": {
     "hash": "3356264a7a9a",
@@ -1393,8 +1392,7 @@
   "RegtestOptions.retFit#summary": {
     "hash": "e58c79d727da",
     "en": "Return the fitted model in the result's `fit`: the meta-regression (model \"rma\") or, since 1.48.0, the weighted lm (model \"lm\", columns: the intercept, the fit's moderators, the predictor).",
-    "ja": "当てはめたメタ回帰 (モデル \"rma\") を結果の `fit` に返します。",
-    "stale": true
+    "ja": "当てはめたモデルを結果の `fit` に返します: メタ回帰 (モデル \"rma\")、または 1.48.0 から重み付きの lm (モデル \"lm\"。列は切片、当てはめのモデレーター、予測変数) です。"
   },
   "RmaControl#summary": {
     "hash": "b949b3d5a48c",
@@ -2054,72 +2052,72 @@
   "RmaMhStepsResult#summary": {
     "hash": "884af48d4ccd",
     "en": "The estimates after leaving out each study in turn ({@link leave1outRmaMh}) or after adding the studies one by one\n({@link cumulRmaMh}): one entry per study in each array.",
-    "ja": ""
+    "ja": "研究を 1 つずつ除いた後 ({@link leave1outRmaMh})、または研究を 1 つずつ加えた後 ({@link cumulRmaMh}) の推定値です。各配列に研究ごとに 1 つの要素があります。"
   },
   "RmaMhStepsResult.H2#summary": {
     "hash": "13daebd390f9",
     "en": "The H^2 of each step.",
-    "ja": ""
+    "ja": "各ステップの H^2 です。"
   },
   "RmaMhStepsResult.I2#summary": {
     "hash": "1532bcd8c7fb",
     "en": "The I^2 of each step in percent.",
-    "ja": ""
+    "ja": "各ステップの I^2 です (パーセント)。"
   },
   "RmaMhStepsResult.Q#summary": {
     "hash": "0b282bd5116a",
     "en": "The heterogeneity statistic Q of each step.",
-    "ja": ""
+    "ja": "各ステップの異質性の統計量 Q です。"
   },
   "RmaMhStepsResult.Qp#summary": {
     "hash": "4ed50b91d591",
     "en": "The p-values of Q.",
-    "ja": ""
+    "ja": "Q の p 値です。"
   },
   "RmaMhStepsResult.ci.lb#summary": {
     "hash": "7e8bde5ca266",
     "en": "The lower bounds of the confidence intervals.",
-    "ja": ""
+    "ja": "信頼区間の下限です。"
   },
   "RmaMhStepsResult.ci.ub#summary": {
     "hash": "27258be47d88",
     "en": "The upper bounds of the confidence intervals.",
-    "ja": ""
+    "ja": "信頼区間の上限です。"
   },
   "RmaMhStepsResult.estimate#summary": {
     "hash": "36d8a3ba9770",
     "en": "The pooled estimate of each step (log scale for OR, RR, IRR and PETO; NaN where the fit has none).",
-    "ja": ""
+    "ja": "各ステップの併合推定値です (OR、RR、IRR、PETO では対数尺度。当てはめがないときは NaN)。"
   },
   "RmaMhStepsResult.k#summary": {
     "hash": "2c07b68ab32c",
     "en": "The number of studies in each step (cumulative: 1, 2, ...; empty for leave-one-out).",
-    "ja": ""
+    "ja": "各ステップの研究の数です (累積: 1、2、...。1 つ除く場合は空)。"
   },
   "RmaMhStepsResult.order#summary": {
     "hash": "8915ae65452a",
     "en": "The study indices (0-based) the steps used, in the order of the steps.",
-    "ja": ""
+    "ja": "ステップが使った研究の添字 (0 始まり) で、ステップの順です。"
   },
   "RmaMhStepsResult.pval#summary": {
     "hash": "f939211e31ce",
     "en": "The p-values.",
-    "ja": ""
+    "ja": "p 値です。"
   },
   "RmaMhStepsResult.se#summary": {
     "hash": "e23353f9689c",
     "en": "The standard errors.",
-    "ja": ""
+    "ja": "標準誤差です。"
   },
   "RmaMhStepsResult.slab#summary": {
     "hash": "eedc1fd4412b",
     "en": "The labels of the steps: the left-out study (\"-1\", \"-2\", ...: the study label with a minus sign) or the study added.",
-    "ja": ""
+    "ja": "ステップのラベルです: 除いた研究 (\"-1\"、\"-2\"、...: 研究のラベルにマイナス記号を付けたもの)、または加えた研究です。"
   },
   "RmaMhStepsResult.zval#summary": {
     "hash": "7bb3266975ba",
     "en": "The z statistics.",
-    "ja": ""
+    "ja": "z 統計量です。"
   },
   "RmaMvComponent#summary": {
     "hash": "ae7f3adcc3a6",
@@ -2154,8 +2152,7 @@
   "RmaMvDist#summary": {
     "hash": "f0e7b5b3b86d",
     "en": "The distances of a spatial structure of {@link rmaMv}: of the coordinates (\"euclidean\", \"maximum\", \"manhattan\", \"gcd\"), or\na distance matrix of the locations.",
-    "ja": "{@link rmaMv} の空間構造の距離です: 座標の距離 (\"euclidean\"、\"maximum\"、\"manhattan\")、または\n場所の距離行列。",
-    "stale": true
+    "ja": "{@link rmaMv} の空間構造の距離です: 座標の距離 (\"euclidean\"、\"maximum\"、\"manhattan\"、\"gcd\")、または場所の距離行列です。"
   },
   "RmaMvFitStats#summary": {
     "hash": "c9854815fc04",
@@ -2260,7 +2257,7 @@
   "RmaMvOptions.cvvc#summary": {
     "hash": "e46a7ecbe6d0",
     "en": "Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's\n`cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the\ncomponents' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `\"varcov\"`. Default false.",
-    "ja": ""
+    "ja": "推定した分散成分と相関成分の分散共分散行列を返すかどうかです (metafor の `cvvc`): 推定値での対数尤度のヘッセ行列 (REML では制限付きのもの) の逆行列で、成分自身の尺度で表し、フィールド `vvc` に、名前を `vvcNames` に入れます。metafor の `\"varcov\"` は提供しません。既定は false です。"
   },
   "RmaMvOptions.data#summary": {
     "hash": "f654eb3efa5a",
@@ -2275,8 +2272,7 @@
   "RmaMvOptions.dist#summary": {
     "hash": "9266ff89b691",
     "en": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, \"gcd\" (great-circle distances in km on the WGS84 ellipsoid between\npoints given as `~ lon + lat | outer`, in decimal degrees; accurate to the geodesic, which metafor's distances differ from by\nup to 3e-5), or a distance matrix named by the levels of the inner variable.",
-    "ja": "空間構造の距離です (空間構造のすべての `~ inner | outer` の項に共通): 座標の間の \"euclidean\" (既定)、\n\"maximum\"、\"manhattan\"、または内側の変数の水準の名前が付いた距離行列。\n(R の \"gcd\" (大圏距離) は提供しません: 距離行列を与えてください。)",
-    "stale": true
+    "ja": "空間構造の距離です (空間構造のすべての `~ inner | outer` の項に共通): 座標の間の \"euclidean\" (既定)、\"maximum\"、\"manhattan\"、\"gcd\" (`~ lon + lat | outer` で十進度で与えた点の間の、WGS84 楕円体上の km 単位の大圏距離。測地線に対して正確で、metafor の距離とは最大 3e-5 異なります)、または内側の変数の水準の名前が付いた距離行列です。"
   },
   "RmaMvOptions.gamma2#summary": {
     "hash": "e3c4b7b4ab26",
@@ -2586,12 +2582,12 @@
   "RmaMvResult.vvc#summary": {
     "hash": "daf83d5fcddb",
     "en": "With `cvvc`: the variance-covariance matrix of the estimated components (NaN where the Hessian cannot be inverted).",
-    "ja": ""
+    "ja": "`cvvc` を指定したとき: 推定した成分の分散共分散行列です (ヘッセ行列の逆行列が求められないところは NaN)。"
   },
   "RmaMvResult.vvcNames#summary": {
     "hash": "927e00bed12d",
     "en": "With `cvvc`: the names of the rows and columns of `vvc` (sigma^2, tau^2, rho, gamma^2, phi, numbered when more than one).",
-    "ja": ""
+    "ja": "`cvvc` を指定したとき: `vvc` の行と列の名前です (sigma^2、tau^2、rho、gamma^2、phi。2 つ以上あるときは番号を付けます)。"
   },
   "RmaMvResult.warnings#summary": {
     "hash": "124e2d244a98",
@@ -3271,27 +3267,27 @@
   "cumulRmaMh#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "cumulRmaMh#@param fit": {
     "hash": "014f517a9dc8",
     "en": "A result of {@link rmaMh} or {@link rmaPeto}.",
-    "ja": ""
+    "ja": "{@link rmaMh} または {@link rmaPeto} の結果です。"
   },
   "cumulRmaMh#@param options": {
     "hash": "ef48beef3472",
     "en": "The sort keys of the studies (`order`), as metafor's.",
-    "ja": ""
+    "ja": "研究の並べ替えのキー (`order`) です。metafor と同じです。"
   },
   "cumulRmaMh#@returns": {
     "hash": "d5002f32c219",
     "en": "The number of studies, the estimate, its test and interval, Q, its p-value, I^2 and H^2 of each step; the\nlabels are those of the studies in the order added.",
-    "ja": ""
+    "ja": "各ステップの研究の数、推定値、その検定と区間、Q、その p 値、I^2、H^2 です。ラベルは加えた順の研究のラベルです。"
   },
   "cumulRmaMh#summary": {
     "hash": "8ac50f15e424",
     "en": "Cumulative meta-analysis of an rma.mh or rma.peto fit. Equivalent to `metafor::cumul()` in R. The fit is repeated with the first 1, 2, ...\nstudies, with the same corrections, level and drop00 as the fit. Apply `Math.exp` to the estimate and the limits for the\nratio measures (the `transf` argument is not offered).",
-    "ja": ""
+    "ja": "rma.mh または rma.peto の当てはめの累積メタ分析です。R の `metafor::cumul()` と同等です。最初の 1 つ、2 つ、... の研究で、当てはめと同じ補正、水準、drop00 により当てはめを繰り返します。比の尺度では、推定値と限界に `Math.exp` を適用してください (`transf` 引数は提供しません)。"
   },
   "decompDesign#@param fit": {
     "hash": "964a49e85560",
@@ -3436,22 +3432,22 @@
   "leave1outRmaMh#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "leave1outRmaMh#@param fit": {
     "hash": "014f517a9dc8",
     "en": "A result of {@link rmaMh} or {@link rmaPeto}.",
-    "ja": ""
+    "ja": "{@link rmaMh} または {@link rmaPeto} の結果です。"
   },
   "leave1outRmaMh#@returns": {
     "hash": "b766c65b2ece",
     "en": "The estimate, its test and interval, Q, its p-value, I^2 and H^2 with each study left out; the labels are the\nstudy labels with a minus sign.",
-    "ja": ""
+    "ja": "各研究を 1 つ除いたときの推定値、その検定と区間、Q、その p 値、I^2、H^2 です。ラベルは研究のラベルにマイナス記号を付けたものです。"
   },
   "leave1outRmaMh#summary": {
     "hash": "84f3cd208697",
     "en": "Leave-one-out analysis of an rma.mh or rma.peto fit. Equivalent to `metafor::leave1out()` in R. The fit is repeated with each study left\nout in turn, with the same corrections, level and drop00 as the fit. Apply `Math.exp` to the estimate and the limits\nfor the ratio measures (the `transf` argument is not offered).",
-    "ja": ""
+    "ja": "rma.mh または rma.peto の当てはめの 1 つ除き分析です。R の `metafor::leave1out()` と同等です。各研究を 1 つずつ除いて、当てはめと同じ補正、水準、drop00 により当てはめを繰り返します。比の尺度では、推定値と限界に `Math.exp` を適用してください (`transf` 引数は提供しません)。"
   },
   "metaSubgroup#@param options": {
     "hash": "aaf01707cd90",
@@ -4221,8 +4217,7 @@
   "regtest.fit#summary": {
     "hash": "5584b2d711c0",
     "en": "The fitted model with retFit: the meta-regression (model \"rma\") or the weighted linear regression (model \"lm\", 1.48.0).",
-    "ja": "当てはめたメタ回帰です (retFit を指定したモデル \"rma\")。",
-    "stale": true
+    "ja": "retFit を指定したときの当てはめたモデルです: メタ回帰 (モデル \"rma\")、または重み付きの線形回帰 (モデル \"lm\"、1.48.0) です。"
   },
   "regtest.model#summary": {
     "hash": "fecd9334a432",

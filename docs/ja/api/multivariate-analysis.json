@@ -1292,7 +1292,7 @@
   "ManovaOptions.singularResiduals#summary": {
     "hash": "722161b62e64",
     "en": "Fit although the residuals are not of full rank (fewer residual degrees of freedom than responses), as R's\n`lm(cbind(...) ~ ...)` does, for the estimated marginal means of the fit; the tests of the fit\n(`summary.manova`) are not defined then. Default false (R's `manova` stops: \"residuals have rank r < p\").",
-    "ja": ""
+    "ja": "残差が満ランクでなくても (残差の自由度が応答の数より少なくても) 当てはめます。R の `lm(cbind(...) ~ ...)` と同じで、当てはめの周辺平均を求めるためのものです。そのとき当てはめの検定 (`summary.manova`) は定義されません。既定は false です (R の `manova` は \"residuals have rank r < p\" で止まります)。"
   },
   "ManovaOptions.tol#summary": {
     "hash": "8b3e0f891861",
@@ -2112,82 +2112,82 @@
   "cov2cor(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "cov2cor(0)#@param V": {
     "hash": "1738703f07d1",
     "en": "Square covariance matrix, or a named matrix.",
-    "ja": ""
+    "ja": "正方の共分散行列、または名前付きの行列です。"
   },
   "cov2cor(0)#summary": {
     "hash": "df4e322d8015",
     "en": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" goes to the warning handler ({@link setWarningHandler}). A named matrix\n(`rowNames`, `colNames`, `values`: {@link cov} or {@link covWt} of a data frame; 1.48.0) gives a named matrix with the\nsame names, as R keeps the dimnames.",
-    "ja": ""
+    "ja": "共分散行列の相関行列です: V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。対角成分が正でない (または NaN の) ときは、R の警告 \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" を警告ハンドラー ({@link setWarningHandler}) に渡します。名前付きの行列 (`rowNames`、`colNames`、`values`: データフレームの {@link cov} または {@link covWt}。1.48.0) を与えると、R が dimnames を保つのと同じく、同じ名前の名前付きの行列を返します。"
   },
   "cov2cor(1)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "cov2cor(1)#@param V": {
     "hash": "1738703f07d1",
     "en": "Square covariance matrix, or a named matrix.",
-    "ja": ""
+    "ja": "正方の共分散行列、または名前付きの行列です。"
   },
   "cov2cor(1)#summary": {
     "hash": "df4e322d8015",
     "en": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" goes to the warning handler ({@link setWarningHandler}). A named matrix\n(`rowNames`, `colNames`, `values`: {@link cov} or {@link covWt} of a data frame; 1.48.0) gives a named matrix with the\nsame names, as R keeps the dimnames.",
-    "ja": ""
+    "ja": "共分散行列の相関行列です: V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。対角成分が正でない (または NaN の) ときは、R の警告 \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" を警告ハンドラー ({@link setWarningHandler}) に渡します。名前付きの行列 (`rowNames`、`colNames`、`values`: データフレームの {@link cov} または {@link covWt}。1.48.0) を与えると、R が dimnames を保つのと同じく、同じ名前の名前付きの行列を返します。"
   },
   "covWt(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "covWt(0)#@param options": {
     "hash": "88a519b91f51",
     "en": "Optional weights, correlation output, centring choice, and covariance estimator method.",
-    "ja": ""
+    "ja": "重み、相関の出力、中心化の選択、共分散の推定方法の任意の指定です。"
   },
   "covWt(0)#@param x": {
     "hash": "d6a2f1b700b0",
     "en": "Rows of observations used to calculate the weighted covariance matrix, or a data frame (an object of columns).",
-    "ja": ""
+    "ja": "共分散行列の計算に使う観測値の行、またはデータフレーム (列のオブジェクト) です。"
   },
   "covWt(0)#@throws": {
     "hash": "014fb1fe8aa1",
     "en": "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\n  only\"), negative weights or weights that do not sum to a positive number.",
-    "ja": ""
+    "ja": "`x` の値が有限でない (NaN、±Infinity。R の \"'x' must contain finite values\nonly\")、重みが負、または重みの合計が正でないときは RangeError です。"
   },
   "covWt(0)#summary": {
     "hash": "cee350bb2a17",
     "en": "Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are\nscaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2). Given a data frame (an\nobject of columns; 1.48.0), `cov` and `cor` are named matrices (`rowNames`, `colNames`, `values`) whose names are the\ncolumns', as R's `cov.wt(d)`; booleans count as 1 and 0, and a missing value (`null`) or a column with a string is\nR's error \"'x' must contain finite values only\".",
-    "ja": ""
+    "ja": "`x` の行の重み付き共分散 (および相関) 行列です。R の `cov.wt()` と同等です。重みは合計が 1 になるように尺度化され、不偏推定では重み付きのクロス積を 1 - sum(w^2) で割ります。データフレーム (列のオブジェクト。1.48.0) を与えると、`cov` と `cor` はその列の名前を持つ名前付きの行列 (`rowNames`、`colNames`、`values`) になります (R の `cov.wt(d)` と同じ)。真偽値は 1 と 0 として数え、欠測値 (`null`) や文字列を含む列は R のエラー \"'x' must contain finite values only\" になります。"
   },
   "covWt(1)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "covWt(1)#@param options": {
     "hash": "88a519b91f51",
     "en": "Optional weights, correlation output, centring choice, and covariance estimator method.",
-    "ja": ""
+    "ja": "重み、相関の出力、中心化の選択、共分散の推定方法の任意の指定です。"
   },
   "covWt(1)#@param x": {
     "hash": "d6a2f1b700b0",
     "en": "Rows of observations used to calculate the weighted covariance matrix, or a data frame (an object of columns).",
-    "ja": ""
+    "ja": "共分散行列の計算に使う観測値の行、またはデータフレーム (列のオブジェクト) です。"
   },
   "covWt(1)#@throws": {
     "hash": "014fb1fe8aa1",
     "en": "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\n  only\"), negative weights or weights that do not sum to a positive number.",
-    "ja": ""
+    "ja": "`x` の値が有限でない (NaN、±Infinity。R の \"'x' must contain finite values\nonly\")、重みが負、または重みの合計が正でないときは RangeError です。"
   },
   "covWt(1)#summary": {
     "hash": "cee350bb2a17",
     "en": "Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are\nscaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2). Given a data frame (an\nobject of columns; 1.48.0), `cov` and `cor` are named matrices (`rowNames`, `colNames`, `values`) whose names are the\ncolumns', as R's `cov.wt(d)`; booleans count as 1 and 0, and a missing value (`null`) or a column with a string is\nR's error \"'x' must contain finite values only\".",
-    "ja": ""
+    "ja": "`x` の行の重み付き共分散 (および相関) 行列です。R の `cov.wt()` と同等です。重みは合計が 1 になるように尺度化され、不偏推定では重み付きのクロス積を 1 - sum(w^2) で割ります。データフレーム (列のオブジェクト。1.48.0) を与えると、`cov` と `cor` はその列の名前を持つ名前付きの行列 (`rowNames`、`colNames`、`values`) になります (R の `cov.wt(d)` と同じ)。真偽値は 1 と 0 として数え、欠測値 (`null`) や文字列を含む列は R のエラー \"'x' must contain finite values only\" になります。"
   },
   "cutree#@param options": {
     "hash": "b3c837ae25fe",
