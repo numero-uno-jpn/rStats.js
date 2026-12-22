@@ -17,3 +17,13 @@
   it profiles the ML deviance. 11-sig01-ml (R run 2): ML deviance at a fixed sig01 (sigma free) by hand: 3.84150 above the minimum at
   0.1153 (root 0.115320), 3.788 at 0.1387. R's 0.1387 is a spline between profile points 0.0631 and 0.3166. rStats.js unchanged.
   D1590 (r-inaccurate, confirmed) after D0672.
+
+## 2026-12-22 item 1 (glmer extreme responses/weights): stops with a clearer error (D1591); fitting is not done
+- All 1379 glmer cases of fuzz1351-mixed-w148 run in 1 pass (no hang: nothing "does not end"; the slowest 3.4 s): 7 cases stop with an error
+  (pwrssUpdate x4, minimisation x2, not positive definite x1) where lme4 returns values. R's values: 4 are unusable (fixef 4e16, crit -1e9/5e8,
+  start theta); 3 are sensible (609 inverse.gaussian/sqrt with a response 123.6: crit 237.87; 755 gaussian/sqrt with weights 1e8; 1081 binomial).
+- 609 traced: Fisher steps oscillate (u 1.85/2.0/1.87/1.99), pdev decreases 1e-3 per step for 500 steps. A fit needs Newton steps with the
+  observed information on non-canonical links: more than this block (est. 1 to 2 days with its own checks), not started.
+- Done: pwrssUpdate's error text now says why and what to do (the prefix is unchanged, every test and known-difference regex matches); D1591
+  (unsupported) records it; the known-difference reason GLMER_EXTREME names D1591.
+- Remaining: the observed-information PIRLS step (3 sensible lme4 fits: cases 609, 755, 1081 of fuzz1351-mixed-w148).

@@ -24,7 +24,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (238)
 - [Deliberate differences](#design-choice) (659)
 - [Behaviour matched to R](#matched) (66)
-- [Not supported](#unsupported) (34)
+- [Not supported](#unsupported) (35)
 - [Notes](#note) (37)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2383,6 +2383,14 @@ Features of R that rStats.js does not offer.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0862 | 1.48.0 | Left out | the flexible links (Aranda-Ordaz, log-gamma: the link would carry its parameter lambda through the fit, clmm, predict and emmeans), the columns `Cor.Dec` and `Sig.Dig` of `convergence()` (clmConvergence gives the estimates, standard errors, gradient, Newton error, eigenvalues of the Hessian and the fit's message; the two columns round the predicted error, of the order of 1e-13, and could not be derived from R's printed values), `clm2`/`clmm2`, scale and nominal effects in clmm (R's clmm has none either). `slice()` is offered since 1.48.0 as `clmSlice` (R's slice.clm: the log-likelihood on a grid of `lambda` conditional standard errors, 1 / sqrt of the Hessian diagonal, around each estimate, with its quadratic approximation) and `convergence()` as `clmConvergence`. | R: emmeans, ordinal |
+
+<a id="unsupported-mixed-models"></a>
+
+### Mixed models
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1591 | 1.47.0 | `glmer` with an extreme response or prior weight | (`glmer`, 1.48.0): with a response 100 times the median (inverse.gaussian with the sqrt or log link), a prior weight of 1e8 (gaussian with the sqrt or logit link, Gamma with cloglog or logit) or 5 rows with separated data, the iteration to the mode of the random effects (or the minimisation over theta) does not end in 500 steps (or ends at a boundary), and rStats.js stops with an error ("pwrssUpdate did not converge in (maxit) iterations ...", "the minimisation of the deviance did not converge"). lme4 returns values there: for most of these cases unusable ones (fixed effects near 1e16, a criterion of -1.7e9 or the start values of theta), for a few a sensible fit (inverse.gaussian with the sqrt link and a response of 123.6 among values near 1: criterion 237.9). rStats.js does not fit those few (a Newton step with the observed information would be needed; the Fisher steps oscillate with a decrease of 1e-3 per step). Removing the extreme row, or a weight of 5, gives a fit. | R: lme4 |
 
 <a id="unsupported-survival-analysis"></a>
 

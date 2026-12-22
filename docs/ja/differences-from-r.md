@@ -25,7 +25,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (238)
 - [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (66)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2384,6 +2384,14 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0862 | 1.48.0 | 見送ったもの | 柔軟なリンク (Aranda-Ordaz、log-gamma: リンクがパラメータ lambda を当てはめ、clmm、predict、emmeans に持ち込むことになるため)、`convergence()` の列 `Cor.Dec` と `Sig.Dig` (clmConvergence は推定値、標準誤差、勾配、Newton の誤差、Hessian の固有値、当てはめのメッセージを返します。2 つの列は 1e-13 程度の予測誤差を丸めたもので、R の出力された値からは導けませんでした)、`clm2`・`clmm2`、clmm の尺度効果と名義効果 (R の clmm にもありません)。`slice()` は 1.48.0 から `clmSlice` として提供します (R の slice.clm: 各推定値の周りで、ヘッセ行列の対角成分の平方根の逆数 (条件付き標準誤差) の `lambda` の格子上での対数尤度と、その 2 次近似)。`convergence()` は `clmConvergence` として提供します。 | R: emmeans, ordinal |
+
+<a id="unsupported-mixed-models"></a>
+
+### 混合モデル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1591 | 1.47.0 | `glmer` | [ja-todo] **`glmer` with an extreme response or prior weight** (`glmer`, 1.48.0): with a response 100 times the median (inverse.gaussian with the sqrt or log link), a prior weight of 1e8 (gaussian with the sqrt or logit link, Gamma with cloglog or logit) or 5 rows with separated data, the iteration to the mode of the random effects (or the minimisation over theta) does not end in 500 steps (or ends at a boundary), and rStats.js stops with an error ("pwrssUpdate did not converge in (maxit) iterations ...", "the minimisation of the deviance did not converge"). lme4 returns values there: for most of these cases unusable ones (fixed effects near 1e16, a criterion of -1.7e9 or the start values of theta), for a few a sensible fit (inverse.gaussian with the sqrt link and a response of 123.6 among values near 1: criterion 237.9). rStats.js does not fit those few (a Newton step with the observed information would be needed; the Fisher steps oscillate with a decrease of 1e-3 per step). Removing the extreme row, or a weight of 5, gives a fit. | R: lme4 |
 
 <a id="unsupported-survival-analysis"></a>
 

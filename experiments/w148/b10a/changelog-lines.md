@@ -3,3 +3,9 @@
 
 ## Differences
 - D1590: `confintLmer`'s profile endpoint of a random-effect sd near the boundary: lme4's spline gives 0.1387 where the profiled deviance crosses the cutoff at 0.1153 (rStats.js, root-finding).
+
+## Changed
+- `glmer`: the error "pwrssUpdate did not converge in (maxit) iterations" now says what it means (an extreme response or prior weight under a non-canonical link, or separated data) and what to do; the message starts as before.
+
+## Differences
+- D1591: `glmer` with an extreme response (100 times the median) or prior weight (1e8) stops with an error where lme4 returns a value (mostly unusable ones; a few sensible fits are not reproduced).
