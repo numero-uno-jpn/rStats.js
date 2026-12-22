@@ -112,6 +112,8 @@ export function qbinom1(p: number, size: number, prob: number, lowerTail: boolea
 /**
  * Probability mass function of the binomial distribution. Equivalent to R's `dbinom(x, size, prob, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Number of trials.
  * @param prob - Probability of success on each trial.
@@ -150,6 +152,8 @@ function dbinomScalar<T extends Vectorizable>(
 /**
  * Distribution function of the binomial distribution. Equivalent to R's `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Number of trials.
  * @param prob - Probability of success on each trial.
@@ -187,6 +191,8 @@ function pbinomScalar<T extends Vectorizable>(
 
 /**
  * Quantile function of the binomial distribution. Equivalent to R's `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Number of trials.

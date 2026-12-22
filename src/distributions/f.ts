@@ -290,6 +290,8 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df1 - Numerator degrees of freedom.
  * @param df2 - Denominator degrees of freedom.
@@ -332,6 +334,8 @@ function dfScalar<T extends Vectorizable>(
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df1 - Numerator degrees of freedom.
  * @param df2 - Denominator degrees of freedom.
@@ -372,6 +376,8 @@ function pfScalar<T extends Vectorizable>(
  * Quantile function of the F distribution. Equivalent to R's `qf(p, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)`.
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df1 - Numerator degrees of freedom.

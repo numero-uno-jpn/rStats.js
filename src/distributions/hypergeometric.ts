@@ -302,6 +302,8 @@ export function qhyper1(
 /**
  * Probability mass function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `dhyper(x, m, n, k, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.
  * @param n - Number of black balls in the urn.
@@ -343,6 +345,8 @@ function dhyperScalar<T extends Vectorizable>(
 /**
  * Distribution function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.
  * @param n - Number of black balls in the urn.
@@ -383,6 +387,8 @@ function phyperScalar<T extends Vectorizable>(
 
 /**
  * Quantile function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.

@@ -93,6 +93,8 @@ export function qexp1(p: number, rate: number, lowerTail: boolean, logP: boolean
 /**
  * Density of the exponential distribution. Equivalent to R's `dexp(x, rate = 1, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}) and `log` (see {@link DensityOptions}).
  * @returns The density (or log density).
@@ -123,6 +125,8 @@ function dexpScalar<T extends Vectorizable>(x: T, options: ExponentialParams & D
 /**
  * Distribution function of the exponential distribution. Equivalent to R's `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}), `lowerTail` and `logP` (see {@link TailOptions}).
  * @returns The probability (or log probability).
@@ -152,6 +156,8 @@ function pexpScalar<T extends Vectorizable>(q: T, options: ExponentialParams & T
 
 /**
  * Quantile function of the exponential distribution. Equivalent to R's `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `rate` (see {@link ExponentialParams}), `lowerTail` and `logP` (see {@link TailOptions}).

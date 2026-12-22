@@ -34,6 +34,7 @@ export { distSummary, type DistName, type DistSummary } from "../distributions/s
 export type { DensityOptions, TailOptions } from "../internal/dpq.js";
 export type { NoncentralOption } from "../internal/noncentral.js";
 export type { Vectorizable, VectorResult } from "../internal/vectorize.js";
+export type { Recycled, RecycledOut, RecycledParam } from "../internal/recycle.js";
 
 // Random numbers (same streams as R's set.seed)
 export {

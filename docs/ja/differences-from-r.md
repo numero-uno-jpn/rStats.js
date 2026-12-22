@@ -2333,7 +2333,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0612 | 1.48.0 |  | `d`、`p`、`q` の関数での分布パラメータのリサイクル (`dnorm(x, mean = c(0, 10))` では `x` だけがベクトルです。`r` の関数はパラメータを 1.48.0 からリサイクルします)、および `r` の関数のベクトルの `n` (R はその長さを乱数の個数とします)。 |  |
+| D0612 | 1.48.0 |  | [ja-todo] A vector `n` of the `r` functions (R takes its length as the number of draws; here `n` is a number). Closed as not supported by decision on 2026-12-22. The `r` functions recycle their parameters since 1.48.0, and the `d`, `p` and `q` functions too since 1.48.0 (`pnorm(x, { mean: [0, 10], sd: [1, 2, 3] })`). |  |
 | D0613 | 1.48.0 | `RNGkind` | 正規乱数の `Ahrens-Dieter` の種類と、一様乱数・正規乱数の `user-supplied` の種類 (`RNGkind()` のほかの種類は 1.48.0 から提供しています: Wichmann-Hill、Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP、Knuth-TAOCP-2002、Box-Muller、Kinderman-Ramage)。 |  |
 
 <a id="unsupported-descriptive-statistics"></a>

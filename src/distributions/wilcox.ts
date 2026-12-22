@@ -376,6 +376,8 @@ export function qwilcox1(p: number, m: number, n: number, lowerTail: boolean, lo
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.
  * @param n - Size of the second sample.
@@ -417,6 +419,8 @@ function dwilcoxScalar<T extends Vectorizable>(x: T, m: number, n: number, optio
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.
  * @param n - Size of the second sample.
@@ -457,6 +461,8 @@ function pwilcoxScalar<T extends Vectorizable>(q: T, m: number, n: number, optio
  * @throws RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than
  * 2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the
  * center for m = n >= 550 or so; the tails stay available).
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Size of the first sample.

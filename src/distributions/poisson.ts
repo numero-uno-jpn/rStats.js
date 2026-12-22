@@ -86,6 +86,8 @@ export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: bool
 /**
  * Probability mass function of the Poisson distribution. Equivalent to R's `dpois(x, lambda, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.
  * @param options - `log` (see {@link DensityOptions}).
@@ -117,6 +119,8 @@ function dpoisScalar<T extends Vectorizable>(x: T, lambda: number, options: Dens
 /**
  * Distribution function of the Poisson distribution. Equivalent to R's `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.
  * @param options - `lowerTail` and `logP` (see {@link TailOptions}).
@@ -147,6 +151,8 @@ function ppoisScalar<T extends Vectorizable>(q: T, lambda: number, options: Tail
 
 /**
  * Quantile function of the Poisson distribution. Equivalent to R's `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param lambda - Mean.

@@ -27,6 +27,8 @@ const QCHISQ_KEYS = ["lowerTail", "logP", "ncp"] as const;
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}) and `log` (see {@link DensityOptions}).
@@ -68,6 +70,8 @@ function dchisqScalar<T extends Vectorizable>(
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -107,6 +111,8 @@ function pchisqScalar<T extends Vectorizable>(
  * Quantile function of the chi-squared distribution. Equivalent to R's `qchisq(p, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.

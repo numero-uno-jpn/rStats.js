@@ -168,6 +168,8 @@ export function qtriang1(p: number, a: number, b: number, c: number, lowerTail: 
 /**
  * Density of the triangular distribution. Equivalent to `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` in R.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `a`, `b` and `c` (see {@link TriangParams}) and `log` (see {@link DensityOptions}).
  *
@@ -204,6 +206,8 @@ function dtriangScalar<T extends Vectorizable>(x: T, options: TriangParams & Den
  * ptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the triangular distribution function.
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
@@ -232,6 +236,8 @@ function ptriangScalar<T extends Vectorizable>(q: T, options: TriangParams & Tai
  * qtriang(0.5);                          // 0
  * qtriang(0.9, { a: 0, b: 4, c: 1 });    // 2.904554884989668
  * ```
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p Probabilities at which to evaluate the triangular quantile function.
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.

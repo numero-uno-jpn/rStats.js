@@ -425,6 +425,8 @@ function which(options: NegBinomialParams): { kind: "prob"; v: number } | { kind
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).
  * @param options - `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required) and `log` (see {@link DensityOptions}).
@@ -468,6 +470,8 @@ function dnbinomScalar<T extends Vectorizable>(
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).
  * @param options - `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -510,6 +514,8 @@ function pnbinomScalar<T extends Vectorizable>(
  * The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).

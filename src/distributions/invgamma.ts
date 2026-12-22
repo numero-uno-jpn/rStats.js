@@ -192,6 +192,8 @@ export function qinvgamma1(p: number, alpha: number, beta: number, lowerTail: bo
  * Density of the inverse gamma distribution. Equivalent to `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` in R.
  * f(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha).
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param alpha - Shape parameter.
  * @param options - `beta` (see {@link InvgammaParams}) and `log` (see {@link DensityOptions}).
@@ -230,6 +232,8 @@ function dinvgammaScalar<T extends Vectorizable>(x: T, alpha: number, options: I
  * pinvgamma(0.5, 3, { beta: 2 }); // 0.23810330555354436
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the inverse-gamma distribution function.
  * @param alpha Shape parameter of the inverse-gamma distribution.
  * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
@@ -260,6 +264,8 @@ function pinvgammaScalar<T extends Vectorizable>(q: T, alpha: number, options: I
  * qinvgamma(0.5, 3);              // 0.3739631431901122
  * qinvgamma(0.95, 3, { beta: 2 }); // 2.445910382133402
  * ```
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p Probabilities at which to evaluate the inverse-gamma quantile function.
  * @param alpha Shape parameter of the inverse-gamma distribution.

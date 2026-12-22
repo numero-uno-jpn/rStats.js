@@ -174,6 +174,8 @@ function tinySdDensity(a: number, sd: number): number {
 /**
  * Density of the normal distribution. Equivalent to R's `dnorm(x, mean = 0, sd = 1, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - Distribution parameters and output scale.
  * @param options.mean - Mean. Default `0`.
@@ -212,6 +214,8 @@ function dnormScalar<T extends Vectorizable>(
  * Distribution function of the normal distribution.
  * Equivalent to R's `pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `mean`, `sd`, `lowerTail` and `logP` (see {@link NormalOptions}).
  * @returns The probability (or log probability).
@@ -244,6 +248,8 @@ function pnormScalar<T extends Vectorizable>(q: T, options: NormalOptions = {}):
 /**
  * Quantile function of the normal distribution.
  * Equivalent to R's `qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `mean`, `sd`, `lowerTail` and `logP` (see {@link NormalOptions}).

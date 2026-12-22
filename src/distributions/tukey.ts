@@ -1037,6 +1037,8 @@ function brent(f: (y: number) => number, a: number, b: number, fa: number, fb: n
  *
  * Results aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param nmeans - Number of means (sample size of each range).
  * @param df - Degrees of freedom of the standard deviation estimate.
@@ -1077,6 +1079,8 @@ function ptukeyScalar<T extends Vectorizable>(
  * Quantile function of the studentized range distribution (used by Tukey's HSD). Equivalent to R's `qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)`.
  *
  * Results aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param nmeans - Number of means (sample size of each range).

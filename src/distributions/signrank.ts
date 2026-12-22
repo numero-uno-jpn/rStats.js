@@ -261,6 +261,8 @@ export function qsignrank1(p: number, n: number, lowerTail: boolean, logP: boole
  *
  * @throws RangeError if `n` is so large that the required table cannot be allocated.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param n - Number of observations.
  * @param options - `log` (see {@link DensityOptions}).
@@ -294,6 +296,8 @@ function dsignrankScalar<T extends Vectorizable>(x: T, n: number, options: Densi
  *
  * @throws RangeError if `n` is so large that the required table cannot be allocated.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param n - Number of observations.
  * @param options - `lowerTail` and `logP` (see {@link TailOptions}).
@@ -326,6 +330,8 @@ function psignrankScalar<T extends Vectorizable>(q: T, n: number, options: TailO
  * Quantile function of the distribution of the Wilcoxon signed rank statistic. Equivalent to R's `qsignrank(p, n, lower.tail = TRUE, log.p = FALSE)`.
  *
  * @throws RangeError if `n` is so large that the required table cannot be allocated.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param n - Number of observations.

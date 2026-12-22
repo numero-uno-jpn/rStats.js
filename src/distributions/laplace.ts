@@ -109,6 +109,8 @@ function ddLog1mExpOf(p: number): DD {
 /**
  * Density of the Laplace distribution. Equivalent to `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` in R.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `mu` and `sigma` (see {@link LaplaceParams}) and `log` (see {@link DensityOptions}).
  *
@@ -144,6 +146,8 @@ function dlaplaceScalar<T extends Vectorizable>(x: T, options: LaplaceParams & D
  * plaplace(-1, { mu: 1, sigma: 2 });   // 0.18393972058572117
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the Laplace distribution function.
  * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
  * @category Distributions
@@ -171,6 +175,8 @@ function plaplaceScalar<T extends Vectorizable>(q: T, options: LaplaceParams & T
  * qlaplace(0.75);                      // 0.6931471805599453
  * qlaplace(0.9, { mu: 1, sigma: 2 });  // 4.218875824868201
  * ```
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p Probabilities at which to evaluate the Laplace quantile function.
  * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
