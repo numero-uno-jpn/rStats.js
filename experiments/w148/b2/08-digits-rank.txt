@@ -1,0 +1,55 @@
+two d 2 exact FALSE digits.rank: 45 0.731881235719949 | presignif: 45 0.731881235719949 
+paired d 2 exact FALSE digits.rank: 11 0.192127168625119 | presignif: 11 0.192127168625119 
+one d 2 exact FALSE digits.rank: 44 0.101799415202487 | presignif: 44 0.101799415202487 
+two d 2 exact TRUE digits.rank: 45 0.722985992335837 | presignif: 45 0.722985992335837 
+paired d 2 exact TRUE digits.rank: 13 0.16796875 | presignif: 13 0.16796875 
+one d 2 exact TRUE digits.rank: 44 0.10546875 | presignif: 44 0.10546875 
+two d 3 exact FALSE digits.rank: 45 0.731881235719949 | presignif: 45 0.731881235719949 
+paired d 3 exact FALSE digits.rank: 11 0.192127168625119 | presignif: 11 0.192127168625119 
+one d 3 exact FALSE digits.rank: 44 0.102694011608645 | presignif: 44 0.102694011608645 
+two d 3 exact TRUE digits.rank: 45 0.722985992335837 | presignif: 45 0.722985992335837 
+paired d 3 exact TRUE digits.rank: 13 0.16796875 | presignif: 13 0.16796875 
+one d 3 exact TRUE digits.rank: 44 0.1015625 | presignif: 44 0.1015625 
+two d 4 exact FALSE digits.rank: 45.5 0.761585150962903 | presignif: 45.5 0.761585150962903 
+paired d 4 exact FALSE digits.rank: 11 0.192127168625119 | presignif: 11 0.192127168625119 
+one d 4 exact FALSE digits.rank: 44 0.102917539402853 | presignif: 44 0.102917539402853 
+two d 4 exact TRUE digits.rank: 45.5 0.753783368334452 | presignif: 45.5 0.753783368334452 
+paired d 4 exact TRUE digits.rank: 13 0.16796875 | presignif: 13 0.16796875 
+one d 4 exact TRUE digits.rank: 44 0.10546875 | presignif: 44 0.10546875 
+[1] -2.79465440548  2.06005825360
+attr(,"conf.level")
+[1] 0.95
+difference in location 
+        -0.44927674424 
+[1] -2.79958157087  2.06006988985
+attr(,"conf.level")
+[1] 0.95
+difference in location 
+       -0.449961954942 
+[1] -2.7996  2.0556
+attr(,"conf.level")
+[1] 0.956742947455
+difference in location 
+              -0.45405 
+[1] 1.79030 4.83945
+attr(,"conf.level")
+[1] 0.951171875
+(pseudo)median 
+        3.3948 
+ V 
+44 
+[1] -1.6000  1.9778
+attr(,"conf.level")
+[1] 0.9521484375
+(pseudo)median 
+        -0.272 
+[1] 0.754097295892961
+[1] 0.754097295892961
+[1] 0.7308342
+[1] 0.7308342
+[1] 0.7540973
+[1] 0.722986
+ V 
+43 
+ V 
+43 
