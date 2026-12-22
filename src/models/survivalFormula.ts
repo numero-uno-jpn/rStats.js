@@ -74,15 +74,18 @@ export function crossLabels(parts: readonly { prefix: string; levels: string[]; 
 }
 
 /** strata(a, b): the crossing labelled "a=1, b=x" (R's strata() levels) */
-function strataValue(e: Call, data: DataFrame, n: number, levels?: LevelsOption): { levels: string[]; codes: number[]; unlisted?: boolean[] } {
+function strataValue(e: Call, data: DataFrame, n: number, levels?: LevelsOption): { levels: string[]; codes: number[]; unlisted?: boolean[]; short?: string[] } {
   const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
-  const parts = e.args.filter((a) => a.name === undefined).map((a) => ({ prefix: `${deparseExpr(a.value)}=`, ...levelsOf(evalExpr(a.value, ctx)) }));
+  const values = e.args.filter((a) => a.name === undefined).map((a) => ({ a, v: evalExpr(a.value, ctx) }));
+  const parts = values.map(({ a, v }) => ({ prefix: `${deparseExpr(a.value)}=`, ...levelsOf(v) }));
   if (parts.length === 0) throw new RangeError("strata() needs at least one variable");
   const { codes, names } = crossLabels(parts, n);
+  // R's strata() labels by the levels alone when every variable is a factor or character (its shortlabel)
+  const short = values.every(({ v }) => v.k === "fac" || v.k === "str") ? crossLabels(parts.map((q) => ({ ...q, prefix: "" })), n).names : undefined;
   // a row is "notInLevels" when a value of one of the crossed variables is not among its given levels
   const flagged = parts.filter((q) => q.unlisted !== undefined);
   const unlisted = flagged.length === 0 ? undefined : Array.from({ length: n }, (_, i) => flagged.some((q) => q.unlisted![i]!));
-  return { levels: names, codes, ...(unlisted === undefined ? {} : { unlisted }) };
+  return { levels: names, codes, ...(unlisted === undefined ? {} : { unlisted }), ...(short === undefined ? {} : { short }) };
 }
 
 /** The (time, status, start) of a Surv() call on the data, status 0/1 (NaN missing) */
@@ -239,7 +242,7 @@ export interface SurvFrame {
   /** 0-based rows of the data used */
   rows: number[];
   /** Stratum index per row used, and the strata's names */
-  strata?: { codes: number[]; names: string[] };
+  strata?: { codes: number[]; names: string[]; short?: string[] };
   /** Cluster label per row used */
   cluster?: string[];
   /** The subject identifier per row used (the option id), as text */
@@ -288,7 +291,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const notInLevels: Record<string, boolean[]> = {};
   if (sv.statusUnlisted !== undefined) notInLevels[SYN.status] = sv.statusUnlisted;
   if (sv.start !== undefined) extra[SYN.start] = sv.start;
-  let strataValue_: { levels: string[]; codes: number[]; unlisted?: boolean[] } | undefined;
+  let strataValue_: { levels: string[]; codes: number[]; unlisted?: boolean[]; short?: string[] } | undefined;
   if (strata.length > 0) {
     // several strata() terms cross, as one strata() of all their variables
     const all: Call = { t: "call", fn: "strata", args: strata.flatMap((s) => s.args.filter((a) => a.name === undefined)) };
@@ -395,7 +398,8 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     // the strata present among the rows kept, renumbered in their order
     const used = [...new Set(codes)].sort((a, b) => a - b);
     const re = new Map(used.map((c, i) => [c, i]));
-    out.strata = { codes: codes.map((c) => re.get(c)!), names: used.map((c) => strataValue_!.levels[c]!) };
+    out.strata = { codes: codes.map((c) => re.get(c)!), names: used.map((c) => strataValue_!.levels[c]!),
+      ...(strataValue_.short === undefined ? {} : { short: used.map((c) => strataValue_!.short![c]!) }) };
   }
   if (cluster.length > 0) {
     out.cluster = labels(SYN.cluster);

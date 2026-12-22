@@ -127,6 +127,6 @@ survfit("Surv(time, status) ~ sex", d).table.rowNames;          // ["sex=1", "se
 - New data without a variable of the formula is an error (`object 'x' not found`); R takes the fitted variable from
   the formula's environment.
 - `bs()` with a knot beyond the boundary knots: R's fitted values, but the coefficients of another basis.
-- Not supported: `cluster()` in survreg, `survfit` on a Cox fit with strata or counting-process data, `offset()` in the
+- Not supported: `cluster()` in survreg, `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0), `offset()` in the
   fits that take no offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), `aggregate()` with
   calls (it takes columns).

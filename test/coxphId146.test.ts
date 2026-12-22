@@ -120,7 +120,7 @@ describe("coxph: the robust variance of an id without start (1.46.0; it was the 
     const n = coxph("Surv(time, ev) ~ x", D, { id: "id", robust: false });
     close(v11(n.var), 0.783039766513205);
     // a refit for the curves would leave the ids out: refused, as clusters are
-    expect(() => survfitCoxph(coxph("Surv(time, ev) ~ x", D, { id: "id" }))).toThrow("survfitCoxph: strata, clusters and counting-process data are not supported");
+    expect(() => survfitCoxph(coxph("Surv(time, ev) ~ x", D, { id: "id" }))).toThrow("survfitCoxph: clusters are not supported");
   });
 
   it("the rule (probe 3): repeated events among the rows used make it robust; robust: true clusters by id", () => {

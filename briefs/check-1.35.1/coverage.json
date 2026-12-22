@@ -513,8 +513,8 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 511548,
-  "uncoveredPairs": 88977,
+  "pairs": 511908,
+  "uncoveredPairs": 89222,
   "triples": 194477,
   "uncoveredTriples": 58261,
   "axisGaps": 3434,
@@ -710,8 +710,8 @@
    "uncoveredKeys": 0,
    "values": 1043,
    "uncoveredValues": 0,
-   "pairs": 182591,
-   "uncoveredPairs": 49430,
+   "pairs": 182951,
+   "uncoveredPairs": 49675,
    "triples": 56218,
    "uncoveredTriples": 20755,
    "axisGaps": 1483,
@@ -2324,8 +2324,8 @@
     "cb391ee058b5"
    ],
    "survfitCoxph": [
-    2425,
-    "e39a4e9dad73"
+    2670,
+    "d866c0594b6d"
    ],
    "survivalROC": [
     89,
@@ -36429,11 +36429,11 @@
     "weights0",
     "weightsExtreme"
    ],
-   "factors": 32,
+   "factors": 34,
    "groups": 0,
    "pairs": {
-    "total": 3814,
-    "uncovered": 2425
+    "total": 4174,
+    "uncovered": 2670
    },
    "triples": {
     "total": 0,

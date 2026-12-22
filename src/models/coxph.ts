@@ -1061,6 +1061,8 @@ export interface CoxphFormulaResult extends CoxphResult {
   rows: number[];
   /** The names of the strata (`"sex=1"`, `"sex=1, ph.ecog=0"`), with strata() terms. */
   strataNames?: string[];
+  /** With strata() of factor or character variables only: the strata's labels by their levels alone (R's short labels, the names survfit uses). */
+  strataShort?: string[];
   /**
    * The frailty term, with a frailty() term in the formula (1.26.0). The fit's other values are then those of the
    * fixed coefficients of the penalized fit: `var` the fixed block of the inverse penalized information (R's `var`),
@@ -1142,7 +1144,7 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
     coefDf: r.coefDf,
   };
   void wald;
-  if (f.strata !== undefined) out.strataNames = f.strata.names;
+  if (f.strata !== undefined) { out.strataNames = f.strata.names; if (f.strata.short !== undefined) out.strataShort = f.strata.short; }
   return out;
 }
 
@@ -1268,7 +1270,7 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     fit.n = f.time.length;
     if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
     const out: CoxphFormulaResult = Object.assign(fit, { formula, coefNames: f.colNames, termLabels: f.termLabels, assign: f.assign, rows: f.rows });
-    if (f.strata !== undefined) out.strataNames = f.strata.names;
+    if (f.strata !== undefined) { out.strataNames = f.strata.names; if (f.strata.short !== undefined) out.strataShort = f.strata.short; }
     out.residualInputs = { time: [], status: [], x: [], options: {}, nInput: 0, unsupported: "a fit with tt() terms" };
     return reported("coxph", out);
   }
@@ -1288,7 +1290,7 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     assign: f.assign,
     rows: f.rows,
   });
-  if (f.strata !== undefined) out.strataNames = f.strata.names;
+  if (f.strata !== undefined) { out.strataNames = f.strata.names; if (f.strata.short !== undefined) out.strataShort = f.strata.short; }
   out.coxFrame = {
     hasOffset: f.design.offset !== undefined,
     termLabels: f.design.terms.termLabels,

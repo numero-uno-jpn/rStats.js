@@ -216,8 +216,8 @@
       },
       "version": "1.22.0",
       "text": {
-        "en": "- **Not supported:** `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in\n  [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.)",
-        "ja": "- **サポートしていないもの:** 層・クラスター・計数過程データを持つ Cox 当てはめの `survfit`、offset のない当てはめ (lmer、rlm、rq、multinom、betareg、tobit、manova) の `offset()` (エラーになり、その旨を伝えます)、`aggregate()` の呼び出し、バッククォートで囲んだ名前、\n  [モデル式](formulas.md) に挙げた以外の関数。(`survreg` の `cluster()` は頑健な分散とともに 1.48.0 からサポートされています。)"
+        "en": "- **Not supported:** `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0; not newdata that names the strata variable, nor `id`-wise curves of one subject), `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in\n  [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.)",
+        "ja": "- [ja-todo] **Not supported:** `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0; not newdata that names the strata variable, nor `id`-wise curves of one subject), `offset()`, backquoted names, `aggregate()` calls and functions other than those listed in [Model formulas](formulas.md); `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.)"
       },
       "functions": [
         "aggregate",

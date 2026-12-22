@@ -698,7 +698,7 @@
           }
         ],
         "tsSignature": "(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult",
-        "description": "Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata, clusters and counting-process data are not supported.",
+        "description": "Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata and counting-process data are supported; clusters and offsets are not.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -709,7 +709,7 @@
     ]
   },
   "semantics": {
-    "summary": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.\nPredicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata, clusters and counting-process data are not supported.",
+    "summary": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). With `strata`, one baseline hazard per stratum and the curves of every stratum for each profile (rows one stratum after another, as R);\nwith `start`, counting-process data ((start, stop] risk sets). Offsets and clusters are not supported.\nPredicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata and counting-process data are supported; clusters and offsets are not.",
     "details": [
       "The curve of a profile z is exp(-exp((z - means) b) Λ0(t)), where b are the fitted coefficients and Λ0 is the baseline cumulative hazard (Breslow or Efron form, with case weights).",
       "The standard error is that of the cumulative hazard (Tsiatis), using the coefficient variance of the fit, robust when the fit uses the robust variance.",
@@ -869,8 +869,50 @@
         "id": "median",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "Per curve: the median and its lower and upper limits (NaN when not reached), as R's `summary()$table`.",
+        "description": "One row of the median and its lower and upper limits (NaN when not reached) per curve, as R's `summary()$table`; with\nstrata, per curve and stratum (the strata of the first curve first: row `curve * strata + stratum`).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strata",
+        "type": "typescript-type",
+        "tsType": "string[]",
+        "description": "With strata: the stratum of each row of `time`, `surv` etc. (the curves of the strata one after another, as R).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataNames",
+        "type": "typescript-type",
+        "tsType": "string[]",
+        "description": "With strata: the names of the strata, in the order of their rows.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataSummary",
+        "type": "typescript-type",
+        "tsType": "{ name: string; records: number; nMax: number; nStart: number; events: number }[]",
+        "description": "With strata: R's table columns per stratum (records, n.max, n.start, events).",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -897,7 +939,7 @@
         "id": "nStart",
         "type": "number",
         "tsType": "number",
-        "description": "The weighted number at the start (R's n.max and n.start).",
+        "description": "The weighted number at the start (R's n.start; with strata, the sum over the strata).",
         "required": true,
         "provenance": {
           "description": "tsdoc",

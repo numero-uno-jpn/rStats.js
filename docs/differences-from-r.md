@@ -2471,7 +2471,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0834 | 1.22.0 | Not supported | `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | Survival analysis; R: betareg |
+| D0834 | 1.22.0 | Not supported | `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0; not newdata that names the strata variable, nor `id`-wise curves of one subject), `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | Survival analysis; R: betareg |
 
 <a id="unsupported-general"></a>
 

@@ -326,7 +326,7 @@
     "ssizeEpi": [26,"e786c99013ec"],
     "survdiff": [230,"511467d76ccd"],
     "survfit": [389,"cb391ee058b5"],
-    "survfitCoxph": [2425,"e39a4e9dad73"],
+    "survfitCoxph": [2670,"d866c0594b6d"],
     "survivalROC": [89,"3bced2cf7a0b"],
     "survreg": [3591,"03f77eac3759"],
     "survregPredict": [501,"51d4213c74ac"],
