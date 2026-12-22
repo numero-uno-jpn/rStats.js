@@ -608,7 +608,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
 | `cmprsk::cuminc()` | `cuminc` | 競合リスクの累積発生関数と Gray の検定 |
-| `metafor::cumul()` | `cumulRmaMh` | [ja-todo] Cumulative meta-analysis of an rma.mh or rma.peto fit: the same statistics after adding the studies one by one, in the given order. |
+| `metafor::cumul()` | `cumulRmaMh` | rma.mh または rma.peto の当てはめの累積メタアナリシス: 与えた順に研究を 1 つずつ加えたときの同じ統計量 |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises の正規性検定 |
 | `netmeta::decomp.design()` | `decompDesign` | デザイン別の Q 分解 |
 | `dfbeta()` | `glmDfbeta` | 各行を除いたときの各係数の近似的な変化 (重み付き最小二乗の 1 段)。 |
@@ -675,7 +675,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | 平均順位の、対照との Conover の多対一比較 |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | 対照群に対する平均順位の Dunn の多対一検定 |
 | `coin::lbl_test()` | `lblTest` | 2 つの順序のある分類の表に対する漸近的な線形と線形の連関 (linear-by-linear association) の検定 |
-| `metafor::leave1out()` | `leave1outRmaMh` | [ja-todo] Leave-one-out analysis of an rma.mh or rma.peto fit: the estimate, test, interval, Q, I^2 and H^2 with each study left out in turn. |
+| `metafor::leave1out()` | `leave1outRmaMh` | rma.mh または rma.peto の当てはめの 1 つ抜き分析: 研究を 1 つずつ除いたときの推定値、検定、区間、Q、I^2、H^2 |
 | `car::leveneTest()` | `leveneTest` | 群間の分散の均一性についての Levene 検定 |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors の正規性検定 |
 | `lm.influence()`, `influence()` | `glmInfluence` | 一般化線形モデルの影響診断の基本量 (最後の重み付き最小二乗の段から): てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き作業残差。 |

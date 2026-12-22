@@ -36,8 +36,12 @@ for (const e of db.entries.values()) {
 const rfPath = join(ROOT, "docs/ja/r-functions.json");
 const rf = JSON.parse(readFileSync(rfPath, "utf8"));
 for (const [k, v] of Object.entries(rf)) if (typeof v === "string" && v.startsWith(MARK)) items[`rf:${k}`] = v.slice(MARK.length);
+// the titles of the demo examples (demo/examples.json keeps its own layout: the string literal is replaced in place)
+const demoPath = join(ROOT, "demo/examples.json");
+let demoText = readFileSync(demoPath, "utf8");
+for (const e of JSON.parse(demoText).examples) if (e.title?.ja?.startsWith(MARK)) items[`demo:${e.id}`] = e.title.en;
 const keys = Object.keys(items);
-console.log(`to translate: ${keys.filter((k) => k.startsWith("diff:")).length} differences entries, ${keys.filter((k) => k.startsWith("rf:")).length} r-functions descriptions`);
+console.log(`to translate: ${keys.filter((k) => k.startsWith("diff:")).length} differences entries, ${keys.filter((k) => k.startsWith("rf:")).length} r-functions descriptions, ${keys.filter((k) => k.startsWith("demo:")).length} demo titles`);
 if (keys.length === 0 || dryRun) process.exit(0);
 
 const example = (id) => { const e = db.entries.get(id); return e ? `English:\n${e.text.en}\nJapanese:\n${e.text.ja}\n` : ""; };
@@ -56,6 +60,8 @@ Two kinds of keys:
   Keep anchors and URLs as they are. The Markdown files of docs/ja/ are: ${readdirSync(join(ROOT, "docs/ja")).filter((f) => f.endsWith(".md")).join(", ")}
   (a link to one of them stays "X.md").
 - Words of this repository: "fit" (a fitted model, noun) is 当てはめ (not あてはめ), "fitted value" 当てはめ値.
+- "demo:id": the title of an example of the demo page (a noun phrase, no final 。, as "累積リンクモデルの対数尤度の断面 (slice) とヘッセ行列の固有値 (convergence)"; R's
+  function names in parentheses stay as they are).
 - "rf:name": a one-line description of a function for the index of R functions (a noun phrase, no final 。, as the
   examples in the glossary's style: "累積リンクモデルの当てはめ: 比例オッズモデルと…").
 
@@ -100,13 +106,18 @@ for (let i = 0; i < keys.length; i += batchSize) {
     const why = valid(k, items[k], ja[k]);
     if (why) { rejected.push(`${k}: ${why}`); candidates[k] = { en: items[k], ja: ja[k], why }; continue; }
     if (k.startsWith("diff:")) db.entries.get(k.slice(5)).text.ja = ja[k].replace(/\n+$/, "");
-    else rf[k.slice(3)] = ja[k];
+    else if (k.startsWith("demo:")) {
+      const lit = JSON.stringify(`${MARK}${items[k]}`);
+      if (demoText.split(lit).length !== 2) { rejected.push(`${k}: its marked title is not found once in demo/examples.json`); continue; }
+      demoText = demoText.replace(lit, JSON.stringify(ja[k]));
+    } else rf[k.slice(3)] = ja[k];
     done++;
   }
   console.log(`batch ${i / batchSize + 1}: $${r.cost?.toFixed(4)} (${batch.length} texts)`);
 }
 saveDb(db);
 writeFileSync(rfPath, `${JSON.stringify(rf, null, 2)}\n`);
+writeFileSync(demoPath, demoText);
 writeFileSync(join(WORK, "new-terms.json"), `${JSON.stringify(terms, null, 2)}\n`);
 writeFileSync(join(WORK, "rejected.json"), `${JSON.stringify(candidates, null, 2)}\n`);
 console.log(`translated ${done} of ${keys.length}; rejected ${rejected.length}${rejected.length ? `:\n  ${rejected.join("\n  ")}` : ""}`);
