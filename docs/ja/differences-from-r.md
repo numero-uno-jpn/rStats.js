@@ -25,7 +25,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
 - [意図的な違い](#design-choice) (653)
 - [R に合わせた挙動](#matched) (64)
-- [対応していないもの](#unsupported) (35)
+- [対応していないもの](#unsupported) (34)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2389,8 +2389,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0621 |  | `coxph` | `coxph`: `ties = "exact"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。) |  |
-| D1007 | 1.34.1 | `id` つきの `survfit` | R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。 | R: survival |
+| D0621 |  | `coxph` | [ja-todo] `coxph`: the exact method's residuals other than martingale, deviance and partial (R has none either), `coxZph` and a frailty term with `ties = "exact"`; the martingale, deviance, Schoenfeld, scaled Schoenfeld and partial residuals of a fit with a frailty or `tt()` term (since 1.48.0 the other fits' are `coxphResiduals`; the score, dfbeta and dfbetas residuals since 1.35.0); `concordance`'s `timewt`, `ymin`, `ymax` and `cvar`, and `concordance` of a counting-process fit (`concordance` itself, with its variance, is there since 1.48.0). (Counting-process data, `tt()` terms, the formula's `offset()` and, since 1.48.0, `ties = "exact"` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.) |  |
 | D1017 | 1.34.1 | `offset()` 項のある当てはめへの `survfitCoxph` | エラーです (曲線には各プロファイルの offset が要ります)。`coxph` で `offset()` と frailty・`tt()` 項を一緒に使うこともエラーです (1.34.1。それまでは offset を無視していました)。 | R: survival |
 | D1493 | 1.46.0 | frailty() や tt() の項と一緒の coxph の `id`、`id` でクラスター化した fit への `survfitCoxph` | : `coxph` の式の形は survival の `coxph(..., id = id)` と同じく `id` を受けます (`nId` と、使った行の中で 2 つ以上のイベントを持つ id があるときの id ごとのロバスト分散。experiments/levels146/09-fixes/02-coxph-id.txt・03-coxph-id-rule.txt)。ただし frailty() やtt() の項とは一緒に使えず、`survfitCoxph` は id でロバスト分散になった fit を、クラスターと同じく受けません (D0834)。どちらもエラーで知らせます。R はどちらも当てはめます (照合していません)。 | R: survival |
 
@@ -2464,7 +2463,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0834 | 1.22.0 | 対応しないもの | `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。 | 生存時間解析; R: betareg |
+| D0834 | 1.22.0 | `survfit` | [ja-todo] **Not supported:** `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | 生存時間解析; R: betareg |
 
 <a id="unsupported-general"></a>
 

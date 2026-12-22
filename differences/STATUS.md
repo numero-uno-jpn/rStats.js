@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1580 entries (1138 list items, 442 table rows) and 84 reports.
+1579 entries (1137 list items, 442 table rows) and 84 reports.
 
 ## By class
 
@@ -13,14 +13,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-bug` | 144 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 653 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 64 | rStats.js deliberately matches R, including R's quirks |
-| `unsupported` | 35 | a feature of R that rStats.js does not offer |
+| `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 37 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1421 | not a question of a bug in R |
+| `n/a` | 1420 | not a question of a bug in R |
 | `suspected` | 93 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 59 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1580 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1579 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -58,7 +58,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Time-dependent ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
 | Time series and meta-analysis (1.20.0) | 64 | 4 | 9 | 12 | 30 | 2 | 1 | 6 |
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
-| Model formulas (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
+| Model formulas (1.22.0) | 7 |  | 1 |  | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
 | Estimated marginal means, continued (1.24.0) | 16 |  | 4 | 2 | 8 |  | 1 | 1 |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
@@ -93,7 +93,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
 | Mixed models (`mixed-models`) | 93 | 7 | 23 | 12 | 46 |  | 2 | 3 |
-| Survival analysis (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
+| Survival analysis (`survival-analysis`) | 119 | 5 | 28 | 9 | 70 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 81 | 14 | 14 | 5 | 37 | 5 | 3 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
@@ -117,7 +117,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `emmeans` | 44 | 7 | 11 | 4 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
-| `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
+| `survival` | 27 | 1 | 9 | 4 | 10 |  | 2 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
 | `forecast` | 23 | 1 | 2 | 7 | 9 | 2 |  | 2 |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
@@ -210,7 +210,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `validation` | 216 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 157 | 10 | 3 | 1 |
 | `convergence` | 243 | iterations and optimisers: where they stop, maxima, starting values | 49 | 52 | 17 | 96 | 11 | 3 | 15 |
 | `random` | 125 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 15 | 70 | 3 | 5 | 2 |
-| `exact` | 50 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
+| `exact` | 51 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 4 | 1 | 1 |
 | `large` | 72 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  | 1 |
 | `interface` | 116 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 75 | 4 | 7 |  |
 | `output` | 224 | messages, warnings, printing and labels | 7 | 43 | 18 | 133 | 10 | 3 | 10 |
@@ -250,7 +250,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 1 | 1 | 6 |
-| 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
+| 1.34.1 | 40 | 16 | 14 | 4 | 4 | 1 | 1 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
 | 1.35.1 | 300 | 43 | 90 | 35 | 107 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
