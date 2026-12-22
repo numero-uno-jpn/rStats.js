@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 を公開 (2026-12-22、セッション 93。次は rstats-ui 0.4.0)
+## 今の状態: 1.48.0 と rstats-ui 0.4.0 を公開 (2026-12-22、セッション 93。次の版は未定)
 
 **1.48.0 を 2026-12-22 に公開** (公開のコミット main 90cf17995、CI run 51043904747 緑、タグ v1.48.0、Release run 51046228444、npm 承認済み
 (staged 0c1cff33))。公開後の確認: npm の latest 1.48.0、jsDelivr の入口 19 と読まれる 406 ファイルすべて 200
@@ -16,11 +16,16 @@ Issue #597 は閉じた。計画 briefs/w148/plan.ja.md、記録 experiments/w14
 `git grep -nE 'rstats@[0-9]+\.[0-9]+\.[0-9]+' -- README.md README.ja.md docs demo` で漏れを見る)。
 エージェントは Sonnet 5.5 で 1 体ずつ、雛形 experiments/w148/request-agent-template.ja.md。外部委託 (haiku・ChatGPT) はしない。
 
+**rstats-ui 0.4.0 を 2026-12-22 に公開** (`~/repos/EMUYN/rstats-ui` main d82a9fc、タグ v0.4.0、CI・Pages 緑、npm 承認済み (staged 73406d39)): メタデータは
+v1.48.0 から (939 関数、overload 1136)、新しい文 (日本語 60・ほかの 6 言語 213 ずつ) は Sonnet のエージェント 1 体が訳した (約 6 分・14 万 token)、peer ^1.48.0。
+vitest 196・ブラウザ試験 4 本。公開後の確認: npm の latest 0.4.0、jsDelivr 193 ファイルすべて 200、公開中のサンプルは rStats.js 1.48.0 を読み、フォーム 14、エラー 0。
+次に訳すとき: scripts/translate-locales.mjs は検査と訳の記憶を持つが、OpenRouter を使わずに訳を出し入れする選択肢がない。今回は `--dry-run` の所で未訳を JSON に
+書き出し、エージェントの訳を同じ検査 (problem) に通して writeMemory する一時の写しを作り、使った後に消した。引数名そのままの label 7 語 (ncp・beta・mu・sigma・
+meanlog・sdlog・Cvvc) は訳さない (test/metadata.test.ts の argumentNames)。
+
 **次にやること:**
-1. **rstats-ui 0.4.0** (`~/repos/EMUYN/rstats-ui`): メタデータをタグから作る (scripts/build-metadata.mjs --ref v1.48.0)。新しい文の 7 言語は Sonnet のエージェントで訳す
-   (scripts/translate-locales.mjs は OpenRouter を呼ぶので使わない)、peer を ^1.48.0、KNOWN_FAILURES を見直す
-2. 次の版の候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)
-3. worktree w148・w148a と手元の dev/1.48 を消すかはユーザーに聞く
+1. 次の版の範囲をユーザーと決める。候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)
+2. 片づけはユーザーに聞いてから: worktree w148・w148a、手元の dev/1.48、rstats-ui の手元の release/0.4.0 (main と同じ) と一時フォルダの worktree
 
 ## 前の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
 

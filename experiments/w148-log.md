@@ -162,3 +162,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **1.48.0 を公開** (2026-12-22、セッション 93): 直しのコミット 90cf17995 の CI (run 51043904747) は緑、タグ v1.48.0、Release run 51046228444、npm 承認済み (staged 0c1cff33)。
   公開後の確認: jsDelivr 入口 19・406 ファイルすべて 200、Pages の API 英日 v1.48.0、公開中のデモは 532 例すべて pass でエラー 0。CDN の確認は同時 8 本の版にした
   (experiments/w148/release/cdn-check.py、1.47.0 で前の版と同じ結果)。docs/ja/api-reference.md の CDN が 1.45.1 のままだったので直した。
+- **rstats-ui 0.4.0 を公開** (2026-12-22): main d82a9fc、タグ v0.4.0、npm 承認済み (staged 73406d39)、公開後の確認はすべて通過 (HANDOFF)。
