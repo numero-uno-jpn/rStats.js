@@ -139,3 +139,7 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   取り込みで速さを測った: 数だけの pnorm・dnorm・qnorm が 1 回あたり約 1.5 倍遅くなっていた (2e6 回で pnorm 167 → 253 ms)。recycleDpq に配列を作らない速い道を
   足して 190 ms に (重い関数は 4% 以内)。D0612 は私が訳した (外部委託はしない)。
 - B10c の後の全体の試験 (速い道の後): 14456 件で失敗 0。
+- **B10d を取り込んだ** (merge 903d9b317、Sonnet 5.5 で 30 分・tool 93 回・約 19 万 token、エージェントの全体の試験は差異の review の 1 件だけで直した)。ocsbTest の
+  短い系列を forecast 9.1.0 に合わせた (n 9〜22 × AIC・BIC・AICc で n=9 以外一致、it.fails 4 件を it に、D1555 は matched)、ets AAN で alpha を固定したときの止まりは
+  rStats.js の誤りで直した (開始点を足し、対数尤度は R 以上)、stlm の季節の etsModel は R の警告で落とす、1 つの値の autoArima は R と同じ ARIMA(0,0,0)。差異 D1592・
+  D1593 (どちらも R に合わせない)。日本語は私が訳した。**これで 1.48.0 の機能の塊はすべて取り込み済み。** 次は P9a (CHANGELOG・警告のカタログ・契約) → P9b (日本語の API)。
