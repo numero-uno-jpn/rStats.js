@@ -6341,6 +6341,14 @@
     },
     {
       "kind": "entry",
+      "id": "D1592",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D1529",
       "before": {
         "en": [],
@@ -8306,6 +8314,14 @@
     {
       "kind": "entry",
       "id": "D1556",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1593",
       "before": {
         "en": [],
         "ja": []

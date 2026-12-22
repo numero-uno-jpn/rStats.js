@@ -22,9 +22,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (238)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (239)
 - [意図的な違い](#design-choice) (659)
-- [R に合わせた挙動](#matched) (66)
+- [R に合わせた挙動](#matched) (67)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
@@ -798,6 +798,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1397 | 1.38.0 | 1e154 を超える値での classInt の jenks | (`classIntervals`、1.38.0): 平方和が溢れ、"missing value where TRUE/FALSE needed" で止まります。rStats.js は区切りを返します。 | R: classInt |
 | D1399 | 1.38.0 | 1e-300 や 1e300 付近での classInt の dpih | (`classIntervals`、1.38.0): 1e-300 付近では KernSmooth の尺度の推定が 0 になって止まり("scale estimate is zero for input data")、1e300 付近では帯域幅が変わります (143 個の区切りに対して 106 個)。rStats.js の区切りは、尺度をかける前のデータの区切りに尺度をかけたものです。 | R: classInt |
 | D1484 | 1.45.1 | 観測されたクラスを除いた `groupLevels` での lda | (`lda`、1.45.1): クラスが `groupLevels` にない観測は欠測とし、その行を落とします (`naAction: "fail"` ではエラー)。R の `lda(g ~ ., data)` で `g = factor(g, levels =)` とした場合と同じです。R の行列の `lda(x, grouping)` にそのような因子を渡すと止まります ("missing value where TRUE/FALSE needed")。1.45.1 より前の rStats.js は、その行をクラスの平均から除きながら n には数えていました (experiments/levels/06-order.txt・07-order-more.txt)。 | R: MASS |
+| D1592 | 1.48.0 | `mjca` | [ja-todo] **mjca with `lambda` "adjusted" on a 3-variable table** (`mjca`; 1.48.0): on the 12 rows of 3 variables of 2, 3 and 2 categories of experiments/w148/a1/09-mjca-subset.R every adjusted analysis, also the full one and those of the subsets, stops in R with "non-conformable arguments", where rStats.js returns the adjusted analysis (singular values 0.2887 and 0 for the full table). The cause in R was not examined; the 4-variable table of 09b gives two adjusted dimensions in both and they agree. Not imitated. |  |
 
 <a id="r-fails-time-series"></a>
 
@@ -813,7 +814,6 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1242 | 1.35.1 | 欠測値のある系列での ets | (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します ("No model able to be fitted"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。forecast 9.1.0 (1.48.0) の文言は "No model could be fitted." で、これらの系列の一部 (単純な模型、最初の観測に欠測) は当てはめます (experiments/w148/a1/03-ets-na-91.txt)。ほかの系列では今も失敗します (experiments/fuzz1351-na-ts.json)。 | R: forecast |
 | D1245 | 1.35.1 | R のコードが停止する場合の forecastArima と autoArima | : ドリフトと、丸めを除いてそれと共線の回帰変数があると、R の最適化は停止します ("non-finite value supplied by optim")。選ばれたモデルに ARMA 係数、平均、ドリフトがないとき (allowmean または allowdrift が false の ARIMA(0,d,0))、auto.arima は失敗します ("attempt to set an attribute on NULL")。nmodels が開始モデルの数より小さいときの段階的探索は失敗しますが ("subscript out of bounds")、rStats.js はそのうち最初の nmodels 個を当てはめます。rStats.js は当てはめを返します。 | R: R 本体 |
 | D1248 | 1.35.1 | 1000 年より前の暦 | (`easter`、`bizdays`; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous format")、easter は停止し、bizdays はほかの日を数えるかスタックがあふれます。rStats.js の暦は先発のグレゴリオ暦です (1000 年から R は一致します)。 | R: R 本体; R の誤り: 疑い |
-| D1555 | 1.48.0 | ラグを選ぶ短い系列での nsdiffs と ocsb.test | (`nsdiffs`、`ocsbTest`; 1.48.0、forecast 9.1.0): forecast 9.1.0 のocsb.test は `lag.method = "AIC"`・`maxlag = 3` で、ラグ 3 の候補の回帰に残差の自由度がないとき (頻度 4 の 13 個の値で 5 行)止まり ("Model did not reach a solution. Consider using a longer series or a different test.")、nsdiffs は警告して季節の差分を0 にします。maxlag 1 か 2 ならラグ 0 を選びます。rStats.js は当てはめられるラグから選び (ここではラグ 0、maxlag 1・2 の R の選択と同じ)、差分を 1 回とります (9.0.2 の答え)。experiments/w148/a1/06-ocsb-case40.txt、06b-ocsb-case40-maxlag.txt。 | R: forecast; R の誤り: 疑い |
 
 <a id="r-fails-smoothing"></a>
 
@@ -1264,6 +1264,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1243 | 1.35.1 | 1e-305 付近の系列の nsdiffs | (`nsdiffs`, 1.35.1): R は、最初の値の大きさが 1.5e-8 未満の系列を、その値からの平均絶対差が 1.5e-8 未満のとき定数とみなす (all.equal はそこでは絶対的に比較する) ので、そのような系列ではすべて 0 を返します。rStats.js は相対的に比較します (判定は尺度に依存しません)。 |  |
 | D1255 | 1.35.1 | 平均を引かず、トレンドも除かない 1e8 付近の系列の平滑化ピリオドグラム | (`specPgram`, 1.35.1): R のカーネル平滑化は fft を通るので、最大値 (1e16) よりずっと小さい値はその丸めです (値が 4.6e-17 のところ −0.133)。rStats.js は直接和をとります。 | R: R 本体 |
 | D1556 | 1.48.0 | 鞍点で止まる auto.arima の候補の当てはめ | (`autoArima`; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索(今は rStats.js と同じ道筋、D0803) は ARIMA(1,1,1) を Inf と表示します (段階的でない探索でも同じ)。その CSS-ML の当てはめは係数の共分散に負の分散がある点 (固有値 0.0031 と -0.133) で止まり、auto.arima はそれを捨てます。同じ模型の R の ML の当てはめとrStats.js は最大に達します (AICc 221.057。CSS-ML の点は 221.396)。選ばれる模型 ARIMA(2,1,1) は同じです。experiments/w148/a1/07-lakehuron-111.txt、07b-lakehuron-111-search.txt、07c-lakehuron-111-varcoef.txt。 | R: forecast; R の誤り: 疑い |
+| D1593 | 1.48.0 | `autoArima` | [ja-todo] **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt. | R: forecast; R の誤り: 疑い |
 
 <a id="r-inaccurate-linear-algebra"></a>
 
@@ -2275,6 +2276,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0813 | 1.20.0 | `ets` | 短い系列は R と同じ: `ets` は n ≤ m で季節を落とし、n ≤ (パラメタの数) + 4 の模型は尤度を使わず簡単な初期値で当てはめます。`autoArima` は季節の次数を n / (3m) までにし、4 点未満では AIC を使い、定数や多項式の系列には完全な当てはめ (sigma2 = 0) を返します。`hw` は m + 3 点を要します。R が NA の予測 (2 周期未満での ets の季節の簡単な当てはめ) や NaN の統計量 (3〜5 点の terasvirta と white、3 点の pp、共線な列の po) を返すところは、rStats.js ではエラーです。 | R: R 本体 |
 | D1443 | 1.47.0 | decompose・thetaf・pp.test の系列の端の欠測 | (`decompose`・`thetaf`・`ppTest`、1.43.0。1.47.0 から R と同じ): R の decompose は先頭と末尾の欠測を受け付け (移動平均を通じて伝わり、季節の図の平均からは除かれる)、内部の欠測では止まります ("time series contains internal NAs")。forecast の thetaf は季節の周期がなければ欠測値のまま計算し (ets はフィルタで飛ばし、傾きはその値を除き、警告 "1 missing value deleted" を出す。末尾の欠測では予測値は短くした系列と同じで、区間は違う)、季節の周期があると止まります ("missing values in object")。tseries の pp.test は末尾の欠測 1 つを受け付け (回帰はその行を除き、n − 1・分散の割る数・det(X'X) の n はそれを含む長さ)、ほかでは止まります ("missing value where TRUE/FALSE needed")。1.47.0 から rStats.js も同じです (1e-13 まで一致。thetaf は R の最適化の精度 1e-5 まで)。以前はこれらの関数で欠測値を拒んでいました (D0812)。thetaf の下で R の ets が失敗する所 (最初の値が欠測: "No model able to be fitted") では rStats.js は当てはめます (D1242)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/03-end-missing.R、experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0)。 | R: forecast, tseries |
+| D1555 | 1.48.0 | `nsdiffs` | [ja-todo] **nsdiffs and ocsb.test lag selection on a short series** (`nsdiffs`, `ocsbTest`; 1.48.0, forecast 9.1.0): resolved in B10d. forecast compares the lags on the common sample, a lag with no residual degrees of freedom has the criterion -Inf and is chosen, and its fit stops with "Model did not reach a solution" (13 values of frequency 4: nsdiffs warns and uses 0 seasonal differences); rStats.js does the same (experiments/w148/b10d/01-ocsb-aic-short.txt). R's other errors on too few values come from inside ts() and the regression ("invalid time series parameters specified (1)", "subscript out of bounds"); rStats.js says what is wrong. | R: forecast; R の誤り: 疑い |
 | D1557 | 1.48.0 | 欠測値のある乗法誤差の ets の対数尤度 | (`ets`; 1.48.0): forecast の ets (9.0.2 も 9.1.0 も) は乗法誤差の模型の対数尤度で、欠測の時点ごとに log\|mu_t\| を数えます (平方和の項の n に欠測の時点を数えるのと同じ: D0812)。R の推定値で、R の値から観測された時点だけの値を引くと、欠測の時点の R の当てはめ値の -log にちょうどなります (experiments/w148/a1/03-ets-na-91.txt の設計した6 つの当てはめのすべて)。1.48.0 から rStats.js は両方を R と同じく数えます (test/etsMissing.test.ts)。1.47.0 は log\|mu_t\| の和だけから欠測の時点を除いていたので、乗法の模型の基準が R と違い、欠測値のある系列で加法と乗法の模型の選択が系列の尺度によっていました (標準化した当てはめの基準と元の基準の差が、2 種類の模型で別の定数になっていました)。 | R: forecast |
 
 <a id="matched-linear-algebra"></a>

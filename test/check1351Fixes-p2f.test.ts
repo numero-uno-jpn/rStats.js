@@ -478,12 +478,19 @@ describe("forecast's ARIMA and STL (p2j: experiments/fuzz1351-timeseries-{fcarim
     expect(() => forecastFromArima(f, { h: 0.5 })).toThrow("'h' must be at least 1");
     expect(forecastFromArima(f, { h: 2.7 }).mean.length).toBe(2);
   });
-  it("autoArima: a constant series is ARIMA(0,0,0) with its mean whatever the options; stationary overrides d and D; one value an error", () => {
+  it("autoArima: a constant series is ARIMA(0,0,0) with its mean whatever the options; stationary overrides d and D; one value fitted (forecast 9.1.0)", () => {
     const k = new Array<number>(30).fill(17.357);
     const a = autoArima(k, { d: 2, frequency: 4, xreg: [k.map((_, i) => i)], lambda: 0.5 });
     expect([a.arma, a.coef, a.sigma2, a.loglik]).toEqual([[0, 0, 0, 0, 4, 0, 0], [17.357], 0, Infinity]);
     expect(autoArima(x, { d: 2, stationary: true }).arma[5]).toBe(0);
-    expect(() => autoArima([20.1, NaN])).toThrow("Not enough data to proceed.");
+    // forecast 9.1.0 fits one observed value (9.0.2 stopped: "Not enough data to proceed."; B10d, experiments/w148/b10d/
+    // 04-autoarima-short.txt, 04b): its mean, or no mean with a missing value after it (sigma2 the value squared)
+    const one = autoArima([5]);
+    expect(one.coef).toEqual([5]); expect(one.sigma2).toBe(0);
+    expect(autoArima([NaN, 20.1]).coef).toEqual([20.1]);
+    const trailing = autoArima([20.1, NaN]);
+    expect(trailing.coef).toEqual([]); expect(trailing.sigma2).toBeCloseTo(404.01, 10);
+    expect(() => autoArima([NaN, NaN])).toThrow("at least 1 observation");
   });
   it("stlf and stlm: not seasonal, or two periods or fewer: R's errors", () => {
     expect(() => stlf(x, { frequency: 1 })).toThrow("`y` must be a seasonal time series.");

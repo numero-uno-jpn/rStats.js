@@ -315,6 +315,57 @@
       ]
     },
     {
+      "id": "D1593",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt.",
+        "ja": "- [ja-todo] **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt."
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b10d/04b-autoarima-trailing-na.txt",
+        "experiments/w148/b10d/04c-autoarima-const-trailing-na.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0804",
       "kind": "item",
       "section": {
@@ -386,8 +437,8 @@
       },
       "version": "1.48.0",
       "text": {
-        "en": "- **nsdiffs and ocsb.test on a short series with lag selection** (`nsdiffs`, `ocsbTest`; 1.48.0, forecast 9.1.0):\n  forecast 9.1.0's ocsb.test with `lag.method = \"AIC\"` and `maxlag = 3` stops (\"Model did not reach a solution.\n  Consider using a longer series or a different test.\") when the lag-3 candidate's regression has no residual degrees\n  of freedom (13 values of frequency 4: 5 rows), and nsdiffs then warns and uses 0 seasonal differences; with maxlag 1\n  or 2 it chooses lag 0. rStats.js chooses from the lags it can fit (lag 0 here, R's choice with maxlag 1 or 2) and\n  differences once, 9.0.2's answer. experiments/w148/a1/06-ocsb-case40.txt, 06b-ocsb-case40-maxlag.txt.",
-        "ja": "- **ラグを選ぶ短い系列での nsdiffs と ocsb.test** (`nsdiffs`、`ocsbTest`; 1.48.0、forecast 9.1.0): forecast 9.1.0 の\n  ocsb.test は `lag.method = \"AIC\"`・`maxlag = 3` で、ラグ 3 の候補の回帰に残差の自由度がないとき (頻度 4 の 13 個の値で 5 行)\n  止まり (\"Model did not reach a solution. Consider using a longer series or a different test.\")、nsdiffs は警告して季節の差分を\n  0 にします。maxlag 1 か 2 ならラグ 0 を選びます。rStats.js は当てはめられるラグから選び (ここではラグ 0、maxlag 1・2 の R の\n  選択と同じ)、差分を 1 回とります (9.0.2 の答え)。experiments/w148/a1/06-ocsb-case40.txt、06b-ocsb-case40-maxlag.txt。"
+        "en": "- **nsdiffs and ocsb.test lag selection on a short series** (`nsdiffs`, `ocsbTest`; 1.48.0, forecast 9.1.0): resolved in B10d. forecast compares the lags on the common sample, a lag with no residual degrees of freedom has the criterion -Inf and is chosen, and its fit stops with \"Model did not reach a solution\" (13 values of frequency 4: nsdiffs warns and uses 0 seasonal differences); rStats.js does the same (experiments/w148/b10d/01-ocsb-aic-short.txt). R's other errors on too few values come from inside ts() and the regression (\"invalid time series parameters specified (1)\", \"subscript out of bounds\"); rStats.js says what is wrong.",
+        "ja": "- [ja-todo] **nsdiffs and ocsb.test lag selection on a short series** (`nsdiffs`, `ocsbTest`; 1.48.0, forecast 9.1.0): resolved in B10d. forecast compares the lags on the common sample, a lag with no residual degrees of freedom has the criterion -Inf and is chosen, and its fit stops with \"Model did not reach a solution\" (13 values of frequency 4: nsdiffs warns and uses 0 seasonal differences); rStats.js does the same (experiments/w148/b10d/01-ocsb-aic-short.txt). R's other errors on too few values come from inside ts() and the regression (\"invalid time series parameters specified (1)\", \"subscript out of bounds\"); rStats.js says what is wrong."
       },
       "functions": [
         "nsdiffs",
@@ -398,7 +449,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
@@ -408,7 +459,8 @@
       "evidence": [
         "experiments/w148/a1/06-ocsb-case40.txt",
         "experiments/w148/a1/06b-ocsb-case40-maxlag.txt",
-        "test/stl.test.ts"
+        "test/stl.test.ts",
+        "experiments/w148/b10d/01-ocsb-aic-short.txt"
       ],
       "followUp": [],
       "review": {

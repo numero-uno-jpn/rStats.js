@@ -694,7 +694,7 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
  * sample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +
  * 2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares
  * L = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's
- * decision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.
+ * decision 2026-11-27 is not to imitate it). A candidate with as many coefficients as rows has the criterion -Inf and is chosen (the first of them), as forecast 9.1.0, and its fit then stops with "Model did not reach a solution" (an error here too); a candidate with more coefficients than rows is left out; any other perfect fit is skipped. With fewer than m + maxlag + 3 values no lag can be compared and an error is raised (R's, from inside ts(), at m + maxlag + 2).
  *
  * @param x Numeric seasonal time series tested for a seasonal unit root.
  * @param options See {@link OcsbTestOptions}.
@@ -725,17 +725,32 @@ export function ocsbTest(
   let L = maxlag;
   if (method !== "fixed" && maxlag > 0) {
     let best = Infinity; L = 0;
+    if (y.length - (m + 1 + maxlag) < 2) throw new RangeError(`${y.length} values are too few to choose among up to ${maxlag} lags`); // (R: an error from inside ts())
     for (let cand = 0; cand <= maxlag; cand++) {
+      // a candidate with more coefficients (lags + 2) than the common sample has rows is left out: an earlier one with
+      // as many coefficients as rows has a criterion of -Inf and wins (below)
+      if (cand + 2 > y.length - (m + 1 + maxlag)) continue;
       const f = ocsbRegression(y, m, cand, m + 1 + maxlag, maxlag);
       const nobs = f.residuals.length; const k = f.rank + 1;
-      if (method === "AICc" && nobs - k - 1 <= 0) continue;
+      // forecast 9.1.0: a candidate with no residual degrees of freedom (as many rows as coefficients, or fewer: the
+      // rank is then the rows) fits perfectly, its criterion is -Inf and it is chosen unless an earlier one is -Inf too
+      // (1.48.0, experiments/w148/b10d/01-ocsb-aic-short.txt: with m = 4 lag 0 on 10 values, 1 on 11, 2 on 12, and on
+      // 13 values lag 3, whose fit then stops with "Model did not reach a solution"). A perfect fit with residual
+      // degrees of freedom is still skipped, as before.
       const rss = f.residuals.reduce((s, e) => s + e * e, 0);
-      if (!(rss > 0)) continue;
-      const aic = nobs * (Math.log((2 * Math.PI * rss) / nobs) + 1) + 2 * k;
-      const crit = method === "AIC" ? aic : method === "BIC" ? aic - 2 * k + Math.log(nobs) * k : aic + (2 * k * (k + 1)) / (nobs - k - 1);
+      let crit: number;
+      if (f.rank >= nobs) crit = -Infinity;
+      else {
+        if (!(rss > 0)) continue;
+        const aic = nobs * (Math.log((2 * Math.PI * rss) / nobs) + 1) + 2 * k;
+        crit = method === "AIC" ? aic : method === "BIC" ? aic - 2 * k + Math.log(nobs) * k : aic + (2 * k * (k + 1)) / (nobs - k - 1);
+      }
       if (crit < best) { best = crit; L = cand; }
     }
   }
+  // a fit with no residual degrees of freedom has no t value: R's "Model did not reach a solution" (its other
+  // messages on too few rows, "subscript out of bounds", name R's internals)
+  if (y.length - (m + 1 + L) <= L + 2) throw new TestFailure("ocsb.test", "Model did not reach a solution. Consider using a longer series or a different test.");
   const f = ocsbRegression(y, m, L, m + 1 + L, L);
   // (R's ocsb.test gave no warning on the series of experiments/check134-C-log.md, 3)
   return reported("ocsbTest", { statistic: f.coefTable.tValue[L + 1]!, critical: ocsbCritical(m), lagOrder: L, warnings: [] });
