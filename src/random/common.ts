@@ -28,3 +28,36 @@ export function powInt(x: number, n: number): number {
   }
   return pow;
 }
+
+/** A distribution parameter that R recycles: a number or a vector (R's recycling rule of the r, d, p and q functions) */
+export type RecycledParam = number | readonly number[] | Float64Array;
+
+/** The value of `p` at 0-based position `i`, recycled (a number is the same everywhere) */
+export function recycledAt(p: RecycledParam, i: number): number {
+  return typeof p === "number" ? p : p[i % p.length]!;
+}
+
+/** A copy of `o` without the entries that are undefined (an option not given) */
+export function defined<T extends object>(o: T): { [K in keyof T]?: Exclude<T[K], undefined> } {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(o)) if (v !== undefined) out[k] = v;
+  return out as { [K in keyof T]?: Exclude<T[K], undefined> };
+}
+
+/**
+ * Generate n values with distribution parameters that are vectors, recycled as R does: draw i uses element i mod length of each
+ * parameter, one draw after another (so the stream is that of R). An empty vector gives NaN throughout (R's NA with a warning).
+ * An undefined parameter (not given) is passed on as undefined.
+ */
+export function recycleDraws(
+  n: number,
+  params: readonly (RecycledParam | undefined)[],
+  draw: (...v: (number | undefined)[]) => number,
+): number[] {
+  if (params.some((p) => p !== undefined && typeof p !== "number" && p.length === 0)) return generate(n, () => NaN);
+  let i = 0;
+  return generate(n, () => {
+    const k = i++;
+    return draw(...params.map((p) => (p === undefined ? undefined : recycledAt(p, k))));
+  });
+}
