@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddLog, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
 import { add, ddExpm1, ddLog1mExp, ddNum, div, expSc, logSc, mul, norm, num, scale, sqrt, sub, type Sc } from "../internal/scaled.js";
@@ -139,7 +140,14 @@ export function qarcsine1(p: number, a: number, b: number, lowerTail: boolean, l
  *
  * @category Distributions
  */
-export function darcsine<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
+export function darcsine<T extends Vectorizable>(x: T, options?: ArcsineParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function darcsine<T extends Vectorizable>(x: T, options?: Recycled<ArcsineParams & DensityOptions>): RecycledOut<T>;
+export function darcsine(x: Vectorizable, options: Recycled<ArcsineParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(darcsine0, x, [], options);
+}
+
+function darcsine0<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DARCSINE_KEYS, "darcsine"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
@@ -161,7 +169,14 @@ export function darcsine<T extends Vectorizable>(x: T, options: ArcsineParams & 
  * @param options See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.
  * @category Distributions
  */
-export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
+export function parcsine<T extends Vectorizable>(q: T, options?: ArcsineParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function parcsine<T extends Vectorizable>(q: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
+export function parcsine(q: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(parcsine0, q, [], options);
+}
+
+function parcsine0<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PARCSINE_KEYS, "parcsine"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
@@ -183,7 +198,14 @@ export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & 
  * @param options See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.
  * @category Distributions
  */
-export function qarcsine<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
+export function qarcsine<T extends Vectorizable>(p: T, options?: ArcsineParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qarcsine<T extends Vectorizable>(p: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
+export function qarcsine(p: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qarcsine0, p, [], options);
+}
+
+function qarcsine0<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QARCSINE_KEYS, "qarcsine"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs

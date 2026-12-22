@@ -15,6 +15,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, standardizeDD } from "../internal/ddexp.js";
 import { ddDivNum, ddLog, ddMulNum, ddSub, type DD } from "../special/dd.js";
@@ -175,7 +176,14 @@ export function qweibull1(p: number, shape: number, scale: number, lowerTail: bo
  *
  * @category Distributions
  */
-export function dweibull<T extends Vectorizable>(
+export function dweibull<T extends Vectorizable>(x: T, shape: number, options?: WeibullParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dweibull<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<WeibullParams & DensityOptions>): RecycledOut<T>;
+export function dweibull(x: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dweibull0, x, [shape], options);
+}
+
+function dweibull0<T extends Vectorizable>(
   x: T,
   shape: number,
   options: WeibullParams & DensityOptions = {},
@@ -206,7 +214,14 @@ export function dweibull<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pweibull<T extends Vectorizable>(
+export function pweibull<T extends Vectorizable>(q: T, shape: number, options?: WeibullParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pweibull<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
+export function pweibull(q: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pweibull0, q, [shape], options);
+}
+
+function pweibull0<T extends Vectorizable>(
   q: T,
   shape: number,
   options: WeibullParams & TailOptions = {},
@@ -237,7 +252,14 @@ export function pweibull<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qweibull<T extends Vectorizable>(
+export function qweibull<T extends Vectorizable>(p: T, shape: number, options?: WeibullParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qweibull<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
+export function qweibull(p: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qweibull0, p, [shape], options);
+}
+
+function qweibull0<T extends Vectorizable>(
   p: T,
   shape: number,
   options: WeibullParams & TailOptions = {},

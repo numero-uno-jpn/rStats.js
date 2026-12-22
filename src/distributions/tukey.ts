@@ -23,6 +23,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { dt0, dt1, quantileBoundaries, smallerTail, type TailOptions } from "../internal/dpq.js";
 import { stirlerr } from "../special/loader.js";
 import { pnorm } from "./normal.js";
@@ -1050,7 +1051,14 @@ function brent(f: (y: number) => number, a: number, b: number, fa: number, fb: n
  *
  * @category Distributions
  */
-export function ptukey<T extends Vectorizable>(
+export function ptukey<T extends Vectorizable>(q: T, nmeans: number, df: number, options?: TukeyOptions): VectorResult<T>;
+/** @hidden */
+export function ptukey<T extends Vectorizable>(q: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
+export function ptukey(q: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(ptukey0, q, [nmeans, df], options);
+}
+
+function ptukey0<T extends Vectorizable>(
   q: T,
   nmeans: number,
   df: number,
@@ -1084,7 +1092,14 @@ export function ptukey<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qtukey<T extends Vectorizable>(
+export function qtukey<T extends Vectorizable>(p: T, nmeans: number, df: number, options?: TukeyOptions): VectorResult<T>;
+/** @hidden */
+export function qtukey<T extends Vectorizable>(p: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
+export function qtukey(p: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qtukey0, p, [nmeans, df], options);
+}
+
+function qtukey0<T extends Vectorizable>(
   p: T,
   nmeans: number,
   df: number,

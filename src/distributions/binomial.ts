@@ -7,6 +7,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { betaInc } from "../special/incbet.js";
@@ -125,7 +126,14 @@ export function qbinom1(p: number, size: number, prob: number, lowerTail: boolea
  *
  * @category Distributions
  */
-export function dbinom<T extends Vectorizable>(
+export function dbinom<T extends Vectorizable>(x: T, size: number, prob: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dbinom<T extends Vectorizable>(x: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dbinom(x: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dbinom0, x, [size, prob], options);
+}
+
+function dbinom0<T extends Vectorizable>(
   x: T,
   size: number,
   prob: number,
@@ -156,7 +164,14 @@ export function dbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pbinom<T extends Vectorizable>(
+export function pbinom<T extends Vectorizable>(q: T, size: number, prob: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function pbinom<T extends Vectorizable>(q: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function pbinom(q: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pbinom0, q, [size, prob], options);
+}
+
+function pbinom0<T extends Vectorizable>(
   q: T,
   size: number,
   prob: number,
@@ -187,7 +202,14 @@ export function pbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qbinom<T extends Vectorizable>(
+export function qbinom<T extends Vectorizable>(p: T, size: number, prob: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qbinom<T extends Vectorizable>(p: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qbinom(p: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qbinom0, p, [size, prob], options);
+}
+
+function qbinom0<T extends Vectorizable>(
   p: T,
   size: number,
   prob: number,

@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { lbeta } from "../special/beta.js";
@@ -285,7 +286,14 @@ export function qt1(p: number, df: number, lowerTail: boolean, logP: boolean): n
  *
  * @category Distributions
  */
-export function dt<T extends Vectorizable>(
+export function dt<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function dt<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function dt(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(dt0, x, [df], options);
+}
+
+function dt0<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
@@ -317,7 +325,14 @@ export function dt<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pt<T extends Vectorizable>(
+export function pt<T extends Vectorizable>(q: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pt<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pt(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(pt0, q, [df], options);
+}
+
+function pt0<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
@@ -349,7 +364,14 @@ export function pt<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qt<T extends Vectorizable>(
+export function qt<T extends Vectorizable>(p: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qt<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qt(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(qt0, p, [df], options);
+}
+
+function qt0<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},

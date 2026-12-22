@@ -17,6 +17,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -437,7 +438,14 @@ function which(options: NegBinomialParams): { kind: "prob"; v: number } | { kind
  *
  * @category Distributions
  */
-export function dnbinom<T extends Vectorizable>(
+export function dnbinom<T extends Vectorizable>(x: T, size: number, options: NegBinomialParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dnbinom<T extends Vectorizable>(x: T, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): RecycledOut<T>;
+export function dnbinom(x: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): number | number[] | Float64Array {
+  return recycleDpq(dnbinom0, x, [size], options);
+}
+
+function dnbinom0<T extends Vectorizable>(
   x: T,
   size: number,
   options: NegBinomialParams & DensityOptions,
@@ -473,7 +481,14 @@ export function dnbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pnbinom<T extends Vectorizable>(
+export function pnbinom<T extends Vectorizable>(q: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pnbinom<T extends Vectorizable>(q: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
+export function pnbinom(q: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  return recycleDpq(pnbinom0, q, [size], options);
+}
+
+function pnbinom0<T extends Vectorizable>(
   q: T,
   size: number,
   options: NegBinomialParams & TailOptions,
@@ -509,7 +524,14 @@ export function pnbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qnbinom<T extends Vectorizable>(
+export function qnbinom<T extends Vectorizable>(p: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qnbinom<T extends Vectorizable>(p: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
+export function qnbinom(p: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  return recycleDpq(qnbinom0, p, [size], options);
+}
+
+function qnbinom0<T extends Vectorizable>(
   p: T,
   size: number,
   options: NegBinomialParams & TailOptions,

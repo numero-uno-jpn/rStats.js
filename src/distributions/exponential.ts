@@ -12,6 +12,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, mulDD } from "../internal/ddexp.js";
 import { ddLog, ddSub } from "../special/dd.js";
@@ -104,7 +105,14 @@ export function qexp1(p: number, rate: number, lowerTail: boolean, logP: boolean
  *
  * @category Distributions
  */
-export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
+export function dexp<T extends Vectorizable>(x: T, options?: ExponentialParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dexp<T extends Vectorizable>(x: T, options?: Recycled<ExponentialParams & DensityOptions>): RecycledOut<T>;
+export function dexp(x: Vectorizable, options: Recycled<ExponentialParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dexp0, x, [], options);
+}
+
+function dexp0<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DEXP_KEYS, "dexp"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
@@ -127,7 +135,14 @@ export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & 
  *
  * @category Distributions
  */
-export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
+export function pexp<T extends Vectorizable>(q: T, options?: ExponentialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pexp<T extends Vectorizable>(q: T, options?: Recycled<ExponentialParams & TailOptions>): RecycledOut<T>;
+export function pexp(q: Vectorizable, options: Recycled<ExponentialParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pexp0, q, [], options);
+}
+
+function pexp0<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PEXP_KEYS, "pexp"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
@@ -150,7 +165,14 @@ export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & 
  *
  * @category Distributions
  */
-export function qexp<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
+export function qexp<T extends Vectorizable>(p: T, options?: ExponentialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qexp<T extends Vectorizable>(p: T, options?: Recycled<ExponentialParams & TailOptions>): RecycledOut<T>;
+export function qexp(p: Vectorizable, options: Recycled<ExponentialParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qexp0, p, [], options);
+}
+
+function qexp0<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QEXP_KEYS, "qexp"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs

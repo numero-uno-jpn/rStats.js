@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddDiv, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
 import { lgamma, lgamma1p } from "../special/gamma.js";
@@ -203,7 +204,14 @@ export function qinvgamma1(p: number, alpha: number, beta: number, lowerTail: bo
  *
  * @category Distributions
  */
-export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
+export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options?: InvgammaParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dinvgamma<T extends Vectorizable>(x: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & DensityOptions>): RecycledOut<T>;
+export function dinvgamma(x: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dinvgamma0, x, [alpha], options);
+}
+
+function dinvgamma0<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DINVGAMMA_KEYS, "dinvgamma"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
@@ -227,7 +235,14 @@ export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options: 
  * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
-export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
+export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pinvgamma<T extends Vectorizable>(q: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
+export function pinvgamma(q: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pinvgamma0, q, [alpha], options);
+}
+
+function pinvgamma0<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PINVGAMMA_KEYS, "pinvgamma"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
@@ -251,7 +266,14 @@ export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: 
  * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
-export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
+export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qinvgamma<T extends Vectorizable>(p: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
+export function qinvgamma(p: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qinvgamma0, p, [alpha], options);
+}
+
+function qinvgamma0<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QINVGAMMA_KEYS, "qinvgamma"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs

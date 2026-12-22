@@ -9,6 +9,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -316,7 +317,14 @@ export function qhyper1(
  *
  * @category Distributions
  */
-export function dhyper<T extends Vectorizable>(
+export function dhyper<T extends Vectorizable>(x: T, m: number, n: number, k: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dhyper<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dhyper(x: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dhyper0, x, [m, n, k], options);
+}
+
+function dhyper0<T extends Vectorizable>(
   x: T,
   m: number,
   n: number,
@@ -350,7 +358,14 @@ export function dhyper<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function phyper<T extends Vectorizable>(
+export function phyper<T extends Vectorizable>(q: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function phyper<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function phyper(q: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(phyper0, q, [m, n, k], options);
+}
+
+function phyper0<T extends Vectorizable>(
   q: T,
   m: number,
   n: number,
@@ -384,7 +399,14 @@ export function phyper<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qhyper<T extends Vectorizable>(
+export function qhyper<T extends Vectorizable>(p: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qhyper<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qhyper(p: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qhyper0, p, [m, n, k], options);
+}
+
+function qhyper0<T extends Vectorizable>(
   p: T,
   m: number,
   n: number,

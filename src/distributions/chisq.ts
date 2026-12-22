@@ -10,6 +10,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import type { DensityOptions, TailOptions } from "../internal/dpq.js";
 import { dgamma1, pgamma1, qgamma1 } from "./gamma.js";
 import type { NoncentralOption } from "../internal/noncentral.js";
@@ -39,7 +40,14 @@ const QCHISQ_KEYS = ["lowerTail", "logP", "ncp"] as const;
  *
  * @category Distributions
  */
-export function dchisq<T extends Vectorizable>(
+export function dchisq<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function dchisq<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function dchisq(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(dchisq0, x, [df], options);
+}
+
+function dchisq0<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
@@ -73,7 +81,14 @@ export function dchisq<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pchisq<T extends Vectorizable>(
+export function pchisq<T extends Vectorizable>(q: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pchisq<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pchisq(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(pchisq0, q, [df], options);
+}
+
+function pchisq0<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
@@ -106,7 +121,14 @@ export function pchisq<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qchisq<T extends Vectorizable>(
+export function qchisq<T extends Vectorizable>(p: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qchisq<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qchisq(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(qchisq0, p, [df], options);
+}
+
+function qchisq0<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},

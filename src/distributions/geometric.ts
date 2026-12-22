@@ -8,6 +8,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { log1mExp } from "../internal/ddexp.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -143,7 +144,14 @@ export function qgeom1(p: number, prob: number, lowerTail: boolean, logP: boolea
  *
  * @category Distributions
  */
-export function dgeom<T extends Vectorizable>(x: T, prob: number, options: DensityOptions = {}): VectorResult<T> {
+export function dgeom<T extends Vectorizable>(x: T, prob: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dgeom<T extends Vectorizable>(x: T, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dgeom(x: Vectorizable, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dgeom0, x, [prob], options);
+}
+
+function dgeom0<T extends Vectorizable>(x: T, prob: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DGEOM_KEYS, "dgeom"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
@@ -167,7 +175,14 @@ export function dgeom<T extends Vectorizable>(x: T, prob: number, options: Densi
  *
  * @category Distributions
  */
-export function pgeom<T extends Vectorizable>(q: T, prob: number, options: TailOptions = {}): VectorResult<T> {
+export function pgeom<T extends Vectorizable>(q: T, prob: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function pgeom<T extends Vectorizable>(q: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function pgeom(q: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pgeom0, q, [prob], options);
+}
+
+function pgeom0<T extends Vectorizable>(q: T, prob: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PGEOM_KEYS, "pgeom"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
@@ -191,7 +206,14 @@ export function pgeom<T extends Vectorizable>(q: T, prob: number, options: TailO
  *
  * @category Distributions
  */
-export function qgeom<T extends Vectorizable>(p: T, prob: number, options: TailOptions = {}): VectorResult<T> {
+export function qgeom<T extends Vectorizable>(p: T, prob: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qgeom<T extends Vectorizable>(p: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qgeom(p: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qgeom0, p, [prob], options);
+}
+
+function qgeom0<T extends Vectorizable>(p: T, prob: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QGEOM_KEYS, "qgeom"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs

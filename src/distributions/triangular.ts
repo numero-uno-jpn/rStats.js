@@ -19,6 +19,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { midpoint } from "../internal/extremes.js";
 import { add, ddExpm1, ddLog1p, ddNum, div, expSc, logSc, mul, neg, norm, num, sc, scale, sqrt, sub, type Sc } from "../internal/scaled.js";
@@ -178,7 +179,14 @@ export function qtriang1(p: number, a: number, b: number, c: number, lowerTail: 
  *
  * @category Distributions
  */
-export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & DensityOptions = {}): VectorResult<T> {
+export function dtriang<T extends Vectorizable>(x: T, options?: TriangParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dtriang<T extends Vectorizable>(x: T, options?: Recycled<TriangParams & DensityOptions>): RecycledOut<T>;
+export function dtriang(x: Vectorizable, options: Recycled<TriangParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dtriang0, x, [], options);
+}
+
+function dtriang0<T extends Vectorizable>(x: T, options: TriangParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DTRIANG_KEYS, "dtriang"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
@@ -200,7 +208,14 @@ export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & De
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
-export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
+export function ptriang<T extends Vectorizable>(q: T, options?: TriangParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function ptriang<T extends Vectorizable>(q: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
+export function ptriang(q: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(ptriang0, q, [], options);
+}
+
+function ptriang0<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PTRIANG_KEYS, "ptriang"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
@@ -222,7 +237,14 @@ export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & Ta
  * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
-export function qtriang<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
+export function qtriang<T extends Vectorizable>(p: T, options?: TriangParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qtriang<T extends Vectorizable>(p: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
+export function qtriang(p: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qtriang0, p, [], options);
+}
+
+function qtriang0<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QTRIANG_KEYS, "qtriang"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs

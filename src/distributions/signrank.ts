@@ -14,6 +14,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -273,7 +274,14 @@ export function qsignrank1(p: number, n: number, lowerTail: boolean, logP: boole
  *
  * @category Distributions
  */
-export function dsignrank<T extends Vectorizable>(x: T, n: number, options: DensityOptions = {}): VectorResult<T> {
+export function dsignrank<T extends Vectorizable>(x: T, n: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dsignrank<T extends Vectorizable>(x: T, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dsignrank(x: Vectorizable, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dsignrank0, x, [n], options);
+}
+
+function dsignrank0<T extends Vectorizable>(x: T, n: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DSIGNRANK_KEYS, "dsignrank"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -299,7 +307,14 @@ export function dsignrank<T extends Vectorizable>(x: T, n: number, options: Dens
  *
  * @category Distributions
  */
-export function psignrank<T extends Vectorizable>(q: T, n: number, options: TailOptions = {}): VectorResult<T> {
+export function psignrank<T extends Vectorizable>(q: T, n: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function psignrank<T extends Vectorizable>(q: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function psignrank(q: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(psignrank0, q, [n], options);
+}
+
+function psignrank0<T extends Vectorizable>(q: T, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PSIGNRANK_KEYS, "psignrank"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -325,7 +340,14 @@ export function psignrank<T extends Vectorizable>(q: T, n: number, options: Tail
  *
  * @category Distributions
  */
-export function qsignrank<T extends Vectorizable>(p: T, n: number, options: TailOptions = {}): VectorResult<T> {
+export function qsignrank<T extends Vectorizable>(p: T, n: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qsignrank<T extends Vectorizable>(p: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qsignrank(p: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qsignrank0, p, [n], options);
+}
+
+function qsignrank0<T extends Vectorizable>(p: T, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QSIGNRANK_KEYS, "qsignrank"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs

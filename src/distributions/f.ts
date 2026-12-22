@@ -14,6 +14,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { lbeta } from "../special/beta.js";
@@ -303,7 +304,14 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
  *
  * @category Distributions
  */
-export function df<T extends Vectorizable>(
+export function df<T extends Vectorizable>(x: T, df1: number, df2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function df<T extends Vectorizable>(x: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function df(x: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(df0, x, [df1, df2], options);
+}
+
+function df0<T extends Vectorizable>(
   x: T,
   df1: number,
   df2: number,
@@ -337,7 +345,14 @@ export function df<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pf<T extends Vectorizable>(
+export function pf<T extends Vectorizable>(q: T, df1: number, df2: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pf<T extends Vectorizable>(q: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pf(q: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(pf0, q, [df1, df2], options);
+}
+
+function pf0<T extends Vectorizable>(
   q: T,
   df1: number,
   df2: number,
@@ -372,7 +387,14 @@ export function pf<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qf<T extends Vectorizable>(
+export function qf<T extends Vectorizable>(p: T, df1: number, df2: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qf<T extends Vectorizable>(p: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qf(p: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(qf0, p, [df1, df2], options);
+}
+
+function qf0<T extends Vectorizable>(
   p: T,
   df1: number,
   df2: number,

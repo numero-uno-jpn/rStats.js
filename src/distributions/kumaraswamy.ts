@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
 import { ddExpm1, ddLog1mExp, ddLog1p, ddNum, expSc, num, scale } from "../internal/scaled.js";
@@ -133,7 +134,14 @@ export function qkumar1(p: number, a: number, b: number, lowerTail: boolean, log
  *
  * @category Distributions
  */
-export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
+export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dkumar<T extends Vectorizable>(x: T, a: RecycledParam, b: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dkumar(x: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dkumar0, x, [a, b], options);
+}
+
+function dkumar0<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
@@ -157,7 +165,14 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
  * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
-export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
+export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function pkumar<T extends Vectorizable>(q: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function pkumar(q: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pkumar0, q, [a, b], options);
+}
+
+function pkumar0<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
@@ -181,7 +196,14 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
  * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
-export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
+export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qkumar<T extends Vectorizable>(p: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qkumar(p: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qkumar0, p, [a, b], options);
+}
+
+function qkumar0<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs

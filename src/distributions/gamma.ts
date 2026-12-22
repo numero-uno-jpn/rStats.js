@@ -17,6 +17,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { gammaInc, gammaIncBoth } from "../special/igam.js";
@@ -305,7 +306,14 @@ export function qgamma1(p: number, shape: number, scale: number, lowerTail: bool
  *
  * @category Distributions
  */
-export function dgamma<T extends Vectorizable>(
+export function dgamma<T extends Vectorizable>(x: T, shape: number, options?: GammaParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dgamma<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<GammaParams & DensityOptions>): RecycledOut<T>;
+export function dgamma(x: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dgamma0, x, [shape], options);
+}
+
+function dgamma0<T extends Vectorizable>(
   x: T,
   shape: number,
   options: GammaParams & DensityOptions = {},
@@ -338,7 +346,14 @@ export function dgamma<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pgamma<T extends Vectorizable>(
+export function pgamma<T extends Vectorizable>(q: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pgamma<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
+export function pgamma(q: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pgamma0, q, [shape], options);
+}
+
+function pgamma0<T extends Vectorizable>(
   q: T,
   shape: number,
   options: GammaParams & TailOptions = {},
@@ -370,7 +385,14 @@ export function pgamma<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qgamma<T extends Vectorizable>(
+export function qgamma<T extends Vectorizable>(p: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qgamma<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
+export function qgamma(p: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qgamma0, p, [shape], options);
+}
+
+function qgamma0<T extends Vectorizable>(
   p: T,
   shape: number,
   options: GammaParams & TailOptions = {},

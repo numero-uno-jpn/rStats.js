@@ -13,6 +13,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import type { LocationScaleParams } from "./logistic.js";
 import { locationScale } from "../internal/ddexp.js";
@@ -198,7 +199,14 @@ export function qcauchy1(p: number, location: number, scale: number, lowerTail: 
  *
  * @category Distributions
  */
-export function dcauchy<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
+export function dcauchy<T extends Vectorizable>(x: T, options?: LocationScaleParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dcauchy<T extends Vectorizable>(x: T, options?: Recycled<LocationScaleParams & DensityOptions>): RecycledOut<T>;
+export function dcauchy(x: Vectorizable, options: Recycled<LocationScaleParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dcauchy0, x, [], options);
+}
+
+function dcauchy0<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DCAUCHY_KEYS, "dcauchy"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
@@ -221,7 +229,14 @@ export function dcauchy<T extends Vectorizable>(x: T, options: LocationScalePara
  *
  * @category Distributions
  */
-export function pcauchy<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
+export function pcauchy<T extends Vectorizable>(q: T, options?: LocationScaleParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pcauchy<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
+export function pcauchy(q: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(pcauchy0, q, [], options);
+}
+
+function pcauchy0<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PCAUCHY_KEYS, "pcauchy"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
@@ -244,7 +259,14 @@ export function pcauchy<T extends Vectorizable>(q: T, options: LocationScalePara
  *
  * @category Distributions
  */
-export function qcauchy<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
+export function qcauchy<T extends Vectorizable>(p: T, options?: LocationScaleParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qcauchy<T extends Vectorizable>(p: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
+export function qcauchy(p: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qcauchy0, p, [], options);
+}
+
+function qcauchy0<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QCAUCHY_KEYS, "qcauchy"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs

@@ -13,6 +13,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, mulDD } from "../internal/ddexp.js";
 import { ddAdd, ddDiv, ddLog, ddMul, ddSub, twoSum, type DD } from "../special/dd.js";
@@ -203,7 +204,14 @@ export function qlnorm1(p: number, meanlog: number, sdlog: number, lowerTail: bo
  *
  * @category Distributions
  */
-export function dlnorm<T extends Vectorizable>(x: T, options: LognormalParams & DensityOptions = {}): VectorResult<T> {
+export function dlnorm<T extends Vectorizable>(x: T, options?: LognormalParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dlnorm<T extends Vectorizable>(x: T, options?: Recycled<LognormalParams & DensityOptions>): RecycledOut<T>;
+export function dlnorm(x: Vectorizable, options: Recycled<LognormalParams & DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dlnorm0, x, [], options);
+}
+
+function dlnorm0<T extends Vectorizable>(x: T, options: LognormalParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DLNORM_KEYS, "dlnorm"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
@@ -226,7 +234,14 @@ export function dlnorm<T extends Vectorizable>(x: T, options: LognormalParams & 
  *
  * @category Distributions
  */
-export function plnorm<T extends Vectorizable>(q: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
+export function plnorm<T extends Vectorizable>(q: T, options?: LognormalParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function plnorm<T extends Vectorizable>(q: T, options?: Recycled<LognormalParams & TailOptions>): RecycledOut<T>;
+export function plnorm(q: Vectorizable, options: Recycled<LognormalParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(plnorm0, q, [], options);
+}
+
+function plnorm0<T extends Vectorizable>(q: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PLNORM_KEYS, "plnorm"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
@@ -249,7 +264,14 @@ export function plnorm<T extends Vectorizable>(q: T, options: LognormalParams & 
  *
  * @category Distributions
  */
-export function qlnorm<T extends Vectorizable>(p: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
+export function qlnorm<T extends Vectorizable>(p: T, options?: LognormalParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qlnorm<T extends Vectorizable>(p: T, options?: Recycled<LognormalParams & TailOptions>): RecycledOut<T>;
+export function qlnorm(p: Vectorizable, options: Recycled<LognormalParams & TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qlnorm0, p, [], options);
+}
+
+function qlnorm0<T extends Vectorizable>(p: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QLNORM_KEYS, "qlnorm"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs

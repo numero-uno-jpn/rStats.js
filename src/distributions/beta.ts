@@ -8,6 +8,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { lbeta } from "../special/beta.js";
@@ -311,7 +312,14 @@ export function qbeta1(p: number, a: number, b: number, lowerTail: boolean, logP
  *
  * @category Distributions
  */
-export function dbeta<T extends Vectorizable>(
+export function dbeta<T extends Vectorizable>(x: T, shape1: number, shape2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function dbeta<T extends Vectorizable>(x: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function dbeta(x: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(dbeta0, x, [shape1, shape2], options);
+}
+
+function dbeta0<T extends Vectorizable>(
   x: T,
   shape1: number,
   shape2: number,
@@ -345,7 +353,14 @@ export function dbeta<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pbeta<T extends Vectorizable>(
+export function pbeta<T extends Vectorizable>(q: T, shape1: number, shape2: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pbeta<T extends Vectorizable>(q: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pbeta(q: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(pbeta0, q, [shape1, shape2], options);
+}
+
+function pbeta0<T extends Vectorizable>(
   q: T,
   shape1: number,
   shape2: number,
@@ -380,7 +395,14 @@ export function pbeta<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qbeta<T extends Vectorizable>(
+export function qbeta<T extends Vectorizable>(p: T, shape1: number, shape2: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qbeta<T extends Vectorizable>(p: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qbeta(p: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  return recycleDpq(qbeta0, p, [shape1, shape2], options);
+}
+
+function qbeta0<T extends Vectorizable>(
   p: T,
   shape1: number,
   shape2: number,

@@ -6,6 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { gammaInc } from "../special/igam.js";
@@ -98,7 +99,14 @@ export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: bool
  *
  * @category Distributions
  */
-export function dpois<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
+export function dpois<T extends Vectorizable>(x: T, lambda: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dpois<T extends Vectorizable>(x: T, lambda: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dpois(x: Vectorizable, lambda: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(dpois0, x, [lambda], options);
+}
+
+function dpois0<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
@@ -122,7 +130,14 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options: Den
  *
  * @category Distributions
  */
-export function ppois<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
+export function ppois<T extends Vectorizable>(q: T, lambda: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function ppois<T extends Vectorizable>(q: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function ppois(q: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(ppois0, q, [lambda], options);
+}
+
+function ppois0<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
@@ -146,7 +161,14 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options: Tai
  *
  * @category Distributions
  */
-export function qpois<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
+export function qpois<T extends Vectorizable>(p: T, lambda: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qpois<T extends Vectorizable>(p: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qpois(p: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  return recycleDpq(qpois0, p, [lambda], options);
+}
+
+function qpois0<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
