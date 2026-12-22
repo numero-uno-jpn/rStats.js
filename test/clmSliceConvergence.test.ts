@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clm, clmConvergence, clmSlice } from "../src/entries/regression.js";
 
-const TXT = readFileSync("experiments/w148/b5/10-clm-slice-values.txt", "utf8").split("\n");
+const TXT = (JSON.parse(readFileSync("test/fixtures/w148b5clm.json", "utf8")) as { lines: string[] }).lines; // fixtures/w148b5clm.json: the output of experiments/w148/b5/10-clm-slice-values.R
 const wine = JSON.parse(TXT.find((l) => l.startsWith("wine: "))!.slice(6)) as Record<string, string[]>;
 const levels = { rating: ["1", "2", "3", "4", "5"] };
 type Slice = { name: string; value: number[]; logLik: number[]; quad?: number[] };

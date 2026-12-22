@@ -2314,7 +2314,9 @@ const EMMEANS_KEYS = /* @__PURE__ */ new Set([
   "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
-const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "combine", "exclude", "include"] as const;
+const CONTRAST_KEYS = /* @__PURE__ */ new Set([
+  "by", "adjust", "ref", "reverse", "interaction", "simple", "combine", "exclude", "include",
+]);
 const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "combine", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
