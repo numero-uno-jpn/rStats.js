@@ -159,3 +159,6 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - Linux の流し直し (レビューで直した 8 ファイル): すべて通過。fuzz1351-mixed-w148-post-large は Linux の docker (6 GB) でワーカーが SIGKILL (2 回)。Mac での最大の記憶は約 3.9 GB (n = 10000 の Kenward-Roger)。CI は公開リポジトリの ubuntu-latest (16 GB) なので通る見込み。CHANGELOG の日付を 2026-12-22 に。
 - 手元の作業ブランチ dev/w148-* 13 本を消した (ユーザーの指示、すべて dev/1.48 に取り込み済みを確かめた)。worktree w148a は dev/1.48 で detached。
 - **main の CI (run 51042110542) が型検査で落ちた:** test/review148.test.ts の `{ subset: undefined }` が exactOptionalPropertyTypes に合わない (レビューの直しの試験を足した後に `npm run typecheck` を流していなかった)。`as never` にして typecheck・spec:validate・試験を確かめ、main に直しのコミットを載せる。
+- **1.48.0 を公開** (2026-12-22、セッション 93): 直しのコミット 90cf17995 の CI (run 51043904747) は緑、タグ v1.48.0、Release run 51046228444、npm 承認済み (staged 0c1cff33)。
+  公開後の確認: jsDelivr 入口 19・406 ファイルすべて 200、Pages の API 英日 v1.48.0、公開中のデモは 532 例すべて pass でエラー 0。CDN の確認は同時 8 本の版にした
+  (experiments/w148/release/cdn-check.py、1.47.0 で前の版と同じ結果)。docs/ja/api-reference.md の CDN が 1.45.1 のままだったので直した。
