@@ -1950,6 +1950,16 @@
     "area": "descriptive",
     "en": "qccGroups counted an observation whose sample id was NaN in a group of its own (\"NaN\"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494)",
     "ja": "qccGroups は、サンプルの id が NaN の観測値を 1 つの群 (\"NaN\") に数え、null の id は除いていた。欠測の id の 2 つの書き方で群が違った (契約の監査の null-vs-nan、10 件)。R の qcc.groups は NA の id を除き、R の NaN だけを群にする。今は NaN の id も null と同じく欠測 (D1494)"
+  },
+  {
+    "id": "CO1",
+    "since": "1.48.0",
+    "fixed": "1.49.0",
+    "severity": "medium",
+    "foundBy": "audit",
+    "area": "tests",
+    "en": "cumulRmaMh with a missing key in order gave a wrong cumulative analysis without an error: null was read as 0, and NaN left the studies in a wrong order. The study is now left out of the steps, as metafor's cumul(), and dataUsage records it",
+    "ja": "cumulRmaMh は、order に欠測のキーがあると、エラーなしに誤った累積の結果を返した: null は 0 と読まれ、NaN では研究の並びが壊れた。今は metafor の cumul() と同じくその研究を除き、dataUsage に記録する"
   }
 ]
 }

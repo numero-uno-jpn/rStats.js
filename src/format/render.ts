@@ -51,15 +51,17 @@ function spaceJapaneseName(name: string): string {
 
 /** A property's label: the locale's, else the English one, else the name itself; R's column names padded with spaces
  * ("   Df" of polr's anova) are looked up trimmed. Own keys only, as for the terms */
-function label(name: string, locale: FormatLocale): string {
+function label(name: string, locale: FormatLocale, sense?: string): string {
   const own = (d: Readonly<Record<string, string>>, k: string): string | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
   const k = name.trim();
+  // (the word of the sense meant, src/format/sense.ts; a locale of the user's own may have only the property's)
+  if (sense !== undefined) return own(locale.labels, sense) ?? own(locale.labels, name) ?? own(en.labels, sense) ?? name;
   return own(locale.labels, name) ?? own(en.labels, name) ?? own(locale.labels, k) ?? own(en.labels, k) ?? name;
 }
 
 export function resolve(t: Text, locale: FormatLocale): string {
   if (typeof t === "string") return t;
-  if ("label" in t) return label(t.label, locale);
+  if ("label" in t) return label(t.label, locale, t.sense);
   if ("term" in t) return resolveTerm(t.term, locale);
   if ("join" in t) return t.join.map((x) => resolve(x, locale)).join(t.sep);
   // (own keys only, as for labels and terms: { msg: "toString" } found the prototype's function; 1.44.2)

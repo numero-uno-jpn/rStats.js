@@ -1150,15 +1150,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Starting parameters",
-        "localized": {
-          "ja": {
-            "label": "開始パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1169,15 +1163,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Objective function",
-        "localized": {
-          "ja": {
-            "label": "目的関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1189,17 +1177,10 @@
         "order": 3,
         "label": "Gradient function",
         "help": "Gradient of fn (numerical by central differences when omitted). For `\"SANN\"`, as in R, the function that makes the\nnext candidate point from the current one (gr(par) is the candidate; without it a Gaussian step).",
-        "localized": {
-          "ja": {
-            "label": "勾配関数",
-            "help": "fn の勾配です (省略した場合は中心差分による数値的な計算)。`\"SANN\"` では R と同じく、現在の点から次の候補点をつくる関数です (gr(par) が候補で、省略するとガウス分布のステップ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1211,89 +1192,47 @@
         "order": 4,
         "label": "Method",
         "help": "Default `\"Nelder-Mead\"`",
-        "localized": {
-          "ja": {
-            "label": "最適化法",
-            "help": "既定は `\"Nelder-Mead\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "Nelder-Mead",
             "help": "Simplex method; the default, no gradient needed",
-            "localized": {
-              "ja": {
-                "help": "単体法です。既定で、勾配は不要です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "BFGS",
             "help": "Quasi-Newton method using gradients",
-            "localized": {
-              "ja": {
-                "help": "勾配を用いる準ニュートン法です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "CG",
             "help": "Conjugate gradient method",
-            "localized": {
-              "ja": {
-                "help": "共役勾配法です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "L-BFGS-B",
             "help": "Limited-memory quasi-Newton with box bounds",
-            "localized": {
-              "ja": {
-                "help": "箱型制約付きの記憶制限準ニュートン法です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "SANN",
             "help": "Simulated annealing",
-            "localized": {
-              "ja": {
-                "help": "焼きなまし法です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Brent",
             "help": "One-dimensional bounded search",
-            "localized": {
-              "ja": {
-                "help": "一次元の有界探索です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1302,7 +1241,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1314,17 +1252,10 @@
         "order": 5,
         "label": "Lower bounds",
         "help": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "下限",
-            "help": "下限 (L-BFGS-B と Brent の場合)。値はリサイクルされます。既定: `-Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1336,17 +1267,10 @@
         "order": 6,
         "label": "Upper bounds",
         "help": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "上限",
-            "help": "上限 (L-BFGS-B と Brent の場合)。値はリサイクルされます。既定: `Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1358,17 +1282,10 @@
         "order": 7,
         "label": "Return Hessian",
         "help": "Also return the numerically differentiated Hessian at the solution. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "ヘッセ行列を返す",
-            "help": "解における、数値微分によるヘッセ行列も返します。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1380,17 +1297,10 @@
         "order": 8,
         "label": "Control parameters",
         "help": "Control parameters (R's `control`). See {@link OptimControl}.",
-        "localized": {
-          "ja": {
-            "label": "制御パラメータ",
-            "help": "制御パラメータ (R の `control`)。{@link OptimControl} を参照してください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1402,17 +1312,10 @@
         "order": 9,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定: Nelder-Mead では 500、SANN では 10000、それ以外では 100 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1424,17 +1327,10 @@
         "order": 10,
         "label": "Relative tolerance",
         "help": "Relative convergence tolerance. Default `sqrt(eps)`.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "相対的な収束の許容誤差です。既定: `sqrt(eps)` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1446,17 +1342,10 @@
         "order": 11,
         "label": "Absolute tolerance",
         "help": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "絶対許容誤差",
-            "help": "絶対収束の許容誤差です (値がこの値まで下がったら停止します)。既定: `-Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1468,17 +1357,10 @@
         "order": 12,
         "label": "Parameter scale",
         "help": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "パラメータのスケール",
-            "help": "パラメータのスケーリングです: 最適化は `par / parscale` に対して行われます。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1490,17 +1372,10 @@
         "order": 13,
         "label": "Objective scale",
         "help": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
-        "localized": {
-          "ja": {
-            "label": "目的関数のスケール",
-            "help": "目的関数のスケーリングです: `fn / fnscale` が最小化されます (最大化するには負の値にします)。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1512,17 +1387,10 @@
         "order": 14,
         "label": "Finite-difference step",
         "help": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
-        "localized": {
-          "ja": {
-            "label": "有限差分のステップ",
-            "help": "スケール後のパラメータにおける、有限差分による勾配のステップです。既定: 1e-3 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1534,17 +1402,10 @@
         "order": 15,
         "label": "Reflection factor",
         "help": "Nelder-Mead reflection factor. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "反射係数",
-            "help": "Nelder-Mead の反射係数です。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1556,17 +1417,10 @@
         "order": 16,
         "label": "Contraction factor",
         "help": "Nelder-Mead contraction factor. Default 0.5.",
-        "localized": {
-          "ja": {
-            "label": "縮小係数",
-            "help": "Nelder-Mead の縮小係数です。既定: 0.5 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1578,17 +1432,10 @@
         "order": 17,
         "label": "Expansion factor",
         "help": "Nelder-Mead expansion factor. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "拡大係数",
-            "help": "Nelder-Mead の拡大係数です。既定: 2 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1600,17 +1447,10 @@
         "order": 18,
         "label": "CG update formula",
         "help": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
-        "localized": {
-          "ja": {
-            "label": "CG の更新式",
-            "help": "CG の更新式: 1 は Fletcher-Reeves (既定)、2 は Polak-Ribière、3 は Beale-Sorenson です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1622,17 +1462,10 @@
         "order": 19,
         "label": "Corrections kept",
         "help": "L-BFGS-B: number of corrections kept. Default 5.",
-        "localized": {
-          "ja": {
-            "label": "保持する修正数",
-            "help": "L-BFGS-B: 保持する修正の数です。既定: 5 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1644,17 +1477,10 @@
         "order": 20,
         "label": "Relative reduction factor",
         "help": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
-        "localized": {
-          "ja": {
-            "label": "相対減少係数",
-            "help": "L-BFGS-B: 機械イプシロンを単位とする相対的な減少の許容誤差です。既定: 1e7 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1666,17 +1492,10 @@
         "order": 21,
         "label": "Projected gradient tolerance",
         "help": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "射影勾配の許容誤差",
-            "help": "L-BFGS-B: 射影勾配の許容誤差です。既定: 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1688,17 +1507,10 @@
         "order": 22,
         "label": "Starting temperature",
         "help": "SANN: starting temperature. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "初期温度",
-            "help": "SANN: 初期温度です。既定: 10 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1710,17 +1522,10 @@
         "order": 23,
         "label": "Evaluations per temperature",
         "help": "SANN: evaluations per temperature. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "温度ごとの評価回数",
-            "help": "SANN: 温度ごとの評価回数です。既定: 10 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

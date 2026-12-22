@@ -1,0 +1,5 @@
+{"locale":"ko","replace":[
+ {"from":"형상 매개변수","to":"형상 모수","reason":"one term for shape parameter"},
+ {"from":"모양 모수","to":"형상 모수","reason":"one term for shape parameter"},
+ {"from":"척도모수","to":"척도 모수","reason":"spacing of scale parameter"}
+]}

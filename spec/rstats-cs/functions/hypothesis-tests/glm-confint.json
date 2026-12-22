@@ -801,16 +801,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -822,17 +816,10 @@
         "order": 2,
         "label": "Coefficients",
         "help": "Indices of the coefficients (0-based, intercept first). Default: all.",
-        "localized": {
-          "ja": {
-            "label": "係数",
-            "help": "係数の添字です (0 始まり、切片が先頭)。既定: すべて。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -844,17 +831,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -866,37 +846,19 @@
         "order": 4,
         "label": "Test statistic",
         "help": "`\"LRT\"` (default; the likelihood ratio) or `\"Rao\"` (the score statistic).",
-        "localized": {
-          "ja": {
-            "label": "検定統計量",
-            "help": "`\"LRT\"` (既定。尤度比) または `\"Rao\"` (スコア統計量)。"
-          }
-        },
         "choices": [
           {
             "value": "LRT",
             "help": "Likelihood ratio statistic (default)",
-            "localized": {
-              "ja": {
-                "help": "尤度比統計量 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Rao",
             "help": "Score statistic",
-            "localized": {
-              "ja": {
-                "help": "スコア統計量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -905,7 +867,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

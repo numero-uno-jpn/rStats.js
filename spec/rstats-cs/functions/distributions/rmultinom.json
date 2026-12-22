@@ -412,17 +412,10 @@
         "order": 1,
         "label": "Number of draws",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "抽出回数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -434,17 +427,10 @@
         "order": 2,
         "label": "Size per draw",
         "help": "Number of objects distributed into the K categories in each draw (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "抽出ごとの個数",
-            "help": "各抽出で K 個のカテゴリに振り分ける対象の数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -456,17 +442,10 @@
         "order": 3,
         "label": "Category weights",
         "help": "Category weights of length K. They need not sum to 1 (they are divided by their sum).",
-        "localized": {
-          "ja": {
-            "label": "カテゴリの重み",
-            "help": "長さ K のカテゴリの重み。和が 1 である必要はありません (総和で割られます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

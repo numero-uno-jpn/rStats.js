@@ -81,15 +81,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Kernel",
-        "localized": {
-          "ja": {
-            "label": "核"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

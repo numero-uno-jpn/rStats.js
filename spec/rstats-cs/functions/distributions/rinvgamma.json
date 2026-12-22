@@ -144,17 +144,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate.",
-        "localized": {
-          "ja": {
-            "label": "生成数",
-            "help": "生成する値の個数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -166,17 +159,10 @@
         "order": 2,
         "label": "Shape",
         "help": "Shape.",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ",
-            "help": "形状パラメータ。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -187,15 +173,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Scale",
-        "localized": {
-          "ja": {
-            "label": "尺度パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

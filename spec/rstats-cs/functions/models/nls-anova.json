@@ -417,17 +417,10 @@
         "order": 1,
         "label": "Nested fits",
         "help": "Two or more nested fits to the same observations.",
-        "localized": {
-          "ja": {
-            "label": "入れ子の当てはめ",
-            "help": "同じ観測値に対する、2 つ以上の入れ子の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

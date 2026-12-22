@@ -282,15 +282,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Observed series",
-        "localized": {
-          "ja": {
-            "label": "観測系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -301,15 +295,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Forecast result",
-        "localized": {
-          "ja": {
-            "label": "予測結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -321,17 +309,10 @@
         "order": 3,
         "label": "Start time",
         "help": "The time of the first observation. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "開始時刻",
-            "help": "最初の観測値の時刻です。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -343,17 +324,10 @@
         "order": 4,
         "label": "Frequency",
         "help": "Observations per unit of time (12 for monthly data with yearly time). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "頻度",
-            "help": "時間単位あたりの観測数です (年単位の月次データなら 12)。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

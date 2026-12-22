@@ -608,17 +608,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Number of observations (per group, or of pairs).",
-        "localized": {
-          "ja": {
-            "label": "観測数",
-            "help": "観測数 (群ごと、または対の数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -630,17 +623,10 @@
         "order": 2,
         "label": "Effect size",
         "help": "Effect size d (Cohen's d), or `\"small\"`, `\"medium\"`, `\"large\"`.",
-        "localized": {
-          "ja": {
-            "label": "効果量",
-            "help": "効果量 d (Cohen の d)、または `\"small\"`、`\"medium\"`、`\"large\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -652,17 +638,10 @@
         "order": 3,
         "label": "Test type",
         "help": "`\"two.sample\"` (default), `\"one.sample\"` or `\"paired\"`.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類",
-            "help": "`\"two.sample\"` (既定)、`\"one.sample\"`、または `\"paired\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -674,17 +653,10 @@
         "order": 4,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -696,17 +668,10 @@
         "order": 5,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -718,17 +683,10 @@
         "order": 6,
         "label": "Power",
         "help": "Power of the test.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検定の検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -184,16 +184,10 @@
         "order": 1,
         "label": "Value",
         "help": "- Argument.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -205,16 +199,10 @@
         "order": 2,
         "label": "Derivative order",
         "help": "- Order of the derivative, an integer from 0 to 100 (rounded half to even; default 0, digamma).",
-        "localized": {
-          "ja": {
-            "label": "導関数の階数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -226,17 +214,10 @@
         "order": 3,
         "label": "R compatibility",
         "help": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
-        "localized": {
-          "ja": {
-            "label": "R互換",
-            "help": "`true` (既定) の場合は、各関数に挙げた端のケースで R が返す値を返します。`false` の場合は、代わりにそこで数学的な値を返します\n(docs/differences-from-r.md を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

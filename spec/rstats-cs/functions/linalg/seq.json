@@ -423,16 +423,10 @@
         "order": 1,
         "label": "Start value",
         "help": "First value of the sequence (default 1).",
-        "localized": {
-          "ja": {
-            "label": "開始値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -444,16 +438,10 @@
         "order": 2,
         "label": "End value",
         "help": "Last value of the sequence.",
-        "localized": {
-          "ja": {
-            "label": "終了値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -465,17 +453,10 @@
         "order": 3,
         "label": "Increment",
         "help": "Increment.",
-        "localized": {
-          "ja": {
-            "label": "増分",
-            "help": "増分です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -487,17 +468,10 @@
         "order": 4,
         "label": "Desired length",
         "help": "Desired length.",
-        "localized": {
-          "ja": {
-            "label": "希望する長さ",
-            "help": "希望する長さです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

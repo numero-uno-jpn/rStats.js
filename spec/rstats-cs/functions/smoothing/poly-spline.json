@@ -139,16 +139,10 @@
         "order": 1,
         "label": "Spline object",
         "help": "Spline object to convert to its piecewise-polynomial representation.",
-        "localized": {
-          "ja": {
-            "label": "スプラインオブジェクト"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

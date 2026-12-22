@@ -29,6 +29,11 @@ against R and are not a priority.
 
 ## Status
 
+1.49.0: words and sources. The words of `format`'s output that named the wrong meaning of an English word, corrected in eight
+languages (and in English itself); the texts of the forms in rStats-CS in eight languages on the same footing, with the
+meanings of the ambiguous words (spec/rstats-cs/locales); the bibliography of the functions on the API pages
+(docs/references); a missing key in `cumulRmaMh`'s `order` as metafor. experiments/usage-na, references, spec-locales, format-terms.
+
 1.48.0: what 1.47.0 left open (briefs/w148/plan.ja.md): rStats Studio's requests (data frames in `cor`, `cov` and
 `covWt`, network meta-analysis back-transformed, `grubbsTest`'s two-sided p); lme4's and lmerTest's options and
 functions (`weights`, `offset`, `subset`, `control`, `start`, Kenward-Roger, `ranova`, `lsMeans`, `lmerStep`); the

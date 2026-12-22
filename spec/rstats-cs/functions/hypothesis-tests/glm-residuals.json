@@ -305,16 +305,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted generalized linear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -326,62 +320,33 @@
         "order": 2,
         "label": "Residual type",
         "help": "Residual kind: deviance (default), Pearson, working, or response.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類"
-          }
-        },
         "choices": [
           {
             "value": "pearson",
             "help": "Pearson residuals, scaled by the variance function",
-            "localized": {
-              "ja": {
-                "help": "分散関数で標準化したPearson残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "deviance",
             "help": "Deviance residuals, the default",
-            "localized": {
-              "ja": {
-                "help": "逸脱度残差（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "working",
             "help": "Working residuals from the IRLS iteration",
-            "localized": {
-              "ja": {
-                "help": "IRLS反復由来の作業残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Observed minus fitted response values",
-            "localized": {
-              "ja": {
-                "help": "観測値と予測値の差である応答残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -390,7 +355,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,63 +366,33 @@
         "order": 3,
         "label": "Residual type",
         "help": "Kind of residuals. Default `\"deviance\"`.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "残差の種類です。既定は `\"deviance\"`。"
-          }
-        },
         "choices": [
           {
             "value": "pearson",
             "help": "Pearson residuals, scaled by the variance function",
-            "localized": {
-              "ja": {
-                "help": "分散関数で標準化したPearson残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "deviance",
             "help": "Deviance residuals, the default",
-            "localized": {
-              "ja": {
-                "help": "逸脱度残差（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "working",
             "help": "Working residuals from the IRLS iteration",
-            "localized": {
-              "ja": {
-                "help": "IRLS反復由来の作業残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Observed minus fitted response values",
-            "localized": {
-              "ja": {
-                "help": "観測値と予測値の差である応答残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -467,7 +401,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

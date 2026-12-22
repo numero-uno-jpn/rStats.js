@@ -453,16 +453,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric observations of the time series.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -474,36 +468,19 @@
         "order": 2,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis: stationary (default) or explosive.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説"
-          }
-        },
         "choices": [
           {
             "value": "stationary",
             "help": "Tests for stationarity; the default",
-            "localized": {
-              "ja": {
-                "help": "定常性を検定する（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "explosive",
             "help": "Tests for explosive root; p-value is 1 minus p",
-            "localized": {
-              "ja": {
-                "help": "爆発的な根を検定する。p値は 1 - p"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -512,7 +489,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -524,36 +500,19 @@
         "order": 3,
         "label": "Test statistic",
         "help": "Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha).",
-        "localized": {
-          "ja": {
-            "label": "検定統計量"
-          }
-        },
         "choices": [
           {
             "value": "Z(alpha)",
             "help": "Normalized-coefficient statistic; the default",
-            "localized": {
-              "ja": {
-                "help": "正規化係数に基づく統計量（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Z(t_alpha)",
             "help": "t-type statistic",
-            "localized": {
-              "ja": {
-                "help": "t 型の統計量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -562,7 +521,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -574,16 +532,10 @@
         "order": 4,
         "label": "Short truncation lag",
         "help": "Use the short truncation-lag rule. Default true.",
-        "localized": {
-          "ja": {
-            "label": "短い打ち切りラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

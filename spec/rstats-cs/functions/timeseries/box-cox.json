@@ -102,16 +102,10 @@
         "order": 1,
         "label": "Values",
         "help": "Numeric values to transform.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -123,16 +117,10 @@
         "order": 2,
         "label": "Lambda (power)",
         "help": "Box-Cox power parameter; zero selects the logarithm.",
-        "localized": {
-          "ja": {
-            "label": "ラムダ（べき乗パラメータ）"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

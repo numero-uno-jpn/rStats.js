@@ -2663,17 +2663,10 @@
         "order": 1,
         "label": "Follow-up time",
         "help": "Follow-up/stop times; with `start`, these are the stop times.",
-        "localized": {
-          "ja": {
-            "label": "追跡時間",
-            "help": "追跡時間または終了時刻です。`start` を指定した場合は終了時刻になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2685,17 +2678,10 @@
         "order": 2,
         "label": "Event status",
         "help": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
-        "localized": {
-          "ja": {
-            "label": "イベント状態",
-            "help": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの符号化)、\ntrue/false (true がイベント)。`start` の有無によりません。ほかの値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2707,17 +2693,10 @@
         "order": 3,
         "label": "Covariate matrix",
         "help": "The covariate matrix, one row per observation (at least one column).",
-        "localized": {
-          "ja": {
-            "label": "共変量行列",
-            "help": "共変量の行列。観測値ごとに 1 行 (列は少なくとも 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2729,17 +2708,10 @@
         "order": 4,
         "label": "Start times",
         "help": "Start times for counting-process data; when present, time is the stop time.",
-        "localized": {
-          "ja": {
-            "label": "開始時刻",
-            "help": "計数過程データの開始時刻です。指定した場合、time は終了時刻になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2751,17 +2723,10 @@
         "order": 5,
         "label": "Subject identifier",
         "help": "Subject identifiers for counting-process data; missing identifiers drop their rows.",
-        "localized": {
-          "ja": {
-            "label": "被験者識別子",
-            "help": "計数過程データの被験者識別子です。識別子が欠測している行は除外します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2773,37 +2738,19 @@
         "order": 6,
         "label": "Tied event handling",
         "help": "Handling of tied event times. Default `\"efron\"`.",
-        "localized": {
-          "ja": {
-            "label": "同時イベントの扱い",
-            "help": "同じ時刻に起きたイベントの扱いです。既定は `\"efron\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "efron",
             "help": "Efron's approximation for tied event times (default)",
-            "localized": {
-              "ja": {
-                "help": "同時イベントに対する Efron の近似 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "breslow",
             "help": "Breslow's approximation for tied event times",
-            "localized": {
-              "ja": {
-                "help": "同時イベントに対する Breslow の近似"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2812,7 +2759,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2824,17 +2770,10 @@
         "order": 7,
         "label": "Case weights",
         "help": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`).",
-        "localized": {
-          "ja": {
-            "label": "ケース重み",
-            "help": "観測値の重み (正の値) です。整数でない重みがあると、ロバスト分散が有効になります (`robust` を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2846,17 +2785,10 @@
         "order": 8,
         "label": "Strata",
         "help": "Stratum labels, one per observation: a separate baseline hazard per stratum.",
-        "localized": {
-          "ja": {
-            "label": "層",
-            "help": "観測値ごとの層のラベル。層ごとに別々のベースラインハザードを持ちます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2868,17 +2800,10 @@
         "order": 9,
         "label": "Initial coefficients",
         "help": "Starting coefficients. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "初期係数",
-            "help": "開始時の係数。既定は 0。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2890,17 +2815,10 @@
         "order": 10,
         "label": "Iteration control",
         "help": "See {@link CoxphControl}.",
-        "localized": {
-          "ja": {
-            "label": "反復制御",
-            "help": "{@link CoxphControl} を参照してください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2912,17 +2830,10 @@
         "order": 11,
         "label": "Convergence tolerance",
         "help": "Convergence tolerance on the relative change of the log partial likelihood. Default 1e-9.",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "対数部分尤度の相対変化に対する収束の許容誤差。既定は 1e-9。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2934,17 +2845,10 @@
         "order": 12,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default 20.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数。既定は 20。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2956,17 +2860,10 @@
         "order": 13,
         "label": "Cholesky pivot tolerance",
         "help": "Tolerance of the pivots of the Cholesky factorisation. Default 2^-39 (eps^0.75 for the machine eps 2^-52).",
-        "localized": {
-          "ja": {
-            "label": "Cholesky ピボット許容誤差",
-            "help": "Cholesky 分解のピボットに対する許容誤差。既定は 2^-39 (機械イプシロン 2^-52 に対する eps^0.75)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2978,17 +2875,10 @@
         "order": 14,
         "label": "Infinity tolerance",
         "help": "Tolerance of the check for infinite coefficients. Default sqrt(`eps`).",
-        "localized": {
-          "ja": {
-            "label": "無限大判定の許容誤差",
-            "help": "係数が無限大かどうかを判定する際の許容誤差。既定は sqrt(`eps`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3000,17 +2890,10 @@
         "order": 15,
         "label": "Merge close times",
         "help": "Whether to merge event times (and start/stop times for counting-process data) within the tolerance of aeqSurv. Default true.",
-        "localized": {
-          "ja": {
-            "label": "近接時刻の統合",
-            "help": "イベント時刻 (計数過程データでは開始時刻と終了時刻も) を、aeqSurv の許容誤差内で統合するかどうかです。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3022,17 +2905,10 @@
         "order": 16,
         "label": "Uncentred covariate values",
         "help": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`.",
-        "localized": {
-          "ja": {
-            "label": "中心化しない値",
-            "help": "値がすべてこの集合に含まれる共変量は、中心化もスケーリングもされません。既定は `[-1, 0, 1]`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3044,17 +2920,10 @@
         "order": 17,
         "label": "Confidence level",
         "help": "Confidence level of the intervals of exp(coef). Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "exp(coef) の信頼区間の信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3066,17 +2935,10 @@
         "order": 18,
         "label": "Robust variance",
         "help": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
-        "localized": {
-          "ja": {
-            "label": "ロバスト分散",
-            "help": "ロバスト (Lin-Wei のサンドイッチ) 分散を使うかどうかです。既定は R と同じく、`cluster` を指定した場合、計数過程データで `id` が同じイベント行が複数ある場合、またはケース重みに整数でないものがある場合は `true`、それ以外は `false` です。`false` の場合、`cluster` は R の警告を伴って無視されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3088,17 +2950,10 @@
         "order": 19,
         "label": "Cluster labels",
         "help": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows with a missing stratum.\nFor counting-process data, `id` supplies the subject clusters when `cluster` is absent. Without either, each row\nis its own cluster for the default robust variance of non-integer weights. At least two clusters are needed.",
-        "localized": {
-          "ja": {
-            "label": "クラスターラベル",
-            "help": "ロバスト分散のための、観測値ごとに 1 つのクラスターラベルです (R の `cluster`)。同じクラスターの観測値は相関していると扱います。\nラベルが欠測 (`null` または NaN) の行は、層が欠測している行と同じく除外します。\n計数過程データでは、`cluster` がない場合に `id` が被験者ごとのクラスターを指定します。どちらもない場合、整数でない重みに対する既定のロバスト分散では、各行を独立したクラスターとして扱います。クラスターは少なくとも 2 つ必要です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3110,17 +2965,10 @@
         "order": 20,
         "label": "Model formula",
         "help": "A formula such as `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "式です。例: `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3132,17 +2980,10 @@
         "order": 21,
         "label": "Data frame",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3154,17 +2995,10 @@
         "order": 22,
         "label": "Time-transform functions",
         "help": "The time-transform functions of the formula's tt() terms (R's `tt`): one function, or one per tt() term in their\norder. Each is called once with the covariate's values and the event times at which they are taken (equal-length\narrays, one entry per row at risk at each event time) and returns the transformed values, as R's\n`tt(x, t, ...)` (e.g. `(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))`). The fit is that of the data split at\nevery event time (R's computation; its `n` and `nevent` are those of the original rows, its linear predictors one\nper split row, as R's).",
-        "localized": {
-          "ja": {
-            "label": "時間変換関数",
-            "help": "式の tt() 項の時間変換関数です (R の `tt`)。1 つの関数、または tt() 項ごとに 1 つの関数を、項の順に指定します。各関数は、共変量の値と、その値を取るイベント時刻 (同じ長さの配列で、各イベント時刻でリスクにある行ごとに 1 つ) を引数に 1 回ずつ呼ばれ、R の `tt(x, t, ...)` と同じく変換後の値を返します (例: `(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))`)。当てはめは、データをすべてのイベント時刻で分割したものに対して行います (R の計算と同じです。その `n` と `nevent` は元の行のもので、線形予測子は分割後の行ごとに 1 つ、R と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3176,17 +3010,10 @@
         "order": 23,
         "label": "Factor contrasts",
         "help": "A contrast per factor (default `\"contr.treatment\"`).",
-        "localized": {
-          "ja": {
-            "label": "因子の対比",
-            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3198,50 +3025,26 @@
         "order": 24,
         "label": "Missing value action",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Leave out rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when values are missing",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Leave rows out and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -3250,7 +3053,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3262,17 +3064,10 @@
         "order": 25,
         "label": "Level order",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化します\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)。式: 鍵は\n列です。`Surv()` のイベントの列は `[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べて\nいない値は欠測で、その行を除きます。R と同じ)、因子や `strata()` の列は水準の順序を取ります (1 番目が\n基準)。与えないときは、状態は Surv() の符号化で読み、因子の水準は並べ替えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

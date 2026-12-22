@@ -226,16 +226,10 @@
         "order": 1,
         "label": "Fitted basis",
         "help": "Spline basis specification returned by {@link bs} or {@link ns}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済みの基底"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -247,16 +241,10 @@
         "order": 2,
         "label": "New x values",
         "help": "New predictor values at which to evaluate the stored basis.",
-        "localized": {
-          "ja": {
-            "label": "新しい x の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

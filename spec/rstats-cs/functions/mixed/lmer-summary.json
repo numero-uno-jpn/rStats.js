@@ -859,17 +859,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A result of {@link lmer } (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "当てはめたモデル",
-            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,37 +874,19 @@
         "order": 2,
         "label": "Degrees of freedom method",
         "help": "The denominator degrees of freedom: `\"Satterthwaite\"` (default; with df and p-values) or `\"lme4\"` (lme4's table:\nestimates, standard errors and t values only).",
-        "localized": {
-          "ja": {
-            "label": "自由度の方法",
-            "help": "分母の自由度です: `\"Satterthwaite\"` (既定。df と p 値を含みます) または `\"lme4\"` (lme4 の表で、\n推定値、標準誤差、t 値のみを含みます)。"
-          }
-        },
         "choices": [
           {
             "value": "Satterthwaite",
             "help": "Adds Satterthwaite degrees of freedom and p-values (default)",
-            "localized": {
-              "ja": {
-                "help": "Satterthwaite の自由度と p 値を追加します (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lme4",
             "help": "Returns lme4's table: estimates, standard errors, t values",
-            "localized": {
-              "ja": {
-                "help": "lme4 の表 (推定値、標準誤差、t 値) を返します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -920,7 +895,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -234,16 +234,10 @@
         "order": 1,
         "label": "Start year",
         "help": "First calendar year; required.",
-        "localized": {
-          "ja": {
-            "label": "開始年"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -255,16 +249,10 @@
         "order": 2,
         "label": "Start period",
         "help": "First month (monthly data) or quarter (quarterly data). Default 1.",
-        "localized": {
-          "ja": {
-            "label": "開始期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -276,16 +264,10 @@
         "order": 3,
         "label": "Number of periods",
         "help": "Number of months or quarters to return; required.",
-        "localized": {
-          "ja": {
-            "label": "期間数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -297,16 +279,10 @@
         "order": 4,
         "label": "Frequency",
         "help": "Calendar frequency: 12 (monthly, default) or 4 (quarterly).",
-        "localized": {
-          "ja": {
-            "label": "頻度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -318,16 +294,10 @@
         "order": 5,
         "label": "Include Easter Monday",
         "help": "Include Easter Monday in addition to Good Friday through Easter Sunday. Default false.",
-        "localized": {
-          "ja": {
-            "label": "イースターの月曜日を含める"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

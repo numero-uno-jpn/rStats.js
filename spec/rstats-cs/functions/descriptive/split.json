@@ -580,16 +580,10 @@
         "order": 1,
         "label": "Values to split",
         "help": "Values or data-frame rows to partition into groups.",
-        "localized": {
-          "ja": {
-            "label": "分割する値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -601,16 +595,10 @@
         "order": 2,
         "label": "Grouping labels",
         "help": "One grouping-label vector, or one label vector per grouping factor.",
-        "localized": {
-          "ja": {
-            "label": "グループラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -622,17 +610,10 @@
         "order": 3,
         "label": "Drop empty groups",
         "help": "With several factors, leave out the combinations without a row. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "空の組み合わせを除く",
-            "help": "複数の因子があるとき、行がない組み合わせを除きます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -644,17 +625,10 @@
         "order": 4,
         "label": "Level separator",
         "help": "The separator of the levels in the names of combinations. Default `\".\"`.",
-        "localized": {
-          "ja": {
-            "label": "水準の区切り文字",
-            "help": "組み合わせの名前で水準をつなぐ区切り文字です。既定は `\".\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -666,17 +640,10 @@
         "order": 5,
         "label": "Factor levels",
         "help": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
-        "localized": {
-          "ja": {
-            "label": "因子の水準",
-            "help": "グループ化の因子の水準を順に並べたもので、`{ f: [...] }` です (因子が複数なら `\"f[0]\"`、`\"f[1]\"`、...)。R の\n`split(x, factor(f, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です): 群はこの\n順序で、並べたが行のない水準は空の群です (`drop` でないとき)。R と同じです。すべての\nラベルを並べる必要があります (ほかの値はエラー)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

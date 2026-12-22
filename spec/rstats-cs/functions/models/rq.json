@@ -1047,17 +1047,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `y ~ x`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`y ~ x` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1069,17 +1062,10 @@
         "order": 2,
         "label": "Data",
         "help": "A data frame of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "列を含むデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1091,17 +1077,10 @@
         "order": 3,
         "label": "Quantile probability",
         "help": "Quantile probability or probabilities to fit.",
-        "localized": {
-          "ja": {
-            "label": "分位点確率",
-            "help": "当てはめる分位点確率です (1 つまたは複数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1113,37 +1092,19 @@
         "order": 4,
         "label": "Optimization method",
         "help": "Quantile-regression optimization method.",
-        "localized": {
-          "ja": {
-            "label": "最適化方法",
-            "help": "分位点回帰の最適化方法です。"
-          }
-        },
         "choices": [
           {
             "value": "fn",
             "help": "Fit using the fn optimization method.",
-            "localized": {
-              "ja": {
-                "help": "fn 法で当てはめます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "br",
             "help": "Fit using the br optimization method.",
-            "localized": {
-              "ja": {
-                "help": "br 法で当てはめます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1152,7 +1113,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1164,17 +1124,10 @@
         "order": 5,
         "label": "Observation weights",
         "help": "Nonnegative prior observation weights.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "0 以上の事前の観測値の重みです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1186,17 +1139,10 @@
         "order": 6,
         "label": "Factor contrasts",
         "help": "Contrast coding specifications for factor predictors.",
-        "localized": {
-          "ja": {
-            "label": "因子のコントラスト",
-            "help": "因子説明変数のコントラスト符号化の指定です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1208,17 +1154,10 @@
         "order": 7,
         "label": "Factor level order",
         "help": "Explicit level order for factor predictors.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準順序",
-            "help": "因子説明変数に対する明示的な水準順序です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1230,17 +1169,10 @@
         "order": 8,
         "label": "Maximum iterations",
         "help": "Maximum number of optimization iterations.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "最適化反復回数の最大値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1252,17 +1184,10 @@
         "order": 9,
         "label": "Convergence tolerance",
         "help": "Convergence tolerance for the optimization.",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "最適化の収束許容誤差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1274,50 +1199,26 @@
         "order": 10,
         "label": "Missing value handling",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default).",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除きます (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when values are missing.",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN.",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰めます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1326,7 +1227,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

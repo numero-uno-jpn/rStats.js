@@ -696,17 +696,10 @@
         "order": 1,
         "label": "Number of groups",
         "help": "Number of groups.",
-        "localized": {
-          "ja": {
-            "label": "群の数",
-            "help": "群の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -718,17 +711,10 @@
         "order": 2,
         "label": "Observations per group",
         "help": "Number of observations per group.",
-        "localized": {
-          "ja": {
-            "label": "群ごとの観測数",
-            "help": "群ごとの観測数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -740,17 +726,10 @@
         "order": 3,
         "label": "Between-group variance",
         "help": "Variance between the groups' means.",
-        "localized": {
-          "ja": {
-            "label": "群間分散",
-            "help": "群平均の間の分散です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -762,17 +741,10 @@
         "order": 4,
         "label": "Within-group variance",
         "help": "Variance within the groups.",
-        "localized": {
-          "ja": {
-            "label": "群内分散",
-            "help": "群内の分散です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -784,17 +756,10 @@
         "order": 5,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -806,17 +771,10 @@
         "order": 6,
         "label": "Power",
         "help": "Power of the test.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検定の検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

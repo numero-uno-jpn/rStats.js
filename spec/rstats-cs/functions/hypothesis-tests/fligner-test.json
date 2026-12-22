@@ -667,17 +667,10 @@
         "order": 1,
         "label": "Samples",
         "help": "An array of samples (each with at least one non-missing value, as R requires), or one sample with group\nlabels `g`.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "標本の配列 (R が要求するとおり、各標本には欠測でない値が少なくとも 1 つ必要です)、または群ラベル\n  `g` を付けた 1 つの標本。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -689,17 +682,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x`.\n\nThere is also a formula form, `flignerTest(\"y ~ g\", data)` (next overload).",
-        "localized": {
-          "ja": {
-            "label": "群ラベル",
-            "help": "`x` と対応する群のラベルです。\n\n式を使う形式もあります: `flignerTest(\"y ~ g\", data)` (次のオーバーロード)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -711,17 +697,10 @@
         "order": 3,
         "label": "Formula",
         "help": "`\"y ~ g\"` (one variable on each side).",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"y ~ g\"` (左辺と右辺にそれぞれ 1 つの変数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -733,17 +712,10 @@
         "order": 4,
         "label": "Data frame",
         "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -755,37 +727,19 @@
         "order": 5,
         "label": "Missing values",
         "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing formula variables (default)",
-            "localized": {
-              "ja": {
-                "help": "式の変数に欠測がある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -794,7 +748,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

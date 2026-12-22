@@ -890,17 +890,10 @@
         "order": 1,
         "label": "Successes in group 1",
         "help": "Successes in group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 の成功数",
-            "help": "群 1 の成功数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -912,17 +905,10 @@
         "order": 2,
         "label": "Trials in group 1",
         "help": "Trials in group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 の試行回数",
-            "help": "群 1 の試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -934,17 +920,10 @@
         "order": 3,
         "label": "Successes in group 2",
         "help": "Successes in group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 の成功数",
-            "help": "群 2 の成功数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -956,17 +935,10 @@
         "order": 4,
         "label": "Trials in group 2",
         "help": "Trials in group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 の試行回数",
-            "help": "群 2 の試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -978,17 +950,10 @@
         "order": 5,
         "label": "Equivalence margin",
         "help": "The equivalence margin epsilon, in (0, 1): equivalence means -epsilon < p1 - p2 < epsilon. Required.",
-        "localized": {
-          "ja": {
-            "label": "同等性マージン",
-            "help": "同等性マージン epsilon。(0, 1) の範囲です。同等とは -epsilon < p1 - p2 < epsilon であることです。必須です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1000,17 +965,10 @@
         "order": 6,
         "label": "Statistic",
         "help": "The statistic: `\"mn\"` (Miettinen-Nurminen score, the default), `\"mee\"` (Farrington-Manning score) or `\"wald\"`.\nUnambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "統計量",
-            "help": "統計量です: `\"mn\"` (Miettinen-Nurminen のスコア。既定)、`\"mee\"` (Farrington-Manning のスコア)、または `\"wald\"`。\n 曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1022,17 +980,10 @@
         "order": 7,
         "label": "Significance level per test",
         "help": "The level of each one-sided test, in (0, 0.5). Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "片側検定の有意水準",
-            "help": "各片側検定の有意水準。(0, 0.5) の範囲です。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

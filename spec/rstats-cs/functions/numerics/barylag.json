@@ -198,15 +198,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Node x-values",
-        "localized": {
-          "ja": {
-            "label": "節点の x 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -217,15 +211,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "Node y-values",
-        "localized": {
-          "ja": {
-            "label": "節点の y 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -236,15 +224,9 @@
         "widget": "numeric-vector-input",
         "order": 3,
         "label": "Evaluation points",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

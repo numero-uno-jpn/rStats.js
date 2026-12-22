@@ -544,15 +544,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Fitted model",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -563,15 +557,9 @@
         "widget": "vector-or-matrix-picker",
         "order": 2,
         "label": "New predictor values",
-        "localized": {
-          "ja": {
-            "label": "新しい説明変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,15 +570,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Confidence level",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

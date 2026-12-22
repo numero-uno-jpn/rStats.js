@@ -536,17 +536,10 @@
         "order": 1,
         "label": "Mediator model",
         "help": "The mediator model.",
-        "localized": {
-          "ja": {
-            "label": "媒介変数モデル",
-            "help": "媒介変数モデルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -558,17 +551,10 @@
         "order": 2,
         "label": "Outcome model",
         "help": "The outcome model.",
-        "localized": {
-          "ja": {
-            "label": "結果モデル",
-            "help": "結果モデルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -580,17 +566,10 @@
         "order": 3,
         "label": "Number of draws",
         "help": "Number of draws (default 20000, as ReactiveStat).",
-        "localized": {
-          "ja": {
-            "label": "抽出回数",
-            "help": "抽出の回数です (既定は 20000、ReactiveStat と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -602,17 +581,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -624,17 +596,10 @@
         "order": 5,
         "label": "Treatment",
         "help": "The treatment (a coefficient of both models).",
-        "localized": {
-          "ja": {
-            "label": "処置変数",
-            "help": "処置です (両方のモデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -646,17 +611,10 @@
         "order": 6,
         "label": "Mediator",
         "help": "The mediator (the mediator model's response, a coefficient of the outcome model).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数",
-            "help": "媒介変数です (媒介変数モデルの応答であり、結果モデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

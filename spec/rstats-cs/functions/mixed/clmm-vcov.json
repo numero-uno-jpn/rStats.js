@@ -153,17 +153,10 @@
         "order": 1,
         "label": "Fitted mixed model",
         "help": "A fit returned by {@link clmm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果",
-            "help": "{@link clmm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

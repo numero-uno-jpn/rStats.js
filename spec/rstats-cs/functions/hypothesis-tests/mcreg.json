@@ -1168,17 +1168,10 @@
         "order": 1,
         "label": "Reference method",
         "help": "Measurements by the reference method.",
-        "localized": {
-          "ja": {
-            "label": "基準法",
-            "help": "基準法による測定値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1190,17 +1183,10 @@
         "order": 2,
         "label": "Test method",
         "help": "Measurements by the test method, paired with `x`.",
-        "localized": {
-          "ja": {
-            "label": "検査法",
-            "help": "検査法による測定値で、`x` と対になっています。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1212,17 +1198,10 @@
         "order": 3,
         "label": "Regression method",
         "help": "`\"PaBa\"` (Passing-Bablok, the default, as mcr), `\"LinReg\"` (least squares of y on x), `\"WLinReg\"` (weighted least\nsquares, weights 1/x²), `\"Deming\"`, `\"WDeming\"` (weighted Deming, constant coefficient of variation),\n`\"PaBaLarge\"` (Passing-Bablok with the slopes counted in `nBins` classes of angle), `\"PBequi\"` (equivariant\nPassing-Bablok) or `\"TS\"` (Theil-Sen). Unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "回帰法",
-            "help": "`\"PaBa\"` (Passing-Bablok。mcr と同じく既定)、`\"LinReg\"` (y の x への最小二乗)、`\"WLinReg\"` (重みつき最小\n二乗、重み 1/x²)、`\"Deming\"`、`\"WDeming\"` (重みつき Deming、変動係数が一定の場合)、\n`\"PaBaLarge\"` (傾きを角度の `nBins` 個の階級で数える Passing-Bablok)、`\"PBequi\"` (等変\nPassing-Bablok) または `\"TS\"` (Theil-Sen)。曖昧でない省略形は受け付けられます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1234,17 +1213,10 @@
         "order": 4,
         "label": "Interval method",
         "help": "`\"analytical\"` (the default, except for weighted Deming, which has none), `\"jackknife\"` (the default for weighted\nDeming), `\"bootstrap\"` or `\"nestedbootstrap\"`. mcr's default is `\"bootstrap\"`.",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "`\"analytical\"` (既定。重みつき Deming には無いので除きます)、`\"jackknife\"` (重みつき\nDeming の既定)、`\"bootstrap\"` または `\"nestedbootstrap\"`。mcr の既定は `\"bootstrap\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1256,17 +1228,10 @@
         "order": 5,
         "label": "Bootstrap interval",
         "help": "The bootstrap interval: `\"quantile\"` (the default), `\"Student\"`, `\"BCa\"` or `\"tBoot\"` (bootstrap-t: with Deming\nor with nested resamples).",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ区間",
-            "help": "ブートストラップ区間の方法です: `\"quantile\"` (既定)、`\"Student\"`、`\"BCa\"`、または `\"tBoot\"` (ブートストラップ t で、\nDeming の場合、または入れ子の再標本を用いる場合)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1278,17 +1243,10 @@
         "order": 6,
         "label": "Error variance ratio",
         "help": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "誤差分散の比",
-            "help": "誤差分散の比 σ²(x)/σ²(y) で、x は基準法です (mcr の `error.ratio`、Deming と重みつき Deming)。\n正で有限の値です。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1300,17 +1258,10 @@
         "order": 7,
         "label": "Confidence level",
         "help": "Level of the intervals, in (0, 1) (mcr's `1 - alpha`). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の水準で、(0, 1) の範囲です (mcr の `1 - alpha`)。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1322,17 +1273,10 @@
         "order": 8,
         "label": "Middle-slope mean",
         "help": "Passing-Bablok: the mean of two middle slopes as `\"radian\"` (tan of the mean angle, the default) or `\"tangent\"`.",
-        "localized": {
-          "ja": {
-            "label": "中央の傾きの平均",
-            "help": "Passing-Bablok: 中央の 2 つの傾きの平均を、`\"radian\"` (平均の角度の tan。既定) または `\"tangent\"` (平均の傾き) として求めます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1344,17 +1288,10 @@
         "order": 9,
         "label": "Bootstrap resamples",
         "help": "Number of bootstrap resamples, a positive integer. Default `999`.",
-        "localized": {
-          "ja": {
-            "label": "再標本の数",
-            "help": "ブートストラップの再標本の数で、正の整数です。既定は `999` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1366,17 +1303,10 @@
         "order": 10,
         "label": "Inner resamples",
         "help": "Number of inner resamples of each resample for `\"nestedbootstrap\"`, a positive integer. Default `25`.",
-        "localized": {
-          "ja": {
-            "label": "内側の再標本数",
-            "help": "`\"nestedbootstrap\"` での、各再標本ごとの内側の再標本の数で、正の整数です。既定は `25` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1388,17 +1318,10 @@
         "order": 11,
         "label": "Random seed",
         "help": "Seed of the resamples: the stream of R's `set.seed(rngSeed, kind = \"Mersenne-Twister\")`, as mcr's `rng.seed`; the\nstate of the generator is restored afterwards if it had one (in a session that never drew a random number, the\nstream of the seed continues, as in R). Without it the resamples are drawn from the current stream.",
-        "localized": {
-          "ja": {
-            "label": "乱数の種",
-            "help": "再標本の乱数の種です: R の `set.seed(rngSeed, kind = \"Mersenne-Twister\")` のストリームを、mcr の `rng.seed` と同じく用います。\n生成器の状態が以前にあった場合は、後で復元されます (まだ乱数を引いていないセッションでは、\nR と同じく種のストリームが続きます)。指定しない場合、再標本は現在のストリームから引かれます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1410,17 +1333,10 @@
         "order": 12,
         "label": "Maximum iterations",
         "help": "Weighted Deming: the largest number of iterations, a positive integer. Default `30`.",
-        "localized": {
-          "ja": {
-            "label": "反復回数の上限",
-            "help": "重みつき Deming: 反復回数の上限で、正の整数です。既定は `30` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1432,17 +1348,10 @@
         "order": 13,
         "label": "Convergence threshold",
         "help": "Weighted Deming: the iteration stops when both coefficients change by less than this (absolute). Default `1e-6`.",
-        "localized": {
-          "ja": {
-            "label": "収束しきい値",
-            "help": "重みつき Deming: 両方の係数の変化がこの値 (絶対値) より小さくなったら反復を止めます。既定は `1e-6` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1454,17 +1363,10 @@
         "order": 14,
         "label": "Drop missing pairs",
         "help": "Drop the pairs with `NaN` (otherwise they are an error). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "欠測の対を除く",
-            "help": "`NaN` を含む対を除きます (そうしない場合はエラーです)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1476,17 +1378,10 @@
         "order": 15,
         "label": "Number of angle classes",
         "help": "`\"PaBaLarge\"`: the number of classes of the slopes' angles in (-π/2, π/2] (mcr's `NBins`), a positive integer of\nat most 1e8. Default `1e6`.",
-        "localized": {
-          "ja": {
-            "label": "角度の階級数",
-            "help": "`\"PaBaLarge\"`: 傾きの角度の (-π/2, π/2] での階級の数 (mcr の `NBins`) で、1e8 以下の正の整数\nです。既定は `1e6` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

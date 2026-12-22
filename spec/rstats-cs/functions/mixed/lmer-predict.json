@@ -615,17 +615,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The object returned by {@link lmer } (not a copy of it).",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link lmer} が返したオブジェクトです (そのコピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -637,17 +630,10 @@
         "order": 2,
         "label": "New data",
         "help": "The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of\nthe fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "予測する行です: 予測に使う、当てはめのデータの列をもつデータフレームです (固定効果の部分と、選ばれた変量効果の項の変数です。応答変数は含みません)。\n既定は当てはめの行です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -659,17 +645,10 @@
         "order": 3,
         "label": "Random-effects terms",
         "help": "Which random-effects terms to include (R's `re.form`): `undefined` or `null` all of them (default); `false`,\n`\"~0\"` or `\"~ 0\"` none (the population-level prediction); a one-sided formula such as `\"~ (1 | g)\"` those written\nin it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns\nfor that factor; a term may have fewer columns than the fit's.",
-        "localized": {
-          "ja": {
-            "label": "変量効果の項",
-            "help": "含める変量効果の項です (R の `re.form`)。`undefined` または `null` の場合はすべて (既定) です。`false`、`\"~0\"`、または `\"~ 0\"` の場合は、\nどれも含めません (母集団の水準の予測)。`\"~ (1 | g)\"` のような片側の式の場合は、その式に書かれた項です (固定効果の部分は無視されます)。\nその式のグループ化因子は当てはめのものでなければならず、その列は、その因子について当てはめの列に含まれていなければなりません。\n項の列は、当てはめより少なくても構いません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -681,17 +660,10 @@
         "order": 4,
         "label": "Allow new levels",
         "help": "Whether a level of a grouping factor not in the fit, or a missing grouping value, is allowed (default `false`, an\nerror): that term then adds 0 for the row (the population level for that term). R's `allow.new.levels`.",
-        "localized": {
-          "ja": {
-            "label": "新しい水準を許す",
-            "help": "当てはめにない水準、またはグループ化因子の欠測値を許すかどうかです (既定は `false` で、エラーになります)。\nその項は、その行に対して 0 を加えます (その項について母集団の水準に当たります)。R の `allow.new.levels` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -703,17 +675,10 @@
         "order": 5,
         "label": "Random part only",
         "help": "Whether to predict the random part only, without the fixed effects and the offset (default `false`; R's `random.only`).",
-        "localized": {
-          "ja": {
-            "label": "変量効果のみ",
-            "help": "変量効果の部分だけを予測するかどうかです。固定効果とオフセットは含みません (既定は `false`。R の `random.only`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -725,37 +690,19 @@
         "order": 6,
         "label": "Prediction type",
         "help": "`\"link\"` (default) or `\"response\"`: for lmer both give the same values, as in R.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"link\"` (既定) または `\"response\"` です。lmer では、R と同じく、どちらも同じ値になります。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Linear predictor scale (default)",
-            "localized": {
-              "ja": {
-                "help": "線形予測子の尺度（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Response scale; same values for lmer",
-            "localized": {
-              "ja": {
-                "help": "応答の尺度（lmer では同じ値）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -764,7 +711,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -776,17 +722,10 @@
         "order": 7,
         "label": "Standard errors",
         "help": "Whether to return the standard errors (default `false`; R's `se.fit`).",
-        "localized": {
-          "ja": {
-            "label": "標準誤差",
-            "help": "標準誤差を返すかどうかです (既定は `false`。R の `se.fit`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -798,16 +737,10 @@
         "order": 8,
         "label": "Offset of the new rows",
         "help": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to the fit as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`. (R's predict ignores the `offset` argument of\nthe fit for new data, and has no `newoffset`: D0565.)",
-        "localized": {
-          "ja": {
-            "label": "新しい行のオフセット"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

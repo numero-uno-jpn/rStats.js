@@ -927,17 +927,10 @@
         "order": 1,
         "label": "ROC curve",
         "help": "A curve from {@link roc}.",
-        "localized": {
-          "ja": {
-            "label": "ROC 曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -949,17 +942,10 @@
         "order": 2,
         "label": "Thresholds",
         "help": "Thresholds (a number or an array), or `\"best\"`.",
-        "localized": {
-          "ja": {
-            "label": "閾値",
-            "help": "閾値 (数または配列)、または `\"best\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -971,17 +957,10 @@
         "order": 3,
         "label": "Coordinates",
         "help": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC).",
-        "localized": {
-          "ja": {
-            "label": "座標",
-            "help": "座標 ({@link coords} の列) です。既定は `[\"threshold\", \"specificity\", \"sensitivity\"]` (pROC と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -993,17 +972,10 @@
         "order": 4,
         "label": "Best threshold criterion",
         "help": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
-        "localized": {
-          "ja": {
-            "label": "最良閾値の基準",
-            "help": "`\"best\"` の基準です。{@link coords} の `bestMethod` と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1015,17 +987,10 @@
         "order": 5,
         "label": "Criterion weights",
         "help": "The weights of the criterion, as {@link coords}' `bestWeights`.",
-        "localized": {
-          "ja": {
-            "label": "基準の重み",
-            "help": "基準の重みです。{@link coords} の `bestWeights` と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1037,17 +1002,10 @@
         "order": 6,
         "label": "Tied best thresholds",
         "help": "When a replicate has several best thresholds: `\"stop\"` (default; pROC's error), `\"omit\"` (the replicate is left\nout, with pROC's warning) or `\"random\"` (one of them drawn with R's random stream).",
-        "localized": {
-          "ja": {
-            "label": "最良閾値の同点処理",
-            "help": "反復に最良の閾値が複数あるとき: `\"stop\"` (既定。pROC のエラー)、`\"omit\"` (その反復を除き、\npROC の警告を出す)、`\"random\"` (R の乱数ストリームでそのうち 1 つを引く)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1059,17 +1017,10 @@
         "order": 7,
         "label": "Confidence level",
         "help": "Confidence level, in [0, 1]. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1081,17 +1032,10 @@
         "order": 8,
         "label": "Bootstrap replicates",
         "help": "Number of bootstrap replicates. Default `2000`.",
-        "localized": {
-          "ja": {
-            "label": "反復回数",
-            "help": "ブートストラップの反復回数。既定は `2000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1103,17 +1047,10 @@
         "order": 9,
         "label": "Stratified resampling",
         "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
-        "localized": {
-          "ja": {
-            "label": "層別再標本化",
-            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1125,16 +1062,10 @@
         "order": 10,
         "label": "Input type",
         "help": "What the numbers of `x` are, as {@link coords}' `input`: `\"threshold\"` (default), `\"specificity\"` or `\"sensitivity\"`\n(each in [0, 1]; the threshold is then `NaN` between the points of a replicate's curve). Ignored for `x = \"best\"`.",
-        "localized": {
-          "ja": {
-            "label": "入力の種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -209,17 +209,10 @@
         "order": 1,
         "label": "Probability",
         "help": "Probability value(s).",
-        "localized": {
-          "ja": {
-            "label": "確率",
-            "help": "確率の値。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -231,17 +224,10 @@
         "order": 2,
         "label": "Sample size",
         "help": "Sample size.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ",
-            "help": "標本サイズ。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -253,17 +239,10 @@
         "order": 3,
         "label": "Grubbs type",
         "help": "Only 10 is supported (11 and 20 are a RangeError).",
-        "localized": {
-          "ja": {
-            "label": "Grubbs タイプ",
-            "help": "10 のみをサポートします (11 と 20 は RangeError)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

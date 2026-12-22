@@ -362,16 +362,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted Holt-Winters model returned by {@link holtWinters}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -383,16 +377,10 @@
         "order": 2,
         "label": "Number of steps ahead",
         "help": "Number of future observations to predict. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "予測期間数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -404,16 +392,10 @@
         "order": 3,
         "label": "Prediction intervals",
         "help": "Include prediction intervals. Default false.",
-        "localized": {
-          "ja": {
-            "label": "予測区間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -425,16 +407,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the prediction intervals. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -115,16 +115,10 @@
         "order": 1,
         "label": "tmerge result",
         "help": "Data frame returned by {@link tmerge}, containing the time-dependent event and covariate columns.",
-        "localized": {
-          "ja": {
-            "label": "tmerge の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

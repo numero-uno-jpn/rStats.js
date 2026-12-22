@@ -556,17 +556,10 @@
         "order": 1,
         "label": "Follow-up time",
         "help": "Follow-up times, or stop times when `options.start` is supplied.",
-        "localized": {
-          "ja": {
-            "label": "追跡時間",
-            "help": "追跡時間です。`options.start` を指定した場合は終了時刻です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,17 +571,10 @@
         "order": 2,
         "label": "Event status",
         "help": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
-        "localized": {
-          "ja": {
-            "label": "イベント状態",
-            "help": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n符号化)、true/false (true がイベント)。ほかの値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -600,17 +586,10 @@
         "order": 3,
         "label": "Group",
         "help": "Group labels, one per observation.",
-        "localized": {
-          "ja": {
-            "label": "群",
-            "help": "観測値ごとの群ラベル。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -622,17 +601,10 @@
         "order": 4,
         "label": "Weight exponent",
         "help": "Exponent of the weights S(t-)^rho (pooled Kaplan-Meier estimate just before each event time). Default 0.",
-        "localized": {
-          "ja": {
-            "label": "重みの指数",
-            "help": "重み S(t-)^rho の指数 (各イベント時刻の直前の併合 Kaplan-Meier 推定値)。既定は 0。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -644,17 +616,10 @@
         "order": 5,
         "label": "Value levels",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
-        "localized": {
-          "ja": {
-            "label": "値の水準",
-            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です): `status: [<censored value>, <event value>]` で状態を符号化し (R の `Surv(time, status == <event\nvalue>)`。このとき並べていない欠測でない値はエラーです)、`group: [...]` で群の順序を与えます\n(`n`、`obs`、`groups` の順序。すべての群を並べます)。空文字は欠測です。与えないときは、状態は\nSurv() の符号化で読み、群は並べ替えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

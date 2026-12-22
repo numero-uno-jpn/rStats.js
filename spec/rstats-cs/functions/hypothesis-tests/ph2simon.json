@@ -566,17 +566,10 @@
         "order": 1,
         "label": "Unacceptable response rate",
         "help": "Unacceptable response rate.",
-        "localized": {
-          "ja": {
-            "label": "許容できない奏効率",
-            "help": "許容できない奏効率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -588,17 +581,10 @@
         "order": 2,
         "label": "Desirable response rate",
         "help": "Desirable response rate.",
-        "localized": {
-          "ja": {
-            "label": "望ましい奏効率",
-            "help": "望ましい奏効率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -610,17 +596,10 @@
         "order": 3,
         "label": "Maximum type-I error",
         "help": "Maximum type-I error at pu.",
-        "localized": {
-          "ja": {
-            "label": "第 I 種の過誤率の上限",
-            "help": "pu における第 I 種の過誤率の上限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -632,17 +611,10 @@
         "order": 4,
         "label": "Maximum type-II error",
         "help": "Maximum type-II error at pa.",
-        "localized": {
-          "ja": {
-            "label": "第 II 種の過誤率の上限",
-            "help": "pa における第 II 種の過誤率の上限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -653,15 +625,9 @@
         "widget": "number-input",
         "order": 5,
         "label": "Maximum sample size",
-        "localized": {
-          "ja": {
-            "label": "最大標本サイズ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

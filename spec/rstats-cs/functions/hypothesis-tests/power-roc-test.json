@@ -1995,17 +1995,10 @@
         "order": 1,
         "label": "Expected AUC",
         "help": "The expected AUC (one curve without a roc object).",
-        "localized": {
-          "ja": {
-            "label": "想定 AUC",
-            "help": "想定される AUC です (roc オブジェクトを使わない曲線 1 本の場合)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2017,17 +2010,10 @@
         "order": 2,
         "label": "Number of controls",
         "help": "Number of controls. With only one of the sizes, the other follows from `kappa`.",
-        "localized": {
-          "ja": {
-            "label": "対照の数",
-            "help": "対照の数です。片方だけの標本サイズを指定した場合、もう一方は `kappa` から求めます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2039,17 +2025,10 @@
         "order": 3,
         "label": "Number of cases",
         "help": "Number of cases.",
-        "localized": {
-          "ja": {
-            "label": "症例の数",
-            "help": "症例の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2061,17 +2040,10 @@
         "order": 4,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`; `null` to compute it.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準です。既定は `0.05`。`null` にすると計算します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2083,17 +2055,10 @@
         "order": 5,
         "label": "Power",
         "help": "Power. Leave out to compute it.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検出力です。指定しないと計算します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2105,17 +2070,10 @@
         "order": 6,
         "label": "Controls to cases ratio",
         "help": "The ratio of controls to cases, for the sample size. Default `1` (one curve and parameter lists), or the ratio\nof the first curve.",
-        "localized": {
-          "ja": {
-            "label": "対照と症例の比",
-            "help": "標本サイズを求めるための、対照と症例の比です。既定は `1` (曲線 1 本の場合とパラメータのリストの場合)、または最初の曲線の比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2127,17 +2085,10 @@
         "order": 7,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default) or `\"one.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2149,17 +2100,10 @@
         "order": 8,
         "label": "Variance method",
         "help": "Two curves: the variance method (see {@link varRoc}).",
-        "localized": {
-          "ja": {
-            "label": "分散の方法",
-            "help": "2 本の曲線の場合: 分散の方法です ({@link varRoc} を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2171,17 +2115,10 @@
         "order": 9,
         "label": "Bootstrap replicates",
         "help": "Two curves: bootstrap replicates. Default `2000`.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ反復回数",
-            "help": "2 本の曲線の場合: ブートストラップの反復回数です。既定は `2000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2193,17 +2130,10 @@
         "order": 10,
         "label": "Stratified bootstrap",
         "help": "Two curves: stratified bootstrap. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "層別ブートストラップ",
-            "help": "2 本の曲線の場合: 層別ブートストラップです。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2215,17 +2145,10 @@
         "order": 11,
         "label": "Partial AUC limits",
         "help": "Two curves: the limits of a partial AUC (uncorrected only, as pROC).",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の限界",
-            "help": "2 本の曲線の場合: 部分 AUC の限界です (補正なしの場合のみ。pROC と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2237,17 +2160,10 @@
         "order": 12,
         "label": "Partial AUC axis",
         "help": "Two curves: the axis of `partialAuc`.",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の軸",
-            "help": "2 本の曲線の場合: `partialAuc` の軸です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2259,17 +2175,10 @@
         "order": 13,
         "label": "McClish correction",
         "help": "Two curves: McClish's correction (an error, as pROC: the power is not defined for it).",
-        "localized": {
-          "ja": {
-            "label": "McClish の補正",
-            "help": "2 本の曲線の場合: McClish の補正です (pROC と同じくエラーになります。この場合、検出力は定義されません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2281,16 +2190,10 @@
         "order": 14,
         "label": "Observed ROC curve",
         "help": "Observed ROC curve returned by {@link roc }.",
-        "localized": {
-          "ja": {
-            "label": "観測 ROC 曲線"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2301,15 +2204,9 @@
         "widget": "object-editor",
         "order": 15,
         "label": "First ROC curve",
-        "localized": {
-          "ja": {
-            "label": "1 本目の ROC 曲線"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2320,15 +2217,9 @@
         "widget": "object-editor",
         "order": 16,
         "label": "Second ROC curve",
-        "localized": {
-          "ja": {
-            "label": "2 本目の ROC 曲線"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2340,16 +2231,10 @@
         "order": 17,
         "label": "Binormal parameters",
         "help": "Binormal parameter sets for the paired curves.",
-        "localized": {
-          "ja": {
-            "label": "バイノーマルパラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

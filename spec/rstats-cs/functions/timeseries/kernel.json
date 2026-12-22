@@ -410,15 +410,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Kernel or coefficients",
-        "localized": {
-          "ja": {
-            "label": "核の名前または係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -430,17 +424,10 @@
         "order": 2,
         "label": "Half-width",
         "help": "The half-width (a vector convolves the kernels of its elements: Daniell and modified Daniell only). Default `2`.",
-        "localized": {
-          "ja": {
-            "label": "半幅",
-            "help": "半幅です (ベクトルを渡すと、各要素の核を畳み込みます: Daniell と修正 Daniell のみ)。既定は `2`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -452,17 +439,10 @@
         "order": 3,
         "label": "Kernel order",
         "help": "The order of the Dirichlet (at least 0) and Fejer (at least 1) kernels (required for them).",
-        "localized": {
-          "ja": {
-            "label": "核の次数",
-            "help": "Dirichlet 核 (0 以上) と Fejer 核 (1 以上) の次数です (これらの核では必須)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -474,17 +454,10 @@
         "order": 4,
         "label": "Kernel name",
         "help": "The name of a kernel given by its coefficients. Default `\"unknown\"`.",
-        "localized": {
-          "ja": {
-            "label": "核の名前",
-            "help": "係数で与えた核の名前です。既定は `\"unknown\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

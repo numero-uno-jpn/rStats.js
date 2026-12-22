@@ -581,17 +581,10 @@
         "order": 1,
         "label": "Samples",
         "help": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "群ごとの標本の配列です。または、群のラベル `g` を付けた 1 つの標本です (その場合、`options` は 3 番目の引数になります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -602,15 +595,9 @@
         "widget": "union-input",
         "order": 2,
         "label": "Group labels",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -622,17 +609,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "族単位の信頼水準です ([0, 1] の範囲内。範囲外では RangeError の例外を投げます)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -644,17 +624,10 @@
         "order": 4,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

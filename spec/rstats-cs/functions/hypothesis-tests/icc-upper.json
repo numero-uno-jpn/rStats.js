@@ -655,17 +655,10 @@
         "order": 1,
         "label": "Ratings matrix",
         "help": "An n × k matrix of ratings (array of rows); `NaN` for a missing rating (REML path only).",
-        "localized": {
-          "ja": {
-            "label": "評定行列",
-            "help": "評定の n × k 行列 (行の配列) です。欠測した評定は `NaN` です (REML の経路のみ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -677,17 +670,10 @@
         "order": 2,
         "label": "Significance level (alpha)",
         "help": "One minus the confidence level of the intervals, in (0, 1) (psych's `alpha`). Default `0.05`; overrides\n`confLevel`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準 (alpha)",
-            "help": "区間の信頼水準を 1 から引いた値で、(0, 1) の範囲です (psych の `alpha`)。既定は `0.05` で、\n `confLevel` より優先されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -699,17 +685,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level of the intervals, in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準で、(0, 1) の範囲です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -721,17 +700,10 @@
         "order": 4,
         "label": "REML variance components",
         "help": "`true` (default, as psych): the mean squares from the REML estimates of the variance components, which are not\nnegative (where a component would be negative, it is 0 and the coefficients that depend on it are 0, F 1), also\nwith missing ratings; `false`: the ANOVA mean squares (coefficients may be negative; complete data only).",
-        "localized": {
-          "ja": {
-            "label": "REML による分散成分",
-            "help": "`true` (既定、psych と同じ): 分散成分の REML 推定値から得た平均平方で、\n負にならないものです (成分が負になる場合は 0 とし、それに依存する係数は 0、F は 1 とします)。欠測した評定でも\n使えます。`false`: ANOVA の平均平方です (係数は負になることがあります。完全なデータのみ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

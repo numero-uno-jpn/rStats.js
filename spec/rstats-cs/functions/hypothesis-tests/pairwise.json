@@ -390,16 +390,10 @@
         "order": 1,
         "label": "Arm-level study data",
         "help": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.",
-        "localized": {
-          "ja": {
-            "label": "アーム単位の研究データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -410,62 +404,33 @@
         "widget": "select",
         "order": 2,
         "label": "Effect measure",
-        "localized": {
-          "ja": {
-            "label": "効果尺度"
-          }
-        },
         "choices": [
           {
             "value": "RR",
             "help": "Risk ratio on the log scale (default, binary outcomes)",
-            "localized": {
-              "ja": {
-                "help": "リスク比（対数尺度、二値アウトカムの既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "OR",
             "help": "Odds ratio on the log scale (binary outcomes)",
-            "localized": {
-              "ja": {
-                "help": "オッズ比（対数尺度、二値アウトカム）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "RD",
             "help": "Risk difference (binary outcomes)",
-            "localized": {
-              "ja": {
-                "help": "リスク差（二値アウトカム）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "MD",
             "help": "Mean difference (continuous outcomes)",
-            "localized": {
-              "ja": {
-                "help": "平均差（連続アウトカム）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -473,7 +438,6 @@
           "argument": "scaffold",
           "choices": "llm",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -484,15 +448,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Continuity correction",
-        "localized": {
-          "ja": {
-            "label": "連続性補正"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

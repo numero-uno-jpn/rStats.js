@@ -205,15 +205,9 @@
         "widget": "number-input",
         "order": 1,
         "label": "Heterogeneity statistic Q",
-        "localized": {
-          "ja": {
-            "label": "異質性統計量 Q"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -224,15 +218,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Number of studies",
-        "localized": {
-          "ja": {
-            "label": "研究数 k"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -243,15 +231,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Confidence level",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

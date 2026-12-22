@@ -265,17 +265,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "数値標本。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -287,17 +280,10 @@
         "order": 2,
         "label": "Skewness type",
         "help": "e1071's type: 1, 2 or 3. Default `3`.",
-        "localized": {
-          "ja": {
-            "label": "歪度の種類",
-            "help": "e1071 の type: 1、2、3 のいずれか。既定は `3`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

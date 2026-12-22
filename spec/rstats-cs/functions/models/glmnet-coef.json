@@ -358,16 +358,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Fitted glmnet result containing the coefficient path.",
-        "localized": {
-          "ja": {
-            "label": "適合モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -379,16 +373,10 @@
         "order": 2,
         "label": "Penalty values",
         "help": "Penalty value(s) at which to extract coefficients; omitted selects the fit's default penalty values.",
-        "localized": {
-          "ja": {
-            "label": "罰則値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

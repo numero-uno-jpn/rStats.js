@@ -153,16 +153,10 @@
         "order": 1,
         "label": "Effect estimates",
         "help": "Study-level effect estimates.",
-        "localized": {
-          "ja": {
-            "label": "効果量の推定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -174,16 +168,10 @@
         "order": 2,
         "label": "Sampling variances",
         "help": "Study-level sampling variances corresponding to `y`.",
-        "localized": {
-          "ja": {
-            "label": "標本分散"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -195,16 +183,10 @@
         "order": 3,
         "label": "Study weights",
         "help": "Nonnegative study weights used in the generalized Q statistic.",
-        "localized": {
-          "ja": {
-            "label": "研究の重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -216,16 +198,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level for the interval.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

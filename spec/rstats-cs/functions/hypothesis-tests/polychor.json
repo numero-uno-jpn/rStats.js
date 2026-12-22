@@ -1015,17 +1015,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "A contingency table (array of rows of counts).",
-        "localized": {
-          "ja": {
-            "label": "分割表",
-            "help": "分割表 (度数の行の配列) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1037,17 +1030,10 @@
         "order": 2,
         "label": "Maximum likelihood",
         "help": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "最尤法",
-            "help": "2 段階の推定の代わりに、相関と閾値を最尤法で同時に推定します (polycor の `ML = TRUE`)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1059,17 +1045,10 @@
         "order": 3,
         "label": "Standard errors",
         "help": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差",
-            "help": "推定値の分散、2 変量正規性のカイ二乗検定、閾値も返します (polycor の `std.err = TRUE`)。`ML` を指定しない場合、相関は 2 段階の閾値を与えたうえでの最尤推定値になります。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1081,16 +1060,10 @@
         "order": 4,
         "label": "First variable",
         "help": "Category codes of the first ordinal variable.",
-        "localized": {
-          "ja": {
-            "label": "第1変数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1102,16 +1075,10 @@
         "order": 5,
         "label": "Second variable",
         "help": "Category codes of the second ordinal variable, with the same length as `x`.",
-        "localized": {
-          "ja": {
-            "label": "第2変数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

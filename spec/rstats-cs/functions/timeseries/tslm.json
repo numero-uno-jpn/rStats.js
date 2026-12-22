@@ -478,16 +478,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Numeric time-series observations; missing values are omitted from the regression fit.",
-        "localized": {
-          "ja": {
-            "label": "観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -499,16 +493,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -520,16 +508,10 @@
         "order": 3,
         "label": "Linear trend",
         "help": "Include a linear time trend. Default true.",
-        "localized": {
-          "ja": {
-            "label": "線形トレンド"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -541,16 +523,10 @@
         "order": 4,
         "label": "Seasonal dummies",
         "help": "Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.",
-        "localized": {
-          "ja": {
-            "label": "季節ダミー"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

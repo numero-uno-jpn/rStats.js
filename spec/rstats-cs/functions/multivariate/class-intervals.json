@@ -1273,16 +1273,10 @@
         "order": 1,
         "label": "Values",
         "help": "- the values",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1294,16 +1288,10 @@
         "order": 2,
         "label": "Number of classes",
         "help": "- the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it",
-        "localized": {
-          "ja": {
-            "label": "階級数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1315,193 +1303,103 @@
         "order": 3,
         "label": "Style",
         "help": "The style (classInt's `style`). Default \"quantile\"",
-        "localized": {
-          "ja": {
-            "label": "スタイル",
-            "help": "style です (classInt の `style`)。既定は \"quantile\" です"
-          }
-        },
         "choices": [
           {
             "value": "fisher",
             "help": "Natural breaks: least within-class sum of squares",
-            "localized": {
-              "ja": {
-                "help": "クラス内平方和が最小の自然な区切り"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fixed",
             "help": "Breaks given in fixedBreaks",
-            "localized": {
-              "ja": {
-                "help": "fixedBreaks で与えた区切り"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "equal",
             "help": "Classes of equal width",
-            "localized": {
-              "ja": {
-                "help": "等幅の階級"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "quantile",
             "help": "Classes with equal counts",
-            "localized": {
-              "ja": {
-                "help": "等度数の階級"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "maximum",
             "help": "Breaks at the largest gaps between values",
-            "localized": {
-              "ja": {
-                "help": "値の間の最も大きい隙間に区切り"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sd",
             "help": "Multiples of the standard deviation about the mean",
-            "localized": {
-              "ja": {
-                "help": "平均のまわりの標準偏差の倍数"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pretty",
             "help": "Round-number breaks from pretty()",
-            "localized": {
-              "ja": {
-                "help": "pretty() によるきりのよい区切り"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "kmeans",
             "help": "Clusters of k-means",
-            "localized": {
-              "ja": {
-                "help": "k-means のクラスタ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "hclust",
             "help": "Clusters of hierarchical clustering",
-            "localized": {
-              "ja": {
-                "help": "階層クラスタリングのクラスタ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "bclust",
             "help": "Bagged clustering of bootstrap k-means centers",
-            "localized": {
-              "ja": {
-                "help": "ブートストラップ k-means 中心のバギングクラスタリング"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "jenks",
             "help": "Natural breaks by Jenks' method",
-            "localized": {
-              "ja": {
-                "help": "Jenks 法による自然な区切り"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "dpih",
             "help": "Bin width from KernSmooth's dpih",
-            "localized": {
-              "ja": {
-                "help": "KernSmooth の dpih によるビン幅"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "headtails",
             "help": "Repeated head means, for heavy-tailed data",
-            "localized": {
-              "ja": {
-                "help": "裾の重い分布向けの頭部平均の繰り返し"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "box",
             "help": "Quartiles and box-plot fences",
-            "localized": {
-              "ja": {
-                "help": "四分位数と箱ひげ図の柵"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1510,7 +1408,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1522,37 +1419,19 @@
         "order": 4,
         "label": "Interval closure",
         "help": "Whether the intervals are closed on the left (the default, \"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
-        "localized": {
-          "ja": {
-            "label": "区間の閉じ方",
-            "help": "区間を左で閉じる (既定、\"[a, b)\") か右で閉じる (\"(a, b]\") かです。jenks は \"right\" になります"
-          }
-        },
         "choices": [
           {
             "value": "left",
             "help": "Intervals closed on the left, [a, b)",
-            "localized": {
-              "ja": {
-                "help": "左で閉じる区間 [a, b)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "right",
             "help": "Intervals closed on the right, (a, b]",
-            "localized": {
-              "ja": {
-                "help": "右で閉じる区間 (a, b]"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1561,7 +1440,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1573,17 +1451,10 @@
         "order": 5,
         "label": "Data precision",
         "help": "The number of decimals of the data (classInt's `dataPrecision`): kept in the result, the breaks are not rounded",
-        "localized": {
-          "ja": {
-            "label": "データの精度",
-            "help": "データの小数点以下の桁数です (classInt の `dataPrecision`)。結果に残すだけで、区切りは丸めません"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1595,17 +1466,10 @@
         "order": 6,
         "label": "Fixed breaks",
         "help": "style \"fixed\": the breaks",
-        "localized": {
-          "ja": {
-            "label": "固定の区切り",
-            "help": "style \"fixed\": 区切りです"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1617,17 +1481,10 @@
         "order": 7,
         "label": "SD multiples",
         "help": "style \"sd\": the multiples of the standard deviation about the mean (classInt's `sd_m`); default from pretty()",
-        "localized": {
-          "ja": {
-            "label": "標準偏差の倍数",
-            "help": "style \"sd\": 平均のまわりの標準偏差の倍数です (classInt の `sd_m`)。既定は pretty() で決めます"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1639,17 +1496,10 @@
         "order": 8,
         "label": "Head share threshold",
         "help": "style \"headtails\": the largest share of the values in the head for another break. Default 0.4",
-        "localized": {
-          "ja": {
-            "label": "頭部の割合の上限",
-            "help": "style \"headtails\": さらに区切るための、頭部に入る値の割合の上限です。既定は 0.4 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1661,17 +1511,10 @@
         "order": 9,
         "label": "IQR multiple",
         "help": "style \"box\": the multiple of the interquartile range for the fences (classInt's `iqr_mult`). Default 1.5",
-        "localized": {
-          "ja": {
-            "label": "四分位範囲の倍数",
-            "help": "style \"box\": 柵に使う四分位範囲の倍数です (classInt の `iqr_mult`)。既定は 1.5 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1683,17 +1526,10 @@
         "order": 10,
         "label": "Quantile type",
         "help": "style \"quantile\": the type of the quantiles (1 to 9). Default 7",
-        "localized": {
-          "ja": {
-            "label": "分位点の type",
-            "help": "style \"quantile\": 分位点の type (1〜9) です。既定は 7 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1705,17 +1541,10 @@
         "order": 11,
         "label": "Linkage method",
         "help": "style \"hclust\": the linkage (hclust's `method`). Default \"complete\"",
-        "localized": {
-          "ja": {
-            "label": "連結法",
-            "help": "style \"hclust\": 連結法です (hclust の `method`)。既定は \"complete\" です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1727,17 +1556,10 @@
         "order": 12,
         "label": "k-means algorithm",
         "help": "style \"kmeans\": kmeans's `algorithm`",
-        "localized": {
-          "ja": {
-            "label": "k-means のアルゴリズム",
-            "help": "style \"kmeans\": kmeans の `algorithm` です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1749,17 +1571,10 @@
         "order": 13,
         "label": "Maximum iterations",
         "help": "style \"kmeans\": kmeans's `iter.max`",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "style \"kmeans\": kmeans の `iter.max` です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1771,17 +1586,10 @@
         "order": 14,
         "label": "Random starts",
         "help": "style \"kmeans\": kmeans's `nstart`",
-        "localized": {
-          "ja": {
-            "label": "乱数初期化の回数",
-            "help": "style \"kmeans\": kmeans の `nstart` です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1793,17 +1601,10 @@
         "order": 15,
         "label": "Jitter copies",
         "help": "styles \"kmeans\" and \"bclust\": the number of copies of the values to jitter and cluster together. Default 3",
-        "localized": {
-          "ja": {
-            "label": "揺らす複製の数",
-            "help": "style \"kmeans\" と \"bclust\": 揺らして一緒にクラスタリングする値の複製の数です。既定は 3 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1815,17 +1616,10 @@
         "order": 16,
         "label": "Large-N threshold",
         "help": "Above this many distinct values, styles \"fisher\" and \"jenks\" work on a random sample (classInt's `largeN`). Default 3000",
-        "localized": {
-          "ja": {
-            "label": "大規模判定の件数",
-            "help": "異なる値がこの数を超えると、style \"fisher\" と \"jenks\" は無作為標本で計算します (classInt の `largeN`)。既定は 3000 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1837,17 +1631,10 @@
         "order": 17,
         "label": "Sample proportion",
         "help": "The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1",
-        "localized": {
-          "ja": {
-            "label": "標本の割合",
-            "help": "その標本の大きさの、異なる値の数に対する割合です (classInt の `samp_prop`)。既定は 0.1 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1859,17 +1646,10 @@
         "order": 18,
         "label": "Warn on large N",
         "help": "false: no sampling (and no warning) for large inputs (classInt's `warnLargeN`). Default true",
-        "localized": {
-          "ja": {
-            "label": "大規模時の警告",
-            "help": "false のとき、大きな入力でも標本化しません (警告も出しません) (classInt の `warnLargeN`)。既定は true です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1881,17 +1661,10 @@
         "order": 19,
         "label": "Warn on small N",
         "help": "false: no warnings when n reaches the number of distinct values (classInt's `warnSmallN`). Default true",
-        "localized": {
-          "ja": {
-            "label": "少数時の警告",
-            "help": "false のとき、n が異なる値の数に達しても警告しません (classInt の `warnSmallN`)。既定は true です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1903,17 +1676,10 @@
         "order": 20,
         "label": "Plug-in levels",
         "help": "style \"dpih\": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2",
-        "localized": {
-          "ja": {
-            "label": "プラグインの段数",
-            "help": "style \"dpih\": プラグインの段数です (KernSmooth の `level`、0〜5)。既定は 2 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1925,50 +1691,26 @@
         "order": 21,
         "label": "Scale estimate",
         "help": "style \"dpih\": the scale estimate (KernSmooth's `scalest`). Default \"minim\" (the smaller of the two)",
-        "localized": {
-          "ja": {
-            "label": "尺度の推定量",
-            "help": "style \"dpih\": 尺度の推定量です (KernSmooth の `scalest`)。既定は \"minim\" (2 つの小さい方) です"
-          }
-        },
         "choices": [
           {
             "value": "minim",
             "help": "The smaller of the standard deviation and IQR-based scale",
-            "localized": {
-              "ja": {
-                "help": "標準偏差と四分位範囲による尺度の小さい方"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "stdev",
             "help": "Standard deviation",
-            "localized": {
-              "ja": {
-                "help": "標準偏差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "iqr",
             "help": "Interquartile range",
-            "localized": {
-              "ja": {
-                "help": "四分位範囲"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1977,7 +1719,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1989,17 +1730,10 @@
         "order": 22,
         "label": "Grid size",
         "help": "style \"dpih\": the number of points of the binning grid (KernSmooth's `gridsize`). Default 401",
-        "localized": {
-          "ja": {
-            "label": "格子の点の数",
-            "help": "style \"dpih\": ビン化の格子の点の数です (KernSmooth の `gridsize`)。既定は 401 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2011,17 +1745,10 @@
         "order": 23,
         "label": "Grid range",
         "help": "style \"dpih\": the range of the grid, and the first break (KernSmooth's `range.x`). Default the range of the values",
-        "localized": {
-          "ja": {
-            "label": "格子の範囲",
-            "help": "style \"dpih\": 格子の範囲で、最初の区切りでもあります (KernSmooth の `range.x`)。既定は値の範囲です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2033,17 +1760,10 @@
         "order": 24,
         "label": "Drop values outside range",
         "help": "style \"dpih\": leave out values outside rangeX (true, the default) or count them at its ends",
-        "localized": {
-          "ja": {
-            "label": "範囲外の値を除く",
-            "help": "style \"dpih\": rangeX の外の値を除く (true、既定) か、両端に数える かです"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2055,17 +1775,10 @@
         "order": 25,
         "label": "Bootstrap samples",
         "help": "style \"bclust\": the number of bootstrap samples (e1071's `iter.base`). Default 10",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ標本の数",
-            "help": "style \"bclust\": ブートストラップ標本の数です (e1071 の `iter.base`)。既定は 10 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2077,17 +1790,10 @@
         "order": 26,
         "label": "Centers per sample",
         "help": "style \"bclust\": the number of k-means centers in each sample (e1071's `base.centers`). Default 20",
-        "localized": {
-          "ja": {
-            "label": "標本ごとの中心の数",
-            "help": "style \"bclust\": 各標本での k-means の中心の数です (e1071 の `base.centers`)。既定は 20 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2099,17 +1805,10 @@
         "order": 27,
         "label": "Center tree linkage",
         "help": "style \"bclust\": the linkage of the tree of the centers (e1071's `hclust.method`). Default \"average\"",
-        "localized": {
-          "ja": {
-            "label": "中心の木の連結法",
-            "help": "style \"bclust\": 中心の木の連結法です (e1071 の `hclust.method`)。既定は \"average\" です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

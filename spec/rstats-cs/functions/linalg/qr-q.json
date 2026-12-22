@@ -227,17 +227,10 @@
         "order": 1,
         "label": "QR decomposition",
         "help": "A QR decomposition from {@link qr}.",
-        "localized": {
-          "ja": {
-            "label": "QR 分解",
-            "help": "{@link qr} が返す QR 分解です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -249,17 +242,10 @@
         "order": 2,
         "label": "Complete Q matrix",
         "help": "Return the full `n` x `n` matrix `Q`. Default: `false`, which returns the first `min(n, p)` columns (`n` x `min(n, p)`).",
-        "localized": {
-          "ja": {
-            "label": "完全な Q 行列",
-            "help": "完全な `n` x `n` の行列 `Q` を返します。既定: `false` です。その場合は、最初の `min(n, p)` 列 (`n` x `min(n, p)`) を返します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -271,17 +257,10 @@
         "order": 3,
         "label": "Diagonal scaling",
         "help": "Diagonal of a diagonal matrix that `Q` is multiplied by on the right. Its length must equal the number of returned columns. Default: all ones.",
-        "localized": {
-          "ja": {
-            "label": "対角スケール",
-            "help": "`Q` の右から掛ける対角行列の対角要素です。その長さは、返される列数と等しくなければなりません。既定: すべて 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

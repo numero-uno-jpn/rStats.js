@@ -435,16 +435,10 @@
         "order": 1,
         "label": "Seasonal time series",
         "help": "Numeric seasonal time series tested for a seasonal unit root.",
-        "localized": {
-          "ja": {
-            "label": "季節時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -456,16 +450,10 @@
         "order": 2,
         "label": "Seasonal frequency",
         "help": "Seasonal period; required and must exceed 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -477,16 +465,10 @@
         "order": 3,
         "label": "Maximum lag",
         "help": "Maximum autoregressive lag considered. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "最大ラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -498,62 +480,33 @@
         "order": 4,
         "label": "Lag selection",
         "help": "Lag selection: fixed (default), AIC, BIC or AICc.",
-        "localized": {
-          "ja": {
-            "label": "ラグ選択方法"
-          }
-        },
         "choices": [
           {
             "value": "AIC",
             "help": "Choose lag from 0..maxlag by AIC",
-            "localized": {
-              "ja": {
-                "help": "0..maxlag から AIC で選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fixed",
             "help": "Use maxlag as the lag order",
-            "localized": {
-              "ja": {
-                "help": "maxlag をラグ次数として使用"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "BIC",
             "help": "Choose lag from 0..maxlag by BIC",
-            "localized": {
-              "ja": {
-                "help": "0..maxlag から BIC で選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "AICc",
             "help": "Choose lag from 0..maxlag by corrected AIC",
-            "localized": {
-              "ja": {
-                "help": "0..maxlag から補正 AIC で選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -562,7 +515,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

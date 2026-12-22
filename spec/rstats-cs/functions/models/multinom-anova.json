@@ -382,16 +382,10 @@
         "order": 1,
         "label": "Fitted models",
         "help": "At least two nested multinomial-model fits made from the same observations and response levels.",
-        "localized": {
-          "ja": {
-            "label": "適合モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

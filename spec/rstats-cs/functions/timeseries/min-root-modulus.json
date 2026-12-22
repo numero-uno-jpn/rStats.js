@@ -84,16 +84,10 @@
         "order": 1,
         "label": "Polynomial coefficients",
         "help": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
-        "localized": {
-          "ja": {
-            "label": "多項式の係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

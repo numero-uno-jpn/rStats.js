@@ -476,15 +476,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "EMM grid",
-        "localized": {
-          "ja": {
-            "label": "EMM グリッド"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -496,17 +490,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "The confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定値は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -518,37 +505,19 @@
         "order": 3,
         "label": "Scale",
         "help": "\"response\" back-transforms.",
-        "localized": {
-          "ja": {
-            "label": "尺度",
-            "help": "\"response\" は逆変換を行います。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Plot on the linear-predictor scale",
-            "localized": {
-              "ja": {
-                "help": "線形予測子の尺度で描画します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Back-transform means and limits; SE stays linear",
-            "localized": {
-              "ja": {
-                "help": "平均と限界を逆変換し、SE は線形のままにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -557,7 +526,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -569,17 +537,10 @@
         "order": 4,
         "label": "Interval adjustment",
         "help": "The interval adjustment (as {@link emmConfint}; R's `int.adjust`). Default none.",
-        "localized": {
-          "ja": {
-            "label": "区間の調整",
-            "help": "区間の調整です ({@link emmConfint} と同じ。R の `int.adjust`)。既定は none。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -591,17 +552,10 @@
         "order": 5,
         "label": "Comparison arrows",
         "help": "Add the comparison arrows (R's `comparisons = TRUE`): the columns `lcmpl` and `rcmpl`, the ends of each mean's\nleft and right arrow. Default false.",
-        "localized": {
-          "ja": {
-            "label": "比較の矢印",
-            "help": "比較の矢印を加えます (R の `comparisons = TRUE`): 列 `lcmpl` と `rcmpl` で、各平均の左と右の矢印の先端です。既定は false。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -613,17 +567,10 @@
         "order": 6,
         "label": "Comparison adjustment",
         "help": "The adjustment of the pairwise comparisons the arrows show (R's `adjust` of `plot()`; as {@link emmConfint}).\nDefault tukey.",
-        "localized": {
-          "ja": {
-            "label": "比較の調整",
-            "help": "矢印が示すペアごとの比較の調整です (R の `plot()` の `adjust`。{@link emmConfint} と同じ)。既定は tukey。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -635,17 +582,10 @@
         "order": 7,
         "label": "Significance level",
         "help": "The significance level of the comparisons the arrows show. Default 0.05.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "矢印が示す比較の有意水準です。既定は 0.05。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

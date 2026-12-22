@@ -573,17 +573,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A formula fit of {@link lm } or {@link glm } with the interaction `pred:modx`.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "交互作用 `pred:modx` を含む、{@link lm} または {@link glm} の式による当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -595,17 +588,10 @@
         "order": 2,
         "label": "Model data",
         "help": "The data it was fitted on (for the moderator's observed range).",
-        "localized": {
-          "ja": {
-            "label": "モデルのデータ",
-            "help": "当てはめに使ったデータです (調整変数の観測範囲を得るため)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -617,17 +603,10 @@
         "order": 3,
         "label": "Predictor",
         "help": "The predictor whose slope is examined.",
-        "localized": {
-          "ja": {
-            "label": "予測変数",
-            "help": "傾きを調べる予測変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -639,17 +618,10 @@
         "order": 4,
         "label": "Moderator",
         "help": "The moderator.",
-        "localized": {
-          "ja": {
-            "label": "調整変数",
-            "help": "調整変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -661,17 +633,10 @@
         "order": 5,
         "label": "Significance level",
         "help": "Significance level (default 0.05).",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準です (既定は 0.05)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -683,17 +648,10 @@
         "order": 6,
         "label": "Robust standard errors",
         "help": "`\"HC3\"` for heteroskedasticity-consistent standard errors, `false` (the default) for the model's.",
-        "localized": {
-          "ja": {
-            "label": "頑健標準誤差",
-            "help": "`\"HC3\"` は不均一分散に頑健な標準誤差、`false` (既定) はモデルの標準誤差を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -899,16 +899,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link lmer }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -920,17 +914,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "Two-sided confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "両側の信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -942,50 +929,26 @@
         "order": 3,
         "label": "Interval method",
         "help": "\"profile\" (default), \"Wald\" (fixed effects only) or \"boot\" (the parametric bootstrap: `nsim` refits to responses\nsimulated from the fit, as {@link bootMerLmer}).",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "\"profile\" (既定)、\"Wald\" (固定効果のみ)、または \"boot\" (パラメトリック・ブートストラップ。当てはめからシミュレーションした\n応答への `nsim` 回の当てはめ直し。{@link bootMerLmer} と同じ) です。"
-          }
-        },
         "choices": [
           {
             "value": "boot",
             "help": "Parametric bootstrap intervals",
-            "localized": {
-              "ja": {
-                "help": "パラメトリック・ブートストラップ区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Wald",
             "help": "Wald intervals for fixed effects only",
-            "localized": {
-              "ja": {
-                "help": "固定効果のみのWald区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "profile",
             "help": "Profile likelihood intervals (default)",
-            "localized": {
-              "ja": {
-                "help": "プロファイル尤度による区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -994,7 +957,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1006,17 +968,10 @@
         "order": 4,
         "label": "Parameters",
         "help": "Parameter names, one-based positions, \"theta_\" (variance parameters), or \"beta_\" (fixed effects).",
-        "localized": {
-          "ja": {
-            "label": "パラメータ",
-            "help": "パラメータ名、1 始まりの位置、\"theta_\" (分散パラメータ)、または \"beta_\" (固定効果) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1028,17 +983,10 @@
         "order": 5,
         "label": "Variance parameter names",
         "help": "Use lme4's .sig01 names (default), or descriptive standard-deviation and correlation names.",
-        "localized": {
-          "ja": {
-            "label": "分散パラメータの名前",
-            "help": "lme4 の .sig01 という名前 (既定)、または標準偏差と相関を表す名前を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1050,17 +998,10 @@
         "order": 6,
         "label": "Bootstrap replicates",
         "help": "The number of bootstrap replicates (`method: \"boot\"`; R's `nsim`). Default 500, as R's.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップの反復回数",
-            "help": "ブートストラップの反復回数です (`method: \"boot\"`。R の `nsim`)。既定は R と同じく 500 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1072,50 +1013,26 @@
         "order": 7,
         "label": "Bootstrap interval type",
         "help": "The bootstrap interval (`method: \"boot\"`; R's `boot.type`): \"perc\" (default; the percentile interval), \"basic\"\n(2 t0 minus the percentiles) or \"norm\" (the normal interval with the bootstrap's bias correction).",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ区間の種類",
-            "help": "ブートストラップ区間の種類です (`method: \"boot\"`。R の `boot.type`)。\"perc\" (既定。パーセンタイル区間)、\"basic\"\n(2 t0 からパーセンタイルを引いたもの)、または \"norm\" (ブートストラップのバイアス補正を加えた正規近似の区間) です。"
-          }
-        },
         "choices": [
           {
             "value": "norm",
             "help": "Normal interval with bias correction",
-            "localized": {
-              "ja": {
-                "help": "バイアス補正付きの正規近似区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "basic",
             "help": "Basic interval: 2 t0 minus percentiles",
-            "localized": {
-              "ja": {
-                "help": "basic区間: 2 t0 からパーセンタイルを引いたもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "perc",
             "help": "Percentile interval (default)",
-            "localized": {
-              "ja": {
-                "help": "パーセンタイル区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1124,7 +1041,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1136,17 +1052,10 @@
         "order": 8,
         "label": "Random seed",
         "help": "Set the shared R-compatible random stream before the bootstrap (`method: \"boot\"`; R's `seed` passed to bootMer).",
-        "localized": {
-          "ja": {
-            "label": "乱数の種",
-            "help": "ブートストラップの前に、R と互換性のある共有乱数ストリームを設定します (`method: \"boot\"`。bootMer に渡される R の `seed`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

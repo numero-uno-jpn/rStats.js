@@ -683,17 +683,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "A 2 x 2 table of counts as an array of rows.",
-        "localized": {
-          "ja": {
-            "label": "分割表",
-            "help": "度数の 2 x 2 表を、行の配列として与えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -705,17 +698,10 @@
         "order": 2,
         "label": "Estimation method",
         "help": "`\"midp\"` (the default: median-unbiased estimate and mid-p exact interval), `\"fisher\"` (conditional MLE and\nFisher's exact interval), `\"wald\"` or `\"score\"` (epiR's score interval). Unambiguous abbreviations accepted.",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "`\"midp\"` (既定: 中央値不偏推定値と mid-p の正確な区間)、`\"fisher\"` (条件付き最尤推定値と Fisher の正確な区間)、`\"wald\"`、\nまたは `\"score\"` (epiR のスコア区間)。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -727,17 +713,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level, in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

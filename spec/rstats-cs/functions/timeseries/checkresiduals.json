@@ -531,16 +531,10 @@
         "order": 1,
         "label": "Residuals",
         "help": "Model residuals or a numeric residual series.",
-        "localized": {
-          "ja": {
-            "label": "残差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -551,15 +545,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Seasonal frequency",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -570,15 +558,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Model parameter count",
-        "localized": {
-          "ja": {
-            "label": "モデルの係数数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

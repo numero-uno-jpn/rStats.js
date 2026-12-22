@@ -406,17 +406,10 @@
         "order": 1,
         "label": "Significance level",
         "help": "the significance level",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -428,17 +421,10 @@
         "order": 2,
         "label": "Beta (1 − power)",
         "help": "one minus the power",
-        "localized": {
-          "ja": {
-            "label": "β（1 − 検出力）",
-            "help": "1 − 検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -450,17 +436,10 @@
         "order": 3,
         "label": "Discordant ratio (p01/p10)",
         "help": "the ratio of the discordant proportions p01/p10",
-        "localized": {
-          "ja": {
-            "label": "不一致の割合の比 (p01/p10)",
-            "help": "不一致の割合の比 p01/p10"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -472,17 +451,10 @@
         "order": 4,
         "label": "Discordant proportion sum",
         "help": "the sum of the discordant proportions p01 + p10",
-        "localized": {
-          "ja": {
-            "label": "不一致の割合の和 (p01 + p10)",
-            "help": "不一致の割合の和 p01 + p10"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

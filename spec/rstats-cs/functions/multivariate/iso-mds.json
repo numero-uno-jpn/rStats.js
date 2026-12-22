@@ -693,16 +693,10 @@
         "order": 1,
         "label": "Dissimilarities",
         "help": "Dissimilarity result or square dissimilarity matrix.",
-        "localized": {
-          "ja": {
-            "label": "非類似度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -714,17 +708,10 @@
         "order": 2,
         "label": "Output dimensions",
         "help": "Number of output dimensions.",
-        "localized": {
-          "ja": {
-            "label": "出力次元数",
-            "help": "出力する次元数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -736,17 +723,10 @@
         "order": 3,
         "label": "Initial configuration",
         "help": "Initial configuration with one row per object and k columns.",
-        "localized": {
-          "ja": {
-            "label": "初期配置",
-            "help": "オブジェクトごとに 1 行、k 列を持つ初期配置です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -758,17 +738,10 @@
         "order": 4,
         "label": "Maximum iterations",
         "help": "Maximum number of reported iterations.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "報告する反復の最大回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -780,17 +753,10 @@
         "order": 5,
         "label": "Stress tolerance",
         "help": "Relative stress-change tolerance for stopping.",
-        "localized": {
-          "ja": {
-            "label": "ストレス許容誤差",
-            "help": "停止判定に使用するストレス変化の相対許容誤差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -802,17 +768,10 @@
         "order": 6,
         "label": "Minkowski power",
         "help": "Minkowski power used to measure distances between configuration points.",
-        "localized": {
-          "ja": {
-            "label": "Minkowski のべき指数",
-            "help": "配置の点間距離の測定に使用する Minkowski のべき指数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

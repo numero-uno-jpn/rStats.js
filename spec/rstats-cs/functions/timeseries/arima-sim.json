@@ -496,16 +496,10 @@
         "order": 1,
         "label": "Model",
         "help": "ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process.",
-        "localized": {
-          "ja": {
-            "label": "モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -517,16 +511,10 @@
         "order": 2,
         "label": "Number of values",
         "help": "Number of innovations to generate (before integration adds the initial differencing values).",
-        "localized": {
-          "ja": {
-            "label": "値の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -538,17 +526,10 @@
         "order": 3,
         "label": "Innovation generator",
         "help": "The generator of innovations, given the number of values. Default: normal with standard deviation `sd`.",
-        "localized": {
-          "ja": {
-            "label": "イノベーション生成関数",
-            "help": "イノベーションを生成する関数で、値の個数を受け取ります。既定: 標準偏差 `sd` の正規分布。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -560,17 +541,10 @@
         "order": 4,
         "label": "Standard deviation",
         "help": "The standard deviation of the default generator. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "標準偏差",
-            "help": "既定の生成関数の標準偏差です。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,17 +556,10 @@
         "order": 5,
         "label": "Innovations",
         "help": "The n innovations (the burn-in draws are still made, as R).",
-        "localized": {
-          "ja": {
-            "label": "イノベーション",
-            "help": "n 個のイノベーションです (R と同じく、助走 (バーンイン) の乱数も引きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -604,17 +571,10 @@
         "order": 6,
         "label": "Burn-in length",
         "help": "The length of the burn-in. Default `p + q + ceiling(6 / log(minroots))` (p + q without an AR part).",
-        "localized": {
-          "ja": {
-            "label": "助走の長さ",
-            "help": "助走 (バーンイン) の長さです。既定は `p + q + ceiling(6 / log(minroots))` です (AR 部がない場合は p + q)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -626,17 +586,10 @@
         "order": 7,
         "label": "Burn-in innovations",
         "help": "The burn-in innovations (the first nStart are used).",
-        "localized": {
-          "ja": {
-            "label": "助走用イノベーション",
-            "help": "助走 (バーンイン) 用のイノベーションです (先頭の nStart 個を使います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

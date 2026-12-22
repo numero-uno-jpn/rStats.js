@@ -450,16 +450,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample; `NaN` values are omitted.",
-        "localized": {
-          "ja": {
-            "label": "標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -471,17 +465,10 @@
         "order": 2,
         "label": "Number of classes",
         "help": "Number of classes. Default `ceil(2 n^(2/5))`.",
-        "localized": {
-          "ja": {
-            "label": "区分数",
-            "help": "区分の数。既定は `ceil(2 n^(2/5))`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -493,17 +480,10 @@
         "order": 3,
         "label": "Adjust degrees of freedom",
         "help": "Subtract the 2 estimated parameters from the degrees of freedom. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "自由度を調整",
-            "help": "推定した 2 個のパラメータを自由度から引きます。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

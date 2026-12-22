@@ -525,17 +525,10 @@
         "order": 1,
         "label": "Model fit",
         "help": "A fit of {@link rma } or {@link rmaMv }.",
-        "localized": {
-          "ja": {
-            "label": "モデルの当てはめ",
-            "help": "{@link rma} または {@link rmaMv} の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -547,17 +540,10 @@
         "order": 2,
         "label": "Cluster",
         "help": "The cluster of each estimate (of the estimates the fit used).",
-        "localized": {
-          "ja": {
-            "label": "クラスタ",
-            "help": "推定値ごとのクラスタです (当てはめで使った推定値のもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -569,17 +555,10 @@
         "order": 3,
         "label": "Small-sample adjustment",
         "help": "Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true). Ignored with clubSandwich.",
-        "localized": {
-          "ja": {
-            "label": "小標本補正",
-            "help": "サンドイッチにクラスタ数 n に対して n / (n - p) を掛けます (CR1、既定 true)。clubSandwich のときは無視します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -591,17 +570,10 @@
         "order": 4,
         "label": "CR2 estimator",
         "help": "The CR2 estimator (Bell and McCaffrey's bias-reduced linearization in Pustejovsky and Tipton's 2018 form, the\nworking model the fit's marginal covariance) with Satterthwaite degrees of freedom for the t tests and the HTZ\ntest (Tipton and Pustejovsky 2015) for the coefficients in btt, as metafor's `clubSandwich = TRUE` (computed by\nrStats.js, not by the clubSandwich package; default false).",
-        "localized": {
-          "ja": {
-            "label": "CR2 推定量",
-            "help": "CR2 推定量 (Bell と McCaffrey の偏りを減らす線形化を Pustejovsky と Tipton 2018 の形で。作業モデルは当てはめの周辺共分散) を使い、t 検定には Satterthwaite の自由度、btt の係数には HTZ 検定 (Tipton と Pustejovsky 2015) を使います。metafor の `clubSandwich = TRUE` に当たります (clubSandwich パッケージではなく rStats.js が計算します。既定 false)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

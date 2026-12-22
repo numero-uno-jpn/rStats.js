@@ -775,17 +775,10 @@
         "order": 1,
         "label": "Mixed model fit",
         "help": "A result of {@link lmer} (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "混合モデルの当てはめ",
-            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -797,16 +790,10 @@
         "order": 2,
         "label": "Random-effects alpha",
         "help": "The level above which a random-effects term is eliminated (default 0.1; R's `alpha.random`).",
-        "localized": {
-          "ja": {
-            "label": "変量効果の有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -818,16 +805,10 @@
         "order": 3,
         "label": "Fixed-effects alpha",
         "help": "The level above which a fixed-effects term is eliminated (default 0.05; R's `alpha.fixed`).",
-        "localized": {
-          "ja": {
-            "label": "固定効果の有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -839,16 +820,10 @@
         "order": 4,
         "label": "Reduce random terms",
         "help": "Eliminate random-effects terms (default `true`; R's `reduce.random`).",
-        "localized": {
-          "ja": {
-            "label": "変量効果の項を削減"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -860,16 +835,10 @@
         "order": 5,
         "label": "Reduce fixed terms",
         "help": "Eliminate fixed-effects terms (default `true`; R's `reduce.fixed`).",
-        "localized": {
-          "ja": {
-            "label": "固定効果の項を削減"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,16 +850,10 @@
         "order": 6,
         "label": "Terms to keep",
         "help": "Fixed-effects terms never eliminated, such as `[\"A\"]` (R's `keep`).",
-        "localized": {
-          "ja": {
-            "label": "残す項"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

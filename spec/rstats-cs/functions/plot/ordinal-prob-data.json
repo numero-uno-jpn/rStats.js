@@ -748,17 +748,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit of clm, clmm or polr.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "clm、clmm、polr のいずれかの当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -770,17 +763,10 @@
         "order": 2,
         "label": "Variable",
         "help": "The variable along which to draw.",
-        "localized": {
-          "ja": {
-            "label": "変数",
-            "help": "描画の軸にする変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -792,17 +778,10 @@
         "order": 3,
         "label": "Values of other variables",
         "help": "Values of the other variables (one each); omitted: the mean of a covariate, the first level of a factor.",
-        "localized": {
-          "ja": {
-            "label": "他の変数の値",
-            "help": "他の変数の値です (変数ごとに 1 つ)。省略した場合は、共変量なら平均、因子なら最初の水準です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -814,17 +793,10 @@
         "order": 4,
         "label": "Number of points",
         "help": "Number of points along a covariate. Default 101.",
-        "localized": {
-          "ja": {
-            "label": "点の数",
-            "help": "共変量に沿った点の数です。既定は 101 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -836,17 +808,10 @@
         "order": 5,
         "label": "Start of range",
         "help": "The start of the range of the covariate. Default: the data's minimum.",
-        "localized": {
-          "ja": {
-            "label": "範囲の始点",
-            "help": "共変量の範囲の始点です。既定: データの最小値。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -858,17 +823,10 @@
         "order": 6,
         "label": "End of range",
         "help": "The end of the range of the covariate. Default: the data's maximum.",
-        "localized": {
-          "ja": {
-            "label": "範囲の終点",
-            "help": "共変量の範囲の終点です。既定: データの最大値。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -880,37 +838,19 @@
         "order": 7,
         "label": "Probability type",
         "help": "`\"prob\"` (default): P(Y = j); `\"cum.prob\"`: P(Y ≤ j).",
-        "localized": {
-          "ja": {
-            "label": "確率の種類",
-            "help": "`\"prob\"` (既定): P(Y = j)、`\"cum.prob\"`: P(Y ≤ j)。"
-          }
-        },
         "choices": [
           {
             "value": "prob",
             "help": "Probability of each category, P(Y = j)",
-            "localized": {
-              "ja": {
-                "help": "各カテゴリの確率 P(Y = j)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cum.prob",
             "help": "Cumulative probability, P(Y ≤ j)",
-            "localized": {
-              "ja": {
-                "help": "累積確率 P(Y ≤ j)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -919,7 +859,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -931,17 +870,10 @@
         "order": 8,
         "label": "Confidence level",
         "help": "clm fits: the confidence level of the bands (on the logit scale of each probability). Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "clm の当てはめの場合: 帯の信頼水準です (各確率のロジット尺度上)。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

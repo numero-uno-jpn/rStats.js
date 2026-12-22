@@ -307,17 +307,10 @@
         "order": 1,
         "label": "Values",
         "help": "The values.",
-        "localized": {
-          "ja": {
-            "label": "値",
-            "help": "値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -329,17 +322,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `y`.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル",
-            "help": "`y` と対応する群のラベルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -351,17 +337,10 @@
         "order": 3,
         "label": "Group centre",
         "help": "The centre of each group: `\"median\"` (default) or `\"mean\"`.",
-        "localized": {
-          "ja": {
-            "label": "群の中心",
-            "help": "各群の中心: `\"median\"` (既定) または `\"mean\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

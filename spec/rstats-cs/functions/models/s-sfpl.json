@@ -197,16 +197,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Predictor values.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -218,16 +212,10 @@
         "order": 2,
         "label": "Lower asymptote",
         "help": "Lower asymptote.",
-        "localized": {
-          "ja": {
-            "label": "下側漸近線"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -239,16 +227,10 @@
         "order": 3,
         "label": "Upper asymptote",
         "help": "Upper asymptote.",
-        "localized": {
-          "ja": {
-            "label": "上側漸近線"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -260,16 +242,10 @@
         "order": 4,
         "label": "Transition midpoint",
         "help": "Midpoint of the transition.",
-        "localized": {
-          "ja": {
-            "label": "遷移の中点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -281,16 +257,10 @@
         "order": 5,
         "label": "Transition scale",
         "help": "Scale parameter controlling the transition width.",
-        "localized": {
-          "ja": {
-            "label": "遷移のスケール"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

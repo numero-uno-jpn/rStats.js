@@ -283,16 +283,10 @@
         "order": 1,
         "label": "Vector or matrix",
         "help": "Vector or matrix used to construct or extract a diagonal.",
-        "localized": {
-          "ja": {
-            "label": "ベクトルまたは行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -304,17 +298,10 @@
         "order": 2,
         "label": "Number of rows",
         "help": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector. An\nerror with a matrix, as in R.",
-        "localized": {
-          "ja": {
-            "label": "行数",
-            "help": "ベクトルまたは数から作る行列の行数です (R の `nrow`)。既定: ベクトルの長さです。行列を与えると、R と同じくエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -326,17 +313,10 @@
         "order": 3,
         "label": "Number of columns",
         "help": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`. An error with a matrix.",
-        "localized": {
-          "ja": {
-            "label": "列数",
-            "help": "ベクトルまたは数から作る行列の列数です (R の `ncol`)。既定: `nrow` です。行列を与えるとエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

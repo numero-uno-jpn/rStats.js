@@ -356,16 +356,10 @@
         "order": 1,
         "label": "Observed series",
         "help": "Observed time series; missing values are skipped by the filter.",
-        "localized": {
-          "ja": {
-            "label": "観測系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -377,16 +371,10 @@
         "order": 2,
         "label": "State-space model",
         "help": "State-space model containing transition, observation, and covariance matrices.",
-        "localized": {
-          "ja": {
-            "label": "状態空間モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -398,17 +386,10 @@
         "order": 3,
         "label": "Initial prediction step",
         "help": "-1 predicts before every observation (StructTS); 0 (default) uses the model's a and Pn for the first (arima).",
-        "localized": {
-          "ja": {
-            "label": "初期予測ステップ",
-            "help": "-1 はすべての観測の前に予測します (StructTS)。0 (既定) は最初の観測にモデルの a と Pn を使います (arima)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -420,17 +401,10 @@
         "order": 4,
         "label": "Return updated model",
         "help": "Also return the model advanced to the end of the series. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "更新済みモデルを返す",
-            "help": "系列の最後まで進めたモデルも返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

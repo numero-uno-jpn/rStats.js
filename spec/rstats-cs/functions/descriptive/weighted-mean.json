@@ -246,16 +246,10 @@
         "order": 1,
         "label": "Values",
         "help": "Numeric values to average.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -267,16 +261,10 @@
         "order": 2,
         "label": "Weights",
         "help": "Nonnegative weights corresponding to `x`.",
-        "localized": {
-          "ja": {
-            "label": "重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -288,17 +276,10 @@
         "order": 3,
         "label": "Remove missing values",
         "help": "Drop `NaN` (R's `NA`) before computing. Default `false`: a `NaN` gives `NaN`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を除外",
-            "help": "計算の前に `NaN` (R の `NA`) を除外します。既定は `false` です (`NaN` があると結果は `NaN` になります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

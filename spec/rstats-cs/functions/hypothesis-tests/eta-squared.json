@@ -462,16 +462,10 @@
         "order": 1,
         "label": "ANOVA table or fit",
         "help": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
-        "localized": {
-          "ja": {
-            "label": "分散分析表または当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -483,17 +477,10 @@
         "order": 2,
         "label": "Generalized eta squared",
         "help": "Generalized eta squared: `true` (all factors manipulated) or the names of the observed factors. Default\n`false`.",
-        "localized": {
-          "ja": {
-            "label": "一般化イータ二乗",
-            "help": "一般化イータ二乗: `true` (すべての因子が操作された場合) または観測された因子の名前。既定は\n`false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,17 +492,10 @@
         "order": 3,
         "label": "Partial effect sizes",
         "help": "Partial effect sizes (default `true`). A table with a single term always gives the non-partial one (not so for\nmodels with error strata).",
-        "localized": {
-          "ja": {
-            "label": "部分効果量",
-            "help": "部分効果量を求めます (既定は `true`)。項が 1 つだけの表では、常に部分効果量ではない方が得られます (\n誤差層のあるモデルでは、この限りではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -527,17 +507,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準、または区間を求めない場合は `null`。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -549,17 +522,10 @@
         "order": 5,
         "label": "Interval alternative",
         "help": "`\"greater\"` (default: the interval is [lower, 1]), `\"two.sided\"` or `\"less\"` ([0, upper]).",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"greater\"` (既定: 区間は [lower, 1])、`\"two.sided\"`、または `\"less\"` (区間は [0, upper])。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

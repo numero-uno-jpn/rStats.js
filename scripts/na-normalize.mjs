@@ -1,7 +1,7 @@
 // Puts the turning of null into NaN at the start of the public functions: a missing value given as null (as the
 // documentation and the data-file readers give it) would otherwise be read as 0 (JavaScript's Number(null) is 0).
 //
-//   node scripts/na-normalize.mjs [--check] [--list] [--verbose]
+//   node scripts/na-normalize.mjs [--write] [--check] [--list] [--verbose]
 //
 // Reads the exports of src/entries/* with the compiler API of the typescript package in node_modules (as
 // scripts/option-keys.mjs does), and for each exported function with a body puts one line per numeric parameter at
@@ -14,14 +14,17 @@
 //   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs    (numbers in options)
 //
 // with the helpers of src/internal/missing.ts, and their import (a marked comment line and the import line under it,
-// before the first import of the file or the generated block of option-keys.mjs). A parameter gets a line when every
+// before the first import of the file or the generated block of option-keys.mjs). A line or import that is there stays
+// at its place. In a function that hands its work to a scalar one (`return recycleDpq(scalar, ...)`) the lines are
+// the scalar function's. A parameter gets a line when every
 // member of its type (that of the implementation of an overloaded function, undefined left out) is a number (or a
 // number literal), an array, tuple or ArrayLike of such (nested: matrices), or a typed array; a type parameter is
 // looked at through its constraint. A parameter whose type also has members that are not arrays (a formula string, a
 // boolean, a callback, an options object, a data frame: tTest(x: Sample | string, y?: Sample | TTestOptions |
 // DataFrame)) gets naNumbers only, which leaves those values as they are. Not touched: parameters with an array of
 // anything else (strings, objects) or another array-like type, any or unknown, whose type names null itself (the
-// function reads null on its own, as "not given"), whose arrays may hold null or undefined in their type, parameters
+// function reads null on its own, as "not given"), whose arrays may hold null or undefined in their type (a naNumbers line that is already there stays: the types of
+// labels and responses came to name null after the line was put), parameters
 // only of typed arrays (they cannot hold null), destructured and rest parameters (listed). A number whose body reads
 // null itself (x ?? default, x === null: null as "not given") gets no naNumber (listed; an array there still gets
 // naNumbers, which keeps a null array as it is). An options object (a member of the type named ...Options, or any
@@ -29,8 +32,9 @@
 // in the d/p/q/r functions of src/distributions and src/random its keys whose types hold numbers and nothing else of
 // another kind, the parameters of the distribution (null there is NaN, as R's NA: dnorm(1, { mean: null }) is NaN, not
 // the default; undefined stays the default; not the settings of the computation, NOT_PARAMETERS, nor sample's size).
-// The number options of the other functions are left as they are (the user's decision 2026-12-12); not where the position can also be a data frame (an index signature) or a result of the library. The marked lines of an
-// earlier run are taken out first, so a new run gives the same text; --check writes nothing and exits with 1 when a file would change. --list prints each line's
+// The number options of the other functions are left as they are (the user's decision 2026-12-12); not where the position can also be a data frame (an index signature) or a result of the library. Marked lines of an exported
+// function that are no longer planned are taken out, so a new run gives the same text. Files are written only with --write; without it
+// (--check or no argument) nothing is written and the exit code is 1 when a file would change. --list prints each line's
 // function, --verbose every skipped parameter.
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -39,7 +43,12 @@ import { API, SignatureKind, SymbolFlags, TypeFlags } from "typescript/unstable/
 
 const root = fileURLToPath(new URL("..", import.meta.url)).replace(/\\/g, "/");
 const args = process.argv.slice(2);
-const check = args.includes("--check");
+const unknown = args.filter((a) => !["--write", "--check", "--list", "--verbose"].includes(a));
+if (unknown.length || (args.includes("--write") && args.includes("--check"))) {
+  process.stderr.write(`na-normalize.mjs: ${unknown.length ? `unknown argument ${unknown.join(" ")}` : "--write and --check together"}\n`);
+  process.exit(2);
+}
+const check = !args.includes("--write");
 const list = args.includes("--list");
 const verbose = args.includes("--verbose");
 
@@ -69,6 +78,18 @@ const typeText = (t) => checker.typeToString(t);
 const PARAMETER_FILES = /^src\/(distributions|random)\//;
 const NOT_PARAMETERS = new Set(["abseps", "releps", "maxpts", "tol"]);
 const NOT_DISTRIBUTIONS = new Set(["sample", "sampleInt"]);
+
+/**
+ * Whether the type of a parameter writes null among the elements of one of its arrays (or of their rows): the function
+ * reads a null element itself (labels, a response or status of numbers or labels). The tool cannot tell whether it
+ * should become NaN, so no line is added, and a line that is there (put when the type did not say so) stays.
+ */
+function writesNullElements(t, element = false, depth = 0) {
+  if (depth > 6) return false;
+  return (t.isUnionType() ? t.getTypes() : [t]).some((m) =>
+    element && m.flags & TypeFlags.Null ? true : (checker.isArrayType(m) || checker.isTupleType(m)) && checker.getTypeArguments(m).some((e) => writesNullElements(e, true, depth + 1)),
+  );
+}
 
 /**
  * What a type holds: { number, arrays, typed, other } (flags for the members that are numbers, arrays of numbers and
@@ -177,7 +198,20 @@ function bodyNode(target) {
   return undefined;
 }
 
-const plans = []; // { file, open, name, lines }
+/**
+ * The function a vectorised d/p/q function hands its work to, element by element (`return recycleDpq(scalar, ...)`):
+ * the lines belong there, where each parameter is one number. Its declaration in the same file, or undefined.
+ */
+function scalarNode(node, path) {
+  const statements = node.body.statements;
+  const source = readFileSync(path, "utf8");
+  const bodyText = source.slice(node.body.pos, node.body.end).split("\n").filter((l) => !l.trimEnd().endsWith(OPTION_KEYS_MARK)).join("\n");
+  const name = /^\s*\{\s*return recycleDpq\((\w+),/.exec(bodyText)?.[1];
+  if (name === undefined || statements.length === 0) return undefined;
+  return project.program.getSourceFile(path).statements.find((st) => st.name?.text === name && st.body?.statements);
+}
+
+const plans = []; // { file, bodyPos, bodyEnd, name, lines }
 const skippedParams = new Map(); // reason -> [fn.param]
 const noBody = [];
 const restParams = [];
@@ -202,10 +236,12 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
       noBody.push(exp.name);
       continue;
     }
-    const { node, path } = found;
+    const { path } = found;
+    const node = scalarNode(found.node, path) ?? found.node;
     const sig = checker.getSignatureFromDeclaration(node);
     const symbols = sig.getParameters();
     const lines = [];
+    const keep = []; // parameters whose naNumbers line, if there, stays as it is
     const bodyText = readFileSync(path, "utf8").slice(node.body.pos, node.body.end);
     [...node.parameters].forEach((p, i) => {
       const name = typeof p.name.text === "string" ? p.name.text : undefined;
@@ -221,8 +257,12 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
         return;
       }
       if (name === "this") return;
+      if (sym && writesNullElements(checker.getTypeOfSymbol(sym))) keep.push(name);
       const parameters = PARAMETER_FILES.test(relPath(path)) && !NOT_DISTRIBUTIONS.has(exp.name);
-      const { keys, numbers } = sym ? optionKeys(checker.getTypeOfSymbol(sym), name, parameters) : { keys: [], numbers: [] };
+      const all = sym ? optionKeys(checker.getTypeOfSymbol(sym), name, parameters) : { keys: [], numbers: [] };
+      // (a key the body puts through naNumbers itself where it reads it needs no line: kappa's invZ)
+      const keys = all.keys.filter((k) => !new RegExp(`\\bnaNumbers\\(${name}\\.${k}\\b`).test(bodyText));
+      const numbers = all.numbers;
       if (keys.length || numbers.length) {
         const q = (ks) => `[${ks.map((k) => JSON.stringify(k)).join(", ")}]`;
         optionParams.push(`${exp.name}.${name} (${[...keys, ...numbers.map((k) => `${k}:number`)].join(", ")})`);
@@ -246,39 +286,11 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
       else if (kind.arrays) lines.push(`${name} = naNumbers(${name});`);
       else if (number) lines.push(`${name} = naNumber(${name});`);
     });
-    if (lines.length) plans.push({ file: relPath(path), bodyPos: node.body.pos, name: exp.name, lines });
+    // (also without lines: lines left from an earlier run are taken out of its body)
+    plans.push({ file: relPath(path), bodyPos: node.body.pos, bodyEnd: node.body.end, name: exp.name, lines, keep });
   }
 }
 api.close();
-
-/** Takes out the marked lines (and the import line under the import mark); returns the text and an offset map */
-function stripGenerated(text) {
-  const removed = [];
-  let i = 0;
-  while (i < text.length) {
-    const end = text.indexOf("\n", i);
-    const lineEnd = end < 0 ? text.length : end + 1;
-    const line = text.slice(i, end < 0 ? text.length : end).replace(/\r$/, "");
-    if (line === IMPORT_MARK) {
-      const next = text.indexOf("\n", lineEnd);
-      const blockEnd = next < 0 ? text.length : next + 1;
-      removed.push([i, blockEnd]);
-      i = blockEnd;
-      continue;
-    }
-    if (line.endsWith(LINE_MARK)) removed.push([i, lineEnd]);
-    i = lineEnd;
-  }
-  let out = "";
-  let at = 0;
-  for (const [s, e] of removed) {
-    out += text.slice(at, s);
-    at = e;
-  }
-  out += text.slice(at);
-  const map = (offset) => offset - removed.filter(([, e]) => e <= offset).reduce((n, [s, e]) => n + e - s, 0);
-  return { text: out, map };
-}
 
 // The paths as the file system spells them (the compiler may give them in lower case on a case-insensitive disk)
 const spelled = new Map(sourceFiles(`${root}src`).map((f) => [relPath(f).toLowerCase(), relPath(f)]));
@@ -287,67 +299,130 @@ for (const p of plans) {
   const file = spelled.get(p.file.toLowerCase()) ?? p.file;
   (byFile.get(file) ?? byFile.set(file, []).get(file)).push(p);
 }
-// Files with marked lines of an earlier run whose functions now have none
+// Other files with a marked import or a use of a helper (only their import is looked at)
 for (const rel of spelled.values()) {
-  const file = `${root}${rel}`;
-  if (byFile.has(rel)) continue;
-  const text = readFileSync(file, "utf8");
-  if (text.includes(LINE_MARK) || text.includes(IMPORT_MARK) || (rel !== HELPER_FILE && HAND_USE.test(text))) byFile.set(rel, []);
+  if (byFile.has(rel) || rel === HELPER_FILE) continue;
+  const text = readFileSync(`${root}${rel}`, "utf8");
+  if (text.includes(IMPORT_MARK) || HAND_USE.test(text)) byFile.set(rel, []);
+}
+
+/** A marked line's parameter and kind of helper: the same key is the same line */
+const lineKey = (l) => `${/^\s*(\w+) = /.exec(l)?.[1]} ${l.includes("naOptions(") ? "options" : "numbers"}`;
+
+/**
+ * The text with the lines of each function's body as planned. A line that is there stays at its place (its text updated
+ * when it differs), a line no longer planned is taken out, a new one goes after the function's last marked line, or at
+ * the start of the body. Marked lines outside the bodies of the exported functions (ciAt's) are left as they are.
+ */
+function placeLines(file, text, fns) {
+  const edits = []; // { from, to, text }
+  for (const f of fns) {
+    const open = text.indexOf("{", f.bodyPos);
+    if (open < 0) {
+      problems.push(`${f.name}: no { at its body`);
+      continue;
+    }
+    const planned = new Map(f.lines.map((l) => [lineKey(l), l]));
+    let after;
+    let indent;
+    for (let i = text.indexOf("\n", open) + 1; i > 0 && i < f.bodyEnd; ) {
+      const next = text.indexOf("\n", i) + 1 || text.length;
+      const line = text.slice(i, next).replace(/\r?\n$/, "");
+      if (line.endsWith(LINE_MARK)) {
+        const code = line.slice(0, -LINE_MARK.length);
+        let want = planned.get(lineKey(code));
+        // (the same keys in another order: the line stays as it is)
+        const sorted = (l) => (l.match(/"\w+"/g) ?? []).sort().join() + l.replace(/\[.*\]/, "");
+        if (want !== undefined && sorted(want) === sorted(code.trim())) want = planned.set(lineKey(code), code.trim()).get(lineKey(code));
+        indent = /^\s*/.exec(code)[0];
+        if (want === undefined && !f.keep.some((p) => lineKey(code) === `${p} numbers`)) edits.push({ from: i, to: next, text: "" });
+        else if (want === undefined) after = next;
+        else {
+          if (want !== code.trim()) edits.push({ from: i, to: next, text: `${indent}${want}${LINE_MARK}\n` });
+          planned.delete(lineKey(code));
+          after = next;
+        }
+      }
+      i = next;
+    }
+    if (planned.size === 0) continue;
+    let at = after;
+    if (at === undefined) {
+      const eol = text.indexOf("\n", open);
+      if (text.slice(open + 1, eol).trim() !== "") {
+        problems.push(`${f.name} (${file}): the body starts on the line of its {; put it on its own line`);
+        continue;
+      }
+      // after the statements that stay first and the lines of option-keys.mjs
+      at = eol + 1;
+      for (;;) {
+        const next = text.indexOf("\n", at);
+        if (next < 0) break;
+        const line = text.slice(at, next);
+        if (line.endsWith(OPTION_KEYS_MARK) || STAYS_FIRST.test(line.trim())) at = next + 1;
+        else break;
+      }
+      const lineStart = text.lastIndexOf("\n", open) + 1;
+      indent = `${/^\s*/.exec(text.slice(lineStart))[0]}  `;
+    }
+    edits.push({ from: at, to: at, text: [...planned.values()].map((l) => `${indent}${l}${LINE_MARK}\n`).join("") });
+  }
+  edits.sort((a, b) => b.from - a.from || b.to - a.to);
+  let out = text;
+  for (const e of edits) out = out.slice(0, e.from) + e.text + out.slice(e.to);
+  return out;
+}
+
+const HELPERS = ["naNumber", "naNumbers", "naOptions"];
+const MISSING_IMPORT = /^import \{([^}\n]*)\} from "[./]*internal\/missing\.js";\r?$/gm;
+
+/**
+ * The text with the import of the helpers it uses (in the generated lines and in lines written by hand, such as ecdf's
+ * returned function). The import under the mark, wherever it has come to be below it, is updated at its place; the
+ * names another import of the helpers' file brings (written by hand) are not imported again.
+ */
+function placeImport(file, text) {
+  const mark = text.indexOf(`${IMPORT_MARK}\n`);
+  const imports = [...text.matchAll(MISSING_IMPORT)].map((m) => ({ from: m.index, to: m.index + m[0].length + 1, names: m[1].split(",").map((n) => n.trim()).filter(Boolean) }));
+  const generated = mark < 0 ? undefined : imports.find((m) => m.from > mark);
+  const byHand = new Set(imports.filter((m) => m !== generated).flatMap((m) => m.names));
+  const need = HELPERS.filter((h) => !byHand.has(h) && new RegExp(`\\b${h}\\(`).test(text));
+  const up = file.split("/").length - 2;
+  const from = `${up === 0 ? "./" : "../".repeat(up)}internal/missing.js`;
+  const line = (names) => `import { ${names.join(", ")} } from "${from}";\n`;
+  if (generated) {
+    const have = generated.names.filter((n) => HELPERS.includes(n));
+    if (need.length === have.length && need.every((h) => have.includes(h))) return text;
+    const names = [...need, ...generated.names.filter((n) => !HELPERS.includes(n))];
+    if (names.length) return text.slice(0, generated.from) + line(names) + text.slice(generated.to);
+    const without = text.slice(0, generated.from) + text.slice(generated.to);
+    return without.slice(0, mark) + without.slice(mark + IMPORT_MARK.length + 1);
+  }
+  const unmarked = mark < 0 ? text : text.slice(0, mark) + text.slice(mark + IMPORT_MARK.length + 1);
+  if (!need.length) return unmarked;
+  // before the first import, or before the generated block of option-keys.mjs when it comes first (a new run of
+  // that script takes out its block with everything in it)
+  const first = /^(import\b|\/\/ Generated by `node scripts\/option-keys\.mjs --write`)/m.exec(unmarked);
+  const at = first ? first.index : /^(?:\/\/.*\n)*/.exec(unmarked)[0].length;
+  return unmarked.slice(0, at) + `${IMPORT_MARK}\n${line(need)}` + unmarked.slice(at);
 }
 
 const problems = [];
 let changed = 0;
 let written = 0;
+let files = 0;
 for (const [file, fns] of byFile) {
   const path = `${root}${file}`;
   const original = readFileSync(path, "utf8");
-  const { text, map } = stripGenerated(original);
-  let out = text;
-  const inserts = [];
+  const out = placeImport(file, placeLines(file, original, fns));
   for (const f of fns) {
-    const open = out.indexOf("{", map(f.bodyPos));
-    if (open < 0) {
-      problems.push(`${f.name}: no { at its body`);
-      continue;
-    }
-    const eol = out.indexOf("\n", open);
-    if (out.slice(open + 1, eol).trim() !== "") {
-      problems.push(`${f.name} (${file}): the body starts on the line of its {; put it on its own line`);
-      continue;
-    }
-    // after the statements that stay first and the lines of option-keys.mjs
-    let at = eol + 1;
-    for (;;) {
-      const next = out.indexOf("\n", at);
-      if (next < 0) break;
-      const line = out.slice(at, next);
-      if (line.endsWith(OPTION_KEYS_MARK) || STAYS_FIRST.test(line.trim())) at = next + 1;
-      else break;
-    }
-    const lineStart = out.lastIndexOf("\n", open) + 1;
-    const indent = `${/^\s*/.exec(out.slice(lineStart))[0]}  `;
-    inserts.push({ at, text: f.lines.map((l) => `${indent}${l}${LINE_MARK}\n`).join(""), f });
+    written += f.lines.length;
+    if (list) for (const l of f.lines) console.log(`${f.name}: ${l}`);
   }
-  inserts.sort((a, b) => b.at - a.at);
-  for (const ins of inserts) {
-    out = out.slice(0, ins.at) + ins.text + out.slice(ins.at);
-    written += ins.f.lines.length;
-    if (list) for (const l of ins.f.lines) console.log(`${ins.f.name}: ${l}`);
-  }
-  // the helpers the file uses: in the generated lines and in lines written by hand (ecdf's returned function)
-  const used = ["naNumber", "naNumbers", "naOptions"].filter((h) => new RegExp(`\\b${h}\\(`).test(out));
-  if (used.length) {
-    const up = file.split("/").length - 2;
-    const internal = `${up === 0 ? "./" : "../".repeat(up)}internal/`;
-    const importLines = `${IMPORT_MARK}\nimport { ${used.join(", ")} } from "${internal}missing.js";\n`;
-    // before the first import, or before the generated block of option-keys.mjs when it comes first (a new run of
-    // that script takes out its block with everything in it)
-    const first = /^(import\b|\/\/ Generated by `node scripts\/option-keys\.mjs --write`)/m.exec(out);
-    const at = first ? first.index : /^(?:\/\/.*\n)*/.exec(out)[0].length;
-    out = out.slice(0, at) + importLines + out.slice(at);
-  }
+  if (fns.some((f) => f.lines.length) || out.includes(IMPORT_MARK) || out !== original) files++;
   if (out !== original) {
     changed++;
+    if (list || verbose) console.log(`${check ? "would change" : "changed"}: ${file}`);
     if (!check) writeFileSync(path, out);
   }
 }
@@ -364,7 +439,7 @@ function sourceFiles(dir) {
 }
 
 const report = [
-  `${functions} exported functions; ${plans.length} with lines, ${written} lines in ${byFile.size} files; ${changed} files ${check ? "would change" : "changed"}`,
+  `${functions} exported functions; ${plans.filter((p) => p.lines.length).length} with lines, ${written} lines in ${files} files; ${changed} files ${check ? "would change" : "changed"}`,
 ];
 if (noBody.length) report.push(`no body (${noBody.length}): ${noBody.join(", ")}`);
 if (restParams.length) report.push(`numeric rest parameters, not touched (${restParams.length}): ${restParams.join(", ")}`);

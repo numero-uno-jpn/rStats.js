@@ -171,16 +171,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "Contingency table to aggregate.",
-        "localized": {
-          "ja": {
-            "label": "分割表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -192,16 +186,10 @@
         "order": 2,
         "label": "Margins to keep",
         "help": "Margins to retain, by dimension name or index; omitted to sum over all dimensions.",
-        "localized": {
-          "ja": {
-            "label": "保持する周辺次元"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

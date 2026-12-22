@@ -439,16 +439,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link multinom}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -460,17 +454,10 @@
         "order": 2,
         "label": "New data",
         "help": "New values of the predictors (default: the rows of the fit).",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "説明変数の新しい値です (既定は当てはめの行)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -482,37 +469,19 @@
         "order": 3,
         "label": "Prediction type",
         "help": "`\"class\"` (default): the most probable level; `\"probs\"`: the probabilities.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"class\"` (既定): 最も確率の高い水準、`\"probs\"`: 確率です。"
-          }
-        },
         "choices": [
           {
             "value": "class",
             "help": "Most probable level for each row",
-            "localized": {
-              "ja": {
-                "help": "各行で最も確率の高い水準"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probs",
             "help": "Probability of each level for each row",
-            "localized": {
-              "ja": {
-                "help": "各行の水準ごとの確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -521,7 +490,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

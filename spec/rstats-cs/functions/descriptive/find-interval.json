@@ -290,16 +290,10 @@
         "order": 1,
         "label": "Values",
         "help": "Numeric values to locate in the intervals.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -311,16 +305,10 @@
         "order": 2,
         "label": "Break points",
         "help": "Non-decreasing numeric interval boundaries.",
-        "localized": {
-          "ja": {
-            "label": "区切り点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -332,17 +320,10 @@
         "order": 3,
         "label": "Close rightmost interval",
         "help": "Treat the last interval as closed on the right (with `leftOpen`, the first as closed on the left).",
-        "localized": {
-          "ja": {
-            "label": "最右区間を閉じる",
-            "help": "最後の区間を右端で閉じた区間として扱います (`leftOpen` と併用する場合は、最初の区間を左端で閉じた区間として扱います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -354,17 +335,10 @@
         "order": 4,
         "label": "Map outside values inside",
         "help": "Give 1 instead of 0 left of the first point and N - 1 instead of N at or right of the last (N = `vec.length`).",
-        "localized": {
-          "ja": {
-            "label": "外側の値を内側に寄せる",
-            "help": "最初の点より左では 0 の代わりに 1 を、最後の点以上の位置では N の代わりに N - 1 を返します (N は `vec.length`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -376,17 +350,10 @@
         "order": 5,
         "label": "Left-open intervals",
         "help": "Intervals (v_i, v_(i+1)] instead of [v_i, v_(i+1)).",
-        "localized": {
-          "ja": {
-            "label": "左開区間",
-            "help": "区間は [v_i, v_(i+1)) ではなく (v_i, v_(i+1)] とします。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

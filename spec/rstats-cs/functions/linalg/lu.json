@@ -215,16 +215,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "Numeric matrix to factorize.",
-        "localized": {
-          "ja": {
-            "label": "行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

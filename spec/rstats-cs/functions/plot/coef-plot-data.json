@@ -335,15 +335,9 @@
         "widget": "composite-input",
         "order": 1,
         "label": "Linear model fit",
-        "localized": {
-          "ja": {
-            "label": "線形モデルの当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -354,15 +348,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Confidence level",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -373,15 +361,9 @@
         "widget": "checkbox",
         "order": 3,
         "label": "Include intercept",
-        "localized": {
-          "ja": {
-            "label": "切片を含める"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

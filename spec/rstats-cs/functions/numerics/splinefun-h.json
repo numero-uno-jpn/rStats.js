@@ -197,15 +197,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Abscissa values",
-        "localized": {
-          "ja": {
-            "label": "x の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -216,15 +210,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "Function values",
-        "localized": {
-          "ja": {
-            "label": "関数値 y"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -235,15 +223,9 @@
         "widget": "numeric-vector-input",
         "order": 3,
         "label": "Slopes",
-        "localized": {
-          "ja": {
-            "label": "傾き m"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

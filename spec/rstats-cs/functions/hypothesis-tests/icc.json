@@ -671,16 +671,10 @@
         "order": 1,
         "label": "Ratings matrix",
         "help": "- An n × k matrix (array of rows): the ratings of the k raters for each of the n subjects.",
-        "localized": {
-          "ja": {
-            "label": "評定値行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -692,17 +686,10 @@
         "order": 2,
         "label": "Model",
         "help": "`\"oneway\"` (default; subjects are the only effect) or `\"twoway\"` (subjects and raters).",
-        "localized": {
-          "ja": {
-            "label": "モデル",
-            "help": "`\"oneway\"` (既定。効果は被験者だけです)、または `\"twoway\"` (被験者と評定者)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -714,17 +701,10 @@
         "order": 3,
         "label": "Agreement type",
         "help": "Two-way model: `\"consistency\"` (default) or `\"agreement\"` (rater differences count as disagreement).",
-        "localized": {
-          "ja": {
-            "label": "一致の種類",
-            "help": "二元配置モデルの場合: `\"consistency\"` (既定)、または `\"agreement\"` (評定者による差を不一致として数えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -736,17 +716,10 @@
         "order": 4,
         "label": "Rating unit",
         "help": "`\"single\"` (default; the reliability of one rater) or `\"average\"` (of the mean of the k raters).",
-        "localized": {
-          "ja": {
-            "label": "評定の単位",
-            "help": "`\"single\"` (既定。1 人の評定者の信頼性)、または `\"average\"` (k 人の評定者の平均の信頼性)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -758,17 +731,10 @@
         "order": 5,
         "label": "Null hypothesis value",
         "help": "The value of the coefficient under the null hypothesis. Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "帰無仮説の値",
-            "help": "帰無仮説のもとでの係数の値です。既定は `0`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -780,17 +746,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "Confidence level of the interval. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

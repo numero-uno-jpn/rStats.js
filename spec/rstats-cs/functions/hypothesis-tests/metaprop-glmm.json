@@ -1604,16 +1604,10 @@
         "order": 1,
         "label": "Event counts",
         "help": "Study-level event counts.",
-        "localized": {
-          "ja": {
-            "label": "イベント数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1625,16 +1619,10 @@
         "order": 2,
         "label": "Sample sizes",
         "help": "Study sample sizes corresponding to `event`.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1646,17 +1634,10 @@
         "order": 3,
         "label": "Study confidence level",
         "help": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
-        "localized": {
-          "ja": {
-            "label": "研究ごとの信頼水準",
-            "help": "研究ごとの区間の信頼水準です (既定は 0.95)。meta と同じく、統合区間には影響しません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1668,37 +1649,19 @@
         "order": 4,
         "label": "Random-effects CI method",
         "help": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
-        "localized": {
-          "ja": {
-            "label": "変量効果の CI 法",
-            "help": "\"classic\" (正規分布、既定) または \"HK\" (Hartung-Knapp、k - 1 の t 分布) です。"
-          }
-        },
         "choices": [
           {
             "value": "classic",
             "help": "Normal distribution intervals (default)",
-            "localized": {
-              "ja": {
-                "help": "正規分布による区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HK",
             "help": "Hartung-Knapp intervals using t with k - 1 df",
-            "localized": {
-              "ja": {
-                "help": "k - 1 自由度の t 分布による Hartung-Knapp 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1707,7 +1670,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1719,17 +1681,10 @@
         "order": 5,
         "label": "Pooled CI level",
         "help": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
-        "localized": {
-          "ja": {
-            "label": "統合区間の信頼水準",
-            "help": "統合区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.ma と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1741,17 +1696,10 @@
         "order": 6,
         "label": "Prediction interval level",
         "help": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準",
-            "help": "予測区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.predict と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1763,17 +1711,10 @@
         "order": 7,
         "label": "Heterogeneity CI level",
         "help": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
-        "localized": {
-          "ja": {
-            "label": "異質性統計量の信頼水準",
-            "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1785,17 +1726,10 @@
         "order": 8,
         "label": "Study labels",
         "help": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル",
-            "help": "研究ごとのラベルです。入力した研究ごとに 1 つの空でない文字列を指定します。重複を許します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

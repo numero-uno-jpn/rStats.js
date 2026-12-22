@@ -193,17 +193,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -215,17 +208,10 @@
         "order": 2,
         "label": "Shape",
         "help": "Shape parameter.",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ",
-            "help": "形状パラメータ。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -236,15 +222,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Rate",
-        "localized": {
-          "ja": {
-            "label": "レート"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -255,15 +235,9 @@
         "widget": "number-input",
         "order": 4,
         "label": "Scale",
-        "localized": {
-          "ja": {
-            "label": "尺度パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

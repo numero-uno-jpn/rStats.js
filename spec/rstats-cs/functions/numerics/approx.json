@@ -654,15 +654,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "x values",
-        "localized": {
-          "ja": {
-            "label": "x 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -673,15 +667,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "y values",
-        "localized": {
-          "ja": {
-            "label": "y 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -693,17 +681,10 @@
         "order": 3,
         "label": "Output points",
         "help": "Points to interpolate at. Default: `n` equally spaced points over the range of `x`.",
-        "localized": {
-          "ja": {
-            "label": "出力点",
-            "help": "補間する点です。既定: `x` の範囲にわたる等間隔の `n` 個の点です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -715,37 +696,19 @@
         "order": 4,
         "label": "Method",
         "help": "`\"linear\"` (default) or `\"constant\"` (step function). A unique prefix is accepted and anything else is an\nerror, as in R.",
-        "localized": {
-          "ja": {
-            "label": "補間方法",
-            "help": "`\"linear\"` (既定) または `\"constant\"` (階段関数) です。一意な接頭辞も受け付け、それ以外の値は R と同じくエラーになります。"
-          }
-        },
         "choices": [
           {
             "value": "constant",
             "help": "Step function; value set by f.",
-            "localized": {
-              "ja": {
-                "help": "階段関数です。値は f で決まります。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "linear",
             "help": "Linear interpolation between neighbouring points.",
-            "localized": {
-              "ja": {
-                "help": "隣接する点の間の線形補間です。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -754,7 +717,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -766,17 +728,10 @@
         "order": 5,
         "label": "Number of points",
         "help": "Number of points when `xout` is not given. Default `50`.",
-        "localized": {
-          "ja": {
-            "label": "点の数",
-            "help": "`xout` が与えられていない場合の点の数です。既定: `50` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -788,17 +743,10 @@
         "order": 6,
         "label": "Left value",
         "help": "Value left of the data. Default: NaN (rule 1) or the first y (rule 2).",
-        "localized": {
-          "ja": {
-            "label": "左側の値",
-            "help": "データの左側の値です。既定: 規則 1 のとき NaN、規則 2 のとき最初の y です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -810,17 +758,10 @@
         "order": 7,
         "label": "Right value",
         "help": "Value right of the data. Default: NaN (rule 1) or the last y (rule 2).",
-        "localized": {
-          "ja": {
-            "label": "右側の値",
-            "help": "データの右側の値です。既定: 規則 1 のとき NaN、規則 2 のとき最後の y です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -832,17 +773,10 @@
         "order": 8,
         "label": "Extrapolation rule",
         "help": "Extrapolation rule (1: NaN, 2: the end value), for both sides or `[left, right]`. Default `1`. Any other value is\nan error (R takes every value other than 1 as 2).",
-        "localized": {
-          "ja": {
-            "label": "外挿規則",
-            "help": "外挿規則です (1: NaN、2: 端の値)。両側に共通で指定するか、`[left, right]` の組で指定します。既定: `1` です。1 と 2 以外の値はエラーです (R では 1 以外のすべての値が 2 として扱われます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -854,17 +788,10 @@
         "order": 9,
         "label": "Step fraction f",
         "help": "For `\"constant\"`: the step value is (1 - f) y_left + f y_right, with f in [0, 1] (else an error, as in R). Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "ステップ比率 f",
-            "help": "`\"constant\"` の場合: ステップの値は (1 - f) y_left + f y_right です。f は [0, 1] の範囲にあり、それ以外の値は R と同じくエラーになります。既定: `0` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -876,17 +803,10 @@
         "order": 10,
         "label": "Tied x handling",
         "help": "How to merge equal x values, or `\"ordered\"` to keep them (sorted x; see {@link Ties}). Default `\"mean\"`.",
-        "localized": {
-          "ja": {
-            "label": "同順位 x の扱い",
-            "help": "等しい x の値のまとめ方です。`\"ordered\"` を指定するとまとめずに残します (x は整列済み。{@link Ties} を参照)。既定: `\"mean\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

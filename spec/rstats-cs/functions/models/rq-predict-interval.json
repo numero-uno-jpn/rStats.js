@@ -629,17 +629,10 @@
         "order": 1,
         "label": "Quantile regression fit",
         "help": "Result returned by {@link rq}.",
-        "localized": {
-          "ja": {
-            "label": "分位点回帰の結果",
-            "help": "{@link rq} が返す結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,16 +644,10 @@
         "order": 2,
         "label": "New data",
         "help": "Data frame of predictor values for which conditional quantiles and intervals are requested.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -672,37 +659,19 @@
         "order": 3,
         "label": "Interval type",
         "help": "Whether prediction output includes confidence intervals.",
-        "localized": {
-          "ja": {
-            "label": "区間の種類",
-            "help": "予測出力に信頼区間を含めるかどうかです。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "Documented but rejected by the code; throws RangeError",
-            "localized": {
-              "ja": {
-                "help": "文書上は選べるが、コードでは拒否されます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "confidence",
             "help": "Return confidence intervals for the predictions",
-            "localized": {
-              "ja": {
-                "help": "予測値の信頼区間を返します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -711,7 +680,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -723,50 +691,26 @@
         "order": 4,
         "label": "Interval method",
         "help": "Prediction scale or confidence-interval construction method.",
-        "localized": {
-          "ja": {
-            "label": "区間の構成方法",
-            "help": "予測の尺度または信頼区間の構成方法です。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "Prediction only with t quantile from nid covariance",
-            "localized": {
-              "ja": {
-                "help": "nid 共分散による t 分位点のみで予測します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "direct",
             "help": "Intervals from direct quantile refits at tau plus or minus h",
-            "localized": {
-              "ja": {
-                "help": "tau ± h での直接的な分位点再当てはめによる区間です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "percentile",
             "help": "Bootstrap percentile intervals; rejected here",
-            "localized": {
-              "ja": {
-                "help": "ブートストラップの百分位区間です (ここでは拒否されます)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -775,7 +719,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -787,17 +730,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "Confidence level of the intervals (default 0.95). With `type: \"none\"` it sets the t quantile only: the nid\ncovariance is that of {@link rqSummary} (its bandwidth that of level 0.95), as R's.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です (既定は 0.95)。`type: \"none\"` では t の分位点だけを決めます: nid の共分散は {@link rqSummary} のものです (その帯域幅は水準 0.95 のもの)。R と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

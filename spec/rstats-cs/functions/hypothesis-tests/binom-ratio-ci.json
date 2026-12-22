@@ -741,17 +741,10 @@
         "order": 1,
         "label": "Successes, group 1",
         "help": "Successes in group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 の成功数",
-            "help": "群 1 の成功数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -763,17 +756,10 @@
         "order": 2,
         "label": "Trials, group 1",
         "help": "Trials in group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 の試行回数",
-            "help": "群 1 の試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -785,17 +771,10 @@
         "order": 3,
         "label": "Successes, group 2",
         "help": "Successes in group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 の成功数",
-            "help": "群 2 の成功数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -807,17 +786,10 @@
         "order": 4,
         "label": "Trials, group 2",
         "help": "Trials in group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 の試行回数",
-            "help": "群 2 の試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -829,17 +801,10 @@
         "order": 5,
         "label": "Interval method",
         "help": "`\"katz.log\"` (the default) or `\"koopman\"` (Koopman's score interval). Unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "`\"katz.log\"` (既定)、または `\"koopman\"` (Koopman のスコア区間)。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -851,17 +816,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "Confidence level, in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -873,17 +831,10 @@
         "order": 7,
         "label": "Sides of interval",
         "help": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
-        "localized": {
-          "ja": {
-            "label": "区間の側",
-            "help": "`\"two.sided\"` (既定)、`\"left\"` (下側の限界のみ)、または `\"right\"` (上側の限界のみ)。省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

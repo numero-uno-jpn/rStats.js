@@ -243,16 +243,10 @@
         "order": 1,
         "label": "Pairwise win counts",
         "help": "Pairwise outcome-count table.",
-        "localized": {
-          "ja": {
-            "label": "対戦結果の表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -264,16 +258,10 @@
         "order": 2,
         "label": "Levels",
         "help": "Ordered item or team labels corresponding to the rows and columns of `table`.",
-        "localized": {
-          "ja": {
-            "label": "水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

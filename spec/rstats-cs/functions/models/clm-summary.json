@@ -184,17 +184,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link clm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果",
-            "help": "{@link clm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

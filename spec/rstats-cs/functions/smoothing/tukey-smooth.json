@@ -346,15 +346,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Input data",
-        "localized": {
-          "ja": {
-            "label": "入力データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -366,89 +360,47 @@
         "order": 2,
         "label": "Smoother type",
         "help": "The smoother: `\"3RS3R\"` (default), `\"3RSS\"`, `\"3RSR\"`, `\"3R\"`, `\"3\"` or `\"S\"`.",
-        "localized": {
-          "ja": {
-            "label": "平滑化の方法",
-            "help": "平滑化の方法です。`\"3RS3R\"` (既定)、`\"3RSS\"`、`\"3RSR\"`、`\"3R\"`、`\"3\"`、`\"S\"` のいずれかです。"
-          }
-        },
         "choices": [
           {
             "value": "S",
             "help": "Splitting step only, no running medians",
-            "localized": {
-              "ja": {
-                "help": "分割の段階のみを行います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "3",
             "help": "A single running median of three",
-            "localized": {
-              "ja": {
-                "help": "3 項移動中央値を 1 回行います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "3RS3R",
             "help": "Repeated 3, splitting, then repeated 3 (default)",
-            "localized": {
-              "ja": {
-                "help": "3R、分割、3R の順に行います (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "3RSS",
             "help": "Repeated 3, then splitting twice",
-            "localized": {
-              "ja": {
-                "help": "3R の後に分割を 2 回行います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "3RSR",
             "help": "Repeated 3, splitting, then a final repeated-3 pass",
-            "localized": {
-              "ja": {
-                "help": "3R、分割、最後に 3R の段階を行います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "3R",
             "help": "Repeated running median of three until stable",
-            "localized": {
-              "ja": {
-                "help": "3 項移動中央値を安定するまで繰り返します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -457,7 +409,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -469,17 +420,10 @@
         "order": 3,
         "label": "Twicing",
         "help": "Smooth twice (\"twicing\"): the smooth plus the smooth of the residuals. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "トワイシング",
-            "help": "2 回平滑化します (\"twicing\")。平滑化した値に、残差を平滑化した値を加えます。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -491,37 +435,19 @@
         "order": 4,
         "label": "End rule",
         "help": "The ends of the \"3\" stages: `\"Tukey\"` (default, Tukey's end-point rule) or `\"copy\"`.",
-        "localized": {
-          "ja": {
-            "label": "端点の規則",
-            "help": "\"3\" の段階での両端の扱いです。`\"Tukey\"` (既定、Tukey の端点の規則) または `\"copy\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "Tukey",
             "help": "Tukey's end-point rule (default)",
-            "localized": {
-              "ja": {
-                "help": "Tukey の端点の規則 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "copy",
             "help": "Copy the end values unchanged",
-            "localized": {
-              "ja": {
-                "help": "端の値をそのままコピーします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -530,7 +456,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -542,17 +467,10 @@
         "order": 5,
         "label": "Split end 2-flats",
         "help": "Split also the 2-flats next to the ends (the missing outer neighbour taken as the inner one). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "両端の 2 つ組の分割",
-            "help": "両端の隣にある 2 つ組の平らな部分も分割します (外側の隣が存在しないときは、内側の隣で代用します)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

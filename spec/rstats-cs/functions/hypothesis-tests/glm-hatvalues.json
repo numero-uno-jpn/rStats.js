@@ -82,16 +82,10 @@
         "order": 1,
         "label": "Fitted GLM",
         "help": "A fitted generalized linear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済みGLM"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

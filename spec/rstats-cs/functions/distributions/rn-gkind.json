@@ -238,50 +238,26 @@
         "order": 1,
         "label": "Generator kind",
         "help": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, or `\"default\"`.",
-        "localized": {
-          "ja": {
-            "label": "乱数生成器の種類",
-            "help": "一様乱数生成器。`\"Mersenne-Twister\"` (R の既定)、`\"L'Ecuyer-CMRG\"`、または `\"default\"`。"
-          }
-        },
         "choices": [
           {
             "value": "Mersenne-Twister",
             "help": "R's default uniform generator",
-            "localized": {
-              "ja": {
-                "help": "R の既定の一様乱数生成器"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "L'Ecuyer-CMRG",
             "help": "MRG32k3a with independent parallel streams",
-            "localized": {
-              "ja": {
-                "help": "並列用に独立ストリームを持つ MRG32k3a"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "default",
             "help": "Same as Mersenne-Twister",
-            "localized": {
-              "ja": {
-                "help": "Mersenne-Twister と同じ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -290,7 +266,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -302,50 +277,26 @@
         "order": 2,
         "label": "Sample kind",
         "help": "`\"Rejection\"` (R's default since 3.6.0), `\"Rounding\"` (the `sample` of R before 3.6.0, to\nreproduce older results), or `\"default\"`.",
-        "localized": {
-          "ja": {
-            "label": "抽出方式",
-            "help": "`\"Rejection\"` (R の既定。3.6.0 以降)、`\"Rounding\"` (3.6.0 より前の R の `sample` と同じ。古い結果を\n再現するため)、または `\"default\"`。"
-          }
-        },
         "choices": [
           {
             "value": "default",
             "help": "Same as Rejection",
-            "localized": {
-              "ja": {
-                "help": "Rejection と同じ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Rejection",
             "help": "R's default since 3.6.0",
-            "localized": {
-              "ja": {
-                "help": "R 3.6.0 以降の既定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Rounding",
             "help": "floor(n * u) indexing, as R before 3.6.0",
-            "localized": {
-              "ja": {
-                "help": "floor(n * u) による添字抽出 (R 3.6.0 より前)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -354,7 +305,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

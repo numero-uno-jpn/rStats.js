@@ -207,15 +207,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Clustering fit",
-        "localized": {
-          "ja": {
-            "label": "クラスタリング結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -227,17 +221,10 @@
         "order": 2,
         "label": "Leaf hang fraction",
         "help": "The fraction of the height range by which a leaf hangs below the merge that takes it in (R's `hang`). Default\n`0.1`, as `plot.hclust`; a negative value puts every leaf at height 0.",
-        "localized": {
-          "ja": {
-            "label": "葉の垂下割合",
-            "help": "葉を取り込む結合位置より下に垂らす高さの割合です (R の `hang`)。既定は `0.1` で、`plot.hclust` と同じです。負の値ではすべての葉の高さを 0 にします。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

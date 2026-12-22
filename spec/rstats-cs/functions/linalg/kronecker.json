@@ -101,16 +101,10 @@
         "order": 1,
         "label": "First operand",
         "help": "First scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "第1の引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -122,16 +116,10 @@
         "order": 2,
         "label": "Second operand",
         "help": "Second scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "第2の引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -783,17 +783,10 @@
         "order": 1,
         "label": "Observations per group",
         "help": "Number of observations (per group).",
-        "localized": {
-          "ja": {
-            "label": "群ごとの観測数",
-            "help": "観測数 (群ごと)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -805,17 +798,10 @@
         "order": 2,
         "label": "True mean difference",
         "help": "True difference in means.",
-        "localized": {
-          "ja": {
-            "label": "真の平均の差",
-            "help": "真の平均の差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -827,17 +813,10 @@
         "order": 3,
         "label": "Standard deviation",
         "help": "Standard deviation. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "標準偏差",
-            "help": "標準偏差。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -849,17 +828,10 @@
         "order": 4,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -871,17 +843,10 @@
         "order": 5,
         "label": "Power",
         "help": "Power of the test.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検定の検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -893,17 +858,10 @@
         "order": 6,
         "label": "Test type",
         "help": "`\"two.sample\"` (default), `\"one.sample\"` or `\"paired\"`.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類",
-            "help": "`\"two.sample\"` (既定)、`\"one.sample\"`、または `\"paired\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -915,17 +873,10 @@
         "order": 7,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default) or `\"one.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -937,17 +888,10 @@
         "order": 8,
         "label": "Count wrong-direction rejections",
         "help": "Two-sided: count the probability of rejecting in the wrong direction too. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "誤った方向の棄却を含める",
-            "help": "両側の場合、誤った方向で棄却する確率も含めます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -959,17 +903,10 @@
         "order": 9,
         "label": "Root-finding tolerance",
         "help": "Tolerance of the root finding. Default `eps^0.25`.",
-        "localized": {
-          "ja": {
-            "label": "求根の許容誤差",
-            "help": "求根の許容誤差。既定は `eps^0.25`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

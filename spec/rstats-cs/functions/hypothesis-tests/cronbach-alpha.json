@@ -398,16 +398,10 @@
         "order": 1,
         "label": "Item matrix",
         "help": "- An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects.",
-        "localized": {
-          "ja": {
-            "label": "項目行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -309,16 +309,10 @@
         "order": 1,
         "label": "Number of matrices",
         "help": "Number of Wishart random matrices to generate.",
-        "localized": {
-          "ja": {
-            "label": "行列の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -330,16 +324,10 @@
         "order": 2,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom of the Wishart distribution; must be at least the matrix dimension.",
-        "localized": {
-          "ja": {
-            "label": "自由度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -351,16 +339,10 @@
         "order": 3,
         "label": "Scale matrix",
         "help": "Positive-definite scale matrix.",
-        "localized": {
-          "ja": {
-            "label": "尺度行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

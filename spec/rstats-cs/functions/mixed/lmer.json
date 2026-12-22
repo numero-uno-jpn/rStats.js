@@ -1823,17 +1823,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"Reaction ~ Days + (Days | Subject)\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"Reaction ~ Days + (Days | Subject)\"` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1845,17 +1838,10 @@
         "order": 2,
         "label": "Data",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1867,17 +1853,10 @@
         "order": 3,
         "label": "REML estimation",
         "help": "Whether to minimise the REML criterion (default `true`) or the ML deviance (`false`). As in R's conditions, a\nnumber is `false` for 0 and `true` otherwise; `null` and other values (the strings `\"TRUE\"`, `\"FALSE\"` included)\nare TypeErrors. The result's `REML` is the boolean.",
-        "localized": {
-          "ja": {
-            "label": "REML 推定",
-            "help": "REML 基準を最小化するかどうかです (既定は `true`)。`false` の場合は ML の逸脱度を最小化します。R の条件と同じく、\n数値は 0 なら `false`、それ以外なら `true` です。`null` やそのほかの値 (文字列の `\"TRUE\"`、`\"FALSE\"` を含みます) は\nTypeError になります。結果の `REML` は真偽値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1889,17 +1868,10 @@
         "order": 4,
         "label": "Factor contrasts",
         "help": "A contrast per factor of the fixed-effects part: `\"contr.treatment\"` (default), `\"contr.sum\"`, `\"contr.helmert\"` or\n`\"contr.poly\"` (see {@link LmerContrastName}); the random-effects terms always use treatment contrasts. A name that\nis not a variable of the fixed-effects part (a grouping variable alone included) gives the warning\n`variable 'B' is absent, its contrast will be ignored`.",
-        "localized": {
-          "ja": {
-            "label": "因子の対比",
-            "help": "固定効果の部分の因子ごとの対比です: `\"contr.treatment\"` (既定)、`\"contr.sum\"`、`\"contr.helmert\"`、または\n`\"contr.poly\"` です ({@link LmerContrastName} を参照)。変量効果の項は常に処理対比を使います。固定効果の部分の変数でない名前\n(グループ化変数だけのものを含みます) は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1911,17 +1883,10 @@
         "order": 5,
         "label": "Factor level order",
         "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準の順序",
-            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1933,50 +1898,26 @@
         "order": 6,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drops rows with missing values; the default",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除きます (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throws an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drops such rows and pads per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "such行を除き、行ごとの出力に NaN を詰めます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1985,7 +1926,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1997,16 +1937,10 @@
         "order": 7,
         "label": "Prior weights",
         "help": "Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`\n(`null` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at\nleast 0; a row of weight 0 carries no information and is left out of the likelihood (its fitted value and\nresidual are still given; lme4 counts it, so that its log-likelihood is -Infinity: D1567).",
-        "localized": {
-          "ja": {
-            "label": "事前重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2018,16 +1952,10 @@
         "order": 8,
         "label": "Offset",
         "help": "An offset added to the linear predictor, as lme4's `offset`: one number per row of `data` (`null` or NaN is\nmissing), or the name of a numeric column. `offset()` terms of the formula add to it.",
-        "localized": {
-          "ja": {
-            "label": "オフセット"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2039,16 +1967,10 @@
         "order": 9,
         "label": "Subset",
         "help": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
-        "localized": {
-          "ja": {
-            "label": "部分集合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2060,16 +1982,10 @@
         "order": 10,
         "label": "Control",
         "help": "lme4's lmerControl() as an object, with R's names (see {@link MixedControl}): its checking options and the\nsingular-fit check change what the fit stops on, warns or tells about; the options of lme4's optimiser are\naccepted and change nothing (the estimate is the exact optimum).",
-        "localized": {
-          "ja": {
-            "label": "制御オプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2080,15 +1996,9 @@
         "widget": "union-input",
         "order": 11,
         "label": "Optimizer",
-        "localized": {
-          "ja": {
-            "label": "最適化手法"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2099,15 +2009,9 @@
         "widget": "checkbox",
         "order": 12,
         "label": "Restart at the edge",
-        "localized": {
-          "ja": {
-            "label": "境界での再開始"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2118,15 +2022,9 @@
         "widget": "number-input",
         "order": 13,
         "label": "Boundary tolerance",
-        "localized": {
-          "ja": {
-            "label": "境界の許容誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2137,15 +2035,9 @@
         "widget": "union-input",
         "order": 14,
         "label": "Calculate derivatives",
-        "localized": {
-          "ja": {
-            "label": "導関数を計算"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2156,15 +2048,9 @@
         "widget": "checkbox",
         "order": 15,
         "label": "Use the last parameters",
-        "localized": {
-          "ja": {
-            "label": "最後のパラメータを使用"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2175,15 +2061,9 @@
         "widget": "checkbox",
         "order": 16,
         "label": "Sparse X",
-        "localized": {
-          "ja": {
-            "label": "疎な X"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2194,15 +2074,9 @@
         "widget": "checkbox",
         "order": 17,
         "label": "Standardize X",
-        "localized": {
-          "ja": {
-            "label": "X を標準化"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2213,15 +2087,9 @@
         "widget": "union-input",
         "order": 18,
         "label": "Autoscale",
-        "localized": {
-          "ja": {
-            "label": "自動尺度調整"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2232,15 +2100,9 @@
         "widget": "select",
         "order": 19,
         "label": "Check observations against rank(Z)",
-        "localized": {
-          "ja": {
-            "label": "観測数と rank(Z) の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2251,15 +2113,9 @@
         "widget": "select",
         "order": 20,
         "label": "Check observations against levels",
-        "localized": {
-          "ja": {
-            "label": "観測数と水準数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2270,15 +2126,9 @@
         "widget": "select",
         "order": 21,
         "label": "Check at least 5 levels",
-        "localized": {
-          "ja": {
-            "label": "水準数 5 以上の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2289,15 +2139,9 @@
         "widget": "select",
         "order": 22,
         "label": "Check more than 1 level",
-        "localized": {
-          "ja": {
-            "label": "水準数 2 以上の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2308,15 +2152,9 @@
         "widget": "select",
         "order": 23,
         "label": "Check observations against random effects",
-        "localized": {
-          "ja": {
-            "label": "観測数と変量効果数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2327,15 +2165,9 @@
         "widget": "select",
         "order": 24,
         "label": "Check rank of X",
-        "localized": {
-          "ja": {
-            "label": "X の階数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2346,15 +2178,9 @@
         "widget": "select",
         "order": 25,
         "label": "Check scale of X",
-        "localized": {
-          "ja": {
-            "label": "X の尺度の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2365,15 +2191,9 @@
         "widget": "text-input",
         "order": 26,
         "label": "Check formula left-hand side",
-        "localized": {
-          "ja": {
-            "label": "式の左辺の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2384,15 +2204,9 @@
         "widget": "number-input",
         "order": 27,
         "label": "Convergence checks: maximum observations",
-        "localized": {
-          "ja": {
-            "label": "収束検査の観測数の上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2403,15 +2217,9 @@
         "widget": "number-input",
         "order": 28,
         "label": "Convergence checks: maximum parameters",
-        "localized": {
-          "ja": {
-            "label": "収束検査のパラメータ数の上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2422,15 +2230,9 @@
         "widget": "unknown",
         "order": 29,
         "label": "Gradient convergence check",
-        "localized": {
-          "ja": {
-            "label": "勾配の収束検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2441,15 +2243,9 @@
         "widget": "unknown",
         "order": 30,
         "label": "Hessian convergence check",
-        "localized": {
-          "ja": {
-            "label": "ヘッセ行列の収束検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2460,15 +2256,9 @@
         "widget": "union-input",
         "order": 31,
         "label": "Singular-fit check",
-        "localized": {
-          "ja": {
-            "label": "特異な当てはめの検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2479,15 +2269,9 @@
         "widget": "record-input",
         "order": 32,
         "label": "Optimizer control",
-        "localized": {
-          "ja": {
-            "label": "最適化の制御"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2498,15 +2282,9 @@
         "widget": "select",
         "order": 33,
         "label": "Model type",
-        "localized": {
-          "ja": {
-            "label": "モデルの種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2519,16 +2297,10 @@
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
         "label": "PIRLS tolerance",
-        "localized": {
-          "ja": {
-            "label": "PIRLS の許容誤差"
-          }
-        },
         "llmModel": "anthropic/claude-sonnet-5.5"
       },
       {
@@ -2538,16 +2310,10 @@
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
         "label": "Compute the deviance in C++",
-        "localized": {
-          "ja": {
-            "label": "逸脱度を C++ で計算"
-          }
-        },
         "llmModel": "anthropic/claude-sonnet-5.5"
       },
       {
@@ -2557,16 +2323,10 @@
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
         "label": "Initial step with nAGQ 0",
-        "localized": {
-          "ja": {
-            "label": "nAGQ 0 の初期ステップ"
-          }
-        },
         "llmModel": "anthropic/claude-sonnet-5.5"
       },
       {
@@ -2576,16 +2336,10 @@
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
         "label": "Check constant response",
-        "localized": {
-          "ja": {
-            "label": "定数の応答の検査"
-          }
-        },
         "llmModel": "anthropic/claude-sonnet-5.5"
       },
       {
@@ -2594,16 +2348,10 @@
         "order": 38,
         "label": "Starting theta",
         "help": "The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the\nresult's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has\nseveral local minima.",
-        "localized": {
-          "ja": {
-            "label": "θ の初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

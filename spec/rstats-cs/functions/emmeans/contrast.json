@@ -1450,17 +1450,10 @@
         "order": 1,
         "label": "Estimated marginal means",
         "help": "A grid from {@link emmeans} (or any grid).",
-        "localized": {
-          "ja": {
-            "label": "推定周辺平均",
-            "help": "{@link emmeans} によるグリッド (または任意のグリッド)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1472,17 +1465,10 @@
         "order": 2,
         "label": "Contrast method",
         "help": "The method, or coefficients by name (one per mean of a `by` group).",
-        "localized": {
-          "ja": {
-            "label": "対比の方法",
-            "help": "方法、または名前で指定する係数です (`by` の群の平均ごとに 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1494,17 +1480,10 @@
         "order": 3,
         "label": "By variables",
         "help": "The `by` variables (default: those of the grid).",
-        "localized": {
-          "ja": {
-            "label": "by 変数",
-            "help": "`by` の変数です (既定は参照グリッドのもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1516,17 +1495,10 @@
         "order": 4,
         "label": "P-value adjustment",
         "help": "The default adjustment of the summaries (default: the method's).",
-        "localized": {
-          "ja": {
-            "label": "p 値の調整",
-            "help": "要約の既定の調整です (既定は対比の方法に従います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1538,17 +1510,10 @@
         "order": 5,
         "label": "Reference level",
         "help": "The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it\noverrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last).",
-        "localized": {
-          "ja": {
-            "label": "参照水準",
-            "help": "trt.vs.ctrl・trt.vs.ctrl1・trt.vs.ctrlk・dunnett の参照水準です (1 始まりの位置または水準の名前)。与えると、emmeans と同じく\ntrt.vs.ctrl1 の最初の水準と trt.vs.ctrlk の最後の水準に代わります。既定は 1 (trt.vs.ctrlk では最後) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1560,17 +1525,10 @@
         "order": 6,
         "label": "Reverse pairwise differences",
         "help": "Reverse the order of pairwise differences (pairs and pairwise only).",
-        "localized": {
-          "ja": {
-            "label": "対比較の差を反転",
-            "help": "対比較の差の順序を逆にします (pairs と pairwise のみ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1582,17 +1540,10 @@
         "order": 7,
         "label": "Interaction contrasts",
         "help": "Interaction contrasts: one method per variable (or one for all).",
-        "localized": {
-          "ja": {
-            "label": "交互作用の対比",
-            "help": "交互作用の対比です: 変数ごとに 1 つの方法を指定します (または全体で 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1604,17 +1555,10 @@
         "order": 8,
         "label": "Simple contrast variables",
         "help": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
-        "localized": {
-          "ja": {
-            "label": "単純対比の変数",
-            "help": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1626,17 +1570,10 @@
         "order": 9,
         "label": "Excluded levels",
         "help": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
-        "localized": {
-          "ja": {
-            "label": "除外する水準",
-            "help": "対比から外す水準 (どの対比でも重み 0): `by` の群の中の平均の 1 から数えた位置、\nまたはそのラベル (R の `exclude`)。`include`、\"poly\"、与えた係数、`interaction` とは使えません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1648,17 +1585,10 @@
         "order": 10,
         "label": "Included levels",
         "help": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
-        "localized": {
-          "ja": {
-            "label": "対象の水準",
-            "help": "対比に使う水準で、ほかは外します (R の `include`、`exclude` の補集合)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1670,16 +1600,10 @@
         "order": 11,
         "label": "Combine the parts",
         "help": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
-        "localized": {
-          "ja": {
-            "label": "部分を 1 つの族に"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -188,16 +188,10 @@
         "order": 1,
         "label": "First proportion",
         "help": "Probability in the first group, in [0, 1].",
-        "localized": {
-          "ja": {
-            "label": "第1の比率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -209,16 +203,10 @@
         "order": 2,
         "label": "Second proportion",
         "help": "Probability in the second group, in [0, 1].",
-        "localized": {
-          "ja": {
-            "label": "第2の比率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

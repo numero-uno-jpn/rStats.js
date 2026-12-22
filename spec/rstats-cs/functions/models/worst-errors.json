@@ -82,16 +82,10 @@
         "order": 1,
         "label": "Quasi-variance result",
         "help": "Quasi-variance result returned by {@link qvcalc}.",
-        "localized": {
-          "ja": {
-            "label": "準分散の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

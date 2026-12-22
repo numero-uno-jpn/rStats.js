@@ -361,16 +361,10 @@
         "order": 1,
         "label": "Response values",
         "help": "Numeric response values.",
-        "localized": {
-          "ja": {
-            "label": "応答値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -382,16 +376,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group label for each response value.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -403,17 +391,10 @@
         "order": 3,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

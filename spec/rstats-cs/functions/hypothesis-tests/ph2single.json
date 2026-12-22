@@ -619,17 +619,10 @@
         "order": 1,
         "label": "Unacceptable response rate",
         "help": "The unacceptable response rate, in [0, 1).",
-        "localized": {
-          "ja": {
-            "label": "許容奏効率",
-            "help": "許容できない奏効率で、[0, 1) の値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -641,17 +634,10 @@
         "order": 2,
         "label": "Desirable response rate",
         "help": "The desirable response rate, in (pu, 1].",
-        "localized": {
-          "ja": {
-            "label": "望ましい奏効率",
-            "help": "望ましい奏効率で、(pu, 1] の値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -663,17 +649,10 @@
         "order": 3,
         "label": "Maximum type I error",
         "help": "The largest type I error, in (0, 1).",
-        "localized": {
-          "ja": {
-            "label": "第1種過誤の上限",
-            "help": "第 1 種の過誤の最大値で、(0, 1) の値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -685,17 +664,10 @@
         "order": 4,
         "label": "Maximum type II error",
         "help": "The largest type II error, in (0, 1).",
-        "localized": {
-          "ja": {
-            "label": "第2種過誤の上限",
-            "help": "第 2 種の過誤の最大値で、(0, 1) の値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -707,17 +679,10 @@
         "order": 5,
         "label": "Number of designs",
         "help": "The number of designs (R's `nsoln`). Default `5`.",
-        "localized": {
-          "ja": {
-            "label": "デザイン数",
-            "help": "デザインの数です (R の `nsoln`)。既定は `5`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -729,17 +694,10 @@
         "order": 6,
         "label": "Maximum sample size",
         "help": "The largest sample size searched. Default `5000`.",
-        "localized": {
-          "ja": {
-            "label": "最大標本サイズ",
-            "help": "探索する最大のサンプルサイズです。既定は `5000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

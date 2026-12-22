@@ -98,16 +98,10 @@
         "order": 1,
         "label": "Fitted GLM",
         "help": "Result returned by {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめた GLM"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

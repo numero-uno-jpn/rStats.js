@@ -734,16 +734,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric seasonal time series to decompose.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -755,17 +749,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "The seasonal period (R's frequency).",
-        "localized": {
-          "ja": {
-            "label": "季節周期",
-            "help": "季節周期です (R の frequency)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -777,17 +764,10 @@
         "order": 3,
         "label": "Seasonal span",
         "help": "The seasonal loess span (odd, >= 7 recommended; below 1 is 1, as R) or \"periodic\". Required, as R.",
-        "localized": {
-          "ja": {
-            "label": "季節スパン",
-            "help": "季節成分の loess のスパンです (奇数。7 以上を推奨。1 未満は、R と同じく 1)。または \"periodic\" です。R と同じく必須です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -799,17 +779,10 @@
         "order": 4,
         "label": "Seasonal degree",
         "help": "The degree of the seasonal loess. Default 0 (and 0 with a periodic `sWindow`).",
-        "localized": {
-          "ja": {
-            "label": "季節次数",
-            "help": "季節 loess の次数です。既定は 0 (`sWindow` が periodic の場合も 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -821,17 +794,10 @@
         "order": 5,
         "label": "Trend span",
         "help": "The span of the trend loess (made odd; below 1 is 1, as R). Default: from the period and `sWindow`.",
-        "localized": {
-          "ja": {
-            "label": "トレンドスパン",
-            "help": "トレンド loess のスパンです (奇数にします。1 未満は、R と同じく 1)。既定: 周期と `sWindow` から決めます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -843,17 +809,10 @@
         "order": 6,
         "label": "Trend degree",
         "help": "The degree of the trend loess. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "トレンド次数",
-            "help": "トレンド loess の次数です。既定は 1。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -865,17 +824,10 @@
         "order": 7,
         "label": "Low-pass span",
         "help": "The span of the low-pass loess (made odd; below 1 is 1, as R). Default: the period.",
-        "localized": {
-          "ja": {
-            "label": "低域通過スパン",
-            "help": "低域通過 loess のスパンです (奇数にします。1 未満は、R と同じく 1)。既定: 周期です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -887,17 +839,10 @@
         "order": 8,
         "label": "Low-pass degree",
         "help": "The degree of the low-pass loess. Default: `tDegree`.",
-        "localized": {
-          "ja": {
-            "label": "低域通過次数",
-            "help": "低域通過 loess の次数です。既定: `tDegree`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -909,17 +854,10 @@
         "order": 9,
         "label": "Seasonal step",
         "help": "The step between the points where the seasonal loess is evaluated (the rest are interpolated; below 1 is 1, as R). Default: a tenth of `sWindow`, rounded up.",
-        "localized": {
-          "ja": {
-            "label": "季節ステップ",
-            "help": "季節 loess を評価する点の間隔です (残りは補間します。1 未満は、R と同じく 1)。既定: `sWindow` の 10 分の 1 を切り上げた値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -931,17 +869,10 @@
         "order": 10,
         "label": "Trend step",
         "help": "The step of the trend loess (below 1 is 1, as R). Default: a tenth of its span, rounded up.",
-        "localized": {
-          "ja": {
-            "label": "トレンドステップ",
-            "help": "トレンド loess のステップです (1 未満は、R と同じく 1)。既定: そのスパンの 10 分の 1 を切り上げた値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -953,17 +884,10 @@
         "order": 11,
         "label": "Low-pass step",
         "help": "The step of the low-pass loess (below 1 is 1, as R). Default: a tenth of its span, rounded up.",
-        "localized": {
-          "ja": {
-            "label": "低域通過ステップ",
-            "help": "低域通過 loess のステップです (1 未満は、R と同じく 1)。既定: そのスパンの 10 分の 1 を切り上げた値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -975,17 +899,10 @@
         "order": 12,
         "label": "Robust fitting",
         "help": "Use robustness iterations. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "頑健な当てはめ",
-            "help": "頑健化の反復を使います。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -997,17 +914,10 @@
         "order": 13,
         "label": "Inner iterations",
         "help": "The number of inner (loess) iterations (truncated; below 1 leaves the components 0, as R). Default 1 with `robust`, otherwise 2.",
-        "localized": {
-          "ja": {
-            "label": "内側の反復回数",
-            "help": "内側の (loess の) 反復の回数です (切り捨て。1 未満では、R と同じく成分が 0 のままになります)。既定は `robust` の場合 1、それ以外は 2。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1019,17 +929,10 @@
         "order": 14,
         "label": "Outer iterations",
         "help": "The number of outer (robustness) iterations (truncated; below 0 is 0, as R). Default 15 with `robust`, otherwise 0.",
-        "localized": {
-          "ja": {
-            "label": "外側の反復回数",
-            "help": "外側の (頑健化の) 反復の回数です (切り捨て。0 未満は、R と同じく 0)。既定は `robust` の場合 15、それ以外は 0。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

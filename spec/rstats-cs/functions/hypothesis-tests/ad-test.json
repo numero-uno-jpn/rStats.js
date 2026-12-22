@@ -366,16 +366,10 @@
         "order": 1,
         "label": "Sample values",
         "help": "Numeric sample; `NaN` values are omitted. At least 8 observations are required.",
-        "localized": {
-          "ja": {
-            "label": "標本値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

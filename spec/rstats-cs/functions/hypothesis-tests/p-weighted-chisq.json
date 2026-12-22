@@ -115,16 +115,10 @@
         "order": 1,
         "label": "Threshold",
         "help": "Threshold for the weighted chi-squared sum.",
-        "localized": {
-          "ja": {
-            "label": "閾値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -136,16 +130,10 @@
         "order": 2,
         "label": "Eigenvalue weights",
         "help": "Nonnegative eigenvalue weights, one per chi-squared component.",
-        "localized": {
-          "ja": {
-            "label": "固有値の重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

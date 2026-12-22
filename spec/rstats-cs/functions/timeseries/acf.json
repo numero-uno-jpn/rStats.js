@@ -388,16 +388,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series (a vector or the matrix form accepted by the API).",
-        "localized": {
-          "ja": {
-            "label": "入力系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -409,50 +403,26 @@
         "order": 2,
         "label": "Statistic",
         "help": "Statistic to return: correlation, covariance or partial autocorrelation.",
-        "localized": {
-          "ja": {
-            "label": "統計量",
-            "help": "返す統計量です: 相関、共分散、または偏自己相関。"
-          }
-        },
         "choices": [
           {
             "value": "correlation",
             "help": "Autocorrelation, the default statistic",
-            "localized": {
-              "ja": {
-                "help": "自己相関 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "covariance",
             "help": "Autocovariance at each lag",
-            "localized": {
-              "ja": {
-                "help": "各ラグの自己共分散"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "partial",
             "help": "Partial autocorrelation at each lag",
-            "localized": {
-              "ja": {
-                "help": "各ラグの偏自己相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -461,7 +431,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -473,17 +442,10 @@
         "order": 3,
         "label": "Maximum lag",
         "help": "Maximum non-negative lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0\nafter that (below 1 for `type: \"partial\"`) is an error. Default floor(10 log10(n)).",
-        "localized": {
-          "ja": {
-            "label": "最大ラグ",
-            "help": "返すラグの最大値です (非負の値で、観測単位)。R と同じく n - 1 に制限され、0 に向かって切り捨てられます。その後で 0 未満 (`type: \"partial\"` では 1 未満) はエラーです。既定は floor(10 log10(n)) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -495,17 +457,10 @@
         "order": 4,
         "label": "Subtract mean",
         "help": "Whether to subtract the series mean before computing products.",
-        "localized": {
-          "ja": {
-            "label": "平均を差し引く",
-            "help": "積を計算する前に系列の平均を差し引くかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -517,37 +472,19 @@
         "order": 5,
         "label": "Missing values",
         "help": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "欠測値をエラーとするか、対ごとに除外するかを指定します (完全な対のないラグは、R の NA と同じく NaN。対の共分散を各系列自身の分散で割ると 1 を超えうるので、相関は R と同じく [-1, 1] に制限されます)。"
-          }
-        },
         "choices": [
           {
             "value": "fail",
             "help": "Throw an error when values are missing",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pass",
             "help": "Omit missing values pair by pair",
-            "localized": {
-              "ja": {
-                "help": "欠測値を対ごとに除外する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -556,7 +493,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -568,17 +504,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "Confidence level used for the white-noise bounds.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "白色雑音の境界に使用する信頼水準です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

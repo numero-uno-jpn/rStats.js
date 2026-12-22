@@ -107,17 +107,10 @@
         "order": 1,
         "label": "Warning handler",
         "help": "The function that receives the warnings, or `null` to stop passing them.",
-        "localized": {
-          "ja": {
-            "label": "警告ハンドラー",
-            "help": "警告を受け取る関数です。警告を渡すのをやめる場合は `null` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

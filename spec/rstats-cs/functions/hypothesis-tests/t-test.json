@@ -575,12 +575,6 @@
         "widget": "record-input",
         "label": "Group order",
         "help": "Formula form: the two levels of the grouping column in order; the first is the sample x.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "式の形: グループ化の列の 2 つの水準の順序。1 番目が標本 x です。"
-          }
-        },
         "order": 6
       }
     ]

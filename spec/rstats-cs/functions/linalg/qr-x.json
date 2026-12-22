@@ -254,17 +254,10 @@
         "order": 1,
         "label": "QR decomposition",
         "help": "A QR decomposition from {@link qr}.",
-        "localized": {
-          "ja": {
-            "label": "QR 分解",
-            "help": "{@link qr} が返す QR 分解です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -275,15 +268,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Complete basis",
-        "localized": {
-          "ja": {
-            "label": "完全な基底"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -294,15 +281,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Number of columns",
-        "localized": {
-          "ja": {
-            "label": "列数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

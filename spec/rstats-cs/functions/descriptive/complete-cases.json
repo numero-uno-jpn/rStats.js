@@ -149,17 +149,10 @@
         "order": 1,
         "label": "Data inputs",
         "help": "Data frames (objects of equal-length columns) or arrays, all with the same number of rows.",
-        "localized": {
-          "ja": {
-            "label": "入力データ",
-            "help": "データフレーム (同じ長さの列からなるオブジェクト) または配列で、すべて行数が同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

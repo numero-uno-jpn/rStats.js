@@ -239,6 +239,20 @@
           "tsType": "typescript",
           "type": "typescript"
         }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
       }
     ],
     "provenance": {
@@ -348,16 +362,10 @@
         "order": 1,
         "label": "Fit",
         "help": "A result of {@link rmaMh} or {@link rmaPeto}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

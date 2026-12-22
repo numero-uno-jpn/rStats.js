@@ -611,16 +611,10 @@
         "order": 1,
         "label": "Meta-analysis result",
         "help": "Meta-analysis result containing the study effect estimates, standard errors, and pooling method.",
-        "localized": {
-          "ja": {
-            "label": "メタ分析の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -632,75 +626,40 @@
         "order": 2,
         "label": "Test method",
         "help": "Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests.",
-        "localized": {
-          "ja": {
-            "label": "検定法"
-          }
-        },
         "choices": [
           {
             "value": "Egger",
             "help": "Regression of effect on precision; t test with k - 2 df",
-            "localized": {
-              "ja": {
-                "help": "効果量の精度への回帰による t 検定（自由度 k - 2）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Begg",
             "help": "Kendall's rank correlation of standardised deviations and variances",
-            "localized": {
-              "ja": {
-                "help": "標準化偏差と分散の Kendall の順位相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Thompson",
             "help": "REML meta-regression on standard error; z value with t p-value",
-            "localized": {
-              "ja": {
-                "help": "標準誤差に対する REML メタ回帰の z 値検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Harbord",
             "help": "Score-based regression for binary outcomes using 2 x 2 counts",
-            "localized": {
-              "ja": {
-                "help": "2 x 2 度数を用いた二値アウトカムのスコア回帰"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Peters",
             "help": "Weighted regression of log odds ratio on inverse sample size",
-            "localized": {
-              "ja": {
-                "help": "逆標本サイズに対する重み付き回帰"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -709,7 +668,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -721,16 +679,10 @@
         "order": 3,
         "label": "2 x 2 event counts",
         "help": "Per-study 2 x 2 event counts, required for Harbord and Peters.",
-        "localized": {
-          "ja": {
-            "label": "2 x 2 度数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

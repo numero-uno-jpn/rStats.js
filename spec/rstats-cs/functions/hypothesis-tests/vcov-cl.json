@@ -669,17 +669,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The result of {@link lm } or {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link lm} または {@link glm} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -691,17 +684,10 @@
         "order": 2,
         "label": "Clusters",
         "help": "The clusters: one label per input row of the fit (the rows the fit dropped for a missing value are dropped here\ntoo), an array or a typed array, or for multi-way clustering an array of such arrays, one per clustering\ndimension. Default: every observation its own cluster.",
-        "localized": {
-          "ja": {
-            "label": "クラスター",
-            "help": "クラスターです。当てはめの入力の行ごとに 1 つのラベルを指定します (当てはめが欠測値のために除いた行は、ここでも除きます)。\n配列または型付き配列です。多元のクラスター化の場合は、そのような配列の配列で、クラスター化の次元ごとに 1 つです。\n既定: 観測値ごとに、それぞれ単独のクラスター。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -713,76 +699,40 @@
         "order": 3,
         "label": "Covariance type",
         "help": "`\"HC0\"` (alias `\"HC\"`), `\"HC1\"`, `\"HC2\"` or `\"HC3\"`. Default `\"HC1\"` for an lm fit and `\"HC0\"` for a glm fit, as sandwich.",
-        "localized": {
-          "ja": {
-            "label": "共分散の型",
-            "help": "型です: `\"HC0\"` (別名 `\"HC\"`)、`\"HC1\"`、`\"HC2\"`、または `\"HC3\"`。既定は、lm の当てはめでは `\"HC1\"`、glm の当てはめでは `\"HC0\"` です (sandwich と同じ)。"
-          }
-        },
         "choices": [
           {
             "value": "HC",
             "help": "Alias of HC0, the basic sandwich",
-            "localized": {
-              "ja": {
-                "help": "HC0 の別名です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC0",
             "help": "Basic sandwich without small-sample adjustment",
-            "localized": {
-              "ja": {
-                "help": "小標本調整のない基本的なサンドイッチです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC1",
             "help": "HC0 scaled by (n - 1) / (n - k)",
-            "localized": {
-              "ja": {
-                "help": "(n - 1) / (n - k) を掛けた HC0 です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC2",
             "help": "Leverage-adjusted residuals, symmetric Bell-McCaffrey form",
-            "localized": {
-              "ja": {
-                "help": "レバレッジで調整した残差による、対称な Bell-McCaffrey 形です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC3",
             "help": "Leave-one-cluster-out jackknife residuals",
-            "localized": {
-              "ja": {
-                "help": "1 クラスターを除いたジャックナイフの残差です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -791,7 +741,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -803,17 +752,10 @@
         "order": 4,
         "label": "Cluster adjustment",
         "help": "Multiply each clustering term by G / (G - 1), G its number of clusters. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "クラスター調整",
-            "help": "クラスター化の各項に G / (G - 1) を掛けます。G はそのクラスターの数です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -825,17 +767,10 @@
         "order": 5,
         "label": "Zero-cluster intersection",
         "help": "Multi-way clustering: use clusters of one observation for the intersection of all dimensions, without the\nadjustments G / (G - 1) and HC1's (n - 1) / (n - k); with one dimension (as R) its clusters without those\nadjustments. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "多元の 0 クラスター",
-            "help": "多元のクラスター化: すべての次元の交わりには、観測値 1 つからなるクラスターを使い、G / (G - 1) と HC1 の (n - 1) / (n - k) の調整は行いません。次元が 1 つのときは (R と同じく) そのクラスターを使い、それらの調整は行いません。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -847,17 +782,10 @@
         "order": 6,
         "label": "Fix negative eigenvalues",
         "help": "Set negative eigenvalues of the result to 0. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "負の固有値を修正",
-            "help": "結果の負の固有値を 0 にします。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -869,17 +797,10 @@
         "order": 7,
         "label": "Return full sandwich",
         "help": "Return the sandwich (default `true`) or the meat only (`false`).",
-        "localized": {
-          "ja": {
-            "label": "サンドイッチ全体を返す",
-            "help": "サンドイッチ全体 (既定は `true`) か、meat (中央の行列) のみ (`false`) を返します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -275,16 +275,10 @@
         "order": 1,
         "label": "Loadings matrix",
         "help": "Loadings matrix, with variables in rows and factors in columns.",
-        "localized": {
-          "ja": {
-            "label": "負荷量行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -296,17 +290,10 @@
         "order": 2,
         "label": "Kaiser normalisation",
         "help": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "Kaiser の正規化",
-            "help": "Kaiser の正規化です (回転中、各行を単位長にスケーリングします)。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -318,17 +305,10 @@
         "order": 3,
         "label": "Convergence tolerance",
         "help": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "反復を止める、基準の増加の相対許容誤差です。既定は `1e-5` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

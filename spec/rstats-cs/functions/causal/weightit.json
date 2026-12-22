@@ -1129,16 +1129,10 @@
         "order": 1,
         "label": "Treatment assignment",
         "help": "- the binary treatment assignment, one value per unit.",
-        "localized": {
-          "ja": {
-            "label": "処置の割り当て"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1150,16 +1144,10 @@
         "order": 2,
         "label": "Covariates",
         "help": "- named numeric or categorical covariate columns.",
-        "localized": {
-          "ja": {
-            "label": "共変量"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1171,76 +1159,40 @@
         "order": 3,
         "label": "Weighting method",
         "help": "How the weights are estimated (default `\"glm\"`): see {@link weightit}.",
-        "localized": {
-          "ja": {
-            "label": "重みの推定手法",
-            "help": "重みの推定の仕方です (既定は `\"glm\"`): {@link weightit} を参照してください。"
-          }
-        },
         "choices": [
           {
             "value": "glm",
             "help": "Propensity score from a binomial glm; inverse-probability weights",
-            "localized": {
-              "ja": {
-                "help": "二項 glm による傾向スコアと逆確率重み"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cbps",
             "help": "Just-identified covariate balancing propensity score",
-            "localized": {
-              "ja": {
-                "help": "ちょうど識別される共変量バランシング傾向スコア"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ipt",
             "help": "Inverse probability tilting per weighted group",
-            "localized": {
-              "ja": {
-                "help": "群ごとの逆確率傾斜"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ebal",
             "help": "Entropy balancing to target covariate means",
-            "localized": {
-              "ja": {
-                "help": "目標の共変量平均へのエントロピーバランシング"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ps",
             "help": "Alias of glm in the summary; not accepted by the validation",
-            "localized": {
-              "ja": {
-                "help": "要約での glm の別名です。検証では受け付けません"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1249,7 +1201,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1261,63 +1212,33 @@
         "order": 4,
         "label": "Propensity score link",
         "help": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
-        "localized": {
-          "ja": {
-            "label": "傾向スコアのリンク",
-            "help": "傾向スコアのモデルのリンクです: glm では `\"logit\"` (既定)、`\"probit\"`、`\"cauchit\"` または `\"cloglog\"`、cbps では `\"logit\"` または `\"probit\"`、ipt では `\"logit\"` です。ebal にはありません。"
-          }
-        },
         "choices": [
           {
             "value": "logit",
             "help": "Logit link; the default for every method that takes a link",
-            "localized": {
-              "ja": {
-                "help": "ロジットリンク (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Probit link; for glm and cbps",
-            "localized": {
-              "ja": {
-                "help": "プロビットリンク (glm と cbps)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cauchit",
             "help": "Cauchit link; for glm only",
-            "localized": {
-              "ja": {
-                "help": "コーシーリンク (glm のみ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cloglog",
             "help": "Complementary log-log link; for glm only",
-            "localized": {
-              "ja": {
-                "help": "補対数対数リンク (glm のみ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1326,7 +1247,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1338,63 +1258,33 @@
         "order": 5,
         "label": "Estimand",
         "help": "The estimand (default `\"ATE\"`). ipt and ebal do not allow `\"ATO\"`.",
-        "localized": {
-          "ja": {
-            "label": "推定対象",
-            "help": "推定対象です (既定は `\"ATE\"`)。ipt と ebal は `\"ATO\"` を受け付けません。"
-          }
-        },
         "choices": [
           {
             "value": "ATT",
             "help": "Average effect on the treated",
-            "localized": {
-              "ja": {
-                "help": "処置群の平均処置効果"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATE",
             "help": "Average treatment effect over the whole sample",
-            "localized": {
-              "ja": {
-                "help": "標本全体の平均処置効果"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATC",
             "help": "Average effect on the controls",
-            "localized": {
-              "ja": {
-                "help": "対照群の平均処置効果"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATO",
             "help": "Overlap weights; not for ipt or ebal",
-            "localized": {
-              "ja": {
-                "help": "重複重み (ipt と ebal では不可)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1403,7 +1293,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1415,17 +1304,10 @@
         "order": 6,
         "label": "Stabilize weights",
         "help": "Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning\nby the other methods, an error with another estimand, as R). Default false.",
-        "localized": {
-          "ja": {
-            "label": "重みの安定化",
-            "help": "重みに、標本の中で単位の群が占める割合を掛けます (glm の ATE だけです。R と同じく、ほかの手法では警告を出して無視し、ほかの推定対象ではエラーです)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1437,17 +1319,10 @@
         "order": 7,
         "label": "Treatment level order",
         "help": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
-        "localized": {
-          "ja": {
-            "label": "処置の水準の順序",
-            "help": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

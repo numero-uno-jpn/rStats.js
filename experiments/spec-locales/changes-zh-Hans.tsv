@@ -1,0 +1,45 @@
+id	before	after
+dinvgamma:alpha:label	显著性水平 alpha	α
+epiSsequb:options.power:label	目标幂次	目标检验效能
+epiSsequc:options.power:label	目标幂次	目标检验效能
+epiSsninfb:options.power:label	目标幂次	目标检验效能
+epiSsninfc:options.power:label	目标幂次	目标检验效能
+epiSssupb:options.power:label	目标幂次	目标检验效能
+epiSssupc:options.power:label	目标幂次	目标检验效能
+gsdesignBinomial:options.power:label	幂	检验效能
+gsdesignNormal:options.power:label	幂	检验效能
+gsdesignSurvival:options.power:label	幂	检验效能
+metabias:options.method:label	待评价方法	检验方法
+nextn:factors:help	结果长度允许的整数因子（每个至少为 2）。	结果长度允许的整数因数（每个至少为 2）。
+nextn:factors:label	因子	因数
+numDEpi:power:label	目标幂次	目标检验效能
+pinvgamma:alpha:label	显著性水平 alpha	α
+powerAnovaTest:options.power:label	幂	检验效能
+powerFree1wayTest:options.power:label	目标幂次	目标检验效能
+powerPropTest:options.power:label	幂	检验效能
+powerRocTest:options.correct:help	两条曲线：McClish 校正（与 pROC 一致，会报错：功效对其无定义）。	两条曲线：McClish 校正（与 pROC 一致，会报错：检验效能对其无定义）。
+powerRocTest:options.power:help	功效。留空则计算该值。	检验效能。留空则计算该值。
+powerRocTest:options.power:label	幂	检验效能
+powerRocTest:sig-01:options:help	所需计算的功效、样本量、显著性水平、目标 AUC，以及方差/备择假设设置。	所需计算的检验效能、样本量、显著性水平、目标 AUC，以及方差/备择假设设置。
+powerTTest:options.power:label	幂	检验效能
+pwr2p2nTest:options.power:label	幂	检验效能
+pwr2pTest:options.power:label	幂	检验效能
+pwrAnovaTest:options.power:label	幂	检验效能
+pwrChisqTest:options.power:label	幂	检验效能
+pwrF2Test:options.power:label	幂	检验效能
+pwrNormTest:options.power:label	幂	检验效能
+pwrPTest:options.power:label	幂	检验效能
+pwrRTest:options.power:label	幂	检验效能
+pwrT2nTest:options.power:label	幂	检验效能
+pwrTTest:options.power:label	幂	检验效能
+qinvgamma:alpha:label	显著性水平 alpha	α
+rocTest:options.method:label	待评价方法	检验方法
+ssizeCT:power:label	目标幂次	目标检验效能
+ssizeEpi:power:label	目标幂次	目标检验效能
+ssizeEpiInt:power:help	幂次	检验效能
+ssizeEpiInt:power:label	幂	检验效能
+ssizePaired2x2:power:label	目标幂次	目标检验效能
+ssizeStratify:power:help	幂次	检验效能
+ssizeStratify:power:label	幂	检验效能
+wpCorrelation:options.power:label	幂	检验效能
+wpRmanova:options.power:label	幂	检验效能

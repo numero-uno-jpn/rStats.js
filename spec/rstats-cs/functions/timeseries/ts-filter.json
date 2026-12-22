@@ -316,16 +316,10 @@
         "order": 1,
         "label": "Series",
         "help": "Input time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -337,16 +331,10 @@
         "order": 2,
         "label": "Filter coefficients",
         "help": "Filter coefficients, applied in the order described by the selected filtering method.",
-        "localized": {
-          "ja": {
-            "label": "フィルタ係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -358,36 +346,19 @@
         "order": 3,
         "label": "Filter method",
         "help": "Filtering method: finite convolution or recursive filtering.",
-        "localized": {
-          "ja": {
-            "label": "フィルタ方式"
-          }
-        },
         "choices": [
           {
             "value": "convolution",
             "help": "Finite moving-sum filter over neighbouring observations",
-            "localized": {
-              "ja": {
-                "help": "近傍の観測値に対する有限の畳み込みフィルタ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "recursive",
             "help": "Filter feeding back earlier outputs, starting from init",
-            "localized": {
-              "ja": {
-                "help": "過去の出力を再帰的に用いるフィルタ（init から開始）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -396,7 +367,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -408,16 +378,10 @@
         "order": 4,
         "label": "Filter sides",
         "help": "For convolution, 1 is one-sided and 2 is centered.",
-        "localized": {
-          "ja": {
-            "label": "フィルタの側"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -429,16 +393,10 @@
         "order": 5,
         "label": "Circular wrap",
         "help": "Whether convolution wraps values around the ends of the series.",
-        "localized": {
-          "ja": {
-            "label": "循環処理"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -450,16 +408,10 @@
         "order": 6,
         "label": "Initial values",
         "help": "Initial past outputs for recursive filtering, most recent value first.",
-        "localized": {
-          "ja": {
-            "label": "初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

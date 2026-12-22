@@ -172,16 +172,10 @@
         "order": 1,
         "label": "Argument x",
         "help": "- Argument, `x >= 0` (`NaN` for negative `x`).",
-        "localized": {
-          "ja": {
-            "label": "引数 x"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -193,16 +187,10 @@
         "order": 2,
         "label": "Order nu",
         "help": "- Order, any real number (`K(x, -nu) = K(x, nu)`).",
-        "localized": {
-          "ja": {
-            "label": "次数 nu"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -214,17 +202,10 @@
         "order": 3,
         "label": "Exponentially scaled",
         "help": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "指数スケール",
-            "help": "`true` の場合は、`exp(-x) I(x, nu)` (`besselI` の場合) または `exp(x) K(x, nu)` (`besselK` の場合) を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

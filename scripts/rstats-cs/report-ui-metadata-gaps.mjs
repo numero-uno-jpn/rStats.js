@@ -73,8 +73,6 @@ for (const fn of manifest.functions) {
       if (!control.help?.trim()) addGap(fn, overload, control, "missing-help");
       if (control.source === "typescript") addGap(fn, overload, control, "type-only-metadata");
       if (control.defaultConflict === true) addGap(fn, overload, control, "default-conflict");
-      if (!control.localized?.ja?.label) addGap(fn, overload, control, "missing-ja-label");
-      if (control.help?.trim() && !control.localized?.ja?.help) addGap(fn, overload, control, "missing-ja-help");
       contractCoverage.visibleWhen += control.visibleWhen ? 1 : 0;
       contractCoverage.ranges += control.constraintSource ? 1 : 0;
     }

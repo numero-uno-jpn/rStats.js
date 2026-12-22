@@ -182,16 +182,10 @@
         "order": 1,
         "label": "Category frequencies",
         "help": "Category frequencies, as a numeric vector or a name-to-frequency record.",
-        "localized": {
-          "ja": {
-            "label": "カテゴリ度数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -203,16 +197,10 @@
         "order": 2,
         "label": "Category names",
         "help": "Optional category labels corresponding to the values.",
-        "localized": {
-          "ja": {
-            "label": "カテゴリ名"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

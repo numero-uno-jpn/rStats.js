@@ -1455,16 +1455,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`: the fixed part as for {@link coxph }(strata() included), random terms `(1 | g)` (an intercept per level), `(1 + x | g)` (a correlated intercept and\nslope), `(x | g)` (a slope only: no intercept is implied, as coxme), `(1 | a/b)` (nested: the terms `a/b` and\n`a`), several terms (crossed) and `(x + z | 1)` (shrinkage of covariates, one variance).",
-        "localized": {
-          "ja": {
-            "label": "モデルの式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1476,17 +1470,10 @@
         "order": 2,
         "label": "Data",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1498,37 +1485,19 @@
         "order": 3,
         "label": "Tie handling",
         "help": "Handling of tied event times. Default `\"efron\"`.",
-        "localized": {
-          "ja": {
-            "label": "同時刻の扱い",
-            "help": "同じ時刻に起きたイベントの扱いです。既定は `\"efron\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "efron",
             "help": "Efron approximation for tied event times (default)",
-            "localized": {
-              "ja": {
-                "help": "同時刻イベントに対する Efron 近似 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "breslow",
             "help": "Breslow approximation for tied event times",
-            "localized": {
-              "ja": {
-                "help": "同時刻イベントに対する Breslow 近似"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1537,7 +1506,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1549,17 +1517,10 @@
         "order": 4,
         "label": "Case weights",
         "help": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "観測値の重みです: `data` の行と並ぶ配列、または列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1571,17 +1532,10 @@
         "order": 5,
         "label": "Contrasts",
         "help": "A contrast per factor of the fixed part (default `\"contr.treatment\"`).",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "固定部分の因子ごとの対比です (既定は `\"contr.treatment\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1593,17 +1547,10 @@
         "order": 6,
         "label": "Fixed variances",
         "help": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the variances followed by the correlations (by column of the\nlower triangle), as R's `vfixed = list(...)`.",
-        "localized": {
-          "ja": {
-            "label": "固定する分散",
-            "help": "固定する分散です。`varCorr` の順に、変量効果の項ごとに 1 つずつ指定します (推定する項は `null`)。1 つの分散の項では数値を、\n相関のある項では分散に続けて相関を (下三角の列ごとに) 指定します。R の `vfixed = list(...)` と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1615,17 +1562,10 @@
         "order": 7,
         "label": "Starting variances",
         "help": "Starting variances, in the same form as `vfixed` (default: the best of a grid of R's `varinit`).",
-        "localized": {
-          "ja": {
-            "label": "初期の分散",
-            "help": "初期の分散です。`vfixed` と同じ形です (既定は、R の `varinit` の格子のうち最も良いもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1637,17 +1577,10 @@
         "order": 8,
         "label": "Sparse approximation",
         "help": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",
-        "localized": {
-          "ja": {
-            "label": "疎近似",
-            "help": "coxme の疎近似 `[minLevels, maxShare]` (既定は `[50, 0.02]` で、R と同じです) です。`false` の場合は、厳密な\nLaplace 近似です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1659,17 +1592,10 @@
         "order": 9,
         "label": "Iteration control",
         "help": "Control of the inner Newton-Raphson iterations.",
-        "localized": {
-          "ja": {
-            "label": "反復の制御",
-            "help": "内側の Newton-Raphson 法の反復の制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1681,50 +1607,26 @@
         "order": 10,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力を NaN で埋める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1733,7 +1635,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1745,17 +1646,10 @@
         "order": 11,
         "label": "Factor level order",
         "help": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): the event column of `Surv()` takes `[<censored value>, <event\nvalue>]` (exactly two, R's `Surv(time, status == <event value>)`; a value not listed is missing, its row dropped,\nas in R), a factor of the fixed part the order of its levels (the first the reference).",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です): `Surv()` のイベントの列は `[<censored value>, <event\nvalue>]` を取り (ちょうど 2 つ。R の `Surv(time, status == <event value>)`。並べていない値は欠測で、その行を除きます。\nR と同じです)、固定部分の因子は水準の順序を取ります (1 番目が基準)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

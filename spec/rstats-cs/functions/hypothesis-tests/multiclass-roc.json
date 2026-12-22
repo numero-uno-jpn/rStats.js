@@ -640,17 +640,10 @@
         "order": 1,
         "label": "Class labels",
         "help": "The class of each observation (numbers, strings or booleans; `null` or `NaN` for a missing one).",
-        "localized": {
-          "ja": {
-            "label": "クラスラベル",
-            "help": "各観測値のクラスです (数値、文字列、真偽値。欠測は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -662,17 +655,10 @@
         "order": 2,
         "label": "Predictor or class scores",
         "help": "One predictor, or the scores of the classes as an object of columns named by the classes.",
-        "localized": {
-          "ja": {
-            "label": "説明変数またはクラスごとのスコア",
-            "help": "1 つの説明変数、またはクラスの名前の列からなるオブジェクトとしてのクラスごとのスコアです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -684,17 +670,10 @@
         "order": 3,
         "label": "Classes compared",
         "help": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
-        "localized": {
-          "ja": {
-            "label": "比較するクラス",
-            "help": "比べるクラス (2 つ以上) で、この順に扱います。既定は応答のすべての水準で、{@link roc} と同じ順に\n並べます。クラスごとのスコアの場合、比べるクラスは列のあるクラスで、列の順です (スコアのない\nクラスと、クラスでない列は、pROC の警告とともに除きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -706,50 +685,26 @@
         "order": 4,
         "label": "Direction",
         "help": "One predictor: `\"auto\"` (default; each pair's direction by pROC's median rule), `\"<\"` or `\">\"`. Scores per class:\n`\">\"` (default; a class's own score is higher for its members) or `\"<\"`.",
-        "localized": {
-          "ja": {
-            "label": "向き",
-            "help": "説明変数が 1 つの場合: `\"auto\"` (既定。各組の向きを pROC の中央値の規則で決めます)、`\"<\"`、`\">\"`。クラスごとのスコアの場合:\n`\">\"` (既定。クラス自身のスコアがそのクラスの観測値で高い) または `\"<\"`。"
-          }
-        },
         "choices": [
           {
             "value": "auto",
             "help": "One predictor only: each pair's direction by pROC's median rule",
-            "localized": {
-              "ja": {
-                "help": "説明変数が 1 つの場合のみ: 各組の向きを pROC の中央値の規則で決めます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "<",
             "help": "Fixed direction; scores per class use their complements",
-            "localized": {
-              "ja": {
-                "help": "向きを固定します。クラスごとのスコアでは補数を使います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": ">",
             "help": "Scores per class default: a class's own score is higher for its members",
-            "localized": {
-              "ja": {
-                "help": "クラスごとのスコアの既定: クラス自身のスコアがそのクラスの観測値で高い"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -758,7 +713,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

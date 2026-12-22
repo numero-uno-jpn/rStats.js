@@ -126,16 +126,10 @@
         "order": 1,
         "label": "Meta-analysis result",
         "help": "Meta-analysis result for which study-level heterogeneity and influence coordinates are computed.",
-        "localized": {
-          "ja": {
-            "label": "メタ分析結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

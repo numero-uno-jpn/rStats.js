@@ -96,17 +96,10 @@
         "order": 1,
         "label": "Input value",
         "help": "A number >= 0.",
-        "localized": {
-          "ja": {
-            "label": "入力値",
-            "help": "0 以上の数値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

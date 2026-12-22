@@ -394,16 +394,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -415,36 +409,19 @@
         "order": 2,
         "label": "Deterministic component",
         "help": "Deterministic component in the KPSS regression: level or level plus trend.",
-        "localized": {
-          "ja": {
-            "label": "決定項"
-          }
-        },
         "choices": [
           {
             "value": "level",
             "help": "Regress residuals on a constant only",
-            "localized": {
-              "ja": {
-                "help": "定数のみに回帰して残差を求める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "trend",
             "help": "Regress residuals on a constant and linear trend",
-            "localized": {
-              "ja": {
-                "help": "定数と線形トレンドに回帰して残差を求める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -453,7 +430,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -465,16 +441,10 @@
         "order": 3,
         "label": "Truncation lag",
         "help": "Truncation lag used in the long-run variance estimate.",
-        "localized": {
-          "ja": {
-            "label": "打ち切りラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

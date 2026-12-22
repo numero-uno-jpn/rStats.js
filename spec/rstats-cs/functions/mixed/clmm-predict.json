@@ -573,17 +573,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link clmm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link clmm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -595,17 +588,10 @@
         "order": 2,
         "label": "New data",
         "help": "New data; omitted for the fitted rows.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しいデータです。省略した場合は当てはめた行に対して予測します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -617,63 +603,33 @@
         "order": 3,
         "label": "Prediction type",
         "help": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"prob\"` (既定)、`\"class\"`、`\"cum.prob\"`、または `\"linear.predictor\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "prob",
             "help": "Probability of each response category (default)",
-            "localized": {
-              "ja": {
-                "help": "各反応カテゴリの確率 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "class",
             "help": "Most probable response category",
-            "localized": {
-              "ja": {
-                "help": "最も確率の高い反応カテゴリ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cum.prob",
             "help": "Cumulative probability of each response category",
-            "localized": {
-              "ja": {
-                "help": "各反応カテゴリの累積確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "linear.predictor",
             "help": "Linear predictor of the cumulative link model",
-            "localized": {
-              "ja": {
-                "help": "累積リンクモデルの線形予測子"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -682,7 +638,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -694,17 +649,10 @@
         "order": 4,
         "label": "Conditional modes",
         "help": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
-        "localized": {
-          "ja": {
-            "label": "条件付きモード",
-            "help": "変量効果の条件付きモードを含めます (当てはめに含まれない水準は 0 になります)。既定は false で、その場合は母集団の予測 (変量効果は 0) になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

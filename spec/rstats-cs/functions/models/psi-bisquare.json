@@ -261,17 +261,10 @@
         "order": 1,
         "label": "Standardised residuals",
         "help": "Standardised residuals.",
-        "localized": {
-          "ja": {
-            "label": "標準化残差",
-            "help": "標準化残差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -283,17 +276,10 @@
         "order": 2,
         "label": "Derivative",
         "help": "Return the derivative of psi instead of psi(u)/u. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "導関数",
-            "help": "ψ(u)/u の代わりに ψ の導関数を返すかどうかです。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -305,17 +291,10 @@
         "order": 3,
         "label": "Tuning constant",
         "help": "Tuning constant. Default 4.685.",
-        "localized": {
-          "ja": {
-            "label": "調整定数",
-            "help": "調整定数です。既定は 4.685 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

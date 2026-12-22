@@ -207,16 +207,10 @@
         "order": 1,
         "label": "Network meta-analysis result",
         "help": "Result returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "ネットワークメタanalysis結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -227,15 +221,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Random-effects model",
-        "localized": {
-          "ja": {
-            "label": "ランダム効果モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -246,36 +234,19 @@
         "widget": "select",
         "order": 3,
         "label": "Desirable direction",
-        "localized": {
-          "ja": {
-            "label": "望ましい方向"
-          }
-        },
         "choices": [
           {
             "value": "desirable",
             "help": "Small effect values are better (default)",
-            "localized": {
-              "ja": {
-                "help": "小さい値ほど望ましい (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "undesirable",
             "help": "Large effect values are better",
-            "localized": {
-              "ja": {
-                "help": "大きい値ほど望ましい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -283,7 +254,6 @@
           "argument": "scaffold",
           "choices": "llm",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -553,16 +553,10 @@
         "order": 1,
         "label": "Quality data",
         "help": "Matrix or array of subgroup matrices containing the multivariate quality-control observations.",
-        "localized": {
-          "ja": {
-            "label": "品質データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -574,37 +568,19 @@
         "order": 2,
         "label": "Chart type",
         "help": "`\"T2\"` (subgrouped data, default when data is a list of matrices) or `\"T2.single\"` (one row per observation).",
-        "localized": {
-          "ja": {
-            "label": "管理図の種類",
-            "help": "`\"T2\"` (群のあるデータ。data が行列のリストのときの既定) または `\"T2.single\"` (観測値ごとに 1 行) です。"
-          }
-        },
         "choices": [
           {
             "value": "T2",
             "help": "Subgroup means; one matrix per variable, rows are groups",
-            "localized": {
-              "ja": {
-                "help": "群の平均。変数ごとに 1 つの行列で、行が群"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "T2.single",
             "help": "Individual observations; one row per observation",
-            "localized": {
-              "ja": {
-                "help": "個別の観測値。観測値ごとに 1 行"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -613,7 +589,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -625,17 +600,10 @@
         "order": 3,
         "label": "Center",
         "help": "The center of the variables (default estimated); for `\"T2.single\"` the covariance estimated is about it.",
-        "localized": {
-          "ja": {
-            "label": "中心",
-            "help": "変数の中心です (既定は推定)。`\"T2.single\"` では、推定する共分散はその中心のまわりのものです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -647,17 +615,10 @@
         "order": 4,
         "label": "Covariance matrix",
         "help": "The covariance matrix of the variables (default estimated).",
-        "localized": {
-          "ja": {
-            "label": "共分散行列",
-            "help": "変数の共分散行列です (既定は推定)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -669,17 +630,10 @@
         "order": 5,
         "label": "Prediction limits",
         "help": "Compute the prediction (phase II) limits too (default false).",
-        "localized": {
-          "ja": {
-            "label": "予測限界",
-            "help": "予測限界 (第 II 相) も計算します (既定は false)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -691,17 +645,10 @@
         "order": 6,
         "label": "Additional groups",
         "help": "Further groups (rows) charted with the phase I center and covariance.",
-        "localized": {
-          "ja": {
-            "label": "追加の群",
-            "help": "第 I 相の中心と共分散で描く追加の群 (行) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -713,17 +660,10 @@
         "order": 7,
         "label": "Confidence level",
         "help": "The confidence level of the limits, in (0, 1) (default (1 - 0.0027)^p).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "管理限界の信頼水準で、(0, 1) の範囲です (既定は (1 - 0.0027)^p)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

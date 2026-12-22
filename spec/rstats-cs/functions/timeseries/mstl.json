@@ -533,16 +533,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to decompose.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -554,16 +548,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period. Default 1 (no seasonal component).",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -575,16 +563,10 @@
         "order": 3,
         "label": "Seasonal window",
         "help": "Seasonal LOESS window, or \"periodic\" for a fixed seasonal pattern.",
-        "localized": {
-          "ja": {
-            "label": "季節ウィンドウ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -596,16 +578,10 @@
         "order": 4,
         "label": "Robust fitting",
         "help": "Use robust STL fitting. Default false.",
-        "localized": {
-          "ja": {
-            "label": "ロバストフィッティング"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

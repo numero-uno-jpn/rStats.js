@@ -175,17 +175,10 @@
         "order": 1,
         "label": "Seed",
         "help": "A 32-bit integer. Fractions are truncated toward zero.",
-        "localized": {
-          "ja": {
-            "label": "シード値",
-            "help": "32 ビットの整数。小数は 0 に向かって切り捨てられます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

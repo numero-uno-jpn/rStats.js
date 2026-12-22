@@ -338,16 +338,10 @@
         "order": 1,
         "label": "Variable values",
         "help": "- the variable values for the two groups.",
-        "localized": {
-          "ja": {
-            "label": "変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -359,16 +353,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "- the two group labels, one per observation.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -380,17 +368,10 @@
         "order": 3,
         "label": "Categorical variable",
         "help": "Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false.",
-        "localized": {
-          "ja": {
-            "label": "カテゴリー変数として扱う",
-            "help": "`x` をカテゴリ変数として扱います (tableone の `factorVars`)。数値または文字列を水準とします。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,17 +383,10 @@
         "order": 4,
         "label": "Group order",
         "help": "The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by\ntheir text; the empty string is missing): any other value is an error. (The SMD is the same in either order.)",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "2 つの群を順に並べたもので、`{ group: [<first>, <second>] }` です。R の `factor(group, levels = ...)` と同じです (値は\n文字で照合し、空文字は欠測です)。ほかの値はエラーです。(SMD はどちらの順序でも同じです。)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

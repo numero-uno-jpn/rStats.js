@@ -589,17 +589,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link polr}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link polr} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -611,37 +604,19 @@
         "order": 2,
         "label": "Interval method",
         "help": "Interval method. Default \"profile\".",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "区間の方法です。既定は \"profile\" です。"
-          }
-        },
         "choices": [
           {
             "value": "wald",
             "help": "Wald intervals from the covariance matrix",
-            "localized": {
-              "ja": {
-                "help": "共分散行列に基づく Wald 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "profile",
             "help": "Profile-likelihood intervals (default)",
-            "localized": {
-              "ja": {
-                "help": "プロファイル尤度による区間（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -650,7 +625,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -662,17 +636,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -684,17 +651,10 @@
         "order": 4,
         "label": "Parameters",
         "help": "Slope names or 1-based slope positions. Omitted means all slopes.",
-        "localized": {
-          "ja": {
-            "label": "対象パラメータ",
-            "help": "傾きの名前、または 1 始まりの傾きの位置です。省略すると、すべての傾きが対象になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -2519,17 +2519,10 @@
         "order": 1,
         "label": "Observed time",
         "help": "Observed time or lower interval endpoint.",
-        "localized": {
-          "ja": {
-            "label": "観測時刻",
-            "help": "観測時刻、または区間データの下限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2541,17 +2534,10 @@
         "order": 2,
         "label": "Event status",
         "help": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\ndata: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
-        "localized": {
-          "ja": {
-            "label": "イベント状態",
-            "help": "イベントの指標です。右側打ち切りと左側打ち切り: R の `Surv()` と同じく読み、0/1 (1 がイベント)、1/2 (2 が\nイベント。最大の値が 2 のときの符号化)、true/false (true がイベント) で、ほかの値はエラーです。区間\nデータ: 0 = 右側打ち切り、1 = 正確な時刻、2 = 左側打ち切り、3 = 区間打ち切り。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2563,17 +2549,10 @@
         "order": 3,
         "label": "Predictor matrix",
         "help": "Predictor matrix (one row per observation); the intercept is added by default.",
-        "localized": {
-          "ja": {
-            "label": "説明変数行列",
-            "help": "観測値ごとに 1 行を持つ説明変数行列です。既定では切片を追加します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2585,63 +2564,33 @@
         "order": 4,
         "label": "Censoring type",
         "help": "The coding of the response. Default `\"right\"`.",
-        "localized": {
-          "ja": {
-            "label": "打ち切りの種類",
-            "help": "応答の符号化です。既定は `\"right\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "left",
             "help": "Left-censored or exact observations by upper limit",
-            "localized": {
-              "ja": {
-                "help": "上限による左側打ち切りまたは正確な観測"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "right",
             "help": "Right-censored observations (default)",
-            "localized": {
-              "ja": {
-                "help": "右側打ち切りの観測 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "interval",
             "help": "Interval-censored data with start and end times",
-            "localized": {
-              "ja": {
-                "help": "開始と終了の時刻を持つ区間打ち切りデータ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "interval2",
             "help": "Interval data coded with status 0 to 3",
-            "localized": {
-              "ja": {
-                "help": "status 0 から 3 で符号化された区間データ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2650,7 +2599,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2662,17 +2610,10 @@
         "order": 5,
         "label": "Interval end times",
         "help": "The end of each interval, for `\"interval\"` and `\"interval2\"` data.",
-        "localized": {
-          "ja": {
-            "label": "区間の終点",
-            "help": "各区間の終点です。`\"interval\"` と `\"interval2\"` のデータで使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2684,141 +2625,75 @@
         "order": 6,
         "label": "Distribution",
         "help": "The distribution of the response. Default `\"weibull\"`.",
-        "localized": {
-          "ja": {
-            "label": "分布",
-            "help": "応答の分布です。既定は `\"weibull\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "t",
             "help": "Student t distribution for the log time",
-            "localized": {
-              "ja": {
-                "help": "対数時刻に対する t 分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "weibull",
             "help": "Weibull distribution (default)",
-            "localized": {
-              "ja": {
-                "help": "Weibull 分布 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "gaussian",
             "help": "Normal distribution on the time scale",
-            "localized": {
-              "ja": {
-                "help": "時刻尺度上の正規分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "extreme",
             "help": "Extreme value distribution",
-            "localized": {
-              "ja": {
-                "help": "極値分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logistic",
             "help": "Logistic distribution on the time scale",
-            "localized": {
-              "ja": {
-                "help": "時刻尺度上のロジスティック分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exponential",
             "help": "Exponential distribution",
-            "localized": {
-              "ja": {
-                "help": "指数分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "rayleigh",
             "help": "Rayleigh distribution",
-            "localized": {
-              "ja": {
-                "help": "レイリー分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loggaussian",
             "help": "Log-normal distribution, same as lognormal",
-            "localized": {
-              "ja": {
-                "help": "対数正規分布 (lognormal と同じ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lognormal",
             "help": "Log-normal distribution",
-            "localized": {
-              "ja": {
-                "help": "対数正規分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglogistic",
             "help": "Log-logistic distribution",
-            "localized": {
-              "ja": {
-                "help": "対数ロジスティック分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2827,7 +2702,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2839,17 +2713,10 @@
         "order": 7,
         "label": "Case weights",
         "help": "Case weights, one per observation (positive). Default all 1.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "観測値の重みです。観測値ごとに 1 つです (正の値)。既定はすべて 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2861,17 +2728,10 @@
         "order": 8,
         "label": "Offset",
         "help": "An offset added to the linear predictor, one per observation. Default all 0.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "線形予測子に加えるオフセットです。観測値ごとに 1 つです。既定はすべて 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2883,17 +2743,10 @@
         "order": 9,
         "label": "Strata",
         "help": "Strata, one per observation; each stratum gets its own scale.",
-        "localized": {
-          "ja": {
-            "label": "層",
-            "help": "層です。観測値ごとに 1 つで、層ごとに独自の尺度を持ちます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2905,17 +2758,10 @@
         "order": 10,
         "label": "Fixed scale",
         "help": "A fixed scale (positive). Default: estimated. It is not valid with several strata.",
-        "localized": {
-          "ja": {
-            "label": "固定する尺度",
-            "help": "固定する尺度です (正の値)。既定: 推定します。複数の層がある場合は使えません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2927,17 +2773,10 @@
         "order": 11,
         "label": "Starting values",
         "help": "Starting values: one per coefficient, or one per coefficient and log scale.",
-        "localized": {
-          "ja": {
-            "label": "初期値",
-            "help": "初期値です。係数ごとに 1 つ、または係数ごとと対数尺度に 1 つずつです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2949,17 +2788,10 @@
         "order": 12,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same, as R names it (give one).",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "t 分布の自由度です (既定は 4、3 以上)。R の名前の `parms` も同じです (どちらか一方を渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2971,17 +2803,10 @@
         "order": 13,
         "label": "Degrees of freedom (R name)",
         "help": "R's name for `df`: the degrees of freedom of the t distribution (give one of the two).",
-        "localized": {
-          "ja": {
-            "label": "自由度 (R の名前)",
-            "help": "`df` の R での名前で、t 分布の自由度です (2 つのうちどちらか一方を渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2993,17 +2818,10 @@
         "order": 14,
         "label": "Iteration controls",
         "help": "Iteration controls.",
-        "localized": {
-          "ja": {
-            "label": "反復計算の制御",
-            "help": "反復計算の制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3015,17 +2833,10 @@
         "order": 15,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default `30`.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定は `30` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3037,17 +2848,10 @@
         "order": 16,
         "label": "Relative tolerance",
         "help": "Relative tolerance for convergence. Default `1e-9`.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "収束の相対許容誤差です。既定は `1e-9` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3059,17 +2863,10 @@
         "order": 17,
         "label": "Cholesky tolerance",
         "help": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
-        "localized": {
-          "ja": {
-            "label": "Cholesky 分解の許容誤差",
-            "help": "情報行列の Cholesky 分解の許容誤差です。既定は `1e-10` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3081,17 +2878,10 @@
         "order": 18,
         "label": "Include intercept",
         "help": "Whether to fit an intercept. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "切片を当てはめるかどうかです。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3103,17 +2893,10 @@
         "order": 19,
         "label": "Confidence level",
         "help": "A confidence level. Not used by the fit, whose table has no intervals.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。当てはめでは使いません (表に区間がないため)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3125,16 +2908,10 @@
         "order": 20,
         "label": "Model formula",
         "help": "- a `Surv(time, status) ~ predictors` model formula.",
-        "localized": {
-          "ja": {
-            "label": "モデル式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3146,16 +2923,10 @@
         "order": 21,
         "label": "Data",
         "help": "- the columns referenced by the response and predictor terms.",
-        "localized": {
-          "ja": {
-            "label": "データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3167,17 +2938,10 @@
         "order": 22,
         "label": "Contrasts",
         "help": "A contrast per factor (default `\"contr.treatment\"`).",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3189,50 +2953,26 @@
         "order": 23,
         "label": "Missing value handling",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when values are missing",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力を NaN で埋める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -3241,7 +2981,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3253,17 +2992,10 @@
         "order": 24,
         "label": "Factor level order",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays (right and left censoring): `event: [<censored value>, <event\nvalue>]` codes the event (R's `Surv(time, event == <event value>)`; any value not listed and not missing is an\nerror). Formula: the keys are columns; the event column of `Surv()` takes `[<censored value>, <event value>]`\n(exactly two; a value not listed is missing, its row dropped, as in R), a factor or `strata()` column the order\nof its levels. Without it, the event is read by Surv()'s codings and factor levels are sorted.",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列 (右側打ち切りと左側打ち切り): `event: [<censored value>, <event\nvalue>]` でイベントを符号化します (R の `Surv(time, event == <event value>)`。並べていない欠測でない値は\nエラーです)。式: 鍵は列です。`Surv()` のイベントの列は `[<censored value>, <event value>]` を取り\n(ちょうど 2 つ。並べていない値は欠測で、その行を除きます。R と同じ)、因子や `strata()` の列は水準の順序\nを取ります。与えないときは、イベントは Surv() の符号化で読み、因子の水準は並べ替えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3275,16 +3007,10 @@
         "order": 25,
         "label": "Robust variance",
         "help": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
-        "localized": {
-          "ja": {
-            "label": "ロバスト分散"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3296,16 +3022,10 @@
         "order": 26,
         "label": "Cluster",
         "help": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
-        "localized": {
-          "ja": {
-            "label": "クラスター"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

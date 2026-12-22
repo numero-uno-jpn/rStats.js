@@ -274,17 +274,10 @@
         "order": 1,
         "label": "Square matrix",
         "help": "A square matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "正方行列",
-            "help": "正方行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

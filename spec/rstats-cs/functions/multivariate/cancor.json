@@ -563,17 +563,10 @@
         "order": 1,
         "label": "First data matrix",
         "help": "First data matrix or vector.",
-        "localized": {
-          "ja": {
-            "label": "1つ目のデータ行列",
-            "help": "1 つ目のデータ行列またはベクトル。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -585,17 +578,10 @@
         "order": 2,
         "label": "Second data matrix",
         "help": "Second data matrix or vector.",
-        "localized": {
-          "ja": {
-            "label": "2つ目のデータ行列",
-            "help": "2 つ目のデータ行列またはベクトル。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -607,17 +593,10 @@
         "order": 3,
         "label": "Center x columns",
         "help": "Center the columns of x by their means, leave them uncentered, or supply explicit centers. Default true.",
-        "localized": {
-          "ja": {
-            "label": "x の中心化",
-            "help": "x の各列を平均で中心化するか、中心化しないか、または明示的な中心値を指定します。既定: true。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -629,17 +608,10 @@
         "order": 4,
         "label": "Center y columns",
         "help": "Center the columns of y by their means, leave them uncentered, or supply explicit centers. Default true.",
-        "localized": {
-          "ja": {
-            "label": "y の中心化",
-            "help": "y の各列を平均で中心化するか、中心化しないか、または明示的な中心値を指定します。既定: true。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,17 +623,10 @@
         "order": 5,
         "label": "Rank tolerance",
         "help": "Numerical tolerance used to determine the ranks of x and y. Default 1e-7.",
-        "localized": {
-          "ja": {
-            "label": "階数の許容誤差",
-            "help": "x と y の階数を判定するために使用する数値許容誤差です。既定: 1e-7。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -673,17 +638,10 @@
         "order": 6,
         "label": "Column names of x",
         "help": "Names for the columns of x.",
-        "localized": {
-          "ja": {
-            "label": "x の列名",
-            "help": "x の列名。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -695,17 +653,10 @@
         "order": 7,
         "label": "Column names of y",
         "help": "Names for the columns of y.",
-        "localized": {
-          "ja": {
-            "label": "y の列名",
-            "help": "y の列名。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

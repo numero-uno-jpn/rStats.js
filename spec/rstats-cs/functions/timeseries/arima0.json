@@ -757,16 +757,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -778,16 +772,10 @@
         "order": 2,
         "label": "Nonseasonal order (p, d, q)",
         "help": "Nonseasonal ARIMA orders [p, d, q].",
-        "localized": {
-          "ja": {
-            "label": "非季節次数 (p, d, q)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -799,16 +787,10 @@
         "order": 3,
         "label": "Seasonal order (P, D, Q)",
         "help": "Seasonal ARIMA orders [P, D, Q].",
-        "localized": {
-          "ja": {
-            "label": "季節次数 (P, D, Q)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -820,16 +802,10 @@
         "order": 4,
         "label": "Seasonal period",
         "help": "Seasonal period of the time series.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -841,16 +817,10 @@
         "order": 5,
         "label": "Include mean",
         "help": "Whether to include a mean when no differencing is applied.",
-        "localized": {
-          "ja": {
-            "label": "平均を含める"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -862,16 +832,10 @@
         "order": 6,
         "label": "Convergence threshold",
         "help": "Prediction-variance convergence threshold; a negative value requests the exact likelihood.",
-        "localized": {
-          "ja": {
-            "label": "収束閾値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

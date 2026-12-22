@@ -261,15 +261,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Meta-analysis fit",
-        "localized": {
-          "ja": {
-            "label": "メタアナリシスの当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -281,17 +275,10 @@
         "order": 2,
         "label": "Group 1 on x axis",
         "help": "Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis).",
-        "localized": {
-          "ja": {
-            "label": "群 1 を x 軸に",
-            "help": "群 1 を x 軸、群 2 を y 軸にします (既定 false: 対照の群 2 を x 軸に置きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -303,17 +290,10 @@
         "order": 3,
         "label": "Point size range",
         "help": "The smallest and the largest point size (default [0.5, 3.5], as metafor's plim).",
-        "localized": {
-          "ja": {
-            "label": "点の大きさの範囲",
-            "help": "点の大きさの最小値と最大値です (既定 [0.5, 3.5]。metafor の plim と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

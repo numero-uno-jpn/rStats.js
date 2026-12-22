@@ -491,17 +491,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"y ~ A * B\"`, `\"y ~ x + A - 1\"` or `\"~ A\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"y ~ A * B\"`、`\"y ~ x + A - 1\"`、または `\"~ A\"` などの式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -513,17 +506,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -535,17 +521,10 @@
         "order": 3,
         "label": "Contrasts",
         "help": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。真偽値の変数もこれを受け取ります。式の変数でない名前は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。\n数値の変数 (応答変数を含む) はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -557,17 +536,10 @@
         "order": 4,
         "label": "Factor level order",
         "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準順",
-            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

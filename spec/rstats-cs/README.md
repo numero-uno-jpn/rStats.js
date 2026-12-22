@@ -14,6 +14,7 @@ This directory contains the language-neutral public contracts for rStats functio
 - `catalog.json`: index of function specifications.
 - `warning-evidence.json`: which public function emits which catalogued warning (generated; see [Warnings](#warnings-errorswarnings)).
 - `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields (field IDs preserve public property casing, including uppercase names such as `B`) and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions. A type may declare `parameters` that every use states (see [Level lists](#level-lists-levels-options)).
+- `locales/`: the texts of the forms in eight languages (see [Locales](#locales)).
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
 
@@ -86,14 +87,59 @@ re-runs deterministically (`--check` exits 1 when a file would change). Objects 
 
 ### LLM-filled and verified fields (A3/A4)
 
-`scripts/rstats-cs/llm-fill.mjs` asks one of the allowed OpenRouter models to fill pending fields (control labels in
-English and Japanese, choice descriptions, option applicability, value constraints, `semantics.details`, error conditions
+`scripts/rstats-cs/llm-fill.mjs` asks one of the allowed OpenRouter models to fill pending fields (control labels and
+choice descriptions in English, option applicability, value constraints, `semantics.details`, error conditions
 with a `trigger` call) from this repository's own text only; it writes source `llm` and the object's `llmModel`. Control
-`help` comes from TSDoc and `localized.ja.help` from `docs/ja/api`. An option `conditional` written by `llm` or `verified`
+`help` comes from TSDoc. An option `conditional` written by `llm` or `verified`
 is `always` (no condition) or an applicability expression over `overload`, `fitClass` (the public function that produced
 the fitted-model argument) and the function's argument and option IDs. `scripts/rstats-cs/verify-claims.mjs` runs the
 library to check those claims (constraints at their bounds, applicability on base calls where the condition is false,
 trigger calls) and turns them `verified`, removes refuted ones, or leaves them `llm` when they cannot be checked.
+
+## Locales
+
+`locales/` holds the texts of the forms (labels, help, choice descriptions) in eight languages. English is the source of
+the translations; the seven translations (`ja`, `zh-Hans`, `ko`, `es`, `de`, `fr`, `pt-BR`) have the same place, shape and
+rules. A consumer of the specification reads them directly; `generated/ui-api-metadata.json` and the contracts hold
+English only.
+
+```
+locales/index.json            the languages, the areas and their message counts
+locales/en/<area>.json        { id: text }, generated from the UI manifest (not edited by hand)
+locales/<language>/<area>.json  { id: { "text", "en", "source" } }
+locales/terms/<language>.json   the language's terminology: { "replace": [{ "from", "to", "except"?, "reason" }] }
+```
+
+- **Message ID:** `<function>:<path>:<label|help>`, a choice `<function>:<path>=<value as JSON>:help`. Where the
+  overloads of a function differ in the English of the same field, each has its own ID instead,
+  `<function>:<overload>:<path>:<field>`; a reader looks up that ID first, then the one without the overload. In the
+  parts, `%`, `:` and `=` (in a value `%` and `:`) are written `%25`, `%3A`, `%3D`.
+- **Texts** are as a form shows them: inline code in backticks (no `{@link}`), placeholders in braces.
+- **`en`** of a translation is the first 12 hex digits of the SHA-256 of the English text it translates. When the English
+  changes, the translation is stale: a reader shows the English.
+- **`source`:** `human`, written by a person; `reviewed`, machine text that a person checked entry by entry; `machine`,
+  everything else (a model's text, also one checked by samples or by another model). The rule is the same in the seven
+  languages. The texts of rstats-ui 0.4.0, moved here in 2026-12, are all `machine`: the Japanese of the former contract
+  fields had the provenance `llm` (four without provenance), the TSDoc translations of `docs/ja/api` and the other six
+  languages were written by models.
+
+After adding a function or changing a text of a form:
+
+```sh
+npm run spec:ui-metadata
+node scripts/rstats-cs/locales.mjs --sync              # rewrites en/ and drops the IDs that no longer exist
+node scripts/rstats-cs/locales.mjs --export todo.json  # per language: the missing, stale and failing texts
+node scripts/rstats-cs/locales.mjs --import done.json  # {"ja": {"<id>": "<text>"}, "ko": ...}
+node scripts/rstats-cs/locales.mjs --check
+```
+
+**Before translating, read `locales/terms/concepts.json`**: what the ambiguous English words mean here (power,
+frequency, phase, order, rank, control, ...), one entry per sense with the functions that use it, in English only (no
+translations; `schema/concepts.schema.json`). `--export` adds to each text the entries for its words (`concepts`). A new
+ambiguous word gets an entry there.
+
+`--export` and `--import` call no service; who translates is free. `test/specLocales.test.ts` fails while any of the
+seven languages lacks a text, has a stale or left-over one, or breaks a mechanical check.
 
 ## Level lists (levels options)
 

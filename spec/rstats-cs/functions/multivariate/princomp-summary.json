@@ -142,16 +142,10 @@
         "order": 1,
         "label": "Principal components fit",
         "help": "Result returned by {@link princomp}.",
-        "localized": {
-          "ja": {
-            "label": "主成分分析の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

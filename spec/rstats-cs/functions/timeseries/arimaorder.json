@@ -81,15 +81,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "ARIMA fit",
-        "localized": {
-          "ja": {
-            "label": "ARIMA の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

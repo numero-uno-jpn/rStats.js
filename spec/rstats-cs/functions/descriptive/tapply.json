@@ -226,15 +226,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Values",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -245,15 +239,9 @@
         "widget": "union-input",
         "order": 2,
         "label": "Group labels",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -264,15 +252,9 @@
         "widget": "object-editor",
         "order": 3,
         "label": "Summary function",
-        "localized": {
-          "ja": {
-            "label": "集計関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -284,17 +266,10 @@
         "order": 4,
         "label": "Factor levels",
         "help": "The levels of the grouping factor in order, `{ index: [...] }` (with several factors `\"index[0]\"`, `\"index[1]\"`,\n...), as R's `factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty\nstring is missing): every level is a cell (a level without rows gets no value, as R's NA), in this order. Every\nlabel must be listed (any other is an error).",
-        "localized": {
-          "ja": {
-            "label": "因子の水準",
-            "help": "グループ化の因子の水準を順に並べたもので、`{ index: [...] }` です (因子が複数なら `\"index[0]\"`、`\"index[1]\"`、\n...)。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は\n欠測です): どの水準もセルになり (行のない水準は値を持ちません。R の NA と同じ)、この順序に並びます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -824,17 +824,10 @@
         "order": 1,
         "label": "Fitted glmer model",
         "help": "A fit returned by {@link glmer }.",
-        "localized": {
-          "ja": {
-            "label": "glmer の当てはめ結果",
-            "help": "{@link glmer} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -846,17 +839,10 @@
         "order": 2,
         "label": "Bootstrap statistic",
         "help": "The statistic of a fit (R's `FUN`).",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ統計量",
-            "help": "当てはめの統計量です (R の `FUN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -868,17 +854,10 @@
         "order": 3,
         "label": "Number of replicates",
         "help": "The number of bootstrap replicates (R's `nsim`, its B). Default 1, as R's.",
-        "localized": {
-          "ja": {
-            "label": "反復回数",
-            "help": "ブートストラップの反復回数です (R の `nsim`、つまり B)。既定は R と同じく 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -890,17 +869,10 @@
         "order": 4,
         "label": "Random seed",
         "help": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
-        "localized": {
-          "ja": {
-            "label": "乱数の種",
-            "help": "シミュレーションの前に、R と互換性のある共有乱数ストリームを設定します (R の `seed`)。null または省略した場合は、現在の状態を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -912,17 +884,10 @@
         "order": 5,
         "label": "Keep random effects",
         "help": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Ignored when `reForm` is given (as R's bootMer). As in {@link simulateLmer}.",
-        "localized": {
-          "ja": {
-            "label": "変量効果を保持",
-            "help": "当てはめた変量効果をそのまま使って応答だけをシミュレーションするか (`true`)、新しい変量効果を生成するか (`false`、既定) です。`reForm` を指定したときは無視されます (R の bootMer と同じ)。{@link simulateLmer} と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -934,17 +899,10 @@
         "order": 6,
         "label": "Conditioning random-effects terms",
         "help": "The random-effects terms to condition on, as in {@link simulateLmer}: null (all), \"NA\" or \"~0\" (none), or a formula.",
-        "localized": {
-          "ja": {
-            "label": "条件付けする変量効果の項",
-            "help": "条件付けする変量効果の項です。{@link simulateLmer} と同じく、null (すべて)、\"NA\" または \"~0\" (なし)、または式を指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -956,16 +914,10 @@
         "order": 7,
         "label": "Bootstrap type",
         "help": "The bootstrap (R's `type`): `\"parametric\"` (default), responses simulated from the fit, or `\"semiparametric\"`\n(lmer only, with `useU: true`, as lme4): the fitted values (with the random effects) plus residuals drawn with\nreplacement, R's `sample(n, replace = TRUE)` in R's stream, so that the replicates are R's. For a weighted fit the\nPearson residuals √w r are drawn and divided by √w of their new row (lme4 draws the raw residuals: D1573), a row\nof weight 0 gets NaN.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップの種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -458,17 +458,10 @@
         "order": 1,
         "label": "ROC curve",
         "help": "A curve from {@link roc}.",
-        "localized": {
-          "ja": {
-            "label": "ROC 曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -480,16 +473,10 @@
         "order": 2,
         "label": "Sensitivities",
         "help": "Sensitivities in [0, 1] (default 0, 0.1, ..., 1).",
-        "localized": {
-          "ja": {
-            "label": "感度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -501,17 +488,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level, in [0, 1]. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -523,17 +503,10 @@
         "order": 4,
         "label": "Bootstrap replicates",
         "help": "Number of bootstrap replicates. Default `2000`.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ回数",
-            "help": "ブートストラップの反復回数。既定は `2000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -545,17 +518,10 @@
         "order": 5,
         "label": "Stratified bootstrap",
         "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
-        "localized": {
-          "ja": {
-            "label": "層別ブートストラップ",
-            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

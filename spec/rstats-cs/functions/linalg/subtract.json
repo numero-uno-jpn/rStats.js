@@ -118,16 +118,10 @@
         "order": 1,
         "label": "Left operand",
         "help": "Left scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "左辺"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -139,16 +133,10 @@
         "order": 2,
         "label": "Right operand",
         "help": "Right scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "右辺"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -206,16 +206,10 @@
         "order": 1,
         "label": "First treatment",
         "help": "First treatment label for each study contrast.",
-        "localized": {
-          "ja": {
-            "label": "第1治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -227,16 +221,10 @@
         "order": 2,
         "label": "Second treatment",
         "help": "Second treatment label for each study contrast, parallel to `treat1`.",
-        "localized": {
-          "ja": {
-            "label": "第2治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -248,16 +236,10 @@
         "order": 3,
         "label": "Study labels",
         "help": "Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -444,16 +444,10 @@
         "order": 1,
         "label": "Fitted mle model",
         "help": "Result returned by {@link mle}.",
-        "localized": {
-          "ja": {
-            "label": "mle の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -465,17 +459,10 @@
         "order": 2,
         "label": "Parameters",
         "help": "The free parameters (names or 0-based indices). Default: all.",
-        "localized": {
-          "ja": {
-            "label": "パラメータ",
-            "help": "自由なパラメータ (名前、または 0 始まりの添字)。既定: すべて。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -487,17 +474,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "The confidence level. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -509,37 +489,19 @@
         "order": 4,
         "label": "Interval method",
         "help": "`\"exact\"` (default): the roots of the profile likelihood; `\"spline\"`: R's interpolation of its profile grid.",
-        "localized": {
-          "ja": {
-            "label": "区間の計算方法",
-            "help": "`\"exact\"` (既定): プロファイル尤度の根。`\"spline\"`: R によるプロファイルの格子の補間。"
-          }
-        },
         "choices": [
           {
             "value": "exact",
             "help": "Exact roots of the profile likelihood (default)",
-            "localized": {
-              "ja": {
-                "help": "プロファイル尤度の厳密な根（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "spline",
             "help": "Interpolates the profile grid, matching R's values",
-            "localized": {
-              "ja": {
-                "help": "プロファイルの格子を補間し、R の値に一致させる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -548,7 +510,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

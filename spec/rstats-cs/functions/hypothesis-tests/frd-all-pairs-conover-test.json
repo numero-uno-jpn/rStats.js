@@ -541,17 +541,10 @@
         "order": 1,
         "label": "Response matrix",
         "help": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
-        "localized": {
-          "ja": {
-            "label": "反応値の行列",
-            "help": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -563,17 +556,10 @@
         "order": 2,
         "label": "P-value adjustment",
         "help": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
-        "localized": {
-          "ja": {
-            "label": "p値の調整",
-            "help": "`\"single-step\"` (既定です。全対の比較はスチューデント化範囲、多対一の比較は多変量 t 分布または正規分布を使います) または、t 分布の p 値に適用する {@link pAdjust} の方法です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -585,16 +571,10 @@
         "order": 3,
         "label": "Group labels",
         "help": "Group label for each response.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -606,16 +586,10 @@
         "order": 4,
         "label": "Block labels",
         "help": "Block label for each response; each group/block combination occurs once.",
-        "localized": {
-          "ja": {
-            "label": "ブロックラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -627,17 +601,10 @@
         "order": 5,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

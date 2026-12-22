@@ -174,16 +174,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link lm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -195,37 +189,19 @@
         "order": 2,
         "label": "Residual type",
         "help": "`\"sd.1\"` (default): the internally studentized residuals r / (s sqrt(1 - h)); `\"predictive\"`: the leave-one-out\nprediction errors r / (1 - h) (r the residual times the square root of the weight) (as R's `type`).",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "`\"sd.1\"` (既定): 内部スチューデント化残差 r / (s sqrt(1 - h)) です。`\"predictive\"`: その行を除いた予測誤差 r / (1 - h) です (r は残差に重みの平方根を掛けた値。R の `type` と同じ)。"
-          }
-        },
         "choices": [
           {
             "value": "sd.1",
             "help": "Internally studentized residuals, r / (s sqrt(1 - h))",
-            "localized": {
-              "ja": {
-                "help": "内部スチューデント化残差 r / (s sqrt(1 - h))"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "predictive",
             "help": "Leave-one-out prediction errors, r / (1 - h)",
-            "localized": {
-              "ja": {
-                "help": "予測誤差 r / (1 - h)（除外後の予測誤差）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -234,7 +210,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

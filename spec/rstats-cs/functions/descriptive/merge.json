@@ -353,16 +353,10 @@
         "order": 1,
         "label": "First data frame",
         "help": "First data frame.",
-        "localized": {
-          "ja": {
-            "label": "第1データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -374,16 +368,10 @@
         "order": 2,
         "label": "Second data frame",
         "help": "Second data frame.",
-        "localized": {
-          "ja": {
-            "label": "第2データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -395,17 +383,10 @@
         "order": 3,
         "label": "Key columns",
         "help": "The key columns, in both frames. Default: the column names common to both, in x's order.",
-        "localized": {
-          "ja": {
-            "label": "キー列",
-            "help": "両方のデータフレームのキー列です。既定: 両方に共通する列名です (x の順)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -417,17 +398,10 @@
         "order": 4,
         "label": "Key columns of x",
         "help": "The key columns of x. Default `by`.",
-        "localized": {
-          "ja": {
-            "label": "x のキー列",
-            "help": "x のキー列です。既定は `by`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -439,17 +413,10 @@
         "order": 5,
         "label": "Key columns of y",
         "help": "The key columns of y (as many as `byX`, matched in order). Default `by`.",
-        "localized": {
-          "ja": {
-            "label": "y のキー列",
-            "help": "y のキー列です (`byX` と同じ数で、順に対応させます)。既定は `by`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -461,17 +428,10 @@
         "order": 6,
         "label": "Keep unmatched rows",
         "help": "Keep the rows of both frames that have no match. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対応しない行を残す",
-            "help": "両方のデータフレームで、対応する行がない行を残します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -483,17 +443,10 @@
         "order": 7,
         "label": "Keep unmatched x rows",
         "help": "Keep the rows of x that have no match in y (y's columns missing). Default `all`.",
-        "localized": {
-          "ja": {
-            "label": "x の未対応行を残す",
-            "help": "y に対応する行がない x の行を残します (y の列は欠測になります)。既定は `all`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,17 +458,10 @@
         "order": 8,
         "label": "Keep unmatched y rows",
         "help": "Keep the rows of y that have no match in x (x's columns missing). Default `all`.",
-        "localized": {
-          "ja": {
-            "label": "y の未対応行を残す",
-            "help": "x に対応する行がない y の行を残します (x の列は欠測になります)。既定は `all`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -527,17 +473,10 @@
         "order": 9,
         "label": "Sort by key",
         "help": "Order the rows by the key. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "キーで並べ替え",
-            "help": "キーの順に行を並べます。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -549,17 +488,10 @@
         "order": 10,
         "label": "Name suffixes",
         "help": "Appended to the names of the non-key columns that occur in both frames. Default `[\".x\", \".y\"]`.",
-        "localized": {
-          "ja": {
-            "label": "列名の接尾辞",
-            "help": "両方のデータフレームに現れる、キー以外の列名の末尾に付ける接尾辞です。既定は `[\".x\", \".y\"]`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

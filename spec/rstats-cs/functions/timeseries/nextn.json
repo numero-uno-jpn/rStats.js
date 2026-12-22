@@ -271,15 +271,9 @@
         "widget": "number-input",
         "order": 1,
         "label": "Target integer",
-        "localized": {
-          "ja": {
-            "label": "対象の整数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -290,15 +284,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Factors",
-        "localized": {
-          "ja": {
-            "label": "因数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

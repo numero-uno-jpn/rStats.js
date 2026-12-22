@@ -464,17 +464,10 @@
         "order": 1,
         "label": "First time-ROC result",
         "help": "a result of {@link timeROC} with `iid: true`",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の time-ROC 結果",
-            "help": "`iid: true` を指定した {@link timeROC} の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -486,17 +479,10 @@
         "order": 2,
         "label": "Second time-ROC result",
         "help": "another, on the same subjects and times",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の time-ROC 結果",
-            "help": "同じ対象者と時点についての、もう 1 つの結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -508,17 +494,10 @@
         "order": 3,
         "label": "Control definition",
         "help": "With competing risks, the definition of the controls: 1 or 2 (default, as R's `plotAUCcurve` and `plotAUCcurveDiff`;\n1 until 1.35.0).",
-        "localized": {
-          "ja": {
-            "label": "対照の定義",
-            "help": "競合リスクがある場合の対照の定義です: 1 または 2 (既定。R の `plotAUCcurve` と `plotAUCcurveDiff` と同じ。1.35.0 までは 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -530,17 +509,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

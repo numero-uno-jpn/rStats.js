@@ -1312,17 +1312,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"y ~ A * B + x\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"y ~ A * B + x\"` などの式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1334,17 +1327,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1356,17 +1342,10 @@
         "order": 3,
         "label": "Weights",
         "help": "Weights: an array parallel to the rows of `data`, or the name of a numeric column.",
-        "localized": {
-          "ja": {
-            "label": "重み",
-            "help": "重み: `data` の行と対応する配列、または数値の列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1378,17 +1357,10 @@
         "order": 4,
         "label": "Contrasts by factor",
         "help": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
-        "localized": {
-          "ja": {
-            "label": "因子ごとの対比",
-            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。真偽値の変数もこれを受け取ります。式の変数でない名前は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。\n数値の変数 (応答変数を含む) はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1400,17 +1372,10 @@
         "order": 5,
         "label": "Factor level order",
         "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準の順序",
-            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1422,50 +1387,26 @@
         "order": 6,
         "label": "Missing value handling",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drops rows with missing values; per-row outputs have no padding",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除きます。行ごとの出力は詰めません"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throws an error when any model variable has a missing value",
-            "localized": {
-              "ja": {
-                "help": "モデルの変数に欠測値があるとエラーにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drops rows but pads per-row outputs with NaN at those rows",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力のその行に NaN を詰めます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1474,7 +1415,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1486,17 +1426,10 @@
         "order": 7,
         "label": "Predictors",
         "help": "Predictors: a matrix (array of rows, one column per predictor) or a vector (one predictor).",
-        "localized": {
-          "ja": {
-            "label": "説明変数",
-            "help": "説明変数です: 行列 (行の配列。説明変数ごとに 1 列)、またはベクトル (説明変数 1 つ) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1508,17 +1441,10 @@
         "order": 8,
         "label": "Response",
         "help": "Response.",
-        "localized": {
-          "ja": {
-            "label": "応答変数",
-            "help": "応答変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1530,17 +1456,10 @@
         "order": 9,
         "label": "Include intercept",
         "help": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "切片を含めます (`x` の列の前に 1 の列を加えます)。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

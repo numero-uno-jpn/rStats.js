@@ -503,16 +503,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "- a result of {@link naiveBayes}",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -524,16 +518,10 @@
         "order": 2,
         "label": "New data",
         "help": "- the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -545,24 +533,12 @@
         "order": 3,
         "label": "Output type",
         "help": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
-        "localized": {
-          "ja": {
-            "label": "出力の種類",
-            "help": "`\"class\"` (既定: 各行の最も確からしい級) または `\"raw\"` (事後確率) です"
-          }
-        },
         "choices": [
           {
             "value": "raw",
             "help": "Posterior probabilities of each class per row",
-            "localized": {
-              "ja": {
-                "help": "各行の級ごとの事後確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -571,7 +547,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -583,17 +558,10 @@
         "order": 4,
         "label": "Replacement value",
         "help": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
-        "localized": {
-          "ja": {
-            "label": "置換値",
-            "help": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -605,17 +573,10 @@
         "order": 5,
         "label": "Replacement bound",
         "help": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
-        "localized": {
-          "ja": {
-            "label": "置換の下限",
-            "help": "確率や標準偏差をこれ以下なら `threshold` に置き換える境目です。既定は 0 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

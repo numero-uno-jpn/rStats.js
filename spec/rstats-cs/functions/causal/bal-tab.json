@@ -860,16 +860,10 @@
         "order": 1,
         "label": "Treatment assignment",
         "help": "- the binary treatment assignment, one value per unit.",
-        "localized": {
-          "ja": {
-            "label": "処置割り当て"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,16 +875,10 @@
         "order": 2,
         "label": "Covariates",
         "help": "- named numeric or categorical covariate columns to assess.",
-        "localized": {
-          "ja": {
-            "label": "共変量"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -902,16 +890,10 @@
         "order": 3,
         "label": "Match result",
         "help": "The result of {@link match}: gives the weights ({@link matchWeights}), the estimand and, with a caliper, the\ndiscarded units. Alternative to `weights` and `estimand`.",
-        "localized": {
-          "ja": {
-            "label": "マッチング結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -923,16 +905,10 @@
         "order": 4,
         "label": "Weighting result",
         "help": "The result of {@link weightit}: gives the weights, the estimand and the propensity score (the first row,\n`\"prop.score\"`, when the method has one). Alternative to `match`, `weights` and `estimand`.",
-        "localized": {
-          "ja": {
-            "label": "重み付け結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -944,17 +920,10 @@
         "order": 5,
         "label": "Weights",
         "help": "The weights after matching or weighting; without them only the unadjusted columns are filled.",
-        "localized": {
-          "ja": {
-            "label": "重み",
-            "help": "マッチングまたは重み付けの後の重みです。無いときは調整前の列だけを埋めます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -966,63 +935,33 @@
         "order": 6,
         "label": "Estimand",
         "help": "The estimand, which chooses the SD of the denominator; `\"ATO\"` needs the weights. Default: that of `match` or\n`weightit`, else the pooled SD of the two groups (cobalt's `s.d.denom = \"pooled\"`, as for `\"ATE\"`).",
-        "localized": {
-          "ja": {
-            "label": "推定対象",
-            "help": "推定対象です。分母の SD をこれで決めます。`\"ATO\"` には重みが必要です。既定は `match` または `weightit` のもので、なければ 2 群の併合した SD です (cobalt の `s.d.denom = \"pooled\"`。`\"ATE\"` と同じ)。"
-          }
-        },
         "choices": [
           {
             "value": "ATT",
             "help": "Effect on the treated; SD of unadjusted treated",
-            "localized": {
-              "ja": {
-                "help": "処置群の効果。調整前の処置群の SD"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATE",
             "help": "Average effect; pooled SD of both groups",
-            "localized": {
-              "ja": {
-                "help": "平均的効果。両群を併合した SD"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATC",
             "help": "Effect on the controls; SD of unadjusted controls",
-            "localized": {
-              "ja": {
-                "help": "対照群の効果。調整前の対照群の SD"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATO",
             "help": "Overlap estimand; needs weights; weighted whole-sample SD",
-            "localized": {
-              "ja": {
-                "help": "重複推定量。重みが必要。重み付き全体の SD"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1031,7 +970,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1043,17 +981,10 @@
         "order": 7,
         "label": "Factor levels",
         "help": "The order of the levels of string covariates (R's factor levels); default code-point order.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準",
-            "help": "文字列の共変量の水準の順序です (R の因子の水準)。既定はコードポイント順です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1065,37 +996,19 @@
         "order": 8,
         "label": "Binary covariates",
         "help": "Binary covariates: `\"raw\"` difference in proportions (default, as cobalt) or `\"std\"` standardised.",
-        "localized": {
-          "ja": {
-            "label": "2値の共変量",
-            "help": "2 値の共変量: `\"raw\"` は割合の差 (既定、cobalt と同じ)、`\"std\"` は標準化した差です。"
-          }
-        },
         "choices": [
           {
             "value": "raw",
             "help": "Difference in proportions (cobalt default)",
-            "localized": {
-              "ja": {
-                "help": "割合の差 (cobalt の既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "std",
             "help": "Standardised difference using p(1 − p)",
-            "localized": {
-              "ja": {
-                "help": "p(1 − p) で標準化した差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1104,7 +1017,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

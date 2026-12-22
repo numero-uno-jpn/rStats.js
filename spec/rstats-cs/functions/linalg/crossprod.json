@@ -148,17 +148,10 @@
         "order": 1,
         "label": "Matrix x",
         "help": "A matrix (array of rows) or a vector.",
-        "localized": {
-          "ja": {
-            "label": "行列 x",
-            "help": "行列 (行の配列) またはベクトルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -170,17 +163,10 @@
         "order": 2,
         "label": "Matrix y",
         "help": "A matrix or a vector with the same number of rows as `x`. Defaults to `x`.",
-        "localized": {
-          "ja": {
-            "label": "行列 y",
-            "help": "`x` と同じ行数の行列またはベクトルです。既定は `x` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

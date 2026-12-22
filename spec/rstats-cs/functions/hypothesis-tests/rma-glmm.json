@@ -2291,115 +2291,61 @@
         "order": 1,
         "label": "Effect-size measure",
         "help": "The effect-size measure; it decides which of the data arguments are used.",
-        "localized": {
-          "ja": {
-            "label": "効果量の尺度",
-            "help": "効果量の尺度です。どのデータ引数を使うかは、これで決まります。"
-          }
-        },
         "choices": [
           {
             "value": "RR",
             "help": "Risk ratio from 2x2 tables",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのリスク比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "OR",
             "help": "Odds ratio from 2x2 tables (binomial-normal model)",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのオッズ比 (二項-正規モデル)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "RD",
             "help": "Risk difference from 2x2 tables",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのリスク差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "IRR",
             "help": "Incidence rate ratio (Poisson-normal model)",
-            "localized": {
-              "ja": {
-                "help": "発生率比 (Poisson-正規モデル)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PLO",
             "help": "Logit-transformed single proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の比率のロジット変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PLN",
             "help": "Log-transformed single proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の比率の対数変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PR",
             "help": "Untransformed single proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の比率 (変換なし)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "IRLN",
             "help": "Log incidence rate of a single group",
-            "localized": {
-              "ja": {
-                "help": "1 群の発生率の対数"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2408,7 +2354,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2420,17 +2365,10 @@
         "order": 2,
         "label": "Group 1 events (2x2)",
         "help": "2x2 tables (OR, RR, RD): events of group 1 (with bi, ci, di, or with ci, n1i, n2i).",
-        "localized": {
-          "ja": {
-            "label": "2x2 表の群 1 イベント数",
-            "help": "2x2 表 (OR、RR、RD): 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2442,17 +2380,10 @@
         "order": 3,
         "label": "Group 1 non-events",
         "help": "Non-events of group 1 (OR, RR, RD; or give n1i instead).",
-        "localized": {
-          "ja": {
-            "label": "群 1 非イベント数",
-            "help": "群 1 の非イベント数です (OR、RR、RD。代わりに n1i を与えることもできます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2464,17 +2395,10 @@
         "order": 4,
         "label": "Group 2 events",
         "help": "Events of group 2 (OR, RR, RD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 イベント数",
-            "help": "群 2 のイベント数です (OR、RR、RD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2486,17 +2410,10 @@
         "order": 5,
         "label": "Group 2 non-events",
         "help": "Non-events of group 2 (OR, RR, RD; or give n2i instead).",
-        "localized": {
-          "ja": {
-            "label": "群 2 非イベント数",
-            "help": "群 2 の非イベント数です (OR、RR、RD。代わりに n2i を与えることもできます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2508,17 +2425,10 @@
         "order": 6,
         "label": "Group 1 sizes",
         "help": "The sizes of group 1 (OR, RR, RD; an alternative to bi).",
-        "localized": {
-          "ja": {
-            "label": "群 1 の大きさ",
-            "help": "群 1 の大きさです (OR、RR、RD。bi の代わり)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2530,17 +2440,10 @@
         "order": 7,
         "label": "Group 2 sizes",
         "help": "The sizes of group 2 (OR, RR, RD; an alternative to di).",
-        "localized": {
-          "ja": {
-            "label": "群 2 の大きさ",
-            "help": "群 2 の大きさです (OR、RR、RD。di の代わり)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2552,17 +2455,10 @@
         "order": 8,
         "label": "Group 1 event counts",
         "help": "Event counts of group 1 (IRR).",
-        "localized": {
-          "ja": {
-            "label": "群 1 イベント数 (度数)",
-            "help": "群 1 のイベント数です (IRR)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2574,17 +2470,10 @@
         "order": 9,
         "label": "Group 1 person-times",
         "help": "Person-times of group 1 (IRR).",
-        "localized": {
-          "ja": {
-            "label": "群 1 人時",
-            "help": "群 1 の人時です (IRR)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2596,17 +2485,10 @@
         "order": 10,
         "label": "Group 2 event counts",
         "help": "Event counts of group 2 (IRR).",
-        "localized": {
-          "ja": {
-            "label": "群 2 イベント数 (度数)",
-            "help": "群 2 のイベント数です (IRR)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2618,17 +2500,10 @@
         "order": 11,
         "label": "Group 2 person-times",
         "help": "Person-times of group 2 (IRR).",
-        "localized": {
-          "ja": {
-            "label": "群 2 人時",
-            "help": "群 2 の人時です (IRR)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2640,17 +2515,10 @@
         "order": 12,
         "label": "Events",
         "help": "Single groups: the events (PLO, PLN, PR, IRLN).",
-        "localized": {
-          "ja": {
-            "label": "イベント数",
-            "help": "1 群: イベント数です (PLO、PLN、PR、IRLN)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2662,17 +2530,10 @@
         "order": 13,
         "label": "Non-events",
         "help": "Single groups: the non-events (PLO, PLN, PR; or give ni instead).",
-        "localized": {
-          "ja": {
-            "label": "非イベント数",
-            "help": "1 群: 非イベント数です (PLO、PLN、PR。代わりに ni を与えることもできます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2684,17 +2545,10 @@
         "order": 14,
         "label": "Group sizes",
         "help": "Single groups: the sizes (PLO, PLN, PR; an alternative to mi).",
-        "localized": {
-          "ja": {
-            "label": "群の大きさ",
-            "help": "1 群: 群の大きさです (PLO、PLN、PR。mi の代わり)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2706,17 +2560,10 @@
         "order": 15,
         "label": "Person-times",
         "help": "Single groups: the person-times (IRLN).",
-        "localized": {
-          "ja": {
-            "label": "人時",
-            "help": "1 群: 人時です (IRLN)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2728,17 +2575,10 @@
         "order": 16,
         "label": "Moderators",
         "help": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
-        "localized": {
-          "ja": {
-            "label": "モデレーター",
-            "help": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2750,17 +2590,10 @@
         "order": 17,
         "label": "Data frame for formula",
         "help": "The data frame that the formula of `mods` refers to.",
-        "localized": {
-          "ja": {
-            "label": "式のデータフレーム",
-            "help": "`mods` の式が参照するデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2772,17 +2605,10 @@
         "order": 18,
         "label": "Include intercept",
         "help": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2794,63 +2620,33 @@
         "order": 19,
         "label": "Model type",
         "help": "The model type for OR and IRR (default \"UM.FS\").",
-        "localized": {
-          "ja": {
-            "label": "モデルの種類",
-            "help": "OR と IRR のモデルの種類です (既定 \"UM.FS\")。"
-          }
-        },
         "choices": [
           {
             "value": "UM.FS",
             "help": "Unconditional model with fixed study effects",
-            "localized": {
-              "ja": {
-                "help": "研究効果を固定した無条件モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "UM.RS",
             "help": "Unconditional model with random study effects",
-            "localized": {
-              "ja": {
-                "help": "研究効果を変量とした無条件モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "CM.EL",
             "help": "Conditional model, exact likelihood",
-            "localized": {
-              "ja": {
-                "help": "周辺度数で条件付けたモデル、厳密尤度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "CM.AL",
             "help": "Conditional model, approximate likelihood",
-            "localized": {
-              "ja": {
-                "help": "周辺度数で条件付けたモデル、近似尤度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2859,7 +2655,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2871,37 +2666,19 @@
         "order": 20,
         "label": "Estimation method",
         "help": "\"ML\" (random effects, default) or \"EE\" (equal effects).",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "\"ML\" (変量効果、既定) または \"EE\" (等効果) です。"
-          }
-        },
         "choices": [
           {
             "value": "EE",
             "help": "Equal-effects model without heterogeneity",
-            "localized": {
-              "ja": {
-                "help": "異質性を含まない等効果モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ML",
             "help": "Random-effects model by maximum likelihood",
-            "localized": {
-              "ja": {
-                "help": "最尤法による変量効果モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2910,7 +2687,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2922,17 +2698,10 @@
         "order": 21,
         "label": "Group coding",
         "help": "The coding of the group in the random part of UM.FS and UM.RS: 1/2 (default: +-1/2), 1 or 0 (other values are an error, as metafor).",
-        "localized": {
-          "ja": {
-            "label": "群の符号化",
-            "help": "UM.FS と UM.RS の変量部分での群の符号化です: 1/2 (既定は ±1/2)、1 または 0 (それ以外の値は、metafor と同じくエラー)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2944,17 +2713,10 @@
         "order": 22,
         "label": "Correlated effects",
         "help": "UM.RS: correlated random study and group effects (default false).",
-        "localized": {
-          "ja": {
-            "label": "相関のある効果",
-            "help": "UM.RS で、ランダムな研究効果と群効果の相関を許すかどうかです (既定 false)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2966,37 +2728,19 @@
         "order": 23,
         "label": "Test distribution",
         "help": "The tests and intervals of the coefficients: \"z\" (normal) or \"t\" (default \"z\").",
-        "localized": {
-          "ja": {
-            "label": "検定の分布",
-            "help": "係数の検定と区間です: \"z\" (正規分布) または \"t\" (既定 \"z\")。"
-          }
-        },
         "choices": [
           {
             "value": "t",
             "help": "t distribution for tests and intervals",
-            "localized": {
-              "ja": {
-                "help": "検定と区間に t 分布を使う"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "z",
             "help": "Normal distribution for tests and intervals",
-            "localized": {
-              "ja": {
-                "help": "検定と区間に正規分布を使う"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -3005,7 +2749,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3017,17 +2760,10 @@
         "order": 24,
         "label": "Confidence level",
         "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3039,17 +2775,10 @@
         "order": 25,
         "label": "Omnibus test coefficients",
         "help": "The 1-based positions of the coefficients of the omnibus test (default: all but the intercept).",
-        "localized": {
-          "ja": {
-            "label": "オムニバス検定の係数",
-            "help": "オムニバス検定の係数の位置です (1 始まり。既定は切片以外のすべて)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3061,17 +2790,10 @@
         "order": 26,
         "label": "Quadrature points",
         "help": "Points of the adaptive Gauss-Hermite quadrature (default 7; 1 is the Laplace approximation; UM.RS with ML uses 1).",
-        "localized": {
-          "ja": {
-            "label": "求積点の数",
-            "help": "適応的 Gauss-Hermite 求積の点の数です (既定 7。1 は Laplace 近似で、ML の UM.RS では 1 を使います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3083,17 +2805,10 @@
         "order": 27,
         "label": "Study correction value",
         "help": "The correction of the study estimates (yi, vi; the plots and I2), as escalc.",
-        "localized": {
-          "ja": {
-            "label": "研究ごとの補正値",
-            "help": "研究ごとの推定値 (yi、vi。図と I2 に使います) の補正です。escalc と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3105,63 +2820,33 @@
         "order": 28,
         "label": "Correction target",
         "help": "When `add` is added to the cells (default \"only0\").",
-        "localized": {
-          "ja": {
-            "label": "補正の対象",
-            "help": "`add` をセルに加えるときです (既定 \"only0\")。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "Add no correction",
-            "localized": {
-              "ja": {
-                "help": "補正を加えない"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "all",
             "help": "Add to all tables",
-            "localized": {
-              "ja": {
-                "help": "すべての表に加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "only0",
             "help": "Add only to tables with a zero cell",
-            "localized": {
-              "ja": {
-                "help": "ゼロのセルを含む表だけに加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "if0all",
             "help": "Add to all tables if any zero cell exists",
-            "localized": {
-              "ja": {
-                "help": "ゼロのセルがあるときはすべての表に加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -3170,7 +2855,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3182,17 +2866,10 @@
         "order": 29,
         "label": "Drop empty tables",
         "help": "Drop the tables with no events (or only events) in both groups (OR, IRR; default true).",
-        "localized": {
-          "ja": {
-            "label": "空の表を除く",
-            "help": "両群ともイベントがない (またはすべてイベントである) 表を除きます (OR、IRR。既定 true)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

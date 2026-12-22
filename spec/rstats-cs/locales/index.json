@@ -1,0 +1,90 @@
+{
+ "formatVersion": "1.0.0",
+ "languages": [
+  {
+   "tag": "en",
+   "name": "English"
+  },
+  {
+   "tag": "ja",
+   "name": "日本語"
+  },
+  {
+   "tag": "zh-Hans",
+   "name": "简体中文"
+  },
+  {
+   "tag": "ko",
+   "name": "한국어"
+  },
+  {
+   "tag": "es",
+   "name": "Español"
+  },
+  {
+   "tag": "de",
+   "name": "Deutsch"
+  },
+  {
+   "tag": "fr",
+   "name": "Français"
+  },
+  {
+   "tag": "pt-BR",
+   "name": "Português (Brasil)"
+  }
+ ],
+ "areas": {
+  "causal": {
+   "messages": 219
+  },
+  "descriptive": {
+   "messages": 657
+  },
+  "distributions": {
+   "messages": 1419
+  },
+  "emmeans": {
+   "messages": 435
+  },
+  "format": {
+   "messages": 145
+  },
+  "io": {
+   "messages": 377
+  },
+  "linalg": {
+   "messages": 303
+  },
+  "locales": {
+   "messages": 0
+  },
+  "mixed": {
+   "messages": 538
+  },
+  "multivariate": {
+   "messages": 395
+  },
+  "numerics": {
+   "messages": 387
+  },
+  "plot": {
+   "messages": 277
+  },
+  "regression": {
+   "messages": 1109
+  },
+  "smoothing": {
+   "messages": 314
+  },
+  "special": {
+   "messages": 96
+  },
+  "tests": {
+   "messages": 4554
+  },
+  "timeseries": {
+   "messages": 1216
+  }
+ }
+}

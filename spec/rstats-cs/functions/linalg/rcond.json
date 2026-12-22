@@ -285,17 +285,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -307,50 +300,26 @@
         "order": 2,
         "label": "Norm",
         "help": "The norm: `\"O\"` or `\"1\"` (one norm) or `\"I\"` (infinity norm). Default: `\"O\"`.",
-        "localized": {
-          "ja": {
-            "label": "ノルム",
-            "help": "ノルムです: `\"O\"` または `\"1\"` (1-ノルム)、または `\"I\"` (無限大ノルム) です。既定: `\"O\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "O",
             "help": "One norm (default), computed as the maximum absolute column sum",
-            "localized": {
-              "ja": {
-                "help": "1-ノルム (既定)。最大列和を使います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "1",
             "help": "One norm, same as \"O\"",
-            "localized": {
-              "ja": {
-                "help": "1-ノルム。\"O\" と同じです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "I",
             "help": "Infinity norm, the maximum absolute row sum",
-            "localized": {
-              "ja": {
-                "help": "無限大ノルム。最大行和を使います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -359,7 +328,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -371,17 +339,10 @@
         "order": 3,
         "label": "Triangular matrix",
         "help": "Treat `x` as triangular and use only its triangle given by `uplo`. Default: `false`.",
-        "localized": {
-          "ja": {
-            "label": "三角行列として扱う",
-            "help": "`x` を三角行列として扱い、`uplo` で指定された三角部分だけを使います。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -393,37 +354,19 @@
         "order": 4,
         "label": "Triangle",
         "help": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle; any other value is an error for a\nsquare matrix (a non-square matrix uses R of its QR decomposition, as in R). Default: `\"U\"`.",
-        "localized": {
-          "ja": {
-            "label": "三角部分",
-            "help": "`triangular: true` の場合に、上三角 (`\"U\"`) または下三角 (`\"L\"`) を使います。正方行列では、\nほかの値はエラーです (正方でない行列は、QR 分解の R 因子を使います。R と同じです)。既定: `\"U\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "U",
             "help": "Use the upper triangle (default)",
-            "localized": {
-              "ja": {
-                "help": "上三角を使います (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "L",
             "help": "Use the lower triangle",
-            "localized": {
-              "ja": {
-                "help": "下三角を使います"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -432,7 +375,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -110,15 +110,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Cumulative incidence fit",
-        "localized": {
-          "ja": {
-            "label": "累積発生率の推定結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

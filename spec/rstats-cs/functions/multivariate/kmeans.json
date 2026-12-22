@@ -770,16 +770,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Observations to cluster, supplied as rows, a matrix, or a labeled table.",
-        "localized": {
-          "ja": {
-            "label": "観測データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -791,16 +785,10 @@
         "order": 2,
         "label": "Clusters or centers",
         "help": "Number of clusters or initial cluster centers.",
-        "localized": {
-          "ja": {
-            "label": "クラスタ数または中心"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -812,17 +800,10 @@
         "order": 3,
         "label": "Algorithm",
         "help": "Clustering algorithm; a unique prefix is accepted.",
-        "localized": {
-          "ja": {
-            "label": "アルゴリズム",
-            "help": "クラスタリングアルゴリズムです。一意に特定できる接頭辞を指定できます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -834,17 +815,10 @@
         "order": 4,
         "label": "Maximum iterations",
         "help": "Maximum number of algorithm iterations (R's iter.max).",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "アルゴリズムの最大反復回数です (R の iter.max)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -856,17 +830,10 @@
         "order": 5,
         "label": "Random starts",
         "help": "Number of random initial starts when centers is a count.",
-        "localized": {
-          "ja": {
-            "label": "ランダム初期値の試行回数",
-            "help": "centers に数を指定した場合の、ランダムな初期値の試行回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

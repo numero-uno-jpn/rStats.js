@@ -124,17 +124,10 @@
         "order": 1,
         "label": "Warning text",
         "help": "The original English warning.",
-        "localized": {
-          "ja": {
-            "label": "警告文",
-            "help": "元の英語の警告文。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -146,17 +139,10 @@
         "order": 2,
         "label": "Locale",
         "help": "The locale whose translation is requested. Defaults to English.",
-        "localized": {
-          "ja": {
-            "label": "翻訳先の言語",
-            "help": "翻訳先の言語。省略時は英語です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

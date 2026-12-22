@@ -224,15 +224,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Survival fit",
-        "localized": {
-          "ja": {
-            "label": "生存曲線の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -244,63 +238,33 @@
         "order": 2,
         "label": "Plotted quantity",
         "help": "What to plot: `\"surv\"` (default) the survival S(t); `\"event\"` the cumulative incidence 1 - S(t); `\"cumhaz\"` the\nfit's cumulative hazard (no band); `\"cloglog\"` log(-log S(t)) against log t (as R's `fun`).",
-        "localized": {
-          "ja": {
-            "label": "描画する量",
-            "help": "描画する量です: `\"surv\"` (既定) は生存関数 S(t)、`\"event\"` は累積発生率 1 - S(t)、`\"cumhaz\"` は当てはめ結果の累積ハザード (信頼帯なし)、`\"cloglog\"` は log t に対する log(-log S(t)) です (R の `fun` と同じ)。"
-          }
-        },
         "choices": [
           {
             "value": "cloglog",
             "help": "log(-log S(t)) against log t",
-            "localized": {
-              "ja": {
-                "help": "log t に対する log(-log S(t))"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "event",
             "help": "Cumulative incidence 1 - S(t)",
-            "localized": {
-              "ja": {
-                "help": "累積発生率 1 - S(t)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "surv",
             "help": "Survival S(t), with confidence band (default)",
-            "localized": {
-              "ja": {
-                "help": "生存関数 S(t)、信頼帯付き (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cumhaz",
             "help": "Cumulative hazard of the fit, without band",
-            "localized": {
-              "ja": {
-                "help": "当てはめ結果の累積ハザード (信頼帯なし)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -309,7 +273,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -321,17 +284,10 @@
         "order": 3,
         "label": "Risk table times",
         "help": "Times of the risk table. Default: R's `pretty()` of 0 and the last time.",
-        "localized": {
-          "ja": {
-            "label": "リスク表の時刻",
-            "help": "リスク表に表示する時刻です。既定は、0 と最終時刻に対する R の `pretty()` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

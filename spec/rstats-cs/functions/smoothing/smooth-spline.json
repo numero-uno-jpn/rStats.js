@@ -1184,15 +1184,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Abscissa values",
-        "localized": {
-          "ja": {
-            "label": "x 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1203,15 +1197,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Response values",
-        "localized": {
-          "ja": {
-            "label": "y 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1223,17 +1211,10 @@
         "order": 3,
         "label": "Observation weights",
         "help": "Weights of the observations (non-negative, some positive). Default: equal.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "観測値の重みです (非負で、正の値を含むこと)。既定は等しい重みです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1245,17 +1226,10 @@
         "order": 4,
         "label": "Target degrees of freedom",
         "help": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it.",
-        "localized": {
-          "ja": {
-            "label": "目標自由度",
-            "help": "目標とする等価自由度です (1 < df <= 相異なる x の数)。これに達するように spar を選びます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1267,17 +1241,10 @@
         "order": 5,
         "label": "Smoothing parameter (spar)",
         "help": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`.",
-        "localized": {
-          "ja": {
-            "label": "平滑化パラメータ (spar)",
-            "help": "平滑化パラメータです (lambda = r 256^(3 spar - 1))。`lambda` とは併用できません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1289,17 +1256,10 @@
         "order": 6,
         "label": "Penalty coefficient",
         "help": "The penalty coefficient itself; not with `spar`.",
-        "localized": {
-          "ja": {
-            "label": "ペナルティ係数",
-            "help": "ペナルティの係数そのものです。`spar` とは併用できません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1311,17 +1271,10 @@
         "order": 7,
         "label": "Use ordinary cross-validation",
         "help": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation.",
-        "localized": {
-          "ja": {
-            "label": "通常のクロスバリデーションを使う",
-            "help": "`false` (既定) は一般化クロスバリデーションで spar を決めます。`true` は通常の (1 個抜きの) クロスバリデーションで決めます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1333,17 +1286,10 @@
         "order": 8,
         "label": "Use all unique x as knots",
         "help": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them).",
-        "localized": {
-          "ja": {
-            "label": "すべての相異なる x を節点にする",
-            "help": "相異なる x のすべてを節点にします (既定は `false` で、節点は {@link nknotsSmspl} 個)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1355,17 +1301,10 @@
         "order": 9,
         "label": "Number of inner knots",
         "help": "The number of inner knots (at most the number of unique x).",
-        "localized": {
-          "ja": {
-            "label": "内側の節点数",
-            "help": "内側の節点の数です (多くても相異なる x の数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1377,17 +1316,10 @@
         "order": 10,
         "label": "GCV degrees-of-freedom offset",
         "help": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "GCV の自由度オフセット",
-            "help": "GCV で自由度に加える値です (負でない値)。既定は `0` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1399,17 +1331,10 @@
         "order": 11,
         "label": "GCV degrees-of-freedom weight",
         "help": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "GCV の自由度の重み",
-            "help": "GCV での自由度の重みです (正の値)。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1421,17 +1346,10 @@
         "order": 12,
         "label": "Search control for spar",
         "help": "The control of the search for spar.",
-        "localized": {
-          "ja": {
-            "label": "spar の探索制御",
-            "help": "spar の探索の制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1443,17 +1361,10 @@
         "order": 13,
         "label": "Search lower end",
         "help": "The lower end of the search. Default `-1.5`.",
-        "localized": {
-          "ja": {
-            "label": "探索の下端",
-            "help": "探索の下端です。既定は `-1.5` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1465,17 +1376,10 @@
         "order": 14,
         "label": "Search upper end",
         "help": "The upper end. Default `1.5`.",
-        "localized": {
-          "ja": {
-            "label": "探索の上端",
-            "help": "探索の上端です。既定は `1.5` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1487,17 +1391,10 @@
         "order": 15,
         "label": "Search absolute tolerance",
         "help": "The absolute tolerance. Default `1e-4`.",
-        "localized": {
-          "ja": {
-            "label": "探索の絶対許容誤差",
-            "help": "絶対許容誤差です。既定は `1e-4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1509,17 +1406,10 @@
         "order": 16,
         "label": "Search relative tolerance",
         "help": "The relative tolerance. Default `2e-8`.",
-        "localized": {
-          "ja": {
-            "label": "探索の相対許容誤差",
-            "help": "相対許容誤差です。既定は `2e-8` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1531,17 +1421,10 @@
         "order": 17,
         "label": "Maximum search iterations",
         "help": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
-        "localized": {
-          "ja": {
-            "label": "探索の最大反復回数",
-            "help": "反復の最大回数です (0 以下: R のエラー \"invalid 'control.spar'\")。既定は `500` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1553,17 +1436,10 @@
         "order": 18,
         "label": "Closeness tolerance for x",
         "help": "x values closer than this are one value. Default 1e-6 IQR(x).",
-        "localized": {
-          "ja": {
-            "label": "x の近接許容誤差",
-            "help": "この値より近い x の値は、1 つの値として扱います。既定は 1e-6 IQR(x) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

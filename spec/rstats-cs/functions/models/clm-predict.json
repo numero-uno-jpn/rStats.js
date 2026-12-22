@@ -976,17 +976,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link clm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link clm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -998,17 +991,10 @@
         "order": 2,
         "label": "New data",
         "help": "New data; omitted for the fitted rows. With the response in it, the predictions are for its categories.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しいデータです。省略した場合は当てはめた行に対して予測します。応答変数が含まれている場合、予測はそのカテゴリに対するものになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1020,63 +1006,33 @@
         "order": 3,
         "label": "Prediction type",
         "help": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"prob\"` (既定)、`\"class\"`、`\"cum.prob\"`、または `\"linear.predictor\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "prob",
             "help": "Category probabilities (default)",
-            "localized": {
-              "ja": {
-                "help": "カテゴリの確率 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "class",
             "help": "Predicted class with highest probability",
-            "localized": {
-              "ja": {
-                "help": "最も確率の高い予測クラス"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cum.prob",
             "help": "Cumulative probabilities up to each category",
-            "localized": {
-              "ja": {
-                "help": "各カテゴリまでの累積確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "linear.predictor",
             "help": "Linear predictors of the cumulative link",
-            "localized": {
-              "ja": {
-                "help": "累積リンクの線形予測子"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1085,7 +1041,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1097,17 +1052,10 @@
         "order": 4,
         "label": "Standard errors",
         "help": "Standard errors (delta method). Default false.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差",
-            "help": "標準誤差 (デルタ法) です。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1119,17 +1067,10 @@
         "order": 5,
         "label": "Confidence intervals",
         "help": "Confidence intervals. Default false.",
-        "localized": {
-          "ja": {
-            "label": "信頼区間",
-            "help": "信頼区間です。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1141,17 +1082,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

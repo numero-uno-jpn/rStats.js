@@ -453,16 +453,10 @@
         "order": 1,
         "label": "Time-series values",
         "help": "Numeric time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -474,16 +468,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -495,16 +483,10 @@
         "order": 3,
         "label": "Include drift",
         "help": "Include a drift estimated from the observed steps. Default false.",
-        "localized": {
-          "ja": {
-            "label": "ドリフトを含める"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,16 +498,10 @@
         "order": 4,
         "label": "Confidence levels",
         "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
-        "localized": {
-          "ja": {
-            "label": "信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -537,16 +513,10 @@
         "order": 5,
         "label": "Seasonal lag",
         "help": "Seasonal lag used to find the previous value. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節ラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

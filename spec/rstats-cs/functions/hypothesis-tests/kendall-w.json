@@ -353,17 +353,10 @@
         "order": 1,
         "label": "Ratings matrix",
         "help": "An n × m matrix: one row per subject, one column per rater.",
-        "localized": {
-          "ja": {
-            "label": "評定行列",
-            "help": "n × m の行列です。1 行が 1 人の被験者、1 列が 1 人の評定者です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -375,17 +368,10 @@
         "order": 2,
         "label": "Correct for ties",
         "help": "Correct W for ties within raters (irr's `correct`). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "同順位を補正",
-            "help": "同じ評定者の中での同順位について W を補正します (irr の `correct`)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

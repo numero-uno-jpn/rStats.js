@@ -223,7 +223,9 @@ rStats.js is MIT licensed. To keep it that way:
    CDN URLs (`rstats@X.Y.Z`) in `docs/plotting.md` and `docs/ja/plotting.md`, the
    Status in `ROADMAP.md` and `ROADMAP.ja.md`, and the size tables in `README.md`, `README.ja.md` and
    `docs/performance.md` (`npm run size`). Update the Japanese API translations (`node scripts/api-ja-extract.mjs`,
-   then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
+   then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`), the texts of the forms in the seven
+   languages (`spec/rstats-cs/locales/`: `npm run spec:ui-metadata`, then `node scripts/rstats-cs/locales.mjs --sync`,
+   `--export`, `--import` and `--check`; before translating, read the meanings of the ambiguous words in `spec/rstats-cs/locales/terms/concepts.json`; see [spec/rstats-cs/README.md](spec/rstats-cs/README.md#locales)) and check the database of differences
    (`node scripts/differences.mjs check`). Check that the comparisons on covering arrays leave nothing unverified
    (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) and run the whole suite on Node 22 as well as 24
    (`npx --yes node@22 node_modules/vitest/vitest.mjs run`), and the comparison tests on Linux x86_64 too, as the CI

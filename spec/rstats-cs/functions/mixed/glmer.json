@@ -2216,17 +2216,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"cbind(inc, notinc) ~ period + (1 | herd)\"` or `\"y ~ x + (1 | g)\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"cbind(inc, notinc) ~ period + (1 | herd)\"` や `\"y ~ x + (1 | g)\"` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2238,17 +2231,10 @@
         "order": 2,
         "label": "Data",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2260,76 +2246,40 @@
         "order": 3,
         "label": "Distribution family",
         "help": "The family: `\"binomial\"`, `\"poisson\"`, `\"Gamma\"`, `\"inverse.gaussian\"` or `\"gaussian\"` (default, as R's; with the\nidentity link it is a linear mixed model, a RangeError telling to use {@link lmer }). The quasi families are the\nerror `\"quasi\" families cannot be used in glmer`.",
-        "localized": {
-          "ja": {
-            "label": "分布族",
-            "help": "分布族です: `\"binomial\"`、`\"poisson\"`、`\"Gamma\"`、`\"inverse.gaussian\"`、または `\"gaussian\"` です (既定。R と同じです。\nidentity リンクの場合は線形混合モデルになるため、{@link lmer} を使うよう伝える RangeError になります)。quasi 系の分布族は、\nエラー `\"quasi\" families cannot be used in glmer` になります。"
-          }
-        },
         "choices": [
           {
             "value": "gaussian",
             "help": "Normal errors; the default family",
-            "localized": {
-              "ja": {
-                "help": "正規誤差。既定の分布族"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "binomial",
             "help": "Success/failure or proportion responses, logit link by default",
-            "localized": {
-              "ja": {
-                "help": "成功と失敗、または比率の応答。既定は logit リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "poisson",
             "help": "Count responses, log link by default",
-            "localized": {
-              "ja": {
-                "help": "度数の応答。既定は log リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Gamma",
             "help": "Positive skewed responses, inverse link by default",
-            "localized": {
-              "ja": {
-                "help": "正の歪んだ応答。既定は inverse リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "inverse.gaussian",
             "help": "Positive responses, 1/mu^2 link by default",
-            "localized": {
-              "ja": {
-                "help": "正の応答。既定は 1/mu^2 リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2338,7 +2288,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2350,128 +2299,68 @@
         "order": 4,
         "label": "Link function",
         "help": "The link: any of `\"logit\"`, `\"probit\"`, `\"cauchit\"`, `\"cloglog\"`, `\"identity\"`, `\"log\"`, `\"sqrt\"`, `\"1/mu^2\"`,\n`\"inverse\"` (default: the family's, as in R: binomial logit, poisson log, Gamma inverse, inverse.gaussian\n1/mu^2, gaussian identity).",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "リンクです。`\"logit\"`、`\"probit\"`、`\"cauchit\"`、`\"cloglog\"`、`\"identity\"`、`\"log\"`、`\"sqrt\"`、`\"1/mu^2\"`、\n`\"inverse\"` のいずれかです (既定は分布族のリンクで、R と同じく binomial は logit、poisson は log、Gamma は inverse、inverse.gaussian は\n1/mu^2、gaussian は identity です)。"
-          }
-        },
         "choices": [
           {
             "value": "identity",
             "help": "Mean equals the linear predictor",
-            "localized": {
-              "ja": {
-                "help": "平均が線形予測子に等しい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "log",
             "help": "Log of the mean is linear in predictors",
-            "localized": {
-              "ja": {
-                "help": "平均の対数が予測子について線形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "inverse",
             "help": "Reciprocal of the mean is linear; the default",
-            "localized": {
-              "ja": {
-                "help": "平均の逆数が線形。既定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logit",
             "help": "Log-odds link for probabilities",
-            "localized": {
-              "ja": {
-                "help": "確率に対する log-odds リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Normal quantile link for probabilities",
-            "localized": {
-              "ja": {
-                "help": "確率に対する正規分位点リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cauchit",
             "help": "Cauchy quantile link for probabilities",
-            "localized": {
-              "ja": {
-                "help": "確率に対するコーシー分位点リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cloglog",
             "help": "Complementary log-log link for probabilities",
-            "localized": {
-              "ja": {
-                "help": "確率に対する補完 log-log リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sqrt",
             "help": "Square root of the mean is linear",
-            "localized": {
-              "ja": {
-                "help": "平均の平方根が線形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "1/mu^2",
             "help": "Inverse square of the mean is linear",
-            "localized": {
-              "ja": {
-                "help": "平均の逆数の二乗が線形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2480,7 +2369,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2492,17 +2380,10 @@
         "order": 5,
         "label": "Prior weights",
         "help": "Prior weights (non-negative): one per row of `data` (`null` or NaN is missing and drops the row), or the name of\na numeric column. For the binomial family with proportions as the response, the numbers of trials.",
-        "localized": {
-          "ja": {
-            "label": "事前の重み",
-            "help": "事前の重み (非負) です: `data` の行ごとに 1 つ (`null` または NaN は欠測で、その行は除かれます)、\nまたは数値列の名前です。応答変数として比率を与える二項分布族の場合は、試行数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2514,17 +2395,10 @@
         "order": 6,
         "label": "Offset",
         "help": "Offset added to the linear predictor: one per row of `data` (`null` or NaN drops the row), or a column name.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "線形予測子に加えるオフセットです。`data` の行ごとに 1 つ (`null` または NaN の場合、その行は除かれます)、または列名です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2536,17 +2410,10 @@
         "order": 7,
         "label": "Quadrature points",
         "help": "1 (default): the Laplace approximation, the deviance minimised over θ and β; 0: over θ only, with β from the\npenalised IRLS (faster, less exact); 2 to 100: adaptive Gauss-Hermite quadrature with that many points, more\nexact than the Laplace approximation. A non-integer is truncated as in R (−0.5 is 0); negative values after that\nare a RangeError (R uses 0), above 100 R's error. Above 1 the model must have a single random-effects term with one column, such as\n`(1 | g)` (otherwise R's errors `nAGQ > 1 is only available for models with a single, scalar random-effects\nterm` or `AGQ only defined for a single scalar random-effects term`), and the family must be binomial or\npoisson: for Gamma, inverse.gaussian and gaussian it is a RangeError, since lme4 holds the dispersion at 1 there\nand its estimates are not maximum likelihood (R fits them). With the identity link of the binomial, a node of the\nquadrature whose probability is outside [0, 1] has likelihood 0 (it adds nothing to the integral); R's `logLik()`\nis then −Inf and its estimates are those of nAGQ = 0, without a warning.",
-        "localized": {
-          "ja": {
-            "label": "求積点数",
-            "help": "1 (既定) の場合は Laplace 近似で、θ と β について逸脱度を最小化します。0 の場合は、θ についてのみ最小化し、β は罰則付き IRLS から得ます\n(速いが、精度は低いです)。2〜100 の場合は、その点数による適応的 Gauss-Hermite 求積です (Laplace 近似より精度が高いです)。\n整数でない値は R と同じく切り捨てられます (−0.5 は 0)。その後に負の値になるものは RangeError です (R では 0 として扱われます)。100 を超える場合は R のエラーです。\n1 より大きい場合、モデルは列が 1 つのスカラーの変量効果の項を 1 つだけ持つ必要があります (例: `(1 | g)`)。そうでない場合は、\nR のエラー `nAGQ > 1 is only available for models with a single, scalar random-effects\nterm` または `AGQ only defined for a single scalar random-effects term` になります。また、分布族は binomial か poisson でなければなりません。\nGamma、inverse.gaussian、gaussian の場合は RangeError です。lme4 はそこで分散を 1 に固定し、\nその推定値は最尤推定値にならないためです (R は当てはめます)。\n二項分布の identity リンクでは、確率が [0, 1] の外になる求積の節点の尤度は 0 です (積分に何も加えません)。そのとき R の `logLik()`\nは −Inf になり、推定値は警告なしに nAGQ = 0 のものになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2558,17 +2425,10 @@
         "order": 8,
         "label": "Starting values",
         "help": "Where the search begins (it does not change the estimate unless the deviance has several minima): `theta`, the\ncovariance parameters (the length of θ, diagonal elements not negative), and `fixef`, the fixed effects (nAGQ = 1\nonly), each with R's error messages.",
-        "localized": {
-          "ja": {
-            "label": "開始値",
-            "help": "探索の開始点です (逸脱度に複数の極小値がない限り、推定値は変わりません): `theta` (共分散パラメータ。θ の長さであり、\n対角要素は負でないこと) と `fixef` (固定効果。\nnAGQ = 1 の場合のみ)。いずれも R と同じエラーメッセージを出します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2580,17 +2440,10 @@
         "order": 9,
         "label": "Contrasts",
         "help": "A contrast per factor of the fixed-effects part, as in {@link lmer } (see {@link LmerContrastName}); the\nrandom-effects terms always use treatment contrasts.",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "固定効果の部分の因子ごとの対比です。{@link lmer} と同じく ({@link LmerContrastName} を参照)、\n変量効果の項は常に処理対比を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2602,17 +2455,10 @@
         "order": 10,
         "label": "Factor levels",
         "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R. For a binomial\nresponse given as strings, the first level is failure and the others success.",
-        "localized": {
-          "ja": {
-            "label": "因子の水準",
-            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じです。二項分布の応答が文字列で\n与えられた場合、最初の水準が失敗、それ以外の水準が成功になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2624,50 +2470,26 @@
         "order": 11,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測のある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Stop with an error when values are missing",
-            "localized": {
-              "ja": {
-                "help": "欠測がある場合にエラーで停止"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2676,7 +2498,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2688,16 +2509,10 @@
         "order": 12,
         "label": "Subset",
         "help": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
-        "localized": {
-          "ja": {
-            "label": "部分集合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2709,16 +2524,10 @@
         "order": 13,
         "label": "Control",
         "help": "lme4's glmerControl() as an object, with R's names (see {@link MixedControl}): its checking options, the\nsingular-fit check, `calc.derivs`, `check.conv.nobsmax` and `check.conv.nparmax` (whether `vcov` comes from the\nHessian and whether the singular message is given, as lme4's convergence checks) change the result; the other\noptions of lme4's optimiser are accepted and change nothing (the estimate is the exact optimum).",
-        "localized": {
-          "ja": {
-            "label": "制御オプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2729,15 +2538,9 @@
         "widget": "union-input",
         "order": 14,
         "label": "Optimizer",
-        "localized": {
-          "ja": {
-            "label": "最適化手法"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2748,15 +2551,9 @@
         "widget": "checkbox",
         "order": 15,
         "label": "Restart at the edge",
-        "localized": {
-          "ja": {
-            "label": "境界での再開始"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2767,15 +2564,9 @@
         "widget": "number-input",
         "order": 16,
         "label": "Boundary tolerance",
-        "localized": {
-          "ja": {
-            "label": "境界の許容誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2786,15 +2577,9 @@
         "widget": "union-input",
         "order": 17,
         "label": "Calculate derivatives",
-        "localized": {
-          "ja": {
-            "label": "導関数を計算"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2805,15 +2590,9 @@
         "widget": "checkbox",
         "order": 18,
         "label": "Use the last parameters",
-        "localized": {
-          "ja": {
-            "label": "最後のパラメータを使用"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2824,15 +2603,9 @@
         "widget": "checkbox",
         "order": 19,
         "label": "Sparse X",
-        "localized": {
-          "ja": {
-            "label": "疎な X"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2843,15 +2616,9 @@
         "widget": "checkbox",
         "order": 20,
         "label": "Standardize X",
-        "localized": {
-          "ja": {
-            "label": "X を標準化"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2862,15 +2629,9 @@
         "widget": "union-input",
         "order": 21,
         "label": "Autoscale",
-        "localized": {
-          "ja": {
-            "label": "自動尺度調整"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2881,15 +2642,9 @@
         "widget": "select",
         "order": 22,
         "label": "Check observations against rank(Z)",
-        "localized": {
-          "ja": {
-            "label": "観測数と rank(Z) の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2900,15 +2655,9 @@
         "widget": "select",
         "order": 23,
         "label": "Check observations against levels",
-        "localized": {
-          "ja": {
-            "label": "観測数と水準数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2919,15 +2668,9 @@
         "widget": "select",
         "order": 24,
         "label": "Check at least 5 levels",
-        "localized": {
-          "ja": {
-            "label": "水準数 5 以上の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2938,15 +2681,9 @@
         "widget": "select",
         "order": 25,
         "label": "Check more than 1 level",
-        "localized": {
-          "ja": {
-            "label": "水準数 2 以上の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2957,15 +2694,9 @@
         "widget": "select",
         "order": 26,
         "label": "Check observations against random effects",
-        "localized": {
-          "ja": {
-            "label": "観測数と変量効果数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2976,15 +2707,9 @@
         "widget": "select",
         "order": 27,
         "label": "Check rank of X",
-        "localized": {
-          "ja": {
-            "label": "X の階数の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2995,15 +2720,9 @@
         "widget": "select",
         "order": 28,
         "label": "Check scale of X",
-        "localized": {
-          "ja": {
-            "label": "X の尺度の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3014,15 +2733,9 @@
         "widget": "text-input",
         "order": 29,
         "label": "Check formula left-hand side",
-        "localized": {
-          "ja": {
-            "label": "式の左辺の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3033,15 +2746,9 @@
         "widget": "number-input",
         "order": 30,
         "label": "Convergence checks: maximum observations",
-        "localized": {
-          "ja": {
-            "label": "収束検査の観測数の上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3052,15 +2759,9 @@
         "widget": "number-input",
         "order": 31,
         "label": "Convergence checks: maximum parameters",
-        "localized": {
-          "ja": {
-            "label": "収束検査のパラメータ数の上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3071,15 +2772,9 @@
         "widget": "unknown",
         "order": 32,
         "label": "Gradient convergence check",
-        "localized": {
-          "ja": {
-            "label": "勾配の収束検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3090,15 +2785,9 @@
         "widget": "unknown",
         "order": 33,
         "label": "Hessian convergence check",
-        "localized": {
-          "ja": {
-            "label": "ヘッセ行列の収束検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3109,15 +2798,9 @@
         "widget": "union-input",
         "order": 34,
         "label": "Singular-fit check",
-        "localized": {
-          "ja": {
-            "label": "特異な当てはめの検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3128,15 +2811,9 @@
         "widget": "record-input",
         "order": 35,
         "label": "Optimizer control",
-        "localized": {
-          "ja": {
-            "label": "最適化の制御"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3147,15 +2824,9 @@
         "widget": "select",
         "order": 36,
         "label": "Model type",
-        "localized": {
-          "ja": {
-            "label": "モデルの種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3166,15 +2837,9 @@
         "widget": "number-input",
         "order": 37,
         "label": "PIRLS tolerance",
-        "localized": {
-          "ja": {
-            "label": "PIRLS の許容誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3185,15 +2850,9 @@
         "widget": "checkbox",
         "order": 38,
         "label": "Compute the deviance in C++",
-        "localized": {
-          "ja": {
-            "label": "逸脱度を C++ で計算"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3204,15 +2863,9 @@
         "widget": "checkbox",
         "order": 39,
         "label": "Initial step with nAGQ 0",
-        "localized": {
-          "ja": {
-            "label": "nAGQ 0 の初期ステップ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3223,15 +2876,9 @@
         "widget": "select",
         "order": 40,
         "label": "Check constant response",
-        "localized": {
-          "ja": {
-            "label": "定数の応答の検査"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3243,16 +2890,10 @@
         "order": 41,
         "label": "Starting means",
         "help": "Starting means of the initial penalised IRLS, as lme4's `mustart` (one per row of `data`, `null` or NaN missing;\na column name is read from `data`). They change where the search begins only: the estimate is the same unless\nthe deviance has several minima.",
-        "localized": {
-          "ja": {
-            "label": "平均の初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3264,16 +2905,10 @@
         "order": 42,
         "label": "Starting linear predictors",
         "help": "Starting linear predictors, as lme4's `etastart` (taken before `mustart` when both are given); as `mustart`.",
-        "localized": {
-          "ja": {
-            "label": "線形予測子の初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -703,16 +703,10 @@
         "order": 1,
         "label": "Values",
         "help": "- the values",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -724,16 +718,10 @@
         "order": 2,
         "label": "Number of clusters",
         "help": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
-        "localized": {
-          "ja": {
-            "label": "クラスタ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -745,17 +733,10 @@
         "order": 3,
         "label": "Weights",
         "help": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1",
-        "localized": {
-          "ja": {
-            "label": "重み",
-            "help": "値の重みです (Ckmeans.1d.dp の `y`)。値ごとに 1 つ、またはすべてに 1 つです。既定は 1 です"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -767,50 +748,26 @@
         "order": 4,
         "label": "DP speed method",
         "help": "Ckmeans.1d.dp's `method` (\"linear\", \"loglinear\", \"quadratic\"): the speed of its dynamic programming; the clusters\nare the same. Accepted for compatibility (rStats.js always uses its divide and conquer)",
-        "localized": {
-          "ja": {
-            "label": "動的計画法の方法",
-            "help": "Ckmeans.1d.dp の `method` (\"linear\"、\"loglinear\"、\"quadratic\") です。動的計画法の速さの違いで、クラスタは\n同じです。互換のために受け付けます (rStats.js は常に分割統治法を使います)"
-          }
-        },
         "choices": [
           {
             "value": "linear",
             "help": "Linear-time dynamic programming; same clusters",
-            "localized": {
-              "ja": {
-                "help": "線形時間の動的計画法です。クラスタは同じです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglinear",
             "help": "Log-linear dynamic programming; same clusters",
-            "localized": {
-              "ja": {
-                "help": "対数線形の動的計画法です。クラスタは同じです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "quadratic",
             "help": "Quadratic dynamic programming; same clusters",
-            "localized": {
-              "ja": {
-                "help": "二次の動的計画法です。クラスタは同じです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -819,7 +776,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -831,37 +787,19 @@
         "order": 5,
         "label": "Criterion for k",
         "help": "How a range of k is chosen: \"BIC\" (the default: the normal mixture of the clusters) or \"BIC 3.4.12\" (each value in\nits own cluster only, the criterion of Ckmeans.1d.dp 3.4.12)",
-        "localized": {
-          "ja": {
-            "label": "k の選択基準",
-            "help": "k の範囲からの選び方です。\"BIC\" (既定: クラスタの正規混合) または \"BIC 3.4.12\" (値がそれぞれ\n1 つだけのクラスタの扱いのみ異なる、Ckmeans.1d.dp 3.4.12 の基準) です"
-          }
-        },
         "choices": [
           {
             "value": "BIC",
             "help": "BIC from a normal mixture of the clusters (default)",
-            "localized": {
-              "ja": {
-                "help": "クラスタの正規混合に基づく BIC (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "BIC 3.4.12",
             "help": "Criterion of version 3.4.12; singleton clusters treated differently",
-            "localized": {
-              "ja": {
-                "help": "バージョン 3.4.12 の基準。1 値のクラスタの扱いが異なります"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -870,7 +808,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

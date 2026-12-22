@@ -994,17 +994,10 @@
         "order": 1,
         "label": "Data",
         "help": "one value per group, or one row per group",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "群ごとに 1 つの値、または群ごとに 1 行"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1016,128 +1009,68 @@
         "order": 2,
         "label": "Chart type",
         "help": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
-        "localized": {
-          "ja": {
-            "label": "管理図の種類",
-            "help": "管理図の種類です。指定しないと xbar 管理図になり、qcc の警告 \"chart 'type' not specified, assuming \"xbar\"\" が出ます。"
-          }
-        },
         "choices": [
           {
             "value": "g",
             "help": "Count between events, geometric model limits.",
-            "localized": {
-              "ja": {
-                "help": "事象の間の計数。幾何分布モデルによる管理限界。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "p",
             "help": "Proportion defective per group, binomial limits.",
-            "localized": {
-              "ja": {
-                "help": "群ごとの不良率。二項分布による管理限界。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "xbar",
             "help": "Group means, limits from sigma and group sizes.",
-            "localized": {
-              "ja": {
-                "help": "群の平均。管理限界は標準偏差と群の大きさから求めます。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "R",
             "help": "Range of each group, monitoring within-group variation.",
-            "localized": {
-              "ja": {
-                "help": "各群の範囲。群内のばらつきを監視します。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "S",
             "help": "Standard deviation of each group.",
-            "localized": {
-              "ja": {
-                "help": "各群の標準偏差。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "xbar.one",
             "help": "Individual values, limits from moving ranges or SD.",
-            "localized": {
-              "ja": {
-                "help": "個別値。管理限界は移動範囲または標準偏差から求めます。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "np",
             "help": "Number defective per group, binomial limits.",
-            "localized": {
-              "ja": {
-                "help": "群ごとの不良数。二項分布による管理限界。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "c",
             "help": "Defect count per unit, equal sizes, Poisson limits.",
-            "localized": {
-              "ja": {
-                "help": "単位ごとの欠点数。群の大きさは等しく、ポアソン分布による管理限界。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "u",
             "help": "Defects per unit with unequal sizes, Poisson limits.",
-            "localized": {
-              "ja": {
-                "help": "群の大きさが異なる単位ごとの欠点数。ポアソン分布による管理限界。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1146,7 +1079,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1158,17 +1090,10 @@
         "order": 3,
         "label": "Group sizes",
         "help": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are used in their place in the\ncenter, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.",
-        "localized": {
-          "ja": {
-            "label": "群の大きさ",
-            "help": "群の大きさです: すべての群で 1 つの数、または群ごとに 1 つです。`\"p\"`、`\"np\"`、`\"u\"` では必須です。行列では、行の欠測でない値の数が既定の大きさになります。そこで大きさを与えた場合は、qcc と同じく、中心、標準偏差、管理限界ではそれが代わりに使われます (統計量は行の値のものです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1180,17 +1105,10 @@
         "order": 4,
         "label": "Center line",
         "help": "The center (target) of the statistic; estimated from the data when not given.",
-        "localized": {
-          "ja": {
-            "label": "中心線",
-            "help": "統計量の中心線 (目標値) です。与えられないときはデータから推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1202,17 +1120,10 @@
         "order": 5,
         "label": "Standard deviation method",
         "help": "The process standard deviation, or the method that estimates it. Defaults: `\"UWAVE-R\"` for xbar (`\"RMSDF\"` when a\ngroup is larger than 25, as qcc) and R, `\"UWAVE-SD\"` for S, `\"MR\"` for xbar.one.",
-        "localized": {
-          "ja": {
-            "label": "標準偏差の方法",
-            "help": "工程の標準偏差、またはそれを推定する方法です。既定は、xbar と R では `\"UWAVE-R\"` (xbar で群が 25 より大きいときは qcc と同じく `\"RMSDF\"`)、S では `\"UWAVE-SD\"`、xbar.one では `\"MR\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1224,17 +1135,10 @@
         "order": 6,
         "label": "Fixed control limits",
         "help": "Control limits `[LCL, UCL]` to use instead of computing them.",
-        "localized": {
-          "ja": {
-            "label": "固定の管理限界",
-            "help": "計算する代わりに用いる管理限界 `[LCL, UCL]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1246,17 +1150,10 @@
         "order": 7,
         "label": "New data",
         "help": "Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`).",
-        "localized": {
-          "ja": {
-            "label": "追加データ",
-            "help": "`data` の中心線、標準偏差、管理限界で描く追加の群です (qcc の `newdata`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1268,17 +1165,10 @@
         "order": 8,
         "label": "New group sizes",
         "help": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows).",
-        "localized": {
-          "ja": {
-            "label": "追加群の大きさ",
-            "help": "`newdata` の群の大きさです (既定は、`sizes` が 1 つの数のときそれと同じ。行列では行の欠測でない値の数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1290,17 +1180,10 @@
         "order": 9,
         "label": "Group labels",
         "help": "Labels of the groups (and of the groups of `newdata`, `newlabels`).",
-        "localized": {
-          "ja": {
-            "label": "群のラベル",
-            "help": "群のラベルです (`newdata` の群のラベルは `newlabels`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1312,17 +1195,10 @@
         "order": 10,
         "label": "New group labels",
         "help": "Labels of the groups of `newdata`.",
-        "localized": {
-          "ja": {
-            "label": "追加群のラベル",
-            "help": "`newdata` の群のラベルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1334,17 +1210,10 @@
         "order": 11,
         "label": "Sigma multiplier",
         "help": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven.",
-        "localized": {
-          "ja": {
-            "label": "シグマの倍数",
-            "help": "管理限界の標準偏差の数です: 正の数 (既定は 3)。`confidenceLevel` または `limits` が与えられたときは無視されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1356,17 +1225,10 @@
         "order": 12,
         "label": "Confidence level",
         "help": "A probability in (0, 1): probability limits at this level instead of `nsigmas`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "(0, 1) の確率です: `nsigmas` の代わりに、この水準の確率限界を用います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1378,17 +1240,10 @@
         "order": 13,
         "label": "Run length",
         "help": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption).",
-        "localized": {
-          "ja": {
-            "label": "連の長さ",
-            "help": "中心線の片側の連が管理外れを知らせる長さです: 正の整数 (既定は 7、qcc の `run.length` オプション)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1400,17 +1255,10 @@
         "order": 14,
         "label": "Moving range points",
         "help": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`).",
-        "localized": {
-          "ja": {
-            "label": "移動範囲の点数",
-            "help": "`\"MR\"` を用いる xbar.one の移動範囲の点の数です: 2 以上の整数 (既定は 2、qcc の `k`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

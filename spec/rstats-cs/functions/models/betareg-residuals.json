@@ -188,16 +188,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link betareg}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -209,102 +203,54 @@
         "order": 2,
         "label": "Residual type",
         "help": "`\"quantile\"` (default), `\"deviance\"`, `\"pearson\"`, `\"response\"`, `\"weighted\"`, `\"sweighted\"` or `\"sweighted2\"`.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "`\"quantile\"` (既定)、`\"deviance\"`、`\"pearson\"`、`\"response\"`、`\"weighted\"`、`\"sweighted\"`、または `\"sweighted2\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "pearson",
             "help": "Pearson residuals, scaled by the square root of the weight.",
-            "localized": {
-              "ja": {
-                "help": "ケースの重みの平方根で調整したピアソン残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "deviance",
             "help": "Deviance residuals, scaled by the square root of the weight.",
-            "localized": {
-              "ja": {
-                "help": "ケースの重みの平方根で調整した逸脱残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Raw response residuals, not multiplied by the weight.",
-            "localized": {
-              "ja": {
-                "help": "重みを掛けない生の応答残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "quantile",
             "help": "Quantile residuals (Dunn and Smyth 1996); the default.",
-            "localized": {
-              "ja": {
-                "help": "分位残差 (Dunn and Smyth 1996)。既定値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "weighted",
             "help": "Weighted residuals, scaled by the square root of the weight.",
-            "localized": {
-              "ja": {
-                "help": "ケースの重みの平方根で調整した重み付き残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sweighted",
             "help": "Standardized weighted residuals, scaled by the square root of the weight.",
-            "localized": {
-              "ja": {
-                "help": "ケースの重みの平方根で調整した標準化重み付き残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sweighted2",
             "help": "Second standardized weighted residuals, scaled by the square root of the weight.",
-            "localized": {
-              "ja": {
-                "help": "ケースの重みの平方根で調整した第2の標準化重み付き残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -313,7 +259,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -178,16 +178,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Predictor values.",
-        "localized": {
-          "ja": {
-            "label": "予測変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -199,16 +193,10 @@
         "order": 2,
         "label": "Upper asymptote",
         "help": "Upper asymptote of the response.",
-        "localized": {
-          "ja": {
-            "label": "上側漸近値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -220,16 +208,10 @@
         "order": 3,
         "label": "Midpoint",
         "help": "Midpoint of the logistic transition.",
-        "localized": {
-          "ja": {
-            "label": "中点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -241,16 +223,10 @@
         "order": 4,
         "label": "Scale parameter",
         "help": "Scale parameter controlling the transition width.",
-        "localized": {
-          "ja": {
-            "label": "尺度パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

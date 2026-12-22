@@ -307,15 +307,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Knot x values",
-        "localized": {
-          "ja": {
-            "label": "節点の x 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -326,15 +320,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "Knot y values",
-        "localized": {
-          "ja": {
-            "label": "節点の y 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -346,76 +334,40 @@
         "order": 3,
         "label": "Spline method",
         "help": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"`, `\"monoH.FC\"` or `\"hyman\"`.",
-        "localized": {
-          "ja": {
-            "label": "スプライン法",
-            "help": "`\"fmm\"` (既定)、`\"natural\"`、`\"periodic\"`、`\"monoH.FC\"`、または `\"hyman\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "fmm",
             "help": "Default cubic spline with end conditions fitted",
-            "localized": {
-              "ja": {
-                "help": "既定の 3 次スプライン（端点条件を当てはめる）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "natural",
             "help": "Natural cubic spline with zero second derivative at ends",
-            "localized": {
-              "ja": {
-                "help": "端点で 2 階導関数が 0 の自然 3 次スプライン"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "periodic",
             "help": "Cubic spline for periodic data; first and last y should match",
-            "localized": {
-              "ja": {
-                "help": "周期データ向けの 3 次スプライン（最初と最後の y は一致させる）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "hyman",
             "help": "Monotone-preserving spline using Hyman filtering",
-            "localized": {
-              "ja": {
-                "help": "Hyman フィルタを用いた単調性を保つスプライン"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "monoH.FC",
             "help": "Monotone Hermite spline with Fritsch-Carlson slopes",
-            "localized": {
-              "ja": {
-                "help": "Fritsch-Carlson の傾きによる単調エルミート・スプライン"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -424,7 +376,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -436,17 +387,10 @@
         "order": 4,
         "label": "Tie handling",
         "help": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
-        "localized": {
-          "ja": {
-            "label": "同一 x の扱い",
-            "help": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

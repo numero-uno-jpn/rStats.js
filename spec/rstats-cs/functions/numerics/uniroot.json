@@ -634,15 +634,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Function",
-        "localized": {
-          "ja": {
-            "label": "関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -653,15 +647,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Lower end",
-        "localized": {
-          "ja": {
-            "label": "区間の下端"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -672,15 +660,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Upper end",
-        "localized": {
-          "ja": {
-            "label": "区間の上端"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -692,17 +674,10 @@
         "order": 4,
         "label": "Tolerance",
         "help": "Accuracy. Default `eps^0.25`.",
-        "localized": {
-          "ja": {
-            "label": "許容誤差",
-            "help": "精度です。既定: `eps^0.25` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -714,17 +689,10 @@
         "order": 5,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default `1000`.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定: `1000` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -736,63 +704,33 @@
         "order": 6,
         "label": "Extend interval",
         "help": "Extend the interval when f has the same sign at both ends: `\"yes\"` (both ways), `\"downX\"` (f decreasing),\n`\"upX\"` (f increasing) or `\"no\"` (default). A unique prefix is accepted and anything else is an error, as in R.",
-        "localized": {
-          "ja": {
-            "label": "区間の拡張",
-            "help": "両端で f が同符号のとき区間を拡張します: `\"yes\"` (両方向)、`\"downX\"` (f が減少)、\n`\"upX\"` (f が増加)、または `\"no\"` (既定)。一意な接頭辞も受け付け、それ以外の値は R と同じくエラーになります。"
-          }
-        },
         "choices": [
           {
             "value": "no",
             "help": "Do not extend the interval; error if signs match",
-            "localized": {
-              "ja": {
-                "help": "区間を拡張しない。同符号ならエラー"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "yes",
             "help": "Extend the interval in both directions",
-            "localized": {
-              "ja": {
-                "help": "両方向に区間を拡張する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "downX",
             "help": "Extend only when f is decreasing",
-            "localized": {
-              "ja": {
-                "help": "f が減少するときのみ拡張する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "upX",
             "help": "Extend only when f is increasing",
-            "localized": {
-              "ja": {
-                "help": "f が増加するときのみ拡張する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -801,7 +739,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -813,17 +750,10 @@
         "order": 7,
         "label": "Known f(lower)",
         "help": "f(lower), when already known.",
-        "localized": {
-          "ja": {
-            "label": "既知の f(lower)",
-            "help": "既に分かっている場合の f(lower) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -835,17 +765,10 @@
         "order": 8,
         "label": "Known f(upper)",
         "help": "f(upper), when already known.",
-        "localized": {
-          "ja": {
-            "label": "既知の f(upper)",
-            "help": "既に分かっている場合の f(upper) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

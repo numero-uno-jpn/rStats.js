@@ -463,16 +463,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Numeric predictor values spanning less than one period.",
-        "localized": {
-          "ja": {
-            "label": "予測変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -484,16 +478,10 @@
         "order": 2,
         "label": "Response values",
         "help": "Numeric response values corresponding to `x`.",
-        "localized": {
-          "ja": {
-            "label": "応答変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,17 +493,10 @@
         "order": 3,
         "label": "Period",
         "help": "The period. Default `2 pi`.",
-        "localized": {
-          "ja": {
-            "label": "周期",
-            "help": "周期です。既定は `2 pi` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -527,17 +508,10 @@
         "order": 4,
         "label": "Spline order",
         "help": "The order of the spline (at least 2). Default `4`.",
-        "localized": {
-          "ja": {
-            "label": "スプラインの次数",
-            "help": "スプラインの次数 (order、2 以上) です。既定は `4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

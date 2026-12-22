@@ -280,309 +280,166 @@
         "order": 1,
         "label": "Distribution",
         "help": "Distribution name from the supported distribution catalog.",
-        "localized": {
-          "ja": {
-            "label": "分布"
-          }
-        },
         "choices": [
           {
             "value": "norm",
             "help": "Normal distribution with mean and sd",
-            "localized": {
-              "ja": {
-                "help": "正規分布 (平均と標準偏差)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lnorm",
             "help": "Log-normal distribution",
-            "localized": {
-              "ja": {
-                "help": "対数正規分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "unif",
             "help": "Continuous uniform distribution",
-            "localized": {
-              "ja": {
-                "help": "連続一様分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exp",
             "help": "Exponential distribution",
-            "localized": {
-              "ja": {
-                "help": "指数分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "gamma",
             "help": "Gamma distribution, by rate or scale",
-            "localized": {
-              "ja": {
-                "help": "ガンマ分布 (rate または scale)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "chisq",
             "help": "Central chi-squared distribution",
-            "localized": {
-              "ja": {
-                "help": "中心カイ二乗分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "beta",
             "help": "Central beta distribution",
-            "localized": {
-              "ja": {
-                "help": "中心ベータ分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "t",
             "help": "Central Student's t distribution",
-            "localized": {
-              "ja": {
-                "help": "中心 t 分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "f",
             "help": "Central F distribution",
-            "localized": {
-              "ja": {
-                "help": "中心 F 分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cauchy",
             "help": "Cauchy distribution",
-            "localized": {
-              "ja": {
-                "help": "コーシー分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "weibull",
             "help": "Weibull distribution",
-            "localized": {
-              "ja": {
-                "help": "ワイブル分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logis",
             "help": "Logistic distribution",
-            "localized": {
-              "ja": {
-                "help": "ロジスティック分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "binom",
             "help": "Binomial distribution",
-            "localized": {
-              "ja": {
-                "help": "二項分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pois",
             "help": "Poisson distribution",
-            "localized": {
-              "ja": {
-                "help": "ポアソン分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "geom",
             "help": "Geometric distribution",
-            "localized": {
-              "ja": {
-                "help": "幾何分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "nbinom",
             "help": "Negative binomial, by prob or mu",
-            "localized": {
-              "ja": {
-                "help": "負の二項分布 (prob または mu)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "hyper",
             "help": "Hypergeometric distribution",
-            "localized": {
-              "ja": {
-                "help": "超幾何分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "invgamma",
             "help": "Inverse gamma distribution",
-            "localized": {
-              "ja": {
-                "help": "逆ガンマ分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "kumar",
             "help": "Kumaraswamy distribution",
-            "localized": {
-              "ja": {
-                "help": "クマラスワミ分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pareto",
             "help": "Pareto distribution",
-            "localized": {
-              "ja": {
-                "help": "パレート分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "triang",
             "help": "Triangular distribution",
-            "localized": {
-              "ja": {
-                "help": "三角分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "laplace",
             "help": "Laplace distribution",
-            "localized": {
-              "ja": {
-                "help": "ラプラス分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "arcsine",
             "help": "Arcsine distribution",
-            "localized": {
-              "ja": {
-                "help": "アークサイン分布"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -591,7 +448,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -603,16 +459,10 @@
         "order": 2,
         "label": "Parameters",
         "help": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.",
-        "localized": {
-          "ja": {
-            "label": "パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

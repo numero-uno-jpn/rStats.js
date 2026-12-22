@@ -573,17 +573,10 @@
         "order": 1,
         "label": "Data",
         "help": "one row per group, or individual values",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "群ごとに 1 行、または個別値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -595,17 +588,10 @@
         "order": 2,
         "label": "Group sizes",
         "help": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
-        "localized": {
-          "ja": {
-            "label": "群の大きさ",
-            "help": "群の大きさです (個別値は 1。行列では行の値の数で、指定した大きさがあればそれが置き換えます。qcc と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -617,17 +603,10 @@
         "order": 3,
         "label": "Center line",
         "help": "The target and starting value (default: the center of the xbar or xbar.one chart of the data).",
-        "localized": {
-          "ja": {
-            "label": "中心線",
-            "help": "目標値と開始値です (既定は、データの xbar または xbar.one 管理図の中心線)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -639,17 +618,10 @@
         "order": 4,
         "label": "Standard deviation",
         "help": "The process standard deviation or the method that estimates it (as {@link qcc}).",
-        "localized": {
-          "ja": {
-            "label": "標準偏差",
-            "help": "工程の標準偏差、またはそれを推定する方法です ({@link qcc} と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -661,17 +633,10 @@
         "order": 5,
         "label": "Smoothing parameter",
         "help": "The smoothing parameter in [0, 1] (default 0.2).",
-        "localized": {
-          "ja": {
-            "label": "平滑化パラメータ",
-            "help": "[0, 1] の平滑化パラメータです (既定は 0.2)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -683,17 +648,10 @@
         "order": 6,
         "label": "Limit width (sigmas)",
         "help": "The number of standard deviations of the limits (default 3).",
-        "localized": {
-          "ja": {
-            "label": "管理限界の幅 (σ)",
-            "help": "管理限界の標準偏差の数です (既定は 3)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -705,17 +663,10 @@
         "order": 7,
         "label": "Additional data",
         "help": "Further groups smoothed on from `data`.",
-        "localized": {
-          "ja": {
-            "label": "追加データ",
-            "help": "`data` から続けて平滑化する追加の群です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -727,17 +678,10 @@
         "order": 8,
         "label": "Additional group sizes",
         "help": "The sizes of the groups of `newdata`.",
-        "localized": {
-          "ja": {
-            "label": "追加群の大きさ",
-            "help": "`newdata` の群の大きさです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

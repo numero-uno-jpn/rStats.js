@@ -315,16 +315,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Numeric time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -336,16 +330,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -357,16 +345,10 @@
         "order": 3,
         "label": "Prediction-interval levels",
         "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

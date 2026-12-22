@@ -50,9 +50,9 @@
     "ja": "{@link cumulRmaMh} のオプションです。"
   },
   "CumulRmaMhOptions.order#summary": {
-    "hash": "8f4d2fb73a83",
-    "en": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
-    "ja": "研究を加える順序です。metafor の `order` と同じく、研究ごとのキー (たとえば公表年) で昇順に並べ、同じキーは与えた順になります (研究の添字ではありません)。既定は与えた順です。"
+    "hash": "ad22c39d4bd7",
+    "en": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). A study whose\nkey is missing (NaN or null) is left out, as in metafor (`dataUsage` records it). Default: as given.",
+    "ja": "研究を加える順序です。metafor の `order` と同じく、研究ごとのキー (たとえば公表年) で昇順に並べ、同じキーは与えた順になります (研究の添字ではありません)。キーが欠測 (NaN か null) の研究は、metafor と同じく除きます (`dataUsage` に記録します)。既定は与えた順です。"
   },
   "DecompDesignResult#summary": {
     "hash": "8ed44ad10eb6",

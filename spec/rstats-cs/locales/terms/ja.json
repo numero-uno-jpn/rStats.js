@@ -1,0 +1,4 @@
+{"locale":"ja","replace":[
+ {"from":"欠損","to":"欠測","reason":"欠測 for missing data, as docs/ja/api-glossary.md"},
+ {"from":"パラメーター","to":"パラメータ","reason":"no long vowel mark, as docs/ja/api-glossary.md"}
+]}

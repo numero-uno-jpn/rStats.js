@@ -360,16 +360,10 @@
         "order": 1,
         "label": "Time-series data",
         "help": "Numeric time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -381,16 +375,10 @@
         "order": 2,
         "label": "Number of lags",
         "help": "Number of autocorrelation lags included. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "ラグ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,36 +390,19 @@
         "order": 3,
         "label": "Test type",
         "help": "Test statistic: Box-Pierce (default) or Ljung-Box.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類"
-          }
-        },
         "choices": [
           {
             "value": "Box-Pierce",
             "help": "Box-Pierce statistic, n times the sum of squared autocorrelations (default)",
-            "localized": {
-              "ja": {
-                "help": "Box-Pierce 統計量 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Ljung-Box",
             "help": "Ljung-Box statistic with small-sample weighting by n + 2 over n minus k",
-            "localized": {
-              "ja": {
-                "help": "Ljung-Box 統計量 (小標本補正付き)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -440,7 +411,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -452,16 +422,10 @@
         "order": 4,
         "label": "Fitted-model df",
         "help": "Degrees of freedom consumed by fitted model parameters. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデルの自由度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

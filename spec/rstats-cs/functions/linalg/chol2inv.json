@@ -256,17 +256,10 @@
         "order": 1,
         "label": "Cholesky factor",
         "help": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
-        "localized": {
-          "ja": {
-            "label": "コレスキー因子",
-            "help": "上三角の Cholesky 因子 `R` です (行の配列です)。例: {@link chol} から得たもの。ベクトルは 1 列の行列として扱われます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -278,17 +271,10 @@
         "order": 2,
         "label": "Matrix size",
         "help": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`.",
-        "localized": {
-          "ja": {
-            "label": "行列のサイズ",
-            "help": "使う `x` の行数と列数です (左上の `size` x `size` の上三角)。既定: `x` の列数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

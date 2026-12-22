@@ -510,16 +510,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -531,16 +525,10 @@
         "order": 2,
         "label": "Contrast vectors",
         "help": "One or more coefficient-contrast vectors or indicator rows.",
-        "localized": {
-          "ja": {
-            "label": "対比ベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -552,17 +540,10 @@
         "order": 3,
         "label": "Group coefficients",
         "help": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`.",
-        "localized": {
-          "ja": {
-            "label": "群の係数",
-            "help": "群のリストを与えたとき: 群の係数です (合計が 0)。既定は `[-1, 1, 0, ...]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

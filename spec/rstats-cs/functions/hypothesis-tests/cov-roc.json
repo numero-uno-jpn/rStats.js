@@ -512,17 +512,10 @@
         "order": 1,
         "label": "First ROC curve",
         "help": "A curve from {@link roc }.",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の ROC 曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -534,17 +527,10 @@
         "order": 2,
         "label": "Second ROC curve",
         "help": "A curve from {@link roc } on the same observations.",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の ROC 曲線",
-            "help": "同じ観測値に対する {@link roc} から得た曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -556,17 +542,10 @@
         "order": 3,
         "label": "Covariance method",
         "help": "`\"delong\"` (default for a full AUC), `\"bootstrap\"` (default for a partial AUC) or `\"obuchowski\"` (binormal);\nabbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "共分散の方法",
-            "help": "`\"delong\"` (全体の AUC の場合の既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、または `\"obuchowski\"` (二正規) です。省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,17 +557,10 @@
         "order": 4,
         "label": "Partial AUC limits",
         "help": "The limits of a partial AUC, as {@link auc}'s `partialAuc`.",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の限界",
-            "help": "部分 AUC の限界です。{@link auc} の `partialAuc` と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -600,17 +572,10 @@
         "order": 5,
         "label": "Focus axis",
         "help": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の軸",
-            "help": "`partialAuc` の軸です。`\"specificity\"` (既定) または `\"sensitivity\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -622,17 +587,10 @@
         "order": 6,
         "label": "McClish correction",
         "help": "McClish's standardisation of the partial AUC. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "McClish 標準化",
-            "help": "部分 AUC の McClish による標準化です。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -644,17 +602,10 @@
         "order": 7,
         "label": "Bootstrap replicates",
         "help": "Number of bootstrap replicates. Default `2000`.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップの反復回数",
-            "help": "ブートストラップの反復回数。既定は `2000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -666,17 +617,10 @@
         "order": 8,
         "label": "Stratified bootstrap",
         "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
-        "localized": {
-          "ja": {
-            "label": "層別ブートストラップ",
-            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

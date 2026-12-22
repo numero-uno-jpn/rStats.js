@@ -416,17 +416,10 @@
         "order": 1,
         "label": "Model fits",
         "help": "One coxme fit, or several fits.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ",
-            "help": "coxme の当てはめ 1 つ、または複数の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -738,17 +738,10 @@
         "order": 1,
         "label": "Response values",
         "help": "Response values (missing values are dropped).",
-        "localized": {
-          "ja": {
-            "label": "反応値",
-            "help": "反応値です (欠測値は除かれます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -760,17 +753,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being\nthe control. The groups are selected by label (R ranks the first observations in the data's order: the same when\nthe data are sorted by dose).",
-        "localized": {
-          "ja": {
-            "label": "群のラベル",
-            "help": "群のラベルです。`x` と対応します。対照と用量を並べ替えたラベルの順序で、最初が対照です。群はラベルで選びます (R は、データの中で最初に現れた観測値の順に順位を付けます。データが用量で並べ替えられている場合は同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -782,89 +768,47 @@
         "order": 3,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default; it implies the permutation method, with R's message), `\"greater\"` or `\"less\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定。順列法を用い、R と同じメッセージを出します)、`\"greater\"`、または `\"less\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided test; uses permutation method with a message",
-            "localized": {
-              "ja": {
-                "help": "両側検定です。順列法を用い、メッセージを出します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided test for a decreasing trend",
-            "localized": {
-              "ja": {
-                "help": "減少傾向を見る片側検定です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided test for an increasing trend",
-            "localized": {
-              "ja": {
-                "help": "増加傾向を見る片側検定です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation of two.sided, matched by prefix",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形で、接頭辞により一致します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of less, matched by prefix",
-            "localized": {
-              "ja": {
-                "help": "less の省略形で、接頭辞により一致します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of greater, matched by prefix",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形で、接頭辞により一致します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -873,7 +817,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -885,17 +828,10 @@
         "order": 4,
         "label": "P-value method",
         "help": "`\"look-up\"` (default: Williams's critical values) or `\"boot\"` (permutation p-values, two-sided).",
-        "localized": {
-          "ja": {
-            "label": "p 値の求め方",
-            "help": "`\"look-up\"` (既定: Williams の臨界値) または `\"boot\"` (順列による p 値、両側) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -907,17 +843,10 @@
         "order": 5,
         "label": "Number of permutations",
         "help": "Number of permutations of `\"boot\"`. Default `10000`. Use `setSeed` for R's values.",
-        "localized": {
-          "ja": {
-            "label": "順列の数",
-            "help": "`\"boot\"` の順列の数です。既定は `10000`。R と同じ値にするには `setSeed` を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -929,17 +858,10 @@
         "order": 6,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

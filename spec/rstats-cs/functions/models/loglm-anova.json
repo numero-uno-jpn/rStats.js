@@ -236,16 +236,10 @@
         "order": 1,
         "label": "Models to compare",
         "help": "Two or more nested log-linear model fits to compare.",
-        "localized": {
-          "ja": {
-            "label": "比較するモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

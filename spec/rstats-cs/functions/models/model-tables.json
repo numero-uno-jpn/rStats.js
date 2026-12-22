@@ -658,16 +658,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Linear-model or stratified-ANOVA fit returned by the corresponding fitting function.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -679,16 +673,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "Data frame containing the observations used for the fit.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -700,37 +688,19 @@
         "order": 3,
         "label": "Table type",
         "help": "\"effects\" (default) or \"means\".",
-        "localized": {
-          "ja": {
-            "label": "表の種類",
-            "help": "\"effects\" (既定) または \"means\" です。"
-          }
-        },
         "choices": [
           {
             "value": "effects",
             "help": "Tabulates effects (deviations from the grand mean)",
-            "localized": {
-              "ja": {
-                "help": "効果 (総平均からの差) を表示します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "means",
             "help": "Tabulates cell means of the response",
-            "localized": {
-              "ja": {
-                "help": "応答変数のセル平均を表示します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -739,7 +709,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -751,17 +720,10 @@
         "order": 4,
         "label": "Include standard errors",
         "help": "Also the standard errors (balanced designs). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差を含める",
-            "help": "標準誤差も返します (釣り合い型の計画)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -773,17 +735,10 @@
         "order": 5,
         "label": "Terms to tabulate",
         "help": "The terms to tabulate. Default: all factor terms.",
-        "localized": {
-          "ja": {
-            "label": "表示する項",
-            "help": "表にする項です。既定は、すべての因子の項です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

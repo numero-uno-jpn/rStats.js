@@ -472,17 +472,10 @@
         "order": 1,
         "label": "Number of draws",
         "help": "Number of draws (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "抽出数",
-            "help": "抽出する数 (R と同じく、小数は切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -494,17 +487,10 @@
         "order": 2,
         "label": "Mean vector",
         "help": "The mean vector (length p).",
-        "localized": {
-          "ja": {
-            "label": "平均ベクトル",
-            "help": "平均ベクトル (長さ p)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,17 +502,10 @@
         "order": 3,
         "label": "Covariance matrix",
         "help": "The covariance matrix (p x p, symmetric; only the lower triangle is read for 2 x 2, as R).",
-        "localized": {
-          "ja": {
-            "label": "共分散行列",
-            "help": "共分散行列 (p x p、対称。2 x 2 のときは R と同じく下三角だけを読みます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -538,17 +517,10 @@
         "order": 4,
         "label": "Positive-definiteness tolerance",
         "help": "Tolerance, relative to the largest eigenvalue, for a lack of positive definiteness of `Sigma` (default `1e-6`).",
-        "localized": {
-          "ja": {
-            "label": "正定値の許容値",
-            "help": "`Sigma` が正定値でないことに対する許容値。最大の固有値に対する相対値です (既定は `1e-6`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

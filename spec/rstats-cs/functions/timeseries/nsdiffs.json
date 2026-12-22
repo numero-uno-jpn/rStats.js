@@ -449,16 +449,10 @@
         "order": 1,
         "label": "Seasonal series",
         "help": "Numeric seasonal time series.",
-        "localized": {
-          "ja": {
-            "label": "季節時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -470,16 +464,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period; required and must exceed 1 for seasonal differencing.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -491,36 +479,19 @@
         "order": 3,
         "label": "Seasonal test",
         "help": "Seasonal differencing test: seasonal strength (default \"seas\") or OCSB.",
-        "localized": {
-          "ja": {
-            "label": "季節検定"
-          }
-        },
         "choices": [
           {
             "value": "seas",
             "help": "Seasonal strength from mstl, threshold 0.64",
-            "localized": {
-              "ja": {
-                "help": "mstl の季節強度（閾値 0.64）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ocsb",
             "help": "Osborn-Chui-Smith-Birchenhall OCSB seasonal unit root test",
-            "localized": {
-              "ja": {
-                "help": "OCSB 季節単位根検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -529,7 +500,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -541,16 +511,10 @@
         "order": 4,
         "label": "Maximum seasonal differences",
         "help": "Maximum number of seasonal differences. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節差分の最大回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -197,6 +197,7 @@ function ciAt(curve: RocResult, which: "specificity" | "sensitivity", at: number
  */
 export function ciSe(curve: RocResult, specificities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
   checkOptions(options, CI_SE_KEYS, "ciSe"); // generated: option-keys.mjs
+  specificities = naNumbers(naNumber(specificities)); // generated: na-normalize.mjs
   return ciAt(curve, "specificity", specificities, options, "ciSe");
 }
 
@@ -220,6 +221,7 @@ export function ciSe(curve: RocResult, specificities?: number | readonly number[
  */
 export function ciSp(curve: RocResult, sensitivities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
   checkOptions(options, CI_SP_KEYS, "ciSp"); // generated: option-keys.mjs
+  sensitivities = naNumbers(naNumber(sensitivities)); // generated: na-normalize.mjs
   return ciAt(curve, "sensitivity", sensitivities, options, "ciSp");
 }
 

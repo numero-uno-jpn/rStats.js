@@ -126,17 +126,10 @@
         "order": 1,
         "label": "Generator state",
         "help": "A 7-integer state as returned by {@link getRandomSeed } after\n`RNGkind({ kind: \"L'Ecuyer-CMRG\" })`, or copied from R's `.Random.seed`.",
-        "localized": {
-          "ja": {
-            "label": "生成器の状態",
-            "help": "{@link getRandomSeed} が `RNGkind({ kind: \"L'Ecuyer-CMRG\" })` の後に返した、7 個の整数からなる状態、\n  または R の `.Random.seed` からコピーした状態。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

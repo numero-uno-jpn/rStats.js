@@ -467,16 +467,10 @@
         "order": 1,
         "label": "Dissimilarities",
         "help": "Dissimilarity result to cluster.",
-        "localized": {
-          "ja": {
-            "label": "非類似度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -488,17 +482,10 @@
         "order": 2,
         "label": "Linkage method",
         "help": "Linkage method; a unique prefix and the alias ward are accepted.",
-        "localized": {
-          "ja": {
-            "label": "連結法",
-            "help": "連結法です。一意に特定できる接頭辞と別名 ward を指定できます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -510,17 +497,10 @@
         "order": 3,
         "label": "Cluster sizes",
         "help": "Initial cluster sizes for the objects represented by the dissimilarities.",
-        "localized": {
-          "ja": {
-            "label": "クラスタサイズ",
-            "help": "非類似度で表されるオブジェクトの初期クラスタサイズです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -428,17 +428,10 @@
         "order": 1,
         "label": "Significance level",
         "help": "the significance level",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -450,17 +443,10 @@
         "order": 2,
         "label": "Beta (1 − power)",
         "help": "one minus the power",
-        "localized": {
-          "ja": {
-            "label": "β（1 − 検出力）",
-            "help": "1 − 検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -472,17 +458,10 @@
         "order": 3,
         "label": "Log hazard ratio",
         "help": "the log hazard ratio b = log(λ2/λ1)",
-        "localized": {
-          "ja": {
-            "label": "対数ハザード比",
-            "help": "対数ハザード比 b = log(λ2/λ1)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -494,17 +473,10 @@
         "order": 4,
         "label": "Proportion in group 1",
         "help": "the proportion of patients in group 1",
-        "localized": {
-          "ja": {
-            "label": "群 1 の割合",
-            "help": "群 1 の患者の割合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,17 +488,10 @@
         "order": 5,
         "label": "Event probability",
         "help": "the probability of observing an event",
-        "localized": {
-          "ja": {
-            "label": "イベント確率",
-            "help": "イベントが観察される確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

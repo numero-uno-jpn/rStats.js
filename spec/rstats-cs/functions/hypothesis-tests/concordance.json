@@ -442,16 +442,10 @@
         "order": 1,
         "label": "Survival time",
         "help": "The survival times, or a fit of {@link coxph } (not a counting-process fit or one with a frailty or tt() term).",
-        "localized": {
-          "ja": {
-            "label": "生存時間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -463,16 +457,10 @@
         "order": 2,
         "label": "Event indicator",
         "help": "The event indicators (1 an event; with a fit: not given).",
-        "localized": {
-          "ja": {
-            "label": "イベント指示変数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -484,16 +472,10 @@
         "order": 3,
         "label": "Score",
         "help": "The score of each observation (not given for a fit).",
-        "localized": {
-          "ja": {
-            "label": "スコア"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,16 +487,10 @@
         "order": 4,
         "label": "Larger score is worse",
         "help": "`true` when a larger score means a shorter survival (a risk score, R's `reverse = TRUE`); the default `false` is\nfor a score that is larger for longer survival.",
-        "localized": {
-          "ja": {
-            "label": "大きいスコアほど短い生存"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -526,16 +502,10 @@
         "order": 5,
         "label": "Case weights",
         "help": "Case weights (R's `weights`): a pair has the weight of the product of the two. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "症例の重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -547,16 +517,10 @@
         "order": 6,
         "label": "Strata",
         "help": "Strata (R's `strata()`): only the pairs within a stratum count.",
-        "localized": {
-          "ja": {
-            "label": "層"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -568,16 +532,10 @@
         "order": 7,
         "label": "Cox fit",
         "help": "A fit of {@link coxph }.",
-        "localized": {
-          "ja": {
-            "label": "Cox 回帰の当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

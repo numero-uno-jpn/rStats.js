@@ -547,15 +547,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Function",
-        "localized": {
-          "ja": {
-            "label": "関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -566,15 +560,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Lower limit",
-        "localized": {
-          "ja": {
-            "label": "下限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -585,15 +573,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Upper limit",
-        "localized": {
-          "ja": {
-            "label": "上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -605,17 +587,10 @@
         "order": 4,
         "label": "Maximum subintervals",
         "help": "Maximum number of subintervals. Default `100`.",
-        "localized": {
-          "ja": {
-            "label": "部分区間の最大数",
-            "help": "部分区間の最大数です。既定: `100` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -627,17 +602,10 @@
         "order": 5,
         "label": "Relative tolerance",
         "help": "Relative accuracy requested. Default `eps^0.25` (about 1.2e-4).",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "要求する相対精度です。既定: `eps^0.25` (約 1.2e-4) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -649,17 +617,10 @@
         "order": 6,
         "label": "Absolute tolerance",
         "help": "Absolute accuracy requested. Default `relTol`.",
-        "localized": {
-          "ja": {
-            "label": "絶対許容誤差",
-            "help": "要求する絶対精度です。既定: `relTol` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -671,17 +632,10 @@
         "order": 7,
         "label": "Stop on error",
         "help": "Throw when QUADPACK reports a problem (default `true`); otherwise return the result with its code.",
-        "localized": {
-          "ja": {
-            "label": "エラー時に停止",
-            "help": "QUADPACK が問題を報告したときは例外を投げます (既定は `true`)。それ以外の場合は、コードを含めた結果を返します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

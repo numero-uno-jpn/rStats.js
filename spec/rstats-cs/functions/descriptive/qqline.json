@@ -350,16 +350,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample used to calculate the reference line.",
-        "localized": {
-          "ja": {
-            "label": "標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -371,17 +365,10 @@
         "order": 2,
         "label": "Probabilities",
         "help": "The two probabilities the line passes through. Default `[0.25, 0.75]`.",
-        "localized": {
-          "ja": {
-            "label": "確率",
-            "help": "直線が通る 2 つの確率です。既定は `[0.25, 0.75]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -393,17 +380,10 @@
         "order": 3,
         "label": "Quantile type",
         "help": "The quantile type of `y` (as {@link quantile}). Default `7`.",
-        "localized": {
-          "ja": {
-            "label": "分位点の type",
-            "help": "`y` の分位点の type です ({@link quantile} と同じ)。既定は `7` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -415,17 +395,10 @@
         "order": 4,
         "label": "Reference distribution",
         "help": "The quantile function of the reference distribution. Default the standard normal's.",
-        "localized": {
-          "ja": {
-            "label": "参照分布",
-            "help": "参照分布の分位点関数です。既定は標準正規分布のものです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -437,17 +410,10 @@
         "order": 5,
         "label": "Swap axes",
         "help": "Swap the axes: the line for a plot with the data on the x axis. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "軸を入れ替える",
-            "help": "軸を入れ替えます: データを x 軸に置くプロット用の直線です。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

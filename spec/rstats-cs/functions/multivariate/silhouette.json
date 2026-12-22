@@ -437,16 +437,10 @@
         "order": 1,
         "label": "Cluster codes",
         "help": "- the cluster code of each observation (integers)",
-        "localized": {
-          "ja": {
-            "label": "クラスタ番号"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -458,16 +452,10 @@
         "order": 2,
         "label": "Dissimilarities",
         "help": "- the dissimilarities between the observations",
-        "localized": {
-          "ja": {
-            "label": "非類似度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -19,6 +19,11 @@ export type Text =
   | {
       /** The name of a property, looked up in the locale's `labels` */
       label: string;
+      /**
+       * The key of `labels` for the sense meant, when results use the name in more than one (`frequency`: counts, or a
+       * seasonal period); a locale without it uses its word for `label`
+       */
+      sense?: string;
     }
   | {
       /** An English string carried by a result (a method, the name of an estimate), looked up in the locale's `terms` */

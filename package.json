@@ -1,6 +1,6 @@
 {
   "name": "@numero-uno-jpn/rstats",
-  "version": "1.48.0",
+  "version": "1.49.0",
   "description": "R-compatible statistics for JavaScript and the browser: distributions, random numbers that match set.seed(), hypothesis tests, linear and mixed models, estimated marginal means, regression, survival, meta-analysis, multivariate analysis, time series, smoothing and splines, causal inference and plot data, tested against R.",
   "keywords": [
     "statistics",
@@ -140,7 +140,7 @@
     "prepack": "npm run build",
     "size": "npm run build && node scripts/size.mjs",
     "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs",
-    "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/catalog.schema.json spec/rstats-cs/catalog.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/common-types.schema.json spec/rstats-cs/common-types.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/function.schema.json \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
+    "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/catalog.schema.json spec/rstats-cs/catalog.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/common-types.schema.json spec/rstats-cs/common-types.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/function.schema.json \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/locales.schema.json \"spec/rstats-cs/locales/{en,ja,zh-Hans,ko,es,de,fr,pt-BR}/*.json\" && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/concepts.schema.json spec/rstats-cs/locales/terms/concepts.json && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
     "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs",
     "spec:coverage": "npm run spec:inventory && node scripts/rstats-cs/report-public-api-coverage.mjs",
     "spec:scaffold": "npm run spec:ui-metadata && node scripts/rstats-cs/build-warning-evidence.mjs && node scripts/rstats-cs/scaffold.mjs",

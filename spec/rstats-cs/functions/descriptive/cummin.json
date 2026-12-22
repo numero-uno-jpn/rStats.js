@@ -91,16 +91,10 @@
         "order": 1,
         "label": "Input values",
         "help": "Numeric values whose cumulative minima are returned.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

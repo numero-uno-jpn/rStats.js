@@ -203,17 +203,10 @@
         "order": 1,
         "label": "Input matrix",
         "help": "A square matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "入力行列",
-            "help": "正方行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -224,15 +217,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Log modulus",
-        "localized": {
-          "ja": {
-            "label": "対数の絶対値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -2341,17 +2341,10 @@
         "order": 1,
         "label": "Follow-up time",
         "help": "Follow-up times, or stop times when `options.start` is supplied.",
-        "localized": {
-          "ja": {
-            "label": "追跡時間",
-            "help": "追跡時間です。`options.start` を指定した場合は終了時刻です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2363,17 +2356,10 @@
         "order": 2,
         "label": "Event status",
         "help": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
-        "localized": {
-          "ja": {
-            "label": "イベント状態",
-            "help": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n符号化)、true/false (true がイベント)。ほかの値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2385,17 +2371,10 @@
         "order": 3,
         "label": "Group",
         "help": "Group labels, one per observation: one curve per group. Omitted: a single curve.",
-        "localized": {
-          "ja": {
-            "label": "群",
-            "help": "観測値ごとの群ラベル。群ごとに 1 本の曲線を求めます。省略時は曲線が 1 本だけになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2407,17 +2386,10 @@
         "order": 4,
         "label": "Start time",
         "help": "Start times for counting-process data; `time` contains the stop times.",
-        "localized": {
-          "ja": {
-            "label": "開始時刻",
-            "help": "計数過程データの開始時刻です。`time` には終了時刻を指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2429,17 +2401,10 @@
         "order": 5,
         "label": "Subject ID",
         "help": "Subject identifiers for counting-process data; requires `start`; adjacent split rows are not censorings.",
-        "localized": {
-          "ja": {
-            "label": "被験者 ID",
-            "help": "計数過程データの被験者識別子です。`start` が必要です。同じ被験者の隣接する分割行は打ち切りとして扱いません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2451,17 +2416,10 @@
         "order": 6,
         "label": "Case weights",
         "help": "Case weights, non-negative (inverse probability weights need not be integers; not with `stype: 2` and the robust\nvariance).",
-        "localized": {
-          "ja": {
-            "label": "ケース重み",
-            "help": "ケース重みです。0 以上の値です (逆確率重みは整数でなくてかまいません。ただし `stype: 2` と頑健な分散の組み合わせでは使えません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2473,17 +2431,10 @@
         "order": 7,
         "label": "Cumulative hazard method",
         "help": "Cumulative hazard estimator: 1 Nelson-Aalen, 2 Fleming-Harrington. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "累積ハザードの方法",
-            "help": "累積ハザードの推定方法です。1 は Nelson-Aalen、2 は Fleming-Harrington です。既定は 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2495,17 +2446,10 @@
         "order": 8,
         "label": "Survival estimator",
         "help": "Survival estimator: 1 Kaplan-Meier, 2 exponential of cumulative hazard. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "生存率の推定方法",
-            "help": "生存率の推定方法です。1 は Kaplan-Meier、2 は累積ハザードの指数変換です。既定は 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2517,17 +2461,10 @@
         "order": 9,
         "label": "Robust variance",
         "help": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
-        "localized": {
-          "ja": {
-            "label": "頑健な分散",
-            "help": "無限小ジャックナイフによる分散を使うかどうかです。既定は R と同じく、整数でない重みがあるとき true、それ以外は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2539,17 +2476,10 @@
         "order": 10,
         "label": "Restricted-mean limit",
         "help": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
-        "localized": {
-          "ja": {
-            "label": "制限平均の上限",
-            "help": "制限平均の上限です。\"common\" (既定)、\"individual\"、\"none\"、または有限の数値を指定できます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2561,154 +2491,82 @@
         "order": 11,
         "label": "Interval transformation",
         "help": "Transformation of the pointwise confidence intervals. Default \"log\".",
-        "localized": {
-          "ja": {
-            "label": "信頼区間の変換",
-            "help": "各時点の信頼区間の変換です。既定は \"log\" です。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "No intervals; limits are not computed",
-            "localized": {
-              "ja": {
-                "help": "信頼区間を計算しません"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "log",
             "help": "Log-transformed intervals (default)",
-            "localized": {
-              "ja": {
-                "help": "対数変換した区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logit",
             "help": "Logit-transformed intervals",
-            "localized": {
-              "ja": {
-                "help": "ロジット変換した区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "log-log",
             "help": "Log-log transformed intervals",
-            "localized": {
-              "ja": {
-                "help": "対数の対数変換した区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "plain",
             "help": "Untransformed linear intervals",
-            "localized": {
-              "ja": {
-                "help": "変換なしの線形区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "p",
             "help": "Abbreviation of plain",
-            "localized": {
-              "ja": {
-                "help": "plain の略記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "arcsin",
             "help": "Arcsine square-root transformed intervals",
-            "localized": {
-              "ja": {
-                "help": "アークサイン平方根変換した区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "a",
             "help": "Abbreviation of arcsin",
-            "localized": {
-              "ja": {
-                "help": "arcsin の略記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "n",
             "help": "Abbreviation of none",
-            "localized": {
-              "ja": {
-                "help": "none の略記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "log-",
             "help": "Abbreviation of log-log",
-            "localized": {
-              "ja": {
-                "help": "log-log の略記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logi",
             "help": "Abbreviation of logit",
-            "localized": {
-              "ja": {
-                "help": "logit の略記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2717,7 +2575,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2729,17 +2586,10 @@
         "order": 12,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2751,17 +2601,10 @@
         "order": 13,
         "label": "Time scale divisor",
         "help": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "時間の単位換算",
-            "help": "結果の時間をこの正の数で割ります (`summary.survfit` と `print.survfit` の R の `scale`。たとえば日を年にするには\n365.25)。対象は `time`、`rmean`、`seRmean`、`median` と、表の rmean、se(rmean)、median と\n信頼限界です。数値の `rmean` は `time` の単位のままです。既定は 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2773,17 +2616,10 @@
         "order": 14,
         "label": "Model formula",
         "help": "A formula such as `\"Surv(time, status) ~ sex\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "式です。例: `\"Surv(time, status) ~ sex\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2795,17 +2631,10 @@
         "order": 15,
         "label": "Data frame",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2817,50 +2646,26 @@
         "order": 16,
         "label": "Missing-value action",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2869,7 +2674,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2880,15 +2684,9 @@
         "widget": "model-result-picker",
         "order": 17,
         "label": "Cox model fit",
-        "localized": {
-          "ja": {
-            "label": "Cox モデルの当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2900,17 +2698,10 @@
         "order": 18,
         "label": "Covariate profiles",
         "help": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
-        "localized": {
-          "ja": {
-            "label": "共変量のプロファイル",
-            "help": "共変量のプロファイルです: 式の変数を持つデータフレームで、行ごとに 1 本の曲線。既定: 平均での 1 本の曲線。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2922,17 +2713,10 @@
         "order": 19,
         "label": "Reading times",
         "help": "Times at which to read the curves.",
-        "localized": {
-          "ja": {
-            "label": "読み取る時点",
-            "help": "曲線を読む時点です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2944,17 +2728,10 @@
         "order": 20,
         "label": "Level order and coding",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
-        "localized": {
-          "ja": {
-            "label": "水準の順序と符号化",
-            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化し\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)、`group: [...]`\nで曲線の順序を与えます (すべての群を並べます)。式: 鍵は列です。`Surv()` のイベントの列は\n`[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べていない値は欠測で、その行を除きます。R と同じ)、\nグループ化の列は曲線の順序を取ります。与えないときは、状態は Surv() の符号化で読み、\n群は並べ替えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

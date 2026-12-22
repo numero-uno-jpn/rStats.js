@@ -301,16 +301,10 @@
         "order": 1,
         "label": "Values",
         "help": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -322,16 +316,10 @@
         "order": 2,
         "label": "White balls",
         "help": "- Number of white balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "白玉の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -343,16 +331,10 @@
         "order": 3,
         "label": "Black balls",
         "help": "- Number of black balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "黒玉の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -364,16 +346,10 @@
         "order": 4,
         "label": "Balls drawn",
         "help": "- Number of balls drawn.",
-        "localized": {
-          "ja": {
-            "label": "引く玉の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -385,17 +361,10 @@
         "order": 5,
         "label": "Log scale",
         "help": "If `true`, return the log of the density (or probability). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数で返す",
-            "help": "`true` の場合は、密度 (または確率) の対数を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -246,17 +246,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -268,17 +261,10 @@
         "order": 2,
         "label": "Norm type",
         "help": "Which norm to compute (a single character, case-insensitive). Default: `\"O\"`.\n- `\"O\"` or `\"1\"`: one norm, the maximum absolute column sum\n- `\"I\"`: infinity norm, the maximum absolute row sum\n- `\"F\"` or `\"E\"`: Frobenius norm\n- `\"M\"`: the maximum absolute value of the elements\n- `\"2\"`: spectral norm, the largest singular value",
-        "localized": {
-          "ja": {
-            "label": "ノルムの種類",
-            "help": "計算するノルムです (1 文字で、大文字と小文字は区別しません)。既定: `\"O\"` です。\n- `\"O\"` または `\"1\"`: 1-ノルム (絶対値の列和の最大値)\n- `\"I\"`: 無限大ノルム (絶対値の行和の最大値)\n- `\"F\"` または `\"E\"`: Frobenius ノルム\n- `\"M\"`: 要素の絶対値の最大値\n- `\"2\"`: スペクトルノルム (最大の特異値)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

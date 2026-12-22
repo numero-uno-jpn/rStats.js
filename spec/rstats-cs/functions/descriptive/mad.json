@@ -324,17 +324,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "数値標本。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -346,17 +339,10 @@
         "order": 2,
         "label": "Centre",
         "help": "Centre. Default: the median (`NaN` if `x` has a missing value and `naRm` is not set).",
-        "localized": {
-          "ja": {
-            "label": "中心",
-            "help": "中心。既定: 中央値 (`x` に欠測値があり `naRm` が設定されていない場合は `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -368,17 +354,10 @@
         "order": 3,
         "label": "Scale factor",
         "help": "Scale factor. Default `1.4826` (consistent for the normal standard deviation).",
-        "localized": {
-          "ja": {
-            "label": "尺度係数",
-            "help": "尺度係数。既定は `1.4826` (正規分布の標準偏差と一致させるための値)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -390,17 +369,10 @@
         "order": 4,
         "label": "Lo-median for even n",
         "help": "For an even count n, take the lower of the two middle absolute deviations (the \"lo-median\"): the (n / 2)-th\nsmallest. As in R, n counts the missing values unless `naRm` removed them, the k-th smallest is taken among\nthe deviations that are not missing, and fewer than k of them (or k = 0) is an error. With an odd count the\nordinary median is used.",
-        "localized": {
-          "ja": {
-            "label": "偶数個の場合の小さい方の中央値",
-            "help": "偶数個 n の場合は、中央の 2 つの絶対偏差のうち小さい方 (\"lo-median\") をとります。小さい方から (n / 2) 番目の値です。\nR と同じく、n には (`naRm` で除かれていない限り) 欠測値も数えます。k 番目に小さい値は、\n欠測でない偏差の中から選ばれます。欠測でない偏差が k 個より少ない場合 (または k = 0 の場合) はエラーです。\n奇数個の場合は、通常の中央値を使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -412,17 +384,10 @@
         "order": 5,
         "label": "Hi-median for even n",
         "help": "For an even count n, take the higher one (the \"hi-median\"): the (n / 2 + 1)-th smallest, as for `low`. Both `low` and `high` is an error for an even count.",
-        "localized": {
-          "ja": {
-            "label": "偶数個の場合の大きい方の中央値",
-            "help": "偶数個 n の場合は、大きい方の中央値 (\"hi-median\") をとります。小さい方から数えて (n / 2 + 1) 番目の値です (`low` の場合と同様)。偶数個のときに `low` と `high` の両方を指定するとエラーになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -434,17 +399,10 @@
         "order": 6,
         "label": "Remove missing values",
         "help": "Drop `NaN` (R's `NA`) before computing. Default `false`: a `NaN` gives `NaN`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を除外",
-            "help": "計算の前に `NaN` (R の `NA`) を除外します。既定は `false` です (`NaN` があると結果は `NaN` になります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

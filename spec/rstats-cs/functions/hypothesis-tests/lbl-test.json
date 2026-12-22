@@ -550,17 +550,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "A table of counts (nonnegative, finite) as an array of rows.",
-        "localized": {
-          "ja": {
-            "label": "分割表",
-            "help": "度数の表 (非負の有限値) を、行の配列として与えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -572,17 +565,10 @@
         "order": 2,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default), `\"less\"` (negative association) or `\"greater\"` (positive association).",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定)、`\"less\"` (負の関連)、または `\"greater\"` (正の関連)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -594,17 +580,10 @@
         "order": 3,
         "label": "Row scores",
         "help": "Scores of the rows. Default `1, 2, ..., r`.",
-        "localized": {
-          "ja": {
-            "label": "行の得点",
-            "help": "行の得点です。既定は `1, 2, ..., r`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -616,17 +595,10 @@
         "order": 4,
         "label": "Column scores",
         "help": "Scores of the columns. Default `1, 2, ..., c`.",
-        "localized": {
-          "ja": {
-            "label": "列の得点",
-            "help": "列の得点です。既定は `1, 2, ..., c`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -101,15 +101,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Fitted ppr model",
-        "localized": {
-          "ja": {
-            "label": "ppr 当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -120,15 +114,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "New predictor rows",
-        "localized": {
-          "ja": {
-            "label": "新しい予測変数の行"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

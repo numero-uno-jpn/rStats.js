@@ -469,17 +469,10 @@
         "order": 1,
         "label": "Data",
         "help": "Numeric vector, matrix (rows are observations), or data-frame-like object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "数値ベクトル、行を観測値とする行列、または列を持つデータフレーム形式のオブジェクトです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -491,17 +484,10 @@
         "order": 2,
         "label": "Distance method",
         "help": "Distance metric; a unique prefix is accepted.",
-        "localized": {
-          "ja": {
-            "label": "距離尺度",
-            "help": "距離尺度です。一意に特定できる接頭辞を指定できます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -513,17 +499,10 @@
         "order": 3,
         "label": "Minkowski power",
         "help": "Minkowski power, required to be finite and positive when method is minkowski.",
-        "localized": {
-          "ja": {
-            "label": "Minkowski のべき指数",
-            "help": "Minkowski のべき指数です。method が minkowski の場合は、有限かつ正でなければなりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -535,17 +514,10 @@
         "order": 4,
         "label": "Store diagonal flag",
         "help": "Store the diagonal display flag in the result.",
-        "localized": {
-          "ja": {
-            "label": "対角表示フラグ",
-            "help": "結果に対角表示フラグを保存します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -557,17 +529,10 @@
         "order": 5,
         "label": "Store upper-triangle flag",
         "help": "Store the upper-triangle display flag in the result.",
-        "localized": {
-          "ja": {
-            "label": "上三角表示フラグ",
-            "help": "結果に上三角表示フラグを保存します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -579,17 +544,10 @@
         "order": 6,
         "label": "Observation labels",
         "help": "Labels for the observations (one per row).",
-        "localized": {
-          "ja": {
-            "label": "観測値ラベル",
-            "help": "観測値のラベルです (行ごとに 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

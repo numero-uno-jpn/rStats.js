@@ -673,17 +673,10 @@
         "order": 1,
         "label": "Table or first sample",
         "help": "Square table of counts as an array of rows, or the first of two paired samples of category codes.",
-        "localized": {
-          "ja": {
-            "label": "分割表または第1標本",
-            "help": "度数の正方表を行の配列として与えるか、カテゴリコードからなる対応のある 2 標本の 1 つ目です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -695,17 +688,10 @@
         "order": 2,
         "label": "Second paired sample",
         "help": "Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table.",
-        "localized": {
-          "ja": {
-            "label": "第2の対応標本",
-            "help": "`x` が標本のとき、カテゴリコードからなる対応のある 2 つ目の標本です。\n`x` が表のときは省略できます (その場合は、そのかわりにオプションを渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -717,17 +703,10 @@
         "order": 3,
         "label": "Continuity correction",
         "help": "Apply the continuity correction (2 x 2 tables only). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "連続性補正",
-            "help": "連続性補正を適用します (2 x 2 表のみ)。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -739,17 +718,10 @@
         "order": 4,
         "label": "Category order",
         "help": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
-        "localized": {
-          "ja": {
-            "label": "カテゴリの順序",
-            "help": "2 つの標本の形: カテゴリの順序で、`{ x: [...], y: [...] }` です (Bowker の検定は行と列を位置で\n対応させるので、両方に同じ順序を与えてください)。R の `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です)。すべての値を並べる必要があります\n(ほかの値はエラー)。並べたがデータのない水準は 0 の行または列です。R と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

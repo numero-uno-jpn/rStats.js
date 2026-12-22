@@ -60,6 +60,8 @@
 // from the normal equations would otherwise be large next to the residuals, and the criterion noisy. If y − X β₀ is
 // 0 (to 1e-12 max |y|), the criterion is −∞ for every θ and there is no estimate: an error.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { ldexp } from "../internal/summary.js";
 import { qr, qrCoef, qrQy } from "../linalg/qr.js";
 import { profiledDeviance } from "./mixedDeviance.js";
@@ -510,6 +512,7 @@ export function lmer(formula: string, data: DataFrame, options?: LmerOptions): L
   checkOptions(nestedOptions(options, "control"), LMER_CONTROL_KEYS, "lmer", "control"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control.check.conv.singular"), LMER_CONTROL_CHECK_CONV_SINGULAR_KEYS, "lmer", "control.check.conv.singular"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "start"), LMER_START_KEYS, "lmer", "start"); // generated: option-keys.mjs
+  options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   ({ data, options } = withSubset(data, options, "lmer"));
   // (dataUsage, 1.46.0: one part per grouping factor, its levels left out with all their rows, as R's ngrps)
   const fit = withNaAction(() => lmerFit(formula, data, withoutNaAction(options)), options, data, "lmer", undefined, (u) => formulaMissing(formula, data, u, (options as { weights?: unknown } | undefined)?.weights));
@@ -614,18 +617,15 @@ function minimisationColumns(x: readonly (readonly number[])[], p: number): numb
   return collinear ? qrQy(q, x.map((_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : 0)))) : x0;
 }
 
-/** The prior weights and the offset given to lmer, over all rows of the data, and the rows they drop (internal) */
+/**
+ * The prior weights and the offset given to lmer, over all rows of the data (internal). A row where either is missing
+ * is dropped by the model frame, after the calls of the formula are evaluated on every row, as R's
+ */
 interface PriorValues {
   /** The weights over all rows of `data` (NaN missing), if given */
   weightsAll?: number[];
   /** The offset over all rows of `data` (NaN missing), if given */
   offsetAll?: number[];
-  /**
-   * The weights of the model frame (its `weights`): NaN where a weight or the offset is missing (the row is dropped,
-   * after the calls of the formula are evaluated on every row, as R's model frame), the weight otherwise (a weight of 0
-   * is recorded in dataUsage as "zeroWeight")
-   */
-  dropMask?: number[];
 }
 
 /** The weights and offset options as values over the rows of the data (glmer's rules, src/models/glmerStructure.ts) */
@@ -639,8 +639,7 @@ function priorValues(formula: string, data: DataFrame, options: LmerOptions): Pr
   const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset, data, nAll, "offset");
   // (R's message, before the model frame's own for negative weights)
   if (weightsAll?.some((w) => w < 0)) throw new RangeError("all(weights >= 0) is not TRUE");
-  const dropMask = Array.from({ length: nAll }, (_, i) => (Number.isNaN(offsetAll?.[i] ?? 0) ? NaN : (weightsAll?.[i] ?? 1)));
-  return { ...(weightsAll === undefined ? {} : { weightsAll }), ...(offsetAll === undefined ? {} : { offsetAll }), dropMask };
+  return { ...(weightsAll === undefined ? {} : { weightsAll }), ...(offsetAll === undefined ? {} : { offsetAll }) };
 }
 
 /**
@@ -727,7 +726,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   if (options.levels !== undefined) modelOptions.levels = options.levels;
   const control = controlSettings(options.control, "lmer");
   const prior = priorValues(formula, data, options);
-  const unweighted = mixedModelStructure(formula, data, { ...modelOptions, checks: control.checks, ...(prior.dropMask === undefined ? {} : { dropMask: prior.dropMask }) });
+  const unweighted = mixedModelStructure(formula, data, { ...modelOptions, checks: control.checks, ...(prior.weightsAll === undefined ? {} : { dropMask: prior.weightsAll }), ...(prior.offsetAll === undefined ? {} : { missingIn: { "(offset)": prior.offsetAll } }) });
   // as R (#297: an infinite response passed the exact-fit check below as Infinity <= Infinity, or failed inside the QR)
   if (unweighted.y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   const { structure: original, weights, offset } = weightedStructure(unweighted, prior);

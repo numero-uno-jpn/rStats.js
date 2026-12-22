@@ -452,16 +452,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to difference until the selected stationarity test no longer rejects.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -473,16 +467,10 @@
         "order": 2,
         "label": "Significance level",
         "help": "Significance level for the unit-root test. Default 0.05 (clamped to the supported table range).",
-        "localized": {
-          "ja": {
-            "label": "有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -494,49 +482,26 @@
         "order": 3,
         "label": "Unit-root test",
         "help": "Unit-root test: KPSS (default), ADF or Phillips-Perron.",
-        "localized": {
-          "ja": {
-            "label": "単位根検定"
-          }
-        },
         "choices": [
           {
             "value": "kpss",
             "help": "KPSS test, the default",
-            "localized": {
-              "ja": {
-                "help": "KPSS検定（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "adf",
             "help": "Augmented Dickey-Fuller test",
-            "localized": {
-              "ja": {
-                "help": "拡張ディッキー・フラー検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pp",
             "help": "Phillips-Perron test",
-            "localized": {
-              "ja": {
-                "help": "フィリップス・ペロン検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -545,7 +510,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -557,36 +521,19 @@
         "order": 4,
         "label": "Deterministic component",
         "help": "Deterministic component used by the KPSS test: level (default) or trend.",
-        "localized": {
-          "ja": {
-            "label": "決定的成分"
-          }
-        },
         "choices": [
           {
             "value": "level",
             "help": "Level stationarity, the default",
-            "localized": {
-              "ja": {
-                "help": "水準定常（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "trend",
             "help": "Trend stationarity",
-            "localized": {
-              "ja": {
-                "help": "トレンド定常"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -595,7 +542,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -607,16 +553,10 @@
         "order": 5,
         "label": "Maximum differences",
         "help": "Maximum number of differences. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "最大差分回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

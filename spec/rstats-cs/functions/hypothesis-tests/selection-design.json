@@ -607,17 +607,10 @@
         "order": 1,
         "label": "Inferior arm response rate",
         "help": "The response rate of the k − 1 inferior arms.",
-        "localized": {
-          "ja": {
-            "label": "劣る群の奏効率",
-            "help": "劣る k − 1 群の奏効率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -629,17 +622,10 @@
         "order": 2,
         "label": "Difference D",
         "help": "The difference D of the best arm's response rate, p + D.",
-        "localized": {
-          "ja": {
-            "label": "差 D",
-            "help": "最良の群の奏効率 p + D の差 D です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,17 +637,10 @@
         "order": 3,
         "label": "Number of arms",
         "help": "The number of arms (at least 2).",
-        "localized": {
-          "ja": {
-            "label": "群の数",
-            "help": "群の数です (2 以上)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -673,17 +652,10 @@
         "order": 4,
         "label": "Patients per arm",
         "help": "The number of patients per arm: given, the probability of a correct selection is computed.",
-        "localized": {
-          "ja": {
-            "label": "各群の患者数",
-            "help": "各群の患者の数です。与えると、正しく選ぶ確率を計算します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -695,17 +667,10 @@
         "order": 5,
         "label": "Target probability",
         "help": "The target probability of a correct selection when `n` is left out: the smallest n reaching it is found. Default\n0.90.",
-        "localized": {
-          "ja": {
-            "label": "目標確率",
-            "help": "`n` を省いたときの、正しく選ぶ確率の目標です。それに届く最小の n を求めます。既定は 0.90。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -717,17 +682,10 @@
         "order": 6,
         "label": "Largest n tried",
         "help": "The largest n tried when solving for n. Default 10000.",
-        "localized": {
-          "ja": {
-            "label": "試す最大の n",
-            "help": "n を求めるときに試す最大の n です。既定は 10000。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

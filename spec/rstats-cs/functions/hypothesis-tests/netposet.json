@@ -128,16 +128,10 @@
         "order": 1,
         "label": "Ranking score matrix",
         "help": "Matrix of treatment ranking scores, with treatments in rows and outcomes in columns; scores must lie in [0, 1] or be missing.",
-        "localized": {
-          "ja": {
-            "label": "順位スコア行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -496,17 +496,10 @@
         "order": 1,
         "label": "First result",
         "help": "a result of {@link timeROC} with `iid: true`",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の結果",
-            "help": "`iid: true` を指定した {@link timeROC} の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -518,17 +511,10 @@
         "order": 2,
         "label": "Second result",
         "help": "another, on the same subjects and times",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の結果",
-            "help": "同じ対象者と時点についての、もう 1 つの結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -540,17 +526,10 @@
         "order": 3,
         "label": "Adjust p-values for multiple times",
         "help": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
-        "localized": {
-          "ja": {
-            "label": "複数時点の p 値を調整",
-            "help": "複数の時点について調整した p 値も返します (相関のある統計量の最大値によります)。既定値は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

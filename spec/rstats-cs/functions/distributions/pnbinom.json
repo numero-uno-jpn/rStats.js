@@ -425,16 +425,10 @@
         "order": 1,
         "label": "Quantile",
         "help": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "分位点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -446,16 +440,10 @@
         "order": 2,
         "label": "Size (successes)",
         "help": "- Target number of successes (need not be an integer).",
-        "localized": {
-          "ja": {
-            "label": "成功回数 (size)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -467,17 +455,10 @@
         "order": 3,
         "label": "Success probability",
         "help": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
-        "localized": {
-          "ja": {
-            "label": "成功確率",
-            "help": "各試行での成功確率 (`0 < prob <= 1`)。`mu` と併用しないでください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -489,17 +470,10 @@
         "order": 4,
         "label": "Mean",
         "help": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
-        "localized": {
-          "ja": {
-            "label": "平均",
-            "help": "平均 (`mu = size * (1 - prob) / prob`)。`prob` と併用しないでください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -511,17 +485,10 @@
         "order": 5,
         "label": "Lower tail",
         "help": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "下側確率",
-            "help": "`true` の場合は確率が P[X <= x]、`false` の場合は P[X > x] です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -533,17 +500,10 @@
         "order": 6,
         "label": "Log probability",
         "help": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率",
-            "help": "`true` の場合、確率は (`q*` に対しては) 与えられ、(`p*` からは) log(p) として返されます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

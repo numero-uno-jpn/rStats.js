@@ -399,16 +399,10 @@
         "order": 1,
         "label": "Order values",
         "help": "Time or observation-order values.",
-        "localized": {
-          "ja": {
-            "label": "順序の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -420,16 +414,10 @@
         "order": 2,
         "label": "Measurements",
         "help": "Measurements to smooth, parallel to `x`.",
-        "localized": {
-          "ja": {
-            "label": "測定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -441,17 +429,10 @@
         "order": 3,
         "label": "Smoothing parameter",
         "help": "The smoothing parameter (default 0.2).",
-        "localized": {
-          "ja": {
-            "label": "平滑化パラメータ",
-            "help": "平滑化パラメータです (既定は 0.2)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -463,17 +444,10 @@
         "order": 4,
         "label": "Starting value",
         "help": "The starting value (default: the first y in the order of x).",
-        "localized": {
-          "ja": {
-            "label": "開始値",
-            "help": "開始値です (既定は、x の順で最初の y)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

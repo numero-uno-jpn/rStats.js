@@ -779,16 +779,10 @@
         "order": 1,
         "label": "Meta-analysis result",
         "help": "Meta-analysis result whose study effects are regressed on moderators.",
-        "localized": {
-          "ja": {
-            "label": "メタ分析結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -800,16 +794,10 @@
         "order": 2,
         "label": "Moderator matrix",
         "help": "Moderator matrix with one row per study in `m`.",
-        "localized": {
-          "ja": {
-            "label": "モデレーター行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

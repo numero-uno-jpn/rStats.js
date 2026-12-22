@@ -139,17 +139,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate.",
-        "localized": {
-          "ja": {
-            "label": "生成する値の個数",
-            "help": "生成する値の個数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -161,17 +154,10 @@
         "order": 2,
         "label": "White balls",
         "help": "Number of white balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "白玉の数",
-            "help": "つぼの中の白玉の数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -183,17 +169,10 @@
         "order": 3,
         "label": "Black balls",
         "help": "Number of black balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "黒玉の数",
-            "help": "つぼの中の黒玉の数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -205,17 +184,10 @@
         "order": 4,
         "label": "Balls drawn",
         "help": "Number of balls drawn from the urn.",
-        "localized": {
-          "ja": {
-            "label": "引く玉の数",
-            "help": "つぼから引く玉の数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

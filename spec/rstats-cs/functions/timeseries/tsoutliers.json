@@ -426,16 +426,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to inspect for outliers.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -446,15 +440,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Seasonal frequency",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -465,15 +453,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Outlier passes",
-        "localized": {
-          "ja": {
-            "label": "反復回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

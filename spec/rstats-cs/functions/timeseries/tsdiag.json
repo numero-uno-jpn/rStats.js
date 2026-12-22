@@ -375,16 +375,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link structTS} or an ARIMA fitting function.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -395,15 +389,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Ljung-Box lags",
-        "localized": {
-          "ja": {
-            "label": "Ljung-Box のラグ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

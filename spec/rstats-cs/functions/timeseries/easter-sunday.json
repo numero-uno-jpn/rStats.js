@@ -82,16 +82,10 @@
         "order": 1,
         "label": "Year",
         "help": "Gregorian calendar year.",
-        "localized": {
-          "ja": {
-            "label": "年"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

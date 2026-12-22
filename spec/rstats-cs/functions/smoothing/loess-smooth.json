@@ -432,15 +432,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "X values",
-        "localized": {
-          "ja": {
-            "label": "X 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -451,15 +445,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Y values",
-        "localized": {
-          "ja": {
-            "label": "Y 値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -471,17 +459,10 @@
         "order": 3,
         "label": "Span",
         "help": "Default `2/3`.",
-        "localized": {
-          "ja": {
-            "label": "スパン",
-            "help": "既定は `2/3` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -493,17 +474,10 @@
         "order": 4,
         "label": "Polynomial degree",
         "help": "Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "多項式の次数",
-            "help": "既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -515,37 +489,19 @@
         "order": 5,
         "label": "Fitting family",
         "help": "Default `\"symmetric\"`.",
-        "localized": {
-          "ja": {
-            "label": "あてはめの族",
-            "help": "既定は `\"symmetric\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "gaussian",
             "help": "Least-squares fit without outlier downweighting",
-            "localized": {
-              "ja": {
-                "help": "外れ値の重み付けなしの最小二乗あてはめ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "symmetric",
             "help": "Iteratively reweighted fit resistant to outliers",
-            "localized": {
-              "ja": {
-                "help": "外れ値に頑健な反復再重み付けあてはめ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -554,7 +510,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -566,17 +521,10 @@
         "order": 6,
         "label": "Evaluation points",
         "help": "The number of evaluation points. Default `50`.",
-        "localized": {
-          "ja": {
-            "label": "評価点数",
-            "help": "評価点の数です。既定は `50` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

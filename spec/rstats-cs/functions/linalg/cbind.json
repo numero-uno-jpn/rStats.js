@@ -173,16 +173,10 @@
         "order": 1,
         "label": "Operands to combine",
         "help": "Numeric vectors, matrices, or data frames to combine as columns.",
-        "localized": {
-          "ja": {
-            "label": "結合する要素"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -193,15 +187,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Data frames to combine",
-        "localized": {
-          "ja": {
-            "label": "結合するデータフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

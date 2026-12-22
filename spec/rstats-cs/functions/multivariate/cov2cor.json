@@ -212,16 +212,10 @@
         "order": 1,
         "label": "Covariance matrix",
         "help": "Square covariance matrix.",
-        "localized": {
-          "ja": {
-            "label": "共分散行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

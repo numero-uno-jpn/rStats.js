@@ -320,16 +320,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "Contingency table to flatten for display.",
-        "localized": {
-          "ja": {
-            "label": "分割表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -341,17 +335,10 @@
         "order": 2,
         "label": "Row variables",
         "help": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones.",
-        "localized": {
-          "ja": {
-            "label": "行の変数",
-            "help": "行にする次元です (名前または 1 始まりの番号)。既定は列にする次元以外のすべてです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,17 +350,10 @@
         "order": 3,
         "label": "Column variables",
         "help": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`.",
-        "localized": {
-          "ja": {
-            "label": "列の変数",
-            "help": "列にする次元です (名前または 1 始まりの番号)。既定は最後の次元、または `rowVars` の残りです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

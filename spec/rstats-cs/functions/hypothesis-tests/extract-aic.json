@@ -355,17 +355,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit of {@link lm} or {@link glm} with a formula.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "式で当てはめた {@link lm} または {@link glm} です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -377,17 +370,10 @@
         "order": 2,
         "label": "Penalty weight k",
         "help": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
-        "localized": {
-          "ja": {
-            "label": "ペナルティ重み k",
-            "help": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -399,17 +385,10 @@
         "order": 3,
         "label": "Known residual variance",
         "help": "lm: a known residual variance; when positive the criterion is Mallows' Cp. Default 0. extractAIC of a glm ignores\nit (drop1, add1 and step do not: see {@link AddDropOptions.scale}).",
-        "localized": {
-          "ja": {
-            "label": "既知の残差分散",
-            "help": "lm: 既知の残差分散です。正のとき規準は Mallows の Cp になります。既定は 0 です。glm の extractAIC はこれを無視します (drop1、add1、step は無視しません: {@link AddDropOptions.scale} を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

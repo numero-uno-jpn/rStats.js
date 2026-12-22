@@ -491,17 +491,10 @@
         "order": 1,
         "label": "Fitted lmer model",
         "help": "The object returned by lmer (not a copy).",
-        "localized": {
-          "ja": {
-            "label": "lmer の当てはめ",
-            "help": "lmer が返したオブジェクト (コピーではない)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

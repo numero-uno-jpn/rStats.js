@@ -391,15 +391,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Fitted meta-analysis",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -411,17 +405,10 @@
         "order": 2,
         "label": "Study labels",
         "help": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ...",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル",
-            "help": "研究のラベルです。既定は `\"Study 1\"`、`\"Study 2\"`、... です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -433,17 +420,10 @@
         "order": 3,
         "label": "Study confidence level",
         "help": "The level of the study intervals. Default `0.95` (the pooled intervals are the fit's).",
-        "localized": {
-          "ja": {
-            "label": "研究の信頼水準",
-            "help": "研究ごとの区間の信頼水準です。既定は `0.95` です (統合区間は当てはめ結果のものです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -455,17 +435,10 @@
         "order": 4,
         "label": "Transform estimates",
         "help": "A transformation of the estimates and limits, such as `Math.exp` for log odds ratios. Default none.",
-        "localized": {
-          "ja": {
-            "label": "推定値の変換",
-            "help": "推定値と限界値に適用する変換です。たとえば対数オッズ比には `Math.exp` を指定します。既定では変換しません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -477,17 +450,10 @@
         "order": 5,
         "label": "Show common effect",
         "help": "Show the common effect estimate (meta's results only). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "共通効果を表示",
-            "help": "共通効果の推定値を表示します (meta の結果のみ)。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -499,17 +465,10 @@
         "order": 6,
         "label": "Show random effects",
         "help": "Show the random effects estimate (meta's results only). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "変量効果を表示",
-            "help": "変量効果の推定値を表示します (meta の結果のみ)。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -521,17 +480,10 @@
         "order": 7,
         "label": "Show prediction interval",
         "help": "Show the prediction interval (meta's results only). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "予測区間を表示",
-            "help": "予測区間を表示します (meta の結果のみ)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

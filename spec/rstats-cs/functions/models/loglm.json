@@ -792,16 +792,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Log-linear model formula describing the margins to fit.",
-        "localized": {
-          "ja": {
-            "label": "モデル式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -813,16 +807,10 @@
         "order": 2,
         "label": "Table or data frame",
         "help": "Contingency table or data frame containing the variables.",
-        "localized": {
-          "ja": {
-            "label": "表またはデータフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -834,17 +822,10 @@
         "order": 3,
         "label": "Starting table",
         "help": "Starting table (R's order of the table), zeros for structural zeros (each takes one degree of freedom off); with a\ntable `data` only.",
-        "localized": {
-          "ja": {
-            "label": "開始表",
-            "help": "開始時の表です (表の R の順序)。構造的ゼロには 0 を置きます (それぞれ自由度を 1 減らします)。`data` が表のときだけ使えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -856,17 +837,10 @@
         "order": 4,
         "label": "Convergence bound",
         "help": "Convergence bound (default 0.1), passed to {@link loglin}.",
-        "localized": {
-          "ja": {
-            "label": "収束境界",
-            "help": "収束の境界です (既定は 0.1)。{@link loglin} に渡されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -878,17 +852,10 @@
         "order": 5,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations (default 40).",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "最大反復回数です (既定は 40)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -900,17 +867,10 @@
         "order": 6,
         "label": "Factor level order",
         "help": "The order of the levels of factors of a data frame (default: sorted).",
-        "localized": {
-          "ja": {
-            "label": "因子の水準順序",
-            "help": "データフレームの因子の水準の順序です (既定: 並べ替えた順)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -731,16 +731,10 @@
         "order": 1,
         "label": "Observed statistic",
         "help": "Observed two-sample Smirnov statistic, as a scalar or vector of values.",
-        "localized": {
-          "ja": {
-            "label": "観測された統計量"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -752,16 +746,10 @@
         "order": 2,
         "label": "Sample sizes",
         "help": "The two sample sizes, in the order m and n.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -773,17 +761,10 @@
         "order": 3,
         "label": "Pooled data (ties)",
         "help": "The pooled data of both samples (length m + n): the distribution given them, with ties. Default: no ties.",
-        "localized": {
-          "ja": {
-            "label": "合成データ (同順位)",
-            "help": "2 つの標本を合わせたデータです (長さ m + n)。これを与えると、同順位を考慮した分布になります。既定は同順位なしです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -795,50 +776,26 @@
         "order": 4,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default): max |F_x - F_y|; `\"greater\"`: max (F_x - F_y); `\"less\"`: max (F_y - F_x).",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定): max |F_x - F_y|、`\"greater\"`: max (F_x - F_y)、`\"less\"`: max (F_y - F_x) です。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Maximum absolute difference of the two empirical CDFs",
-            "localized": {
-              "ja": {
-                "help": "2 つの経験分布関数の差の絶対値の最大"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "Maximum of F_y minus F_x",
-            "localized": {
-              "ja": {
-                "help": "F_y − F_x の最大値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Maximum of F_x minus F_y",
-            "localized": {
-              "ja": {
-                "help": "F_x − F_y の最大値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -847,7 +804,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -859,17 +815,10 @@
         "order": 5,
         "label": "Exact distribution",
         "help": "The exact distribution (default `true`) or the limiting one.",
-        "localized": {
-          "ja": {
-            "label": "厳密分布",
-            "help": "厳密な分布 (既定は `true`) か、極限分布かを選びます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,17 +830,10 @@
         "order": 6,
         "label": "Lower tail",
         "help": "`true` (default): P(D < q); `false`: P(D >= q).",
-        "localized": {
-          "ja": {
-            "label": "下側裾",
-            "help": "`true` (既定): P(D < q)、`false`: P(D >= q) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -903,17 +845,10 @@
         "order": 7,
         "label": "Log probability",
         "help": "Return log probabilities. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率",
-            "help": "確率の対数を返します。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

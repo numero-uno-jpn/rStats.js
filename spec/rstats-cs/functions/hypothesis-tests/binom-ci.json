@@ -659,17 +659,10 @@
         "order": 1,
         "label": "Successes",
         "help": "Number of successes.",
-        "localized": {
-          "ja": {
-            "label": "成功数",
-            "help": "成功数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -681,17 +674,10 @@
         "order": 2,
         "label": "Trials",
         "help": "Number of trials.",
-        "localized": {
-          "ja": {
-            "label": "試行回数",
-            "help": "試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -703,17 +689,10 @@
         "order": 3,
         "label": "Interval method",
         "help": "The interval: `\"wilson\"` (default), `\"wald\"`, `\"wilsoncc\"`, `\"agresti-coull\"`, `\"jeffreys\"`,\n`\"clopper-pearson\"` or `\"midp\"`. Unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "区間の方法です: `\"wilson\"` (既定)、`\"wald\"`、`\"wilsoncc\"`、`\"agresti-coull\"`、`\"jeffreys\"`、\n `\"clopper-pearson\"`、または `\"midp\"` です。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -725,17 +704,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level, in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -747,17 +719,10 @@
         "order": 5,
         "label": "Sides",
         "help": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
-        "localized": {
-          "ja": {
-            "label": "側",
-            "help": "`\"two.sided\"` (既定)、`\"left\"` (下側の限界のみ)、または `\"right\"` (上側の限界のみ)。省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

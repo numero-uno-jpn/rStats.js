@@ -873,17 +873,10 @@
         "order": 1,
         "label": "Target power",
         "help": "Target power.",
-        "localized": {
-          "ja": {
-            "label": "目標検出力",
-            "help": "目標検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -895,17 +888,10 @@
         "order": 2,
         "label": "Allocation ratio",
         "help": "Experimental/control allocation ratio.",
-        "localized": {
-          "ja": {
-            "label": "割付比",
-            "help": "実験群/対照群の割付比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -917,17 +903,10 @@
         "order": 3,
         "label": "Experimental event probability",
         "help": "Experimental-group event probability.",
-        "localized": {
-          "ja": {
-            "label": "実験群の事象確率",
-            "help": "実験群の事象確率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -939,17 +918,10 @@
         "order": 4,
         "label": "Control event probability",
         "help": "Control-group event probability.",
-        "localized": {
-          "ja": {
-            "label": "対照群の事象確率",
-            "help": "対照群の事象確率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -961,17 +933,10 @@
         "order": 5,
         "label": "Hazard ratio",
         "help": "Experimental/control hazard ratio.",
-        "localized": {
-          "ja": {
-            "label": "ハザード比",
-            "help": "実験群/対照群のハザード比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -983,17 +948,10 @@
         "order": 6,
         "label": "Significance level",
         "help": "The significance level (two-sided). Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準です (両側)。既定は `0.05` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1005,17 +963,10 @@
         "order": 7,
         "label": "Pilot data",
         "help": "The pilot data: `time`, `status` and `group` (`\"C\"` or `\"E\"`).",
-        "localized": {
-          "ja": {
-            "label": "パイロットデータ",
-            "help": "パイロットデータ: `time`、`status`、`group` (`\"C\"` または `\"E\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1027,17 +978,10 @@
         "order": 8,
         "label": "Pilot level order",
         "help": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
-        "localized": {
-          "ja": {
-            "label": "パイロットデータの水準順序",
-            "help": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

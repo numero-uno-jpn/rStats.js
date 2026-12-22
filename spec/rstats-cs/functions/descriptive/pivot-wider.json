@@ -456,16 +456,10 @@
         "order": 1,
         "label": "Long data",
         "help": "Long data frame to reshape into wider form.",
-        "localized": {
-          "ja": {
-            "label": "縦長データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -477,17 +471,10 @@
         "order": 2,
         "label": "Names from",
         "help": "The column (or columns) whose values name the new columns (at least one). Default `\"name\"`.",
-        "localized": {
-          "ja": {
-            "label": "名前の列",
-            "help": "値が新しい列の名前になる列です (1 つ以上)。既定は `\"name\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -499,17 +486,10 @@
         "order": 3,
         "label": "Values from",
         "help": "The column (or columns) whose values fill the new columns (at least one). Default `\"value\"`.",
-        "localized": {
-          "ja": {
-            "label": "値の列",
-            "help": "新しい列を埋める値の列です (1 つ以上)。既定は `\"value\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -521,17 +501,10 @@
         "order": 4,
         "label": "ID columns",
         "help": "The columns that identify a row of the result. Default: every column not in `namesFrom` or `valuesFrom`, in the\ndata's order; when given, the other columns are dropped (a column of `namesFrom` or `valuesFrom` is an error).",
-        "localized": {
-          "ja": {
-            "label": "ID列",
-            "help": "結果の 1 行を識別する列です。既定: `namesFrom` にも `valuesFrom` にもないすべての列を、データの順に使います。\n指定した場合、ほかの列は捨てられます (`namesFrom` または `valuesFrom` の列を含めるとエラーです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -543,17 +516,10 @@
         "order": 5,
         "label": "Name prefix",
         "help": "Put before each new name. Default `\"\"`.",
-        "localized": {
-          "ja": {
-            "label": "名前の接頭辞",
-            "help": "新しい名前の前に付けます。既定は `\"\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -565,17 +531,10 @@
         "order": 6,
         "label": "Name separator",
         "help": "Joins the values of several `namesFrom` columns, and a value column's name to the name. Default `\"_\"`.",
-        "localized": {
-          "ja": {
-            "label": "名前の区切り",
-            "help": "複数の `namesFrom` 列の値と、値の列の名前を、名前に連結します。既定は `\"_\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -587,17 +546,10 @@
         "order": 7,
         "label": "Sort names",
         "help": "Sort the names (by the first `namesFrom` column, then the next) instead of taking them in order of appearance.",
-        "localized": {
-          "ja": {
-            "label": "名前を並べ替え",
-            "help": "出現順に取る代わりに、名前を並べ替えます (最初の `namesFrom` 列で、次に次の列で並べます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -609,37 +561,19 @@
         "order": 8,
         "label": "Name order",
         "help": "With several `valuesFrom`: `\"fastest\"` (default) all names for each value column; `\"slowest\"` each value column\nfor each name. Any other value is an error, as in tidyr.",
-        "localized": {
-          "ja": {
-            "label": "名前の並び順",
-            "help": "複数の `valuesFrom` がある場合: `\"fastest\"` (既定) は各値の列について、すべての名前を並べ、`\"slowest\"` は\n各名前について、各値の列を並べます。それ以外の値はエラーです (tidyr と同じく)。"
-          }
-        },
         "choices": [
           {
             "value": "fastest",
             "help": "All names for each value column, then the next column",
-            "localized": {
-              "ja": {
-                "help": "各値の列について、すべての名前を並べる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "slowest",
             "help": "Each value column for each name, in turn",
-            "localized": {
-              "ja": {
-                "help": "各名前について、各値の列を順に並べる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -648,7 +582,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -660,17 +593,10 @@
         "order": 9,
         "label": "Fill value",
         "help": "The value of a cell that no row fills, or such values by value column. Default: missing. As in tidyr, it is cast\nto the type of the value column: a boolean becomes 0 or 1 in a numeric column, 0 and 1 become false and true in a\nboolean column (NaN missing); any other mix (a string with a number or a boolean) is an error.",
-        "localized": {
-          "ja": {
-            "label": "埋める値",
-            "help": "どの行も埋めないセルの値です。または値の列ごとの値です。既定は欠測です。tidyr と同じく、値の列の型に変換されます。\n数の列では真偽値が 0 か 1 になり、真偽値の列では 0 と 1 が false と true になります (NaN は欠測)。\nほかの組み合わせ (文字列と数、または真偽値) はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -682,17 +608,10 @@
         "order": 10,
         "label": "Summary function",
         "help": "Summarises the values of each filled cell, or such functions by value column. As in tidyr, the results for one\nvalue column take one common type: booleans become 0 and 1 if any result is a number; strings mixed with numbers\nor booleans are an error.",
-        "localized": {
-          "ja": {
-            "label": "集計関数",
-            "help": "埋められた各セルの値を要約します。または値の列ごとの関数です。tidyr と同じく、1 つの値の列の結果は共通の型になります。\nいずれかの結果が数なら、真偽値は 0 と 1 になります。\n文字列を数または真偽値と混ぜるとエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

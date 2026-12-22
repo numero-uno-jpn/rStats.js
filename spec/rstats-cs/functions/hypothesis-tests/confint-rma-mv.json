@@ -685,17 +685,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit of {@link rmaMv}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link rmaMv} の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -707,17 +700,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -729,17 +715,10 @@
         "order": 3,
         "label": "sigma² component",
         "help": "The number of a sigma^2 component.",
-        "localized": {
-          "ja": {
-            "label": "σ² 成分",
-            "help": "sigma^2 成分の番号です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -751,17 +730,10 @@
         "order": 4,
         "label": "tau² component",
         "help": "The number of a tau^2 component.",
-        "localized": {
-          "ja": {
-            "label": "τ² 成分",
-            "help": "tau^2 成分の番号です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -773,17 +745,10 @@
         "order": 5,
         "label": "rho component",
         "help": "The number of a rho component.",
-        "localized": {
-          "ja": {
-            "label": "ρ 成分",
-            "help": "rho 成分の番号です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -795,17 +760,10 @@
         "order": 6,
         "label": "gamma² component",
         "help": "The number of a gamma^2 component.",
-        "localized": {
-          "ja": {
-            "label": "γ² 成分",
-            "help": "gamma^2 成分の番号です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -817,17 +775,10 @@
         "order": 7,
         "label": "phi component",
         "help": "The number of a phi component.",
-        "localized": {
-          "ja": {
-            "label": "φ 成分",
-            "help": "phi 成分の番号です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -358,15 +358,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Sequence x",
-        "localized": {
-          "ja": {
-            "label": "系列 x"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -377,15 +371,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Sequence y",
-        "localized": {
-          "ja": {
-            "label": "系列 y"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -397,17 +385,10 @@
         "order": 3,
         "label": "Correlation (conj)",
         "help": "R's conj: `true` (default) correlates (the second sequence conjugated in the frequency domain), `false` convolves.",
-        "localized": {
-          "ja": {
-            "label": "相関 (conj)",
-            "help": "R の conj です: `true` (既定) では相関を計算し (周波数領域で 2 番目の系列を複素共役にします)、`false` では畳み込みを計算します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -419,50 +400,26 @@
         "order": 4,
         "label": "Output type",
         "help": "`\"circular\"` (default; equal lengths), `\"open\"` (length n + m - 1) or `\"filter\"` (the middle n - m + 1 values of open).",
-        "localized": {
-          "ja": {
-            "label": "出力の種類",
-            "help": "`\"circular\"` (既定。長さが等しい場合)、`\"open\"` (長さ n + m - 1)、または `\"filter\"` (open の中央の n - m + 1 個の値) です。"
-          }
-        },
         "choices": [
           {
             "value": "circular",
             "help": "Cyclic correlation of equal-length sequences",
-            "localized": {
-              "ja": {
-                "help": "等しい長さの系列の循環相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "open",
             "help": "Zero-padded full result of length n + m - 1",
-            "localized": {
-              "ja": {
-                "help": "ゼロ詰めした全体の結果 (長さ n + m - 1)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "filter",
             "help": "Middle n - m + 1 values of the open result",
-            "localized": {
-              "ja": {
-                "help": "open 結果の中央の n - m + 1 個の値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -471,7 +428,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

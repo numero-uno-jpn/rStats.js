@@ -289,16 +289,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series (a vector or the matrix form accepted by the API).",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -310,17 +304,10 @@
         "order": 2,
         "label": "Maximum lag",
         "help": "Maximum positive lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 1\nafter that (one observation, or 0.5) is an error.",
-        "localized": {
-          "ja": {
-            "label": "最大ラグ",
-            "help": "返す正のラグの最大値です (観測単位)。R と同じく n - 1 に制限され、0 に向かって切り捨てられます。その後で 1 未満 (観測 1 つ、または 0.5) はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -332,37 +319,19 @@
         "order": 3,
         "label": "Missing value handling",
         "help": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "欠測値をエラーとするか、対ごとに除外するかを指定します (完全な対のないラグは、R の NA と同じく NaN。対の共分散を各系列自身の分散で割ると 1 を超えうるので、相関は R と同じく [-1, 1] に制限されます)。"
-          }
-        },
         "choices": [
           {
             "value": "fail",
             "help": "Raise an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pass",
             "help": "Omit missing values pairwise; affected lags become NaN",
-            "localized": {
-              "ja": {
-                "help": "対ごとに除外し、影響するラグは NaN にする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -371,7 +340,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

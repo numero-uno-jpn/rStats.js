@@ -474,15 +474,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Data values",
-        "localized": {
-          "ja": {
-            "label": "データ値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -494,17 +488,10 @@
         "order": 2,
         "label": "Bandwidth",
         "help": "The bandwidth (the kernel's standard deviation): a positive number, or the rule `\"nrd0\"` (default, {@link bwNrd0})\nor `\"nrd\"` ({@link bwNrd}), in any case (as R). R's `\"ucv\"`, `\"bcv\"` and `\"SJ\"` are not offered (an error).",
-        "localized": {
-          "ja": {
-            "label": "帯域幅",
-            "help": "帯域幅 (カーネルの標準偏差) です。正の数、または規則 `\"nrd0\"` (既定、{@link bwNrd0}) または `\"nrd\"` ({@link bwNrd}) を指定します。これらの規則名は大文字・小文字を問いません (R と同じ)。R の `\"ucv\"`、`\"bcv\"`、`\"SJ\"` は提供していません (エラーになります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,17 +503,10 @@
         "order": 3,
         "label": "Bandwidth multiplier",
         "help": "The bandwidth is `adjust * bw`. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "帯域幅の倍率",
-            "help": "帯域幅は `adjust * bw` です。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -538,17 +518,10 @@
         "order": 4,
         "label": "Kernel",
         "help": "The kernel; a unique prefix is accepted (as R). Default `\"gaussian\"`.",
-        "localized": {
-          "ja": {
-            "label": "カーネル",
-            "help": "カーネルです。一意に特定できる接頭辞も使用できます (R と同じ)。既定は `\"gaussian\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -560,17 +533,10 @@
         "order": 5,
         "label": "Observation weights",
         "help": "Weights of the observations, non-negative and finite, one per value of `x` (before missing values are removed).\nDefault: 1 / n each. As in R, weights that do not sum to 1 are used as given (with a warning), and the automatic\nbandwidth ignores the weights (with a warning, unless they are all equal). With `naRm`, the weights of the missing\nvalues are dropped and, when the weights summed to 1, the others are rescaled to sum 1 (as R).",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "観測値の重みです。`x` の各値に 1 つずつ対応し (欠測値の除去前)、非負かつ有限でなければなりません。既定: 各値を 1 / n とします。R と同じく、合計が 1 でない重みは与えられたまま使用します (警告が出ます)。自動帯域幅の計算では重みを無視します (すべて等しい場合を除き警告が出ます)。`naRm` の場合、欠測値に対応する重みを除去し、重みの合計が 1 だった場合は残りの重みの合計が 1 になるよう再尺度化します (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,17 +548,10 @@
         "order": 6,
         "label": "Number of points",
         "help": "The number of equally spaced output points. Default `512`.",
-        "localized": {
-          "ja": {
-            "label": "出力点の数",
-            "help": "等間隔に配置する出力点の数です。既定は `512` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -604,17 +563,10 @@
         "order": 7,
         "label": "Start point",
         "help": "The first output point. Default: the smallest value minus `cut * bw`.",
-        "localized": {
-          "ja": {
-            "label": "開始点",
-            "help": "最初の出力点です。既定: 最小値から `cut * bw` を引いた値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -626,17 +578,10 @@
         "order": 8,
         "label": "End point",
         "help": "The last output point. Default: the largest value plus `cut * bw`.",
-        "localized": {
-          "ja": {
-            "label": "終了点",
-            "help": "最後の出力点です。既定: 最大値に `cut * bw` を加えた値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -648,17 +593,10 @@
         "order": 9,
         "label": "Cut-off bandwidths",
         "help": "How many bandwidths beyond the data the default `from` and `to` reach. Default `3`.",
-        "localized": {
-          "ja": {
-            "label": "カットオフの帯域幅数",
-            "help": "既定の `from` と `to` をデータの範囲から何帯域幅分だけ外側に設定するかです。既定は `3` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -670,17 +608,10 @@
         "order": 10,
         "label": "Remove missing values",
         "help": "Remove missing values (NaN) first. Default `false`: a missing value is an error (as R).",
-        "localized": {
-          "ja": {
-            "label": "欠測値を除去",
-            "help": "最初に欠測値を除去します (NaN)。既定は `false` です。欠測値があるとエラーになります (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

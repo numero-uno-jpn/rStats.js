@@ -83,16 +83,10 @@
         "order": 1,
         "label": "Seasonal period",
         "help": "Seasonal period for which the 5% OCSB critical value is required.",
-        "localized": {
-          "ja": {
-            "label": "周期 m"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

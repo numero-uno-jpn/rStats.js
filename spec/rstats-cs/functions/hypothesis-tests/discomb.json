@@ -494,16 +494,10 @@
         "order": 1,
         "label": "Treatment effects",
         "help": "Direct treatment-effect estimates for each comparison.",
-        "localized": {
-          "ja": {
-            "label": "治療効果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -515,16 +509,10 @@
         "order": 2,
         "label": "Standard errors",
         "help": "Standard errors corresponding to the treatment-effect estimates.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -536,16 +524,10 @@
         "order": 3,
         "label": "First treatment",
         "help": "First treatment label for each comparison; combination labels are split into components.",
-        "localized": {
-          "ja": {
-            "label": "第1治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -557,16 +539,10 @@
         "order": 4,
         "label": "Second treatment",
         "help": "Second treatment label for each comparison; combination labels are split into components.",
-        "localized": {
-          "ja": {
-            "label": "第2治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,16 +554,10 @@
         "order": 5,
         "label": "Study label",
         "help": "Study identifier for each direct comparison.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -599,16 +569,10 @@
         "order": 6,
         "label": "Inactive treatment",
         "help": "Treatment label whose component is treated as inactive and omitted from the component estimates.",
-        "localized": {
-          "ja": {
-            "label": "非活性治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -620,16 +584,10 @@
         "order": 7,
         "label": "Component separator",
         "help": "Separator used to split combination-treatment labels into component names.",
-        "localized": {
-          "ja": {
-            "label": "成分の区切り文字"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

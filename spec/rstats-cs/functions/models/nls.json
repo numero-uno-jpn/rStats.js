@@ -1176,17 +1176,10 @@
         "order": 1,
         "label": "Formula",
         "help": "Response and nonlinear mean expression.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "応答と非線形平均式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1198,17 +1191,10 @@
         "order": 2,
         "label": "Data",
         "help": "Numeric data columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "数値データの列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1220,17 +1206,10 @@
         "order": 3,
         "label": "Starting values",
         "help": "Named initial parameter values.",
-        "localized": {
-          "ja": {
-            "label": "初期値",
-            "help": "名前付きのパラメータ初期値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1242,50 +1221,26 @@
         "order": 4,
         "label": "Algorithm",
         "help": "Nonlinear least-squares algorithm.",
-        "localized": {
-          "ja": {
-            "label": "アルゴリズム",
-            "help": "非線形最小二乗法のアルゴリズムです。"
-          }
-        },
         "choices": [
           {
             "value": "default",
             "help": "Gauss-Newton iterations",
-            "localized": {
-              "ja": {
-                "help": "Gauss-Newton 法による反復"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "plinear",
             "help": "Variable projection for linear parameters",
-            "localized": {
-              "ja": {
-                "help": "線形パラメータを射影する変数射影法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "port",
             "help": "Bound-constrained least squares",
-            "localized": {
-              "ja": {
-                "help": "境界付き最小二乗法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1294,7 +1249,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1306,17 +1260,10 @@
         "order": 5,
         "label": "Weights",
         "help": "Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row.",
-        "localized": {
-          "ja": {
-            "label": "重み",
-            "help": "0 以上の観測値の重み、またはデータ列の名前です。欠損の重み (NaN、null) はその行を落とします。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1328,17 +1275,10 @@
         "order": 6,
         "label": "Lower bounds",
         "help": "Lower parameter bounds for the bounded algorithm.",
-        "localized": {
-          "ja": {
-            "label": "下限",
-            "help": "境界付きアルゴリズムで使うパラメータの下限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1350,17 +1290,10 @@
         "order": 7,
         "label": "Upper bounds",
         "help": "Upper parameter bounds for the bounded algorithm.",
-        "localized": {
-          "ja": {
-            "label": "上限",
-            "help": "境界付きアルゴリズムで使うパラメータの上限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1372,17 +1305,10 @@
         "order": 8,
         "label": "Convergence controls",
         "help": "Convergence controls.",
-        "localized": {
-          "ja": {
-            "label": "収束制御",
-            "help": "収束制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1394,17 +1320,10 @@
         "order": 9,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1416,17 +1335,10 @@
         "order": 10,
         "label": "Relative tolerance",
         "help": "Relative convergence tolerance.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "相対収束許容誤差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1438,17 +1350,10 @@
         "order": 11,
         "label": "Minimum step factor",
         "help": "Minimum step-length factor used by the line search.",
-        "localized": {
-          "ja": {
-            "label": "最小ステップ係数",
-            "help": "直線探索で使うステップ長係数の最小値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1460,17 +1365,10 @@
         "order": 12,
         "label": "Warn instead of error",
         "help": "Whether non-convergence is reported as a warning instead of an error.",
-        "localized": {
-          "ja": {
-            "label": "非収束時に警告",
-            "help": "収束しない場合にエラーではなく警告を報告するかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1482,17 +1380,10 @@
         "order": 13,
         "label": "Scale offset",
         "help": "Positive offset used in the convergence scaling criterion (not with algorithm \"port\", as R).",
-        "localized": {
-          "ja": {
-            "label": "スケールオフセット",
-            "help": "収束判定のスケーリング基準に使う正のオフセットです (アルゴリズムが \"port\" では使いません。R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1504,50 +1395,26 @@
         "order": 14,
         "label": "Missing value action",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1556,7 +1423,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

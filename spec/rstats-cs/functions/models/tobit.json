@@ -1664,16 +1664,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Regression formula for the latent response and predictors.",
-        "localized": {
-          "ja": {
-            "label": "モデルの式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1685,16 +1679,10 @@
         "order": 2,
         "label": "Data",
         "help": "Data frame containing the response and predictor columns.",
-        "localized": {
-          "ja": {
-            "label": "データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1706,17 +1694,10 @@
         "order": 3,
         "label": "Left limit",
         "help": "Left limit: responses at or below it are left censored at it (default 0; `-Infinity` for none).",
-        "localized": {
-          "ja": {
-            "label": "左限界",
-            "help": "左の限界です: これ以下の応答はそこで左打ち切りになります (既定は 0、なしは `-Infinity`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1728,17 +1709,10 @@
         "order": 4,
         "label": "Right limit",
         "help": "Right limit: responses at or above it are right censored at it (default `Infinity`, none).",
-        "localized": {
-          "ja": {
-            "label": "右限界",
-            "help": "右の限界です: これ以上の応答はそこで右打ち切りになります (既定は `Infinity`、なし)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1750,141 +1724,75 @@
         "order": 5,
         "label": "Error distribution",
         "help": "The error distribution (survreg's): `\"gaussian\"` (default, the classical tobit model), `\"logistic\"`, `\"t\"`,\n`\"extreme\"`, or one for positive responses (`\"weibull\"`, `\"exponential\"`, `\"rayleigh\"`, `\"lognormal\"` /\n`\"loggaussian\"`, `\"loglogistic\"`), where the limits are on the scale of the response.",
-        "localized": {
-          "ja": {
-            "label": "誤差分布",
-            "help": "誤差分布です (survreg のもの): `\"gaussian\"` (既定、古典的な tobit モデル)、`\"logistic\"`、`\"t\"`、`\"extreme\"`、または正の応答用のもの (`\"weibull\"`、`\"exponential\"`、`\"rayleigh\"`、`\"lognormal\"` / `\"loggaussian\"`、`\"loglogistic\"`) で、後者では限界は応答の尺度で指定します。"
-          }
-        },
         "choices": [
           {
             "value": "t",
             "help": "Student t errors with the degrees of freedom df",
-            "localized": {
-              "ja": {
-                "help": "自由度 df の t 分布の誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "weibull",
             "help": "Weibull errors for positive responses",
-            "localized": {
-              "ja": {
-                "help": "正の応答用の Weibull 誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "gaussian",
             "help": "Normal errors; the classical tobit model (default)",
-            "localized": {
-              "ja": {
-                "help": "正規誤差です。古典的な tobit モデル (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "extreme",
             "help": "Extreme value errors",
-            "localized": {
-              "ja": {
-                "help": "極値誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logistic",
             "help": "Logistic errors",
-            "localized": {
-              "ja": {
-                "help": "ロジスティック誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exponential",
             "help": "Exponential errors for positive responses",
-            "localized": {
-              "ja": {
-                "help": "正の応答用の指数誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "rayleigh",
             "help": "Rayleigh errors for positive responses",
-            "localized": {
-              "ja": {
-                "help": "正の応答用のレイリー誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loggaussian",
             "help": "Log-normal errors, same as lognormal",
-            "localized": {
-              "ja": {
-                "help": "対数正規誤差 (lognormal と同じ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lognormal",
             "help": "Log-normal errors for positive responses",
-            "localized": {
-              "ja": {
-                "help": "正の応答用の対数正規誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglogistic",
             "help": "Log-logistic errors for positive responses",
-            "localized": {
-              "ja": {
-                "help": "正の応答用の対数ロジスティック誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1893,7 +1801,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1905,17 +1812,10 @@
         "order": 6,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same (give one).",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "t 分布の自由度です (既定は 4、3 以上)。`parms` も同じです (どちらか一方を渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1927,17 +1827,10 @@
         "order": 7,
         "label": "Degrees of freedom (parms)",
         "help": "R's name for `df` (tobit and survreg take the degrees of freedom of the t distribution as `parms`).",
-        "localized": {
-          "ja": {
-            "label": "自由度 (parms)",
-            "help": "`df` の R での名前です (tobit と survreg は t 分布の自由度を `parms` で受けます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1949,17 +1842,10 @@
         "order": 8,
         "label": "Case weights",
         "help": "Case weights, one per row of `data` (positive), or the name of a column of `data`.",
-        "localized": {
-          "ja": {
-            "label": "ケースの重み",
-            "help": "ケースの重みで、`data` の行ごとに 1 つ (正)、または `data` の列名です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1971,17 +1857,10 @@
         "order": 9,
         "label": "Factor contrasts",
         "help": "A contrast per factor of the formula (default treatment contrasts).",
-        "localized": {
-          "ja": {
-            "label": "因子のコントラスト",
-            "help": "式の各因子に対するコントラストです (既定は処理コントラスト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1993,17 +1872,10 @@
         "order": 10,
         "label": "Iteration control",
         "help": "Iteration control, as {@link survreg}'s.",
-        "localized": {
-          "ja": {
-            "label": "反復制御",
-            "help": "反復の制御で、{@link survreg} のものと同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2015,17 +1887,10 @@
         "order": 11,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default `30`.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定は `30` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2037,17 +1902,10 @@
         "order": 12,
         "label": "Relative tolerance",
         "help": "Relative tolerance for convergence. Default `1e-9`.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "収束の相対許容誤差です。既定は `1e-9` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2059,17 +1917,10 @@
         "order": 13,
         "label": "Cholesky tolerance",
         "help": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
-        "localized": {
-          "ja": {
-            "label": "Cholesky 許容誤差",
-            "help": "情報行列の Cholesky 分解の許容誤差です。既定は `1e-10` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2081,50 +1932,26 @@
         "order": 14,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2133,7 +1960,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

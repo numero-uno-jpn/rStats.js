@@ -398,17 +398,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "A square table of counts as an array of rows.",
-        "localized": {
-          "ja": {
-            "label": "分割表",
-            "help": "度数の正方表を、行の配列として与えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

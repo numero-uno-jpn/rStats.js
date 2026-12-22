@@ -1171,17 +1171,10 @@
         "order": 1,
         "label": "Observation matrix",
         "help": "A blocks-by-treatments matrix in the hypothesised treatment order.",
-        "localized": {
-          "ja": {
-            "label": "観測値行列",
-            "help": "仮定した処理の順序に並べた、ブロック数 × 処理数の行列。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1193,89 +1186,47 @@
         "order": 2,
         "label": "Alternative",
         "help": "Alternative hypothesis. Abbreviations are accepted. Default \"two.sided\".",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "対立仮説です。省略形も使用できます。既定: \"two.sided\"。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided alternative; the default",
-            "localized": {
-              "ja": {
-                "help": "両側対立仮説。既定値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided alternative in the less direction",
-            "localized": {
-              "ja": {
-                "help": "小さい方向の片側対立仮説"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided alternative in the greater direction",
-            "localized": {
-              "ja": {
-                "help": "大きい方向の片側対立仮説"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation for two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation for less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation for greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1284,7 +1235,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1296,17 +1246,10 @@
         "order": 3,
         "label": "Observations",
         "help": "Numeric observations.",
-        "localized": {
-          "ja": {
-            "label": "観測値",
-            "help": "数値観測値。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1318,17 +1261,10 @@
         "order": 4,
         "label": "Treatment labels",
         "help": "Treatment labels, parallel to x.",
-        "localized": {
-          "ja": {
-            "label": "処理ラベル",
-            "help": "処理のラベルです。x と対応させます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1340,17 +1276,10 @@
         "order": 5,
         "label": "Block labels",
         "help": "Block labels, parallel to x.",
-        "localized": {
-          "ja": {
-            "label": "ブロックラベル",
-            "help": "ブロックのラベルです。x と対応させます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1362,17 +1291,10 @@
         "order": 6,
         "label": "Formula",
         "help": "Formula with one treatment and one block variable.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "処理変数 1 つとブロック変数 1 つを含む式。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1384,17 +1306,10 @@
         "order": 7,
         "label": "Data frame",
         "help": "Data frame.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレーム。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1406,17 +1321,10 @@
         "order": 8,
         "label": "Treatment level order",
         "help": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
-        "localized": {
-          "ja": {
-            "label": "処理の水準順序",
-            "help": "長い形 (x, groups, blocks): 仮説の処理の順序で、`{ groups: [...] }` です。R の\n`factor(groups, levels = ...)` と同じです (値は文字で照合し、空文字は欠測です)。すべてのラベルを\n並べる必要があります。与えないときは、処理は並べ替えた順序です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1428,37 +1336,19 @@
         "order": 9,
         "label": "Missing-value action",
         "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の処理",
-            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Leave out rows with missing values (default).",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除きます (既定)。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error if any missing value is present.",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにします。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1467,7 +1357,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

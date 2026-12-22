@@ -557,17 +557,10 @@
         "order": 1,
         "label": "Response matrix",
         "help": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...; the first column is the\ncontrol), or the responses with `groups` and `blocks`.",
-        "localized": {
-          "ja": {
-            "label": "反応値の行列",
-            "help": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます。最初の列が対照です)。または、`groups` と `blocks` を付けた反応値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -579,89 +572,47 @@
         "order": 2,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis of each group against the control. Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "各群を対照と比べる際の対立仮説です。既定は `\"two.sided\"`。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Each group differs from the control (default)",
-            "localized": {
-              "ja": {
-                "help": "各群は対照と異なる (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "Each group is smaller than the control",
-            "localized": {
-              "ja": {
-                "help": "各群は対照より小さい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Each group is greater than the control",
-            "localized": {
-              "ja": {
-                "help": "各群は対照より大きい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation of \"two.sided\"",
-            "localized": {
-              "ja": {
-                "help": "\"two.sided\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of \"less\"",
-            "localized": {
-              "ja": {
-                "help": "\"less\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of \"greater\"",
-            "localized": {
-              "ja": {
-                "help": "\"greater\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -670,7 +621,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -682,16 +632,10 @@
         "order": 3,
         "label": "Group labels",
         "help": "Group label for each response.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -703,16 +647,10 @@
         "order": 4,
         "label": "Block labels",
         "help": "Block label for each response; each group/block combination occurs once.",
-        "localized": {
-          "ja": {
-            "label": "ブロックラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -724,17 +662,10 @@
         "order": 5,
         "label": "Group order",
         "help": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "長い形 (y, groups, blocks): 群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels =\n...)` と同じです (値は文字で照合し、空文字は欠測です): 1 番目が対照群です (与えないときは並べ替えて\n最初のラベル)。すべてのラベルを並べる必要があります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

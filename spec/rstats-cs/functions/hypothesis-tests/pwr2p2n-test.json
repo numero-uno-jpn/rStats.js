@@ -604,17 +604,10 @@
         "order": 1,
         "label": "Effect size h",
         "help": "Effect size h ({@link esH}), or `\"small\"`, `\"medium\"`, `\"large\"`.",
-        "localized": {
-          "ja": {
-            "label": "効果量 h",
-            "help": "効果量 h ({@link esH})、または `\"small\"`、`\"medium\"`、`\"large\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -626,17 +619,10 @@
         "order": 2,
         "label": "Observations in group 1",
         "help": "Number of observations in the first group.",
-        "localized": {
-          "ja": {
-            "label": "第 1 群の観測数",
-            "help": "第 1 群の観測数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -648,17 +634,10 @@
         "order": 3,
         "label": "Observations in group 2",
         "help": "Number of observations in the second group.",
-        "localized": {
-          "ja": {
-            "label": "第 2 群の観測数",
-            "help": "第 2 群の観測数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -670,17 +649,10 @@
         "order": 4,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`; unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`。曖昧さのない省略形も使えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -692,17 +664,10 @@
         "order": 5,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -714,17 +679,10 @@
         "order": 6,
         "label": "Power",
         "help": "Power of the test.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検定の検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

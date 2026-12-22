@@ -833,17 +833,10 @@
         "order": 1,
         "label": "Successes or table",
         "help": "Numbers of successes, or a table of rows `[successes, failures]`.",
-        "localized": {
-          "ja": {
-            "label": "成功数または表",
-            "help": "成功の数、または、行が `[successes, failures]` の表です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -855,17 +848,10 @@
         "order": 2,
         "label": "Number of trials",
         "help": "Numbers of trials (omitted, and the options passed in its place, when `x` is a table).",
-        "localized": {
-          "ja": {
-            "label": "試行回数",
-            "help": "試行回数です (`x` が表の場合は省略し、そのかわりにオプションを渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -877,17 +863,10 @@
         "order": 3,
         "label": "Hypothesized proportion",
         "help": "Hypothesized proportion(s), one per group, each strictly between 0 and 1. Default: `0.5` for one group, and\nequality of the proportions for several.",
-        "localized": {
-          "ja": {
-            "label": "仮説上の比率",
-            "help": "仮説上の比率です。群ごとに 1 つずつで、それぞれ 0 より大きく 1 より小さい値である必要があります。既定: 1 群の場合は `0.5`、\n複数の群の場合は比率が等しいこと。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -899,89 +878,47 @@
         "order": 4,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis (one or two groups without `p`; otherwise only `\"two.sided\"`). Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "対立仮説 (1 群の場合と、`p` を指定しない 2 群の場合に選べます。それ以外では `\"two.sided\"` のみ)。既定は `\"two.sided\"`。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Proportions differ in either direction",
-            "localized": {
-              "ja": {
-                "help": "両方向で比率が異なることを検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "Proportion is smaller than hypothesized",
-            "localized": {
-              "ja": {
-                "help": "比率が仮説より小さいことを検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Proportion is larger than hypothesized",
-            "localized": {
-              "ja": {
-                "help": "比率が仮説より大きいことを検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation of \"two.sided\"",
-            "localized": {
-              "ja": {
-                "help": "\"two.sided\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of \"less\"",
-            "localized": {
-              "ja": {
-                "help": "\"less\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of \"greater\"",
-            "localized": {
-              "ja": {
-                "help": "\"greater\" の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -990,7 +927,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1002,17 +938,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "Confidence level of the interval. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1024,17 +953,10 @@
         "order": 6,
         "label": "Continuity correction",
         "help": "Apply the continuity correction (one or two groups). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "連続性補正",
-            "help": "連続性補正を適用します (1 群または 2 群の場合)。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

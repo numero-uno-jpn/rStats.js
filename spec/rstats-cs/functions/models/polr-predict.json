@@ -673,17 +673,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link polr}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link polr} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -695,17 +688,10 @@
         "order": 2,
         "label": "New data",
         "help": "New predictor columns; omitted to return predictions for the fitted observations.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しい説明変数の列です。省略すると、当てはめに使用した観測値の予測値を返します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -717,17 +703,10 @@
         "order": 3,
         "label": "Row names",
         "help": "Row labels for a new data frame (default: \"1\", \"2\", ...).",
-        "localized": {
-          "ja": {
-            "label": "行ラベル",
-            "help": "新しいデータフレームの行ラベルです (既定: \"1\"、\"2\"、...)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -739,37 +718,19 @@
         "order": 4,
         "label": "Prediction type",
         "help": "Return the most likely category (default) or the category probabilities.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "最も可能性の高いカテゴリ (既定) またはカテゴリの確率を返します。"
-          }
-        },
         "choices": [
           {
             "value": "class",
             "help": "Most likely category (default)",
-            "localized": {
-              "ja": {
-                "help": "最も可能性の高いカテゴリ (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probs",
             "help": "Probability for each response level",
-            "localized": {
-              "ja": {
-                "help": "各応答水準の確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -778,7 +739,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

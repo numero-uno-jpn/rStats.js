@@ -159,16 +159,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Predictor values at which the original asymptotic curve is evaluated.",
-        "localized": {
-          "ja": {
-            "label": "予測変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -180,16 +174,10 @@
         "order": 2,
         "label": "Horizontal asymptote",
         "help": "Horizontal asymptote.",
-        "localized": {
-          "ja": {
-            "label": "漸近値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -201,16 +189,10 @@
         "order": 3,
         "label": "Log rate constant",
         "help": "Natural logarithm of the rate constant.",
-        "localized": {
-          "ja": {
-            "label": "対数速度定数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

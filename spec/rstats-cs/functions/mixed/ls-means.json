@@ -1028,17 +1028,10 @@
         "order": 1,
         "label": "Mixed model fit",
         "help": "A result of {@link lmer} (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "混合モデルの当てはめ",
-            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1050,16 +1043,10 @@
         "order": 2,
         "label": "Factor terms",
         "help": "The factor terms whose means to compute, such as `\"A\"` or `[\"A\", \"A:B\"]` (default all; R's `which`).",
-        "localized": {
-          "ja": {
-            "label": "因子の項"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1071,16 +1058,10 @@
         "order": 3,
         "label": "Pairwise differences",
         "help": "Differences of every pair of means of each term in place of the means (default `false`).",
-        "localized": {
-          "ja": {
-            "label": "対ごとの差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1092,36 +1073,19 @@
         "order": 4,
         "label": "Degrees of freedom method",
         "help": "The degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (REML fits only).",
-        "localized": {
-          "ja": {
-            "label": "自由度の方法"
-          }
-        },
         "choices": [
           {
             "value": "Satterthwaite",
             "help": "Satterthwaite's approximation",
-            "localized": {
-              "ja": {
-                "help": "Satterthwaite の近似"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Kenward-Roger",
             "help": "Kenward-Roger, REML fits only",
-            "localized": {
-              "ja": {
-                "help": "Kenward-Roger 法 (REML のみ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1130,7 +1094,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1142,17 +1105,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "The confidence level of the intervals (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

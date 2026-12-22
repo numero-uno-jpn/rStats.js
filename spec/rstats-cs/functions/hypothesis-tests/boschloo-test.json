@@ -788,17 +788,10 @@
         "order": 1,
         "label": "Count table",
         "help": "A 2 x 2 table of counts: rows are the groups, column 1 the events.",
-        "localized": {
-          "ja": {
-            "label": "度数表",
-            "help": "度数の 2 x 2 表です。行は群、列 1 は事象です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -810,89 +803,47 @@
         "order": 2,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis, in Exact's orientation: `\"less\"` means pi1 < pi2 (the proportion of row 1 below that of\nrow 2). Default `\"two.sided\"`. Unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "Exact の向きでの対立仮説です。`\"less\"` は pi1 < pi2 (行 1 の割合が\n行 2 の割合より小さい) を意味します。既定は `\"two.sided\"`。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided test of pi1 differing from pi2",
-            "localized": {
-              "ja": {
-                "help": "pi1 と pi2 が異なるかの両側検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided test of pi1 below pi2",
-            "localized": {
-              "ja": {
-                "help": "pi1 が pi2 より小さいかの片側検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided test of pi1 above pi2",
-            "localized": {
-              "ja": {
-                "help": "pi1 が pi2 より大きいかの片側検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation of two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -901,7 +852,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -913,17 +863,10 @@
         "order": 3,
         "label": "Two-sided method",
         "help": "Two-sided method: `\"square\"` (the default, as Exact) or `\"central\"`. Ignored for one-sided tests.",
-        "localized": {
-          "ja": {
-            "label": "両側検定の方法",
-            "help": "両側の方法です: `\"square\"` (既定。Exact と同じ) または `\"central\"`。片側検定では無視されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

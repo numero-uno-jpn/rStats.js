@@ -82,15 +82,9 @@
         "widget": "number-input",
         "order": 1,
         "label": "Unique x count",
-        "localized": {
-          "ja": {
-            "label": "相異なる x の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

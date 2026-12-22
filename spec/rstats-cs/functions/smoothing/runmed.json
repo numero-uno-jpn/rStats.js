@@ -425,15 +425,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Input values",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -444,15 +438,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Span",
-        "localized": {
-          "ja": {
-            "label": "スパン"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -464,50 +452,26 @@
         "order": 3,
         "label": "End rule",
         "help": "How the k2 values at each end are smoothed: `\"median\"` (default, smoothEnds), `\"keep\"` or `\"constant\"`.",
-        "localized": {
-          "ja": {
-            "label": "端の規則",
-            "help": "両端の k2 個の値をどう平滑化するかです。`\"median\"` (既定、smoothEnds)、`\"keep\"`、`\"constant\"` のいずれかです。"
-          }
-        },
         "choices": [
           {
             "value": "constant",
             "help": "Sets the end values to a constant",
-            "localized": {
-              "ja": {
-                "help": "端の値を一定値にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "median",
             "help": "Smooths the end values with the end rule (default)",
-            "localized": {
-              "ja": {
-                "help": "端の値を端の規則で平滑化します (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "keep",
             "help": "Keeps the end values unchanged",
-            "localized": {
-              "ja": {
-                "help": "端の値をそのまま残します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -516,7 +480,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -528,63 +491,33 @@
         "order": 4,
         "label": "Missing values",
         "help": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error).",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "欠測値 (NaN) の扱いです。`\"+Big_alternate\"` (既定) または `\"-Big_alternate\"` (内部では +B、-B、... に置き換えます)、\n`\"na.omit\"` (存在する値だけを平滑化します)、`\"fail\"` (エラー) のいずれかです。"
-          }
-        },
         "choices": [
           {
             "value": "fail",
             "help": "Throws an error when a missing value is present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "+Big_alternate",
             "help": "Replaces NaN by +B, -B alternately in the interior (default)",
-            "localized": {
-              "ja": {
-                "help": "内部の NaN を +B、-B の交互に置き換えます (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "-Big_alternate",
             "help": "Replaces NaN by -B, +B alternately in the interior",
-            "localized": {
-              "ja": {
-                "help": "内部の NaN を -B、+B の交互に置き換えます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "na.omit",
             "help": "Smooths only the values that are present",
-            "localized": {
-              "ja": {
-                "help": "存在する値だけを平滑化します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -593,7 +526,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

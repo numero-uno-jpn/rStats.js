@@ -504,16 +504,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "Numeric data matrix, with observations in rows and variables in columns.",
-        "localized": {
-          "ja": {
-            "label": "データ行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -525,17 +519,10 @@
         "order": 2,
         "label": "Centre columns",
         "help": "Centre the columns (default `true`), or subtract the given values.",
-        "localized": {
-          "ja": {
-            "label": "列の中心化",
-            "help": "列を中心化します (既定は `true` です)。または、与えられた値を引きます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -547,17 +534,10 @@
         "order": 3,
         "label": "Scale columns",
         "help": "Scale the columns to unit variance (default `false`), or divide by the given values.",
-        "localized": {
-          "ja": {
-            "label": "列のスケーリング",
-            "help": "列を分散が 1 になるようにスケーリングします (既定は `false` です)。または、与えられた値で割ります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -569,17 +549,10 @@
         "order": 4,
         "label": "Number of components",
         "help": "The number k of components to keep in `rotation` and `x` (R's `rank.`): `min(trunc(rank), nrow, ncol)`. It must\nbe finite with a positive integer part. Default: all `min(nrow, ncol)`. `sdev` always has all of them, as in R.",
-        "localized": {
-          "ja": {
-            "label": "主成分の数",
-            "help": "`rotation` と `x` に残す主成分の数 k です (R の `rank.` です): `min(trunc(rank), nrow, ncol)`。\n有限で、整数部分が正である必要があります。既定: すべての `min(nrow, ncol)` です。`sdev` は R と同じく、常にすべてを持ちます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -591,17 +564,10 @@
         "order": 5,
         "label": "Relative sdev threshold",
         "help": "Drop the components whose standard deviation is at most `tol` times that of the first: `rotation` and `x` keep\nthe components with `sdev > sdev[0] * tol` if they are fewer than k. Default: none are dropped.",
-        "localized": {
-          "ja": {
-            "label": "標準偏差の相対しきい値",
-            "help": "最初の主成分の標準偏差の `tol` 倍以下の標準偏差を持つ主成分を除きます: `rotation` と `x` は、\n`sdev > sdev[0] * tol` を満たす主成分の数と k のうち小さいほうの数だけ残します。既定: 除く主成分はありません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

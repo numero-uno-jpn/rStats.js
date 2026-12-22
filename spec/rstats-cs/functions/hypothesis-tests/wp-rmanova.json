@@ -878,17 +878,10 @@
         "order": 1,
         "label": "Sample size",
         "help": "The sample size (the total over the groups).",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ",
-            "help": "標本サイズです (群の合計)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -900,17 +893,10 @@
         "order": 2,
         "label": "Number of groups",
         "help": "The number of groups.",
-        "localized": {
-          "ja": {
-            "label": "群の数",
-            "help": "群の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -922,17 +908,10 @@
         "order": 3,
         "label": "Number of measurements",
         "help": "The number of measurements.",
-        "localized": {
-          "ja": {
-            "label": "測定の回数",
-            "help": "測定の回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -944,17 +923,10 @@
         "order": 4,
         "label": "Effect size f",
         "help": "Cohen's effect size f.",
-        "localized": {
-          "ja": {
-            "label": "効果量 f",
-            "help": "Cohen の効果量 f です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -966,17 +938,10 @@
         "order": 5,
         "label": "Nonsphericity correction",
         "help": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
-        "localized": {
-          "ja": {
-            "label": "非球面性の補正係数",
-            "help": "非球面性の補正係数で、[1/(nm − 1), 1] の範囲です。既定は 1 (球面性)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -988,17 +953,10 @@
         "order": 6,
         "label": "Significance level",
         "help": "The significance level. Default 0.05.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準です。既定は 0.05。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1010,17 +968,10 @@
         "order": 7,
         "label": "Power",
         "help": "The power.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1032,17 +983,10 @@
         "order": 8,
         "label": "Effect tested",
         "help": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
-        "localized": {
-          "ja": {
-            "label": "検定する効果",
-            "help": "検定する効果です: 0 (既定) は群間の効果、1 は被験者内の効果、2 は交互作用。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

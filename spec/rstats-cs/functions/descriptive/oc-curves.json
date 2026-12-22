@@ -392,17 +392,10 @@
         "order": 1,
         "label": "Control chart",
         "help": "a result of {@link qcc }",
-        "localized": {
-          "ja": {
-            "label": "管理図",
-            "help": "{@link qcc} の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -414,17 +407,10 @@
         "order": 2,
         "label": "Group sizes",
         "help": "Group sizes of the curves (xbar, R, S; default the chart's size and 1 or 2, 5, 10, 15, 20).",
-        "localized": {
-          "ja": {
-            "label": "群の大きさ",
-            "help": "曲線の群の大きさです (xbar、R、S。既定は管理図の大きさと、1 または 2、5、10、15、20)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -436,17 +422,10 @@
         "order": 3,
         "label": "Mean or scale shifts",
         "help": "Shifts of the mean in sigma units (xbar) or ratios of the new sigma (R, S).",
-        "localized": {
-          "ja": {
-            "label": "平均または尺度のシフト",
-            "help": "平均のシフト (xbar、標準偏差の単位) または、新しい標準偏差の比 (R、S) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -458,17 +437,10 @@
         "order": 4,
         "label": "Limit sigmas",
         "help": "The number of sigmas of the limits (default the chart's; probability limits when the chart has them).",
-        "localized": {
-          "ja": {
-            "label": "管理限界の σ 数",
-            "help": "管理限界の標準偏差の数です (既定は管理図のもの。管理図が確率限界を持つときは確率限界)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

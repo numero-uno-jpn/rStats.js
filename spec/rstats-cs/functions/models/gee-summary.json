@@ -256,16 +256,10 @@
         "order": 1,
         "label": "Fitted GEE model",
         "help": "Result returned by {@link geeglm}.",
-        "localized": {
-          "ja": {
-            "label": "GEE当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -277,16 +271,10 @@
         "order": 2,
         "label": "Summary options",
         "help": "Reserved empty options object; no summary options are currently supported.",
-        "localized": {
-          "ja": {
-            "label": "要約オプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

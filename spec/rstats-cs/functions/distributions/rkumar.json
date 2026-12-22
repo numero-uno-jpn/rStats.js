@@ -144,16 +144,10 @@
         "order": 1,
         "label": "Number of variates",
         "help": "Number of random variates to generate.",
-        "localized": {
-          "ja": {
-            "label": "乱数の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -165,16 +159,10 @@
         "order": 2,
         "label": "Shape a",
         "help": "First positive shape parameter of the Kumaraswamy distribution.",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ a"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -186,16 +174,10 @@
         "order": 3,
         "label": "Shape b",
         "help": "Second positive shape parameter of the Kumaraswamy distribution.",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ b"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

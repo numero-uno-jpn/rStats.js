@@ -588,16 +588,10 @@
         "order": 1,
         "label": "First sample",
         "help": "First numeric sample; `NaN` values are omitted. At least two observations are required.",
-        "localized": {
-          "ja": {
-            "label": "第1標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -609,16 +603,10 @@
         "order": 2,
         "label": "Second sample",
         "help": "Second numeric sample; `NaN` values are omitted. At least two observations are required.",
-        "localized": {
-          "ja": {
-            "label": "第2標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -630,89 +618,47 @@
         "order": 3,
         "label": "Alternative",
         "help": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`. As in lawstat, `\"greater\"`\nmeans that `x` tends to be larger than `y` (the relative effect is below 1/2) and `\"less\"` the opposite.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "対立仮説です (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。lawstat と同じく、`\"greater\"` は\n`x` が `y` より大きくなる傾向があること (相対効果は 1/2 より小さい) を意味します。`\"less\"` はその逆です。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Relative effect differs from 1/2",
-            "localized": {
-              "ja": {
-                "help": "相対効果が 1/2 と異なることを検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "x tends to be smaller than y",
-            "localized": {
-              "ja": {
-                "help": "x が y より小さくなる傾向を検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "x tends to be larger than y",
-            "localized": {
-              "ja": {
-                "help": "x が y より大きくなる傾向を検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation of two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -721,7 +667,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -733,17 +678,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the interval for the relative effect (lawstat's `1 - alpha`). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "相対効果の区間の信頼水準 (lawstat の `1 - alpha`)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

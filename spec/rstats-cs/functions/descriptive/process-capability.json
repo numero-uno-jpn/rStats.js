@@ -592,17 +592,10 @@
         "order": 1,
         "label": "Control chart",
         "help": "an xbar or xbar.one chart ({@link qcc })",
-        "localized": {
-          "ja": {
-            "label": "管理図",
-            "help": "xbar または xbar.one 管理図 ({@link qcc})"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -614,17 +607,10 @@
         "order": 2,
         "label": "Specification limits",
         "help": "[LSL, USL]; NaN for a one-sided specification",
-        "localized": {
-          "ja": {
-            "label": "規格限界",
-            "help": "[LSL, USL]。片側規格では NaN"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -636,17 +622,10 @@
         "order": 3,
         "label": "Target value",
         "help": "The target (default the middle of the specification limits).",
-        "localized": {
-          "ja": {
-            "label": "目標値",
-            "help": "目標値です (既定は規格限界の中央)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -658,17 +637,10 @@
         "order": 4,
         "label": "Within-group standard deviation",
         "help": "The within-group standard deviation (default the chart's).",
-        "localized": {
-          "ja": {
-            "label": "群内標準偏差",
-            "help": "群内の標準偏差です (既定は管理図のもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -680,17 +652,10 @@
         "order": 5,
         "label": "Number of sigmas",
         "help": "The number of sigmas (default the chart's).",
-        "localized": {
-          "ja": {
-            "label": "標準偏差の数",
-            "help": "標準偏差の数です (既定は管理図のもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -702,17 +667,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "The level of the confidence intervals, in (0, 1) (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼区間の水準で、(0, 1) の範囲です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

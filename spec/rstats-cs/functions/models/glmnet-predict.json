@@ -896,16 +896,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Original result returned by {@link glmnet}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめたモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -917,16 +911,10 @@
         "order": 2,
         "label": "New predictor matrix",
         "help": "Predictor matrix whose columns correspond to the columns used to fit the model.",
-        "localized": {
-          "ja": {
-            "label": "新しい説明変数行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -938,17 +926,10 @@
         "order": 3,
         "label": "Penalty value",
         "help": "Penalty value or values at which coefficients or predictions are requested.",
-        "localized": {
-          "ja": {
-            "label": "ペナルティ値",
-            "help": "係数または予測値を要求するペナルティ値です (1 つまたは複数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -960,63 +941,33 @@
         "order": 4,
         "label": "Prediction type",
         "help": "Prediction scale or output representation.",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "予測の尺度または出力表現です。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Linear predictor on the link scale",
-            "localized": {
-              "ja": {
-                "help": "リンクスケールの線形予測子"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Predictions on the response scale",
-            "localized": {
-              "ja": {
-                "help": "応答スケールでの予測値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "class",
             "help": "Predicted class labels for classification models",
-            "localized": {
-              "ja": {
-                "help": "分類モデルの予測クラスラベル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "nonzero",
             "help": "Indices of nonzero coefficients at each penalty",
-            "localized": {
-              "ja": {
-                "help": "各ペナルティでの非ゼロ係数の添字"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1025,7 +976,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1037,17 +987,10 @@
         "order": 5,
         "label": "Offset",
         "help": "Known contribution to the linear predictor.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "線形予測子への既知の寄与です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

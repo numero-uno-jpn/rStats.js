@@ -324,17 +324,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -346,17 +339,10 @@
         "order": 2,
         "label": "Left singular vectors",
         "help": "Number of left singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of rows (`Infinity` included) are reduced to it. Negative values and `NaN` are errors.",
-        "localized": {
-          "ja": {
-            "label": "左特異ベクトル数",
-            "help": "計算する左特異ベクトルの数です。既定: `min(nrow, ncol)` です。小数は 0 の方向へ切り捨てられ、行数を超える値 (`Infinity` を含みます) は行数に減らされます。負の値と `NaN` はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -368,17 +354,10 @@
         "order": 3,
         "label": "Right singular vectors",
         "help": "Number of right singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of columns (`Infinity` included) are reduced to it. Negative values and `NaN` are errors.",
-        "localized": {
-          "ja": {
-            "label": "右特異ベクトル数",
-            "help": "計算する右特異ベクトルの数です。既定: `min(nrow, ncol)` です。小数は 0 の方向へ切り捨てられ、列数を超える値 (`Infinity` を含みます) は列数に減らされます。負の値と `NaN` はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -187,15 +187,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Nodes",
-        "localized": {
-          "ja": {
-            "label": "節点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -206,15 +200,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "Values at nodes",
-        "localized": {
-          "ja": {
-            "label": "節点での値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -225,15 +213,9 @@
         "widget": "numeric-vector-input",
         "order": 3,
         "label": "Derivatives at nodes",
-        "localized": {
-          "ja": {
-            "label": "節点での導関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -244,15 +226,9 @@
         "widget": "numeric-vector-input",
         "order": 4,
         "label": "Evaluation points",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

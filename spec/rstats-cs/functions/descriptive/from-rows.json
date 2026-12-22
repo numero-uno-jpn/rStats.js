@@ -212,16 +212,10 @@
         "order": 1,
         "label": "Rows",
         "help": "Records to convert into column-oriented data-frame storage.",
-        "localized": {
-          "ja": {
-            "label": "行"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -233,17 +227,10 @@
         "order": 2,
         "label": "Columns",
         "help": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
-        "localized": {
-          "ja": {
-            "label": "列",
-            "help": "取り出す列を、この順で指定します。既定: いずれかの行に現れるすべてのキーを、\n最初に現れた順です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

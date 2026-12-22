@@ -6,14 +6,14 @@
  *        [--dry-run [--print]] [--reapply] [--concurrency 4] [--budget 2] [--ledger <file>] [--controls a,b]
  *
  * One prompt per function. The material is only this repository's own text: the TSDoc (summary, argument and option
- * descriptions, @throws, @example), the TypeScript types, the Japanese translations of docs/ja/api, and the lines of
+ * descriptions, @throws, @example), the TypeScript types, and the lines of
  * the implementation that validate inputs (lib/validation-lines.mjs). Clean room: the system prompt forbids using or
  * recalling the source code of R or any R package.
  *
  * The model writes (only fields still pending; human, llm and verified values are never overwritten):
- * - interface.controls, one per argument and option field (the `options` container itself excluded): `label` (en) and
- *   `localized.ja.label`, the descriptions of choice values (`choices[].help`, `choices[].localized.ja.help`). The
- *   control's `help` (TSDoc) and `localized.ja.help` (docs/ja/api, matched by the English text) and the `widget`
+ * - interface.controls, one per argument and option field (the `options` container itself excluded): `label` and the
+ *   descriptions of choice values (`choices[].help`), in English (the translations into the seven languages are in
+ *   spec/rstats-cs/locales/, scripts/rstats-cs/locales.mjs). The control's `help` (TSDoc) and the `widget`
  *   (generated/ui-api-metadata.json, else from the type) are mechanical. A list the model wrote before gains only the
  *   controls it lacks (an option added since), appended with the next `order`; its other entries are left as they are.
  * - option `conditional`: "always" or an applicability expression (lib/expressions.mjs validateApplicability).
@@ -47,7 +47,7 @@ const has = (name) => argv.includes(`--${name}`);
 
 export const SYSTEM = `You write parts of rStats-CS, a language-neutral machine-readable specification of the public functions of
 rStats.js (an MIT-licensed TypeScript statistics library whose results match R). For ONE function you get its TSDoc
-text, TypeScript types, Japanese translations of its documentation, and the lines of its implementation that check
+text, TypeScript types, and the lines of its implementation that check
 inputs. You answer with strict JSON only.
 
 Clean room (mandatory): your only material is the rStats.js text given in the message. Do not use, quote or recall
@@ -63,12 +63,12 @@ ANSWER (JSON object; omit a key whose task is not requested in "Tasks"):
 {
   "controls": [ {
     "path": "the control path exactly as listed (an argument id, or options.<field>, options.<field>.<sub>)",
-    "label": { "en": "short UI label, 1-5 words, sentence case", "ja": "短い日本語のラベル" },
+    "label": "short UI label in English, 1-5 words, sentence case",
     "applies": "always" | "<applicability expression>",      // only for option fields marked [applies]
     "constraint": null | { "min": number|null, "minInclusive": bool, "max": number|null, "maxInclusive": bool,
                           "integer": bool, "allowed": [values]|null },   // only for controls marked [constraint]
     "testValue": <a valid, non-default JSON value of this option>,      // only for option fields marked [applies]
-    "choices": [ { "value": "<one listed choice>", "en": "what it does, <= 12 words", "ja": "日本語の短い説明" } ]
+    "choices": [ { "value": "<one listed choice>", "en": "what it does, <= 12 words" } ]
                                                                           // only for controls marked [choices]
   } ],
   "details": [ "1-5 sentences on behaviour not already in the summary: conventions, defaults, edge cases" ],
@@ -91,26 +91,13 @@ arguments. Encodings: {"$num":"NaN"|"Infinity"|"-Infinity"} for non-finite numbe
 skipped position, {"$call":"lm","args":["y ~ x", {"y":[1,2,3,4],"x":[1,3,2,5]}]} for the result of another public
 rStats.js function (e.g. a fitted model). Keep data small but valid apart from the condition.
 
-Labels: concise, as on a statistics GUI (e.g. "Confidence level" / "信頼水準"). Japanese in natural Japanese technical
-terms, no trailing 。; keep code identifiers in Latin letters. Never leave placeholders.`;
+Labels: concise, as on a statistics GUI (e.g. "Confidence level"); keep code identifiers as they are. Never leave
+placeholders.`;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Material.
 
 const norm = (s) => String(s ?? "").replace(/\{@link\s+([^}\s]+)\s*\}/g, "{@link $1}").replace(/\s+/g, " ").trim();
-let jaMap;
-function japanese() {
-  if (jaMap) return jaMap;
-  jaMap = new Map();
-  const dir = join(ROOT, "docs/ja/api");
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    for (const v of Object.values(JSON.parse(readFileSync(join(dir, f), "utf8")))) {
-      if (v?.en && v?.ja && !jaMap.has(norm(v.en))) jaMap.set(norm(v.en), v.ja);
-    }
-  }
-  return jaMap;
-}
-export const ja = (en) => (en ? japanese().get(norm(en)) : undefined);
 
 let widgetMap;
 function widgets() {
@@ -226,11 +213,9 @@ export function buildPrompt(spec, scope) {
   const inScope = (c) => !scope || scope.has(c.path);
   const tasks = [];
   const lines = [`Function: ${name} (area ${spec.function.area})`, `Summary: ${norm(spec.semantics.summary)}`];
-  const jaSummary = ja(spec.semantics.summary);
-  if (jaSummary) lines.push(`Japanese summary: ${norm(jaSummary)}`);
   lines.push("", "Overloads:");
   for (const ov of spec.contract.overloads) lines.push(`  ${ov.id}: ${name}${ov.tsSignature ?? ""}${ov.description ? ` — ${norm(ov.description)}` : ""}`);
-  lines.push("", "Controls (path | type | required | default | marks | description | Japanese description):");
+  lines.push("", "Controls (path | type | required | default | marks | description):");
   let marked = 0;
   for (const c of controls) {
     const n = c.node;
@@ -243,7 +228,7 @@ export function buildPrompt(spec, scope) {
     if (label && choices) marks.push(`choices: ${choices.map((v) => JSON.stringify(v)).join(", ")}`);
     if (marks.length > 0) marked += 1;
     const def = n.default !== undefined ? JSON.stringify(n.default) : n.defaultExpression ? norm(n.defaultExpression) : "-";
-    lines.push(`- ${c.path} | ${n.tsType ?? n.type} | ${n.required ? "required" : "optional"} | ${def} | [${marks.join("] [")}] | ${norm(n.description) || "-"} | ${norm(ja(n.description)) || "-"}`);
+    lines.push(`- ${c.path} | ${n.tsType ?? n.type} | ${n.required ? "required" : "optional"} | ${def} | [${marks.join("] [")}] | ${norm(n.description) || "-"}`);
   }
   if (marked > 0) tasks.push("controls: one entry per control with marks, filling exactly the marked items");
   if (!scope && pendingOf(spec.semantics, "details")) tasks.push("details");
@@ -272,7 +257,6 @@ const decodeCheck = (v) => {
   }
   return true;
 };
-const hasJapanese = (s) => /[぀-ヿ㐀-鿿]/.test(s);
 
 function constraintItems(c, path, choices, tsType) {
   if (c === null) return [];
@@ -329,24 +313,19 @@ export function applyAnswer(spec, answer, model, scope) {
       const a = answered.get(c.path);
       const ctl = { argument: c.path, widget: widgetOf(spec.function.name, c.path, c.node), order: ++next };
       const prov = { argument: "scaffold", order: "scaffold", widget: "scaffold" };
-      const loc = {};
-      if (a?.label && typeof a.label.en === "string" && a.label.en.trim() && typeof a.label.ja === "string" && a.label.ja.trim()) {
-        ctl.label = a.label.en.trim();
-        loc.label = a.label.ja.trim();
+      if (typeof a?.label === "string" && a.label.trim()) {
+        ctl.label = a.label.trim();
         prov.label = "llm";
         written.labels += 1;
-      } else rejected.push({ item: c.path, why: "label missing or not both languages" });
+      } else rejected.push({ item: c.path, why: "label missing" });
       if (c.node.description) { ctl.help = c.node.description; prov.help = "tsdoc"; }
-      const jh = ja(c.node.description);
-      if (jh) loc.help = jh;
-      if (Object.keys(loc).length) { ctl.localized = { ja: loc }; prov.localized = loc.label ? "llm" : "tsdoc"; }
       const values = choicesOf(c.node);
       if (values && Array.isArray(a?.choices)) {
         const choices = [];
         for (const v of values) {
           const d = a.choices.find((x) => x?.value === v);
-          if (!d || typeof d.en !== "string" || typeof d.ja !== "string") continue;
-          choices.push({ value: v, help: d.en.trim(), localized: { ja: { help: d.ja.trim() } }, provenance: { help: "llm", localized: "llm" } });
+          if (!d || typeof d.en !== "string") continue;
+          choices.push({ value: v, help: d.en.trim(), provenance: { help: "llm" } });
         }
         if (choices.length) { ctl.choices = choices; prov.choices = "llm"; written.choices += choices.length; }
       }
@@ -402,7 +381,7 @@ export function applyAnswer(spec, answer, model, scope) {
   }
   // the test values of the applicability claims (for verify-claims.mjs), kept beside the contract, not in it
   const testValues = Object.fromEntries(controls.filter((c) => c.testValue !== undefined).map((c) => [c.path, c.testValue]));
-  return { written, rejected, testValues, japaneseOk: [...answered.values()].every((a) => !a.label?.ja || hasJapanese(a.label.ja)) };
+  return { written, rejected, testValues };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

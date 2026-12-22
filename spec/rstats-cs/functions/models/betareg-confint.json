@@ -331,16 +331,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link betareg}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -352,17 +346,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "Confidence level (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

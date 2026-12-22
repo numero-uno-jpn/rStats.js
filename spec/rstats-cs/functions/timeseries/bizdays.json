@@ -279,16 +279,10 @@
         "order": 1,
         "label": "Start year",
         "help": "First calendar year; required.",
-        "localized": {
-          "ja": {
-            "label": "開始年"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -300,16 +294,10 @@
         "order": 2,
         "label": "Start period",
         "help": "First month (monthly data) or quarter (quarterly data). Default 1.",
-        "localized": {
-          "ja": {
-            "label": "開始期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -321,16 +309,10 @@
         "order": 3,
         "label": "Number of periods",
         "help": "Number of months or quarters to return; required.",
-        "localized": {
-          "ja": {
-            "label": "期間数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -342,16 +324,10 @@
         "order": 4,
         "label": "Frequency",
         "help": "Calendar frequency: 12 (monthly, default) or 4 (quarterly).",
-        "localized": {
-          "ja": {
-            "label": "頻度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,75 +339,40 @@
         "order": 5,
         "label": "Financial centre",
         "help": "Financial centre whose public holidays are excluded. Default \"New York\".",
-        "localized": {
-          "ja": {
-            "label": "金融センター"
-          }
-        },
         "choices": [
           {
             "value": "New York",
             "help": "Excludes New York Stock Exchange holidays (default)",
-            "localized": {
-              "ja": {
-                "help": "ニューヨーク (NYSE) の祝日を除外します (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "London",
             "help": "Excludes London public holidays",
-            "localized": {
-              "ja": {
-                "help": "ロンドンの公休日を除外します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "NERC",
             "help": "Excludes NERC holiday rules",
-            "localized": {
-              "ja": {
-                "help": "NERC の祝日規則で除外します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Toronto",
             "help": "Excludes Toronto public holidays",
-            "localized": {
-              "ja": {
-                "help": "トロントの公休日を除外します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Zurich",
             "help": "Excludes Zurich public holidays",
-            "localized": {
-              "ja": {
-                "help": "チューリッヒの公休日を除外します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -440,7 +381,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

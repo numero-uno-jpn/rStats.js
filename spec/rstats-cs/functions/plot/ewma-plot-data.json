@@ -112,15 +112,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "EWMA result",
-        "localized": {
-          "ja": {
-            "label": "EWMA 結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

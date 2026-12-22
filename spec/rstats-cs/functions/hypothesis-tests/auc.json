@@ -524,17 +524,10 @@
         "order": 1,
         "label": "ROC curve",
         "help": "A curve from {@link roc}.",
-        "localized": {
-          "ja": {
-            "label": "ROC 曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -546,17 +539,10 @@
         "order": 2,
         "label": "Partial AUC limits",
         "help": "The limits `[a, b]` (in either order, within [0, 1]) of the specificity or sensitivity: the partial AUC.",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の範囲",
-            "help": "部分 AUC の限界 `[a, b]` です。特異度または感度の限界を、順序は問わず [0, 1] の範囲内で指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -568,17 +554,10 @@
         "order": 3,
         "label": "Limit axis",
         "help": "Which axis the limits are on: `\"specificity\"` (default) or `\"sensitivity\"`; abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "限界の軸",
-            "help": "限界が置かれる軸は、`\"specificity\"` (既定) または `\"sensitivity\"` です。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -590,17 +569,10 @@
         "order": 4,
         "label": "Standardise (McClish)",
         "help": "Standardise the partial AUC as McClish (1989), so that 0.5 is the diagonal and 1 the perfect curve. Default\n`false`.",
-        "localized": {
-          "ja": {
-            "label": "McClish 標準化",
-            "help": "部分 AUC を McClish (1989) の方法で標準化します。0.5 が対角線に、1 が完全な曲線に対応するようにします。既定は\n`false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -1052,17 +1052,10 @@
         "order": 1,
         "label": "First sample",
         "help": "First sample (positive values; NaN values are dropped, for paired samples the pairs with a NaN).",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の標本",
-            "help": "1 つ目の標本です (正の値。NaN の値は除かれます。対応のある標本では、NaN を含む対を除きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1074,17 +1067,10 @@
         "order": 2,
         "label": "Second sample",
         "help": "Second sample (positive values), paired with `x` for `paired`.",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の標本",
-            "help": "2 つ目の標本です (正の値)。`paired` のときは `x` と対応します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1096,17 +1082,10 @@
         "order": 3,
         "label": "Equivalence bounds",
         "help": "The bounds of the ratio of means: a positive number `e` for `(min(e, 1/e), max(e, 1/e))`, or two positive numbers\n`[low, high]` (in either order). Default `1.25` (the bounds 0.8 and 1.25 of bioequivalence).",
-        "localized": {
-          "ja": {
-            "label": "同等性の限界",
-            "help": "平均の比の限界です。正の数 `e` 1 つで `(min(e, 1/e), max(e, 1/e))`、または正の数 2 つで\n`[low, high]` (順不同) を指定します。既定は `1.25` (生物学的同等性の限界 0.8 と 1.25)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1118,17 +1097,10 @@
         "order": 4,
         "label": "Hypothesis type",
         "help": "`\"EQU\"` (default): equivalence, the ratio lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
-        "localized": {
-          "ja": {
-            "label": "仮説の種類",
-            "help": "`\"EQU\"` (既定): 同等性。比が限界の内側にあります。`\"MET\"`: 最小効果。比が限界の外側にあります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1140,17 +1112,10 @@
         "order": 5,
         "label": "Paired samples",
         "help": "Paired samples (the ratios x/y). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対応のある標本",
-            "help": "対応のある標本です (比 x/y)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1162,17 +1127,10 @@
         "order": 6,
         "label": "Pooled variance",
         "help": "Two samples: pooled variance of the logs (Student's t) instead of Welch's. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "合併分散を使う",
-            "help": "2 標本: Welch の代わりに、対数の合併分散 (Student の t) を使います。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1184,17 +1142,10 @@
         "order": 7,
         "label": "Significance level",
         "help": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1206,17 +1157,10 @@
         "order": 8,
         "label": "Null ratio",
         "help": "The ratio of the two-sided test (the `tTest` row), positive. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "帰無仮説の比",
-            "help": "両側検定 (`tTest` の行) の比で、正の数です。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

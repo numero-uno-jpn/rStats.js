@@ -175,16 +175,10 @@
         "order": 1,
         "label": "AR coefficients",
         "help": "Autoregressive coefficients.",
-        "localized": {
-          "ja": {
-            "label": "AR係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -196,16 +190,10 @@
         "order": 2,
         "label": "MA coefficients",
         "help": "Moving-average coefficients.",
-        "localized": {
-          "ja": {
-            "label": "MA係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -217,16 +205,10 @@
         "order": 3,
         "label": "Maximum lag",
         "help": "Number of MA-infinity weights to return.",
-        "localized": {
-          "ja": {
-            "label": "最大ラグ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

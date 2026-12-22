@@ -150,16 +150,10 @@
         "order": 1,
         "label": "Input value",
         "help": "- Argument.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -171,17 +165,10 @@
         "order": 2,
         "label": "R-compatible edge cases",
         "help": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
-        "localized": {
-          "ja": {
-            "label": "R 互換の端点処理",
-            "help": "`true` (既定) の場合は、各関数に挙げた端のケースで R が返す値を返します。`false` の場合は、代わりにそこで数学的な値を返します\n(docs/differences-from-r.md を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

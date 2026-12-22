@@ -91,16 +91,10 @@
         "order": 1,
         "label": "Sample values",
         "help": "Numeric values whose cumulative product is returned.",
-        "localized": {
-          "ja": {
-            "label": "標本値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

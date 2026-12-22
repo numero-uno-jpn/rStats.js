@@ -535,17 +535,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted nonlinear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "当てはめた非線形モデルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -557,37 +550,19 @@
         "order": 2,
         "label": "Interval method",
         "help": "Confidence-interval method; profile by default.",
-        "localized": {
-          "ja": {
-            "label": "区間の方法",
-            "help": "信頼区間の方法です。既定は profile です。"
-          }
-        },
         "choices": [
           {
             "value": "wald",
             "help": "Wald intervals from the parameter estimates and standard errors",
-            "localized": {
-              "ja": {
-                "help": "推定値と標準誤差に基づく Wald 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "profile",
             "help": "Profile-likelihood-style intervals, the default",
-            "localized": {
-              "ja": {
-                "help": "プロファイルに基づく区間（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -596,7 +571,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -608,17 +582,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level between zero and one.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "0 から 1 までの信頼水準です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -630,17 +597,10 @@
         "order": 4,
         "label": "Parameters",
         "help": "Parameter names for which to compute intervals; omitted means all estimable parameters.",
-        "localized": {
-          "ja": {
-            "label": "パラメータ",
-            "help": "区間を計算するパラメータ名です。省略すると、推定可能なすべてのパラメータが対象になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

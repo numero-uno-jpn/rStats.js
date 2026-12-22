@@ -1885,17 +1885,10 @@
         "order": 1,
         "label": "Estimates",
         "help": "The estimates.",
-        "localized": {
-          "ja": {
-            "label": "推定値",
-            "help": "推定値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1907,17 +1900,10 @@
         "order": 2,
         "label": "Sampling variances",
         "help": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
-        "localized": {
-          "ja": {
-            "label": "標本分散",
-            "help": "推定値の分散、または推定値の誤差の k x k の共分散行列 (行) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1929,17 +1915,10 @@
         "order": 3,
         "label": "Moderators",
         "help": "Moderators: a one-sided formula (with `data`), a vector or a matrix, as {@link rma }.",
-        "localized": {
-          "ja": {
-            "label": "モデレーター",
-            "help": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。{@link rma} と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1951,17 +1930,10 @@
         "order": 4,
         "label": "Data",
         "help": "The data of the formulas (mods and random).",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "式 (mods と random) のデータです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1973,17 +1945,10 @@
         "order": 5,
         "label": "Include intercept",
         "help": "Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "数値で与えたモデレーターに切片を加えます (既定 true。式の場合は式が決めます。モデレーターがなければ、metafor と同じく切片を当てはめます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1995,17 +1960,10 @@
         "order": 6,
         "label": "Random effects",
         "help": "The random effects: one formula or a list, `\"~ 1 | id\"`, `\"~ 1 | a/b\"`, `\"~ inner | outer\"` (at most two of these).",
-        "localized": {
-          "ja": {
-            "label": "変量効果",
-            "help": "変量効果: 1 つの式またはリスト。`\"~ 1 | id\"`、`\"~ 1 | a/b\"`、`\"~ inner | outer\"` (これらは最大 2 つまで)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2017,17 +1975,10 @@
         "order": 7,
         "label": "Structure",
         "help": "The structure of each `~ inner | outer` term (default \"CS\"), one or two. CAR takes a numeric inner variable (the\ntimes; correlation rho^|t - t'|); the spatial structures take the coordinates, `~ x + y | outer` (or a location\nvariable with a distance matrix in `dist`), with the correlation a function of the distance d and the range rho:\nSPEXP exp(-d/rho), SPGAU exp(-d^2/rho^2), SPLIN (1 - d/rho) for d < rho, SPRAT 1 / (1 + (d/rho)^2), SPSPH\n1 - 1.5 d/rho + 0.5 (d/rho)^3 for d < rho; GEN adds random slopes of the inner formula's columns (`~ x | outer`,\nwith an intercept unless removed: `~ 0 + x | outer`) with an unstructured covariance (one tau^2 per column and\ntheir correlations).",
-        "localized": {
-          "ja": {
-            "label": "構造",
-            "help": "`~ inner | outer` の項ごとの構造です (既定 \"CS\"、1 つまたは 2 つ)。CAR は数値の内側の変数 (時点。\n相関は rho^|t - t'|) をとります。空間構造は座標 `~ x + y | outer` (または、`dist` に距離行列を与えたときは場所の\n変数) をとり、相関は距離 d と範囲 rho の関数です:\nSPEXP は exp(-d/rho)、SPGAU は exp(-d^2/rho^2)、SPLIN は d < rho で (1 - d/rho)、SPRAT は 1 / (1 + (d/rho)^2)、SPSPH は\nd < rho で 1 - 1.5 d/rho + 0.5 (d/rho)^3 です。GEN は内側の式の列の変量傾き (`~ x | outer`。\n取り除かない限り切片を含みます: `~ 0 + x | outer`) を、構造のない共分散 (列ごとの tau^2 と\nその相関) で加えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2039,17 +1990,10 @@
         "order": 8,
         "label": "Distance measure",
         "help": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
-        "localized": {
-          "ja": {
-            "label": "距離",
-            "help": "空間構造の距離です (空間構造のすべての `~ inner | outer` の項に共通): 座標の間の \"euclidean\" (既定)、\n\"maximum\"、\"manhattan\"、または内側の変数の水準の名前が付いた距離行列。\n(R の \"gcd\" (大圏距離) は提供しません: 距離行列を与えてください。)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2061,17 +2005,10 @@
         "order": 9,
         "label": "Known correlation matrices",
         "help": "Known correlation matrices of `~ 1 | id` terms, by the name of the term (`{ species: { names, values } }`): the\nrandom effects of different levels correlated as the matrix says (a phylogenetic or genetic correlation).",
-        "localized": {
-          "ja": {
-            "label": "既知の相関行列",
-            "help": "`~ 1 | id` の項の既知の相関行列を、項の名前で与えます (`{ species: { names, values } }`)。\n異なる水準の変量効果が、行列のとおりに相関します (系統的な相関や遺伝的な相関)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2083,17 +2020,10 @@
         "order": 10,
         "label": "Matrix scaling",
         "help": "How the matrices in `R` are scaled: \"cor\" (default; to correlations, as cov2cor), \"none\", \"cor0\" (to correlations,\nthen (R - min R) / (1 - min R)) or \"cov0\" (R - min R); also 0 to 3 in this order after \"none\", or true (\"cor\")\nand false (\"none\").",
-        "localized": {
-          "ja": {
-            "label": "行列の尺度",
-            "help": "`R` の行列の尺度の合わせ方です: \"cor\" (既定。cov2cor と同じく相関に)、\"none\"、\"cor0\" (相関にした後、\n(R - min R) / (1 - min R))、\"cov0\" (R - min R)。\"none\" から順に 0 から 3、また true (\"cor\")\nと false (\"none\") も使えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2105,17 +2035,10 @@
         "order": 11,
         "label": "Sparse computation",
         "help": "R's sparse-matrix computation, accepted for compatibility: the results are the same either way (rStats.js always\nworks on the blocks of the marginal covariance).",
-        "localized": {
-          "ja": {
-            "label": "疎行列計算",
-            "help": "R の疎行列の計算です。互換のために受け付けます: 結果はどちらでも同じです (rStats.js は常に\n周辺共分散のブロックごとに計算します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2127,37 +2050,19 @@
         "order": 12,
         "label": "Estimation method",
         "help": "\"REML\" (default) or \"ML\".",
-        "localized": {
-          "ja": {
-            "label": "推定法",
-            "help": "\"REML\" (既定) または \"ML\" です。"
-          }
-        },
         "choices": [
           {
             "value": "ML",
             "help": "Maximum likelihood",
-            "localized": {
-              "ja": {
-                "help": "最尤法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "REML",
             "help": "Restricted maximum likelihood, the default",
-            "localized": {
-              "ja": {
-                "help": "制限付き最尤法 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2166,7 +2071,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2178,37 +2082,19 @@
         "order": 13,
         "label": "Test type",
         "help": "\"z\" (default) or \"t\".",
-        "localized": {
-          "ja": {
-            "label": "検定の種類",
-            "help": "\"z\" (既定) または \"t\" です。"
-          }
-        },
         "choices": [
           {
             "value": "t",
             "help": "t tests with the degrees of freedom from dfs",
-            "localized": {
-              "ja": {
-                "help": "dfs の自由度による t 検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "z",
             "help": "Normal-based z tests, the default",
-            "localized": {
-              "ja": {
-                "help": "正規近似に基づく z 検定 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2217,7 +2103,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2229,17 +2114,10 @@
         "order": 14,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "t 検定の自由度です: \"residual\" (k - p、既定)、\"contain\"、または係数ごとの数値 (1 つの数値は、metafor と同じく、すべての係数に使われます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2251,17 +2129,10 @@
         "order": 15,
         "label": "Confidence level",
         "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2273,17 +2144,10 @@
         "order": 16,
         "label": "Omnibus test coefficients",
         "help": "The coefficients of the omnibus test (1-based; default all but the intercept).",
-        "localized": {
-          "ja": {
-            "label": "総合検定の係数",
-            "help": "総合検定の係数です (1 始まり。既定は切片以外のすべて)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2295,17 +2159,10 @@
         "order": 17,
         "label": "Fixed sigma² values",
         "help": "Fixed values of the sigma^2 components (null or NaN: estimated).",
-        "localized": {
-          "ja": {
-            "label": "固定 sigma^2",
-            "help": "sigma^2 成分の固定値です (null または NaN なら推定します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2317,17 +2174,10 @@
         "order": 18,
         "label": "Fixed tau² values",
         "help": "Fixed tau^2 values of the first inner | outer term (one, or one per inner level for HCS, DIAG, UN and HAR, one per\ncolumn of the inner formula for GEN).",
-        "localized": {
-          "ja": {
-            "label": "固定 tau^2",
-            "help": "1 つ目の内側 | 外側の項の tau^2 の固定値です (1 つ、または HCS、DIAG、UN、HAR では内側の水準ごとに 1 つ、GEN では\n内側の式の列ごとに 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2339,17 +2189,10 @@
         "order": 19,
         "label": "Fixed rho values",
         "help": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
-        "localized": {
-          "ja": {
-            "label": "固定 rho",
-            "help": "1 つ目の内側 | 外側の項の固定相関です (1 つ、または UN と GEN の J 個の列では列ごとに J(J - 1)/2 個)。\nCAR では [0, 1] の値、空間構造では範囲 (range) です (0 以上、距離の単位)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2361,17 +2204,10 @@
         "order": 20,
         "label": "Fixed gamma² values",
         "help": "As tau2 and rho, for the second inner | outer term.",
-        "localized": {
-          "ja": {
-            "label": "固定 gamma^2",
-            "help": "tau2 と rho と同じく、2 つ目の内側 | 外側の項です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2383,17 +2219,10 @@
         "order": 21,
         "label": "Fixed phi values",
         "help": "As tau2 and rho, for the second inner | outer term (its correlations).",
-        "localized": {
-          "ja": {
-            "label": "固定 phi",
-            "help": "tau2 と rho と同様で、2 つ目の内側 | 外側の項に対するものです (その相関)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2405,17 +2234,10 @@
         "order": 22,
         "label": "Study labels",
         "help": "Study labels.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル",
-            "help": "研究のラベルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2427,17 +2249,10 @@
         "order": 23,
         "label": "Iteration controls",
         "help": "Iteration controls.",
-        "localized": {
-          "ja": {
-            "label": "反復計算の制御",
-            "help": "反復計算の制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

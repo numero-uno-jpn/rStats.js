@@ -254,15 +254,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Function",
-        "localized": {
-          "ja": {
-            "label": "関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -273,15 +267,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Evaluation point",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -293,37 +281,19 @@
         "order": 3,
         "label": "Method",
         "help": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`).",
-        "localized": {
-          "ja": {
-            "label": "方法",
-            "help": "`\"Richardson\"` (既定) または `\"simple\"` (前進差分です。`hessian` では使えません)。"
-          }
-        },
         "choices": [
           {
             "value": "Richardson",
             "help": "Richardson extrapolation with halving steps (default)",
-            "localized": {
-              "ja": {
-                "help": "ステップを半分にする Richardson 外挿 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "simple",
             "help": "Forward difference with step eps",
-            "localized": {
-              "ja": {
-                "help": "ステップ eps の前進差分"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -332,7 +302,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -344,17 +313,10 @@
         "order": 4,
         "label": "Step size (eps)",
         "help": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`.",
-        "localized": {
-          "ja": {
-            "label": "ステップ幅 (eps)",
-            "help": "\"simple\" のステップと、\"Richardson\" で 0 付近の座標に使うステップです。既定: `1e-4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -366,17 +328,10 @@
         "order": 5,
         "label": "Relative step (d)",
         "help": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`).",
-        "localized": {
-          "ja": {
-            "label": "相対ステップ (d)",
-            "help": "\"Richardson\" での相対的な初期ステップです。既定: `1e-4` (`hessian` の場合は `0.1`) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -388,17 +343,10 @@
         "order": 6,
         "label": "Zero tolerance",
         "help": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (+ eps)\nis 0 (numDeriv's values; a step of 0 is an error).",
-        "localized": {
-          "ja": {
-            "label": "ゼロ許容差",
-            "help": "|x| がこの値より小さい座標には、ステップ `eps` を使います (0 または負の値では使いません)。既定は `sqrt(2.220446e-16 / 7e-7)` です。\"Richardson\" では、どの座標のステップ d |x| (+ eps) も 0 にならない限り、`d` または `eps` は 0 でもかまいません (numDeriv の値です。ステップが 0 ならエラーです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -410,17 +358,10 @@
         "order": 7,
         "label": "Number of halvings (r)",
         "help": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`.",
-        "localized": {
-          "ja": {
-            "label": "半分にする回数 (r)",
-            "help": "ステップを半分にする回数 (Richardson の反復) です。最大 512 です。既定: `4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

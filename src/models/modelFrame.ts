@@ -57,6 +57,12 @@ export interface ModelFrameOptions {
    * frailty()) that are missing because the value is not among those levels: dataUsage records them as "notInLevels"
    */
   notInLevels?: Readonly<Record<string, readonly boolean[]>>;
+  /**
+   * Values over all rows of arguments that are no variable of `names` (the mixed models' offset, mustart and
+   * etastart), by the name R's model frame gives them ("(offset)"): a row is missing where one is NaN, and dataUsage
+   * records it as "missing" in that name
+   */
+  missingIn?: Readonly<Record<string, readonly number[]>>;
 }
 
 /** Comparison of strings by code point (not by UTF-16 code unit) */
@@ -199,6 +205,7 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
       return x;
     });
   }
+  const missingIn = Object.entries(options.missingIn ?? {});
   const rows: number[] = [];
   // the rows left out, with the variables that leave them out, go to the sink of dataUsage (1.46.0) when one is set
   // for an input of these rows (a frame of other data, such as a prediction's, records nothing)
@@ -209,7 +216,7 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
   // (the weights are the variable "(weights)" whether given as a column's name or as values, as in R's model frame)
   const weightName = "(weights)";
   for (let i = 0; i < n; i++) {
-    const out = conv.some((c) => c.missing[i]) || (weights !== undefined && Number.isNaN(weights[i]!));
+    const out = conv.some((c) => c.missing[i]) || (weights !== undefined && Number.isNaN(weights[i]!)) || missingIn.some(([, v]) => Number.isNaN(v[i]!));
     if (record !== undefined) {
       conv.forEach((c, j) => {
         // (the weights given to some fits as a variable of the frame, "(weights)", are missing weights)
@@ -218,6 +225,7 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
       if (weights !== undefined && Number.isNaN(weights[i]!)) record.drop(i, "missingWeight", weightName);
       // a weight of 0 keeps the row in the frame (and in the fit's rows) but it is not counted as used
       else if (!out && weights?.[i] === 0) record.drop(i, "zeroWeight", weightName);
+      for (const [name, v] of missingIn) if (Number.isNaN(v[i]!)) record.drop(i, "missing", name);
     }
     if (out) continue;
     rows.push(i);

@@ -432,17 +432,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "数値標本。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -454,17 +447,10 @@
         "order": 2,
         "label": "Test type",
         "help": "Grubbs test type. Only 10 is supported (11 and 20 are a RangeError). Default 10.",
-        "localized": {
-          "ja": {
-            "label": "検定のタイプ",
-            "help": "Grubbs 検定のタイプです。10 のみをサポートします (11 と 20 は RangeError)。既定: 10。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -476,17 +462,10 @@
         "order": 3,
         "label": "Test opposite end",
         "help": "Test the value at the other end of the sample from the one farthest from the mean (the lowest when the highest is\nfarther). Default false.",
-        "localized": {
-          "ja": {
-            "label": "反対側の端を検定",
-            "help": "平均から最も遠い値ではなく、標本の反対側の端の値を検定します (最大値のほうが遠いときは最小値)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -498,17 +477,10 @@
         "order": 4,
         "label": "Two-sided p-value",
         "help": "Use a two-sided p-value: twice the one-sided p-value, at most 1. Default false.",
-        "localized": {
-          "ja": {
-            "label": "両側 p 値",
-            "help": "両側 p 値を使用します。既定: false。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

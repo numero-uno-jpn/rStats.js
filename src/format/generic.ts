@@ -9,6 +9,7 @@
 // rStats.js (no ported code).
 import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
+import { type Label, labelOf } from "./sense.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
 import { isMarkedData, markData } from "../internal/dataMark.js";
 import type { DataDrop, DataDropReason, DataUsage, DataUsageUnit } from "../internal/dataUsage.js";
@@ -53,7 +54,9 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   // column of it names the others; 1.44.2)
   const dataNames = isMarkedData(x);
   const names = dataNames ? new Map<number, { key: string; names: string[] }>() : namesByLength(x);
-  const name = (k: string): Text => (dataNames ? k : { label: k });
+  // (a property with more than one sense is labelled by the one meant, src/format/sense.ts)
+  const key = (k: string): Label => (dataNames ? { label: k } : labelOf(x, k));
+  const name = (k: string): Text => (dataNames ? k : key(k));
   const titled = <T extends Block>(b: T): T => (dataNames && "title" in b ? { ...b, title: (b as { title?: Text }).title === undefined ? undefined : name((b as { title: { label?: string } }).title.label ?? "") } : b);
   const showAll = o.full;
   const room = (n: number): boolean => showAll || n <= MAX_ROWS;
@@ -132,7 +135,11 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         const alias = ALIASES[k];
         if (alias !== undefined && shownScalars.has(alias) && shownScalars.get(alias) === v) continue;
         if (g.brief && g.depth === 0 && typeof v === "string" && v.length > 80) continue;
-        fields.push({ label: name(k), value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
+        // (the sides of an interval are its limits, not directions: binomCI's and the two-by-two tables' "left", "right")
+        const limits = k === "sides" && !dataNames && (v === "left" || v === "right") ? { msg: v === "left" ? "sidesLeft" : "sidesRight" } : undefined;
+        // (blandAltman's ciMethod "package" is BlandAltmanLeh's approximation; the word "package" elsewhere is a package)
+        const approximation = k === "ciMethod" && !dataNames && v === "package" ? { msg: "ciMethodPackage" } : undefined;
+        fields.push({ label: name(k), value: limits ?? approximation ?? (typeof v === "string" ? { term: v } : scalarText(v, ctx)) });
         shownScalars.set(k, v);
         continue;
       }
@@ -144,7 +151,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         if ((room(r) && c <= 12 && !g.brief) || showAll) {
           const rn = explicitNames(x, "rowNames", r) ?? names.get(r)?.names;
           const cn = explicitNames(x, "colNames", c) ?? (r === c ? rn : undefined) ?? names.get(c)?.names;
-          tables.push(titled(matrixBlock(v, rn, cn, ctx, k)));
+          tables.push(titled(matrixBlock(v, rn, cn, ctx, key(k))));
         } else hidden.push(k);
         continue;
       }
@@ -163,7 +170,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       }
       // arrays of row objects
       if (Array.isArray(v) && v.every(isObj)) {
-        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(titled(rowsBlock(v as Obj[], ctx, k)));
+        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(titled(rowsBlock(v as Obj[], ctx, key(k))));
         else hidden.push(k);
         continue;
       }
@@ -172,7 +179,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
           fields.push({ label: name(k), value: "<circular>" });
           continue;
         }
-        const t0 = objectTable(v, ctx, k);
+        const t0 = objectTable(v, ctx, key(k));
         const t = t0 === undefined ? undefined : titled(t0);
         if (t !== undefined) {
           if ((room(t.cells.length) && (!g.brief || t.cells.length <= 8) && (g.depth === 0 || showAll)) || showAll) tables.push(t);
@@ -319,21 +326,21 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
   return {
     type: "table",
     ...(title !== undefined && { title }),
-    columns: keys.map((k): Text => (data ? k : { label: k })),
+    columns: keys.map((k): Text => (data ? k : labelOf(x, k))),
     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
     cells: Array.from({ length: n }, (_, i) => cols.map((c) => (blank && missingCell(c.v[i]) ? "" : cell(c.v[i], ctx, c.p)))),
   };
 }
 
-export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly string[] | undefined, colNames: readonly string[] | undefined, ctx: Ctx, title?: string): TableBlock {
+export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly string[] | undefined, colNames: readonly string[] | undefined, ctx: Ctx, title?: string | Label): TableBlock {
   const c = v[0]!.length;
   // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
-  const p = title !== undefined && isPName(title) && v.every(probabilities);
+  const p = title !== undefined && isPName(typeof title === "string" ? title : title.label) && v.every(probabilities);
   // (an analysis-of-variance table as a named matrix, clmAnova's: its missing cells empty, as R's print.anova)
   const blank = colNames !== undefined && anovaColumns(colNames, v.length);
   return {
     type: "table",
-    ...(title !== undefined && { title: { label: title } }),
+    ...(title !== undefined && { title: typeof title === "string" ? { label: title } : title }),
     columns: colNames !== undefined ? colNames.map((s) => s) : Array.from({ length: c }, (_, j) => `[,${j + 1}]`),
     rowNames: rowNames !== undefined ? [...rowNames] : v.map((_, i) => `[${i + 1},]`),
     // (a matrix of p-values leaves the cells not computed blank, as R's pairwise tests print "-")
@@ -342,8 +349,8 @@ export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly 
 }
 
 /** A table from an object: an analysis-of-variance table, a named matrix, or a table given by columns */
-export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | undefined {
-  const t: Text | undefined = title !== undefined ? { label: title } : undefined;
+export function objectTable(v: Obj, ctx: Ctx, title?: string | Label): TableBlock | undefined {
+  const t: Text | undefined = typeof title === "string" ? { label: title } : title;
   if (isStrArray(v.colNames) && isMatrix(v.table)) {
     const rows = v.table;
     const rn = isStrArray(v.rowNames) ? v.rowNames : undefined;
@@ -408,7 +415,7 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
 }
 
 /** A table from an array of row objects (the union of their keys; nested values shortly) */
-export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): TableBlock {
+export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string | Label): TableBlock {
   const keys: string[] = [];
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
   const data = isMarkedData(rows);
@@ -416,8 +423,8 @@ export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): Table
   const blank = !data && anovaColumns(keys, rows.length);
   return {
     type: "table",
-    ...(title !== undefined && { title: { label: title } }),
-    columns: keys.map((k): Text => (data ? k : { label: k })),
+    ...(title !== undefined && { title: typeof title === "string" ? { label: title } : title }),
+    columns: keys.map((k): Text => (data ? k : rows.length > 0 ? labelOf(rows[0]!, k) : { label: k })),
     cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined || (blank && missingCell(r[k])) ? "" : cell(r[k], ctx, ps[j]!)))),
   };
 }

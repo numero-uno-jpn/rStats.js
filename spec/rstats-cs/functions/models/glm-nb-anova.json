@@ -324,17 +324,10 @@
         "order": 1,
         "label": "Fitted models",
         "help": "Two or more fits of {@link glmNb} to the same responses.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "同じ応答に対する {@link glmNb} の 2 つ以上の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

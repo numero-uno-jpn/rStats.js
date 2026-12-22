@@ -564,17 +564,10 @@
         "order": 1,
         "label": "Response values",
         "help": "Response values (missing values are dropped).",
-        "localized": {
-          "ja": {
-            "label": "反応値",
-            "help": "反応値です (欠測値は除かれます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -586,17 +579,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
-        "localized": {
-          "ja": {
-            "label": "群のラベル",
-            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -608,17 +594,10 @@
         "order": 3,
         "label": "Contrasts",
         "help": "Contrasts as a levels × contrasts matrix (one row per group in the order of the sorted labels, one column per\ncontrast, each column summing to 0 as DescTools asks; not checked, as DescTools). Default: all pairwise differences.",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "対比を、水準 × 対比の行列で指定します (1 行が 1 つの群に対応し、並びは並べ替えたラベルの順序です。1 列が 1 つの対比に対応し、各列の和は DescTools の要求どおり 0 とします。この条件は DescTools と同じく確認しません)。既定は、すべての 2 群の差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -630,17 +609,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the simultaneous intervals, in (0, 1); `null` for p-values only (DescTools's NA). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "同時信頼区間の信頼水準です。(0, 1) の範囲で指定します。p 値だけを求める場合は `null` です (DescTools の NA)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -223,16 +223,10 @@
         "order": 1,
         "label": "Fitted AR model",
         "help": "Result returned by {@link ar}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済み AR モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -244,16 +238,10 @@
         "order": 2,
         "label": "Steps ahead",
         "help": "Number of future observations to predict (default 1).",
-        "localized": {
-          "ja": {
-            "label": "予測ステップ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

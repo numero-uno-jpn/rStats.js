@@ -290,15 +290,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Principal components fit",
-        "localized": {
-          "ja": {
-            "label": "主成分分析の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -310,17 +304,10 @@
         "order": 2,
         "label": "Components",
         "help": "The two components, 1-based. Default `[1, 2]`.",
-        "localized": {
-          "ja": {
-            "label": "成分",
-            "help": "使用する 2 つの成分 (1 始まり) です。既定は `[1, 2]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -332,17 +319,10 @@
         "order": 3,
         "label": "Scaling exponent",
         "help": "The variables are scaled by lambda^scale, the observations by lambda^(1 - scale). Default `1` (as R).",
-        "localized": {
-          "ja": {
-            "label": "尺度化指数",
-            "help": "変数は lambda^scale 倍、観測値は lambda^(1 - scale) 倍に尺度化します。既定は `1` (R と同じ) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -354,17 +334,10 @@
         "order": 4,
         "label": "Gabriel biplot",
         "help": "Gabriel's principal component biplot: lambda = 1, observations times sqrt(n), variables over sqrt(n). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "Gabriel バイプロット",
-            "help": "Gabriel の主成分バイプロットです: lambda = 1、観測値は sqrt(n) 倍、変数は sqrt(n) で割ります。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -375,15 +348,9 @@
         "widget": "union-input",
         "order": 5,
         "label": "Variable names",
-        "localized": {
-          "ja": {
-            "label": "変数名"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

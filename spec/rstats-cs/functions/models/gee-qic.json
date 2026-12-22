@@ -210,16 +210,10 @@
         "order": 1,
         "label": "GEE fit",
         "help": "Result returned by {@link geeglm}.",
-        "localized": {
-          "ja": {
-            "label": "GEE当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

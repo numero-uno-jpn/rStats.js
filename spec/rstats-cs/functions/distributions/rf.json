@@ -189,17 +189,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成する値の個数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -211,17 +204,10 @@
         "order": 2,
         "label": "Numerator df",
         "help": "Numerator degrees of freedom.",
-        "localized": {
-          "ja": {
-            "label": "分子の自由度",
-            "help": "分子の自由度です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -233,17 +219,10 @@
         "order": 3,
         "label": "Denominator df",
         "help": "Denominator degrees of freedom.",
-        "localized": {
-          "ja": {
-            "label": "分母の自由度",
-            "help": "分母の自由度です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -254,15 +233,9 @@
         "widget": "number-input",
         "order": 4,
         "label": "Noncentrality",
-        "localized": {
-          "ja": {
-            "label": "非心度パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

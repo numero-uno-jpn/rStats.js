@@ -388,16 +388,10 @@
         "order": 1,
         "label": "Probability",
         "help": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -409,16 +403,10 @@
         "order": 2,
         "label": "First sample size",
         "help": "- Size of the first sample.",
-        "localized": {
-          "ja": {
-            "label": "第1標本の大きさ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -430,16 +418,10 @@
         "order": 3,
         "label": "Second sample size",
         "help": "- Size of the second sample.",
-        "localized": {
-          "ja": {
-            "label": "第2標本の大きさ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -451,17 +433,10 @@
         "order": 4,
         "label": "Lower tail",
         "help": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "下側確率",
-            "help": "`true` の場合は確率が P[X <= x]、`false` の場合は P[X > x] です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -473,17 +448,10 @@
         "order": 5,
         "label": "Log probability",
         "help": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率",
-            "help": "`true` の場合、確率は (`q*` に対しては) 与えられ、(`p*` からは) log(p) として返されます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

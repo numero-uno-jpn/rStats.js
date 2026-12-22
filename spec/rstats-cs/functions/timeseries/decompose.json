@@ -360,16 +360,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric seasonal time series with at least two complete periods.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -381,16 +375,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period; required and must exceed 1.",
-        "localized": {
-          "ja": {
-            "label": "周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,36 +390,19 @@
         "order": 3,
         "label": "Decomposition type",
         "help": "Decomposition type: additive (default) or multiplicative.",
-        "localized": {
-          "ja": {
-            "label": "分解の種類"
-          }
-        },
         "choices": [
           {
             "value": "additive",
             "help": "Series is the sum of trend, seasonal and random parts.",
-            "localized": {
-              "ja": {
-                "help": "系列を トレンド・季節・ランダム成分の和として分解します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "multiplicative",
             "help": "Series is the product of trend, seasonal and random parts.",
-            "localized": {
-              "ja": {
-                "help": "系列を トレンド・季節・ランダム成分の積として分解します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -440,7 +411,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -452,16 +422,10 @@
         "order": 4,
         "label": "Moving-average filter",
         "help": "Symmetric moving-average filter; defaults to the classical frequency-dependent filter.",
-        "localized": {
-          "ja": {
-            "label": "移動平均フィルター"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

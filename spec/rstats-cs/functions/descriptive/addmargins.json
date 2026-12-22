@@ -334,16 +334,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "Contingency table to augment with marginal totals.",
-        "localized": {
-          "ja": {
-            "label": "分割表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -355,17 +349,10 @@
         "order": 2,
         "label": "Margin dimensions",
         "help": "The dimensions to add a margin to, in order (names or 1-based numbers). Default: all of them.",
-        "localized": {
-          "ja": {
-            "label": "周辺の次元",
-            "help": "周辺を加える次元です。順に処理します (名前または 1 始まりの番号)。既定はすべての次元です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -377,17 +364,10 @@
         "order": 3,
         "label": "Margin function",
         "help": "The function of each margin, of the values along the dimension. Default: the sum.",
-        "localized": {
-          "ja": {
-            "label": "周辺の関数",
-            "help": "各周辺に使う関数です。その次元に沿った値に適用します。既定は和です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -399,17 +379,10 @@
         "order": 4,
         "label": "Margin level name",
         "help": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R).",
-        "localized": {
-          "ja": {
-            "label": "周辺の水準名",
-            "help": "周辺の水準名です。既定は `\"Sum\"` で、R と同じく `fun` の名前になる場合もあります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

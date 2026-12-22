@@ -682,16 +682,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Fitted quantile-regression result returned by {@link rq}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -703,16 +697,10 @@
         "order": 2,
         "label": "Joint test",
         "help": "For a multiple-tau fit, whether to test all slope restrictions jointly.",
-        "localized": {
-          "ja": {
-            "label": "同時検定"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -724,16 +712,10 @@
         "order": 3,
         "label": "Reduced model",
         "help": "Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.",
-        "localized": {
-          "ja": {
-            "label": "縮小モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

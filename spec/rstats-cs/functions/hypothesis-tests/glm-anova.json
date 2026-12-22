@@ -818,17 +818,10 @@
         "order": 1,
         "label": "Fitted models",
         "help": "One fit, or an array of fits to compare.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ",
-            "help": "1 つの当てはめ、または比較する当てはめの配列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -840,17 +833,10 @@
         "order": 2,
         "label": "Test type",
         "help": "The test: `\"Chisq\"` (or its synonym `\"LRT\"`), `\"Rao\"`, `\"F\"`, `\"Cp\"`, or `false` for none. Default, as R since\n4.4.0: `\"Chisq\"` when the dispersion is known (binomial, poisson or `dispersion` given), else `\"F\"`.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類",
-            "help": "検定の種類です。`\"Chisq\"` (同義の `\"LRT\"` も可)、`\"Rao\"`、`\"F\"`、`\"Cp\"`、または検定をしない場合の `false` です。既定は、R 4.4.0 以降と同じく、分散パラメータが既知のとき (二項分布、ポアソン分布、または `dispersion` を指定したとき) は `\"Chisq\"`、それ以外は `\"F\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -862,17 +848,10 @@
         "order": 3,
         "label": "Dispersion",
         "help": "Dispersion for the tests instead of the estimate of the largest model.",
-        "localized": {
-          "ja": {
-            "label": "分散パラメータ",
-            "help": "検定に使う分散パラメータです。最大のモデルの推定値の代わりに使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

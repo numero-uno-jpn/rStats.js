@@ -243,16 +243,10 @@
         "order": 1,
         "label": "Loadings matrix",
         "help": "Loadings matrix, with variables in rows and factors in columns.",
-        "localized": {
-          "ja": {
-            "label": "負荷量行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -264,17 +258,10 @@
         "order": 2,
         "label": "Target power",
         "help": "The power of the target (Hendrickson and White's m). Default `4`.",
-        "localized": {
-          "ja": {
-            "label": "目標のべき乗",
-            "help": "目標行列のべき乗です (Hendrickson と White の m)。既定は `4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

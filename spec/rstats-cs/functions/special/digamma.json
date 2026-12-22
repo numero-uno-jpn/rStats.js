@@ -83,16 +83,10 @@
         "order": 1,
         "label": "Argument",
         "help": "- Argument.",
-        "localized": {
-          "ja": {
-            "label": "引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

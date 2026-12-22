@@ -461,16 +461,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "Rows of observations; pass `null` when supplying `options.covmat`.",
-        "localized": {
-          "ja": {
-            "label": "データ行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -482,17 +476,10 @@
         "order": 2,
         "label": "Use correlation matrix",
         "help": "Use the correlation matrix (the variables scaled to unit variance). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "相関行列を使用",
-            "help": "相関行列を使います (変数を単位分散にスケーリングします)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -504,17 +491,10 @@
         "order": 3,
         "label": "Covariance matrix",
         "help": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores).",
-        "localized": {
-          "ja": {
-            "label": "共分散行列",
-            "help": "データの代わりに使う共分散行列です (この場合 `x` は `null` でもよく、得点は返りません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -526,17 +506,10 @@
         "order": 4,
         "label": "Return scores",
         "help": "Return the scores. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "得点を返す",
-            "help": "得点を返します。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -401,16 +401,10 @@
         "order": 1,
         "label": "Clustering tree",
         "help": "Hierarchical clustering tree returned by {@link hclust}.",
-        "localized": {
-          "ja": {
-            "label": "階層的クラスタリング結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -422,17 +416,10 @@
         "order": 2,
         "label": "Number of clusters",
         "help": "Requested number of clusters; a vector requests one partition per element.",
-        "localized": {
-          "ja": {
-            "label": "クラスタ数",
-            "help": "要求するクラスタ数です。ベクトルを指定すると、要素ごとに 1 つの分割を要求します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -444,17 +431,10 @@
         "order": 3,
         "label": "Height cutoff",
         "help": "Merge-height cutoff; a vector requests one partition per element.",
-        "localized": {
-          "ja": {
-            "label": "高さのカットオフ",
-            "help": "併合高さのカットオフです。ベクトルを指定すると、要素ごとに 1 つの分割を要求します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

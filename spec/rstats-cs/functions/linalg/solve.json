@@ -601,17 +601,10 @@
         "order": 1,
         "label": "Matrix a",
         "help": "A square matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列 a",
-            "help": "正方行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -623,17 +616,10 @@
         "order": 2,
         "label": "Right-hand side b",
         "help": "Omit (or pass `undefined`) to compute the inverse.",
-        "localized": {
-          "ja": {
-            "label": "右辺 b",
-            "help": "省略する (または `undefined` を渡す) と、逆行列を計算します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -645,17 +631,10 @@
         "order": 3,
         "label": "Singularity tolerance",
         "help": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
-        "localized": {
-          "ja": {
-            "label": "特異性の許容誤差",
-            "help": "特異性を検出するための許容誤差です。推定された逆数の条件数 (1-ノルム) が\nこれより小さい場合は例外を投げます。0 以下の値では検査しません。既定: `Number.EPSILON` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -960,17 +960,10 @@
         "order": 1,
         "label": "Follow-up time",
         "help": "Follow-up times (finite and non-negative).",
-        "localized": {
-          "ja": {
-            "label": "追跡時間",
-            "help": "追跡時間です (有限かつ 0 以上)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -982,17 +975,10 @@
         "order": 2,
         "label": "Event code",
         "help": "Event codes; every code other than `cencode` is a competing event cause.",
-        "localized": {
-          "ja": {
-            "label": "イベントコード",
-            "help": "イベントコードです。`cencode` 以外のコードはすべて、競合イベントの原因を表します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1004,17 +990,10 @@
         "order": 3,
         "label": "Group",
         "help": "Group labels, one per observation. Omitted: one group.",
-        "localized": {
-          "ja": {
-            "label": "群",
-            "help": "観測値ごとの群ラベルです。省略した場合は 1 群として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1026,17 +1005,10 @@
         "order": 4,
         "label": "Strata for Gray's test",
         "help": "Stratification labels for Gray's test; curves remain group-specific.",
-        "localized": {
-          "ja": {
-            "label": "Gray 検定の層",
-            "help": "Gray 検定の層別化ラベルです。曲線は群ごとに推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1048,17 +1020,10 @@
         "order": 5,
         "label": "Gray test weight power",
         "help": "Power of the Gray test's weight, G(t-)^rho. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "Gray 検定の重みのべき指数",
-            "help": "Gray 検定の重み G(t-)^rho のべき指数です。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1070,17 +1035,10 @@
         "order": 6,
         "label": "Censoring code",
         "help": "Censoring code. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "打ち切りコード",
-            "help": "打ち切りコードです。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1092,17 +1050,10 @@
         "order": 7,
         "label": "Group and cause order",
         "help": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the groups, `status: [...]` the\norder of the status values (the censoring code `cencode` may be among them), which sets the order of the causes.\nEvery value must be listed (any other is an error). Without it, both are sorted.",
-        "localized": {
-          "ja": {
-            "label": "群と原因の順序",
-            "help": "群と原因の順序で、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1`\nと `\"1\"` は同じ値です。空文字は欠測です): `group: [...]` は群の順序、`status: [...]` は\n状態の値の順序で (打ち切りの符号 `cencode` を含めてもかまいません)、原因の順序を決めます。\nすべての値を並べる必要があります (ほかの値はエラー)。与えないときは、どちらも並べ替えます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

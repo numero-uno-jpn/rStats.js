@@ -1552,17 +1552,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A result of {@link lmer } (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "当てはめたモデル",
-            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1574,17 +1567,10 @@
         "order": 2,
         "label": "Contrast matrix",
         "help": "A contrast, or an array of contrasts (rows).",
-        "localized": {
-          "ja": {
-            "label": "対比行列",
-            "help": "対比 1 つ、または対比の配列 (行) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1596,17 +1582,10 @@
         "order": 3,
         "label": "Right-hand side",
         "help": "The right-hand side of the hypothesis L β = rhs: one value, or one per row of L (default 0).",
-        "localized": {
-          "ja": {
-            "label": "右辺",
-            "help": "仮説 L β = rhs の右辺です: 1 つの値、または L の行ごとの値です (既定は 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1618,17 +1597,10 @@
         "order": 4,
         "label": "Joint F-test",
         "help": "Test the rows jointly with one F-test (default `true`), or each row with its own t-test (`false`). As in R's\nconditions, a number is `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
-        "localized": {
-          "ja": {
-            "label": "同時F検定",
-            "help": "行を 1 つの F 検定で同時に検定します (既定は `true`)。または、行ごとに自身の t 検定を行います (`false`)。\nR の条件と同じく、数値は 0 なら `false`、それ以外なら `true` です。`null` やそのほかの値は TypeError になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1640,17 +1612,10 @@
         "order": 5,
         "label": "Confidence intervals",
         "help": "With `joint: false`, whether to add the confidence intervals (default `true`; a logical value as `joint`).",
-        "localized": {
-          "ja": {
-            "label": "信頼区間",
-            "help": "`joint: false` の場合に、信頼区間を追加するかどうかです (既定は `true`。値の扱いは `joint` と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1662,17 +1627,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "The confidence level of the intervals (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1684,16 +1642,10 @@
         "order": 7,
         "label": "Degrees of freedom method",
         "help": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
-        "localized": {
-          "ja": {
-            "label": "自由度の方法"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

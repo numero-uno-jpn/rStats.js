@@ -143,7 +143,7 @@ const labels: Record<string, string> = {
   sigma2: "sigma²",
   "ci.lb": "CI lower",
   "ci.ub": "CI upper",
-  varCorr: "random effects",
+  varCorr: "variances and correlations of random effects",
   chisq: "chi-squared",
   termLabels: "terms",
   seTE: "SE",
@@ -162,7 +162,7 @@ const labels: Record<string, string> = {
   nCensor: "censored",
   coefTable: "coefficients",
   stats: "statistics",
-  ranef: "random effects",
+  ranef: "random effects by group",
   hessian: "Hessian",
   par: "parameters",
   dist: "distance",
@@ -727,6 +727,16 @@ const labels: Record<string, string> = {
   trace: "trace",
   variables: "variables",
   warnings: "warnings",
+  // (1.48.1: one sense of a property, and properties that had no word)
+  seasonalFrequency: "frequency",
+  distributionName: "distribution",
+  spectralDensity: "spectral density",
+  sequenceOrder: "order",
+  differenceMode: "direction of differences",
+  partialAucStandardised: "partial AUC standardised",
+  scaleCoefficients: "scale coefficients",
+  fixedEffectsSteps: "fixed effects",
+  qccPhase: "phase",
 };
 
 const messages: Record<string, string> = {
@@ -839,6 +849,9 @@ const messages: Record<string, string> = {
   timepointsEstimates: "Estimates:",
   timepointsVariances: "Variances:",
   heterogeneity: "Heterogeneity",
+  sidesLeft: "left",
+  sidesRight: "right",
+  ciMethodPackage: "BlandAltmanLeh approximation",
 };
 
 /** English: the default locale, and the fallback of the others */

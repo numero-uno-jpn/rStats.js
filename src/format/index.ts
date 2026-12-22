@@ -13,7 +13,9 @@ const FORMAT_KEYS = ["locale", "as", "digits", "full", "explain", "exponentiate"
 const FORMAT_LOCALE_KEYS = ["tag", "labels", "messages", "terms", "explain"] as const;
 const PRINT_KEYS = ["locale", "as", "digits", "full", "explain", "exponentiate", "backtransf"] as const;
 const PRINT_LOCALE_KEYS = ["tag", "labels", "messages", "terms", "explain"] as const;
-const RESOLVE_TEXT_KEYS_0 = ["msg", "params", "label", "term", "join", "sep", "explain", "family"] as const;
+const RESOLVE_TEXT_KEYS_0 = /* @__PURE__ */ new Set([
+  "msg", "params", "label", "sense", "term", "join", "sep", "explain", "family",
+]);
 const RESOLVE_TEXT_KEYS_1 = ["tag", "labels", "messages", "terms", "explain"] as const;
 const TO_BLOCKS_KEYS = ["locale", "as", "digits", "full", "explain", "exponentiate", "backtransf"] as const;
 const TO_BLOCKS_LOCALE_KEYS = ["tag", "labels", "messages", "terms", "explain"] as const;

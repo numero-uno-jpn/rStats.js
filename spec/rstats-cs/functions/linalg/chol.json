@@ -563,17 +563,10 @@
         "order": 1,
         "label": "Input matrix",
         "help": "A square symmetric positive definite matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "入力行列",
-            "help": "正方の対称正定値行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -585,17 +578,10 @@
         "order": 2,
         "label": "Diagonal pivoting",
         "help": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`.",
-        "localized": {
-          "ja": {
-            "label": "対角ピボット",
-            "help": "対角ピボットを使います (残りの対角要素のうち最大のものを先に選びます)。これは半正定値行列でも使えます。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -607,17 +593,10 @@
         "order": 3,
         "label": "Pivoting tolerance",
         "help": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`.",
-        "localized": {
-          "ja": {
-            "label": "ピボットの許容誤差",
-            "help": "ピボット付き分解の停止判定の許容誤差です。負の値は `n * eps * max(diag(x))` を意味します。既定: `-1` です。`pivot: true` の場合にのみ使われます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

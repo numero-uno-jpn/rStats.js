@@ -222,17 +222,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成する値の個数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -244,17 +237,10 @@
         "order": 2,
         "label": "Target successes",
         "help": "Target number of successes (dispersion parameter; need not be an integer).",
-        "localized": {
-          "ja": {
-            "label": "目標成功回数",
-            "help": "目標の成功回数 (分散パラメータ。整数である必要はありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -265,15 +251,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Success probability",
-        "localized": {
-          "ja": {
-            "label": "成功確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -284,15 +264,9 @@
         "widget": "number-input",
         "order": 4,
         "label": "Mean",
-        "localized": {
-          "ja": {
-            "label": "平均"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

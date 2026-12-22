@@ -228,17 +228,10 @@
         "order": 1,
         "label": "Generator state",
         "help": "The integers returned by {@link getRandomSeed}, or copied from R's `.Random.seed`.",
-        "localized": {
-          "ja": {
-            "label": "乱数生成器の状態",
-            "help": "{@link getRandomSeed} が返す整数、または R の `.Random.seed` からコピーした整数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

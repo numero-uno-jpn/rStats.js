@@ -453,15 +453,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Parameters",
-        "localized": {
-          "ja": {
-            "label": "パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -472,15 +466,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Objective function",
-        "localized": {
-          "ja": {
-            "label": "目的関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -491,15 +479,9 @@
         "widget": "object-editor",
         "order": 3,
         "label": "Gradient function",
-        "localized": {
-          "ja": {
-            "label": "勾配関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -511,17 +493,10 @@
         "order": 4,
         "label": "Maximum iterations",
         "help": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定: Nelder-Mead では 500、SANN では 10000、それ以外では 100 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -533,17 +508,10 @@
         "order": 5,
         "label": "Relative tolerance",
         "help": "Relative convergence tolerance. Default `sqrt(eps)`.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "相対的な収束の許容誤差です。既定: `sqrt(eps)` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -555,17 +523,10 @@
         "order": 6,
         "label": "Absolute tolerance",
         "help": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "絶対許容誤差",
-            "help": "絶対収束の許容誤差です (値がこの値まで下がったら停止します)。既定: `-Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -577,17 +538,10 @@
         "order": 7,
         "label": "Parameter scale",
         "help": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "パラメータのスケール",
-            "help": "パラメータのスケーリングです: 最適化は `par / parscale` に対して行われます。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -599,17 +553,10 @@
         "order": 8,
         "label": "Objective scale",
         "help": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
-        "localized": {
-          "ja": {
-            "label": "目的関数のスケール",
-            "help": "目的関数のスケーリングです: `fn / fnscale` が最小化されます (最大化するには負の値にします)。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -621,17 +568,10 @@
         "order": 9,
         "label": "Finite-difference step",
         "help": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
-        "localized": {
-          "ja": {
-            "label": "有限差分の刻み幅",
-            "help": "スケール後のパラメータにおける、有限差分による勾配のステップです。既定: 1e-3 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -643,17 +583,10 @@
         "order": 10,
         "label": "Reflection factor",
         "help": "Nelder-Mead reflection factor. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "反射係数",
-            "help": "Nelder-Mead の反射係数です。既定: 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -665,17 +598,10 @@
         "order": 11,
         "label": "Contraction factor",
         "help": "Nelder-Mead contraction factor. Default 0.5.",
-        "localized": {
-          "ja": {
-            "label": "縮小係数",
-            "help": "Nelder-Mead の縮小係数です。既定: 0.5 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -687,17 +613,10 @@
         "order": 12,
         "label": "Expansion factor",
         "help": "Nelder-Mead expansion factor. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "拡大係数",
-            "help": "Nelder-Mead の拡大係数です。既定: 2 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -709,17 +628,10 @@
         "order": 13,
         "label": "CG update type",
         "help": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
-        "localized": {
-          "ja": {
-            "label": "CG の更新式",
-            "help": "CG の更新式: 1 は Fletcher-Reeves (既定)、2 は Polak-Ribière、3 は Beale-Sorenson です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -731,17 +643,10 @@
         "order": 14,
         "label": "L-BFGS-B corrections",
         "help": "L-BFGS-B: number of corrections kept. Default 5.",
-        "localized": {
-          "ja": {
-            "label": "L-BFGS-B の修正数",
-            "help": "L-BFGS-B: 保持する修正の数です。既定: 5 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -753,17 +658,10 @@
         "order": 15,
         "label": "Reduction tolerance factor",
         "help": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
-        "localized": {
-          "ja": {
-            "label": "減少許容誤差の係数",
-            "help": "L-BFGS-B: 機械イプシロンを単位とする相対的な減少の許容誤差です。既定: 1e7 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -775,17 +673,10 @@
         "order": 16,
         "label": "Projected gradient tolerance",
         "help": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "射影勾配の許容誤差",
-            "help": "L-BFGS-B: 射影勾配の許容誤差です。既定: 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -797,17 +688,10 @@
         "order": 17,
         "label": "Starting temperature",
         "help": "SANN: starting temperature. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "初期温度",
-            "help": "SANN: 初期温度です。既定: 10 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -819,17 +703,10 @@
         "order": 18,
         "label": "Evaluations per temperature",
         "help": "SANN: evaluations per temperature. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "温度ごとの評価回数",
-            "help": "SANN: 温度ごとの評価回数です。既定: 10 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

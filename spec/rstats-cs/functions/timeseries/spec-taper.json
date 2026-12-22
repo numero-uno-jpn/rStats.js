@@ -254,16 +254,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to taper.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -275,16 +269,10 @@
         "order": 2,
         "label": "Taper proportion",
         "help": "Proportion of observations tapered at each end (default 0.1).",
-        "localized": {
-          "ja": {
-            "label": "テーパー割合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -821,16 +821,10 @@
         "order": 1,
         "label": "Series or model",
         "help": "Numeric time series or a supported fitted time-series model.",
-        "localized": {
-          "ja": {
-            "label": "系列またはモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -842,16 +836,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -863,16 +851,10 @@
         "order": 3,
         "label": "Prediction levels",
         "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
-        "localized": {
-          "ja": {
-            "label": "予測区間の水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -884,16 +866,10 @@
         "order": 4,
         "label": "Seasonal period",
         "help": "Seasonal period when the input is a raw series. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

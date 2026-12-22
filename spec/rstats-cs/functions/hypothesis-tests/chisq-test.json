@@ -564,12 +564,6 @@
         "widget": "record-input",
         "label": "Row and column order",
         "help": "Factor form: the categories of x (rows) and y (columns) in order.",
-        "localized": {
-          "ja": {
-            "label": "行と列の順序",
-            "help": "因子の形: x (行) と y (列) のカテゴリーの順序。"
-          }
-        },
         "order": 10
       }
     ]

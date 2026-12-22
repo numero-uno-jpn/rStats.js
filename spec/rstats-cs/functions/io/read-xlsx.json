@@ -851,16 +851,10 @@
         "order": 1,
         "label": "Workbook file",
         "help": "- the file's bytes",
-        "localized": {
-          "ja": {
-            "label": "ブックファイル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -872,17 +866,10 @@
         "order": 2,
         "label": "Sheet",
         "help": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
-        "localized": {
-          "ja": {
-            "label": "シート",
-            "help": "シートです。名前、または 1 から数える位置で指定します (readxl の `sheet`)。既定は最初のシート、または `range` が名指しするシートです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -894,17 +881,10 @@
         "order": 3,
         "label": "Cell range",
         "help": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
-        "localized": {
-          "ja": {
-            "label": "セル範囲",
-            "help": "読むセルを A1 形式で指定します (readxl の `range`): \"B3:E6\"、\"Sheet2!A1:C10\"。`skip` と `nMax` より優先されます。行と列は空のものも含め、指定のとおりに読みます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -916,17 +896,10 @@
         "order": 4,
         "label": "Column names",
         "help": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
-        "localized": {
-          "ja": {
-            "label": "列名",
-            "help": "`true` (既定): 最初の行が名前です。`false`: 名前なしで、列は \"...1\"、\"...2\"、...になります。文字列の配列: 名前です (列ごとに 1 つ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -938,17 +911,10 @@
         "order": 5,
         "label": "Column types",
         "help": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
-        "localized": {
-          "ja": {
-            "label": "列の型",
-            "help": "すべての列の型、または列ごとの型です (readxl の `col_types`)。既定は \"guess\" です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -960,17 +926,10 @@
         "order": 6,
         "label": "Missing value texts",
         "help": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
-        "localized": {
-          "ja": {
-            "label": "欠測値の文字列",
-            "help": "欠測値を表す文字列です (readxl の `na`)。セルに保存されたテキストと比べます。既定は [\"\"] です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -982,17 +941,10 @@
         "order": 7,
         "label": "Trim whitespace",
         "help": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
-        "localized": {
-          "ja": {
-            "label": "空白を取り除く",
-            "help": "テキストと名前の前後の空白を取り除きます (readxl の `trim_ws`)。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1004,17 +956,10 @@
         "order": 8,
         "label": "Rows to skip",
         "help": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
-        "localized": {
-          "ja": {
-            "label": "読み飛ばす行数",
-            "help": "名前の前に読み飛ばす行数です (readxl の `skip`)。その後の空行も読み飛ばします。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1026,17 +971,10 @@
         "order": 9,
         "label": "Maximum data rows",
         "help": "The most data rows to read (readxl's `n_max`). Default all",
-        "localized": {
-          "ja": {
-            "label": "データ行数の上限",
-            "help": "読むデータ行数の上限です (readxl の `n_max`)。既定はすべてです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1048,17 +986,10 @@
         "order": 10,
         "label": "Rows for type guess",
         "help": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
-        "localized": {
-          "ja": {
-            "label": "型推定の行数",
-            "help": "型の推定で見るデータ行の数です (readxl の `guess_max`)。既定は 1000 と `nMax` の小さいほうです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1070,37 +1001,19 @@
         "order": 11,
         "label": "Date format",
         "help": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)",
-        "localized": {
-          "ja": {
-            "label": "日付の形式",
-            "help": "日時を数値 (`\"number\"`、既定: 1970-01-01 UTC からの秒数) か文字列 (`\"iso\"`) で与えます。"
-          }
-        },
         "choices": [
           {
             "value": "number",
             "help": "Seconds since 1970-01-01 UTC",
-            "localized": {
-              "ja": {
-                "help": "1970-01-01 UTC からの秒数"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "iso",
             "help": "ISO 8601 date-time strings",
-            "localized": {
-              "ja": {
-                "help": "ISO 8601 形式の日時文字列"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1109,7 +1022,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

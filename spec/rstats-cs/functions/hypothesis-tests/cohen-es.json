@@ -381,16 +381,10 @@
         "order": 1,
         "label": "Test family",
         "help": "Test family (`\"p\"`, `\"t\"`, `\"r\"`, `\"anov\"`, `\"chisq\"` or `\"f2\"`); defaults to `\"p\"`.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,16 +396,10 @@
         "order": 2,
         "label": "Effect-size category",
         "help": "Conventional effect-size category: `\"small\"`, `\"medium\"` or `\"large\"` (default `\"small\"`).",
-        "localized": {
-          "ja": {
-            "label": "効果量の大きさ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -423,17 +411,10 @@
         "order": 3,
         "label": "Effect-size category",
         "help": "The conventional size: `\"small\"` (default), `\"medium\"` or `\"large\"`.",
-        "localized": {
-          "ja": {
-            "label": "効果量の大きさ",
-            "help": "慣例的な大きさ: `\"small\"` (既定)、`\"medium\"`、または `\"large\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

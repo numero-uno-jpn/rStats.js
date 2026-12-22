@@ -229,15 +229,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Samples",
-        "localized": {
-          "ja": {
-            "label": "標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -249,17 +243,10 @@
         "order": 2,
         "label": "Whisker reach",
         "help": "How far the whiskers reach, in hinge spreads. Default `1.5`; `0` puts them at the extremes (no outliers).",
-        "localized": {
-          "ja": {
-            "label": "ひげの長さ",
-            "help": "ひげをヒンジ間隔の何倍まで伸ばすかです。既定は `1.5` です。`0` では両端まで伸ばし (外れ値なし) ます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -271,17 +258,10 @@
         "order": 3,
         "label": "Notch intervals",
         "help": "Compute the notch interval `conf`. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "ノッチ区間の計算",
-            "help": "ノッチ区間 `conf` を計算します。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -293,17 +273,10 @@
         "order": 4,
         "label": "Return outliers",
         "help": "Return the outliers `out`. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "外れ値の出力",
-            "help": "外れ値 `out` を返します。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

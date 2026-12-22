@@ -182,16 +182,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Individual observations to group into samples.",
-        "localized": {
-          "ja": {
-            "label": "観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -203,16 +197,10 @@
         "order": 2,
         "label": "Sample identifiers",
         "help": "Sample identifier for each observation in `data`.",
-        "localized": {
-          "ja": {
-            "label": "標本識別子"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

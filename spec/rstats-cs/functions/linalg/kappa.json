@@ -357,17 +357,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -379,17 +372,10 @@
         "order": 2,
         "label": "Exact computation",
         "help": "Compute the condition number exactly instead of estimating it. Default: `false`.",
-        "localized": {
-          "ja": {
-            "label": "正確に計算",
-            "help": "条件数を推定せず、正確に計算します。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -401,167 +387,89 @@
         "order": 3,
         "label": "Norm",
         "help": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the estimates through a\ntriangular factor (`method: \"qr\"`, or `\"direct\"` with `triangular: true`) use the infinity norm only for `\"I\"`\nwritten exactly so and the 1-norm for any other norm, warning as R does for `\"2\"` (\"using 1-norm approximation\nfor approximate 2-norm\") and for norms other than `\"1\"`, `\"O\"` and `\"I\"` in either case (\"norm=... not available\nhere; using norm=\\\"1\\\"\"); `method: \"direct\"` without `triangular` on a square matrix accepts `\"1\"`, `\"O\"` and\n`\"I\"` in either case and throws for any other.",
-        "localized": {
-          "ja": {
-            "label": "ノルム",
-            "help": "ノルムです。既定: `exact` が `true` の場合は `\"2\"`、それ以外は `\"1\"` です。`exact: true` の場合、`\"2\"` は特異値を使い、ほかのノルムは `norm(z) * norm(solve(z))` を使います。`exact: false` の場合は、R と同じく次のとおりです。三角因子を通す推定 (`method: \"qr\"`、または `triangular: true` の `\"direct\"`) では、`\"I\"` と正確にそう書かれた場合だけ無限大ノルムを使い、それ以外のノルムはすべて 1-ノルムを使います。R と同じく、`\"2\"` では警告し (\"using 1-norm approximation for approximate 2-norm\")、`\"1\"`、`\"O\"`、`\"I\"` 以外のノルムではどちらの場合も警告します (\"norm=... not available here; using norm=\\\"1\\\"\")。正方行列で `triangular` がない `method: \"direct\"` は、大文字と小文字のどちらでも `\"1\"`、`\"O\"`、`\"I\"` を受け付け、それ以外は例外を投げます。"
-          }
-        },
         "choices": [
           {
             "value": "f",
             "help": "Frobenius norm (lowercase spelling)",
-            "localized": {
-              "ja": {
-                "help": "フロベニウスノルム (小文字の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "F",
             "help": "Frobenius norm",
-            "localized": {
-              "ja": {
-                "help": "フロベニウスノルム"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "M",
             "help": "Maximum absolute entry",
-            "localized": {
-              "ja": {
-                "help": "絶対値が最大の成分"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "O",
             "help": "One norm (maximum column sum)",
-            "localized": {
-              "ja": {
-                "help": "1-ノルム (列和の最大値)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "o",
             "help": "One norm (lowercase spelling)",
-            "localized": {
-              "ja": {
-                "help": "1-ノルム (小文字の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "1",
             "help": "One norm (maximum column sum)",
-            "localized": {
-              "ja": {
-                "help": "1-ノルム (列和の最大値)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "I",
             "help": "Infinity norm (maximum row sum)",
-            "localized": {
-              "ja": {
-                "help": "無限大ノルム (行和の最大値)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "i",
             "help": "Infinity norm (lowercase spelling)",
-            "localized": {
-              "ja": {
-                "help": "無限大ノルム (小文字の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "E",
             "help": "Frobenius norm (alternative spelling)",
-            "localized": {
-              "ja": {
-                "help": "フロベニウスノルム (別の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "e",
             "help": "Frobenius norm (alternative spelling)",
-            "localized": {
-              "ja": {
-                "help": "フロベニウスノルム (別の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "m",
             "help": "Maximum absolute entry (lowercase spelling)",
-            "localized": {
-              "ja": {
-                "help": "絶対値が最大の成分 (小文字の指定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "2",
             "help": "Two norm via singular values when exact",
-            "localized": {
-              "ja": {
-                "help": "exact の場合は特異値による2-ノルム"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -570,7 +478,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,37 +489,19 @@
         "order": 4,
         "label": "Estimation method",
         "help": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`. A matrix\nthat is not square takes the `\"qr\"` route whatever the method and `triangular`, as in R.",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "`exact` が `false` の場合の推定方法です。`\"qr\"` は、QR 分解 (`z` が横長の場合は転置したものの分解) の `R` 因子に LINPACK の `dtrco` の推定を適用します。`\"direct\"` は `1 / rcond(z)` を使います。既定: `\"qr\"` です。正方でない行列は、R と同じく、方法と `triangular` によらず `\"qr\"` の経路をとります。"
-          }
-        },
         "choices": [
           {
             "value": "qr",
             "help": "LINPACK estimate on the QR triangular factor",
-            "localized": {
-              "ja": {
-                "help": "QR 分解の三角因子に対する LINPACK 推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "direct",
             "help": "Uses one over rcond of the matrix",
-            "localized": {
-              "ja": {
-                "help": "行列の rcond の逆数を使用"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -621,7 +510,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -633,17 +521,10 @@
         "order": 5,
         "label": "Triangular matrix",
         "help": "Treat `z` as triangular and use only its triangle given by `uplo`. Default: `false`. Has an effect only with `method: \"direct\"` (as in R).",
-        "localized": {
-          "ja": {
-            "label": "三角行列として扱う",
-            "help": "`z` を三角行列として扱い、`uplo` で指定された三角部分だけを使います。既定: `false` です。`method: \"direct\"` の場合にだけ効果があります (R と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -655,37 +536,19 @@
         "order": 6,
         "label": "Triangle used",
         "help": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle. Default: `\"U\"`.",
-        "localized": {
-          "ja": {
-            "label": "使用する三角部分",
-            "help": "`triangular: true` の場合に、上三角 (`\"U\"`) または下三角 (`\"L\"`) を使います。既定: `\"U\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "U",
             "help": "Use the upper triangle",
-            "localized": {
-              "ja": {
-                "help": "上三角を使用"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "L",
             "help": "Use the lower triangle",
-            "localized": {
-              "ja": {
-                "help": "下三角を使用"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -694,7 +557,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -706,16 +568,10 @@
         "order": 7,
         "label": "Inverse of z",
         "help": "With `exact: true` and a norm other than `\"2\"`: the inverse of `z` (or an approximation, a pseudo-inverse for a\nrectangular `z`) used in `norm(z) * norm(invZ)` in place of `solve(z)` (R's `inv_z`). Its size is not checked (as\nR); `z` may then be singular or not square. Ignored for the 2-norm and when `exact` is `false`.",
-        "localized": {
-          "ja": {
-            "label": "z の逆行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

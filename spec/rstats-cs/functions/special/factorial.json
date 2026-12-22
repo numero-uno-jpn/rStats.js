@@ -82,16 +82,10 @@
         "order": 1,
         "label": "Input value",
         "help": "- Argument.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

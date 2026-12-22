@@ -325,17 +325,10 @@
         "order": 1,
         "label": "Nested model fits",
         "help": "Two or more nested fits, ordered from the smallest to the largest model.",
-        "localized": {
-          "ja": {
-            "label": "入れ子モデルの当てはめ",
-            "help": "最小モデルから最大モデルの順に並べた、2 つ以上の入れ子の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

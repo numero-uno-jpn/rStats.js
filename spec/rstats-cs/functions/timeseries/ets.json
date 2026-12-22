@@ -1145,16 +1145,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series; missing observations are represented by `NaN`.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1166,17 +1160,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "The seasonal period. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期",
-            "help": "季節の周期です。既定は 1。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1188,17 +1175,10 @@
         "order": 3,
         "label": "Model",
         "help": "Three letters (error, trend, season) of A, M, N and Z (chosen); default \"ZZZ\".",
-        "localized": {
-          "ja": {
-            "label": "モデル",
-            "help": "誤差、トレンド、季節成分を表す 3 文字です。各文字は A、M、N、Z (選択) のいずれかで、既定は \"ZZZ\" です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1210,17 +1190,10 @@
         "order": 4,
         "label": "Damped trend",
         "help": "true / false, or undefined to try both (for a trend given by its letter too, as R's).",
-        "localized": {
-          "ja": {
-            "label": "減衰トレンド",
-            "help": "true / false、または両方を試す場合は undefined です (文字で指定したトレンドでも同じ。R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1232,17 +1205,10 @@
         "order": 5,
         "label": "Level smoothing",
         "help": "A fixed value of the level smoothing parameter. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "水準の平滑化",
-            "help": "水準の平滑化パラメータの固定値です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1254,17 +1220,10 @@
         "order": 6,
         "label": "Trend smoothing",
         "help": "A fixed value of the trend smoothing parameter. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "トレンドの平滑化",
-            "help": "トレンドの平滑化パラメータの固定値です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1276,17 +1235,10 @@
         "order": 7,
         "label": "Seasonal smoothing",
         "help": "A fixed value of the seasonal smoothing parameter. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "季節の平滑化",
-            "help": "季節の平滑化パラメータの固定値です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1298,17 +1250,10 @@
         "order": 8,
         "label": "Damping parameter",
         "help": "A fixed value of the damping parameter. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "減衰パラメータ",
-            "help": "減衰パラメータの固定値です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1320,17 +1265,10 @@
         "order": 9,
         "label": "Additive models only",
         "help": "Consider only additive models when a letter is \"Z\". Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "加法モデルのみ",
-            "help": "文字が \"Z\" のとき、加法的なモデルだけを検討します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1342,17 +1280,10 @@
         "order": 10,
         "label": "Allow multiplicative trend",
         "help": "Consider a multiplicative trend when the trend letter is \"Z\". Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "乗法トレンドを許可",
-            "help": "トレンドの文字が \"Z\" のとき、乗法的なトレンドを検討します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1364,17 +1295,10 @@
         "order": 11,
         "label": "Restrict model set",
         "help": "Skip the models with a multiplicative component and additive errors, and the M,M,A combination. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "モデル集合の制限",
-            "help": "乗法的な成分と加法的な誤差を持つモデル、および M,M,A の組み合わせを除外します。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1386,50 +1310,26 @@
         "order": 12,
         "label": "Information criterion",
         "help": "The information criterion used to choose among models. Default `\"aicc\"`.",
-        "localized": {
-          "ja": {
-            "label": "情報量規準",
-            "help": "モデルの選択に使う情報量規準です。既定は `\"aicc\"`。"
-          }
-        },
         "choices": [
           {
             "value": "aic",
             "help": "Akaike information criterion for model selection",
-            "localized": {
-              "ja": {
-                "help": "赤池情報量規準によりモデルを選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "aicc",
             "help": "Small-sample corrected AIC for model selection",
-            "localized": {
-              "ja": {
-                "help": "標本数で補正した AIC によりモデルを選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "bic",
             "help": "Bayesian information criterion for model selection",
-            "localized": {
-              "ja": {
-                "help": "ベイズ情報量規準によりモデルを選択"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1438,7 +1338,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1450,17 +1349,10 @@
         "order": 13,
         "label": "Box-Cox lambda",
         "help": "A Box-Cox lambda. Default: no transformation.",
-        "localized": {
-          "ja": {
-            "label": "Box-Cox のラムダ",
-            "help": "Box-Cox の lambda です。既定: 変換なし。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1472,17 +1364,10 @@
         "order": 14,
         "label": "Bias adjustment",
         "help": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "バイアス調整",
-            "help": "(`lambda` を使う場合に) 逆変換した値のバイアスを調整します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1494,17 +1379,10 @@
         "order": 15,
         "label": "Horizons averaged",
         "help": "The number of horizons averaged in `amse`. Default 3.",
-        "localized": {
-          "ja": {
-            "label": "平均する予測期間数",
-            "help": "`amse` で平均する予測期間の数です。既定は 3。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1516,37 +1394,19 @@
         "order": 16,
         "label": "Estimation criterion",
         "help": "The estimation criterion: the likelihood (default) or the mean squared one-step error.",
-        "localized": {
-          "ja": {
-            "label": "推定規準",
-            "help": "推定規準です。尤度 (既定) または 1 期先誤差の平均二乗です。"
-          }
-        },
         "choices": [
           {
             "value": "mse",
             "help": "Mean squared one-step-ahead forecast error",
-            "localized": {
-              "ja": {
-                "help": "1 期先予測誤差の平均二乗"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lik",
             "help": "Likelihood of the state space model",
-            "localized": {
-              "ja": {
-                "help": "状態空間モデルの尤度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1555,7 +1415,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

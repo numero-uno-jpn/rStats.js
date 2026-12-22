@@ -378,16 +378,10 @@
         "order": 1,
         "label": "Fitted ARIMA model",
         "help": "An ARIMA fit returned by {@link arima}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめた ARIMA モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -399,16 +393,10 @@
         "order": 2,
         "label": "Steps ahead",
         "help": "Number of steps to forecast (default `1`).",
-        "localized": {
-          "ja": {
-            "label": "予測ステップ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -419,15 +407,9 @@
         "widget": "array-input",
         "order": 3,
         "label": "New regressor values",
-        "localized": {
-          "ja": {
-            "label": "新しい回帰変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -438,15 +420,9 @@
         "widget": "number-input",
         "order": 4,
         "label": "Innovation variance",
-        "localized": {
-          "ja": {
-            "label": "イノベーションの分散"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -101,16 +101,10 @@
         "order": 1,
         "label": "First argument",
         "help": "- First argument.",
-        "localized": {
-          "ja": {
-            "label": "第1引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -122,16 +116,10 @@
         "order": 2,
         "label": "Second argument",
         "help": "- Second argument.",
-        "localized": {
-          "ja": {
-            "label": "第2引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

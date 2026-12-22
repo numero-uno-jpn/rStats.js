@@ -1648,17 +1648,10 @@
         "order": 1,
         "label": "Mediator model",
         "help": "The mediator model (with W, and the treatment × W interaction if any).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数モデル",
-            "help": "媒介変数モデルです (W と、あれば処置 × W の交互作用を含みます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1670,17 +1663,10 @@
         "order": 2,
         "label": "Outcome model",
         "help": "The outcome model (with W, and the mediator × W and treatment × W interactions if any).",
-        "localized": {
-          "ja": {
-            "label": "結果モデル",
-            "help": "結果モデルです (W と、あれば媒介変数 × W と処置 × W の交互作用を含みます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1692,17 +1678,10 @@
         "order": 3,
         "label": "Data",
         "help": "The data both models were fitted on.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "両方のモデルの当てはめに使ったデータです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1714,17 +1693,10 @@
         "order": 4,
         "label": "Moderator",
         "help": "The moderator W (a numeric variable of both models).",
-        "localized": {
-          "ja": {
-            "label": "調整変数",
-            "help": "調整変数 W です (両方のモデルの数値変数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1736,17 +1708,10 @@
         "order": 5,
         "label": "Treated value",
         "help": "The treated value (default: the larger value of a binary treatment, else its mean + SD).",
-        "localized": {
-          "ja": {
-            "label": "処置条件の値",
-            "help": "処置条件の値です (既定: 2 値の処置なら大きいほうの値、そうでなければ平均 + SD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1758,17 +1723,10 @@
         "order": 6,
         "label": "Control value",
         "help": "The control value (default: the smaller value of a binary treatment, else its mean − SD).",
-        "localized": {
-          "ja": {
-            "label": "対照条件の値",
-            "help": "対照条件の値です (既定: 2 値の処置なら小さいほうの値、そうでなければ平均 − SD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1780,17 +1738,10 @@
         "order": 7,
         "label": "Moderator low value",
         "help": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
-        "localized": {
-          "ja": {
-            "label": "調整変数の低い値",
-            "help": "調整変数の低い値です (既定: 2 値の調整変数なら小さいほうの値、そうでなければ平均 − SD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1802,17 +1753,10 @@
         "order": 8,
         "label": "Moderator high value",
         "help": "The moderator's high value (default: the larger value of a binary moderator, else its mean + SD).",
-        "localized": {
-          "ja": {
-            "label": "調整変数の高い値",
-            "help": "調整変数の高い値です (既定: 2 値の調整変数なら大きいほうの値、そうでなければ平均 + SD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1824,37 +1768,19 @@
         "order": 9,
         "label": "Estimation method",
         "help": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linear, else `\"mediate\"`, as\nReactiveStat.",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "`\"monteCarlo\"` (両方のモデルのすべての係数を抽出) または `\"mediate\"` (同じ乱数ストリーム上で、調整変数の 2 つの値それぞれに {@link mediate} を実行)。既定: ReactiveStat と同じく、両方のモデルが線形なら `\"monteCarlo\"`、そうでなければ `\"mediate\"`。"
-          }
-        },
         "choices": [
           {
             "value": "monteCarlo",
             "help": "Draws all coefficients of both models",
-            "localized": {
-              "ja": {
-                "help": "両方のモデルの係数をすべて抽出"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "mediate",
             "help": "Runs mediate at both moderator values",
-            "localized": {
-              "ja": {
-                "help": "2 つの調整変数の値で mediate を実行"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1863,7 +1789,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1875,17 +1800,10 @@
         "order": 10,
         "label": "Monte Carlo draws",
         "help": "Number of Monte Carlo draws (default 20000).",
-        "localized": {
-          "ja": {
-            "label": "モンテカルロ抽出回数",
-            "help": "モンテカルロ抽出の回数です (既定は 20000)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1897,17 +1815,10 @@
         "order": 11,
         "label": "Simulations",
         "help": "Number of simulations of {@link mediate} (default 1000).",
-        "localized": {
-          "ja": {
-            "label": "シミュレーション回数",
-            "help": "{@link mediate} のシミュレーション回数です (既定は 1000)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1919,17 +1830,10 @@
         "order": 12,
         "label": "Confidence level",
         "help": "Confidence level (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1941,17 +1845,10 @@
         "order": 13,
         "label": "Robust standard errors",
         "help": "HC3 covariances in {@link mediate} (default `false`).",
-        "localized": {
-          "ja": {
-            "label": "頑健標準誤差",
-            "help": "{@link mediate} で HC3 共分散を使います (既定は `false`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1963,17 +1860,10 @@
         "order": 14,
         "label": "Treatment",
         "help": "The treatment (a coefficient of both models).",
-        "localized": {
-          "ja": {
-            "label": "処置",
-            "help": "処置です (両方のモデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1985,17 +1875,10 @@
         "order": 15,
         "label": "Mediator",
         "help": "The mediator (the mediator model's response, a coefficient of the outcome model).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数",
-            "help": "媒介変数です (媒介変数モデルの応答であり、結果モデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

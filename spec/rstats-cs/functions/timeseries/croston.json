@@ -362,16 +362,10 @@
         "order": 1,
         "label": "Demand series",
         "help": "Numeric time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "需要系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -383,16 +377,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -404,16 +392,10 @@
         "order": 3,
         "label": "Smoothing parameter",
         "help": "Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1.",
-        "localized": {
-          "ja": {
-            "label": "平滑化パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -425,49 +407,26 @@
         "order": 4,
         "label": "Method variant",
         "help": "Forecast variant: \"croston\" (default), bias-adjusted \"sba\", or \"sbj\".",
-        "localized": {
-          "ja": {
-            "label": "手法の種類"
-          }
-        },
         "choices": [
           {
             "value": "croston",
             "help": "Classic Croston forecast, no bias adjustment",
-            "localized": {
-              "ja": {
-                "help": "バイアス調整なしの従来の Croston 予測"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sba",
             "help": "Syntetos-Boylan approximation, factor 1 - alpha/2",
-            "localized": {
-              "ja": {
-                "help": "Syntetos-Boylan 近似、係数 1 - alpha/2"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sbj",
             "help": "Shale-Boylan-Johnston, factor 1 - alpha/(2 - alpha)",
-            "localized": {
-              "ja": {
-                "help": "Shale-Boylan-Johnston、係数 1 - alpha/(2 - alpha)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -476,7 +435,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

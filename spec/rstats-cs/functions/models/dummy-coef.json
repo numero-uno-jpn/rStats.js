@@ -336,16 +336,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Linear-model fit returned by {@link lm } using a formula.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -357,16 +351,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "Data frame used to construct the model matrix.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -378,17 +366,10 @@
         "order": 3,
         "label": "Aliased as NaN",
         "help": "Aliased coefficients as NaN instead of 0. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "別名係数を NaN にする",
-            "help": "別名関係にある係数を 0 ではなく NaN にします。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -400,17 +381,10 @@
         "order": 4,
         "label": "Contrasts",
         "help": "The contrasts the fit used (as for {@link lm }). Default: those the fit records.",
-        "localized": {
-          "ja": {
-            "label": "対比",
-            "help": "当てはめで使った対比です ({@link lm} と同じ)。既定値: 当てはめが記録している対比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

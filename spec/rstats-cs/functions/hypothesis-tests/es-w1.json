@@ -187,16 +187,10 @@
         "order": 1,
         "label": "Expected probabilities",
         "help": "Expected category probabilities.",
-        "localized": {
-          "ja": {
-            "label": "期待確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -208,16 +202,10 @@
         "order": 2,
         "label": "Observed probabilities",
         "help": "Observed or alternative category probabilities, parallel to `p0`.",
-        "localized": {
-          "ja": {
-            "label": "観測確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

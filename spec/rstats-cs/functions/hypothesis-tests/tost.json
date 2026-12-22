@@ -746,17 +746,10 @@
         "order": 1,
         "label": "Sample x",
         "help": "Sample.",
-        "localized": {
-          "ja": {
-            "label": "標本 x",
-            "help": "標本です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -768,17 +761,10 @@
         "order": 2,
         "label": "Sample y",
         "help": "Second sample.",
-        "localized": {
-          "ja": {
-            "label": "標本 y",
-            "help": "2 つ目の標本です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -790,17 +776,10 @@
         "order": 3,
         "label": "Equivalence margin",
         "help": "The equivalence margin: equivalence means |mean difference| < epsilon. Positive. Default `1` (as R).",
-        "localized": {
-          "ja": {
-            "label": "同等性マージン",
-            "help": "同等性マージン: 同等性は |平均の差| < epsilon を意味します。正の値です。既定は `1` (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -812,17 +791,10 @@
         "order": 4,
         "label": "Paired test",
         "help": "Paired TOST on `x - y` (pairs with `NaN` are dropped). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対応のある検定",
-            "help": "`x - y` の対応のある TOST (`NaN` のある組は除かれます)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -834,17 +806,10 @@
         "order": 5,
         "label": "Pooled variance",
         "help": "Pooled variance (Student's t) instead of Welch's. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "併合分散を使用",
-            "help": "Welch の代わりに併合分散 (Student の t) を使います。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -856,17 +821,10 @@
         "order": 6,
         "label": "Confidence level",
         "help": "One minus the level of each one-sided test, in (0.5, 1); the interval is a 1 - 2(1 - confLevel) interval.\nDefault `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "各片側検定の有意水準を 1 から引いた値 (0.5, 1 の範囲)。区間は 1 - 2(1 - confLevel) の区間です。\n 既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -878,17 +836,10 @@
         "order": 7,
         "label": "Significance level",
         "help": "The level of each one-sided test, in (0, 0.5); overrides `confLevel` (which becomes `1 - alpha`).",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "各片側検定の有意水準。(0, 0.5) の範囲です。`confLevel` より優先され、その値は `1 - alpha` になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

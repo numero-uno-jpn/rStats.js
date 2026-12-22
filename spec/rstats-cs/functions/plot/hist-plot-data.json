@@ -243,15 +243,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Sample or histogram",
-        "localized": {
-          "ja": {
-            "label": "標本またはヒストグラム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -263,17 +257,10 @@
         "order": 2,
         "label": "Breaks",
         "help": "Break points (finite: an infinite or NaN one is an error), a number of cells (a suggestion for pretty), or a\nrule: `\"Sturges\"` (default), `\"Scott\"` or `\"FD\"` (Freedman-Diaconis).",
-        "localized": {
-          "ja": {
-            "label": "区切り",
-            "help": "区切り点 (有限の値であること。無限大や NaN があるとエラーになります)、階級数 (pretty に対する目安)、または\n規則: `\"Sturges\"` (既定)、`\"Scott\"`、または `\"FD\"` (Freedman-Diaconis)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -285,17 +272,10 @@
         "order": 3,
         "label": "Closed on right",
         "help": "Cells closed on the right, (a, b] (default `true`).",
-        "localized": {
-          "ja": {
-            "label": "右端を閉じる",
-            "help": "階級は右端を閉じた (a, b] とします (既定は `true`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -307,17 +287,10 @@
         "order": 4,
         "label": "Include lowest value",
         "help": "Close the first cell on the left (the last on the right when `right` is false). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "最小値を含める",
-            "help": "左端の最初の階級 (`right` が false の場合は右端の最後の階級) を閉じます。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

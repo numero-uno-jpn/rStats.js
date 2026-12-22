@@ -82,15 +82,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Match result",
-        "localized": {
-          "ja": {
-            "label": "マッチング結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

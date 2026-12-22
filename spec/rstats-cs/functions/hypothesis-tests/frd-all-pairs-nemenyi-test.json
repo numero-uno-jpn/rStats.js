@@ -314,17 +314,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
-        "localized": {
-          "ja": {
-            "label": "データ行列",
-            "help": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -335,15 +328,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Group labels",
-        "localized": {
-          "ja": {
-            "label": "群ラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -354,15 +341,9 @@
         "widget": "array-input",
         "order": 3,
         "label": "Block labels",
-        "localized": {
-          "ja": {
-            "label": "ブロックラベル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

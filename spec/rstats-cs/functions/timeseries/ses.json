@@ -463,16 +463,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time-series observations.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -484,16 +478,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast. Default 10.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,16 +493,10 @@
         "order": 3,
         "label": "Prediction interval levels",
         "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -526,36 +508,19 @@
         "order": 4,
         "label": "Initialization method",
         "help": "Initialization method: optimize the initial level (default) or start it at the first observation.",
-        "localized": {
-          "ja": {
-            "label": "初期化方法"
-          }
-        },
         "choices": [
           {
             "value": "simple",
             "help": "Start the level at the first observation and estimate alpha",
-            "localized": {
-              "ja": {
-                "help": "レベルを最初の観測値から開始し alpha を推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "optimal",
             "help": "Optimise the initial level along with the smoothing parameter",
-            "localized": {
-              "ja": {
-                "help": "初期レベルを平滑化パラメータと併せて最適化"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -564,7 +529,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -576,16 +540,10 @@
         "order": 5,
         "label": "Smoothing parameter",
         "help": "Fixed smoothing parameter; estimated when omitted.",
-        "localized": {
-          "ja": {
-            "label": "平滑化パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

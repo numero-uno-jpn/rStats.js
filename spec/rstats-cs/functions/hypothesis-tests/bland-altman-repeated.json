@@ -913,17 +913,10 @@
         "order": 1,
         "label": "Method 1 measurements",
         "help": "Measurements by the first method.",
-        "localized": {
-          "ja": {
-            "label": "方法 1 の測定値",
-            "help": "1 番目の方法による測定値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -935,17 +928,10 @@
         "order": 2,
         "label": "Method 2 measurements",
         "help": "Measurements by the second method (`\"varying\"`: paired with `x`).",
-        "localized": {
-          "ja": {
-            "label": "方法 2 の測定値",
-            "help": "2 つ目の方法による測定値です (`\"varying\"`: `x` と対になります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -957,17 +943,10 @@
         "order": 3,
         "label": "Subject",
         "help": "The subject of each value of `x` (and of `y` unless `ySubject` is given).",
-        "localized": {
-          "ja": {
-            "label": "被験者",
-            "help": "`x` の各値の被験者です (`ySubject` を指定しないときは `y` のものも)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -979,17 +958,10 @@
         "order": 4,
         "label": "True value",
         "help": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the same on all of a subject's\noccasions, and the replicates of the two methods are not paired (`x` belongs to `subject`, `y` to `ySubject`).",
-        "localized": {
-          "ja": {
-            "label": "真の値",
-            "help": "`\"varying\"` (既定): 真の値が被験者の測定機会ごとに変わり、`x[i]`、`y[i]` は被験者 `subject[i]` の\n1 つの機会に測った対です。`\"constant\"`: 真の値が被験者のすべての機会で同じで、2 つの方法の\n反復は対になっていません (`x` は `subject`、`y` は `ySubject` に属します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1001,17 +973,10 @@
         "order": 5,
         "label": "Subject of y",
         "help": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`).",
-        "localized": {
-          "ja": {
-            "label": "y の被験者",
-            "help": "`\"constant\"`: `y` の各値の被験者です (既定は、`y` が `x` と同じ長さのとき `subject`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1023,17 +988,10 @@
         "order": 6,
         "label": "Limit multiple",
         "help": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
-        "localized": {
-          "ja": {
-            "label": "限界の倍数",
-            "help": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1045,17 +1003,10 @@
         "order": 7,
         "label": "Difference direction",
         "help": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
-        "localized": {
-          "ja": {
-            "label": "差の向き",
-            "help": "差 `x - y` の場合は `1` (既定)、`y - x` の場合は `2` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1067,17 +1018,10 @@
         "order": 8,
         "label": "Estimation method",
         "help": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the limits; `\"zou\"`: Zou (2013), the\nmean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of\nthe limits. The two agree when every subject has the same number of pairs. `\"constant\"`: the estimates of both are\nthe same, and the intervals are given with either.",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "`\"varying\"` の推定です。`\"anova\"` (既定): Bland と Altman (1999、2007) の、すべての対の平均と一元配置分散分析の分散成分で、限界の区間は出しません。`\"zou\"`: Zou (2013) の、被験者の平均の差の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w で、限界の MOVER の区間を出します。すべての被験者の対の数が同じなら 2 つは一致します。`\"constant\"`: どちらでも推定は同じで、区間を出します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1089,17 +1033,10 @@
         "order": 9,
         "label": "Confidence level",
         "help": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "限界の区間 (Zou 2013) の信頼水準で、(0, 1) の数です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -375,16 +375,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Fitted linear-model or ANOVA-strata result.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -396,17 +390,10 @@
         "order": 2,
         "label": "One column per coefficient",
         "help": "One column per coefficient instead of per term. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "係数ごとに1列",
-            "help": "項ごとではなく、係数ごとに 1 列にします。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -418,17 +405,10 @@
         "order": 3,
         "label": "Unweighted scale",
         "help": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "非重み付けの尺度",
-            "help": "重み付きの当てはめのとき: 列を sqrt(w) y ではなく y の尺度 (sqrt(w) で割ったもの) にします。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

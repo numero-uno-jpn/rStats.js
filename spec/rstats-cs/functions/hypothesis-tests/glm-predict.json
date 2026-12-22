@@ -652,16 +652,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The fitted generalized linear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -673,17 +667,10 @@
         "order": 2,
         "label": "New data",
         "help": "New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its offset() terms, and the\noffset column if the fit's offset named one, are evaluated on it).",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しい説明変数の値です: `x` と同じ列を持つ行列 (1 の列は含みません)、または式で当てはめた fit のときは式の\n変数を持つデータフレーム (その呼び出しは当てはめで学んだ値を使い回します。offset() の項と、fit のオフセットが\n列を名指していればその列も、このデータで評価します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -695,17 +682,10 @@
         "order": 3,
         "label": "New offset",
         "help": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
-        "localized": {
-          "ja": {
-            "label": "新しいオフセット",
-            "help": "`newdata` のオフセットです (データフレームのときは式のオフセットに足します)。既定は 0。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -717,37 +697,19 @@
         "order": 4,
         "label": "Prediction type",
         "help": "`\"link\"` (default; the linear predictor) or `\"response\"` (the mean).",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"link\"` (既定。線形予測子) または `\"response\"` (平均)。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Linear predictor (default)",
-            "localized": {
-              "ja": {
-                "help": "線形予測子 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Mean on the response scale",
-            "localized": {
-              "ja": {
-                "help": "応答スケールの平均"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -756,7 +718,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -768,17 +729,10 @@
         "order": 5,
         "label": "Dispersion",
         "help": "Dispersion for the standard errors instead of the summary's.",
-        "localized": {
-          "ja": {
-            "label": "分散パラメータ",
-            "help": "標準誤差に使う分散パラメータです。summary の値の代わりに使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

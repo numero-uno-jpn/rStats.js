@@ -179,16 +179,10 @@
         "order": 1,
         "label": "Vectors or matrices",
         "help": "Numeric vectors, matrices, or data frames to combine as rows.",
-        "localized": {
-          "ja": {
-            "label": "ベクトルまたは行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -199,15 +193,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Data frames",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

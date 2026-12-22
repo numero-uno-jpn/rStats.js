@@ -195,16 +195,10 @@
         "order": 1,
         "label": "Input values",
         "help": "Predictor values, typically time.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -216,16 +210,10 @@
         "order": 2,
         "label": "Amplitude 1",
         "help": "Amplitude of the first exponential component.",
-        "localized": {
-          "ja": {
-            "label": "振幅 1"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -237,16 +225,10 @@
         "order": 3,
         "label": "Log rate constant 1",
         "help": "Log rate constant of the first exponential component.",
-        "localized": {
-          "ja": {
-            "label": "対数速度定数 1"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -258,16 +240,10 @@
         "order": 4,
         "label": "Amplitude 2",
         "help": "Amplitude of the second exponential component.",
-        "localized": {
-          "ja": {
-            "label": "振幅 2"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -279,16 +255,10 @@
         "order": 5,
         "label": "Log rate constant 2",
         "help": "Log rate constant of the second exponential component.",
-        "localized": {
-          "ja": {
-            "label": "対数速度定数 2"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

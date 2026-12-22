@@ -235,15 +235,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Fitted loess models",
-        "localized": {
-          "ja": {
-            "label": "当てはめた loess モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

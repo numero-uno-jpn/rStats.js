@@ -466,15 +466,9 @@
         "widget": "union-input",
         "order": 1,
         "label": "Fitted model",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -486,17 +480,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "The level of the pseudo confidence region. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "擬似信頼領域の水準です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -508,17 +495,10 @@
         "order": 3,
         "label": "Region centre",
         "help": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number.",
-        "localized": {
-          "ja": {
-            "label": "領域の中心",
-            "help": "領域の中心です: `\"common\"` (既定。meta の funnel と同じ)、`\"random\"`、または数値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -530,17 +510,10 @@
         "order": 4,
         "label": "Contour levels",
         "help": "Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contourCentre`, such as `[0.9, 0.95,\n0.99]`. Default none.",
-        "localized": {
-          "ja": {
-            "label": "等高線の水準",
-            "help": "等高線付きファンネルプロット (Peters et al. 2008) の等高線水準です。`contourCentre` の周囲に `[0.9, 0.95,\n0.99]` のように指定します。既定では等高線を表示しません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -552,17 +525,10 @@
         "order": 5,
         "label": "Contour centre",
         "help": "The centre of the contours (the null effect). Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "等高線の中心",
-            "help": "等高線の中心 (帰無効果) です。既定は `0` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -574,17 +540,10 @@
         "order": 6,
         "label": "Outline points",
         "help": "The number of standard errors of the region's outline. Default `50`.",
-        "localized": {
-          "ja": {
-            "label": "輪郭の点数",
-            "help": "領域の輪郭を描く標準誤差の数です。既定は `50` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

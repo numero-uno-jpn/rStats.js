@@ -1018,17 +1018,10 @@
         "order": 1,
         "label": "First sample",
         "help": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
-        "localized": {
-          "ja": {
-            "label": "第 1 標本",
-            "help": "標本です (NaN の値は除かれます。対応のある標本では、NaN を含む対を除きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1040,17 +1033,10 @@
         "order": 2,
         "label": "Second sample",
         "help": "Second sample (omit for one sample).",
-        "localized": {
-          "ja": {
-            "label": "第 2 標本",
-            "help": "2 つ目の標本です (1 標本の場合は省略します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1062,17 +1048,10 @@
         "order": 3,
         "label": "Equivalence bound",
         "help": "The bounds of the location shift: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
-        "localized": {
-          "ja": {
-            "label": "同等性の限界",
-            "help": "位置のずれの限界です。数 `e` 1 つで `(-|e|, |e|)`、または数 2 つで `[low, high]` (順不同) を指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1084,17 +1063,10 @@
         "order": 4,
         "label": "Lower bound",
         "help": "The lower bound (with `highEqbound`, where `eqb` is not given).",
-        "localized": {
-          "ja": {
-            "label": "下限",
-            "help": "下限の限界です (`eqb` を指定しないときに `highEqbound` と組み合わせます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1106,17 +1078,10 @@
         "order": 5,
         "label": "Upper bound",
         "help": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
-        "localized": {
-          "ja": {
-            "label": "上限",
-            "help": "上限の限界です (`eqb` を指定しないときに `lowEqbound` と組み合わせます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1128,17 +1093,10 @@
         "order": 6,
         "label": "Test type",
         "help": "`\"EQU\"` (default): equivalence, the shift lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
-        "localized": {
-          "ja": {
-            "label": "検定の種類",
-            "help": "`\"EQU\"` (既定): 同等性。ずれが限界の内側にあります。`\"MET\"`: 最小効果。ずれが限界の外側にあります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1150,17 +1108,10 @@
         "order": 7,
         "label": "Paired samples",
         "help": "Paired samples (the signed rank test of x - y). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対応のある標本",
-            "help": "対応のある標本です (x - y の符号付き順位検定)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1172,17 +1123,10 @@
         "order": 8,
         "label": "Effect size",
         "help": "The standardised effect size: `\"rb\"` (rank-biserial correlation, the default), `\"odds\"` (the Wilcoxon-Mann-Whitney\nodds), `\"logodds\"` (their log) or `\"cstat\"` (the concordance probability).",
-        "localized": {
-          "ja": {
-            "label": "効果量",
-            "help": "標準化効果量です: `\"rb\"` (順位双列相関、既定)、`\"odds\"` (Wilcoxon-Mann-Whitney の\nオッズ)、`\"logodds\"` (その対数) または `\"cstat\"` (一致確率)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1194,17 +1138,10 @@
         "order": 9,
         "label": "Significance level",
         "help": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1216,17 +1153,10 @@
         "order": 10,
         "label": "Shift or centre",
         "help": "The shift (two samples) or centre of symmetry (one or paired samples) of the two-sided test. Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "ずれまたは中心",
-            "help": "両側検定のずれ (2 標本) または対称の中心 (1 標本、対応のある標本) です。既定は `0`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

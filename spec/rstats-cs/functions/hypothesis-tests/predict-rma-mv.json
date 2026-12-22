@@ -526,17 +526,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit of {@link rmaMv }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link rmaMv} の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -548,17 +541,10 @@
         "order": 2,
         "label": "New moderators",
         "help": "The moderators of the predictions (one row per prediction, without the intercept column).",
-        "localized": {
-          "ja": {
-            "label": "新しいモデレーター",
-            "help": "予測のモデレーターです (予測 1 件につき 1 行。切片の列は含みません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -570,17 +556,10 @@
         "order": 3,
         "label": "tau² levels",
         "help": "The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names).",
-        "localized": {
-          "ja": {
-            "label": "tau²の水準",
-            "help": "予測区間に使う 1 つ目の内側 | 外側の項の tau^2 の水準です (予測 1 件につき 1 つ。1 始まりの位置または名前)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -592,17 +571,10 @@
         "order": 4,
         "label": "gamma² levels",
         "help": "As tau2Levels, for the second term's gamma^2.",
-        "localized": {
-          "ja": {
-            "label": "gamma²の水準",
-            "help": "tau2Levels と同じく、2 つ目の項の gamma^2 に対するものです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -614,17 +586,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -636,17 +601,10 @@
         "order": 6,
         "label": "Robust covariance",
         "help": "Cluster-robust predictions from {@link robustRma}'s covariance.",
-        "localized": {
-          "ja": {
-            "label": "ロバスト共分散",
-            "help": "{@link robustRma} の共分散によるクラスタロバストな予測です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

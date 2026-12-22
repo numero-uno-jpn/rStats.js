@@ -869,25 +869,6 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "localized": {
-                      "type": "object",
-                      "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
-                      "propertyNames": {
-                        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-                      },
-                      "additionalProperties": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "properties": {
-                          "label": {
-                            "type": "string"
-                          },
-                          "help": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    },
                     "provenance": {
                       "$ref": "#/$defs/provenance"
                     },
@@ -897,25 +878,6 @@
                   }
                 },
                 "uniqueItems": true
-              },
-              "localized": {
-                "type": "object",
-                "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
-                "propertyNames": {
-                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-                },
-                "additionalProperties": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "help": {
-                      "type": "string"
-                    }
-                  }
-                }
               },
               "provenance": {
                 "$ref": "#/$defs/provenance"

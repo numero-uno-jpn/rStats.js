@@ -83,16 +83,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link lm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

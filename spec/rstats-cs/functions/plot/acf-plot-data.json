@@ -110,15 +110,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Autocorrelation result",
-        "localized": {
-          "ja": {
-            "label": "自己相関の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

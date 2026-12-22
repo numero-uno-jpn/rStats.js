@@ -1299,16 +1299,10 @@
         "order": 1,
         "label": "Effect estimates",
         "help": "Study-level effect estimates, one per study.",
-        "localized": {
-          "ja": {
-            "label": "効果量の推定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1320,16 +1314,10 @@
         "order": 2,
         "label": "Standard errors",
         "help": "Standard errors corresponding to `TE`.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1341,115 +1329,61 @@
         "order": 3,
         "label": "Between-study variance method",
         "help": "The between-study variance estimator (default \"REML\").",
-        "localized": {
-          "ja": {
-            "label": "研究間分散の推定法",
-            "help": "研究間分散の推定量です (既定 \"REML\")。"
-          }
-        },
         "choices": [
           {
             "value": "DL",
             "help": "DerSimonian-Laird moment estimator",
-            "localized": {
-              "ja": {
-                "help": "DerSimonian-Laird のモーメント推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HE",
             "help": "Hedges moment estimator",
-            "localized": {
-              "ja": {
-                "help": "Hedges のモーメント推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HS",
             "help": "Hunter-Schmidt estimator",
-            "localized": {
-              "ja": {
-                "help": "Hunter-Schmidt 推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "SJ",
             "help": "Sidik-Jonkman estimator",
-            "localized": {
-              "ja": {
-                "help": "Sidik-Jonkman 推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ML",
             "help": "Maximum likelihood estimator",
-            "localized": {
-              "ja": {
-                "help": "最尤推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "REML",
             "help": "Restricted maximum likelihood estimator",
-            "localized": {
-              "ja": {
-                "help": "制限付き最尤推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "EB",
             "help": "Empirical Bayes estimator",
-            "localized": {
-              "ja": {
-                "help": "経験ベイズ推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PM",
             "help": "Paule-Mandel estimator",
-            "localized": {
-              "ja": {
-                "help": "Paule-Mandel 推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1458,7 +1392,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1470,37 +1403,19 @@
         "order": 4,
         "label": "Random-effects interval method",
         "help": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
-        "localized": {
-          "ja": {
-            "label": "変量効果の区間法",
-            "help": "\"classic\" (正規分布、既定) または \"HK\" (Hartung-Knapp、k - 1 の t 分布) です。"
-          }
-        },
         "choices": [
           {
             "value": "classic",
             "help": "Normal-based interval, no small-sample adjustment",
-            "localized": {
-              "ja": {
-                "help": "正規分布に基づく区間で小標本補正なし"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HK",
             "help": "Hartung-Knapp interval using t on k - 1",
-            "localized": {
-              "ja": {
-                "help": "k - 1 の t 分布を用いる Hartung-Knapp 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1509,7 +1424,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1521,50 +1435,26 @@
         "order": 5,
         "label": "tau2 interval method",
         "help": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
-        "localized": {
-          "ja": {
-            "label": "tau2 の区間法",
-            "help": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
-          }
-        },
         "choices": [
           {
             "value": "QP",
             "help": "Q-profile interval for tau2",
-            "localized": {
-              "ja": {
-                "help": "tau2 の Q プロファイル区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "J",
             "help": "Jackson interval for tau2",
-            "localized": {
-              "ja": {
-                "help": "tau2 の Jackson 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "BJ",
             "help": "Biggerstaff-Jackson interval for tau2",
-            "localized": {
-              "ja": {
-                "help": "tau2 の Biggerstaff-Jackson 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1573,7 +1463,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1585,17 +1474,10 @@
         "order": 6,
         "label": "Study confidence level",
         "help": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
-        "localized": {
-          "ja": {
-            "label": "研究ごとの信頼水準",
-            "help": "研究ごとの区間の信頼水準です (既定は 0.95)。meta と同じく、統合区間には影響しません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1607,17 +1489,10 @@
         "order": 7,
         "label": "Pooled confidence level",
         "help": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
-        "localized": {
-          "ja": {
-            "label": "統合区間の信頼水準",
-            "help": "統合区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.ma と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1629,17 +1504,10 @@
         "order": 8,
         "label": "Prediction interval level",
         "help": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準",
-            "help": "予測区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.predict と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1651,17 +1519,10 @@
         "order": 9,
         "label": "Heterogeneity interval level",
         "help": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
-        "localized": {
-          "ja": {
-            "label": "異質性統計量の区間の信頼水準",
-            "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1673,16 +1534,10 @@
         "order": 10,
         "label": "Summary measure",
         "help": "The summary measure used for display and back-transformation (e.g. \"OR\"). It does not change the study estimates\nor the meta-analysis calculations.",
-        "localized": {
-          "ja": {
-            "label": "要約尺度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1694,17 +1549,10 @@
         "order": 11,
         "label": "Study labels",
         "help": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル",
-            "help": "研究ごとのラベルです。入力した研究ごとに 1 つの空でない文字列を指定します。重複を許します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

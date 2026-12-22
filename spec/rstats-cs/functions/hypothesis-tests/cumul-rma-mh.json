@@ -48,7 +48,7 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "readonly number[]",
-                "description": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
+                "description": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). A study whose\nkey is missing (NaN or null) is left out, as in metafor (`dataUsage` records it). Default: as given.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-sonnet-5.5",
                 "constraints": [],
@@ -279,6 +279,20 @@
           "tsType": "typescript",
           "type": "typescript"
         }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
       }
     ],
     "provenance": {
@@ -388,16 +402,10 @@
         "order": 1,
         "label": "Fit",
         "help": "A result of {@link rmaMh} or {@link rmaPeto}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -408,17 +416,11 @@
         "widget": "array-input",
         "order": 2,
         "label": "Order of the studies",
-        "help": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
-        "localized": {
-          "ja": {
-            "label": "研究の順序"
-          }
-        },
+        "help": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). A study whose\nkey is missing (NaN or null) is left out, as in metafor (`dataUsage` records it). Default: as given.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

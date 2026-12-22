@@ -630,17 +630,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link rq}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link rq} が返す結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -652,37 +645,19 @@
         "order": 2,
         "label": "Standard error method",
         "help": "Standard-error or interval method used for the summary.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差の方法",
-            "help": "要約で使用する標準誤差または区間の方法です。"
-          }
-        },
         "choices": [
           {
             "value": "rank",
             "help": "Rank-inversion intervals, using the level option",
-            "localized": {
-              "ja": {
-                "help": "順位反転による区間 (level を使用)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "nid",
             "help": "Sandwich standard errors from nid, at fixed level 0.95 bandwidth",
-            "localized": {
-              "ja": {
-                "help": "nid によるサンドイッチ標準誤差 (水準 0.95 の帯域幅で固定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -691,7 +666,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -703,17 +677,10 @@
         "order": 3,
         "label": "Return covariance matrix",
         "help": "Estimated coefficient covariance matrix or matrices.",
-        "localized": {
-          "ja": {
-            "label": "共分散行列を返す",
-            "help": "係数の推定共分散行列 (または複数の行列) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -725,17 +692,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the rank intervals (`se: \"rank\"`, default 0.9). The `\"nid\"` standard errors do not depend on it:\ntheir bandwidth is that of level 0.95, as R's (whose `alpha` changes the rank intervals only).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "順位区間の信頼水準です (`se: \"rank\"`、既定は 0.9)。`\"nid\"` の標準誤差はこれに依存しません: その帯域幅は、R と同じく水準 0.95 のものです (R の `alpha` は順位区間だけを変えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -747,17 +707,10 @@
         "order": 5,
         "label": "IID rank test form",
         "help": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported with `se: \"rank\"`; `\"nid\"` does not use it.",
-        "localized": {
-          "ja": {
-            "label": "順位検定の iid 形式",
-            "help": "順位検定の iid 形式です (R の `iid`)。`se: \"rank\"` では `true` (既定) のみサポートされます。`\"nid\"` ではこれを使いません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -769,16 +722,10 @@
         "order": 6,
         "label": "Bootstrap replicates",
         "help": "Number of bootstrap replicates for `se: \"boot\"` (R's `R`, default 200). The resampling draws from the package's random\nstream, so `setSeed(s)` before the call gives R's result after `set.seed(s)`.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -790,16 +737,10 @@
         "order": 7,
         "label": "Bootstrap method",
         "help": "Bootstrap method for `se: \"boot\"`. Only `\"xy\"` (the pairs bootstrap, R's default) is supported.",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップの方法"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

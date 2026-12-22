@@ -218,16 +218,10 @@
         "order": 1,
         "label": "Values",
         "help": "Numeric values whose frequencies are tabulated.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -239,50 +233,26 @@
         "order": 2,
         "label": "Count missing values",
         "help": "Count missing values: `\"no\"` (default), `\"ifany\"` (when there are some) or `\"always\"`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を数える",
-            "help": "欠測値を数えるかどうか: `\"no\"` (既定)、`\"ifany\"` (欠測値がある場合)、または `\"always\"`。"
-          }
-        },
         "choices": [
           {
             "value": "no",
             "help": "Do not count missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値を数えない (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ifany",
             "help": "Count missing values only when some are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値がある場合のみ数える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "always",
             "help": "Always count missing values, even if none",
-            "localized": {
-              "ja": {
-                "help": "欠測値がなくても常に数える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -291,7 +261,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

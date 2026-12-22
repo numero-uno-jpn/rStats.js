@@ -482,16 +482,10 @@
         "order": 1,
         "label": "Series values",
         "help": "Positive time-series observations to transform or use for lambda selection.",
-        "localized": {
-          "ja": {
-            "label": "系列の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -503,36 +497,19 @@
         "order": 2,
         "label": "Selection method",
         "help": "Selection method: Guerrero's coefficient-of-variation criterion or profile log-likelihood.",
-        "localized": {
-          "ja": {
-            "label": "選択方法"
-          }
-        },
         "choices": [
           {
             "value": "guerrero",
             "help": "Guerrero's coefficient-of-variation criterion (default)",
-            "localized": {
-              "ja": {
-                "help": "Guerrero の変動係数の基準 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglik",
             "help": "Profile log-likelihood",
-            "localized": {
-              "ja": {
-                "help": "プロファイル対数尤度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -541,7 +518,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -553,16 +529,10 @@
         "order": 3,
         "label": "Lower bound",
         "help": "Lower bound of the lambda search interval.",
-        "localized": {
-          "ja": {
-            "label": "下限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -574,16 +544,10 @@
         "order": 4,
         "label": "Upper bound",
         "help": "Upper bound of the lambda search interval.",
-        "localized": {
-          "ja": {
-            "label": "上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -595,16 +559,10 @@
         "order": 5,
         "label": "Seasonal frequency",
         "help": "Seasonal frequency used to form subseries for Guerrero's method.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

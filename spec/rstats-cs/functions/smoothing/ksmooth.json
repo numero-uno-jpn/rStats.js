@@ -448,15 +448,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "X values",
-        "localized": {
-          "ja": {
-            "label": "X の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -467,15 +461,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Y values",
-        "localized": {
-          "ja": {
-            "label": "Y の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -487,37 +475,19 @@
         "order": 3,
         "label": "Kernel",
         "help": "`\"box\"` (default) or `\"normal\"`.",
-        "localized": {
-          "ja": {
-            "label": "核",
-            "help": "`\"box\"` (既定) または `\"normal\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "box",
             "help": "Equal weights for observations within half a bandwidth",
-            "localized": {
-              "ja": {
-                "help": "半バンド幅以内の観測値に等しい重みを与える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "normal",
             "help": "Gaussian weights, cut off at 4 standard deviations",
-            "localized": {
-              "ja": {
-                "help": "標準偏差の4倍で打ち切るガウス型の重みを与える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -526,7 +496,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -538,17 +507,10 @@
         "order": 4,
         "label": "Bandwidth",
         "help": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`.",
-        "localized": {
-          "ja": {
-            "label": "バンド幅",
-            "help": "バンド幅です。核の四分位点は ±0.25 バンド幅の位置にあります。既定は `0.5` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -560,17 +522,10 @@
         "order": 5,
         "label": "Evaluation range",
         "help": "The range of the evaluation points. Default: the range of `x`.",
-        "localized": {
-          "ja": {
-            "label": "評価点の範囲",
-            "help": "評価点の範囲です。既定は `x` の範囲です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,17 +537,10 @@
         "order": 6,
         "label": "Number of points",
         "help": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
-        "localized": {
-          "ja": {
-            "label": "評価点の数",
-            "help": "評価点の数です。`rangeX` の範囲に等間隔に置きます (小数は R と同じく切り上げ。負の値はエラー)。既定は max(100, n) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -604,17 +552,10 @@
         "order": 7,
         "label": "Evaluation points",
         "help": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored.",
-        "localized": {
-          "ja": {
-            "label": "評価点",
-            "help": "評価点です (ソートされ、欠測値は除かれ、無限大の点は NaN になります)。これを指定すると `nPoints` と `rangeX` は無視されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

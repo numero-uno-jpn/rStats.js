@@ -297,16 +297,10 @@
         "order": 1,
         "label": "Data file",
         "help": "- a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}",
-        "localized": {
-          "ja": {
-            "label": "データファイル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -318,17 +312,10 @@
         "order": 2,
         "label": "Columns",
         "help": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)",
-        "localized": {
-          "ja": {
-            "label": "対象の列",
-            "help": "因子にする列です。既定では値ラベルのあるすべての列です (haven のデータフレームに対する as_factor と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -340,63 +327,33 @@
         "order": 3,
         "label": "Level type",
         "help": "The levels (haven's `levels`): `\"default\"` (the labels, and the values that have none; ordered by value),\n`\"labels\"` (only the labels, in the file's order; a value without a label is missing), `\"values\"` (the values\npresent in the data, sorted), `\"both\"` (\"[value] label\", ordered by value)",
-        "localized": {
-          "ja": {
-            "label": "水準の種類",
-            "help": "水準の作り方です (haven の `levels`)。`\"default\"` (ラベルと、ラベルのない値。値の順に並べる)、\n`\"labels\"` (ラベルだけ。ファイルの順に並べ、ラベルのない値は欠測値になる)、`\"values\"` (データにある値。昇順に並べる)、\n`\"both\"` (\"[値] ラベル\" の形。値の順に並べる)"
-          }
-        },
         "choices": [
           {
             "value": "default",
             "help": "Labels and unlabelled values, ordered by value",
-            "localized": {
-              "ja": {
-                "help": "ラベルとラベルのない値を値の順に並べる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "both",
             "help": "Value and label together, ordered by value",
-            "localized": {
-              "ja": {
-                "help": "値とラベルを合わせた形で値の順に並べる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "values",
             "help": "Values present in the data, sorted",
-            "localized": {
-              "ja": {
-                "help": "データにある値を昇順に並べる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "labels",
             "help": "Only labels, in file order; unlabelled values missing",
-            "localized": {
-              "ja": {
-                "help": "ラベルだけをファイルの順に並べ、ラベルのない値は欠測にする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -405,7 +362,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

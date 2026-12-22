@@ -327,17 +327,10 @@
         "order": 1,
         "label": "Standardised residuals",
         "help": "Standardised residuals.",
-        "localized": {
-          "ja": {
-            "label": "標準化残差",
-            "help": "標準化残差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -349,17 +342,10 @@
         "order": 2,
         "label": "Derivative",
         "help": "Return the derivative of psi instead of psi(u)/u. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "導関数",
-            "help": "ψ(u)/u の代わりに ψ の導関数を返すかどうかです。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -371,17 +357,10 @@
         "order": 3,
         "label": "First corner",
         "help": "First corner. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "第 1 折れ点",
-            "help": "第 1 折れ点です。既定は 2 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -393,17 +372,10 @@
         "order": 4,
         "label": "Second corner",
         "help": "Second corner. Default 4.",
-        "localized": {
-          "ja": {
-            "label": "第 2 折れ点",
-            "help": "第 2 折れ点です。既定は 4 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -415,17 +387,10 @@
         "order": 5,
         "label": "Rejection point",
         "help": "Rejection point. Default 8.",
-        "localized": {
-          "ja": {
-            "label": "棄却点",
-            "help": "棄却点です。既定は 8 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

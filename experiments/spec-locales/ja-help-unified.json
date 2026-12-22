@@ -1,0 +1,323 @@
+[
+ {
+  "english": "Numeric sample.",
+  "chosen": "数値標本。",
+  "others": [
+   "数値の標本。"
+  ]
+ },
+ {
+  "english": "Asymptotic results with infinite df",
+  "chosen": "無限の自由度による漸近的な結果",
+  "others": [
+   "無限大の自由度による漸近的な結果"
+  ]
+ },
+ {
+  "english": "Mean class values",
+  "chosen": "クラスの平均値",
+  "others": [
+   "平均カテゴリ値"
+  ]
+ },
+ {
+  "english": "Summaries on the linear-predictor scale",
+  "chosen": "線形予測子の尺度での要約",
+  "others": [
+   "線形予測子の尺度で要約する"
+  ]
+ },
+ {
+  "english": "Summaries back-transformed to the response scale",
+  "chosen": "応答の尺度に逆変換した要約",
+  "others": [
+   "要約は既定で応答の尺度に逆変換されます",
+   "応答の尺度に逆変換して要約する"
+  ]
+ },
+ {
+  "english": "Regrid on the complementary log-log scale",
+  "chosen": "cloglog 尺度に regrid",
+  "others": [
+   "補対数対数の尺度に regrid します"
+  ]
+ },
+ {
+  "english": "Regrid on the log scale",
+  "chosen": "対数尺度に regrid",
+  "others": [
+   "対数の尺度に regrid します"
+  ]
+ },
+ {
+  "english": "Regrid on the logit scale",
+  "chosen": "logit 尺度に regrid",
+  "others": [
+   "ロジットの尺度に regrid します"
+  ]
+ },
+ {
+  "english": "Regrid on the probit scale",
+  "chosen": "probit 尺度に regrid",
+  "others": [
+   "プロビットの尺度に regrid します"
+  ]
+ },
+ {
+  "english": "Regrid on the square-root scale",
+  "chosen": "平方根尺度に regrid",
+  "others": [
+   "平方根の尺度に regrid します"
+  ]
+ },
+ {
+  "english": "Regrid to the response scale",
+  "chosen": "応答の尺度に regrid します",
+  "others": [
+   "応答の尺度に regrid する"
+  ]
+ },
+ {
+  "english": "Weight nuisance levels by their observed frequencies",
+  "chosen": "観測された度数の比率で重み付けします",
+  "others": [
+   "除外因子の水準を観測度数の比例で重みづける"
+  ]
+ },
+ {
+  "english": "Plain text for a console or a pre element (default)",
+  "chosen": "コンソールや pre 要素向けのプレーンテキスト (既定)",
+  "others": [
+   "コンソールや pre 要素向けの平文 (既定)"
+  ]
+ },
+ {
+  "english": "Keep such numbers as text",
+  "chosen": "そのような数をテキストのまま保持する",
+  "others": [
+   "精度を超える数をテキストのまま保持する",
+   "そうした数をテキストのまま保持する",
+   "そのような数をテキストのまま保持します"
+  ]
+ },
+ {
+  "english": "Use the lower triangle",
+  "chosen": "下三角を使用",
+  "others": [
+   "下三角を使います"
+  ]
+ },
+ {
+  "english": "Complementary log-log link",
+  "chosen": "補対数対数リンク",
+  "others": [
+   "補完 log-log リンク",
+   "補完対数対数リンク"
+  ]
+ },
+ {
+  "english": "Log-log link",
+  "chosen": "対数対数リンク",
+  "others": [
+   "log-log リンク"
+  ]
+ },
+ {
+  "english": "Throw an error on missing values",
+  "chosen": "欠測値があればエラーにする",
+  "others": [
+   "欠測値があるとエラーにする"
+  ]
+ },
+ {
+  "english": "Normal interval with bias correction",
+  "chosen": "バイアス補正を加えた正規近似区間",
+  "others": [
+   "バイアス補正付きの正規近似区間"
+  ]
+ },
+ {
+  "english": "Drop rows and pad per-row outputs with NaN",
+  "chosen": "行を除き、行ごとの出力に NaN を詰める",
+  "others": [
+   "行を除き、行ごとの出力を NaN で埋める",
+   "行を除き、行ごとの出力にNaNを詰める"
+  ]
+ },
+ {
+  "english": "Drop rows with missing values",
+  "chosen": "欠測値のある行を除く",
+  "others": [
+   "欠測のある行を除く"
+  ]
+ },
+ {
+  "english": "Throws an error when missing values are present",
+  "chosen": "欠測値があるとエラーにします",
+  "others": [
+   "欠測値があるとエラーにする"
+  ]
+ },
+ {
+  "english": "Throw an error if any value is missing",
+  "chosen": "欠測値があるとエラーにします",
+  "others": [
+   "欠測値があればエラーにします"
+  ]
+ },
+ {
+  "english": "Leave out rows with missing values (default)",
+  "chosen": "欠測値のある行を除きます (既定)",
+  "others": [
+   "欠測値のある行を除く (既定)"
+  ]
+ },
+ {
+  "english": "Simulated annealing",
+  "chosen": "焼きなまし法",
+  "others": [
+   "焼きなまし法です"
+  ]
+ },
+ {
+  "english": "Throw an error when missing values are present",
+  "chosen": "欠測値があればエラーにする",
+  "others": [
+   "欠測値があるとエラーにする"
+  ]
+ },
+ {
+  "english": "Q-profile interval",
+  "chosen": "Q プロファイルによる区間",
+  "others": [
+   "Q プロファイル区間"
+  ]
+ },
+ {
+  "english": "Each group differs from the control, in either direction",
+  "chosen": "各群が対照群と両方向に異なるか検定します",
+  "others": [
+   "各群は対照と両方向に異なる"
+  ]
+ },
+ {
+  "english": "Each group is greater than the control",
+  "chosen": "各群は対照より大きい",
+  "others": [
+   "各群が対照群より大きいかを検定します"
+  ]
+ },
+ {
+  "english": "Normal-quantile link",
+  "chosen": "正規分位点のリンク",
+  "others": [
+   "正規分位点リンク"
+  ]
+ },
+ {
+  "english": "Drop rows with missing formula variables",
+  "chosen": "式の変数が欠測値のある行を除く",
+  "others": [
+   "式の変数に欠測値がある行を除く",
+   "式の変数に欠測値のある行を除く"
+  ]
+ },
+ {
+  "english": "Normal distribution interval (default)",
+  "chosen": "正規分布による区間 (既定)",
+  "others": [
+   "正規分布に基づく区間 (既定)"
+  ]
+ },
+ {
+  "english": "Empirical Bayes estimator",
+  "chosen": "経験ベイズ推定量",
+  "others": [
+   "経験ベイズ推定"
+  ]
+ },
+ {
+  "english": "Hunter-Schmidt estimator",
+  "chosen": "Hunter-Schmidt 推定量",
+  "others": [
+   "Hunter-Schmidt 推定"
+  ]
+ },
+ {
+  "english": "Maximum likelihood estimator",
+  "chosen": "最尤推定量",
+  "others": [
+   "最尤推定"
+  ]
+ },
+ {
+  "english": "Paule-Mandel estimator",
+  "chosen": "Paule-Mandel 推定量",
+  "others": [
+   "Paule-Mandel 推定"
+  ]
+ },
+ {
+  "english": "Sidik-Jonkman estimator",
+  "chosen": "Sidik-Jonkman 推定量",
+  "others": [
+   "Sidik-Jonkman 推定"
+  ]
+ },
+ {
+  "english": "DerSimonian-Laird moment estimator",
+  "chosen": "DerSimonian-Laird のモーメント推定量",
+  "others": [
+   "DerSimonian-Laird のモーメント推定"
+  ]
+ },
+ {
+  "english": "Hedges moment estimator",
+  "chosen": "Hedges のモーメント推定量",
+  "others": [
+   "Hedges のモーメント推定"
+  ]
+ },
+ {
+  "english": "Only drop terms from the start model",
+  "chosen": "開始モデルから項を除くだけを行う",
+  "others": [
+   "開始モデルから項を削除するだけ"
+  ]
+ },
+ {
+  "english": "Burg's algorithm",
+  "chosen": "Burg 法",
+  "others": [
+   "Burg のアルゴリズム"
+  ]
+ },
+ {
+  "english": "Augmented Dickey-Fuller test",
+  "chosen": "拡張 Dickey-Fuller 検定",
+  "others": [
+   "拡張ディッキー・フラー検定"
+  ]
+ },
+ {
+  "english": "Phillips-Perron test",
+  "chosen": "Phillips-Perron 検定",
+  "others": [
+   "フィリップス・ペロン検定"
+  ]
+ },
+ {
+  "english": "Omit missing values pairwise; affected lags become NaN",
+  "chosen": "対ごとに欠測を除外し、影響するラグは NaN にします",
+  "others": [
+   "対ごとに除外し、影響するラグは NaN にする"
+  ]
+ },
+ {
+  "english": "Trend stationarity",
+  "chosen": "トレンド定常性",
+  "others": [
+   "トレンド定常"
+  ]
+ }
+]

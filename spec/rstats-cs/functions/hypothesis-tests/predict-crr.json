@@ -282,17 +282,10 @@
         "order": 1,
         "label": "Fine-Gray fit",
         "help": "Result of {@link crr}.",
-        "localized": {
-          "ja": {
-            "label": "Fine-Gray 当てはめ結果",
-            "help": "{@link crr} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -304,17 +297,10 @@
         "order": 2,
         "label": "Baseline covariates",
         "help": "New baseline covariate matrix.",
-        "localized": {
-          "ja": {
-            "label": "ベースライン共変量",
-            "help": "新しいベースライン共変量の行列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -326,17 +312,10 @@
         "order": 3,
         "label": "Time-varying covariates",
         "help": "New time-varying covariate matrix, when the fit used cov2.",
-        "localized": {
-          "ja": {
-            "label": "時間依存性共変量",
-            "help": "当てはめで cov2 を使った場合の、新しい時間依存性共変量の行列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

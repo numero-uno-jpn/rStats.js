@@ -878,16 +878,10 @@
         "order": 1,
         "label": "First sample",
         "help": "First numeric sample; `NaN` values are omitted.",
-        "localized": {
-          "ja": {
-            "label": "第1標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -899,16 +893,10 @@
         "order": 2,
         "label": "Second sample",
         "help": "Second numeric sample; `NaN` values are omitted.",
-        "localized": {
-          "ja": {
-            "label": "第2標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -920,89 +908,47 @@
         "order": 3,
         "label": "Alternative",
         "help": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "対立仮説です (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Difference in scale in either direction",
-            "localized": {
-              "ja": {
-                "help": "尺度の差 (両側)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "First sample has smaller scale",
-            "localized": {
-              "ja": {
-                "help": "第1標本の尺度が小さい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "First sample has larger scale",
-            "localized": {
-              "ja": {
-                "help": "第1標本の尺度が大きい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Abbreviation for two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation for less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation for greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1011,7 +957,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1023,37 +968,19 @@
         "order": 4,
         "label": "Missing values",
         "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing formula variables",
-            "localized": {
-              "ja": {
-                "help": "式の変数に欠測値のある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1062,7 +989,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1074,17 +1000,10 @@
         "order": 5,
         "label": "Formula",
         "help": "`\"y ~ g\"`.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"y ~ g\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1096,17 +1015,10 @@
         "order": 6,
         "label": "Data frame",
         "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1118,17 +1030,10 @@
         "order": 7,
         "label": "Factor level order",
         "help": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "式の形: グループ化の列の水準の順序で、列の名前を鍵にした `{ g: [<x level>, <y level>] }` です。\nR の `y ~ factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です): 1 番目の水準が標本 x です (差は x - y)。並べていない値は欠測で、\nその行を除きます。R と同じです。配列の形では使えません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

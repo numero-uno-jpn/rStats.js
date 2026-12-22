@@ -176,15 +176,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Cox model fit",
-        "localized": {
-          "ja": {
-            "label": "Cox モデルの当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

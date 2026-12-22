@@ -165,17 +165,10 @@
         "order": 1,
         "label": "QR decomposition",
         "help": "A QR decomposition from {@link qr}.",
-        "localized": {
-          "ja": {
-            "label": "QR 分解",
-            "help": "{@link qr} が返す QR 分解です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -186,15 +179,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Complete matrix",
-        "localized": {
-          "ja": {
-            "label": "完全行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

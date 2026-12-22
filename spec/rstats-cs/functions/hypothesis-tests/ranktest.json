@@ -404,17 +404,10 @@
         "order": 1,
         "label": "Estimates",
         "help": "The estimates, or an {@link rma } fit without moderators.",
-        "localized": {
-          "ja": {
-            "label": "推定値",
-            "help": "推定値、またはモデレーターのない {@link rma} の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -426,17 +419,10 @@
         "order": 2,
         "label": "Sampling variances",
         "help": "The sampling variances (or give `sei`).",
-        "localized": {
-          "ja": {
-            "label": "サンプリング分散",
-            "help": "推定値の分散です (または `sei` を与えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -448,17 +434,10 @@
         "order": 3,
         "label": "Standard errors",
         "help": "The standard errors.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差",
-            "help": "標準誤差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

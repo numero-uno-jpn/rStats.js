@@ -271,16 +271,10 @@
         "order": 1,
         "label": "GLM fit",
         "help": "Result returned by {@link glm } or {@link glmNb }.",
-        "localized": {
-          "ja": {
-            "label": "GLM の当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -292,16 +286,10 @@
         "order": 2,
         "label": "Number of simulations",
         "help": "Number of simulated responses. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "シミュレーション回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -313,16 +301,10 @@
         "order": 3,
         "label": "Seed",
         "help": "A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's\n`simulate(seed = )`. Default: the current stream.",
-        "localized": {
-          "ja": {
-            "label": "乱数の種"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

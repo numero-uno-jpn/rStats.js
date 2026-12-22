@@ -369,15 +369,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "x values",
-        "localized": {
-          "ja": {
-            "label": "x の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -388,15 +382,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "y values",
-        "localized": {
-          "ja": {
-            "label": "y の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

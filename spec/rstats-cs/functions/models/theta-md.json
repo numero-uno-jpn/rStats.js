@@ -489,16 +489,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted generalized linear model; its response, fitted means, and prior weights are used.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -510,17 +504,10 @@
         "order": 2,
         "label": "Response counts",
         "help": "The counts, or a fitted `glm`.",
-        "localized": {
-          "ja": {
-            "label": "応答の計数",
-            "help": "計数、または当てはめた `glm` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -532,17 +519,10 @@
         "order": 3,
         "label": "Fitted means",
         "help": "The means.",
-        "localized": {
-          "ja": {
-            "label": "平均",
-            "help": "平均です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -554,17 +534,10 @@
         "order": 4,
         "label": "Residual df",
         "help": "The residual degrees of freedom.",
-        "localized": {
-          "ja": {
-            "label": "残差自由度",
-            "help": "残差の自由度です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -576,17 +549,10 @@
         "order": 5,
         "label": "Prior weights",
         "help": "Prior weights, one per observation (non-negative). Default: 1.",
-        "localized": {
-          "ja": {
-            "label": "事前の重み",
-            "help": "事前の重みです。観測ごとに 1 つ (負でない値)。既定: 1。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

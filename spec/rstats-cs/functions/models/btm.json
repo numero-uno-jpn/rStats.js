@@ -1452,17 +1452,10 @@
         "order": 1,
         "label": "Contests",
         "help": "one row per contest, or per pair with the numbers of wins",
-        "localized": {
-          "ja": {
-            "label": "対戦データ",
-            "help": "1 対戦につき 1 行、または勝ち数を持つ対ごとに 1 行"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1474,17 +1467,10 @@
         "order": 2,
         "label": "Outcome",
         "help": "The outcome: two columns of wins (`[win1, win2]`, as `cbind(win1, win2)`) or one column, 1 when player1 won.",
-        "localized": {
-          "ja": {
-            "label": "結果",
-            "help": "結果です: 勝ちの 2 つの列 (`[win1, win2]`、`cbind(win1, win2)` と同じ) または、player1 が勝ったとき 1 とする 1 つの列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1496,17 +1482,10 @@
         "order": 3,
         "label": "First player",
         "help": "The column of the first player of each contest.",
-        "localized": {
-          "ja": {
-            "label": "1 番目の対象",
-            "help": "各対戦の最初の対象の列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1518,17 +1497,10 @@
         "order": 4,
         "label": "Second player",
         "help": "The column of the second player.",
-        "localized": {
-          "ja": {
-            "label": "2 番目の対象",
-            "help": "2 番目の対象の列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1540,17 +1512,10 @@
         "order": 5,
         "label": "Ability model",
         "help": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by the player with random player\neffects, `\"~ x[..] + z[..] + (1 | ..)\"` (fitted by PQL; the covariates in `predictors`).",
-        "localized": {
-          "ja": {
-            "label": "能力のモデル",
-            "help": "能力のモデルです (応答は含めません)。`\"~ ..\"` (既定、対象ごとに 1 つの能力)、`\"~ .. + home\"` (`contestCovariates` の対戦レベルの変数を含む)、または対象で添字づけた対象の共変量と対象の変量効果を持つ `\"~ x[..] + z[..] + (1 | ..)\"` (PQL で当てはめ、共変量は `predictors` に与えます) のいずれかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1562,17 +1527,10 @@
         "order": 6,
         "label": "Player covariates",
         "help": "Player covariates: one row per player, in the order of `levels`.",
-        "localized": {
-          "ja": {
-            "label": "対象の共変量",
-            "help": "対象の共変量です: 対象ごとに 1 行で、`levels` の順に並べます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1584,17 +1542,10 @@
         "order": 7,
         "label": "Player order",
         "help": "The players in order (default: the sorted distinct players of both columns).",
-        "localized": {
-          "ja": {
-            "label": "対象の順序",
-            "help": "対象を順に並べたものです (既定は、2 つの列に現れる異なる対象を整列したもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1606,17 +1557,10 @@
         "order": 8,
         "label": "Contest covariates",
         "help": "Contest-level variables specific to each player: name -> [column for player1, column for player2].",
-        "localized": {
-          "ja": {
-            "label": "対戦の共変量",
-            "help": "各対象に固有の対戦レベルの変数です: 名前 -> [player1 の列, player2 の列]。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1628,17 +1572,10 @@
         "order": 9,
         "label": "Reference player",
         "help": "The reference player, whose ability is 0 (default the first level).",
-        "localized": {
-          "ja": {
-            "label": "基準の対象",
-            "help": "能力が 0 の基準の対象です (既定は最初の水準)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1650,50 +1587,26 @@
         "order": 10,
         "label": "Link function",
         "help": "The link (default `\"logit\"`).",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "リンクです (既定は `\"logit\"`)。"
-          }
-        },
         "choices": [
           {
             "value": "logit",
             "help": "Logistic link, the default",
-            "localized": {
-              "ja": {
-                "help": "ロジスティックリンク (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Normal (probit) link",
-            "localized": {
-              "ja": {
-                "help": "正規 (probit) リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cauchit",
             "help": "Cauchit link with heavy tails",
-            "localized": {
-              "ja": {
-                "help": "裾の厚い cauchit リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1702,7 +1615,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

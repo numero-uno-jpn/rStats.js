@@ -292,17 +292,10 @@
         "order": 1,
         "label": "Power",
         "help": "the power",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -314,17 +307,10 @@
         "order": 2,
         "label": "Study length",
         "help": "the total study length T",
-        "localized": {
-          "ja": {
-            "label": "試験期間",
-            "help": "試験の全期間 T"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -336,17 +322,10 @@
         "order": 3,
         "label": "Stratum proportions",
         "help": "the proportion of the sample size in each stratum",
-        "localized": {
-          "ja": {
-            "label": "層の割合",
-            "help": "各層の標本サイズの割合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -358,17 +337,10 @@
         "order": 4,
         "label": "Group 1 proportion per stratum",
         "help": "the proportion of each stratum in treatment group 1",
-        "localized": {
-          "ja": {
-            "label": "層ごとの群 1 の割合",
-            "help": "各層で処置群 1 に属する割合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -380,17 +352,10 @@
         "order": 5,
         "label": "Hazard ratio",
         "help": "the hazard ratio of group 1 to group 0",
-        "localized": {
-          "ja": {
-            "label": "ハザード比",
-            "help": "群 1 の群 0 に対するハザード比"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,17 +367,10 @@
         "order": 6,
         "label": "Group 0 hazard per stratum",
         "help": "the hazard of group 0 in each stratum",
-        "localized": {
-          "ja": {
-            "label": "層ごとの群 0 のハザード",
-            "help": "各層の群 0 のハザード"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -424,17 +382,10 @@
         "order": 7,
         "label": "Type I error rate",
         "help": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
-        "localized": {
-          "ja": {
-            "label": "第 1 種の過誤の確率",
-            "help": "第 1 種の過誤の確率です (Palta と Amini の式では R と同じく片側)。既定値は 0.05 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

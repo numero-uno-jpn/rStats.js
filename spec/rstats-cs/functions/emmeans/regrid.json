@@ -883,16 +883,10 @@
         "order": 1,
         "label": "Grid",
         "help": "An estimated-marginal-means grid to re-express on another scale.",
-        "localized": {
-          "ja": {
-            "label": "グリッド"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -904,102 +898,54 @@
         "order": 2,
         "label": "New scale",
         "help": "The new scale: \"response\" (default), \"log\", \"logit\", \"probit\", \"cloglog\", \"sqrt\" or \"identity\".",
-        "localized": {
-          "ja": {
-            "label": "新しい尺度",
-            "help": "新しい尺度です: \"response\" (既定)、\"log\"、\"logit\"、\"probit\"、\"cloglog\"、\"sqrt\"、または \"identity\"。"
-          }
-        },
         "choices": [
           {
             "value": "identity",
             "help": "Back-transformed values with no further transform",
-            "localized": {
-              "ja": {
-                "help": "さらなる変換のない逆変換後の値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "log",
             "help": "Put estimates on the log scale",
-            "localized": {
-              "ja": {
-                "help": "推定値を対数の尺度にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "logit",
             "help": "Put estimates on the logit scale",
-            "localized": {
-              "ja": {
-                "help": "推定値を logit の尺度にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Put estimates on the probit scale",
-            "localized": {
-              "ja": {
-                "help": "推定値を probit の尺度にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cloglog",
             "help": "Put estimates on the complementary log-log scale",
-            "localized": {
-              "ja": {
-                "help": "推定値を complementary log-log の尺度にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "sqrt",
             "help": "Put estimates on the square-root scale",
-            "localized": {
-              "ja": {
-                "help": "推定値を平方根の尺度にします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Keep the response scale (default)",
-            "localized": {
-              "ja": {
-                "help": "応答の尺度を保ちます (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1008,7 +954,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1020,17 +965,10 @@
         "order": 3,
         "label": "Bias adjustment",
         "help": "Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any\nnew scale. Default false.",
-        "localized": {
-          "ja": {
-            "label": "偏り補正",
-            "help": "逆変換した推定値の偏りを補正します (R の `bias.adjust`): h(η) + h''(η) σ²/2 とその導関数を、新しい尺度に移す\n前に使います。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1042,17 +980,10 @@
         "order": 4,
         "label": "Error SD",
         "help": "The error SD σ of the bias adjustment (default the grid's), one value or one per row.",
-        "localized": {
-          "ja": {
-            "label": "誤差の SD",
-            "help": "偏りの補正に使う誤差の SD σ です (既定はグリッドのもの)。1 つの値、または行ごとの値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

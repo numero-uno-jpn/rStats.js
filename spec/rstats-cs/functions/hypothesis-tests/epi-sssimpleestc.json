@@ -500,17 +500,10 @@
         "order": 1,
         "label": "Expected mean",
         "help": "the expected mean",
-        "localized": {
-          "ja": {
-            "label": "予想平均",
-            "help": "予想される平均"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -522,17 +515,10 @@
         "order": 2,
         "label": "Expected standard deviation",
         "help": "the expected standard deviation",
-        "localized": {
-          "ja": {
-            "label": "予想標準偏差",
-            "help": "予想される標準偏差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -544,17 +530,10 @@
         "order": 3,
         "label": "Maximum error",
         "help": "the largest difference between the estimate and the true value, relative or absolute (`error`)",
-        "localized": {
-          "ja": {
-            "label": "最大誤差",
-            "help": "推定値と真の値の差の上限。相対または絶対 (`error`)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -566,17 +545,10 @@
         "order": 4,
         "label": "Population size",
         "help": "The number of individuals eligible (a finite population correction, see {@link epiSssimpleestc}); default:\ninfinite.",
-        "localized": {
-          "ja": {
-            "label": "母集団の大きさ",
-            "help": "対象となる個体の数です (有限母集団修正。{@link epiSssimpleestc} を参照)。既定値:\n無限です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -588,37 +560,19 @@
         "order": 5,
         "label": "Error type",
         "help": "`\"relative\"` (default: the error is `epsilon` times `xbar`) or `\"absolute\"`.",
-        "localized": {
-          "ja": {
-            "label": "誤差の種類",
-            "help": "`\"relative\"` (既定: 誤差は `epsilon` 掛ける `xbar`) または `\"absolute\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "relative",
             "help": "Error is epsilon times xbar (default)",
-            "localized": {
-              "ja": {
-                "help": "誤差は epsilon に xbar を掛けた値 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "absolute",
             "help": "Error is epsilon itself",
-            "localized": {
-              "ja": {
-                "help": "誤差は epsilon そのもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -627,7 +581,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -639,17 +592,10 @@
         "order": 6,
         "label": "Return fractional size",
         "help": "Return the fractional sample size instead of rounding up. Default false.",
-        "localized": {
-          "ja": {
-            "label": "小数の標本サイズを返す",
-            "help": "切り上げずに小数の標本サイズを返します。既定値は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -661,17 +607,10 @@
         "order": 7,
         "label": "Confidence level",
         "help": "The confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定値は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

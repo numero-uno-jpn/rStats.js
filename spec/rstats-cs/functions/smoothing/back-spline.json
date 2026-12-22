@@ -216,16 +216,10 @@
         "order": 1,
         "label": "Spline to invert",
         "help": "Strictly monotone spline object to invert.",
-        "localized": {
-          "ja": {
-            "label": "逆変換するスプライン"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

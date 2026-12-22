@@ -540,17 +540,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The result of {@link lm } or {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link lm} または {@link glm} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -562,17 +555,10 @@
         "order": 2,
         "label": "Coefficients",
         "help": "The coefficients: 0-based indices into the coefficients kept, in the order given, or names (the coefficients kept\nwhose names are among them, in their order; unknown names give no row). Default: all.",
-        "localized": {
-          "ja": {
-            "label": "係数",
-            "help": "係数です。残した係数に対する 0 始まりの添字 (指定した順に並びます)、または名前です (名前は、残した係数のうちそれに含まれるものを、\nその順で使います。未知の名前は行を作りません)。既定: すべて。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -584,17 +570,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level, in [0, 1]. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -606,17 +585,10 @@
         "order": 4,
         "label": "Covariance estimator",
         "help": "See {@link CoeftestOptions}.",
-        "localized": {
-          "ja": {
-            "label": "共分散推定量",
-            "help": "{@link CoeftestOptions} を参照してください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -628,17 +600,10 @@
         "order": 5,
         "label": "Degrees of freedom",
         "help": "See {@link CoeftestOptions}.",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "{@link CoeftestOptions} を参照してください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

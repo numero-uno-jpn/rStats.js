@@ -155,15 +155,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Balancing weights",
-        "localized": {
-          "ja": {
-            "label": "釣り合いの重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

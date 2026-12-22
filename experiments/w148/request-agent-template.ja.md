@@ -46,7 +46,7 @@
 - **道具の注意:** `node scripts/fuzz-coverage.mjs --write-factors` はほかの分野の factors も書き換える。この塊の関数の項目だけを残し、ほかは土台のコミットに戻す
   (`python3 scripts/fuzz-factors-keep.py <土台の分野のファイルの写し> briefs/check-1.35.1/factors/<分野>.json <関数...>`)。test/comparisons.json に新しい関数を足したら、
   その後でもう一度 `node scripts/fuzz-coverage.mjs` を流す (足した関数が未照合になる。B3・B5 で漏れた)。
-  `node scripts/na-normalize.mjs` を引数なしで流さない
+  `node scripts/na-normalize.mjs` は引数なし (= `--check`) で確かめる。`--write` は判断待ちの行 (experiments/usage-na/log.md) も書くので、使ったら要らない行を戻す
 - **新しい export には デモの例**を demo/examples.json に足し (同じ分野の例の書式のまま)、R の値は `DEMO_ONLY=<id> npm run demo:r` で作る。
   NOT_IN_DEMO_YET や CHANGELOG の Unreleased で試験を通さない
 - **結果の表の新しいラベル**は src/format/ の 8 つの辞書 (locale.ts・ja・zh・ko・es・de・fr・pt) すべてに足す (短い語なので訳してよい)

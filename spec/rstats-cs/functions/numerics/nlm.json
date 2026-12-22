@@ -603,15 +603,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Objective function",
-        "localized": {
-          "ja": {
-            "label": "目的関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -622,15 +616,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Starting values",
-        "localized": {
-          "ja": {
-            "label": "初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -642,17 +630,10 @@
         "order": 3,
         "label": "Hessian at minimum",
         "help": "Also the hessian at the minimum (forward second differences). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "最小点のヘッセ行列",
-            "help": "最小点におけるヘッセ行列も返します (前進 2 階差分)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -664,17 +645,10 @@
         "order": 4,
         "label": "Typical parameter size",
         "help": "The typical size of each parameter. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "パラメータの典型的な大きさ",
-            "help": "各パラメータの典型的な大きさです。既定は `1` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -686,17 +660,10 @@
         "order": 5,
         "label": "Typical function size",
         "help": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
-        "localized": {
-          "ja": {
-            "label": "関数の典型的な大きさ",
-            "help": "最小点における f の典型的な大きさです。既定は 1、または開始点の |f| がそれより小さければその値です (R: 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -708,17 +675,10 @@
         "order": 6,
         "label": "Significant digits of f",
         "help": "The number of significant digits of f. Default `12`.",
-        "localized": {
-          "ja": {
-            "label": "f の有効桁数",
-            "help": "f の有効数字の桁数です。既定は `12` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -730,17 +690,10 @@
         "order": 7,
         "label": "Gradient tolerance",
         "help": "The tolerance of the scaled gradient. Default `1e-6`.",
-        "localized": {
-          "ja": {
-            "label": "勾配の許容誤差",
-            "help": "尺度化した勾配の許容誤差です。既定は `1e-6` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -752,17 +705,10 @@
         "order": 8,
         "label": "Maximum step",
         "help": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000).",
-        "localized": {
-          "ja": {
-            "label": "最大ステップ",
-            "help": "尺度化したステップの最大値です。既定は max(1000 sqrt(sum((p / typsize)^2)), 1000) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -774,17 +720,10 @@
         "order": 9,
         "label": "Minimum relative step",
         "help": "The smallest relative step. Default `1e-6`.",
-        "localized": {
-          "ja": {
-            "label": "最小相対ステップ",
-            "help": "相対ステップの最小値です。既定は `1e-6` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -796,17 +735,10 @@
         "order": 10,
         "label": "Iteration limit",
         "help": "The largest number of iterations. Default `100`.",
-        "localized": {
-          "ja": {
-            "label": "反復上限",
-            "help": "反復の最大回数です。既定は `100` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

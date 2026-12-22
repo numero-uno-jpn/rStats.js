@@ -438,16 +438,10 @@
         "order": 1,
         "label": "Seasonal period",
         "help": "Seasonal period; required and must be positive.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -459,16 +453,10 @@
         "order": 2,
         "label": "Number of harmonics",
         "help": "Number of Fourier harmonics; required and between 1 and frequency / 2.",
-        "localized": {
-          "ja": {
-            "label": "調和項の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -480,16 +468,10 @@
         "order": 3,
         "label": "Historical rows",
         "help": "Number of rows in the historical series; required.",
-        "localized": {
-          "ja": {
-            "label": "過去データの行数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -501,16 +483,10 @@
         "order": 4,
         "label": "Future rows",
         "help": "Number of future rows to generate instead of historical rows.",
-        "localized": {
-          "ja": {
-            "label": "将来の行数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -362,16 +362,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted meta-analysis model returned by {@link rma}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -383,50 +377,26 @@
         "order": 2,
         "label": "Interval type",
         "help": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM) or \"PL\" (profile likelihood). Default: \"GENQ\" for the estimators GENQ and\nGENQM, otherwise \"QP\".",
-        "localized": {
-          "ja": {
-            "label": "区間の種類",
-            "help": "区間の種類です: \"QP\" (Q プロファイル)、\"GENQ\" (当てはめの重みによる Jackson 2013 の一般化 Q 統計量の区間。GENQ と GENQM による当てはめで使えます)、または \"PL\" (プロファイル尤度)。既定は、推定量が GENQ と GENQM のとき \"GENQ\"、それ以外は \"QP\" です。"
-          }
-        },
         "choices": [
           {
             "value": "GENQ",
             "help": "Generalized Q-statistic interval using the fit's weights",
-            "localized": {
-              "ja": {
-                "help": "当てはめの重みを用いた一般化 Q 統計量の区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "QP",
             "help": "Q-profile interval",
-            "localized": {
-              "ja": {
-                "help": "Q プロファイルによる区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PL",
             "help": "Profile likelihood interval",
-            "localized": {
-              "ja": {
-                "help": "プロファイル尤度による区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -435,7 +405,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -447,17 +416,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

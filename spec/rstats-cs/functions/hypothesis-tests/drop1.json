@@ -1049,17 +1049,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit of {@link lm} or {@link glm} with a formula.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "式で当てはめた {@link lm} または {@link glm} です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1071,17 +1064,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "The data frame the fit was made from.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "当てはめに使ったデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1093,17 +1079,10 @@
         "order": 3,
         "label": "Known scale",
         "help": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R, the change of deviance\nover `scale` replaces the family's change of −2 log-likelihood in the AIC column (the current model's AIC is\nunchanged) and is the statistic of the `\"Chisq\"` test (named `\"scaled dev.\"`); the `\"F\"` test ignores it.",
-        "localized": {
-          "ja": {
-            "label": "既知の分散",
-            "help": "既知の残差分散 (lm) または分散パラメータ (glm) です。既定は 0 (なし) です。lm: 正のとき規準は Mallows の Cp になり、`\"Chisq\"` 検定は RSS の変化をこれで割ります。glm: 正のとき、R と同じく、逸脱度の変化を `scale` で割ったものが AIC の列での分布族の −2 対数尤度の変化に代わり (現在のモデルの AIC は変わりません)、`\"Chisq\"` 検定の統計量 (`\"scaled dev.\"` という名前) になります。`\"F\"` 検定はこれを無視します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1115,17 +1094,10 @@
         "order": 4,
         "label": "Scope formula",
         "help": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be added respecting\nmarginality are taken from it).",
-        "localized": {
-          "ja": {
-            "label": "対象の式",
-            "help": "調べる項です。`\"~ x1 + x2 + f\"` のような片側の式で与えます。drop1: 既定は周辺性を保って除ける項です。add1: 必須で、最大のモデルです (周辺性を保って加えられる項をここから取ります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1137,63 +1109,33 @@
         "order": 5,
         "label": "Test",
         "help": "A test column: `\"F\"` (lm; glm with an estimated dispersion), `\"Chisq\"` or `\"LRT\"` (the likelihood-ratio test of\nglm; for lm the change of RSS scaled by the residual variance), or `\"none\"` (default).",
-        "localized": {
-          "ja": {
-            "label": "検定",
-            "help": "検定の列です: `\"F\"` (lm、分散を推定する glm)、`\"Chisq\"` または `\"LRT\"` (glm の尤度比検定。lm では残差分散で割った RSS の変化)、または `\"none\"` (既定)。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "No test column (default)",
-            "localized": {
-              "ja": {
-                "help": "検定の列なし (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "LRT",
             "help": "Likelihood-ratio test for glm",
-            "localized": {
-              "ja": {
-                "help": "glm の尤度比検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "F",
             "help": "F test for lm or estimated-dispersion glm",
-            "localized": {
-              "ja": {
-                "help": "lm または分散推定の glm の F 検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Chisq",
             "help": "Chi-squared test on scaled change",
-            "localized": {
-              "ja": {
-                "help": "スケールした変化のカイ二乗検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1202,7 +1144,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1214,17 +1155,10 @@
         "order": 6,
         "label": "Penalty weight",
         "help": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
-        "localized": {
-          "ja": {
-            "label": "ペナルティの重み",
-            "help": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

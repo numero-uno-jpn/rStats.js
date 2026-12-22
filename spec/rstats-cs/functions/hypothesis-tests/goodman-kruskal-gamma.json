@@ -289,17 +289,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "A table of counts (nonnegative, finite) as an array of rows; rows and columns in their order.",
-        "localized": {
-          "ja": {
-            "label": "分割表",
-            "help": "度数の表 (非負の有限値) を、行の配列として与えます。行と列は、その並び順のまま使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -311,17 +304,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "Confidence level of `confInt`, in (0, 1). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "`confInt` の信頼水準。(0, 1) の範囲です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

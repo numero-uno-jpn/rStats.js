@@ -111,15 +111,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Smoothing kernel",
-        "localized": {
-          "ja": {
-            "label": "平滑化の核"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

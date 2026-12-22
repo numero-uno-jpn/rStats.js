@@ -1020,16 +1020,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to fit.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1041,17 +1035,10 @@
         "order": 2,
         "label": "Non-seasonal order",
         "help": "The non-seasonal order (p, d, q). Default (0, 0, 0).",
-        "localized": {
-          "ja": {
-            "label": "非季節次数",
-            "help": "季節でない次数 (p, d, q) です。既定は (0, 0, 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1063,17 +1050,10 @@
         "order": 3,
         "label": "Seasonal order",
         "help": "The seasonal order (P, D, Q); ignored at a frequency of 1 or below, as forecast's. Default (0, 0, 0).",
-        "localized": {
-          "ja": {
-            "label": "季節次数",
-            "help": "季節の次数 (P, D, Q) です。頻度が 1 以下では、forecast と同じく無視されます。既定は (0, 0, 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1085,17 +1065,10 @@
         "order": 4,
         "label": "Seasonal period",
         "help": "The seasonal period. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期",
-            "help": "季節の周期です。既定は 1。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1107,17 +1080,10 @@
         "order": 5,
         "label": "External regressors",
         "help": "The external regressors, one array per column.",
-        "localized": {
-          "ja": {
-            "label": "外部回帰変数",
-            "help": "外部の回帰変数です。1 列ごとに 1 つの配列で指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1129,17 +1095,10 @@
         "order": 6,
         "label": "Regressor names",
         "help": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ...",
-        "localized": {
-          "ja": {
-            "label": "回帰変数名",
-            "help": "回帰変数の名前です。既定は \"xreg\"、または \"xreg1\", \"xreg2\", ... です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1151,17 +1110,10 @@
         "order": 7,
         "label": "Include mean",
         "help": "Include a mean (only without differencing). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "平均を含める",
-            "help": "平均を含めます (差分がない場合のみ)。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1173,17 +1125,10 @@
         "order": 8,
         "label": "Include drift",
         "help": "Include a drift term (with one order of differencing). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "ドリフトを含める",
-            "help": "ドリフト項を含めます (差分が 1 次のとき)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1195,17 +1140,10 @@
         "order": 9,
         "label": "Include constant",
         "help": "Include a constant: a mean without differencing, a drift with one difference; `false` drops both.",
-        "localized": {
-          "ja": {
-            "label": "定数を含める",
-            "help": "定数を含めます: 差分がなければ平均、差分が 1 回ならドリフトです。`false` にするとどちらも除きます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1217,17 +1155,10 @@
         "order": 10,
         "label": "Box-Cox lambda",
         "help": "A Box-Cox lambda, or \"auto\" for {@link boxCoxLambda} between -0.9 and 2 (as R's).",
-        "localized": {
-          "ja": {
-            "label": "Box-Cox の lambda",
-            "help": "Box-Cox の lambda、または {@link boxCoxLambda} (-0.9 から 2。R と同じ) を使う場合は \"auto\" です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1239,17 +1170,10 @@
         "order": 11,
         "label": "Bias adjustment",
         "help": "Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "バイアス調整",
-            "help": "(`lambda` を使う場合に) 逆変換した予測値のバイアスを調整します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1261,50 +1185,26 @@
         "order": 12,
         "label": "Fitting method",
         "help": "The fitting method. Default `\"CSS-ML\"`.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ方法",
-            "help": "当てはめ方法です。既定は `\"CSS-ML\"`。"
-          }
-        },
         "choices": [
           {
             "value": "ML",
             "help": "Maximum likelihood fitting",
-            "localized": {
-              "ja": {
-                "help": "最尤法による当てはめ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "CSS-ML",
             "help": "CSS starting values, then maximum likelihood (default)",
-            "localized": {
-              "ja": {
-                "help": "CSS で初期値を求め、その後最尤法 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "CSS",
             "help": "Conditional sum of squares fitting",
-            "localized": {
-              "ja": {
-                "help": "条件付き平方和による当てはめ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1313,7 +1213,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

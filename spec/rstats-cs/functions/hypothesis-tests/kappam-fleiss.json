@@ -328,16 +328,10 @@
         "order": 1,
         "label": "Ratings",
         "help": "- An n × m matrix (array of rows): the ratings of the m raters for each of the n subjects.",
-        "localized": {
-          "ja": {
-            "label": "評定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -349,17 +343,10 @@
         "order": 2,
         "label": "Conger's exact kappa",
         "help": "Conger's exact kappa instead of Fleiss' (no test is then given). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "Conger の正確な κ",
-            "help": "Fleiss の κ の代わりに Conger の正確な κ を求めます (このとき検定は求めません)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -502,17 +502,10 @@
         "order": 1,
         "label": "Statistical result",
         "help": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
-        "localized": {
-          "ja": {
-            "label": "統計結果",
-            "help": "保存された値を APA 形式の文に整形する、対応済みの統計結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -524,24 +517,12 @@
         "order": 2,
         "label": "Report style",
         "help": "APA 7 result wording and number conventions. Default \"apa\".",
-        "localized": {
-          "ja": {
-            "label": "レポートの形式",
-            "help": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は \"apa\" です。"
-          }
-        },
         "choices": [
           {
             "value": "apa",
             "help": "APA 7 wording and number conventions",
-            "localized": {
-              "ja": {
-                "help": "APA 第 7 版に準拠した文言と数値表記"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -550,7 +531,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -562,17 +542,10 @@
         "order": 3,
         "label": "Report language",
         "help": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
-        "localized": {
-          "ja": {
-            "label": "レポートの言語",
-            "help": "組み込みの 8 つの言語のいずれかです。それ以外の言語タグでは、レポートの文言に英語を使用します。既定は英語です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -584,37 +557,19 @@
         "order": 4,
         "label": "Output format",
         "help": "Plain text (default) or Markdown with statistical symbols italicized.",
-        "localized": {
-          "ja": {
-            "label": "出力形式",
-            "help": "プレーンテキスト (既定) または統計記号をイタリック体にした Markdown です。"
-          }
-        },
         "choices": [
           {
             "value": "text",
             "help": "Plain text output (default)",
-            "localized": {
-              "ja": {
-                "help": "プレーンテキスト出力 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "markdown",
             "help": "Markdown with statistical symbols in italics",
-            "localized": {
-              "ja": {
-                "help": "統計記号をイタリック体にした Markdown"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -623,7 +578,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -635,17 +589,10 @@
         "order": 5,
         "label": "Decimal places",
         "help": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
-        "localized": {
-          "ja": {
-            "label": "小数点以下の桁数",
-            "help": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -657,17 +604,10 @@
         "order": 6,
         "label": "p-value decimal places",
         "help": "Decimal places for exact p-values (2 or 3; default 3).",
-        "localized": {
-          "ja": {
-            "label": "p 値の小数点以下の桁数",
-            "help": "正確な p 値の小数点以下の桁数です (2 または 3、既定は 3)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -679,37 +619,19 @@
         "order": 7,
         "label": "Pooled estimate",
         "help": "Required for MetaResult: choose the common- or random-effects estimate.",
-        "localized": {
-          "ja": {
-            "label": "統合推定値",
-            "help": "MetaResult では必須です。共通効果モデルまたは変量効果モデルの推定値を選択します。"
-          }
-        },
         "choices": [
           {
             "value": "common",
             "help": "Common-effects estimate",
-            "localized": {
-              "ja": {
-                "help": "共通効果モデルの推定値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "random",
             "help": "Random-effects estimate",
-            "localized": {
-              "ja": {
-                "help": "変量効果モデルの推定値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -718,7 +640,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -730,17 +651,10 @@
         "order": 8,
         "label": "Effect size",
         "help": "An effect-size result explicitly associated by the caller with the primary result.",
-        "localized": {
-          "ja": {
-            "label": "効果量",
-            "help": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -752,50 +666,26 @@
         "order": 9,
         "label": "Exponentiate estimates",
         "help": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
-        "localized": {
-          "ja": {
-            "label": "推定値の指数変換",
-            "help": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は auto です。"
-          }
-        },
         "choices": [
           {
             "value": "auto",
             "help": "Automatic choice (default)",
-            "localized": {
-              "ja": {
-                "help": "自動判定 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "always",
             "help": "Always exponentiate TE and confidence limits",
-            "localized": {
-              "ja": {
-                "help": "TE と信頼限界を常に指数変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "never",
             "help": "Never exponentiate; keep stored scale",
-            "localized": {
-              "ja": {
-                "help": "指数変換せず、保存された尺度のまま表示"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -804,7 +694,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -143,16 +143,10 @@
         "order": 1,
         "label": "Network fit",
         "help": "Result returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "ネットワークの当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

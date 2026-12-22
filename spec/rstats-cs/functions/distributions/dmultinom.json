@@ -469,16 +469,10 @@
         "order": 1,
         "label": "Counts",
         "help": "- Counts, a vector of K non-negative integers.",
-        "localized": {
-          "ja": {
-            "label": "度数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -490,16 +484,10 @@
         "order": 2,
         "label": "Category weights",
         "help": "- Category weights, K finite non-negative numbers, not all 0 (divided by their sum).",
-        "localized": {
-          "ja": {
-            "label": "カテゴリの重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -511,17 +499,10 @@
         "order": 3,
         "label": "Total count",
         "help": "Total number of objects; defaults to the sum of `x` (it must equal it, as in R).",
-        "localized": {
-          "ja": {
-            "label": "総数",
-            "help": "総数。既定値は `x` の和です (R と同じく、この値は和と一致していなければなりません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -533,17 +514,10 @@
         "order": 4,
         "label": "Return log probability",
         "help": "If `true`, return the log probability. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率を返す",
-            "help": "`true` の場合は、対数確率を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -343,16 +343,10 @@
         "order": 1,
         "label": "Sequence",
         "help": "Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.",
-        "localized": {
-          "ja": {
-            "label": "値の系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,49 +357,26 @@
         "widget": "select",
         "order": 2,
         "label": "Alternative hypothesis",
-        "localized": {
-          "ja": {
-            "label": "対立仮説"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided test, the default",
-            "localized": {
-              "ja": {
-                "help": "両側検定（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided test for fewer runs than expected",
-            "localized": {
-              "ja": {
-                "help": "期待より少ないランに対する片側検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided test for more runs than expected",
-            "localized": {
-              "ja": {
-                "help": "期待より多いランに対する片側検定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -413,7 +384,6 @@
           "argument": "scaffold",
           "choices": "llm",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

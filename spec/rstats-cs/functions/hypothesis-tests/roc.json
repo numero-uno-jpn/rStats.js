@@ -951,17 +951,10 @@
         "order": 1,
         "label": "Response",
         "help": "The outcome: numbers, strings or booleans (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "応答",
-            "help": "応答です。数値、文字列、真偽値のいずれかです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -973,17 +966,10 @@
         "order": 2,
         "label": "Predictor",
         "help": "The predictor, numeric, of the same length (`NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "説明変数",
-            "help": "数値の説明変数です。同じ長さで、欠測値は `NaN` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -995,17 +981,10 @@
         "order": 3,
         "label": "Response levels",
         "help": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
-        "localized": {
-          "ja": {
-            "label": "応答の水準",
-            "help": "応答の対照と症例の水準を、この順に指定します (数値、文字列、真偽値で、R が文字列として比べるのと同じく比較します)。\n既定: 応答の水準を並べ替えたもののうち最初の 2 つ (数値は数の順、文字列はコードポイント順、`false` は `true` より前)。\n`{ controls, cases }` の形式では指定できません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1017,50 +996,26 @@
         "order": 4,
         "label": "Direction",
         "help": "`\"auto\"` (default): `\"<\"` when the median of the controls is at most the median of the cases, else `\">\"`\n(pROC's rule: the AUC can then be below 0.5). `\"<\"`: the cases have the higher values; `\">\"`: the lower values.",
-        "localized": {
-          "ja": {
-            "label": "方向",
-            "help": "`\"auto\"` (既定): 対照の中央値が症例の中央値以下なら `\"<\"`、そうでなければ `\">\"` です。\n(pROC の規則。この場合 AUC は 0.5 を下回ることがあります)。`\"<\"` は症例の値が高いこと、`\">\"` は低いことを表します。"
-          }
-        },
         "choices": [
           {
             "value": "auto",
             "help": "Infer from the medians of controls and cases",
-            "localized": {
-              "ja": {
-                "help": "対照と症例の中央値から推定します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "<",
             "help": "Cases have the higher predictor values",
-            "localized": {
-              "ja": {
-                "help": "症例の説明変数の値が高いことを表します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": ">",
             "help": "Cases have the lower predictor values",
-            "localized": {
-              "ja": {
-                "help": "症例の説明変数の値が低いことを表します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1069,7 +1024,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1081,17 +1035,10 @@
         "order": 5,
         "label": "Remove missing values",
         "help": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を除外",
-            "help": "欠測値のある応答または説明変数の観測値を除外します (既定は `true`)。`false` にすると、欠測値はエラーになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1103,17 +1050,10 @@
         "order": 6,
         "label": "Formula",
         "help": "`\"response ~ predictor\"`.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"response ~ predictor\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1125,17 +1065,10 @@
         "order": 7,
         "label": "Data",
         "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1147,17 +1080,10 @@
         "order": 8,
         "label": "Samples",
         "help": "The two samples.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "2 つの標本です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

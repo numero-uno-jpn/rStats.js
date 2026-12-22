@@ -374,16 +374,10 @@
         "order": 1,
         "label": "Time series values",
         "help": "Numeric time series in which missing values are to be interpolated.",
-        "localized": {
-          "ja": {
-            "label": "時系列の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -394,15 +388,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Seasonal period",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

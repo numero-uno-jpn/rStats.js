@@ -28,8 +28,8 @@
  * - error (per error condition): the trigger call must throw an error of the library whose message matches the claimed
  *   fragment (messageMatches). No throw: refuted. Another error, an engine error ("Cannot read properties"), a setup
  *   call that throws or a timeout: unverifiable. The message is recorded (observedMessage).
- * - label / choice (mechanical, no run): both languages, lengths (en <= 48, ja <= 24 characters for labels), Japanese
- *   script in ja, no placeholder text, no obvious type contradiction. A passing label is counted verified-mechanical
+ * - label / choice (mechanical, no run): the English text (the translations are checked by locales.mjs), its length
+ *   (<= 48 characters for labels, <= 140 for choices), no placeholder text, no obvious type contradiction. A passing label is counted verified-mechanical
  *   and keeps provenance llm (verified means checked by running); a failing one is removed.
  * Output: <dir>/verify-summary.json and <dir>/verify-summary.md; the contracts in <dir> are updated (unless --no-write).
  */
@@ -150,15 +150,13 @@ vi.mock(${JSON.stringify(join(ROOT, impl.source))}, async (importOriginal) => {
 // ---------------------------------------------------------------------------------------------------------------
 // Claims.
 
-const PLACEHOLDER = /\b(TODO|TBD|FIXME|placeholder|lorem)\b|\?\?|<[^>]*>|\.\.\.|…|^label$|^ラベル$/i;
+const PLACEHOLDER = /\b(TODO|TBD|FIXME|placeholder|lorem)\b|\?\?|<[^>]*>|\.\.\.|…|^label$/i;
 function checkLabel(ctl, node) {
-  const en = ctl.label ?? "", jaLabel = ctl.localized?.ja?.label ?? "";
+  const en = ctl.label ?? "";
   const problems = [];
-  if (!en.trim() || !jaLabel.trim()) problems.push("missing language");
+  if (!en.trim()) problems.push("missing label");
   if (en.length > 48) problems.push(`en too long (${en.length})`);
-  if ([...jaLabel].length > 24) problems.push(`ja too long (${[...jaLabel].length})`);
-  if (jaLabel && !/[぀-ヿ㐀-鿿]/.test(jaLabel)) problems.push("ja has no Japanese script");
-  if (PLACEHOLDER.test(en) || PLACEHOLDER.test(jaLabel)) problems.push("placeholder text");
+  if (PLACEHOLDER.test(en)) problems.push("placeholder text");
   const t = (node.tsType ?? "").replace(/\s*\|\s*undefined/g, "");
   if (t === "boolean" && /^(number|count|size|level|value|amount) of\b/i.test(en)) problems.push("number label on a boolean");
   if (t === "number" && /^(use|whether|enable|disable|show|include)\b/i.test(en)) problems.push("switch label on a number");
@@ -166,9 +164,8 @@ function checkLabel(ctl, node) {
 }
 function checkChoice(ch) {
   const problems = [];
-  if (!ch.help?.trim() || !ch.localized?.ja?.help?.trim()) problems.push("missing language");
-  if (ch.localized?.ja?.help && !/[぀-ヿ㐀-鿿]/.test(ch.localized.ja.help)) problems.push("ja has no Japanese script");
-  if (PLACEHOLDER.test(ch.help ?? "") || PLACEHOLDER.test(ch.localized?.ja?.help ?? "")) problems.push("placeholder text");
+  if (!ch.help?.trim()) problems.push("missing description");
+  if (PLACEHOLDER.test(ch.help ?? "")) problems.push("placeholder text");
   if ((ch.help ?? "").length > 140) problems.push("en too long");
   return problems;
 }
@@ -237,8 +234,8 @@ export async function verifyFunction(spec, answers, bundlePath, opts = {}) {
     const c = controls.find((x) => x.path === ctl.argument);
     if (ctl.provenance?.label === "llm") {
       const problems = checkLabel(ctl, c?.node ?? {});
-      claims.push({ kind: "label", path: ctl.argument, outcome: problems.length ? "refuted" : "verified", note: problems.join("; "), en: ctl.label, ja: ctl.localized?.ja?.label });
-      if (problems.length && opts.write) { delete ctl.label; if (ctl.localized?.ja) delete ctl.localized.ja.label; ctl.provenance.label = undefined; }
+      claims.push({ kind: "label", path: ctl.argument, outcome: problems.length ? "refuted" : "verified", note: problems.join("; "), en: ctl.label });
+      if (problems.length && opts.write) { delete ctl.label; ctl.provenance.label = undefined; }
     }
     for (const ch of ctl.choices ?? []) {
       if (ch.provenance?.help !== "llm") continue;

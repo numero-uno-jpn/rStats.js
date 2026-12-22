@@ -209,17 +209,10 @@
         "order": 1,
         "label": "QR decomposition",
         "help": "A QR decomposition from {@link qr}.",
-        "localized": {
-          "ja": {
-            "label": "QR 分解",
-            "help": "{@link qr} が返す QR 分解です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -231,17 +224,10 @@
         "order": 2,
         "label": "Vector y",
         "help": "A vector with as many elements as the decomposed matrix has rows.",
-        "localized": {
-          "ja": {
-            "label": "ベクトル y",
-            "help": "ベクトルです。要素数は分解した行列の行数と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

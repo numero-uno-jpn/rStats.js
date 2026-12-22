@@ -189,17 +189,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成個数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -211,17 +204,10 @@
         "order": 2,
         "label": "First shape parameter",
         "help": "First shape parameter.",
-        "localized": {
-          "ja": {
-            "label": "第1形状パラメータ",
-            "help": "第 1 形状パラメータ。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -233,17 +219,10 @@
         "order": 3,
         "label": "Second shape parameter",
         "help": "Second shape parameter.",
-        "localized": {
-          "ja": {
-            "label": "第2形状パラメータ",
-            "help": "第 2 形状パラメータ。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -254,15 +233,9 @@
         "widget": "number-input",
         "order": 4,
         "label": "Non-centrality parameter",
-        "localized": {
-          "ja": {
-            "label": "非心パラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

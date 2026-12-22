@@ -220,17 +220,10 @@
         "order": 1,
         "label": "Survival fit",
         "help": "A fit returned by {@link survreg}.",
-        "localized": {
-          "ja": {
-            "label": "生存回帰の当てはめ",
-            "help": "{@link survreg} が返した当てはめ結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -242,128 +235,68 @@
         "order": 2,
         "label": "Residual type",
         "help": "The kind of residual. Default `\"response\"`.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "残差の種類です。既定は `\"response\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "deviance",
             "help": "Deviance residuals of each observation",
-            "localized": {
-              "ja": {
-                "help": "各観測値の逸脱度残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "working",
             "help": "Working residuals of each observation",
-            "localized": {
-              "ja": {
-                "help": "各観測値の作業残差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Response residuals (default)",
-            "localized": {
-              "ja": {
-                "help": "応答残差（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "dfbeta",
             "help": "Influence of each case on the coefficients",
-            "localized": {
-              "ja": {
-                "help": "各ケースが係数に与える影響"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "dfbetas",
             "help": "Standardised influence of each case on the coefficients",
-            "localized": {
-              "ja": {
-                "help": "各ケースが係数に与える標準化された影響"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ldcase",
             "help": "Likelihood displacement for each case",
-            "localized": {
-              "ja": {
-                "help": "各ケースの尤度変位"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ldresp",
             "help": "Likelihood displacement for each response",
-            "localized": {
-              "ja": {
-                "help": "各応答の尤度変位"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ldshape",
             "help": "Likelihood displacement for the shape parameter",
-            "localized": {
-              "ja": {
-                "help": "形状パラメータの尤度変位"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "matrix",
             "help": "Matrix of residual diagnostics",
-            "localized": {
-              "ja": {
-                "help": "残差診断の行列"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -372,7 +305,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -384,17 +316,10 @@
         "order": 3,
         "label": "Weight residuals",
         "help": "Multiply the residuals by the case weights. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "残差に重みを掛ける",
-            "help": "残差に観測値の重みを掛けます。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

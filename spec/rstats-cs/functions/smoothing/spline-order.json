@@ -108,16 +108,10 @@
         "order": 1,
         "label": "Spline object",
         "help": "Spline object whose order is returned.",
-        "localized": {
-          "ja": {
-            "label": "スプラインオブジェクト"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

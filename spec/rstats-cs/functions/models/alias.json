@@ -202,16 +202,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Fitted linear model whose coefficient aliasing is examined.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -222,15 +216,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Complete aliasing",
-        "localized": {
-          "ja": {
-            "label": "完全な別名関係"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -241,15 +229,9 @@
         "widget": "checkbox",
         "order": 3,
         "label": "Estimate correlations",
-        "localized": {
-          "ja": {
-            "label": "推定値の相関"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

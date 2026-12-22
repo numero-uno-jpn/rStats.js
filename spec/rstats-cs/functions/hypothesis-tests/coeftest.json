@@ -341,17 +341,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The result of {@link lm } or {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link lm} または {@link glm} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,17 +356,10 @@
         "order": 2,
         "label": "Covariance matrix",
         "help": "The covariance of the coefficients. Default: the fit's own (R's `vcov(fit)`), with NaN for aliased coefficients.",
-        "localized": {
-          "ja": {
-            "label": "共分散行列",
-            "help": "係数の共分散です。既定: 当てはめ自身の共分散 (R の `vcov(fit)`)。縮退した係数については NaN になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -385,17 +371,10 @@
         "order": 3,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom of the t tests. Default: the residual degrees of freedom for an lm fit and `Infinity` (z tests)\nfor a glm fit, of every family (lmtest's default; `glmSummary` uses t tests for the families with an estimated\ndispersion). A value that is not positive and finite gives z tests.",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "t 検定の自由度です。既定: lm の当てはめでは残差の自由度、glm の当てはめでは、すべての分布族について `Infinity` (z 検定) です\n(lmtest と同じ既定です。`glmSummary` は、\n分散パラメータを推定する分布族では t 検定を使います)。正で有限でない値は z 検定になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

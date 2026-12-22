@@ -495,16 +495,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Numeric predictor values.",
-        "localized": {
-          "ja": {
-            "label": "予測変数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,17 +510,10 @@
         "order": 2,
         "label": "Number of columns",
         "help": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given).",
-        "localized": {
-          "ja": {
-            "label": "列の数",
-            "help": "列の数です (x の分位点に内部の結び目を選びます。`knots` を与えたときは無視されます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -538,17 +525,10 @@
         "order": 3,
         "label": "Interior knots",
         "help": "The interior knots.",
-        "localized": {
-          "ja": {
-            "label": "内部の結び目",
-            "help": "内部の結び目です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -560,17 +540,10 @@
         "order": 4,
         "label": "Polynomial degree",
         "help": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`.",
-        "localized": {
-          "ja": {
-            "label": "多項式の次数",
-            "help": "bs のみ: 区分多項式の次数です (R と同じく整数に切り捨てます)。既定は `3` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -582,17 +555,10 @@
         "order": 5,
         "label": "Include intercept",
         "help": "Include the first B-spline (an intercept column). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "最初の B スプライン (切片の列) を含めます。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -604,17 +570,10 @@
         "order": 6,
         "label": "Boundary knots",
         "help": "The boundary knots. Default: the range of the non-missing x.",
-        "localized": {
-          "ja": {
-            "label": "境界の結び目",
-            "help": "境界の結び目です。既定は、欠測でない x の範囲です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -626,17 +585,10 @@
         "order": 7,
         "label": "Warn outside boundary",
         "help": "bs only: warn when x is outside the boundary knots. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "境界外で警告",
-            "help": "bs のみ: x が境界の結び目の外にあるときに警告します。既定は `true` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

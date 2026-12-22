@@ -438,16 +438,10 @@
         "order": 1,
         "label": "Fitted network",
         "help": "Result returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済みネットワーク"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -458,15 +452,9 @@
         "widget": "text-input",
         "order": 2,
         "label": "Inactive treatment",
-        "localized": {
-          "ja": {
-            "label": "非活性の処置"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -477,15 +465,9 @@
         "widget": "text-input",
         "order": 3,
         "label": "Separator",
-        "localized": {
-          "ja": {
-            "label": "区切り文字"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

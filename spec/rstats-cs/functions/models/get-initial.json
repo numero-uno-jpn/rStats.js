@@ -232,16 +232,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Nonlinear-model formula containing a self-starting model.",
-        "localized": {
-          "ja": {
-            "label": "モデル式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -253,16 +247,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "Data frame supplying the variables used by the formula.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

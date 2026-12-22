@@ -305,15 +305,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Fitted spline",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -324,15 +318,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "New x values",
-        "localized": {
-          "ja": {
-            "label": "新しい x の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -344,17 +332,10 @@
         "order": 3,
         "label": "Derivative order",
         "help": "The derivative: 0 (default), 1, 2 or 3 (and higher, which are 0).",
-        "localized": {
-          "ja": {
-            "label": "導関数の階数",
-            "help": "導関数の階数です。0 (既定)、1、2、3 です (それより高い階数は 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

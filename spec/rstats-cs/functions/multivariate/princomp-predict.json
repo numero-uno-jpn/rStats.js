@@ -149,16 +149,10 @@
         "order": 1,
         "label": "Fitted princomp result",
         "help": "Fitted principal-components result returned by {@link princomp}.",
-        "localized": {
-          "ja": {
-            "label": "princomp の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -170,16 +164,10 @@
         "order": 2,
         "label": "New observations",
         "help": "New observations with columns in the same order as the fitted data; a vector is treated as one row.",
-        "localized": {
-          "ja": {
-            "label": "新しい観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

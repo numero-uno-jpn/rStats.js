@@ -828,16 +828,10 @@
         "order": 1,
         "label": "Weights",
         "help": "- a fitted `WeightitResult` or a vector of weights.",
-        "localized": {
-          "ja": {
-            "label": "重み"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -849,17 +843,10 @@
         "order": 2,
         "label": "Trimming quantile or count",
         "help": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
-        "localized": {
-          "ja": {
-            "label": "抑える分位点または個数",
-            "help": "1 未満のとき: 重みを抑える分位点 (type 3) です (0.99 なら上位 1% を抑えます。R と同じく 0.5 未満は 1 − `at` と読みます)。1 以上のとき: 次に大きい重みにそろえる、最も大きい重みの個数です (単位の数の半分を超えるときは単位の数から `at` を引いた数と読み、単位の数以上なら R の警告を出して切り詰めません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -871,17 +858,10 @@
         "order": 3,
         "label": "Trim lower tail too",
         "help": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
-        "localized": {
-          "ja": {
-            "label": "下側も抑える",
-            "help": "分位点 1 − `at` より小さい重み (または `at` 個の最も小さい重み) もその値まで引き上げます。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -893,17 +873,10 @@
         "order": 4,
         "label": "Treatment indicator",
         "help": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
-        "localized": {
-          "ja": {
-            "label": "処置指標",
-            "help": "重みのベクトルだけを渡すときの処置で、weightit の `tr` と同じく 0/1 または真偽値です (意味を持つのは焦点となる\n群があるときだけで、ベクトルにはそれがありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -915,17 +888,10 @@
         "order": 5,
         "label": "Treatment level values",
         "help": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
-        "localized": {
-          "ja": {
-            "label": "処置の水準の値",
-            "help": "`treat` の値を順に並べたもので、`{ treat: [<control value>, <treated value>] }` です。weightit の `levels.tr` と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

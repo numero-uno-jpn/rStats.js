@@ -206,15 +206,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Input vector",
-        "localized": {
-          "ja": {
-            "label": "入力ベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -225,15 +219,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Window width",
-        "localized": {
-          "ja": {
-            "label": "窓の幅 k"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

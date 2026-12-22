@@ -433,16 +433,10 @@
         "order": 1,
         "label": "Number of observations",
         "help": "Number of observations to generate.",
-        "localized": {
-          "ja": {
-            "label": "観測数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -454,17 +448,10 @@
         "order": 2,
         "label": "Control class probabilities",
         "help": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
-        "localized": {
-          "ja": {
-            "label": "対照群の区分確率",
-            "help": "各ブロックの対照群の分布で、順序のある区分の確率です (1 つの配列、またはブロックごとに 1 つ)。既定は連続の対照群で (0, 1) の一様分布 (rfree1way)、または等確率の n 個の区分 (powerFree1wayTest、R の rep(1 / n, n))。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -476,17 +463,10 @@
         "order": 3,
         "label": "Group size ratio",
         "help": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "群の大きさの比",
-            "help": "最初の群を除く各群の、対照群に対する大きさです: 1 つの値、または最初の群の後の群ごとに 1 つ (R と同じ)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -498,17 +478,10 @@
         "order": 4,
         "label": "Number of blocks",
         "help": "The number of blocks. Default: the number of `prob` arrays, or 1.",
-        "localized": {
-          "ja": {
-            "label": "ブロック数",
-            "help": "ブロックの数です。既定は `prob` の配列の数、または 1。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -520,17 +493,10 @@
         "order": 5,
         "label": "Block size ratio",
         "help": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "ブロックの大きさの比",
-            "help": "最初のブロックの後の各ブロックの、最初のブロックに対する大きさです: 1 つの値 (最初のブロックの後のブロックに循環して使います)、または最初のブロックの後のブロックごとに 1 つ (R と同じ)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -542,17 +508,10 @@
         "order": 6,
         "label": "Group shifts",
         "help": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
-        "localized": {
-          "ja": {
-            "label": "群のずれ",
-            "help": "最初より後の群の真のずれです (群ごとに 1 つ)。既定は `0` (2 群)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -564,63 +523,33 @@
         "order": 7,
         "label": "Link function",
         "help": "The link. Default `\"logit\"`.",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "リンクです。既定は `\"logit\"`。"
-          }
-        },
         "choices": [
           {
             "value": "logit",
             "help": "Logistic link (default)",
-            "localized": {
-              "ja": {
-                "help": "ロジスティックリンク (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Normal-quantile link",
-            "localized": {
-              "ja": {
-                "help": "正規分位点リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cloglog",
             "help": "Complementary log-log link",
-            "localized": {
-              "ja": {
-                "help": "補完対数対数リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglog",
             "help": "Log-log link",
-            "localized": {
-              "ja": {
-                "help": "対数対数リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -629,7 +558,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

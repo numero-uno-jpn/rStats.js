@@ -479,16 +479,10 @@
         "order": 1,
         "label": "Two-way table",
         "help": "Numeric two-way table to decompose into row effects, column effects, and residuals.",
-        "localized": {
-          "ja": {
-            "label": "2 元表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -500,17 +494,10 @@
         "order": 2,
         "label": "Tolerance",
         "help": "The relative tolerance on the sum of absolute residuals. Default `0.01`.",
-        "localized": {
-          "ja": {
-            "label": "許容誤差",
-            "help": "残差の絶対値の和に対する相対許容誤差です。既定は `0.01` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -522,17 +509,10 @@
         "order": 3,
         "label": "Maximum iterations",
         "help": "The largest number of iterations. Default `10`.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "反復の最大回数です。既定は `10` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -544,17 +524,10 @@
         "order": 4,
         "label": "Ignore missing values",
         "help": "Ignore missing values in the medians (their residuals stay NaN). Default `false`: an error.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を無視",
-            "help": "中央値の計算で欠測値を無視します (その残差は NaN のままです)。既定は `false` で、エラーになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

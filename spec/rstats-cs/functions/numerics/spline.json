@@ -517,15 +517,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "x values",
-        "localized": {
-          "ja": {
-            "label": "x の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -536,15 +530,9 @@
         "widget": "numeric-vector-input",
         "order": 2,
         "label": "y values",
-        "localized": {
-          "ja": {
-            "label": "y の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -556,17 +544,10 @@
         "order": 3,
         "label": "Number of points",
         "help": "Number of equally spaced points from `xmin` to `xmax`. Default `3 * x.length`.",
-        "localized": {
-          "ja": {
-            "label": "点の数",
-            "help": "`xmin` から `xmax` までの等間隔の点の数です。既定: `3 * x.length` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,63 +559,33 @@
         "order": 4,
         "label": "Spline method",
         "help": "`\"fmm\"` (default), `\"natural\"`, `\"periodic\"` or `\"hyman\"`.",
-        "localized": {
-          "ja": {
-            "label": "スプラインの方法",
-            "help": "`\"fmm\"` (既定)、`\"natural\"`、`\"periodic\"`、または `\"hyman\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "fmm",
             "help": "Forsythe-Malcolm-Moler cubic (default)",
-            "localized": {
-              "ja": {
-                "help": "Forsythe-Malcolm-Moler の 3 次（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "natural",
             "help": "Natural spline with zero second derivatives at the ends",
-            "localized": {
-              "ja": {
-                "help": "端点で 2 次導関数を 0 とする自然スプライン"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "periodic",
             "help": "Periodic spline; first and last y should match",
-            "localized": {
-              "ja": {
-                "help": "周期スプライン。最初と最後の y は一致させます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "hyman",
             "help": "Monotonicity-preserving spline (Hyman filter)",
-            "localized": {
-              "ja": {
-                "help": "単調性を保つスプライン（Hyman フィルター）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -643,7 +594,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -655,17 +605,10 @@
         "order": 5,
         "label": "Minimum x",
         "help": "Left end of the equally spaced points. Default: the smallest `x`.",
-        "localized": {
-          "ja": {
-            "label": "x の最小値",
-            "help": "等間隔の点の左端です。既定: 最小の `x` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -677,17 +620,10 @@
         "order": 6,
         "label": "Maximum x",
         "help": "Right end of the equally spaced points. Default: the largest `x`.",
-        "localized": {
-          "ja": {
-            "label": "x の最大値",
-            "help": "等間隔の点の右端です。既定: 最大の `x` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -699,17 +635,10 @@
         "order": 7,
         "label": "Output points",
         "help": "Points to interpolate at (then `n`, `xmin` and `xmax` are not used).",
-        "localized": {
-          "ja": {
-            "label": "出力する点",
-            "help": "補間する点です (この場合、`n`、`xmin`、`xmax` は使われません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -721,17 +650,10 @@
         "order": 8,
         "label": "Tie handling",
         "help": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
-        "localized": {
-          "ja": {
-            "label": "同順位の扱い",
-            "help": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

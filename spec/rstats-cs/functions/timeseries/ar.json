@@ -813,16 +813,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Univariate time-series observations used to fit the autoregressive process.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -834,62 +828,33 @@
         "order": 2,
         "label": "Estimation method",
         "help": "Estimation method: Yule-Walker, Burg, ordinary least squares, or maximum likelihood.",
-        "localized": {
-          "ja": {
-            "label": "推定法"
-          }
-        },
         "choices": [
           {
             "value": "yule-walker",
             "help": "Yule-Walker autocovariance estimation (default)",
-            "localized": {
-              "ja": {
-                "help": "Yule-Walker 法 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "burg",
             "help": "Burg's algorithm",
-            "localized": {
-              "ja": {
-                "help": "Burg 法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ols",
             "help": "Ordinary least squares regression",
-            "localized": {
-              "ja": {
-                "help": "通常の最小二乗法 (OLS)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "mle",
             "help": "Maximum likelihood via arima0",
-            "localized": {
-              "ja": {
-                "help": "最尤法 (arima0 による)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -898,7 +863,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -910,16 +874,10 @@
         "order": 3,
         "label": "Maximum order",
         "help": "Largest autoregressive order considered when selecting by AIC.",
-        "localized": {
-          "ja": {
-            "label": "最大次数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -931,16 +889,10 @@
         "order": 4,
         "label": "Select order by AIC",
         "help": "Whether to choose the order by AIC; false fits the maximum order.",
-        "localized": {
-          "ja": {
-            "label": "AIC で次数を選択"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -952,16 +904,10 @@
         "order": 5,
         "label": "Subtract sample mean",
         "help": "Whether to subtract the sample mean before estimating autoregressive coefficients.",
-        "localized": {
-          "ja": {
-            "label": "標本平均を引く"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -973,16 +919,10 @@
         "order": 6,
         "label": "Autocovariance convention",
         "help": "Autocovariance denominator convention used by Yule-Walker estimation.",
-        "localized": {
-          "ja": {
-            "label": "自己共分散の規約"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

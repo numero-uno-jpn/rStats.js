@@ -321,16 +321,10 @@
         "order": 1,
         "label": "Seasonal period",
         "help": "Seasonal period; required and must exceed 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -342,16 +336,10 @@
         "order": 2,
         "label": "Historical rows",
         "help": "Number of historical rows; required.",
-        "localized": {
-          "ja": {
-            "label": "過去の行数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,16 +351,10 @@
         "order": 3,
         "label": "Start position",
         "help": "Cycle position of the first row (1-based). Default 1.",
-        "localized": {
-          "ja": {
-            "label": "開始位置"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -384,16 +366,10 @@
         "order": 4,
         "label": "Future rows",
         "help": "Number of future rows to generate instead of historical rows.",
-        "localized": {
-          "ja": {
-            "label": "将来の行数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

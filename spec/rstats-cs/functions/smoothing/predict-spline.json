@@ -322,16 +322,10 @@
         "order": 1,
         "label": "Spline object",
         "help": "Spline object to evaluate.",
-        "localized": {
-          "ja": {
-            "label": "スプラインオブジェクト"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -343,16 +337,10 @@
         "order": 2,
         "label": "Evaluation points",
         "help": "Predictor values at which to evaluate the spline.",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,15 +351,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Derivative order",
-        "localized": {
-          "ja": {
-            "label": "微分次数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -195,16 +195,10 @@
         "order": 1,
         "label": "Sample data",
         "help": "Numeric sample used to estimate the normal-reference bandwidth.",
-        "localized": {
-          "ja": {
-            "label": "標本データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

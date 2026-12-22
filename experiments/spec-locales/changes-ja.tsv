@@ -1,0 +1,695 @@
+id	before	after
+Anova:options.type:label	検定の型	検定の種類
+IQR:x:help	数値の標本。	数値標本。
+SSasymp:input:label	入力値	説明変数の値
+SSasympOff:input:label	入力値	説明変数の値
+SSasympOrig:input:label	予測変数の値	説明変数の値
+SSfpl:B:label	上側漸近線	上側漸近値
+SSfpl:input:label	入力値	説明変数の値
+SSgompertz:input:label	説明変数	説明変数の値
+SSlogis:input:label	予測変数の値	説明変数の値
+SSmicmen:input:label	予測変数の値	説明変数の値
+SSweibull:input:label	入力値	説明変数
+acf:options.demean:label	平均を差し引く	平均を引く
+add1:options.k:label	重み k	ペナルティの重み k
+adfTest:x:label	時系列データ	時系列
+ansariTest:options.exact:label	正確なp値	正確な p 値
+ansariTest:options.naAction="omit":help	式の変数に欠測がある行を除く (既定)	式の変数に欠測値がある行を除く (既定)
+ansariTest:x:label	第1標本	第 1 標本
+ansariTest:y:label	第2標本	第 2 標本
+aov:g:label	群のラベル	群ラベル
+aov:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があるとエラーにします
+aovEz:options.type:label	平方和の型	平方和の種類
+aovSummary:fit:label	当てはめ結果	当てはめモデル
+approx:x:label	x 値	x の値
+approx:y:label	y 値	y の値
+ar:options.method:label	推定法	推定方法
+ar:x:label	時系列データ	時系列
+arima0:options.delta:label	収束閾値	収束しきい値
+arima0:x:label	時系列データ	時系列
+arimaSim:n:label	値の個数	生成する値の個数
+armaToMa:lagMax:label	最大ラグ数	最大ラグ
+autoArima:options.xregNames:label	回帰変数の名前	回帰変数名
+balTab:tr:label	処置割り当て	処置の割り当て
+bandwidthKernel:k:label	核	カーネル
+bartlettTest:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があればエラーにする
+baujat:m:label	メタ分析結果	メタ分析の結果
+beta:a:label	第1引数	第 1 引数
+beta:b:label	第2引数	第 2 引数
+betareg:options.contrasts:label	因子のコントラスト	因子の対比
+betareg:options.weights:label	ケースの重み	観測値の重み
+betaregConfint:fit:label	当てはめ結果	当てはめモデル
+betaregPredict:options.at:label	評価位置	評価点
+betaregResiduals:options.type="sweighted2":help	ケースの重みの平方根で調整した第2の標準化重み付き残差	ケースの重みの平方根で調整した第 2 の標準化重み付き残差
+bootTTOST:options.R:label	ブートストラップの反復数	ブートストラップの反復回数
+bootTTOST:x:label	1 つ目の標本	第 1 標本
+bootTTOST:y:label	2 つ目の標本	第 2 標本
+boxCox:lambda:label	ラムダ（べき乗パラメータ）	ラムダ (べき乗パラメータ)
+boxTest:options.type="Ljung-Box":help	Ljung-Box 統計量 (小標本補正付き)	小標本の重み (n + 2 を n - k で割る) を付けた Ljung-Box 統計量
+boxplotData:options.doOut:label	外れ値の出力	外れ値を返す
+brunnerMunzelTest:x:label	第1標本	第 1 標本
+brunnerMunzelTest:y:label	第2標本	第 2 標本
+bs:options.df:label	列の数	列数
+bs:x:label	予測変数の値	説明変数の値
+btAbilities:fit:label	適合モデル	当てはめモデル
+cancor:options.tol:label	階数の許容誤差	ランク判定の許容誤差
+ccf:options.naAction="fail":help	欠測値があればエラーにします	欠測値があるとエラーにします
+ccf:xInput:label	第1系列	第 1 系列
+ccf:yInput:label	第2系列	第 2 系列
+choose:k:label	選択数	選ぶ個数
+ciAuc:options.correct:label	McClish による標準化	McClish の補正
+ciAuc:options.partialAuc:label	部分 AUC の限界	部分 AUC の範囲
+ciCoords:options.bootN:label	反復回数	ブートストラップの反復回数
+ciSe:options.bootN:label	ブートストラップ回数	ブートストラップの反復回数
+ciSp:options.bootN:label	ブートストラップ回数	ブートストラップの反復回数
+ciThresholds:options.bestMethod:label	最良の閾値の基準	最適閾値の基準
+ciThresholds:options.bootN:label	ブートストラップ回数	ブートストラップの反復回数
+classIntervals:options.nstart:label	乱数初期化の回数	ランダム初期値の試行回数
+clmSummary:fit:label	当てはめ結果	当てはめモデル
+clmmSummary:fit:label	当てはめ結果	当てはめモデル
+cmdscale:input:label	非類似度入力	非類似度
+cohensD:x:label	第1標本	第 1 標本
+cohensD:y:label	第2標本	第 2 標本
+concordance:fit:label	Cox 回帰の当てはめ	Cox 回帰の当てはめ結果
+concordance:options.weights:label	症例の重み	観測値の重み
+confintGlmer:options.nsim:label	ブートストラップ反復数	ブートストラップの反復回数
+confintLmer:options.bootType="norm":help	バイアス補正付きの正規近似区間	バイアス補正を加えた正規近似区間
+constrOptim:options.control.ndeps:label	有限差分のステップ	有限差分の刻み幅
+contrast:options.by:label	by 変数	条件付けの変数
+coords:curve:label	ROC曲線	ROC 曲線
+corTest:formula:label	モデル式	式
+corTest:options.continuity:label	連続修正	連続性補正
+corTest:x:label	1 つ目の標本	第 1 標本
+corTest:y:label	2 つ目の標本	第 2 標本
+covRoc:options.correct:label	McClish 標準化	McClish の補正
+covRoc:options.partialAuc:label	部分 AUC の限界	部分 AUC の範囲
+coxEquality:beta:label	β（1 − 検出力）	β (1 − 検出力)
+coxNis:beta:label	第2種の過誤率	第 2 種の過誤の確率
+coxNis:p1:label	群1の割合	群 1 の割合
+coxZph:fit:label	Cox モデルの当てはめ結果	当てはめた Cox モデル
+coxme:formula:label	モデルの式	モデル式
+coxme:options.control:label	反復の制御	反復制御
+coxme:options.levels:label	水準の順序	因子の水準の順序
+coxme:options.naAction="exclude":help	行を除き、行ごとの出力を NaN で埋める	行を除き、行ごとの出力に NaN を詰める
+coxme:options.vinit:label	初期の分散	分散の初期値
+coxph:options.control.tolerChol:label	Cholesky ピボット許容誤差	Cholesky のピボット許容誤差
+coxph:options.init:label	初期係数	係数の初期値
+coxph:options.naAction="omit":help	欠測値のある行を除く (既定)	欠測値のある行を除きます (既定)
+coxph:options.weights:label	ケース重み	観測値の重み
+coxphResiduals:fit:label	Cox 当てはめ	Cox 回帰の当てはめ結果
+coxphResiduals:options.weighted:label	重みを掛ける	残差に重みを掛ける
+cpgram:options.frequency:label	サンプリング頻度	サンプリング周波数
+cvLm:y0:label	応答変数ベクトル	応答ベクトル
+decompose:options.frequency:label	周期	季節周期
+density:options.n:label	出力点の数	点の数
+density:options.naRm:label	欠測値を除去	欠測値を除く
+densityPlotData:options.n:label	出力点の数	点の数
+densityPlotData:options.naRm:label	欠測値を除去	欠測値を除く
+dfKernel:k:label	平滑化の核	平滑化のカーネル
+diff:options.differences:label	差	差分の回数
+discomb:options.inactive:label	非活性治療	非活性の処置
+discomb:treat1:label	第1治療	第 1 治療
+discomb:treat2:label	第2治療	第 2 治療
+dmTest:options.alternative="greater":help	第1法の損失が大きい	第 1 法の損失が大きい
+dmTest:options.alternative="less":help	第1法の損失が小さい	第 1 法の損失が小さい
+dmultinom:options.log:label	対数確率を返す	確率の対数を返す
+dnbinom:options.log:label	対数密度を返す	密度の対数を返す
+dnbinom:size:label	成功回数	目標成功回数
+dunnettTest:options.alternative="g":help	"greater" の略記です	"greater" の省略形
+dunnettTest:options.alternative="l":help	"less" の略記です	"less" の省略形
+dunnettTest:options.alternative="two":help	"two.sided" の略記です	"two.sided" の省略形
+dwilcox:m:label	第1標本の大きさ	第 1 標本の大きさ
+dwilcox:n:label	第2標本の大きさ	第 2 標本の大きさ
+emmConfint:options.by:label	By 変数	条件付けの変数
+emmConfint:options.delta:label	同等性の閾値	同等性マージン
+emmSummary:options.delta:label	同等性の閾値	同等性マージン
+emmTest:options.by:label	By 変数	条件付けの変数
+emmTest:options.crossAdjust:label	群間の調整	群をまたぐ調整
+emmTest:options.delta:label	同等性の閾値	同等性マージン
+emmTest:options.df:label	固定自由度	固定の自由度
+emmeans:options.by:label	条件付け変数	条件付けの変数
+emmeans:options.mode:label	順序モデルのグリッドの尺度	順序モデルの尺度
+emmeans:options.rescale:label	潜在尺度の変換	潜在変数の再尺度化
+emmeans:options.sigma:label	誤差の標準偏差	誤差の SD
+emmipData:options.by:label	by 変数	条件付けの変数
+emmipData:options.lmerDf:label	lmer の自由度法	lmer の自由度の方法
+emmipData:options.lmerDf="asymptotic":help	無限大の自由度による漸近的な結果	無限の自由度による漸近的な結果
+emmipData:options.regrid:label	regrid 変換	regrid の変換
+emmipData:options.regrid="response":help	応答の尺度に regrid する	応答の尺度に regrid します
+emmipData:options.type="link":help	線形予測子の尺度で要約する	線形予測子の尺度での要約
+emmipData:options.type="response":help	応答の尺度に逆変換して要約する	応答の尺度に逆変換した要約
+emmipData:options.wtNuis="proportional":help	除外因子の水準を観測度数の比例で重みづける	観測された度数の比率で重み付けします
+emtrends:fit:label	当てはめたモデル	当てはめモデル
+emtrends:options.multLevs:label	多変量の因子の水準	多変量因子の水準
+emtrends:options.multName:label	多変量の因子名	多変量因子の名前
+epiSsequb:options.nfractional:label	端数の標本サイズ	端数のままの群サイズ
+epiSsequc:options.nfractional:label	端数の標本サイズ	端数のままの群サイズ
+epiSsninfc:options.nfractional:label	端数の標本サイズ	端数のままの群サイズ
+epiSsninfc:options.sidedTest:label	検定の側数	検定の片側・両側
+epiSssimpleestb:options.error="relative":help	誤差は epsilon に Py を掛けた値（既定）	誤差は epsilon に Py を掛けた値 (既定)
+epiSssimpleestb:options:help	`N`、`error`、`se`、`sp`、`nfractional`、`confLevel`	`N`、`error`、`se`、`sp`、`nfractional` と `confLevel`
+epiSssimpleestc:options:help	`N`、`error`、`nfractional`、`confLevel`	`N`、`error`、`nfractional` と `confLevel`
+epiSssupb:options.nfractional:label	端数のままの標本サイズ	端数のままの群サイズ
+epiSssupc:options.nfractional:label	端数の群サイズ	端数のままの群サイズ
+esH:p1:label	第1の比率	第 1 の比率
+esH:p2:label	第2の比率	第 2 の比率
+ets:options.biasadj:label	バイアス調整	偏りの補正
+ets:options.lambda:label	Box-Cox のラムダ	Box-Cox の lambda
+extractAIC:options.k:label	ペナルティ重み k	ペナルティの重み k
+flignerTest:options.naAction="omit":help	式の変数に欠測がある行を除く (既定)	式の変数に欠測値がある行を除く (既定)
+forecast:options.level:label	予測区間の水準	予測区間の信頼水準
+forecastArima:options.biasadj:label	バイアス調整	偏りの補正
+forecastArima:y:label	時系列データ	時系列
+forecastEts:options.biasadj:label	バイアス調整	偏りの補正
+forecastEts:options.level:label	区間の水準	区間の信頼水準
+forecastEts:options.seed:label	乱数シード	乱数の種
+forecastFromArima:fit:label	ARIMA 当てはめ結果	当てはめた ARIMA モデル
+forecastStlm:options.level:label	予測区間の水準	予測区間の信頼水準
+format:options.locale.terms:label	項	用語
+forwardsolve:options.upperTri:label	上三角を使用	上三角を使う
+frdAllPairsConoverTest:options.pAdjustMethod:label	p値の調整	p 値の調整
+free1way:options.event:label	イベント指示	イベント指示変数
+free1way:options.link="cloglog":help	補完 log-log リンク	補対数対数リンク
+free1way:options.link="loglog":help	log-log リンク	対数対数リンク
+free1way:options.mu:label	帰無仮説のずれ	帰無仮説 H0 の下でのずれ
+free1way:options.nbins:label	区間の数	ビンの数
+free1wayConfint:fit:label	当てはめ結果	当てはめモデル
+friedmanTest:options.naAction="omit":help	式の変数が欠測の行を除く	式の変数が欠測値のある行を除く
+gTest:options.rescaleP:label	確率を再スケール	確率を合計 1 に直す
+geePredict:fit:label	フィット済みGEEモデル	当てはめた GEE モデル
+geePredict:options.type:label	予測尺度	予測の尺度
+geeSummary:fit:label	GEE当てはめ結果	当てはめた GEE モデル
+geeVcov:fit:label	当てはめたGEEモデル	当てはめた GEE モデル
+genqInterval:v:label	標本分散	サンプリング分散
+glhtDunnett:options.alternative="g":help	greater の省略形です	greater の省略形
+glhtDunnett:options.alternative="greater":help	各群が対照群より大きいかを検定します	各群は対照より大きい
+glhtDunnett:options.alternative="l":help	less の省略形です	less の省略形
+glhtDunnett:options.alternative="two":help	two.sided の省略形です	two.sided の省略形
+glm:options.epsilon:label	収束の許容誤差	収束許容誤差
+glm:y:label	応答	応答変数
+glmConfint:given:label	当てはめ結果	当てはめモデル
+glmCooksDistance:given:label	当てはめたモデル	当てはめモデル
+glmDfbeta:fit:label	glm の当てはめ結果	当てはめた glm モデル
+glmDfbetas:fit:label	当てはめ済み glm モデル	当てはめた glm モデル
+glmDffits:fit:label	GLM当てはめ結果	GLM の当てはめ結果
+glmHatvalues:fit:label	当てはめ済みGLM	当てはめた GLM
+glmNb:options.maxit:label	反復回数の上限	最大反復回数
+glmNb:options.naAction="omit":help	欠測の行を除く	欠測値のある行を除く
+glmNb:options.start:label	初期係数	係数の初期値
+glmNb:x:label	予測変数	説明変数
+glmResiduals:options.type="deviance":help	逸脱度残差（既定）	逸脱度残差 (既定)
+glmResiduals:type="deviance":help	逸脱度残差（既定）	逸脱度残差 (既定)
+glmRstandard:given:label	当てはめ結果	当てはめモデル
+glmRstudent:fit:label	当てはめ済みGLM	当てはめた GLM
+glmSummary:given:label	当てはめたモデル	当てはめモデル
+glmer:options.control.check.nlev.gtr.1:label	水準数 2 以上の検査	水準数が 1 より多いかの検査
+glmer:options.nAGQ:label	求積点数	求積点の数
+glmer:options.naAction="omit":help	欠測のある行を除く	欠測値のある行を除く
+glmer:options.start:label	開始値	初期値
+glmerAnova:fit:label	当てはめ結果	当てはめモデル
+glmerPredict:fit:label	当てはめたモデル	当てはめモデル
+glmerSummary:fit:label	当てはめたモデル	当てはめモデル
+glmnetCoef:fit:label	適合モデル	当てはめモデル
+glmnetCoef:s:label	罰則値	ペナルティ値
+glmnetPredict:fit:label	当てはめたモデル	当てはめモデル
+grad:options.zeroTol:label	ゼロ許容差	ゼロ判定の許容誤差
+grubbsTest:options.twoSided:help	両側 p 値を使用します。既定: false。	両側 p 値 (片側 p 値の 2 倍、最大 1) を使います。既定は false です。
+grubbsTest:options.type:label	検定のタイプ	検定の種類
+gsdesignBinomial:options.CPS:label	連続修正	連続性補正
+gsdesignBinomial:options.pooledVariance:label	合併分散	併合分散
+gsdesignBinomial:options.r:label	割り付け比	割付比
+gsdesignNormal:options.r:label	割り付け比	割付比
+gsdesignSurvival:options.r:label	割り付け比	割付比
+hedgesG:y:label	第2標本	第 2 標本
+holt:y:label	時系列データ	時系列
+holtWinters:x:label	時系列データ	時系列
+hw:options.level:label	予測区間の水準	予測区間の信頼水準
+hw:options.seasonal:label	季節成分の型	季節成分の種類
+hw:options.seasonal="additive":help	季節効果を水準に加える（ETS AAA または AAdA）	季節効果を水準に加える (ETS AAA または AAdA)
+hw:options.seasonal="multiplicative":help	季節効果を水準に乗じる（ETS MAM または MAdM）	季節効果を水準に乗じる (ETS MAM または MAdM)
+icc:ratings:label	評定値行列	評定行列
+invBoxCox:options.biasadj:label	バイアス調整	偏りの補正
+isoMDS:options.tol:label	ストレス許容誤差	ストレスの許容誤差
+jacobian:options.eps:label	ステップ幅	刻み幅
+johnsonNeyman:options.pred:label	予測変数	説明変数
+jointTests:options.by:label	グループ変数	条件付けの変数
+jointTests:options.mode="mean.class":help	平均カテゴリ値	クラスの平均値
+jonckheereTest:options.exact:label	正確なp値	正確な p 値
+kappamFleiss:ratings:label	評定値	評定
+kernel:coef:label	核の名前または係数	カーネルの名前または係数
+kernel:options.m:help	半幅です (ベクトルを渡すと、各要素の核を畳み込みます: Daniell と修正 Daniell のみ)。既定は `2`。	半幅です (ベクトルを渡すと、各要素のカーネルを畳み込みます: Daniell と修正 Daniell のみ)。既定は `2`。
+kernel:options.name:help	係数で与えた核の名前です。既定は `"unknown"`。	係数で与えたカーネルの名前です。既定は `"unknown"`。
+kernel:options.name:label	核の名前	カーネルの名前
+kernel:options.r:help	Dirichlet 核 (0 以上) と Fejer 核 (1 以上) の次数です (これらの核では必須)。	Dirichlet カーネル (0 以上) と Fejer カーネル (1 以上) の次数です (これらのカーネルでは必須)。
+kernel:options.r:label	核の次数	カーネルの次数
+kernelCoefficients:k:label	核	カーネル
+kernelValue:k:label	核	カーネル
+kmeans:x:label	観測データ	観測値
+kpssStatistic:type:label	決定項	決定的成分
+kpssStatistic:x:label	時系列データ	時系列
+kpssTest:options.null="Level":help	水準定常性（既定）	水準定常性 (既定)
+kpssTest:x:label	時系列データ	時系列
+kronecker:x:label	第1の引数	第 1 の引数
+kronecker:y:label	第2の引数	第 2 の引数
+kruskalTest:options.naAction="omit":help	式の変数に欠測がある行を除く	式の変数が欠測値のある行を除く
+ksTest:formula:label	モデル式	式
+ksTest:x:label	1 つ目の標本	第 1 標本
+ksmooth:options.bandwidth:help	バンド幅です。核の四分位点は ±0.25 バンド幅の位置にあります。既定は `0.5` です。	バンド幅です。カーネルの四分位点は ±0.25 バンド幅の位置にあります。既定は `0.5` です。
+ksmooth:options.bandwidth:label	バンド幅	帯域幅
+ksmooth:options.kernel:label	核	カーネル
+ksmooth:options.nPoints:label	評価点の数	点の数
+kurtosis:options.type:label	推定量の型	推定量の種類
+kwAllPairsConoverTest:options.pAdjustMethod:label	p 値の調整方法	p 値の調整
+kwAllPairsConoverTest:x:label	反応値	応答値
+kwAllPairsDunnTest:x:label	応答変数の値	応答値
+kwAllPairsNemenyiTest:x:label	反応値	応答値
+kwManyOneConoverTest:options.alternative="two.sided":help	各群は対照と両方向に異なる	各群が対照群と両方向に異なるか検定します
+kwManyOneConoverTest:x:label	反応値	応答値
+kwManyOneDunnTest:options.alternative="g":help	greater の略記です。	greater の省略形。
+kwManyOneDunnTest:options.alternative="l":help	less の略記です。	less の省略形。
+kwManyOneDunnTest:options.alternative="two":help	two.sided の略記です。	two.sided の省略形。
+kwManyOneDunnTest:options.pAdjustMethod:label	p値の調整方法	p 値の調整
+lbeta:a:label	第1引数	第 1 引数
+lbeta:b:label	第2引数	第 2 引数
+line:x:label	説明変数	説明変数の値
+lmDiagnosticsData:options.span:label	平滑線の span	平滑化の span
+lmHatvalues:fit:label	当てはめ済みモデル	当てはめモデル
+lmRstandard:options.type="predictive":help	予測誤差 r / (1 - h)（除外後の予測誤差）	予測誤差 r / (1 - h) (除外後の予測誤差)
+lmer:options.control.check.nlev.gtr.1:label	水準数 2 以上の検査	水準数が 1 より多いかの検査
+lmer:options.weights:label	事前重み	事前の重み
+lmerContest:fit:label	当てはめたモデル	当てはめモデル
+lmerPredict:options.randomOnly:label	変量効果のみ	変量効果の部分のみ
+lmerPredict:options.type="link":help	線形予測子の尺度（既定）	線形予測子の尺度 (既定)
+lmerPredict:options.type="response":help	応答の尺度（lmer では同じ値）	応答の尺度 (lmer では同じ値)
+lmerSummary:fit:label	当てはめたモデル	当てはめモデル
+loess:options.family="gaussian":help	最小二乗法による局所的な当てはめ（頑健化なし）	最小二乗法による局所的な当てはめ (頑健化なし)
+loess:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があればエラーにする
+loess:options.surface="interpolate":help	k-d 木の頂点で局所的な当てはめを補間（説明変数 1 つ）	k-d 木の頂点で局所的な当てはめを補間 (説明変数 1 つ)
+loessSmooth:options.family:label	あてはめの族	当てはめの分布族
+loessSmooth:x:label	X 値	X の値
+loessSmooth:y:label	Y 値	Y の値
+logTOST:options.varEqual:label	合併分散を使う	併合分散を使う
+logTOST:x:label	1 つ目の標本	第 1 標本
+logTOST:y:label	2 つ目の標本	第 2 標本
+loglm:options.levels:label	因子の水準順序	因子の水準の順序
+lowess:options.f:label	平滑化 span	平滑化の span
+mad:options.naRm:label	欠測値を除外	欠測値を除く
+manova:formula:label	モデルの式	モデル式
+manova:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があるとエラーにします
+manyOneUTest:options.alternative="g":help	greater の略記です	greater の省略形
+manyOneUTest:options.alternative="l":help	less の略記です	less の省略形
+manyOneUTest:options.alternative="two":help	two.sided の略記です	two.sided の省略形
+manyOneUTest:options.pAdjustMethod:label	p値の調整	p 値の調整
+matMul:x:label	左オペランド	左辺
+matMul:y:label	右オペランド	右辺
+mcnemarSampleSize:beta:label	β（1 − 検出力）	β (1 − 検出力)
+mcnemarTest:x:label	分割表または第1標本	分割表または第 1 標本
+mcnemarTest:y:label	第2の対応標本	第 2 の対応標本
+mcreg:options.iterMax:label	反復回数の上限	最大反復回数
+meanAD:x:help	数値の標本。	数値標本。
+medianChart:groups:label	群ラベル	サブグループラベル
+mediate:options.controlValue:label	対照値	対照条件の値
+mediate:options.robustSE:label	頑健な標準誤差	頑健標準誤差
+mediate:options.treatValue:label	処置値	処置条件の値
+merge:x:label	第1データフレーム	第 1 データフレーム
+merge:y:label	第2データフレーム	第 2 データフレーム
+metabias:options.method:label	検定法	検定方法
+metabias:options.method="Egger":help	効果量の精度への回帰による t 検定（自由度 k - 2）	効果量の精度への回帰による t 検定 (自由度 k - 2)
+metabin:e1:label	群1のイベント数	群 1 のイベント数
+metabin:e2:label	群2のイベント数	群 2 のイベント数
+metabin:n1:label	群1の総数	群 1 の総数
+metabin:n2:label	群2の総数	群 2 の総数
+metabin:options.methodTauCi="QP":help	Q プロファイル区間	Q プロファイルによる区間
+metabin:options.sm:label	効果尺度	要約尺度
+metacont:m1:label	群1の平均	群 1 の平均
+metacont:m2:label	群2の平均	群 2 の平均
+metacont:n1:label	群1の標本サイズ	群 1 の標本サイズ
+metacont:n2:label	群2の標本サイズ	群 2 の標本サイズ
+metacont:options.levelPredict:label	予測区間の水準	予測区間の信頼水準
+metacont:options.methodRandomCi="classic":help	正規分布に基づく区間 (既定)	正規分布による区間 (既定)
+metacont:sd1:label	群1の標準偏差	群 1 の標準偏差
+metacont:sd2:label	群2の標準偏差	群 2 の標準偏差
+metagen:options.level:label	研究ごとの信頼水準	研究の信頼水準
+metagen:options.methodTau="DL":help	DerSimonian-Laird のモーメント推定	DerSimonian-Laird のモーメント推定量
+metagen:options.methodTau="EB":help	経験ベイズ推定	経験ベイズ推定量
+metagen:options.methodTau="HE":help	Hedges のモーメント推定	Hedges のモーメント推定量
+metagen:options.methodTau="HS":help	Hunter-Schmidt 推定	Hunter-Schmidt 推定量
+metagen:options.methodTau="ML":help	最尤推定	最尤推定量
+metagen:options.methodTau="PM":help	Paule-Mandel 推定	Paule-Mandel 推定量
+metagen:options.methodTau="SJ":help	Sidik-Jonkman 推定	Sidik-Jonkman 推定量
+metagen:options.methodTauCi:label	tau2 の区間法	tau2 区間の方法
+metainc:e1:label	群1のイベント数	群 1 のイベント数
+metainc:e2:label	群2のイベント数	群 2 のイベント数
+metainc:options.levelHetstat:label	異質性区間の水準	異質性統計量の区間の信頼水準
+metainc:options.levelPredict:label	予測区間の水準	予測区間の信頼水準
+metainc:options.methodRandomCi:label	ランダム効果の区間法	変量効果の CI の方法
+metainc:options.methodTau:label	研究間分散の推定法	研究間分散の推定量
+metainc:options.sm:label	効果指標	効果尺度
+metainc:t1:label	群1の人時間	群 1 の人時間
+metainc:t2:label	群2の人時間	群 2 の人時間
+metainf:m:label	メタ分析結果	メタ分析の結果
+metapropGlmm:options.level:label	研究ごとの信頼水準	研究の信頼水準
+metapropGlmm:options.methodRandomCi:label	変量効果の CI 法	変量効果の CI の方法
+metareg:m:label	メタ分析結果	メタ分析の結果
+mle:options.control.factr:label	相対減少の係数	相対減少係数
+mle:options.method:label	最適化手法	最適化方法
+mleConfint:options.method:label	区間の計算方法	区間の方法
+mleConfint:options.method="exact":help	プロファイル尤度の厳密な根（既定）	プロファイル尤度の厳密な根 (既定)
+modelMatrix:options.levels:label	因子の水準順	因子の水準の順序
+moodTest:options.alternative="greater":help	第1標本の尺度が大きい	第 1 標本の尺度が大きい
+moodTest:options.alternative="less":help	第1標本の尺度が小さい	第 1 標本の尺度が小さい
+moodTest:options.levels:label	水準の順序	因子の水準の順序
+moodTest:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があればエラーにする
+moodTest:options.naAction="omit":help	式の変数に欠測値のある行を除く	式の変数が欠測値のある行を除く
+moodTest:x:label	第1標本	第 1 標本
+moodTest:y:label	第2標本	第 2 標本
+mstl:options.robust:label	ロバストフィッティング	ロバスト当てはめ
+multiclassRoc:options.direction:label	向き	方向
+multinom:options.naAction="exclude":help	行を除き、行ごとの出力にNaNを詰める	行を除き、行ごとの出力に NaN を詰める
+multinom:options.weights:label	ケース重み	観測値の重み
+multiply:x:label	左オペランド	左辺
+multiply:y:label	右オペランド	右辺
+mvrnorm:n:label	抽出数	抽出回数
+naiveBayes:options.levels:label	水準	因子の水準
+naiveBayes:x:label	予測変数	説明変数
+naiveBayes:y:label	級のラベル	クラスラベル
+ndiffs:options.test="adf":help	拡張ディッキー・フラー検定	拡張 Dickey-Fuller 検定
+ndiffs:options.test="kpss":help	KPSS検定（既定）	KPSS検定 (既定)
+ndiffs:options.test="pp":help	フィリップス・ペロン検定	Phillips-Perron 検定
+ndiffs:options.type="level":help	水準定常（既定）	水準定常 (既定)
+ndiffs:options.type="trend":help	トレンド定常	トレンド定常性
+netconnection:treat1:label	第1治療	第 1 治療
+netconnection:treat2:label	第2治療	第 2 治療
+netleague:options.digits:label	小数桁数	小数点以下の桁数
+netleague:options.random:label	ランダム効果モデル	変量効果モデル
+netmeasures:fit:label	ネットワーク当てはめ結果	ネットワークの当てはめ結果
+netmeta:treat1:label	第1治療	第 1 治療
+netmeta:treat2:label	第2治療	第 2 治療
+netrank:options.random:label	ランダム効果モデル	変量効果モデル
+nextRNGStream:state:label	生成器の状態	乱数生成器の状態
+nlminb:options.control.iterMax:label	反復回数の上限	最大反復回数
+nlminb:options.scale:help	パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそパラメータの大きさの逆数)。既定は `1`。	パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそ 1 / パラメータの大きさ)。既定は `1`。
+nlminb:options.scale:label	パラメータの尺度	パラメータのスケール
+nlsConfint:options.method="profile":help	プロファイルに基づく区間（既定）	プロファイルに基づく区間 (既定)
+ns:x:label	予測変数の値	説明変数の値
+nsdiffs:options.test:label	季節検定	季節性検定
+nsdiffs:options.test="seas":help	mstl の季節強度（閾値 0.64）	mstl の季節強度 (閾値 0.64)
+numDEpi:options.levels:label	パイロットデータの水準	パイロットデータの因子の水準
+ocsbCritical:m:label	周期 m	季節周期
+ode:options.method="euler":help	陽的オイラー法（1次）	陽的オイラー法 (1次)
+ode:options.method="rk2":help	Heun法（2次のRunge-Kutta法）	Heun法 (2次のRunge-Kutta法)
+ode:options.method="rk4":help	古典的4次Runge-Kutta法（既定）	古典的4次Runge-Kutta法 (既定)
+onewayTest:g:label	群のラベル	群ラベル
+optim:options.control.ndeps:label	有限差分のステップ	有限差分の刻み幅
+optim:options.method="SANN":help	焼きなまし法です	焼きなまし法
+outer:x:label	第1ベクトル	第 1 ベクトル
+outer:y:label	第2ベクトル	第 2 ベクトル
+pacf:options.naAction="pass":help	対ごとに除外し、影響するラグは NaN にする	対ごとに欠測を除外し、影響するラグは NaN にします
+pageTest:options.levels:label	処理の水準順序	処置の水準の順序
+pageTest:options.naAction:label	欠測値の処理	欠測値の扱い
+pairs:options.by:label	by 変数	条件付けの変数
+pairwise:options.sm="MD":help	平均差（連続アウトカム）	平均差 (連続アウトカム)
+pairwise:options.sm="OR":help	オッズ比（対数尺度、二値アウトカム）	オッズ比 (対数尺度、二値アウトカム)
+pairwise:options.sm="RD":help	リスク差（二値アウトカム）	リスク差 (二値アウトカム)
+pairwise:options.sm="RR":help	リスク比（対数尺度、二値アウトカムの既定）	リスク比 (対数尺度、二値アウトカムの既定)
+pairwiseTTest:options.alternative="g":help	greater の省略形です	greater の省略形
+pairwiseTTest:options.alternative="l":help	less の省略形です	less の省略形
+pairwiseTTest:options.pAdjustMethod:label	p 値の調整法	p 値の調整
+pairwiseWilcoxTest:options.pAdjustMethod:label	p 値の調整方法	p 値の調整
+pbirthday:options.exact:label	厳密計算	正確な計算
+pbvnorm:lower:label	下側境界	下限
+pbvnorm:upper:label	上側境界	上限
+periodicSpline:x:label	予測変数の値	説明変数の値
+periodicSpline:y:label	応答変数の値	応答値
+pgeom:options.logP:label	対数確率	確率の対数
+ph2single:ep1:label	第1種過誤の上限	第 1 種過誤の上限
+ph2single:ep2:label	第2種過誤の上限	第 2 種過誤の上限
+ph2single:pu:label	許容奏効率	許容できない奏効率
+phyper:options.logP:label	対数確率	確率の対数
+pivotLonger:options.onWarning:label	警告のハンドラー	警告ハンドラー
+pmvnorm:lower:label	下側限界	下限
+pmvnorm:upper:label	上側限界	上限
+pnbinom:options.logP:label	対数確率	確率の対数
+polr:options.levels:label	水準	因子の水準
+polr:options.method="cloglog":help	補完 log-log リンク	補対数対数リンク
+polr:options.method="loglog":help	log-log リンク	対数対数リンク
+polrConfint:options.method="profile":help	プロファイル尤度による区間（既定）	プロファイル尤度による区間 (既定)
+polychor:x:label	第1変数	第 1 変数
+polychor:y:label	第2変数	第 2 変数
+polyserial:options.ML:label	最尤推定	最尤法
+powerCT:nC:label	対照群のサイズ	対照群の大きさ
+powerEpi:options.levels:label	パイロット列の水準値	パイロット列の水準
+powerPaired2x2:options.strict:label	誤った向きの棄却を数える	誤った方向の棄却も数える
+powerPaired2x2:pb:label	不一致確率 pb	不一致確率 (0→1)
+powerPaired2x2:pc:label	不一致確率 pc	不一致確率 (1→0)
+powerPropTest:options.p1:label	群1の確率	群 1 の確率
+powerPropTest:options.p2:label	群2の確率	群 2 の確率
+powerPropTest:options.strict:label	誤った方向の棄却も含める	誤った方向の棄却も数える
+powerRocTest:options.bootN:label	ブートストラップ反復回数	ブートストラップの反復回数
+powerRocTest:options.partialAuc:label	部分 AUC の限界	部分 AUC の範囲
+powerRocTest:roc1:label	1 本目の ROC 曲線	1 つ目の ROC 曲線
+powerRocTest:roc2:label	2 本目の ROC 曲線	2 つ目の ROC 曲線
+powerStratify:PVec:label	各層の処置群 1 の割合	各層の群 1 の割合
+powerStratify:n:label	全体の標本サイズ	総標本サイズ
+powerStratify:options.alpha:label	第1種の過誤の確率	第 1 種の過誤の確率
+powerStratify:timeUnit:label	試験の全期間	試験期間
+powerTTest:options.delta:label	真の平均の差	平均の真の差
+powerTTest:options.strict:label	誤った方向の棄却を含める	誤った方向の棄却も数える
+ppTest:options.alternative="explosive":help	爆発的な根を検定する。p値は 1 - p	爆発的な根を検定する。p 値は 1 - p
+ppTest:options.alternative="stationary":help	定常性を検定する（既定）	定常性を検定する (既定)
+ppTest:options.type="Z(alpha)":help	正規化係数に基づく統計量（既定）	正規化係数に基づく統計量 (既定)
+ppTest:x:label	時系列データ	時系列
+ppoints:n:label	点の個数	点の数
+ppr:options.weights:label	ケースの重み	観測値の重み
+predictRma:options.newmods:label	モデレーターの値	調整変数の値
+predictSpline:options.deriv:label	微分次数	導関数の階数
+proj:fit:label	当てはめ結果	当てはめモデル
+propTable:margin:label	周辺次元	周辺の次元
+propTrendTest:x:label	事象数	イベント数
+psigamma:options.rCompatible:label	R互換	R 互換性
+psignrank:options.logP:label	対数確率	確率の対数
+psmirnov:options.logP:label	対数確率	確率の対数
+psmirnov:options.lowerTail:label	下側裾	下側確率
+ptukey:options.logP:label	対数確率で返す	確率の対数
+ptukey:options.lowerTail:label	下側確率を使用	下側確率
+pwilcox:m:label	第1標本の大きさ	第 1 標本の大きさ
+pwilcox:n:label	第2標本の大きさ	第 2 標本の大きさ
+pwilcox:options.logP:label	対数確率	確率の対数
+qcc:options.labels:label	群のラベル	群ラベル
+qccOverdispersionTest:options.size:label	標本の大きさ	標本サイズ
+qgeom:options.logP:label	対数確率	確率の対数
+qgrubbs:type:label	Grubbs タイプ	Grubbs のタイプ
+qhyper:options.logP:label	対数確率	確率の対数
+qmvnorm:options.abseps:label	絶対誤差	絶対許容誤差
+qmvt:options.tail:label	裾	裾の種類
+qnbinom:options.logP:label	対数確率	確率の対数
+qnbinom:size:label	成功回数	目標成功回数
+qrCoef:q:label	QR分解	QR 分解
+qrFitted:q:label	QR分解	QR 分解
+qsignrank:options.logP:label	対数確率	確率の対数
+qsmirnov:options.alternative="greater":help	片側統計量 (第1標本が大きい方向)	片側統計量 (第 1 標本が大きい方向)
+qsmirnov:options.alternative="less":help	片側統計量 (第1標本が小さい方向)	片側統計量 (第 1 標本が小さい方向)
+qtukey:options.logP:label	対数確率	確率の対数
+qwilcox:m:label	第1標本の大きさ	第 1 標本の大きさ
+qwilcox:n:label	第2標本の大きさ	第 2 標本の大きさ
+qwilcox:options.logP:label	対数確率	確率の対数
+rarcsine:n:label	生成数	生成する値の個数
+rbeta:n:label	生成個数	生成する値の個数
+rbeta:shape1:label	第1形状パラメータ	第 1 形状パラメータ
+rbeta:shape2:label	第2形状パラメータ	第 2 形状パラメータ
+rbinom:n:label	生成個数	生成する値の個数
+rcond:options.uplo="L":help	下三角を使います	下三角を使用
+readCsv2:options.blankLinesSkip:label	空行の読み飛ばし	空行を読み飛ばす
+readCsv2:options.flush:label	余分なフィールドの無視	余分なフィールドを無視
+readCsv2:options.numerals="no.loss":help	精度を超える数をテキストのまま保持する	そのような数をテキストのまま保持する
+readCsv2:options.stripWhite:label	空白の除去	空白を取り除く
+readCsv:options.checkNames:label	名前を検査	名前の検査
+readCsv:options.numerals="no.loss":help	そうした数をテキストのまま保持する	そのような数をテキストのまま保持する
+readDelim2:options.stripWhite:label	空白を除く	空白を取り除く
+readDelim:options.allowEscapes:label	C言語形式のエスケープを読む	C 言語形式のエスケープを読む
+readDelim:options.checkNames:label	列名を修正	列名の修正
+readDelim:options.nrows:label	行数の上限	最大行数
+readDelim:options.quote:label	引用符の文字	引用符
+readDta:options.nMax:label	読む行数の上限	最大行数
+readPor:options.dates="iso":help	ISO 8601 形式の文字列（秒の小数部があれば含む）	ISO 8601 形式の文字列 (秒の小数部があれば含む)
+readSas:options.nMax:label	読む行数の上限	最大行数
+readSav:options.nMax:label	読む行数の上限	最大行数
+readTable:input:label	入力のテキストまたはバイト列	入力テキストまたはバイト列
+readTable:options.numerals="no.loss":help	そのような数をテキストのまま保持します	そのような数をテキストのまま保持する
+readTable:options.strict:label	厳密な R 互換の読み込み	R と同じ厳密な読み方
+refGrid:fit:label	当てはめたモデル	当てはめモデル
+refGrid:options.multLevs:label	多変量の因子の水準	多変量因子の水準
+refGrid:options.multName:label	多変量の因子名	多変量因子の名前
+refGrid:options.regrid="cloglog":help	補対数対数の尺度に regrid します	cloglog 尺度に regrid
+refGrid:options.regrid="log":help	対数の尺度に regrid します	対数尺度に regrid
+refGrid:options.regrid="logit":help	ロジットの尺度に regrid します	logit 尺度に regrid
+refGrid:options.regrid="probit":help	プロビットの尺度に regrid します	probit 尺度に regrid
+refGrid:options.regrid="sqrt":help	平方根の尺度に regrid します	平方根尺度に regrid
+refGrid:options.type="response":help	要約は既定で応答の尺度に逆変換されます	応答の尺度に逆変換した要約
+regrid:options.biasAdjust:label	偏り補正	偏りの補正
+regtest:maybeOptions.predictor:label	予測変数	説明変数
+rexp:n:label	生成する個数	生成する値の個数
+rexp:options.rate:label	率パラメータ	レート
+rfree1way:options.link="cloglog":help	補完対数対数リンク	補対数対数リンク
+rfree1way:options.link="probit":help	正規分位点リンク	正規分位点のリンク
+rgamma:n:label	生成数	生成する値の個数
+rinvgamma:n:label	生成数	生成する値の個数
+rlaplace:n:label	乱数の個数	生成する値の個数
+rlm:options.a:label	Hampel の第1折れ点	Hampel の第 1 折れ点
+rlm:options.b:label	Hampel の第2折れ点	Hampel の第 2 折れ点
+rlmSummary:fit:label	当てはめ結果	当てはめモデル
+rma:maybeOptions.control.maxiter:label	反復回数の上限	最大反復回数
+rma:maybeOptions.control.threshold:label	収束の閾値	収束しきい値
+rma:maybeOptions.control.tol:label	求根探索の許容誤差	根の探索の許容誤差
+rmaGlmm:options.bi:label	群 1 非イベント数	群 1 の非イベント数
+rmaGlmm:options.ci:label	群 2 イベント数	群 2 のイベント数
+rmaGlmm:options.di:label	群 2 非イベント数	群 2 の非イベント数
+rmaMh:options.measure:label	効果量の尺度	効果尺度
+rmaMv:V:label	標本分散	サンプリング分散
+rmaMv:options.btt:label	総合検定の係数	オムニバス検定の係数
+rmaMv:options.method:label	推定法	推定方法
+rmst2:status:label	イベント指標	イベント指示変数
+rnegbin:n:label	個数	生成する値の個数
+robustRma:fit:label	モデルの当てはめ	当てはめモデル
+roc:options.naRm:label	欠測値を除外	欠測値を除く
+roc:response:label	応答	応答変数
+rocTest:response:label	応答	応答変数
+rpareto:n:label	乱数の個数	生成する値の個数
+rq:options.contrasts:label	因子のコントラスト	因子の対比
+rq:options.levels:label	因子の水準順序	因子の水準の順序
+rqPredictInterval:options.type:label	区間の構成方法	区間の方法
+rqSummary:options.R:label	ブートストラップ回数	ブートストラップの反復回数
+rtriang:n:label	乱数の個数	生成する値の個数
+runmed:options.endrule:label	端の規則	端点の規則
+runsTest:options.alternative="two.sided":help	両側検定（既定）	両側検定 (既定)
+rweibull:n:label	生成個数	生成する値の個数
+rwf:y:label	時系列データ	時系列の値
+rwilcox:nn:label	生成する値の数	生成する値の個数
+sammon:options.tol:label	ストレス許容差	ストレスの許容誤差
+scheffePostHoc:g:label	群のラベル	群ラベル
+scheffePostHoc:x:label	反応値	応答値
+scheffeTest:x:label	反応値	応答値
+seSpPPVNPV:delta:label	イベント指標	イベント指示変数
+seSpPPVNPV:options.weighting="marginal":help	Kaplan-Meier による打ち切りの重み（既定値）	Kaplan-Meier による打ち切りの重み (既定値)
+seasonaldummy:options.n:label	過去の行数	過去データの行数
+seq:from:label	開始値	初期値
+ses:y:label	時系列データ	時系列
+setSeed:seed:label	シード値	乱数の種
+shirleyWilliamsTest:g:label	群のラベル	群ラベル
+shirleyWilliamsTest:x:label	反応値	応答値
+simSlopes:options.pred:label	予測変数	説明変数
+simSlopes:options.robust:label	頑健な標準誤差	頑健標準誤差
+simulateGlm:fit:label	GLM の当てはめ	GLM の当てはめ結果
+simulateGlmer:fit:label	当てはめ結果	当てはめモデル
+simulateGlmer:options.allowNewLevels:label	新しい水準を許可	新しい水準を許す
+simulateGlmer:options.nsim:label	シミュレーション数	シミュレーション回数
+simulateGlmer:options.seed:label	乱数シード	乱数の種
+simulateLmer:options.allowNewLevels:label	新しい水準を許可	新しい水準を許す
+simulateLmer:options.nsim:label	シミュレーション数	シミュレーション回数
+smoothRoc:options.adjust:label	バンド幅の調整	帯域幅の調整係数
+smoothRoc:options.bw:label	バンド幅	帯域幅
+smoothSpline:x:label	x 値	x の値
+smoothSpline:y:label	y 値	応答値
+snaive:options.level:label	予測区間の水準	予測区間の信頼水準
+snaive:y:label	時系列データ	時系列
+specAr:options.order:label	AR次数	AR 次数
+specPgram:options.kernel:help	平滑化の核です。既定: なし (生のピリオドグラム)。	平滑化のカーネルです。既定: なし (生のピリオドグラム)。
+specPgram:options.kernel:label	平滑化の核	平滑化のカーネル
+specPgram:options.taper:label	テーパーの割合	テーパー割合
+spectrum:options.arMethod="burg":help	Burg のアルゴリズム	Burg 法
+spectrum:options.kernel:help	平滑化の核です。既定: なし (生のピリオドグラム)。	平滑化のカーネルです。既定: なし (生のピリオドグラム)。
+spectrum:options.kernel:label	平滑化の核	平滑化のカーネル
+spectrum:options.taper:label	テーパーの割合	テーパー割合
+spectrum:x:label	時系列データ	時系列
+spline:options.method="fmm":help	Forsythe-Malcolm-Moler の 3 次（既定）	Forsythe-Malcolm-Moler の 3 次 (既定)
+spline:options.method="hyman":help	単調性を保つスプライン（Hyman フィルター）	単調性を保つスプライン (Hyman フィルター)
+spline:options.xout:label	出力する点	出力点
+splineDesign:options.derivs:label	微分の階数	導関数の階数
+splinefun:options.method:label	スプライン法	スプラインの方法
+splinefun:options.method="fmm":help	既定の 3 次スプライン（端点条件を当てはめる）	既定の 3 次スプライン (端点条件を当てはめる)
+splinefun:options.method="periodic":help	周期データ向けの 3 次スプライン（最初と最後の y は一致させる）	周期データ向けの 3 次スプライン (最初と最後の y は一致させる)
+ssizeEpi:options.levels:label	パイロット因子の水準	パイロットデータの因子の水準
+ssizePaired2x2:options.nullOddsRatio:label	帰無オッズ比	帰無仮説のオッズ比
+ssizePaired2x2:options.strict:label	誤った向きの棄却を数える	誤った方向の棄却も数える
+ssizeStratify:PVec:label	層ごとの群 1 の割合	各層の群 1 の割合
+ssizeStratify:lambda0Vec:label	層ごとの群 0 のハザード	各層の群 0 のハザード
+step:options.k:label	規準の重み k	ペナルティの重み k
+step:options.steps:label	最大の動きの回数	動きの最大回数
+stepAIC:options.direction="backward":help	開始モデルから項を削除するだけ	開始モデルから項を除くだけを行う
+stepAIC:options.k:label	罰則の重み k	ペナルティの重み k
+stl:options.robust:label	頑健な当てはめ	ロバスト当てはめ
+stlm:options.biasadj:label	バイアス調整	偏りの補正
+structTS:options.init:label	初期分散	分散の初期値
+structTS:options.optimControl.fnscale:label	目的関数の尺度	目的関数のスケール
+structTS:options.optimControl.parscale:label	パラメータの尺度	パラメータのスケール
+supsmu:options.wt:label	観測の重み	観測値の重み
+survfit:options.confType="a":help	arcsin の略記	arcsin 省略形
+survfit:options.confType="log-":help	log-log の略記	log-log 省略形
+survfit:options.confType="logi":help	logit の略記	logit 省略形
+survfit:options.confType="n":help	none の略記	none 省略形
+survfit:options.confType="p":help	plain の略記	plain 省略形
+survfit:options.robust:label	頑健な分散	ロバスト分散
+survfit:options.times:label	読み取る時点	読み取り時点
+survfit:options.weights:label	ケース重み	観測値の重み
+survfitCoxph:options.control.eps:label	収束の許容誤差	収束許容誤差
+survfitCoxph:options.init:label	開始係数	係数の初期値
+survfitCoxph:options.newdata:label	共変量の組	共変量のプロファイル
+survfitCoxph:options.scale:label	時間の除数	時間の単位換算
+survivalROC:status:label	事象の指標	イベント状態
+survreg:options.cluster:label	クラスター	クラスタ
+survreg:options.levels:label	水準の順序	因子の水準の順序
+survreg:options.naAction="exclude":help	行を除き、行ごとの出力を NaN で埋める	行を除き、行ごとの出力に NaN を詰める
+survregResiduals:options.type="response":help	応答残差（既定）	応答残差 (既定)
+tTOST:y:label	2 つ目の標本	第 2 標本
+terasvirtaTest:options.type="Chisq":help	カイ二乗統計量 n log(SSR0/SSR1)（既定）	カイ二乗統計量 n log(SSR0/SSR1) (既定)
+terasvirtaTest:x:label	時系列データ	時系列
+thetaMl:fit:label	当てはめたモデル	当てはめモデル
+timeROC:delta:label	事象指標	イベント指示変数
+timeROCAucCurve:options:help	`level`、`nSim`、`fp`	`level`、`nSim` と `fp`
+timepoints:fit:label	累積発生率の結果	累積発生率の推定結果
+timepoints:times:label	評価時刻	評価時点
+toBlocks:options.as="text":help	コンソールや pre 要素向けの平文 (既定)	コンソールや pre 要素向けのプレーンテキスト (既定)
+tobit:formula:label	モデルの式	モデル式
+tobit:options.contrasts:label	因子のコントラスト	因子の対比
+tobit:options.control.tolerChol:label	Cholesky 許容誤差	Cholesky 分解の許容誤差
+tobit:options.naAction="fail":help	欠測値があるとエラーにする	欠測値があればエラーにする
+tobit:options.weights:label	ケースの重み	観測値の重み
+tost:options.varEqual:label	併合分散を使用	併合分散を使う
+trigamma:options.rCompatible:label	R 互換の端点処理	R 互換の端のケース
+trimWeights:options.treat:label	処置指標	処置指示変数
+tsCV:y:label	時系列データ	時系列
+tsFilter:options.method="recursive":help	過去の出力を再帰的に用いるフィルタ（init から開始）	過去の出力を再帰的に用いるフィルタ (init から開始)
+tsumTOST:options.hypothesis:label	検定の種類	仮説
+tsumTOST:options.varEqual:label	等分散を仮定	等分散の仮定
+twoSampleMeanEquality:beta:label	第2種の過誤率	第 2 種の過誤の確率
+twoSampleMeanEquivalence:beta:label	第二種の過誤率	第 2 種の過誤の確率
+twoSampleProportionEquality:beta:label	第二種過誤率	第 2 種の過誤の確率
+twoSampleProportionEquivalence:beta:label	第二種の過誤の確率	第 2 種の過誤の確率
+twoSampleProportionEquivalence:margin:label	同等性のマージン	同等性マージン
+twoSampleProportionNis:beta:label	第二種の過誤確率	第 2 種の過誤の確率
+twoSampleSurvivalEquivalence:margin:label	同等性の限界	同等性マージン
+twoSampleSurvivalNis:beta:label	第2種の過誤率 β	第 2 種の過誤の確率
+twoSampleSurvivalNis:gamma:label	登録分布のパラメータ γ	登録分布のパラメータ
+varRoc:options.bootStratified:label	層別の再標本化	層別再標本化
+varRoc:options.partialAuc:label	部分 AUC の限界	部分 AUC の範囲
+varTest:options.levels:label	水準の順序	グループ水準の順序
+varTest:options.naAction="omit":help	式の変数に欠測がある行を除く	式の変数に欠測値がある行を除く
+varTest:x:label	第1標本	第 1 標本
+varTest:y:label	第2標本	第 2 標本
+vcalc:options.rho:label	相関	相関係数
+vcalc:vi:label	推定値の分散	サンプリング分散
+vcovCL:options.type:label	共分散の型	共分散の種類
+weightedMean:options.naRm:label	欠測値を除外	欠測値を除く
+whiteTest:x:label	時系列データ	時系列
+wilcoxTest:formula:label	モデル式	式
+wilcoxTest:options.digitsRank:label	順位付けの桁数	順位付け前の桁数
+wilcoxTest:x:label	1 つ目の標本	第 1 標本
+williamsTest:g:label	群のラベル	群ラベル
+williamsTest:x:label	反応値	応答値
+wpCorrelation:options.r:label	対立仮説の相関	H1 の下の相関
+wpCorrelation:options.rho0:label	帰無仮説の相関	H0 の下の相関
+zTest:options.alternative="g":help	greater の省略形です	greater の省略形
+zTest:options.alternative="l":help	less の省略形です	less の省略形
+zTest:options.alternative="two":help	two.sided の省略形です	two.sided の省略形
+zTest:x:label	第1標本	第 1 標本
+zTest:y:label	第2標本	第 2 標本

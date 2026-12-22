@@ -1159,16 +1159,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Model formula with a categorical response and predictor terms.",
-        "localized": {
-          "ja": {
-            "label": "モデル式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1180,16 +1174,10 @@
         "order": 2,
         "label": "Data",
         "help": "Data frame containing the response and predictor columns.",
-        "localized": {
-          "ja": {
-            "label": "データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1201,17 +1189,10 @@
         "order": 3,
         "label": "Case weights",
         "help": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`.",
-        "localized": {
-          "ja": {
-            "label": "ケース重み",
-            "help": "ケース重みです。`data` の行ごとに 1 つ (0 以上で、整数でなくてかまいません)、または `data` の列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1223,17 +1204,10 @@
         "order": 4,
         "label": "Weight decay",
         "help": "Weight decay: `decay` times the sum of squares of all coefficients (intercepts included) is added to −log L, as\nnnet's `decay`. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "重みの減衰",
-            "help": "重みの減衰です: nnet の `decay` と同じく、全係数 (切片を含む) の 2 乗和の `decay` 倍を −log L に加えます。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1245,17 +1219,10 @@
         "order": 5,
         "label": "Factor level order",
         "help": "The order of the levels of factors (the response's first level is the reference category).",
-        "localized": {
-          "ja": {
-            "label": "因子の水準の順序",
-            "help": "因子の水準の順序です (応答の最初の水準が基準カテゴリです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1267,17 +1234,10 @@
         "order": 6,
         "label": "Factor contrasts",
         "help": "A contrast per factor predictor (default `\"contr.treatment\"`).",
-        "localized": {
-          "ja": {
-            "label": "因子の対比",
-            "help": "因子の説明変数ごとの対比です (既定は `\"contr.treatment\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1289,17 +1249,10 @@
         "order": 7,
         "label": "Maximum iterations",
         "help": "Maximum number of Newton iterations. Default 100.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "Newton 法の反復の最大回数です。既定は 100 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1311,50 +1264,26 @@
         "order": 8,
         "label": "Missing-value action",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力にNaNを詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1363,7 +1292,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -190,17 +190,10 @@
         "order": 1,
         "label": "Cumulative incidence fit",
         "help": "Result of {@link cuminc}.",
-        "localized": {
-          "ja": {
-            "label": "累積発生率の結果",
-            "help": "{@link cuminc} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -212,17 +205,10 @@
         "order": 2,
         "label": "Evaluation times",
         "help": "Evaluation times.",
-        "localized": {
-          "ja": {
-            "label": "評価時刻",
-            "help": "評価する時刻です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

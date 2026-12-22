@@ -415,16 +415,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric observations of the time series.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -436,36 +430,19 @@
         "order": 2,
         "label": "Null hypothesis",
         "help": "Null hypothesis: level stationarity (default) or trend stationarity.",
-        "localized": {
-          "ja": {
-            "label": "帰無仮説"
-          }
-        },
         "choices": [
           {
             "value": "Level",
             "help": "Level stationarity (default)",
-            "localized": {
-              "ja": {
-                "help": "水準定常性（既定）"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Trend",
             "help": "Trend stationarity",
-            "localized": {
-              "ja": {
-                "help": "トレンド定常性"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -474,7 +451,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -486,16 +462,10 @@
         "order": 3,
         "label": "Short truncation lag",
         "help": "Use the short truncation-lag rule. Default true.",
-        "localized": {
-          "ja": {
-            "label": "短い打ち切りラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

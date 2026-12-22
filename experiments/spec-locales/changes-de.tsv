@@ -1,0 +1,33 @@
+id	before	after
+epiSsequb:options.power:label	Potenz des Ziels	Ziel-Teststärke
+epiSsequc:options.power:label	Potenz des Ziels	Ziel-Teststärke
+epiSsninfb:options.power:label	Potenz des Ziels	Ziel-Teststärke
+epiSsninfc:options.power:label	Potenz des Ziels	Ziel-Teststärke
+epiSssupb:options.power:label	Potenz des Ziels	Ziel-Teststärke
+epiSssupc:options.power:label	Potenz des Ziels	Ziel-Teststärke
+gsdesignBinomial:options.power:label	Potenz	Teststärke
+gsdesignNormal:options.power:label	Potenz	Teststärke
+gsdesignSurvival:options.power:label	Potenz	Teststärke
+numDEpi:power:label	Potenz des Ziels	Ziel-Teststärke
+powerAnovaTest:options.power:label	Potenz	Teststärke
+powerFree1wayTest:options.power:label	Potenz des Ziels	Ziel-Teststärke
+powerPropTest:options.power:label	Potenz	Teststärke
+powerRocTest:options.power:label	Potenz	Teststärke
+powerTTest:options.power:label	Potenz	Teststärke
+pwr2p2nTest:options.power:label	Potenz	Teststärke
+pwr2pTest:options.power:label	Potenz	Teststärke
+pwrAnovaTest:options.power:label	Potenz	Teststärke
+pwrChisqTest:options.power:label	Potenz	Teststärke
+pwrF2Test:options.power:label	Potenz	Teststärke
+pwrNormTest:options.power:label	Potenz	Teststärke
+pwrPTest:options.power:label	Potenz	Teststärke
+pwrRTest:options.power:label	Potenz	Teststärke
+pwrT2nTest:options.power:label	Potenz	Teststärke
+pwrTTest:options.power:label	Potenz	Teststärke
+ssizeCT:power:label	Potenz des Ziels	Ziel-Teststärke
+ssizeEpi:power:label	Potenz des Ziels	Ziel-Teststärke
+ssizeEpiInt:power:label	Potenz	Teststärke
+ssizePaired2x2:power:label	Potenz des Ziels	Ziel-Teststärke
+ssizeStratify:power:label	Potenz	Teststärke
+wpCorrelation:options.power:label	Potenz	Teststärke
+wpRmanova:options.power:label	Potenz	Teststärke

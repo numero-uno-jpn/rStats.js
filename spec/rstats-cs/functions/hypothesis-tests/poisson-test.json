@@ -667,17 +667,10 @@
         "order": 1,
         "label": "Event count",
         "help": "Number of events, or `[count1, count2]` to compare two rates.",
-        "localized": {
-          "ja": {
-            "label": "事象数",
-            "help": "事象の数、または 2 つの率を比べる `[count1, count2]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -689,17 +682,10 @@
         "order": 2,
         "label": "Time base",
         "help": "Time base(s): one per count, positive and finite (R accepts 0 and returns NaN or Inf; an error here). Default `1` (or `[1, 1]`).",
-        "localized": {
-          "ja": {
-            "label": "時間基準",
-            "help": "時間の基準です。観測値ごとに 1 つで、正の有限値である必要があります (R は 0 を受け付け、NaN や Inf を返しますが、ここではエラーになります)。既定は `1` (または `[1, 1]`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -711,17 +697,10 @@
         "order": 3,
         "label": "Hypothesized rate",
         "help": "Hypothesized rate, or rate ratio for two samples (nonnegative). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "仮説上の率",
-            "help": "仮説上の率です。2 標本の場合は率の比です (非負)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -733,89 +712,47 @@
         "order": 4,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "対立仮説です (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Rate differs from the hypothesized value or ratio",
-            "localized": {
-              "ja": {
-                "help": "両側: 率が仮説値または比と異なる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "Rate is less than the hypothesized value or ratio",
-            "localized": {
-              "ja": {
-                "help": "片側: 率が仮説値または比より小さい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Rate is greater than the hypothesized value or ratio",
-            "localized": {
-              "ja": {
-                "help": "片側: 率が仮説値または比より大きい"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Unambiguous abbreviation of two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Unambiguous abbreviation of less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Unambiguous abbreviation of greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -824,7 +761,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -836,17 +772,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "Confidence level of the interval. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

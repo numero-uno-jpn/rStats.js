@@ -2708,16 +2708,10 @@
         "order": 1,
         "label": "Predictor matrix",
         "help": "Predictor matrix with one observation per row and one predictor per column.",
-        "localized": {
-          "ja": {
-            "label": "説明変数行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2729,16 +2723,10 @@
         "order": 2,
         "label": "Response",
         "help": "Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.",
-        "localized": {
-          "ja": {
-            "label": "応答変数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2750,50 +2738,26 @@
         "order": 3,
         "label": "Response distribution",
         "help": "Response distribution used for the penalized fit.",
-        "localized": {
-          "ja": {
-            "label": "応答分布",
-            "help": "ペナルティ付き当てはめで使用する応答分布です。"
-          }
-        },
         "choices": [
           {
             "value": "gaussian",
             "help": "Normal response with identity link",
-            "localized": {
-              "ja": {
-                "help": "恒等リンクの正規応答"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "binomial",
             "help": "Two-class response, logistic model",
-            "localized": {
-              "ja": {
-                "help": "2 クラス応答のロジスティックモデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "poisson",
             "help": "Count response with log link",
-            "localized": {
-              "ja": {
-                "help": "対数リンクの計数応答"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2802,7 +2766,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2814,37 +2777,19 @@
         "order": 4,
         "label": "Multinomial penalty type",
         "help": "Penalty structure used for a multinomial fit.",
-        "localized": {
-          "ja": {
-            "label": "多項ペナルティの種類",
-            "help": "多項モデルの当てはめで使用したペナルティ構造です。"
-          }
-        },
         "choices": [
           {
             "value": "ungrouped",
             "help": "Penalty applied to each class's coefficients separately",
-            "localized": {
-              "ja": {
-                "help": "クラスごとの係数に個別にペナルティを課す"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "grouped",
             "help": "Penalty groups each predictor's coefficients across classes",
-            "localized": {
-              "ja": {
-                "help": "各説明変数の係数をクラスをまたいでまとめてペナルティを課す"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2853,7 +2798,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2865,17 +2809,10 @@
         "order": 5,
         "label": "Elastic-net mixing",
         "help": "Elastic-net mixing parameter between ridge and lasso penalties.",
-        "localized": {
-          "ja": {
-            "label": "Elastic Net 混合",
-            "help": "リッジペナルティと Lasso ペナルティの間の Elastic Net 混合パラメータです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2887,17 +2824,10 @@
         "order": 6,
         "label": "Lambda sequence",
         "help": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them).",
-        "localized": {
-          "ja": {
-            "label": "lambda 系列",
-            "help": "当てはめる正則化パスを定義するペナルティ値です (R が並べ替えるのと同じく、降順に当てはめます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2909,17 +2839,10 @@
         "order": 7,
         "label": "Number of lambda values",
         "help": "Requested number of penalty values in the automatic path.",
-        "localized": {
-          "ja": {
-            "label": "lambda の個数",
-            "help": "自動パスで要求するペナルティ値の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2931,17 +2854,10 @@
         "order": 8,
         "label": "Lambda min ratio",
         "help": "Ratio of the final to initial penalty in the automatic path.",
-        "localized": {
-          "ja": {
-            "label": "lambda 最小比",
-            "help": "自動パスにおける最終ペナルティと初期ペナルティの比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2953,17 +2869,10 @@
         "order": 9,
         "label": "Standardize predictors",
         "help": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R.",
-        "localized": {
-          "ja": {
-            "label": "説明変数を標準化",
-            "help": "当てはめる前に説明変数の列を標準化するかどうかです: 各列を、重み付き平均のまわりの重み付き標準偏差で割ります。切片がなく列が中心化されない場合も、R と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2975,17 +2884,10 @@
         "order": 10,
         "label": "Include intercept",
         "help": "Whether an unpenalized intercept is included.",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "ペナルティを課さない切片を含めるかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2997,17 +2899,10 @@
         "order": 11,
         "label": "Observation weights",
         "help": "Nonnegative prior observation weights.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "0 以上の事前の観測値の重みです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3019,17 +2914,10 @@
         "order": 12,
         "label": "Offset",
         "help": "Known contribution to the linear predictor.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "線形予測子への既知の寄与です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3041,17 +2929,10 @@
         "order": 13,
         "label": "Penalty factors",
         "help": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).",
-        "localized": {
-          "ja": {
-            "label": "ペナルティ乗数",
-            "help": "係数ごとの 0 以上のペナルティ乗数です (`Infinity` はその変数を除きます: 係数は 0 で、R と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3063,17 +2944,10 @@
         "order": 14,
         "label": "Lower coefficient limits",
         "help": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\").",
-        "localized": {
-          "ja": {
-            "label": "係数の下限",
-            "help": "係数値に課す下限です (どれも 0 以下: R のエラー \"Lower limits should be non-positive\")。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3085,17 +2959,10 @@
         "order": 15,
         "label": "Upper coefficient limits",
         "help": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\").",
-        "localized": {
-          "ja": {
-            "label": "係数の上限",
-            "help": "係数値に課す上限です (どれも 0 以上: R のエラー \"Upper limits should be non-negative\")。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3107,17 +2974,10 @@
         "order": 16,
         "label": "Maximum active coefficients",
         "help": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not ended by it (as R).",
-        "localized": {
-          "ja": {
-            "label": "アクティブな係数の最大数",
-            "help": "アクティブな係数の最大数です: 自動のパス (`lambda` を与えない) は、0 でない係数がそれより多くなると、5 番目から (R の mnlam と同じ) 最初の lambda の後で終わります。与えた lambda のパスはこれでは終わりません (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3129,17 +2989,10 @@
         "order": 17,
         "label": "Maximum ever-active coefficients",
         "help": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\"); an\nerror when that is the first lambda (R returns an empty model).",
-        "localized": {
-          "ja": {
-            "label": "これまでにアクティブになった係数の最大数",
-            "help": "これまでにアクティブになった係数の最大数です: 0 でなかった係数がそれより多くなる lambda の手前でパスが終わり、R の警告 (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\") が出ます。それが最初の lambda のときはエラーです (R は空のモデルを返します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3151,17 +3004,10 @@
         "order": 18,
         "label": "Minimum deviance improvement",
         "help": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam).",
-        "localized": {
-          "ja": {
-            "label": "逸脱度の最小改善率",
-            "help": "パスの停止に使用する逸脱度改善率の最小値です (R の mnlam と同じく、5 番目の lambda から)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3173,17 +3019,10 @@
         "order": 19,
         "label": "Maximum deviance explained",
         "help": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam).",
-        "localized": {
-          "ja": {
-            "label": "説明される逸脱度の最大割合",
-            "help": "パスを停止する前に説明する帰無モデルの逸脱度の割合の最大値です (R の mnlam と同じく、5 番目の lambda から)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3195,17 +3034,10 @@
         "order": 20,
         "label": "Maximum iterations",
         "help": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path).",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "各ペナルティ値でのデータに対する座標降下の反復の最大回数です (既定は 100000。R の glmnet はこれをパス全体で数えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3217,17 +3049,10 @@
         "order": 21,
         "label": "Convergence tolerance",
         "help": "Convergence tolerance for the penalized optimization.",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "ペナルティ付き最適化の収束許容誤差です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -3239,17 +3064,10 @@
         "order": 22,
         "label": "Response level order",
         "help": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
-        "localized": {
-          "ja": {
-            "label": "応答の水準の順序",
-            "help": "`y` の値を順に並べたもので、R の `glmnet(x, factor(y, levels = ...))` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測で、ほかの欠測の `y` と同じくエラーです): binomial は `{ y: [<0 value>, <1\nvalue>] }` (ちょうど 2 つ)、multinomial は `{ y: [...] }` でクラスの順序です (`classes`、\n係数、予測の順序)。並べていない値はエラーです。与えないときは、クラスを並べ替えます (数値は\n数値の順)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

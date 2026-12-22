@@ -179,16 +179,10 @@
         "order": 1,
         "label": "Observations",
         "help": "Numeric time-series observations to test for normality.",
-        "localized": {
-          "ja": {
-            "label": "観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

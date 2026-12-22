@@ -310,17 +310,10 @@
         "order": 1,
         "label": "Number of tables",
         "help": "Number of tables (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "表の個数",
-            "help": "生成する表の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -332,17 +325,10 @@
         "order": 2,
         "label": "Row totals",
         "help": "Row totals (non-negative integers, at least two).",
-        "localized": {
-          "ja": {
-            "label": "行和",
-            "help": "行和 (非負の整数で、2 個以上)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -354,17 +340,10 @@
         "order": 3,
         "label": "Column totals",
         "help": "Column totals (non-negative integers, at least two), with the same sum as `r`.",
-        "localized": {
-          "ja": {
-            "label": "列和",
-            "help": "列和 (非負の整数で、2 個以上)。総和が `r` と同じである必要があります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

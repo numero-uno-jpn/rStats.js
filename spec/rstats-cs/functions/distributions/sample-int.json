@@ -457,17 +457,10 @@
         "order": 1,
         "label": "Number of candidates",
         "help": "Number of candidates: a non-negative number up to 4.5e15 (2^52, as R); below 2^31 with `prob`, and for\nsampling without replacement more than n / 2 of them.",
-        "localized": {
-          "ja": {
-            "label": "候補の数",
-            "help": "候補の数: 0 以上 4.5e15 (2^52、R と同じ) 以下の数。2^31 未満である必要があるのは、`prob` を指定する場合と、\n  非復元抽出で半分 (n / 2) より多くを抽出する場合です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -479,17 +472,10 @@
         "order": 2,
         "label": "Sample size",
         "help": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation).",
-        "localized": {
-          "ja": {
-            "label": "抽出数",
-            "help": "抽出する要素の数 (R と同じく切り捨てられます。`prob` を指定する場合は 2^31 未満)。既定: 候補の数 (ランダムな\n順列)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -501,17 +487,10 @@
         "order": 3,
         "label": "Sample with replacement",
         "help": "Sample with replacement. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "復元抽出",
-            "help": "復元抽出を行います。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -523,17 +502,10 @@
         "order": 4,
         "label": "Candidate weights",
         "help": "Weights for the candidates (need not sum to 1). Default: equal probabilities.",
-        "localized": {
-          "ja": {
-            "label": "候補の重み",
-            "help": "候補ごとの重み (合計が 1 である必要はありません)。既定: 等確率。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

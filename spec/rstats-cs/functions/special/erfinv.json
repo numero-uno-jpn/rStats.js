@@ -94,16 +94,10 @@
         "order": 1,
         "label": "Input value",
         "help": "Value in [-1, 1] whose error-function inverse is returned.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

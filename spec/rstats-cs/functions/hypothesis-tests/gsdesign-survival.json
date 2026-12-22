@@ -749,17 +749,10 @@
         "order": 1,
         "label": "Information fractions",
         "help": "The information fractions (fractions of the events) of the looks, increasing in (0, 1], the last 1.",
-        "localized": {
-          "ja": {
-            "label": "情報分率",
-            "help": "各解析の情報分率 (イベントの割合) で、(0, 1] で増加し、最後は 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -771,17 +764,10 @@
         "order": 2,
         "label": "Hazard ratio",
         "help": "The hazard ratio under the alternative, positive and not 1.",
-        "localized": {
-          "ja": {
-            "label": "ハザード比",
-            "help": "対立仮説のもとでのハザード比で、正で 1 でない値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -793,17 +779,10 @@
         "order": 3,
         "label": "Allocation ratio",
         "help": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "割り付け比",
-            "help": "割り付けの比です: 対照 1 に対して実験群 r で、正の数です。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -815,17 +794,10 @@
         "order": 4,
         "label": "Significance level",
         "help": "The significance level (type I error), in (0, 1). Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準 (第 1 種の過誤) で、(0, 1) の値です。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -837,17 +809,10 @@
         "order": 5,
         "label": "Power",
         "help": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検出力で、(0, 1) の値かつ検定の片側の水準 (両側なら `sigLevel / 2`、片側なら `sigLevel`) より大きい値です。片側の水準は\n効果がないときの検出力です。既定は `0.8`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -859,17 +824,10 @@
         "order": 6,
         "label": "Efficacy boundary exponent",
         "help": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
-        "localized": {
-          "ja": {
-            "label": "有効性境界の指数",
-            "help": "有効性の境界 C t^(-deltaEb) の指数です: `0` は Pocock、`0.5` は O'Brien-Fleming (既定) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,17 +839,10 @@
         "order": 7,
         "label": "Futility boundary exponent",
         "help": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
-        "localized": {
-          "ja": {
-            "label": "無益性境界の指数",
-            "help": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -903,17 +854,10 @@
         "order": 8,
         "label": "Alternative hypothesis",
         "help": "`\"two.sided\"` (default) or `\"one.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

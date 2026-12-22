@@ -679,17 +679,10 @@
         "order": 1,
         "label": "Base data",
         "help": "The base data (first call), or the result of an earlier call.",
-        "localized": {
-          "ja": {
-            "label": "基データ",
-            "help": "基のデータ (最初の呼び出し)、または以前の呼び出しの結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -701,17 +694,10 @@
         "order": 2,
         "label": "Operation data",
         "help": "The data with the times and values of the operations.",
-        "localized": {
-          "ja": {
-            "label": "操作データ",
-            "help": "操作の時刻と値を入れたデータです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -723,17 +709,10 @@
         "order": 3,
         "label": "Subject ID column",
         "help": "The subject identifier: a column name, in both data sets.",
-        "localized": {
-          "ja": {
-            "label": "被験者 ID 列",
-            "help": "被験者の ID です: 両方のデータセットにある列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -745,17 +724,10 @@
         "order": 4,
         "label": "Operations",
         "help": "The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows).",
-        "localized": {
-          "ja": {
-            "label": "操作",
-            "help": "操作です。新しい変数の名前で指定します。指定しないと新しい変数はありません (後の呼び出しは `data1` の行を返します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -767,17 +739,10 @@
         "order": 5,
         "label": "Start time column",
         "help": "First call: the column of `data1` with each subject's start (default 0).",
-        "localized": {
-          "ja": {
-            "label": "開始時刻列",
-            "help": "最初の呼び出し時: 被験者ごとの開始時刻を入れた `data1` の列です (既定は 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -789,17 +754,10 @@
         "order": 6,
         "label": "Stop time column",
         "help": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
-        "localized": {
-          "ja": {
-            "label": "終了時刻列",
-            "help": "最初の呼び出し時: 被験者ごとの終了時刻を入れた `data1` の列です (既定は被験者の最後のイベント時刻)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -811,17 +769,10 @@
         "order": 7,
         "label": "ID column name",
         "help": "First call: the name of the created id column (R's option idname). Default the `id` column's.",
-        "localized": {
-          "ja": {
-            "label": "ID 列名",
-            "help": "最初の呼び出し時: 作成される ID 列の名前です (R のオプション idname)。既定は `id` の列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -833,17 +784,10 @@
         "order": 8,
         "label": "Start column name",
         "help": "First call: the name of the start column (R's tstartname). Default `\"tstart\"`.",
-        "localized": {
-          "ja": {
-            "label": "開始列名",
-            "help": "最初の呼び出し時: 開始列の名前です (R の tstartname)。既定は `\"tstart\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -855,17 +799,10 @@
         "order": 9,
         "label": "Stop column name",
         "help": "First call: the name of the stop column (R's tstopname). Default `\"tstop\"`.",
-        "localized": {
-          "ja": {
-            "label": "終了列名",
-            "help": "最初の呼び出し時: 終了列の名前です (R の tstopname)。既定は `\"tstop\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -877,17 +814,10 @@
         "order": 10,
         "label": "Delay",
         "help": "A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "遅延",
-            "help": "tdc の変化をこの分だけ遅らせます (被験者の開始時刻以前の変化は遅らせません): 0 以上の数です。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -899,17 +829,10 @@
         "order": 11,
         "label": "Drop missing values",
         "help": "Whether a missing tdc value is dropped (the last value carried forward). Default true.",
-        "localized": {
-          "ja": {
-            "label": "欠測値を除く",
-            "help": "tdc の欠測値を除くかどうかです (直前の値を持ち越します)。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -921,17 +844,10 @@
         "order": 12,
         "label": "Value before first time",
         "help": "The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).",
-        "localized": {
-          "ja": {
-            "label": "最初の時刻より前の値",
-            "help": "tdc と cumtdc の最初の時刻より前の値です (既定は NaN です)。cumtdc の和はそこから始まります (NaN のときは 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -335,16 +335,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series for the cumulative periodogram.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -356,17 +350,10 @@
         "order": 2,
         "label": "Taper proportion",
         "help": "The proportion tapered at each end. Default `0.1`.",
-        "localized": {
-          "ja": {
-            "label": "テーパー割合",
-            "help": "両端それぞれにテーパーをかける割合です。既定は `0.1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -378,17 +365,10 @@
         "order": 3,
         "label": "Sampling frequency",
         "help": "The number of observations per unit of time (positive, as R's ts()). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "サンプリング頻度",
-            "help": "単位時間あたりの観測数です (正の値。R の ts() と同じ)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

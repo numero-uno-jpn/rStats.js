@@ -282,16 +282,10 @@
         "order": 1,
         "label": "Observed counts",
         "help": "Observed counts or proportions used by the overdispersion test.",
-        "localized": {
-          "ja": {
-            "label": "観測計数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -303,17 +297,10 @@
         "order": 2,
         "label": "Sample sizes",
         "help": "The sample sizes (binomial data).",
-        "localized": {
-          "ja": {
-            "label": "標本の大きさ",
-            "help": "標本の大きさです (二項データ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -325,37 +312,19 @@
         "order": 3,
         "label": "Data type",
         "help": "`\"binomial\"` (default when sizes are given) or `\"poisson\"`.",
-        "localized": {
-          "ja": {
-            "label": "データの種類",
-            "help": "`\"binomial\"` (大きさが与えられたときの既定) または `\"poisson\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "binomial",
             "help": "Binomial data; theoretical variance from sample sizes",
-            "localized": {
-              "ja": {
-                "help": "二項データ。標本の大きさから理論分散を求める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "poisson",
             "help": "Poisson data; theoretical variance is the mean of x",
-            "localized": {
-              "ja": {
-                "help": "Poissonデータ。理論分散は x の平均"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -364,7 +333,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

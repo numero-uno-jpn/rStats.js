@@ -1621,16 +1621,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Formula specifying the response and marginal mean predictors.",
-        "localized": {
-          "ja": {
-            "label": "モデル式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1642,16 +1636,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "Data frame containing the response, predictors, and any named cluster or wave columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1663,17 +1651,10 @@
         "order": 3,
         "label": "Cluster identifier",
         "help": "Cluster identifier column or values.",
-        "localized": {
-          "ja": {
-            "label": "クラスター識別子",
-            "help": "クラスター識別子の列または値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1685,17 +1666,10 @@
         "order": 4,
         "label": "Wave values",
         "help": "Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4).",
-        "localized": {
-          "ja": {
-            "label": "時点の値",
-            "help": "クラスター内の観測順序または時点の値です。相異なる値の中での順位として使われます (geepack と同じ: 時点 1、2、4、5 の AR(1) の距離は、1、2、3、4 のものと同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1707,17 +1681,10 @@
         "order": 5,
         "label": "Response distribution",
         "help": "Response distribution used by the estimating equations.",
-        "localized": {
-          "ja": {
-            "label": "応答分布",
-            "help": "推定方程式で使用する応答分布です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1729,17 +1696,10 @@
         "order": 6,
         "label": "Link function",
         "help": "Link function for the response mean.",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "応答平均のリンク関数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1751,89 +1711,47 @@
         "order": 7,
         "label": "Working correlation",
         "help": "Working correlation structure.",
-        "localized": {
-          "ja": {
-            "label": "作業相関構造",
-            "help": "作業相関構造です。"
-          }
-        },
         "choices": [
           {
             "value": "fixed",
             "help": "Fixed correlation values supplied by zcor",
-            "localized": {
-              "ja": {
-                "help": "zcor で与える固定の相関値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "independence",
             "help": "Observations within clusters are uncorrelated",
-            "localized": {
-              "ja": {
-                "help": "クラスター内の観測値は無相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exchangeable",
             "help": "Equal correlation for all pairs within a cluster",
-            "localized": {
-              "ja": {
-                "help": "クラスター内のすべての組に等しい相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ar1",
             "help": "Correlation decays with the distance between waves",
-            "localized": {
-              "ja": {
-                "help": "時点間の距離に応じて相関が減衰"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "unstructured",
             "help": "A separate correlation for each pair of waves",
-            "localized": {
-              "ja": {
-                "help": "時点の組ごとに個別の相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "userdefined",
             "help": "User-supplied pairwise correlation values in zcor",
-            "localized": {
-              "ja": {
-                "help": "zcor で与えるユーザー指定の組ごとの相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1842,7 +1760,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1854,24 +1771,12 @@
         "order": 8,
         "label": "Standard error",
         "help": "Standard-error estimator requested for the coefficient covariance.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差",
-            "help": "係数の共分散に要求する標準誤差推定量です。"
-          }
-        },
         "choices": [
           {
             "value": "san.se",
             "help": "Sandwich (robust) standard errors for the coefficients",
-            "localized": {
-              "ja": {
-                "help": "係数のサンドイッチ (頑健) 標準誤差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1880,7 +1785,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1892,17 +1796,10 @@
         "order": 9,
         "label": "Correlation values",
         "help": "User-supplied or fixed pairwise working-correlation values.",
-        "localized": {
-          "ja": {
-            "label": "相関値",
-            "help": "ユーザー指定または固定されたペアごとの作業相関値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1914,17 +1811,10 @@
         "order": 10,
         "label": "Prior weights",
         "help": "Prior observation weights.",
-        "localized": {
-          "ja": {
-            "label": "事前の重み",
-            "help": "事前の観測値の重みです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1936,17 +1826,10 @@
         "order": 11,
         "label": "Offset",
         "help": "Known contribution to the linear predictor.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "線形予測子への既知の寄与です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1958,17 +1841,10 @@
         "order": 12,
         "label": "Fix scale",
         "help": "Whether to hold the scale parameter fixed at scale.value.",
-        "localized": {
-          "ja": {
-            "label": "尺度の固定",
-            "help": "尺度パラメータを scale.value に固定するかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1980,17 +1856,10 @@
         "order": 13,
         "label": "Fixed scale value",
         "help": "Fixed scale parameter value when scale.fix is enabled.",
-        "localized": {
-          "ja": {
-            "label": "固定尺度値",
-            "help": "scale.fix が有効な場合の固定尺度パラメータ値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2002,17 +1871,10 @@
         "order": 14,
         "label": "Convergence tolerance",
         "help": "Convergence tolerance: the iterations stop when every change of the coefficients, the correlation parameters and the scale is at most epsilon (absolute, as geepack's).",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "収束の許容誤差です: 係数、相関パラメータ、尺度のどの変化も epsilon 以下になったとき反復が止まります (geepack と同じく絶対値)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2024,17 +1886,10 @@
         "order": 15,
         "label": "Maximum iterations",
         "help": "Maximum number of fitting iterations.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "当てはめの反復回数の最大値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2046,50 +1901,26 @@
         "order": 16,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values (default)",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop such rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "その行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2098,7 +1929,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2110,17 +1940,10 @@
         "order": 17,
         "label": "Level order",
         "help": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です。並べていない値は欠測で、その行を除きます。R と同じ): 二項モデルの\n応答は `{ y: [<0 value>, <1 value>] }` (ちょうど 2 つ。R の `geeglm(factor(y, levels = ...) ~\n...)`)、平均モデルの因子は水準の順序です (1 番目が基準)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

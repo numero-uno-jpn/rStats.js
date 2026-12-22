@@ -778,17 +778,10 @@
         "order": 1,
         "label": "Total sample size",
         "help": "Total sample size.",
-        "localized": {
-          "ja": {
-            "label": "総標本サイズ",
-            "help": "総標本サイズです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -800,17 +793,10 @@
         "order": 2,
         "label": "Hazard ratio",
         "help": "Hazard ratio.",
-        "localized": {
-          "ja": {
-            "label": "ハザード比",
-            "help": "ハザード比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -822,17 +808,10 @@
         "order": 3,
         "label": "Binary covariate prevalence",
         "help": "Prevalence of the binary covariate.",
-        "localized": {
-          "ja": {
-            "label": "2値共変量の有病率",
-            "help": "2 値共変量の有病率です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -844,17 +823,10 @@
         "order": 4,
         "label": "Event proportion",
         "help": "Event proportion.",
-        "localized": {
-          "ja": {
-            "label": "事象割合",
-            "help": "事象割合です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -866,17 +838,10 @@
         "order": 5,
         "label": "Squared correlation",
         "help": "Squared correlation with another covariate.",
-        "localized": {
-          "ja": {
-            "label": "相関係数の二乗",
-            "help": "別の共変量との相関係数の二乗です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -888,17 +853,10 @@
         "order": 6,
         "label": "Significance level",
         "help": "The significance level (two-sided). Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準です (両側)。既定は `0.05` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -910,17 +868,10 @@
         "order": 7,
         "label": "Pilot data",
         "help": "The pilot data: `x1` (0 or 1), `x2` and `failureFlag` (0 or 1).",
-        "localized": {
-          "ja": {
-            "label": "パイロットデータ",
-            "help": "パイロットデータ: `x1` (0 または 1)、`x2`、`failureFlag` (0 または 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -932,17 +883,10 @@
         "order": 8,
         "label": "Pilot column levels",
         "help": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
-        "localized": {
-          "ja": {
-            "label": "パイロット列の水準値",
-            "help": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

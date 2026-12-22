@@ -441,17 +441,10 @@
         "order": 1,
         "label": "Candidates",
         "help": "Candidates.",
-        "localized": {
-          "ja": {
-            "label": "候補",
-            "help": "候補。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -463,17 +456,10 @@
         "order": 2,
         "label": "Sample size",
         "help": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation).",
-        "localized": {
-          "ja": {
-            "label": "抽出数",
-            "help": "抽出する要素の数 (R と同じく切り捨てられます。`prob` を指定する場合は 2^31 未満)。既定: 候補の数 (ランダムな\n順列)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -485,17 +471,10 @@
         "order": 3,
         "label": "Sample with replacement",
         "help": "Sample with replacement. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "復元抽出",
-            "help": "復元抽出を行います。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -507,17 +486,10 @@
         "order": 4,
         "label": "Weights",
         "help": "Weights for the candidates (need not sum to 1). Default: equal probabilities.",
-        "localized": {
-          "ja": {
-            "label": "重み",
-            "help": "候補ごとの重み (合計が 1 である必要はありません)。既定: 等確率。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

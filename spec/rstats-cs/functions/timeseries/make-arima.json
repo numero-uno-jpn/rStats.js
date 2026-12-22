@@ -451,16 +451,10 @@
         "order": 1,
         "label": "AR coefficients",
         "help": "Autoregressive coefficients.",
-        "localized": {
-          "ja": {
-            "label": "AR係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -472,16 +466,10 @@
         "order": 2,
         "label": "MA coefficients",
         "help": "Moving-average coefficients.",
-        "localized": {
-          "ja": {
-            "label": "MA係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -493,16 +481,10 @@
         "order": 3,
         "label": "Differencing polynomial",
         "help": "Differencing polynomial coefficients.",
-        "localized": {
-          "ja": {
-            "label": "差分多項式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -514,17 +496,10 @@
         "order": 4,
         "label": "Differencing prior variance",
         "help": "The prior variance of the differencing states. Default `1e6`.",
-        "localized": {
-          "ja": {
-            "label": "差分状態の事前分散",
-            "help": "差分の状態の事前分散です。既定は `1e6`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -536,37 +511,19 @@
         "order": 5,
         "label": "Stationary covariance method",
         "help": "The method for the stationary covariance: \"Gardner1980\" (default) or \"Rossignol2011\" (the same values here).",
-        "localized": {
-          "ja": {
-            "label": "定常共分散の計算法",
-            "help": "定常な共分散の計算方法です: \"Gardner1980\" (既定) または \"Rossignol2011\" (ここでは同じ値になります)。"
-          }
-        },
         "choices": [
           {
             "value": "Gardner1980",
             "help": "Default stationary covariance method",
-            "localized": {
-              "ja": {
-                "help": "既定の定常共分散の計算法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Rossignol2011",
             "help": "Alternative method; same values here",
-            "localized": {
-              "ja": {
-                "help": "別の計算法 (ここでは同じ値になります)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -575,7 +532,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

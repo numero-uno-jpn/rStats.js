@@ -570,17 +570,10 @@
         "order": 1,
         "label": "Mixed model fit",
         "help": "A result of {@link lmer} (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "混合モデルの当てはめ",
-            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -592,16 +585,10 @@
         "order": 2,
         "label": "Reduce terms",
         "help": "Reduce the terms (default `true`): each variable of a term's left-hand side is removed in turn (`(x | g)` to\n`(1 | g)`), a term of the intercept alone is removed. With `false` each term is removed. R's `reduce.terms`.",
-        "localized": {
-          "ja": {
-            "label": "項を縮小"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -1665,17 +1665,10 @@
         "order": 1,
         "label": "Effect estimates",
         "help": "Study effect estimates, or the result of {@link escalc}.",
-        "localized": {
-          "ja": {
-            "label": "効果量の推定値",
-            "help": "研究ごとの効果量の推定値、または {@link escalc} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1687,17 +1680,10 @@
         "order": 2,
         "label": "Sampling variances",
         "help": "Sampling variances, or the options when yi is an escalc result.",
-        "localized": {
-          "ja": {
-            "label": "サンプリング分散",
-            "help": "推定値の分散。yi が escalc の結果のときはオプション。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1709,193 +1695,103 @@
         "order": 3,
         "label": "tau² estimator",
         "help": "The estimator of tau^2 (default \"REML\").",
-        "localized": {
-          "ja": {
-            "label": "τ² の推定量",
-            "help": "tau^2 の推定量です (既定 \"REML\")。"
-          }
-        },
         "choices": [
           {
             "value": "EE",
             "help": "Equal-effects model, no heterogeneity",
-            "localized": {
-              "ja": {
-                "help": "等効果モデル (τ² = 0)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "FE",
             "help": "Fixed-effects model, same as EE",
-            "localized": {
-              "ja": {
-                "help": "固定効果モデル (EE と同じ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "DL",
             "help": "DerSimonian-Laird moment estimator",
-            "localized": {
-              "ja": {
-                "help": "DerSimonian-Laird のモーメント推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HE",
             "help": "Hedges moment estimator",
-            "localized": {
-              "ja": {
-                "help": "Hedges のモーメント推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HS",
             "help": "Hunter-Schmidt estimator",
-            "localized": {
-              "ja": {
-                "help": "Hunter-Schmidt 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HSk",
             "help": "Hunter-Schmidt estimator with k correction",
-            "localized": {
-              "ja": {
-                "help": "k 補正付き Hunter-Schmidt 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "SJ",
             "help": "Sidik-Jonkman estimator",
-            "localized": {
-              "ja": {
-                "help": "Sidik-Jonkman 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ML",
             "help": "Maximum likelihood estimator",
-            "localized": {
-              "ja": {
-                "help": "最尤推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "REML",
             "help": "Restricted maximum likelihood estimator (default)",
-            "localized": {
-              "ja": {
-                "help": "制限付き最尤推定量 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "EB",
             "help": "Empirical Bayes estimator",
-            "localized": {
-              "ja": {
-                "help": "経験ベイズ推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PM",
             "help": "Paule-Mandel estimator",
-            "localized": {
-              "ja": {
-                "help": "Paule-Mandel 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PMM",
             "help": "Modified Paule-Mandel estimator",
-            "localized": {
-              "ja": {
-                "help": "修正 Paule-Mandel 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "GENQ",
             "help": "Generalized Q-statistic estimator; needs weights",
-            "localized": {
-              "ja": {
-                "help": "一般化 Q 統計量の推定量 (weights が必要)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "GENQM",
             "help": "Modified generalized Q-statistic estimator; needs weights",
-            "localized": {
-              "ja": {
-                "help": "修正一般化 Q 統計量の推定量 (weights が必要)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1904,7 +1800,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1916,17 +1811,10 @@
         "order": 4,
         "label": "Moderators",
         "help": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
-        "localized": {
-          "ja": {
-            "label": "モデレーター",
-            "help": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1938,17 +1826,10 @@
         "order": 5,
         "label": "Moderator data",
         "help": "The data frame that the formula of `mods` refers to.",
-        "localized": {
-          "ja": {
-            "label": "モデレーターのデータ",
-            "help": "`mods` の式が参照するデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1960,17 +1841,10 @@
         "order": 6,
         "label": "Include intercept",
         "help": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
-        "localized": {
-          "ja": {
-            "label": "切片を含める",
-            "help": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1982,50 +1856,26 @@
         "order": 7,
         "label": "Coefficient test",
         "help": "The tests and intervals of the coefficients: \"z\", \"t\" or \"knha\" (default \"z\").",
-        "localized": {
-          "ja": {
-            "label": "係数の検定",
-            "help": "係数の検定と区間です: \"z\"、\"t\"、または \"knha\" (既定 \"z\")。"
-          }
-        },
         "choices": [
           {
             "value": "t",
             "help": "t-tests and intervals for coefficients",
-            "localized": {
-              "ja": {
-                "help": "係数の t 検定と区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "z",
             "help": "z-tests and intervals for coefficients (default)",
-            "localized": {
-              "ja": {
-                "help": "係数の z 検定と区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "knha",
             "help": "Knapp-Hartung adjusted tests and intervals",
-            "localized": {
-              "ja": {
-                "help": "Knapp-Hartung 補正による検定と区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2034,7 +1884,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2046,17 +1895,10 @@
         "order": 8,
         "label": "Confidence level",
         "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2068,17 +1910,10 @@
         "order": 9,
         "label": "Iteration controls",
         "help": "Iteration controls.",
-        "localized": {
-          "ja": {
-            "label": "反復計算の制御",
-            "help": "反復計算の制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2090,17 +1925,10 @@
         "order": 10,
         "label": "Initial tau²",
         "help": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
-        "localized": {
-          "ja": {
-            "label": "τ² の初期値",
-            "help": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2112,17 +1940,10 @@
         "order": 11,
         "label": "Convergence threshold",
         "help": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
-        "localized": {
-          "ja": {
-            "label": "収束の閾値",
-            "help": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2134,17 +1955,10 @@
         "order": 12,
         "label": "Maximum iterations",
         "help": "The maximum number of iterations (default 100).",
-        "localized": {
-          "ja": {
-            "label": "反復回数の上限",
-            "help": "反復回数の上限です (既定 100)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2156,17 +1970,10 @@
         "order": 13,
         "label": "Step multiplier",
         "help": "The multiplier of each Fisher scoring step (default 1).",
-        "localized": {
-          "ja": {
-            "label": "ステップの倍率",
-            "help": "各 Fisher スコアリングのステップにかける倍率です (既定 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2178,17 +1985,10 @@
         "order": 14,
         "label": "Root search tolerance",
         "help": "The relative tolerance of the root search of the PM and PMM estimators (default 1e-14).",
-        "localized": {
-          "ja": {
-            "label": "求根探索の許容誤差",
-            "help": "PM 推定量と PMM 推定量の求根探索の相対許容誤差です (既定 1e-14)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2200,17 +2000,10 @@
         "order": 15,
         "label": "Upper bound for tau²",
         "help": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
-        "localized": {
-          "ja": {
-            "label": "τ² の上限",
-            "help": "EB、PM、PMM 推定量の tau^2 の求根探索の上端です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2222,17 +2015,10 @@
         "order": 16,
         "label": "User weights",
         "help": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau^2), A = diag(weights)\n(metafor's `weights`). The estimators GENQ and GENQM use them for tau^2 and require them; the other estimators of\ntau^2 do not depend on them. Default: the inverse-variance weights 1/(vi + tau^2).",
-        "localized": {
-          "ja": {
-            "label": "利用者の重み",
-            "help": "推定値の利用者が与える重みです (非負で、推定値ごとに 1 つ)。係数はその重み付き最小二乗推定値で、共分散は (X'AX)^-1 X'A M A X (X'AX)^-1、M = diag(vi + tau^2)、A = diag(weights) です (metafor の `weights`)。推定量 GENQ と GENQM は tau^2 の推定にこれを使い、指定が必須です。他の tau^2 の推定量はこれに依存しません。既定は逆分散の重み 1/(vi + tau^2) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

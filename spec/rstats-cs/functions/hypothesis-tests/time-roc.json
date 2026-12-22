@@ -942,17 +942,10 @@
         "order": 1,
         "label": "Observed times",
         "help": "observed times",
-        "localized": {
-          "ja": {
-            "label": "観測時間",
-            "help": "観測時間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -964,17 +957,10 @@
         "order": 2,
         "label": "Event indicator",
         "help": "0 censored, otherwise the kind of event",
-        "localized": {
-          "ja": {
-            "label": "事象指標",
-            "help": "0 は打ち切り、それ以外は事象の種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -986,17 +972,10 @@
         "order": 3,
         "label": "Marker",
         "help": "the marker (larger values: the event sooner)",
-        "localized": {
-          "ja": {
-            "label": "マーカー",
-            "help": "マーカー (値が大きいほど事象が早い)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1008,17 +987,10 @@
         "order": 4,
         "label": "Evaluation times",
         "help": "Evaluation times (required; used as given: R adds 0 to a single time).",
-        "localized": {
-          "ja": {
-            "label": "評価時点",
-            "help": "評価時点です (必須。与えた値をそのまま使います。R は時点が 1 つのとき 0 を加えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1030,17 +1002,10 @@
         "order": 5,
         "label": "Event of interest",
         "help": "The event of interest among the values of `delta`. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "対象の事象",
-            "help": "`delta` の値のうち、対象とする事象です。既定値は 1 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1052,50 +1017,26 @@
         "order": 6,
         "label": "Censoring weights",
         "help": "Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates).",
-        "localized": {
-          "ja": {
-            "label": "打ち切りの重み",
-            "help": "打ち切りの重みです。`\"marginal\"` (既定値、Kaplan-Meier)、`\"cox\"`、`\"aalen\"` (マーカーと `otherMarkers` を共変量とする打ち切りのモデル) から選びます。"
-          }
-        },
         "choices": [
           {
             "value": "marginal",
             "help": "Kaplan-Meier weights of the censoring (default)",
-            "localized": {
-              "ja": {
-                "help": "打ち切りの Kaplan-Meier による重み (既定値)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cox",
             "help": "Cox model of censoring with marker covariates",
-            "localized": {
-              "ja": {
-                "help": "マーカーを共変量とする打ち切りの Cox モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "aalen",
             "help": "Aalen additive model of censoring with marker covariates",
-            "localized": {
-              "ja": {
-                "help": "マーカーを共変量とする打ち切りの Aalen 加法モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1104,7 +1045,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1116,17 +1056,10 @@
         "order": 7,
         "label": "Other censoring covariates",
         "help": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`.",
-        "localized": {
-          "ja": {
-            "label": "打ち切りの追加共変量",
-            "help": "打ち切りモデルの追加の共変量です (対象者ごとに 1 行)。`\"cox\"` と `\"aalen\"` で使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1138,17 +1071,10 @@
         "order": 8,
         "label": "iid representation and standard errors",
         "help": "Compute the iid representation and the standard errors (marginal weights only). Default false.",
-        "localized": {
-          "ja": {
-            "label": "iid 表現と標準誤差",
-            "help": "iid 表現と標準誤差を計算します (周辺の重みのみ)。既定値は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1160,17 +1086,10 @@
         "order": 9,
         "label": "Return TP and FP curves",
         "help": "Return the TP and FP curves. Default true.",
-        "localized": {
-          "ja": {
-            "label": "TP と FP の曲線を返す",
-            "help": "TP と FP の曲線を返します。既定値は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

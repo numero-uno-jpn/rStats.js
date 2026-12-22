@@ -370,17 +370,10 @@
         "order": 1,
         "label": "Square matrix",
         "help": "A square matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "正方行列",
-            "help": "正方行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -392,89 +385,47 @@
         "order": 2,
         "label": "Method",
         "help": "`\"Higham08.b\"` (default): Higham's scaling and squaring with Padé approximants after balancing (LAPACK's\n`dgebal`, permutation then scaling). `\"Higham08\"`: the same without balancing. `\"Pade\"` and `\"Taylor\"` (and\n`\"PadeO\"`, `\"TaylorO\"`, which compute the same): scaling and squaring with a diagonal Padé approximant or a\nTaylor polynomial of degree `order` (Shapira and Firth's code in the expm package).",
-        "localized": {
-          "ja": {
-            "label": "近似法",
-            "help": "`\"Higham08.b\"` (既定): 平衡化 (LAPACK の\n`dgebal`、置換の後に尺度化) の後に、Padé 近似を使う Higham の尺度化と二乗法を行います。\n`\"Higham08\"`: 平衡化をしない以外は同じです。`\"Pade\"` と `\"Taylor\"` (および `\"PadeO\"`、`\"TaylorO\"`。これらは同じ計算をします): 対角の Padé 近似、または次数 `order` の Taylor 多項式による尺度化と二乗法です\n(expm パッケージの Shapira と Firth のコードです)。"
-          }
-        },
         "choices": [
           {
             "value": "Higham08.b",
             "help": "Higham scaling and squaring with balancing (default)",
-            "localized": {
-              "ja": {
-                "help": "平衡化を行う Higham の尺度化と二乗法 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Higham08",
             "help": "Higham scaling and squaring without balancing",
-            "localized": {
-              "ja": {
-                "help": "平衡化を行わない Higham の尺度化と二乗法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Pade",
             "help": "Scaling and squaring with diagonal Padé approximant",
-            "localized": {
-              "ja": {
-                "help": "対角 Padé 近似による尺度化と二乗法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Taylor",
             "help": "Scaling and squaring with Taylor polynomial",
-            "localized": {
-              "ja": {
-                "help": "Taylor 多項式による尺度化と二乗法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PadeO",
             "help": "Same computation as Pade",
-            "localized": {
-              "ja": {
-                "help": "Pade と同じ計算"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "TaylorO",
             "help": "Same computation as Taylor",
-            "localized": {
-              "ja": {
-                "help": "Taylor と同じ計算"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -483,7 +434,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -495,17 +445,10 @@
         "order": 3,
         "label": "Approximation order",
         "help": "Degree of the Padé approximant or the Taylor polynomial (a positive integer up to 2147483647, R's integer range,\nand with order * (n^3 + 64) at most 2^31 for an n x n matrix, a bound on the time), used only by `\"Pade\"`,\n`\"Taylor\"`, `\"PadeO\"` and `\"TaylorO\"`. Default: 8.",
-        "localized": {
-          "ja": {
-            "label": "次数",
-            "help": "Padé 近似または Taylor 多項式の次数です (2147483647 以下の正の整数で、R の整数の範囲です。\nn x n の行列では order * (n^3 + 64) が 2^31 以下でなければなりません。これは時間の上限です)。\n`\"Pade\"`、`\"Taylor\"`、`\"PadeO\"`、`\"TaylorO\"` でのみ使われます。既定: 8 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

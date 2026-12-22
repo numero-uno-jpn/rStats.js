@@ -161,17 +161,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -182,15 +175,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Tolerance",
-        "localized": {
-          "ja": {
-            "label": "許容誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

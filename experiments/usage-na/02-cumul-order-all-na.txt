@@ -1,0 +1,12 @@
+order: NA NA NA 
+  slab:  
+  est:  
+  k:  
+order: NA 2 NA 
+  slab: 2 
+  est: -1.666190729 
+  k: 1 
+order: 3 NaN 2 
+  slab: 3 1 
+  est: -1.386294361 -1.149504215 
+  k: 1 2 

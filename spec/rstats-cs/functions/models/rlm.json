@@ -1336,17 +1336,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"y ~ x1 + x2\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"y ~ x1 + x2\"` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1358,17 +1351,10 @@
         "order": 2,
         "label": "Data",
         "help": "Columns of equal-length observations.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "同じ長さの観測値からなる列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1380,37 +1366,19 @@
         "order": 3,
         "label": "Estimation method",
         "help": "Estimation method. \"MM\" uses a deterministic S start and a fixed-scale redescending M step. Default \"M\".",
-        "localized": {
-          "ja": {
-            "label": "推定方法",
-            "help": "推定方法です。\"MM\" は決定的な S 推定による初期値と、尺度を固定した再下降型 M ステップを使います。既定は \"M\" です。"
-          }
-        },
         "choices": [
           {
             "value": "M",
             "help": "Standard M-estimation by iteratively reweighted least squares",
-            "localized": {
-              "ja": {
-                "help": "反復重み付き最小二乗法による標準的な M 推定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "MM",
             "help": "Deterministic S start with fixed-scale redescending M step",
-            "localized": {
-              "ja": {
-                "help": "決定的な S 推定の初期値と尺度固定の再下降型 M ステップ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1419,7 +1387,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1431,50 +1398,26 @@
         "order": 4,
         "label": "Score function",
         "help": "Score function. Default \"huber\".",
-        "localized": {
-          "ja": {
-            "label": "スコア関数",
-            "help": "スコア関数です。既定は \"huber\" です。"
-          }
-        },
         "choices": [
           {
             "value": "huber",
             "help": "Huber score, monotone and bounded influence",
-            "localized": {
-              "ja": {
-                "help": "単調で影響が有界な Huber スコア"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "hampel",
             "help": "Three-part redescending Hampel score",
-            "localized": {
-              "ja": {
-                "help": "三段の再下降型 Hampel スコア"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "bisquare",
             "help": "Redescending Tukey bisquare score",
-            "localized": {
-              "ja": {
-                "help": "再下降型 Tukey bisquare スコア"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1483,7 +1426,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1495,50 +1437,26 @@
         "order": 5,
         "label": "Scale estimator",
         "help": "Scale estimator. \"Huber\" and \"proposal 2\" are equivalent. Default \"MAD\".",
-        "localized": {
-          "ja": {
-            "label": "尺度推定量",
-            "help": "尺度推定量です。\"Huber\" と \"proposal 2\" は同等です。既定は \"MAD\" です。"
-          }
-        },
         "choices": [
           {
             "value": "MAD",
             "help": "Median absolute deviation scale",
-            "localized": {
-              "ja": {
-                "help": "中央絶対偏差による尺度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Huber",
             "help": "Huber proposal 2 simultaneous scale",
-            "localized": {
-              "ja": {
-                "help": "Huber の proposal 2 による同時推定の尺度"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "proposal 2",
             "help": "Same as Huber, named as in the literature",
-            "localized": {
-              "ja": {
-                "help": "Huber と同等、文献の名称による指定"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1547,7 +1465,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1559,17 +1476,10 @@
         "order": 6,
         "label": "Initial values",
         "help": "Least-squares start, deterministic LTS start, or initial coefficients. Default \"ls\".",
-        "localized": {
-          "ja": {
-            "label": "初期値",
-            "help": "最小二乗法による初期値、決定的な LTS による初期値、または初期係数です。既定は \"ls\" です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1581,17 +1491,10 @@
         "order": 7,
         "label": "Observation weights",
         "help": "Non-negative observation weights, or a column name.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "0 以上の観測値の重み、または列名です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1603,37 +1506,19 @@
         "order": 8,
         "label": "Weight type",
         "help": "Meaning of weights. \"inv\" uses inverse-variance weights; \"case\" uses frequency weights.",
-        "localized": {
-          "ja": {
-            "label": "重みの種類",
-            "help": "重みの意味です。\"inv\" は逆分散重み、\"case\" は度数重みを使います。"
-          }
-        },
         "choices": [
           {
             "value": "inv",
             "help": "Inverse-variance weights",
-            "localized": {
-              "ja": {
-                "help": "逆分散重み"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "case",
             "help": "Frequency weights",
-            "localized": {
-              "ja": {
-                "help": "度数重み"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1642,7 +1527,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1654,17 +1538,10 @@
         "order": 9,
         "label": "Huber constant",
         "help": "Huber tuning constant. Default 1.345.",
-        "localized": {
-          "ja": {
-            "label": "Huber の調整定数",
-            "help": "Huber の調整定数です。既定は 1.345 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1676,17 +1553,10 @@
         "order": 10,
         "label": "Hampel first corner",
         "help": "Hampel first corner. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "Hampel の第1折れ点",
-            "help": "Hampel の第 1 折れ点です。既定は 2 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1698,17 +1568,10 @@
         "order": 11,
         "label": "Hampel second corner",
         "help": "Hampel second corner. Default 4.",
-        "localized": {
-          "ja": {
-            "label": "Hampel の第2折れ点",
-            "help": "Hampel の第 2 折れ点です。既定は 4 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1720,17 +1583,10 @@
         "order": 12,
         "label": "Rejection constant",
         "help": "Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. With method \"MM\" a value below the S\nstart's 1.548 is ignored with a warning (the default 4.685 is used), as MASS.",
-        "localized": {
-          "ja": {
-            "label": "棄却定数",
-            "help": "Hampel の棄却点、または bisquare の調整定数です。既定は 8 または 4.685 です。method が \"MM\" のとき、S 推定の開始値の 1.548 より小さい値は、MASS と同じく警告とともに無視されます (既定の 4.685 を使います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1742,17 +1598,10 @@
         "order": 13,
         "label": "Proposal 2 constant",
         "help": "Proposal 2 scale tuning constant. Default 1.345.",
-        "localized": {
-          "ja": {
-            "label": "Proposal 2 定数",
-            "help": "Proposal 2 の尺度調整定数です。既定は 1.345 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1764,17 +1613,10 @@
         "order": 14,
         "label": "Maximum iterations",
         "help": "Maximum number of IRLS iterations. Default 1000, allowing the estimating equations to reach their solution.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "IRLS の最大反復回数です。既定は 1000 で、推定方程式が解に達するまで反復できる値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1786,17 +1628,10 @@
         "order": 15,
         "label": "Convergence tolerance",
         "help": "Dimensionless estimating-equation and scale fixed-point tolerance. Default 1e-10.",
-        "localized": {
-          "ja": {
-            "label": "収束許容誤差",
-            "help": "推定方程式と尺度の不動点に対する、無次元の許容誤差です。既定は 1e-10 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1808,50 +1643,26 @@
         "order": 16,
         "label": "Missing value handling",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1860,7 +1671,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

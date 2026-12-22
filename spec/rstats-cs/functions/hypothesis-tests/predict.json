@@ -730,16 +730,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The fitted linear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -751,17 +745,10 @@
         "order": 2,
         "label": "New data",
         "help": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;\nrows with a missing value give NaN.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。式で当てはめた fit のときは、式の\n  変数の列を持つデータフレームで、その呼び出し (`log(x)`、`poly(x, 2)`、`scale(x)`、`ns(x)`、\n  `factor(g)` など) は当てはめで学んだ値を使い回し (R の safe prediction)、`offset()` の項は足します。\n  欠測値のある行は NaN になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -773,50 +760,26 @@
         "order": 3,
         "label": "Interval type",
         "help": "`\"none\"` (default), `\"confidence\"` (for the mean response) or `\"prediction\"` (for a new observation).",
-        "localized": {
-          "ja": {
-            "label": "区間の種類",
-            "help": "`\"none\"` (既定)、`\"confidence\"` (平均の応答に対する区間)、または `\"prediction\"` (新しい観測値に対する区間) です。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "No interval; only fitted values and standard errors.",
-            "localized": {
-              "ja": {
-                "help": "区間なし。当てはめ値と標準誤差のみ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "confidence",
             "help": "Interval for the mean response.",
-            "localized": {
-              "ja": {
-                "help": "平均の応答に対する区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "prediction",
             "help": "Interval for a new observation.",
-            "localized": {
-              "ja": {
-                "help": "新しい観測値に対する区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -825,7 +788,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -837,17 +799,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level of the interval. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

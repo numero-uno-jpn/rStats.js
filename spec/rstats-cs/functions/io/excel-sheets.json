@@ -83,16 +83,10 @@
         "order": 1,
         "label": "File bytes",
         "help": "- the file's bytes",
-        "localized": {
-          "ja": {
-            "label": "ファイルのバイト列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

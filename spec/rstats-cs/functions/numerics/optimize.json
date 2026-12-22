@@ -441,15 +441,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Objective function",
-        "localized": {
-          "ja": {
-            "label": "目的関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -460,15 +454,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Lower bound",
-        "localized": {
-          "ja": {
-            "label": "下限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -479,15 +467,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Upper bound",
-        "localized": {
-          "ja": {
-            "label": "上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -499,17 +481,10 @@
         "order": 4,
         "label": "Maximise",
         "help": "Maximise instead of minimise. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "最大化",
-            "help": "最小化の代わりに最大化します。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -521,17 +496,10 @@
         "order": 5,
         "label": "Tolerance",
         "help": "Accuracy. Default `eps^0.25`.",
-        "localized": {
-          "ja": {
-            "label": "許容誤差",
-            "help": "精度です。既定: `eps^0.25` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

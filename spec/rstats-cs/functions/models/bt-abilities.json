@@ -171,16 +171,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Bradley–Terry model result returned by the fitting function.",
-        "localized": {
-          "ja": {
-            "label": "適合モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

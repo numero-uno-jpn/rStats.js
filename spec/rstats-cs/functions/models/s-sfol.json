@@ -196,16 +196,10 @@
         "order": 1,
         "label": "Dose",
         "help": "Administered dose, as a scalar or one value per observation.",
-        "localized": {
-          "ja": {
-            "label": "投与量"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -217,16 +211,10 @@
         "order": 2,
         "label": "Time since dose",
         "help": "Time since dose for each observation.",
-        "localized": {
-          "ja": {
-            "label": "投与後時間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -238,16 +226,10 @@
         "order": 3,
         "label": "Log elimination rate",
         "help": "Log elimination rate constant.",
-        "localized": {
-          "ja": {
-            "label": "対数消失速度定数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -259,16 +241,10 @@
         "order": 4,
         "label": "Log absorption rate",
         "help": "Log absorption rate constant.",
-        "localized": {
-          "ja": {
-            "label": "対数吸収速度定数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -280,16 +256,10 @@
         "order": 5,
         "label": "Log clearance",
         "help": "Log clearance parameter.",
-        "localized": {
-          "ja": {
-            "label": "対数クリアランス"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

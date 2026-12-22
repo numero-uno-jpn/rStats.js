@@ -250,17 +250,10 @@
         "order": 1,
         "label": "Shape parameter",
         "help": "The shape (positive; `Infinity` is the Poisson limit).",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ",
-            "help": "形状パラメータです (正の値。`Infinity` は Poisson 極限)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -272,17 +265,10 @@
         "order": 2,
         "label": "Link function",
         "help": "The link: `\"log\"` (default), `\"sqrt\"`, `\"identity\"`, another named link or a power link\n`{ power: lambda }` (R's `power(lambda)`).",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "リンクです。`\"log\"` (既定)、`\"sqrt\"`、`\"identity\"`、ほかの名前のリンク、または power リンク   `{ power: lambda }` (R の `power(lambda)`) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

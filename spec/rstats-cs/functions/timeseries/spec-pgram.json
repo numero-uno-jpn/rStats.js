@@ -748,16 +748,10 @@
         "order": 1,
         "label": "Series",
         "help": "Numeric series or a matrix of series, with observations in rows.",
-        "localized": {
-          "ja": {
-            "label": "系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -769,17 +763,10 @@
         "order": 2,
         "label": "Daniell spans",
         "help": "The widths of modified Daniell smoothers (odd integers; `spans %/% 2` is the m of each). Wins over `kernel`.",
-        "localized": {
-          "ja": {
-            "label": "Daniell 平滑幅",
-            "help": "修正 Daniell 平滑化の幅です (奇数の整数。各平滑化の m は `spans %/% 2`)。`kernel` より優先されます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -791,17 +778,10 @@
         "order": 3,
         "label": "Smoothing kernel",
         "help": "A smoothing kernel. Default: none (the raw periodogram).",
-        "localized": {
-          "ja": {
-            "label": "平滑化の核",
-            "help": "平滑化の核です。既定: なし (生のピリオドグラム)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -813,17 +793,10 @@
         "order": 4,
         "label": "Taper proportion",
         "help": "The proportion tapered at each end (0 to 0.5). Default `0.1`.",
-        "localized": {
-          "ja": {
-            "label": "テーパーの割合",
-            "help": "両端それぞれにテーパーをかける割合です (0 から 0.5)。既定は `0.1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -835,17 +808,10 @@
         "order": 5,
         "label": "Zero padding",
         "help": "The proportion of the length added as zeros. Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "ゼロ詰めの割合",
-            "help": "長さに対して、ゼロとして加える割合です。既定は `0`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -857,17 +823,10 @@
         "order": 6,
         "label": "Fast padding length",
         "help": "Pad further to a highly composite length (nextn). Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "高速な長さに詰める",
-            "help": "さらに、約数の多い長さ (nextn) までゼロ詰めします。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -879,17 +838,10 @@
         "order": 7,
         "label": "Subtract mean",
         "help": "Subtract the mean (when not detrending). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "平均を引く",
-            "help": "平均を引きます (トレンドを除かない場合)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -901,17 +853,10 @@
         "order": 8,
         "label": "Remove linear trend",
         "help": "Remove a linear trend. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "線形トレンドを除く",
-            "help": "線形トレンドを除きます。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -923,17 +868,10 @@
         "order": 9,
         "label": "Observations per unit",
         "help": "The number of observations per unit of time. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "単位時間あたりの観測数",
-            "help": "単位時間あたりの観測数です。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -945,63 +883,33 @@
         "order": 10,
         "label": "Missing values",
         "help": "Missing values (with {@link spectrum}'s method \"ar\", applied to the series before the fit, as R's spec.ar). Default `\"fail\"`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "欠測値の扱いです ({@link spectrum} の方法 \"ar\" では、R の spec.ar と同じく、当てはめの前に系列に適用されます)。既定は `\"fail\"`。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Removes missing values before the analysis.",
-            "localized": {
-              "ja": {
-                "help": "分析の前に欠測値を取り除きます。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throws an error when missing values are present.",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーを投げます。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "pass",
             "help": "Passes missing values through unchanged.",
-            "localized": {
-              "ja": {
-                "help": "欠測値をそのまま通します。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "contiguous",
             "help": "Uses a stretch of series without missing values.",
-            "localized": {
-              "ja": {
-                "help": "欠測値のない連続した区間を使います。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1010,7 +918,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -210,16 +210,10 @@
         "order": 1,
         "label": "Number of points",
         "help": "Number of plotting positions, or a sample whose length determines the number of positions.",
-        "localized": {
-          "ja": {
-            "label": "点の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -231,17 +225,10 @@
         "order": 2,
         "label": "Offset",
         "help": "The offset, in [0, 1] in practice (R does not check it). Default `3/8` for n <= 10, else `1/2`.",
-        "localized": {
-          "ja": {
-            "label": "オフセット",
-            "help": "オフセットです。実際には [0, 1] の範囲で使います (R は検査しません)。既定は n <= 10 なら `3/8`、それ以外なら `1/2` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

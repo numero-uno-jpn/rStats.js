@@ -563,17 +563,10 @@
         "order": 1,
         "label": "Triangular matrix",
         "help": "A triangular matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "三角行列",
-            "help": "三角行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -585,17 +578,10 @@
         "order": 2,
         "label": "Right-hand side",
         "help": "The right-hand side vector.",
-        "localized": {
-          "ja": {
-            "label": "右辺",
-            "help": "右辺のベクトルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -607,17 +593,10 @@
         "order": 3,
         "label": "Block size",
         "help": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix.",
-        "localized": {
-          "ja": {
-            "label": "ブロックサイズ",
-            "help": "使う三角行列の行数と列数です (左上の `k` x `k` のブロック)。既定: 行列の列数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -629,17 +608,10 @@
         "order": 4,
         "label": "Use upper triangle",
         "help": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`.",
-        "localized": {
-          "ja": {
-            "label": "上三角を使用",
-            "help": "行列の上三角を使います。既定: `backsolve` では `true`、`forwardsolve` では `false` です。R の `upper.tri` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,17 +623,10 @@
         "order": 5,
         "label": "Transpose system",
         "help": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`.",
-        "localized": {
-          "ja": {
-            "label": "転置系を解く",
-            "help": "`r y = x` の代わりに `t(r) y = x` を解きます。既定: `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

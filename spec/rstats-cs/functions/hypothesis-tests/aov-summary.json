@@ -324,17 +324,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit from {@link aov } (or {@link lm }) with a formula.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果",
-            "help": "式を指定した {@link aov} (または {@link lm}) の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

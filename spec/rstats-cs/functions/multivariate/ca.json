@@ -483,16 +483,10 @@
         "order": 1,
         "label": "Contingency table",
         "help": "Nonnegative contingency table, as a numeric matrix or a labeled table object.",
-        "localized": {
-          "ja": {
-            "label": "分割表"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -504,17 +498,10 @@
         "order": 2,
         "label": "Dimensions to retain",
         "help": "Number of dimensions to retain in the returned coordinates.",
-        "localized": {
-          "ja": {
-            "label": "保持する次元数",
-            "help": "返される座標に保持する次元数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -526,17 +513,10 @@
         "order": 3,
         "label": "Supplementary rows",
         "help": "One-based indices of supplementary rows, excluded from the active analysis.",
-        "localized": {
-          "ja": {
-            "label": "補助行",
-            "help": "有効な分析から除外する補助行の 1 始まりのインデックスです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -548,17 +528,10 @@
         "order": 4,
         "label": "Supplementary columns",
         "help": "One-based indices of supplementary columns, excluded from the active analysis.",
-        "localized": {
-          "ja": {
-            "label": "補助列",
-            "help": "有効な分析から除外する補助列の 1 始まりのインデックスです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

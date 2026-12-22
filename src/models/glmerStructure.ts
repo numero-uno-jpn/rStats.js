@@ -112,11 +112,16 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   const frameData = data;
   const mustartAll = options.mustart === undefined ? undefined : rowValues(options.mustart, data, nAll, "mustart");
   const etastartAll = options.etastart === undefined ? undefined : rowValues(options.etastart, data, nAll, "etastart");
-  const dropMask = weightsAll === undefined && offsetAll === undefined && mustartAll === undefined && etastartAll === undefined ? undefined
-    : Array.from({ length: nAll }, (_, i) => ([weightsAll, offsetAll, mustartAll, etastartAll].some((v) => Number.isNaN(v?.[i] ?? 0)) ? NaN : 1));
+  const missingIn: Record<string, number[]> = {
+    ...(offsetAll === undefined ? {} : { "(offset)": offsetAll }),
+    ...(mustartAll === undefined ? {} : { "(mustart)": mustartAll }),
+    ...(etastartAll === undefined ? {} : { "(etastart)": etastartAll }),
+  };
+  // (the model frame's weights only mark the missing weights: the family and its checks read weightsAll)
+  const dropMask = weightsAll?.map((w) => (Number.isNaN(w) ? NaN : 1));
 
   const { levels, contrasts, checks } = options;
-  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }), ...(checks === undefined ? {} : { checks }) }, true);
+  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }), missingIn, ...(checks === undefined ? {} : { checks }) }, true);
   const rows = s.rows;
   const n = rows.length;
   // nAGQ > 1: exactly one term with one column, with R's two messages from its two checks (terms in lmer's order):

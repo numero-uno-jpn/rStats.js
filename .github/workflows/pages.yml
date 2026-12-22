@@ -7,7 +7,8 @@ name: Pages
 # (docs/ja/api) and the front page (docs/ja/api-reference.md) of main; a translation whose English changed since the
 # release is not used (the hash differs), so that page stays English until main is released. Last,
 # scripts/link-r-functions.mjs links the rStats.js names of the r-functions tables to those API pages, only for the
-# functions that exist in the released API.
+# functions that exist in the released API. scripts/add-references.mjs puts the "References" section on the function
+# pages from the release tag's docs/references (nothing for a tag without it).
 # Actions minutes: a push to main runs this only if it changes something the site is made of (documents, demo, the
 # translations, the two scripts above, _config.yml); the repository's _config.yml excludes the large directories (test
 # fixtures, experiments' output, sources) from Jekyll; and a failed Release does not republish (its tag may not be on npm).
@@ -28,6 +29,7 @@ on:
       - experiments/*-log.md
       - scripts/typedoc-ja-plugin.mjs
       - scripts/link-r-functions.mjs
+      - scripts/add-references.mjs
       - .github/workflows/pages.yml
   workflow_run:
     workflows: [Release]
@@ -83,6 +85,8 @@ jobs:
           sudo cp -R ../api-ja/. "$GITHUB_WORKSPACE/_site/ja/api/"
       - name: Link the functions of the R index tables to the API reference
         run: sudo node scripts/link-r-functions.mjs _site
+      - name: Add the references to the function pages (data from the release tag)
+        run: sudo node scripts/add-references.mjs _site ../release/docs/references
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site

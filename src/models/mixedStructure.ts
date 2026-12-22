@@ -120,8 +120,10 @@ export interface MixedModelStructure {
 /** Options of {@link mixedModelStructure}: those of the fixed-effects model matrix (contr.poly accepted too). */
 export type MixedModelStructureOptions = Omit<ModelMatrixOptions, "contrasts"> & {
   contrasts?: Record<string, DesignContrast>;
-  /** Rows to drop after the formula's calls are evaluated: NaN marks one (glmer's missing weights and offsets) */
+  /** The model frame's weights: NaN marks a row to drop after the formula's calls are evaluated (a missing weight) */
   dropMask?: readonly number[];
+  /** The other arguments that drop a row where NaN (offset, mustart, etastart; the model frame's option missingIn) */
+  missingIn?: Readonly<Record<string, readonly number[]>>;
   /** The checks of lme4's control (src/models/mixedControl.ts; default lme4's defaults) */
   checks?: StructureChecks;
 };
@@ -189,7 +191,7 @@ export interface FixedPartDesign {
   /** The variables of that model frame, in its order (those of the fixed part first) */
   variables: string[];
   /** The options of the model frame of every model matrix of the structure */
-  frameOptions: { levels?: LevelsOption; dropUnusedLevels: true; weights?: readonly number[] };
+  frameOptions: { levels?: LevelsOption; dropUnusedLevels: true; weights?: readonly number[]; missingIn?: Readonly<Record<string, readonly number[]>> };
   /** The option of a generalised model's response (any type) */
   responseOptions: { anyResponse?: true };
 }
@@ -208,8 +210,9 @@ export function fixedPartDesign(formula: string, data: DataFrame, options: Mixed
     ...(options.levels === undefined ? {} : { levels: options.levels }),
     dropUnusedLevels: true as const,
     // (weights only mark the rows to drop, NaN, after the calls of the formula are evaluated on every row, as R's
-    // model frame: glmer's rows with a missing weight or offset; 1.44.3)
+    // model frame: the rows of lmer and glmer with a missing weight; 1.44.3)
     ...(options.dropMask === undefined ? {} : { weights: options.dropMask }),
+    ...(options.missingIn === undefined ? {} : { missingIn: options.missingIn }),
   };
   // (if nothing is left of the right-hand side, the fixed part is `1`)
   const fixedRhs: FormulaNode = fixed ?? { type: "num", value: 1, text: "1" };

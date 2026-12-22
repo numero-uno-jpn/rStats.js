@@ -737,16 +737,10 @@
         "order": 1,
         "label": "Series or AR fit",
         "help": "Numeric series or an autoregressive fit returned by {@link ar}.",
-        "localized": {
-          "ja": {
-            "label": "系列または AR 当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -758,17 +752,10 @@
         "order": 2,
         "label": "Number of frequencies",
         "help": "The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`.",
-        "localized": {
-          "ja": {
-            "label": "周波数の個数",
-            "help": "0 から 0.5 までの周波数の個数です (1 観測あたりのサイクル数。小数は R と同じく切り上げます)。既定は `500`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -780,17 +767,10 @@
         "order": 3,
         "label": "AR order",
         "help": "The order of the autoregression (truncated to an integer, as R; 0, the white noise, for the methods \"ols\" and\n\"mle\", an error for the others, as R). Default: chosen by AIC.",
-        "localized": {
-          "ja": {
-            "label": "AR次数",
-            "help": "自己回帰の次数です (R と同じく整数に切り捨てます。\"ols\" と \"mle\" の方法では 0 で、白色雑音になります。それ以外の方法ではエラー。R と同じ)。既定: AIC で選びます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -802,63 +782,33 @@
         "order": 4,
         "label": "Fitting method",
         "help": "The fitting method of {@link ar}. Default `\"yule-walker\"`.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ方法",
-            "help": "{@link ar} の当てはめ方法です。既定は `\"yule-walker\"`。"
-          }
-        },
         "choices": [
           {
             "value": "yule-walker",
             "help": "Yule-Walker equations; the default method.",
-            "localized": {
-              "ja": {
-                "help": "Yule-Walker 方程式による当てはめ (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "burg",
             "help": "Burg's method for the autoregressive coefficients.",
-            "localized": {
-              "ja": {
-                "help": "Burg 法による当てはめ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ols",
             "help": "Least squares; the order is 0, white noise.",
-            "localized": {
-              "ja": {
-                "help": "最小二乗法による当てはめ。次数は 0 で白色雑音"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "mle",
             "help": "Maximum likelihood; the order is 0, white noise.",
-            "localized": {
-              "ja": {
-                "help": "最尤法による当てはめ。次数は 0 で白色雑音"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -867,7 +817,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -879,17 +828,10 @@
         "order": 5,
         "label": "Observations per unit",
         "help": "The number of observations per unit of time (positive, as R's ts(); the frequencies are multiplied by it, the density divided). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "単位時間あたりの観測数",
-            "help": "単位時間あたりの観測数です (正の値。R の ts() と同じ。周波数にこれを掛け、密度をこれで割ります)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

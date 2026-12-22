@@ -330,16 +330,10 @@
         "order": 1,
         "label": "Values",
         "help": "Values whose integer frequencies are counted.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -351,16 +345,10 @@
         "order": 2,
         "label": "Number of bins",
         "help": "Optional number of bins; values outside 1..nbins are not counted.",
-        "localized": {
-          "ja": {
-            "label": "ビンの数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -372,17 +360,10 @@
         "order": 3,
         "label": "Number of bins",
         "help": "Number of bins. Default max(1, bin); truncated towards 0, as R does.",
-        "localized": {
-          "ja": {
-            "label": "ビンの数",
-            "help": "ビンの数。既定は max(1, bin)。R と同じく 0 に向かって切り捨てられます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

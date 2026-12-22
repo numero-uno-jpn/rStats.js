@@ -1,0 +1,16 @@
+metafor 5.2.1 
+order: 3 1 2 
+  mh slab: s2 s3 s1 
+  mh est: -1.6661907 -1.5795531 -1.4135132 
+  uni slab: s2 s3 s1 
+order: 3 NA 2 
+  mh slab: s3 s1 
+  mh est: -1.3862944 -1.1495042 
+  uni slab: s3 s1 
+order: NA 3 1 
+  mh slab: s3 s2 
+  mh est: -1.3862944 -1.5795531 
+  uni slab: s3 s2 
+order: 3 1 
+  mh: Length of the 'order' argument (2) does not correspond to the size of the original dataset (3). 
+  uni: Length of the 'order' argument (2) does not correspond to the size of the original dataset (3). 

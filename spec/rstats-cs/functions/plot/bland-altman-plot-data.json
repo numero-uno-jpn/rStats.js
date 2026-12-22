@@ -111,15 +111,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Bland-Altman result",
-        "localized": {
-          "ja": {
-            "label": "Bland-Altman 結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

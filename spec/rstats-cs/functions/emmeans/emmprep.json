@@ -346,17 +346,10 @@
         "order": 1,
         "label": "Model fit",
         "help": "A fit whose moderators were a one-sided formula with `data`.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "モデレーターが `data` とともに片側の式で与えられた当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -368,17 +361,10 @@
         "order": 2,
         "label": "Degrees of freedom",
         "help": "The degrees of freedom (default: Infinity for z tests, the fit's for t tests: k - p, or the smallest of rma.mv's).",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "自由度です (既定: z 検定では Infinity、t 検定では当てはめのもの: k - p、または rma.mv の最小のもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -390,17 +376,10 @@
         "order": 3,
         "label": "Tau (heterogeneity SD)",
         "help": "sqrt(tau^2) for the prediction intervals and the bias adjustment (default: the fit's, when it has one tau^2).",
-        "localized": {
-          "ja": {
-            "label": "tau (異質性の標準偏差)",
-            "help": "予測区間とバイアス補正に使う sqrt(tau^2) です (既定: tau^2 を 1 つ持つ当てはめのもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -412,17 +391,10 @@
         "order": 4,
         "label": "Effect-size measure",
         "help": "The effect-size measure, for the back-transformation (type \"response\"): ratios (RR, OR, IRR, PETO) exp, PLO the\ninverse logit. Default: the fit's (rmaGlmm, or rma of an escalc result).",
-        "localized": {
-          "ja": {
-            "label": "効果量の尺度",
-            "help": "逆変換 (type \"response\") のための効果量の尺度です。比 (RR、OR、IRR、PETO) は exp、PLO は逆ロジットです。既定は当てはめのもの (rmaGlmm、または escalc の結果の rma) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

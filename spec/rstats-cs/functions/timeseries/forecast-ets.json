@@ -405,16 +405,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Fitted exponential-smoothing model returned by {@link ets}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -426,16 +420,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -447,16 +435,10 @@
         "order": 3,
         "label": "Interval levels",
         "help": "Prediction-interval confidence levels, expressed as percentages.",
-        "localized": {
-          "ja": {
-            "label": "区間の水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -468,16 +450,10 @@
         "order": 4,
         "label": "Simulation paths",
         "help": "Number of simulated paths used when analytic forecast variances are unavailable.",
-        "localized": {
-          "ja": {
-            "label": "シミュレーション経路数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -489,16 +465,10 @@
         "order": 5,
         "label": "Random seed",
         "help": "Seed for reproducible simulation paths.",
-        "localized": {
-          "ja": {
-            "label": "乱数シード"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -510,16 +480,10 @@
         "order": 6,
         "label": "Bias adjustment",
         "help": "Whether to bias-adjust the inverse Box-Cox transformation of the point forecast.",
-        "localized": {
-          "ja": {
-            "label": "バイアス調整"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

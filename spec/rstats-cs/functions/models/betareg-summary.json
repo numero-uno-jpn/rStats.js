@@ -254,16 +254,10 @@
         "order": 1,
         "label": "Beta regression fit",
         "help": "Result returned by {@link betareg}.",
-        "localized": {
-          "ja": {
-            "label": "ベータ回帰の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

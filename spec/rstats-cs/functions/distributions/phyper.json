@@ -361,16 +361,10 @@
         "order": 1,
         "label": "Quantile",
         "help": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "分位点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -382,16 +376,10 @@
         "order": 2,
         "label": "White balls",
         "help": "- Number of white balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "白玉の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -403,16 +391,10 @@
         "order": 3,
         "label": "Black balls",
         "help": "- Number of black balls in the urn.",
-        "localized": {
-          "ja": {
-            "label": "黒玉の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -424,16 +406,10 @@
         "order": 4,
         "label": "Balls drawn",
         "help": "- Number of balls drawn.",
-        "localized": {
-          "ja": {
-            "label": "抽出数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -445,17 +421,10 @@
         "order": 5,
         "label": "Lower tail",
         "help": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "下側確率",
-            "help": "`true` の場合は確率が P[X <= x]、`false` の場合は P[X > x] です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -467,17 +436,10 @@
         "order": 6,
         "label": "Log probability",
         "help": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率",
-            "help": "`true` の場合、確率は (`q*` に対しては) 与えられ、(`p*` からは) log(p) として返されます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

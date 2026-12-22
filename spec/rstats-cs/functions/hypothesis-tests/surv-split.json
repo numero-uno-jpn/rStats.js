@@ -660,17 +660,10 @@
         "order": 1,
         "label": "Formula",
         "help": "Such as `\"Surv(time, status) ~ .\"`.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"Surv(time, status) ~ .\"` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -682,17 +675,10 @@
         "order": 2,
         "label": "Data",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -704,17 +690,10 @@
         "order": 3,
         "label": "Cut times",
         "help": "The times to cut at (finite numbers).",
-        "localized": {
-          "ja": {
-            "label": "分割時刻",
-            "help": "分割する時刻です (有限の数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -726,17 +705,10 @@
         "order": 4,
         "label": "Start variable name",
         "help": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
-        "localized": {
-          "ja": {
-            "label": "開始変数名",
-            "help": "開始変数の名前です: `Surv(time, status)` のデータでは作成されます (既定は `\"tstart\"`)。`Surv(start, stop, status)` のデータでは、指定すると分割した開始時刻を持つ新しい変数になり (応答の開始は値を保ちます)、指定しなければ応答の開始変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -748,17 +720,10 @@
         "order": 5,
         "label": "Stop variable name",
         "help": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces\nit). Not given: the response's time variable when it is a plain variable, else `\"tstop\"`.",
-        "localized": {
-          "ja": {
-            "label": "終了変数名",
-            "help": "終了変数の名前です。指定すると、分割した終了時刻をそこに入れ、応答の時刻の変数は値を保ちます (`end` を指定した R の survSplit と同じ。単純な変数でも同じで、データの別の変数の名前を指定するとそれを置き換えます)。指定しない場合は、応答の時刻が単純な変数ならその変数、そうでなければ `\"tstop\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -770,17 +735,10 @@
         "order": 6,
         "label": "Event variable name",
         "help": "The name of the event variable. When given, it holds the split events and the response's status variable keeps its\nvalues (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,\nelse `\"event\"`.",
-        "localized": {
-          "ja": {
-            "label": "イベント変数名",
-            "help": "イベント変数の名前です。指定すると、分割したイベントをそこに入れ、応答の状態の変数は値を保ちます (`event` を指定した R の survSplit と同じ)。指定しない場合は、応答の状態が単純な変数ならその変数、そうでなければ `\"event\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -792,17 +750,10 @@
         "order": 7,
         "label": "Episode variable name",
         "help": "The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ...",
-        "localized": {
-          "ja": {
-            "label": "エピソード変数名",
-            "help": "新しいエピソード変数の名前です: 1 は最初の区切り点より前、2 は最初と 2 番目の区切り点の間、... です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -814,17 +765,10 @@
         "order": 8,
         "label": "ID variable name",
         "help": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
-        "localized": {
-          "ja": {
-            "label": "ID 変数名",
-            "help": "ID 列の名前です。データにあればそのまま残し、なければ作成します (行の順に 1、2、...)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -836,17 +780,10 @@
         "order": 9,
         "label": "Start of first interval",
         "help": "The start of the first interval of `Surv(time, status)` data. Default 0.",
-        "localized": {
-          "ja": {
-            "label": "最初の区間の開始時刻",
-            "help": "`Surv(time, status)` のデータの最初の区間の開始時刻です。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -858,17 +795,10 @@
         "order": 10,
         "label": "Status value coding",
         "help": "The values of the status column in order, keyed by its name: `{ status: [<censored value>, <event value>] }`\n(exactly two, values matched by their text, the empty string missing) writes the event as 0/1 by them, as R's\n`Surv(time, status == <event value>)`; a value not listed is missing (NaN on the last piece), as a value of\n`factor(status, levels = ...)` not among the levels. Only for a status given as a column name.",
-        "localized": {
-          "ja": {
-            "label": "状態の値の符号化",
-            "help": "状態の列の値を順に並べたもので、列の名前を鍵にします: `{ status: [<censored value>, <event value>] }`\n(ちょうど 2 つ。値は文字で照合し、空文字は欠測です) で、イベントをこれで 0/1 に書きます。R の\n`Surv(time, status == <event value>)` と同じです。並べていない値は欠測です (最後の区間が NaN)。\n`factor(status, levels = ...)` で水準にない値と同じです。状態を列の名前で与えたときだけです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

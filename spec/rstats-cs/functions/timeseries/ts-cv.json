@@ -241,16 +241,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to cross-validate.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -262,16 +256,10 @@
         "order": 2,
         "label": "Forecast function",
         "help": "Function that fits to a training prefix and returns the next h forecasts.",
-        "localized": {
-          "ja": {
-            "label": "予測関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -282,15 +270,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Forecast horizon",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

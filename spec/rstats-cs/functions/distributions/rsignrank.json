@@ -157,17 +157,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate.",
-        "localized": {
-          "ja": {
-            "label": "生成する値の個数",
-            "help": "生成する値の個数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -179,17 +172,10 @@
         "order": 2,
         "label": "Sample size",
         "help": "Number of observations in the sample.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ",
-            "help": "標本の観測値の数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

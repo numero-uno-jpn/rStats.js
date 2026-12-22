@@ -385,16 +385,10 @@
         "order": 1,
         "label": "Evaluation points",
         "help": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -406,16 +400,10 @@
         "order": 2,
         "label": "Target successes",
         "help": "- Target number of successes (need not be an integer).",
-        "localized": {
-          "ja": {
-            "label": "成功回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -427,17 +415,10 @@
         "order": 3,
         "label": "Success probability",
         "help": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
-        "localized": {
-          "ja": {
-            "label": "成功確率",
-            "help": "各試行での成功確率 (`0 < prob <= 1`)。`mu` と併用しないでください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -449,17 +430,10 @@
         "order": 4,
         "label": "Mean",
         "help": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
-        "localized": {
-          "ja": {
-            "label": "平均",
-            "help": "平均 (`mu = size * (1 - prob) / prob`)。`prob` と併用しないでください。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -471,17 +445,10 @@
         "order": 5,
         "label": "Return log density",
         "help": "If `true`, return the log of the density (or probability). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数密度を返す",
-            "help": "`true` の場合は、密度 (または確率) の対数を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

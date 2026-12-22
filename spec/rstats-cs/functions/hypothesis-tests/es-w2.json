@@ -182,16 +182,10 @@
         "order": 1,
         "label": "Cell probabilities",
         "help": "Joint cell-probability matrix, with rows and columns representing the two classifications.",
-        "localized": {
-          "ja": {
-            "label": "セル確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

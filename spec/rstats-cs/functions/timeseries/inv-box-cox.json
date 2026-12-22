@@ -202,16 +202,10 @@
         "order": 1,
         "label": "Transformed values",
         "help": "Values on the Box-Cox transformed scale.",
-        "localized": {
-          "ja": {
-            "label": "変換後の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -223,16 +217,10 @@
         "order": 2,
         "label": "Lambda",
         "help": "Box-Cox transformation parameter.",
-        "localized": {
-          "ja": {
-            "label": "ラムダ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -244,16 +232,10 @@
         "order": 3,
         "label": "Bias adjustment",
         "help": "Apply forecast bias adjustment. Default false; requires fvar when true.",
-        "localized": {
-          "ja": {
-            "label": "バイアス調整"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -265,16 +247,10 @@
         "order": 4,
         "label": "Forecast variance",
         "help": "Forecast variance on the transformed scale, as one value or one per observation.",
-        "localized": {
-          "ja": {
-            "label": "予測分散"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

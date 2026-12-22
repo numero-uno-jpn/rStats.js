@@ -287,16 +287,10 @@
         "order": 1,
         "label": "Lower bounds",
         "help": "- Lower bounds `[a1, a2]`.",
-        "localized": {
-          "ja": {
-            "label": "下側境界"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -308,16 +302,10 @@
         "order": 2,
         "label": "Upper bounds",
         "help": "- Upper bounds `[b1, b2]`.",
-        "localized": {
-          "ja": {
-            "label": "上側境界"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -329,16 +317,10 @@
         "order": 3,
         "label": "Correlation",
         "help": "- Correlation, in [−1, 1].",
-        "localized": {
-          "ja": {
-            "label": "相関係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

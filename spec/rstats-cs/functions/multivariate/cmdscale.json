@@ -484,16 +484,10 @@
         "order": 1,
         "label": "Dissimilarities",
         "help": "Dissimilarity matrix, distance result, or labeled distance-table input.",
-        "localized": {
-          "ja": {
-            "label": "非類似度入力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -505,17 +499,10 @@
         "order": 2,
         "label": "Number of dimensions",
         "help": "Number of coordinate dimensions to retain.",
-        "localized": {
-          "ja": {
-            "label": "次元数",
-            "help": "保持する座標次元の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -527,17 +514,10 @@
         "order": 3,
         "label": "Add Cailliez constant",
         "help": "Whether to add the Cailliez constant to make the dissimilarities Euclidean.",
-        "localized": {
-          "ja": {
-            "label": "Cailliez 定数を加算",
-            "help": "非類似度をユークリッド距離にするために Cailliez 定数を加算するかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -549,17 +529,10 @@
         "order": 4,
         "label": "Return centred matrix",
         "help": "Whether to return the double-centered squared-distance matrix.",
-        "localized": {
-          "ja": {
-            "label": "二重中心化行列を返す",
-            "help": "二重中心化した平方距離行列を返すかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

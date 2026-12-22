@@ -364,17 +364,10 @@
         "order": 1,
         "label": "Observations",
         "help": "the observations",
-        "localized": {
-          "ja": {
-            "label": "観測値",
-            "help": "観測値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -386,17 +379,10 @@
         "order": 2,
         "label": "Subgroup labels",
         "help": "the subgroup of each observation (groups in order of first appearance)",
-        "localized": {
-          "ja": {
-            "label": "群ラベル",
-            "help": "各観測値の群 (現れた順の群)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

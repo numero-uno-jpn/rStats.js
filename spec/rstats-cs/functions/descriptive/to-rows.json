@@ -83,16 +83,10 @@
         "order": 1,
         "label": "Data frame",
         "help": "Column-oriented data frame to convert into row records.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

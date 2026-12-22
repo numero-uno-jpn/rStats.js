@@ -695,16 +695,10 @@
         "order": 1,
         "label": "Full model",
         "help": "Full GEE fit to summarize or compare.",
-        "localized": {
-          "ja": {
-            "label": "完全モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -716,16 +710,10 @@
         "order": 2,
         "label": "Reduced model or options",
         "help": "Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test.",
-        "localized": {
-          "ja": {
-            "label": "縮小モデルまたはオプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

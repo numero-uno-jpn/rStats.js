@@ -453,16 +453,10 @@
         "order": 1,
         "label": "Fitted ARIMA model",
         "help": "Fitted ARIMA result returned by {@link forecastArima}.",
-        "localized": {
-          "ja": {
-            "label": "ARIMA 当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -474,16 +468,10 @@
         "order": 2,
         "label": "Forecast horizon",
         "help": "Number of future observations to forecast.",
-        "localized": {
-          "ja": {
-            "label": "予測期間"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -495,16 +483,10 @@
         "order": 3,
         "label": "Prediction-interval levels",
         "help": "Prediction-interval confidence levels, expressed as percentages.",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -516,16 +498,10 @@
         "order": 4,
         "label": "Future regressor values",
         "help": "Future values for each external regressor used when fitting the model.",
-        "localized": {
-          "ja": {
-            "label": "外生変数の将来値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -537,16 +513,10 @@
         "order": 5,
         "label": "Bias-adjust back-transform",
         "help": "Whether to bias-adjust the inverse Box-Cox transformation of the point forecast.",
-        "localized": {
-          "ja": {
-            "label": "バイアス補正"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

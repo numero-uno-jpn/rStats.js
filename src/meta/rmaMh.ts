@@ -493,7 +493,7 @@ export function rmaPeto(options: RmaPetoOptions): RmaMhResult {
  * ({@link cumulRmaMh}): one entry per study in each array.
  * @category Meta-analysis
  */
-export interface RmaMhStepsResult {
+export interface RmaMhStepsResult extends DataUsageResult {
   /** The labels of the steps: the left-out study ("-1", "-2", ...: the study label with a minus sign) or the study added. */
   slab: string[];
   /** The number of studies in each step (cumulative: 1, 2, ...; empty for leave-one-out). */
@@ -528,7 +528,8 @@ export interface RmaMhStepsResult {
 export interface CumulRmaMhOptions {
   /**
    * The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by
-   * which the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.
+   * which the studies are sorted, ascending, ties in the order given (not the indices of the studies). A study whose
+   * key is missing (NaN or null) is left out, as in metafor (`dataUsage` records it). Default: as given.
    */
   order?: readonly number[];
 }
@@ -606,14 +607,16 @@ export function leave1outRmaMh(fit: RmaMhResult): RmaMhStepsResult {
  */
 export function cumulRmaMh(fit: RmaMhResult, options: CumulRmaMhOptions = {}): RmaMhStepsResult {
   checkOptions(options, CUMUL_RMA_MH_KEYS, "cumulRmaMh"); // generated: option-keys.mjs
+  options = naOptions(options, ["order"]); // generated: na-normalize.mjs
   checkOptions(options, ["order"] as const, "cumulRmaMh");
   const all = usableStudies(fit);
   if (options.order !== undefined && options.order.length !== all.length) throw new RangeError("Length of the 'order' argument does not correspond to the number of studies.");
   // metafor sorts the studies by the values of `order` (order(order)): the keys, not the positions
   const keys = options.order;
-  const order = keys === undefined ? all : all.slice().sort((a, b) => (keys[a]! < keys[b]! ? -1 : keys[a]! > keys[b]! ? 1 : a - b));
+  // (a study without a key is not among the steps, as metafor's: experiments/usage-na/01)
+  const order = keys === undefined ? all : all.filter((i) => !Number.isNaN(keys[i]!)).sort((a, b) => (keys[a]! < keys[b]! ? -1 : keys[a]! > keys[b]! ? 1 : a - b));
   const subsets = order.map((_, j) => order.slice(0, j + 1));
   const out = stepsOf(stepFits(fit, subsets), order.map((i) => fit.slab[i]!), order.map((_, j) => j + 1));
   out.order = order;
-  return out;
+  return order.length === all.length ? out : attachUsage(out, studyUsage(all.length, order, "study", () => "order"));
 }

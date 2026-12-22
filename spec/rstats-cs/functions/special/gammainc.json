@@ -183,16 +183,10 @@
         "order": 1,
         "label": "Evaluation point x",
         "help": "Nonnegative argument at which to evaluate the incomplete gamma function.",
-        "localized": {
-          "ja": {
-            "label": "評価点 x"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -204,16 +198,10 @@
         "order": 2,
         "label": "Shape parameter a",
         "help": "Positive shape parameter of the gamma function.",
-        "localized": {
-          "ja": {
-            "label": "形状パラメータ a"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -582,16 +582,10 @@
         "order": 1,
         "label": "Knot sequence",
         "help": "Non-decreasing knot sequence defining the B-spline basis.",
-        "localized": {
-          "ja": {
-            "label": "結び目の列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -603,16 +597,10 @@
         "order": 2,
         "label": "Evaluation points",
         "help": "Evaluation points for the basis functions.",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -624,17 +612,10 @@
         "order": 3,
         "label": "B-spline order",
         "help": "The order of the B-splines (degree + 1). Default `4`.",
-        "localized": {
-          "ja": {
-            "label": "B スプラインの次数",
-            "help": "B スプラインの次数 (order、degree + 1) です。既定は `4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -646,17 +627,10 @@
         "order": 4,
         "label": "Derivative order",
         "help": "The derivative at each x (recycled; 0 to ord - 1). Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "微分の階数",
-            "help": "各 x での微分の階数です (繰り返し使います。0 から ord - 1)。既定は `0` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -668,17 +642,10 @@
         "order": 5,
         "label": "Allow outer x",
         "help": "Allow x outside the inner knots (the partial B-splines; zero outside all knots). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "外側の x を許可",
-            "help": "x が内側の結び目の外にあることを許します (部分的な B スプライン。すべての結び目の外では 0)。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

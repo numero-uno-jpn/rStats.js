@@ -1,0 +1,21 @@
+checked 533, agree 513, differ 18, not in Crossref 2
+allen1974	title "The Relationship Between Variable Selection and Data Agumentation and a Method for Prediction"
+bland1986	first author Martin Bland; volume 327
+burnham_anderson2002_book	year 2004
+cameron_miller2015	first author Colin Cameron
+chow2008_book	year 2007
+ckmeans_manual_2026	title "Ckmeans.1d.dp: Optimal, Fast, and Reproducible Univariate Clustering"; year 2010
+classint_manual_2025	title "classInt: Choose Univariate Class Intervals"; year 2006
+cohen1968	title "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit."
+cox_snell1989_book	year 2018
+coxme_manual_2_2_22_2024	title "coxme: Mixed Effects Cox Models"; year 2009
+critchlow_fligner1991	first author Douglas
+dieter_ahrens1974	title "Computer methods for sampling from gamma, beta, poisson and bionomial distributions"
+fisher1922	year 2018
+golub_van_loan2013_book	year 2012
+ishimori2004	HTTP 404	10.18910/4001
+leisch1999	HTTP 404	10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832
+lme4_manual_2_0_6_2026	title "lme4: Linear Mixed-Effects Models using 'Eigen' and S4"; year 2003
+sweeting_sutton_lambert2004	first author J. Sweeting
+thompson_barnett1987_bessel	title "Modified bessel functions of real order and complex argument, to selected accuracy"
+welch1947	title "THE GENERALIZATION OF ‘STUDENT'S’ PROBLEM WHEN SEVERAL DIFFERENT POPULATION VARLANCES ARE INVOLVED"

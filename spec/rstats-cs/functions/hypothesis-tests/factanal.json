@@ -882,17 +882,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "The data matrix (array of rows), or `null` with `options.covmat`.",
-        "localized": {
-          "ja": {
-            "label": "データ行列",
-            "help": "データ行列 (行の配列) です。`options.covmat` を指定する場合は `null` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -904,17 +897,10 @@
         "order": 2,
         "label": "Number of factors",
         "help": "The number of factors.",
-        "localized": {
-          "ja": {
-            "label": "因子数",
-            "help": "因子の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -926,17 +912,10 @@
         "order": 3,
         "label": "Covariance matrix",
         "help": "A covariance (or correlation) matrix to analyse instead of the data `x` (pass `null` as `x`).",
-        "localized": {
-          "ja": {
-            "label": "共分散行列",
-            "help": "データ `x` の代わりに分析する共分散行列 (または相関行列) です (`x` として `null` を渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -948,17 +927,10 @@
         "order": 4,
         "label": "Number of observations",
         "help": "The number of observations behind `covmat` (for the test statistic). Default: unknown.",
-        "localized": {
-          "ja": {
-            "label": "観測数",
-            "help": "`covmat` の元になった観測数です (検定統計量のため)。既定: 不明です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -970,50 +942,26 @@
         "order": 5,
         "label": "Rotation",
         "help": "Default `\"varimax\"`.",
-        "localized": {
-          "ja": {
-            "label": "回転法",
-            "help": "既定は `\"varimax\"`。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "No rotation of the loadings",
-            "localized": {
-              "ja": {
-                "help": "負荷量を回転しません"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "varimax",
             "help": "Orthogonal varimax rotation, the default",
-            "localized": {
-              "ja": {
-                "help": "直交のバリマックス回転 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "promax",
             "help": "Oblique promax rotation",
-            "localized": {
-              "ja": {
-                "help": "斜交のプロマックス回転"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1022,7 +970,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1034,50 +981,26 @@
         "order": 6,
         "label": "Factor scores",
         "help": "Factor scores to compute from the data (R's `scores`): `\"none\"` (default), `\"regression\"` (Thomson's,\nz R^-1 L) or `\"Bartlett\"` (z W L (L' W L)^-1 with W = diag(1 / uniquenesses)), where z is the data\nstandardised by column (denominator n - 1), R its correlation matrix and L the final loadings. Scores need\n`x`: with `covmat` they are an error.",
-        "localized": {
-          "ja": {
-            "label": "因子得点",
-            "help": "データから計算する因子得点です (R の `scores`)。`\"none\"` (既定)、`\"regression\"` (Thomson の方法、z R^-1 L)、または `\"Bartlett\"` (z W L (L' W L)^-1、ただし W = diag(1 / 独自因子分散)) のいずれかです。z は列ごとに標準化したデータ (分母は n - 1) で、R はその相関行列、L は最終的な負荷量です。得点には `x` が必要です。`covmat` を指定すると、エラーになります。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "Do not compute factor scores",
-            "localized": {
-              "ja": {
-                "help": "因子得点を計算しません"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "regression",
             "help": "Thomson's regression-type scores",
-            "localized": {
-              "ja": {
-                "help": "Thomson の回帰型の得点"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Bartlett",
             "help": "Bartlett's weighted least-squares scores",
-            "localized": {
-              "ja": {
-                "help": "Bartlett の重み付き最小二乗得点"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1086,7 +1009,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1098,17 +1020,10 @@
         "order": 7,
         "label": "Optimisation settings",
         "help": "Settings of the optimisation (part of R's `control` list).",
-        "localized": {
-          "ja": {
-            "label": "最適化の設定",
-            "help": "最適化の設定です (R の `control` リストの一部です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

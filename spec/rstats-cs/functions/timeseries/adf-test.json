@@ -507,16 +507,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric observations of the time series.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -528,36 +522,19 @@
         "order": 2,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis: stationary (default) or explosive.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説"
-          }
-        },
         "choices": [
           {
             "value": "stationary",
             "help": "Tests for stationarity (default); p from tau table",
-            "localized": {
-              "ja": {
-                "help": "定常性を検定 (既定)。p 値は tau 表から求める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "explosive",
             "help": "Tests for explosive behaviour; reports 1 - p",
-            "localized": {
-              "ja": {
-                "help": "爆発的挙動を検定。1 - p を報告する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -566,7 +543,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,16 +554,10 @@
         "order": 3,
         "label": "Number of lags",
         "help": "Number of lagged differences; defaults to trunc((n - 1)^(1/3)).",
-        "localized": {
-          "ja": {
-            "label": "ラグ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

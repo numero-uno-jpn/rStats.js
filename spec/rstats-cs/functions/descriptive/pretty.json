@@ -556,16 +556,10 @@
         "order": 1,
         "label": "Values",
         "help": "Numeric values whose range determines the pretty break sequence.",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -577,17 +571,10 @@
         "order": 2,
         "label": "Number of intervals",
         "help": "Desired number of intervals. Default `5`. Truncated towards 0 to an integer (as in R); `NaN`, a negative value\nor one of 2^31 or more in absolute value is an error (unless `x` has no finite values).",
-        "localized": {
-          "ja": {
-            "label": "区間数",
-            "help": "希望する区間数。既定は `5`。0 に向かって整数に切り捨てられます (R と同じく)。`NaN`、負の値、\nまたは絶対値が 2^31 以上の値はエラーです (`x` に有限の値がない場合を除きます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -599,17 +586,10 @@
         "order": 3,
         "label": "Minimum intervals",
         "help": "Minimal number of intervals. Default `n / 3` rounded down (computed from `n` before it is truncated). Truncated\ntowards 0 to an integer (as in R); `NaN`, a negative value or one greater than `n` is an error.",
-        "localized": {
-          "ja": {
-            "label": "区間数の最小値",
-            "help": "区間数の最小値。既定は `n / 3` を切り捨てた値 (切り捨てる前の `n` から計算)。0 に向かって整数に切り捨てられます (R と同じく)。\n`NaN`、負の値、または `n` より大きい値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -621,17 +601,10 @@
         "order": 4,
         "label": "Small-range shrink factor",
         "help": "Factor applied to the cell when the range is very small. Default `0.75`. Must be finite and positive (as in R).",
-        "localized": {
-          "ja": {
-            "label": "小範囲の縮小係数",
-            "help": "範囲が非常に小さい場合に区間幅へかける係数。既定は `0.75`。有限かつ正でなければなりません (R と同じく)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -643,17 +616,10 @@
         "order": 5,
         "label": "High unit bias",
         "help": "Bias towards larger units. Default `1.5`. Must be finite and non-negative (as in R).",
-        "localized": {
-          "ja": {
-            "label": "大きい単位への偏り",
-            "help": "大きい単位への偏り。既定は `1.5`。有限かつ非負でなければなりません (R と同じく)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -665,17 +631,10 @@
         "order": 6,
         "label": "Bias towards 5",
         "help": "Bias towards 5 over 2 times a power of 10. Default `0.5 + 1.5 * highUBias`. Must be finite and non-negative (as\nin R).",
-        "localized": {
-          "ja": {
-            "label": "5 への偏り",
-            "help": "10 のべき乗の 2 倍より 5 を優先する偏り。既定は `0.5 + 1.5 * highUBias`。有限かつ\n非負でなければなりません (R と同じく)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -158,15 +158,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Columns",
-        "localized": {
-          "ja": {
-            "label": "列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -178,17 +172,10 @@
         "order": 2,
         "label": "Inverse transform",
         "help": "The unnormalised inverse transform (the sign +, not divided by the length). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "逆変換",
-            "help": "正規化しない逆変換です (符号は +、長さで割りません)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

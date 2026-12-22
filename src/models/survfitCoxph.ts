@@ -171,7 +171,7 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
     status = naOptions(status, ["times"]); // generated: na-normalize.mjs
     status = naNumbers(status); // generated: na-normalize.mjs
     x = naNumbers(x); // generated: na-normalize.mjs
-    options = naOptions(options, ["newdata", "times", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
+    options = naOptions(options, ["newdata", "times", "start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
   if (!Array.isArray(time)) return inheritUsage(survfitCoxphFit(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions), [time]);
   return survfitCoxphArrays(time as readonly number[], status as readonly (number | string | boolean | null)[], x!, options);
 }

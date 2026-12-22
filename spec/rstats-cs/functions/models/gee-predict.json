@@ -413,16 +413,10 @@
         "order": 1,
         "label": "Fitted GEE model",
         "help": "Result returned by {@link geeglm}.",
-        "localized": {
-          "ja": {
-            "label": "フィット済みGEEモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -434,17 +428,10 @@
         "order": 2,
         "label": "New data",
         "help": "Optional data frame used to construct predictions.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "予測値の計算に使用する任意のデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -456,37 +443,19 @@
         "order": 3,
         "label": "Prediction scale",
         "help": "Prediction scale or covariance selection.",
-        "localized": {
-          "ja": {
-            "label": "予測尺度",
-            "help": "予測の尺度または共分散の選択です。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Predict on the linear predictor scale",
-            "localized": {
-              "ja": {
-                "help": "線形予測子の尺度で予測します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Predict on the response (mean) scale",
-            "localized": {
-              "ja": {
-                "help": "応答(平均)の尺度で予測します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -495,7 +464,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -507,17 +475,10 @@
         "order": 4,
         "label": "New offset",
         "help": "Offset values for new observations.",
-        "localized": {
-          "ja": {
-            "label": "新しいオフセット",
-            "help": "新しい観測値のオフセット値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

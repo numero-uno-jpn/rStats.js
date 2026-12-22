@@ -951,16 +951,10 @@
         "order": 1,
         "label": "Time-series values",
         "help": "Seasonal time-series observations to decompose and model.",
-        "localized": {
-          "ja": {
-            "label": "時系列の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -972,16 +966,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period of the input series; must exceed 1.",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -993,36 +981,19 @@
         "order": 3,
         "label": "Adjusted-series model",
         "help": "Model used for the seasonally adjusted series.",
-        "localized": {
-          "ja": {
-            "label": "季節調整系列のモデル"
-          }
-        },
         "choices": [
           {
             "value": "ets",
             "help": "Exponential smoothing model via ets (default)",
-            "localized": {
-              "ja": {
-                "help": "ets による指数平滑モデル (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "arima",
             "help": "Non-seasonal ARIMA model via auto.arima",
-            "localized": {
-              "ja": {
-                "help": "auto.arima による非季節 ARIMA モデル"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1031,7 +1002,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1043,16 +1013,10 @@
         "order": 4,
         "label": "ETS model specification",
         "help": "ETS model specification when `method` is `ets`.",
-        "localized": {
-          "ja": {
-            "label": "ETS モデル指定"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1064,16 +1028,10 @@
         "order": 5,
         "label": "Seasonal smoothing window",
         "help": "Seasonal smoothing window, or `\"periodic\"` for a fixed seasonal pattern.",
-        "localized": {
-          "ja": {
-            "label": "季節平滑化窓"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1085,16 +1043,10 @@
         "order": 6,
         "label": "Robust decomposition",
         "help": "Whether robust STL decomposition is used.",
-        "localized": {
-          "ja": {
-            "label": "ロバスト分解"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1106,16 +1058,10 @@
         "order": 7,
         "label": "Box-Cox lambda",
         "help": "Box-Cox transformation parameter; omitted means no transformation.",
-        "localized": {
-          "ja": {
-            "label": "Box-Cox の lambda"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1127,16 +1073,10 @@
         "order": 8,
         "label": "Bias adjustment",
         "help": "Whether to apply bias adjustment when back-transforming fitted values.",
-        "localized": {
-          "ja": {
-            "label": "バイアス調整"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -173,16 +173,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of random values to generate.",
-        "localized": {
-          "ja": {
-            "label": "生成数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -193,15 +187,9 @@
         "widget": "number-input",
         "order": 2,
         "label": "Lower bound",
-        "localized": {
-          "ja": {
-            "label": "下限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -212,15 +200,9 @@
         "widget": "number-input",
         "order": 3,
         "label": "Upper bound",
-        "localized": {
-          "ja": {
-            "label": "上限"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

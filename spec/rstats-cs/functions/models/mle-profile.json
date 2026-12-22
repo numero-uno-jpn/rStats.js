@@ -510,16 +510,10 @@
         "order": 1,
         "label": "Fitted mle model",
         "help": "Result returned by {@link mle}.",
-        "localized": {
-          "ja": {
-            "label": "mle の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -531,17 +525,10 @@
         "order": 2,
         "label": "Parameters to profile",
         "help": "The free parameters to profile (names or 0-based indices). Default: all.",
-        "localized": {
-          "ja": {
-            "label": "プロファイル対象のパラメータ",
-            "help": "プロファイルを求める自由なパラメータ (名前、または 0 始まりの添字)。既定: すべて。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -553,17 +540,10 @@
         "order": 3,
         "label": "Maximum steps",
         "help": "The largest number of steps in each direction. Default `100`.",
-        "localized": {
-          "ja": {
-            "label": "ステップ数の上限",
-            "help": "各方向のステップ数の上限です。既定は `100` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -575,17 +555,10 @@
         "order": 4,
         "label": "Significance level",
         "help": "zmax = qnorm(1 - alpha / 2). Default `0.01`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "zmax = qnorm(1 - alpha / 2) です。既定は `0.01` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -597,17 +570,10 @@
         "order": 5,
         "label": "Maximum absolute z",
         "help": "The largest |z| (default from `alpha`).",
-        "localized": {
-          "ja": {
-            "label": "|z| の上限",
-            "help": "|z| の上限です (既定は `alpha` から決まります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -619,17 +585,10 @@
         "order": 6,
         "label": "Step size",
         "help": "The step in standard errors. Default zmax / 5.",
-        "localized": {
-          "ja": {
-            "label": "刻み幅",
-            "help": "標準誤差を単位とする刻み幅です。既定は zmax / 5 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

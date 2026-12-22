@@ -102,17 +102,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成する値の個数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -124,17 +117,10 @@
         "order": 2,
         "label": "Mean",
         "help": "Mean.",
-        "localized": {
-          "ja": {
-            "label": "平均",
-            "help": "平均。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

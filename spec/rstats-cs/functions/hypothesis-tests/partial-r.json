@@ -392,16 +392,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "- An n × p matrix (array of rows), the variables in the columns.",
-        "localized": {
-          "ja": {
-            "label": "データ行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -413,16 +407,10 @@
         "order": 2,
         "label": "First column",
         "help": "- 0-based column index.",
-        "localized": {
-          "ja": {
-            "label": "1つ目の列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -434,16 +422,10 @@
         "order": 3,
         "label": "Second column",
         "help": "- 0-based column index, different from `i`.",
-        "localized": {
-          "ja": {
-            "label": "2つ目の列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

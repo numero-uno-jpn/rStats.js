@@ -630,16 +630,10 @@
         "order": 1,
         "label": "Cumulative probability",
         "help": "Cumulative probability, as a scalar or vector of values.",
-        "localized": {
-          "ja": {
-            "label": "累積確率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,16 +645,10 @@
         "order": 2,
         "label": "Sample sizes",
         "help": "The two sample sizes, in the order m and n.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -672,17 +660,10 @@
         "order": 3,
         "label": "Pooled data",
         "help": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
-        "localized": {
-          "ja": {
-            "label": "合併データ",
-            "help": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -694,50 +675,26 @@
         "order": 4,
         "label": "Alternative",
         "help": "The statistic, as in {@link psmirnov}.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "統計量の種類です。{@link psmirnov} と同じです。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided statistic, the largest absolute difference of the ECDFs",
-            "localized": {
-              "ja": {
-                "help": "両側統計量 (ECDF の差の絶対値の最大)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided statistic for the first sample being smaller",
-            "localized": {
-              "ja": {
-                "help": "片側統計量 (第1標本が小さい方向)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided statistic for the first sample being larger",
-            "localized": {
-              "ja": {
-                "help": "片側統計量 (第1標本が大きい方向)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -746,7 +703,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

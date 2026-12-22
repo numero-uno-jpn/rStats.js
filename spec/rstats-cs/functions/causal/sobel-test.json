@@ -510,17 +510,10 @@
         "order": 1,
         "label": "Mediator model",
         "help": "The mediator model (a formula fit of {@link lm } or {@link glm }).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数モデル",
-            "help": "媒介変数モデルです ({@link lm} または {@link glm} の式による当てはめ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -532,17 +525,10 @@
         "order": 2,
         "label": "Outcome model",
         "help": "The outcome model.",
-        "localized": {
-          "ja": {
-            "label": "結果モデル",
-            "help": "結果モデルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -554,17 +540,10 @@
         "order": 3,
         "label": "Treatment",
         "help": "The treatment (a coefficient of both models).",
-        "localized": {
-          "ja": {
-            "label": "処置",
-            "help": "処置です (両方のモデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -576,17 +555,10 @@
         "order": 4,
         "label": "Mediator",
         "help": "The mediator (the mediator model's response, a coefficient of the outcome model).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数",
-            "help": "媒介変数です (媒介変数モデルの応答であり、結果モデルの係数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

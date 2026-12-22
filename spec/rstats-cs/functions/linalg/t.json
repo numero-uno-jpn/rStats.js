@@ -114,16 +114,10 @@
         "order": 1,
         "label": "Input matrix or vector",
         "help": "Numeric vector or matrix to transpose.",
-        "localized": {
-          "ja": {
-            "label": "入力の行列またはベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

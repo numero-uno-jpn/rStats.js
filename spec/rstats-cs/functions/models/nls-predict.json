@@ -245,17 +245,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted nonlinear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "当てはめた非線形モデルです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -267,17 +260,10 @@
         "order": 2,
         "label": "New data",
         "help": "New data columns at which to evaluate the fitted expression.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "当てはめた式を評価する新しいデータ列です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

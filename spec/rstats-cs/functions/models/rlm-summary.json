@@ -224,17 +224,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit returned by {@link rlm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果",
-            "help": "{@link rlm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -245,15 +238,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Summary options",
-        "localized": {
-          "ja": {
-            "label": "要約オプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -366,17 +366,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fit from {@link lm } (or {@link aov } without `Error()`) with a formula.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "式を指定した {@link lm} (または `Error()` を含まない {@link aov}) の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -388,17 +381,10 @@
         "order": 2,
         "label": "Additional models",
         "help": "More fits to compare with the first.",
-        "localized": {
-          "ja": {
-            "label": "追加のモデル",
-            "help": "最初のものと比べる、追加の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

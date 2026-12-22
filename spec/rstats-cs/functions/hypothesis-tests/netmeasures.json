@@ -226,16 +226,10 @@
         "order": 1,
         "label": "Network fit",
         "help": "Result returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "ネットワーク当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -246,15 +240,9 @@
         "widget": "checkbox",
         "order": 2,
         "label": "Random-effects model",
-        "localized": {
-          "ja": {
-            "label": "変量効果モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

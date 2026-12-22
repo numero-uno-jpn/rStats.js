@@ -818,17 +818,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "The data matrix (array of rows, NaN for missing values: correlations of pairwise complete observations),\nor `null` with `options.covmat`. At least 2 variables.",
-        "localized": {
-          "ja": {
-            "label": "データ行列",
-            "help": "データ行列 (行の配列。欠測値は NaN で表し、相関はペアごとに完全な観測値に基づきます)、または `options.covmat` を指定する場合は `null` です。少なくとも 2 つの変数が必要です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -840,17 +833,10 @@
         "order": 2,
         "label": "Number of factors",
         "help": "The number of first-order (group) factors. Default 3.",
-        "localized": {
-          "ja": {
-            "label": "因子数",
-            "help": "一次因子 (群因子) の数です。既定は 3。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -862,17 +848,10 @@
         "order": 3,
         "label": "Correlation matrix",
         "help": "A correlation (or covariance) matrix to analyse instead of the data `x` (pass `null` as `x`).",
-        "localized": {
-          "ja": {
-            "label": "相関行列",
-            "help": "データ `x` の代わりに分析する相関行列 (または共分散行列) です (`x` として `null` を渡します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

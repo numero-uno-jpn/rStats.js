@@ -7,6 +7,34 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.49.0 - 2026-12-23
+
+Words and sources. An English word with several meanings (power, frequency, phase, order, ...) had been translated in the
+wrong one in places, in the output of `format()` and in the texts of the forms; the texts of the forms now belong to rStats-CS in
+all eight languages on the same footing, with a table of the ambiguous words' meanings for whoever translates next. The
+API pages cite the literature behind each function. No estimate, test or p-value changes; the one change of numbers is
+`cumulRmaMh` with a missing key in `order`.
+
+### Added
+
+- **References.** `docs/references` holds the bibliography of the public functions (annotated in eight languages) and the map from each function to its references, with their role (source of the method, background, software lineage, manual) and what they apply to. The English and Japanese API pages show them in a section "References". They are not in the npm package.
+- **rStats-CS: the texts of the forms in eight languages.** `spec/rstats-cs/locales/` holds the labels and help of every input and choice in English and seven translations (ja, zh-Hans, ko, es, de, fr, pt-BR), in the same place, form and rules; `scripts/rstats-cs/locales.mjs` checks, exports and imports them, and `locales/terms/concepts.json` defines the words that have more than one meaning.
+- `format()`: words for the headings `complete` and `partial` of `alias()`, for `sides` and for other common properties that were shown in English in the other seven languages.
+
+### Changed
+
+- `toBlocks()`: a label may have a second field, `sense`, the key of the word for the sense meant; a locale of your own without that key keeps its word for the property.
+- `format()`, `print()`: the English text changes (the values do not) where an English word named the wrong thing: `distance` → `distribution` (`dist`), `specification` → `spectral density` (`spec`), `continuity correction` → `partial AUC standardised` (`auc`'s `correct`), `thresholds` → `scale coefficients` (`clm`'s `zeta`), `fixed components` → `fixed effects` (`lmerStep`), `mode` → `direction of differences` and `package` → `BlandAltmanLeh approximation` (`blandAltman`), and `varCorr` and `ranef`, both "random effects" until now, are "variances and correlations of random effects" and "random effects by group" (in all eight languages).
+- rStats-CS: `localized` is removed from the function contracts, their schema and the UI manifest, which are English only; a translation is joined by its message ID.
+
+### Fixed
+
+- `lmer` and `glmer`: `dataUsage` recorded a row left out for a missing `offset` (glmer: also `mustart`, `etastart`) as `"missingWeight"` of `"(weights)"`; it is now `"missing"` of `"(offset)"` (`"(mustart)"`, `"(etastart)"`). The rows used and the estimates are unchanged.
+- `cumulRmaMh` with a missing key in `order` (NaN or null): the study is left out of the steps, as metafor's `cumul()` does, and `dataUsage` records it. Before, null was read as 0 and NaN left the studies in a wrong order, without an error.
+- `ciSe` (`specificities`) and `ciSp` (`sensitivities`) given `null`: a RangeError that says the values must be numbers, instead of a TypeError from inside.
+- `format()`, `print()`: words of the other seven languages that had the wrong one of an English word's meanings are corrected: the spectrum's frequencies, phases and densities; the sides of a proportion's interval (upper and lower limit, not right and left); the seasonal period (`frequency`); `survreg`'s distribution (`dist`); the order of `hclust`'s leaves; the mode of `blandAltman`; `auc`'s `correct`; `clm`'s `zeta`; `lmerStep`'s fixed effects; the rank of a matrix; control groups; complete linkage; `package` of `blandAltman`; counts above and below the line of `mcreg`; and a few words of one language (pivot, uniquenesses, loadings, span, trace). No value of any result changes.
+- rStats-CS's texts of the forms: statistical power was rendered as an exponent in zh-Hans, ko and de; a few other words in the wrong sense; one Japanese wording per English label; the help taken from `@param x - text` no longer starts with "- ".
+
 ## 1.48.0 - 2026-12-22
 
 The release that takes up what 1.47.0 left open (the plan briefs/w148/plan.ja.md; the log is experiments/w148-log.md with one

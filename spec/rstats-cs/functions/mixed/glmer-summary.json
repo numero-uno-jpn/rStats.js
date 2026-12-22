@@ -859,17 +859,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A result of {@link glmer } (the object it returned, not a copy).",
-        "localized": {
-          "ja": {
-            "label": "当てはめたモデル",
-            "help": "{@link glmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -881,17 +874,10 @@
         "order": 2,
         "label": "Options",
         "help": "None yet (see {@link GlmerSummaryOptions}).",
-        "localized": {
-          "ja": {
-            "label": "オプション",
-            "help": "今のところ指定できるものはありません ({@link GlmerSummaryOptions} を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

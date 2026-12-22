@@ -619,17 +619,10 @@
         "order": 1,
         "label": "Cox fit",
         "help": "A fit of {@link coxph } (matrix or formula form; not one with a frailty or tt() term).",
-        "localized": {
-          "ja": {
-            "label": "Cox 当てはめ",
-            "help": "{@link coxph} の当てはめです (行列の形または式の形。frailty 項や tt() 項を持つものは不可)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -641,50 +634,26 @@
         "order": 2,
         "label": "Residual type",
         "help": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "残差の種類です (R の `type`)。`\"score\"`、`\"dfbeta\"`、`\"dfbetas\"` のいずれかです。必須です。"
-          }
-        },
         "choices": [
           {
             "value": "score",
             "help": "Each observation's contribution to the score vector",
-            "localized": {
-              "ja": {
-                "help": "推定値でのスコアベクトルへの各観測値の寄与"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "dfbeta",
             "help": "Approximate change in coefficients when observation is removed",
-            "localized": {
-              "ja": {
-                "help": "観測値を除いたときの係数の近似的な変化"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "dfbetas",
             "help": "dfbeta residuals divided by model-based standard errors",
-            "localized": {
-              "ja": {
-                "help": "dfbeta 残差をモデルに基づく標準誤差で割ったもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -693,7 +662,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -705,17 +673,10 @@
         "order": 3,
         "label": "Weight residuals",
         "help": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
-        "localized": {
-          "ja": {
-            "label": "重みを掛ける",
-            "help": "観測値の重みを掛けます (R の `weighted`)。既定は `\"score\"` では `false`、`\"dfbeta\"` と\n`\"dfbetas\"` では `true` です (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -727,17 +688,10 @@
         "order": 4,
         "label": "Collapse by group",
         "help": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows used). The rows of\nthe result are then the groups, in sorted order of their labels (as R's).",
-        "localized": {
-          "ja": {
-            "label": "グループごとに合計",
-            "help": "行をグループごとに合計します (R の `collapse`)。`true` は当てはめのクラスター (その `cluster`、または計数過程の当てはめの `id`)、\nあるいはデータの行ごとに 1 つのラベル (当てはめのデータの行、または使われた行だけ) です。結果の行は\nグループになり、ラベルを並べ替えた順です (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

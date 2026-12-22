@@ -214,17 +214,10 @@
         "order": 1,
         "label": "Fitted rq model",
         "help": "Result returned by {@link rq}.",
-        "localized": {
-          "ja": {
-            "label": "rq の適合結果",
-            "help": "{@link rq} が返す結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -236,16 +229,10 @@
         "order": 2,
         "label": "New data",
         "help": "Data frame of predictor values for which conditional quantiles are requested.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

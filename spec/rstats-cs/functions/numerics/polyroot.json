@@ -174,15 +174,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Polynomial coefficients",
-        "localized": {
-          "ja": {
-            "label": "多項式の係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

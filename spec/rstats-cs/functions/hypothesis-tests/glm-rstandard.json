@@ -230,15 +230,9 @@
         "widget": "object-editor",
         "order": 1,
         "label": "Fitted model",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -250,37 +244,19 @@
         "order": 2,
         "label": "Residual type",
         "help": "`\"pearson\"` (default, as R 4.6) or `\"deviance\"` (R's default before 4.6): the residuals that are standardized.",
-        "localized": {
-          "ja": {
-            "label": "残差の種類",
-            "help": "標準化する残差です。既定は `\"pearson\"` (R 4.6 と同じ) で、`\"deviance\"` は R 4.6 より前の既定です。"
-          }
-        },
         "choices": [
           {
             "value": "pearson",
             "help": "Standardized Pearson residuals (default)",
-            "localized": {
-              "ja": {
-                "help": "標準化 Pearson 残差 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "deviance",
             "help": "Standardized deviance residuals (pre-R 4.6 default)",
-            "localized": {
-              "ja": {
-                "help": "標準化逸脱度残差 (R 4.6 より前の既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -289,7 +265,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -301,17 +276,10 @@
         "order": 3,
         "label": "Dispersion",
         "help": "Dispersion to use instead of the estimate (or 1 for binomial and poisson).",
-        "localized": {
-          "ja": {
-            "label": "分散パラメータ",
-            "help": "推定値の代わりに使う分散パラメータです (または二項分布とポアソン分布では 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

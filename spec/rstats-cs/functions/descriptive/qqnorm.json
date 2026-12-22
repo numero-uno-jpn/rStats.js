@@ -189,16 +189,10 @@
         "order": 1,
         "label": "Sample",
         "help": "Numeric sample whose normal quantiles are compared with theoretical normal scores.",
-        "localized": {
-          "ja": {
-            "label": "標本"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

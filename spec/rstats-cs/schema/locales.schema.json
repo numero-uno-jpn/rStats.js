@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/locales.schema.json",
+  "title": "rStats-CS locale file (spec/rstats-cs/locales/<locale>/<area>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["locale", "area", "messages"],
+  "properties": {
+    "locale": { "enum": ["en", "ja", "zh-Hans", "ko", "es", "de", "fr", "pt-BR"] },
+    "area": { "type": "string", "minLength": 1 },
+    "messages": { "type": "object" }
+  },
+  "if": { "properties": { "locale": { "const": "en" } } },
+  "then": { "properties": { "messages": { "additionalProperties": { "type": "string", "minLength": 1 } } } },
+  "else": {
+    "properties": {
+      "messages": {
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "en", "source"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+            "source": { "enum": ["machine", "reviewed", "human"] }
+          }
+        }
+      }
+    }
+  }
+}

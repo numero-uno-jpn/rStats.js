@@ -1096,16 +1096,10 @@
         "order": 1,
         "label": "Input",
         "help": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
-        "localized": {
-          "ja": {
-            "label": "入力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1117,17 +1111,10 @@
         "order": 2,
         "label": "Header line",
         "help": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
-        "localized": {
-          "ja": {
-            "label": "見出し行",
-            "help": "最初の行が名前であることを示します (R の `header`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1139,17 +1126,10 @@
         "order": 3,
         "label": "Separator",
         "help": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)",
-        "localized": {
-          "ja": {
-            "label": "区切り文字",
-            "help": "区切り文字です (R の `sep`)。1 文字、または空白の連続を表す \"\" (readTable の既定)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1161,17 +1141,10 @@
         "order": 4,
         "label": "Quote characters",
         "help": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
-        "localized": {
-          "ja": {
-            "label": "引用符",
-            "help": "引用符の文字です (R の `quote`)。readTable の既定は \"\\\"'\"、readCsv は \"\\\"\" です。\"\" で引用符なしになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1183,17 +1156,10 @@
         "order": 5,
         "label": "Decimal mark",
         "help": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")",
-        "localized": {
-          "ja": {
-            "label": "小数点記号",
-            "help": "小数点の記号です (R の `dec`)。\".\" (readCsv2 と readDelim2 では \",\")"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1205,50 +1171,26 @@
         "order": 6,
         "label": "Numeric precision",
         "help": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)",
-        "localized": {
-          "ja": {
-            "label": "数値の精度",
-            "help": "double が保持できる桁数より多い桁の数の扱いです (R の `numerals`)。\"allow.loss\" (既定)、\"warn.loss\"、\"no.loss\" (テキストのまま保持する)"
-          }
-        },
         "choices": [
           {
             "value": "allow.loss",
             "help": "Accept digits beyond double precision silently",
-            "localized": {
-              "ja": {
-                "help": "double の精度を超える桁を黙って許容する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "warn.loss",
             "help": "Accept digits beyond double precision with a warning",
-            "localized": {
-              "ja": {
-                "help": "double の精度を超える桁を警告付きで許容する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "no.loss",
             "help": "Keep such numbers as text",
-            "localized": {
-              "ja": {
-                "help": "そのような数をテキストのまま保持する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1257,7 +1199,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1269,17 +1210,10 @@
         "order": 7,
         "label": "Row names",
         "help": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them",
-        "localized": {
-          "ja": {
-            "label": "行名",
-            "help": "行名です (R の `row.names`)。1 から数える位置か名前で指定した列、または名前そのものです。null では行名なし (番号を付ける)。既定では、見出し行に名前のない最初の列が行名になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1291,17 +1225,10 @@
         "order": 8,
         "label": "Column names",
         "help": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ...",
-        "localized": {
-          "ja": {
-            "label": "列名",
-            "help": "列名です (R の `col.names`)。既定では見出し行の名前で、なければ \"V1\"、\"V2\"、...です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1313,17 +1240,10 @@
         "order": 9,
         "label": "Missing-value strings",
         "help": "The texts that are missing values (R's `na.strings`); default [\"NA\"]",
-        "localized": {
-          "ja": {
-            "label": "欠測値の文字列",
-            "help": "欠測値を表す文字列です (R の `na.strings`)。既定は [\"NA\"] です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1335,17 +1255,10 @@
         "order": 10,
         "label": "Column classes",
         "help": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values",
-        "localized": {
-          "ja": {
-            "label": "列のクラス",
-            "help": "すべての列のクラス、列ごとのクラス、または列名による指定です (R の `colClasses`)。既定は値からの判定です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1357,17 +1270,10 @@
         "order": 11,
         "label": "Rows to read",
         "help": "The most rows to read (R's `nrows`); a negative number reads all",
-        "localized": {
-          "ja": {
-            "label": "読む行数",
-            "help": "読む行数の上限です (R の `nrows`)。負の数ではすべてを読みます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1379,17 +1285,10 @@
         "order": 12,
         "label": "Lines to skip",
         "help": "The lines to skip before reading (R's `skip`)",
-        "localized": {
-          "ja": {
-            "label": "読み飛ばす行数",
-            "help": "読む前に読み飛ばす行数です (R の `skip`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1401,17 +1300,10 @@
         "order": 13,
         "label": "Check names",
         "help": "Repair the names as make.names does, unique (R's `check.names`); default true",
-        "localized": {
-          "ja": {
-            "label": "名前の検査",
-            "help": "名前を make.names と同じく修正し、一意にします (R の `check.names`)。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1423,17 +1315,10 @@
         "order": 14,
         "label": "Fill short rows",
         "help": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
-        "localized": {
-          "ja": {
-            "label": "短い行を埋める",
-            "help": "短い行を欠測値で埋めます (R の `fill`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1445,17 +1330,10 @@
         "order": 15,
         "label": "Strip white space",
         "help": "Drop the blanks around unquoted fields (R's `strip.white`); default false",
-        "localized": {
-          "ja": {
-            "label": "空白を除く",
-            "help": "引用符のないフィールドの前後の空白を取り除きます (R の `strip.white`)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1467,17 +1345,10 @@
         "order": 16,
         "label": "Skip blank lines",
         "help": "Skip blank lines (R's `blank.lines.skip`); default true",
-        "localized": {
-          "ja": {
-            "label": "空行を読み飛ばす",
-            "help": "空行を読み飛ばします (R の `blank.lines.skip`)。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1489,17 +1360,10 @@
         "order": 17,
         "label": "Comment character",
         "help": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
-        "localized": {
-          "ja": {
-            "label": "コメント文字",
-            "help": "コメント文字です (R の `comment.char`)。readTable の既定は \"#\"、readCsv と readDelim の既定は \"\" です。\"\" でコメントなしになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1511,17 +1375,10 @@
         "order": 18,
         "label": "Allow escapes",
         "help": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false",
-        "localized": {
-          "ja": {
-            "label": "エスケープを許可",
-            "help": "フィールド中の \\t や \\n など C 言語形式のエスケープを読みます (R の `allowEscapes`)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1533,17 +1390,10 @@
         "order": 19,
         "label": "Flush extra fields",
         "help": "Ignore the fields after the last column (R's `flush`); default false",
-        "localized": {
-          "ja": {
-            "label": "余分なフィールドを無視",
-            "help": "最後の列より後のフィールドを無視します (R の `flush`)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1555,17 +1405,10 @@
         "order": 20,
         "label": "Strings as factors",
         "help": "Text columns as factors (R's `stringsAsFactors`); default false",
-        "localized": {
-          "ja": {
-            "label": "文字列を因子に",
-            "help": "文字列の列を因子にします (R の `stringsAsFactors`)。既定は false です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1577,17 +1420,10 @@
         "order": 21,
         "label": "Try logical",
         "help": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true",
-        "localized": {
-          "ja": {
-            "label": "論理値を試す",
-            "help": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" の列を論理値にします (R の `tryLogical`、R 4.3)。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1599,17 +1435,10 @@
         "order": 22,
         "label": "Encoding",
         "help": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few\nbroken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string",
-        "localized": {
-          "ja": {
-            "label": "文字コード",
-            "help": "与えたバイト列の文字コードです (R の `fileEncoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または \"auto\" (既定。バイト列が合う UTF-8・Shift_JIS・EUC-JP のどれか。少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252) です。文字列を与えたときは使いません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1621,17 +1450,10 @@
         "order": 23,
         "label": "Strict reading",
         "help": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line\nis filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R\nwraps it into the next row, or stops), a value not of its column's `colClasses` is missing, and missing or\nrepeated row names are \"NA\" and made unique (R stops). Text that R reads without such trouble is read the same\neither way.",
-        "localized": {
-          "ja": {
-            "label": "厳密な読み取り",
-            "help": "壊れたテキストを R と同じように読みます (既定は false)。既定では R を超えて、壊れたテキストを読めるだけ読み、その行を警告で示します: 閉じない引用符は文字として読み (R はその後のデータを失います)、短い行は埋め (R は `fill` がなければ止まります)、列より長い行や長い 1 行目は V と位置の名前の列を足し (R は次の行に折り返すか止まります)、列の `colClasses` に合わない値は欠測にし、欠けた行名や重なった行名は \"NA\" にして一意にします (R は止まります)。R がこうした問題なく読むテキストは、どちらでも同じに読みます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

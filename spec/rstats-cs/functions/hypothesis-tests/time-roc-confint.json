@@ -512,17 +512,10 @@
         "order": 1,
         "label": "Time-dependent ROC fit",
         "help": "a result of {@link timeROC} with `iid: true`",
-        "localized": {
-          "ja": {
-            "label": "時間依存 ROC の結果",
-            "help": "`iid: true` を指定した {@link timeROC} の結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -534,17 +527,10 @@
         "order": 2,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -556,17 +542,10 @@
         "order": 3,
         "label": "Number of simulations",
         "help": "Number of simulations of the simultaneous band. Default 2000.",
-        "localized": {
-          "ja": {
-            "label": "シミュレーション回数",
-            "help": "同時信頼帯のシミュレーション回数です。既定値は 2000 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

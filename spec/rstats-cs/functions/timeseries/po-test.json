@@ -509,16 +509,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "Multivariate time series as a matrix of observations by variables (2 to 6 columns).",
-        "localized": {
-          "ja": {
-            "label": "データ行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -530,16 +524,10 @@
         "order": 2,
         "label": "Include intercept",
         "help": "Include an intercept when regressing the first series on the remaining series. Default true.",
-        "localized": {
-          "ja": {
-            "label": "切片を含める"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -551,16 +539,10 @@
         "order": 3,
         "label": "Short lag truncation",
         "help": "Use the short lag-truncation rule (division by 100); false uses division by 30. Default true.",
-        "localized": {
-          "ja": {
-            "label": "短いラグ切り捨て"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

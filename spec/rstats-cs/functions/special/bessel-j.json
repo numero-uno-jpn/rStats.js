@@ -163,16 +163,10 @@
         "order": 1,
         "label": "Argument",
         "help": "- Argument, `x >= 0` (`NaN` for negative `x`).",
-        "localized": {
-          "ja": {
-            "label": "引数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -184,16 +178,10 @@
         "order": 2,
         "label": "Order",
         "help": "- Order, any real number. For `nu < 0`, `J(x, -nu) = cos(pi nu) J(x, nu) - sin(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R).",
-        "localized": {
-          "ja": {
-            "label": "次数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

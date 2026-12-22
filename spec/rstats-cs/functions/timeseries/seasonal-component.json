@@ -83,16 +83,10 @@
         "order": 1,
         "label": "Decomposition result",
         "help": "Result returned by {@link mstl }.",
-        "localized": {
-          "ja": {
-            "label": "分解結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

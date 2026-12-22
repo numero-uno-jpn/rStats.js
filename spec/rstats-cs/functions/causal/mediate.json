@@ -1972,17 +1972,10 @@
         "order": 1,
         "label": "Mediator model",
         "help": "The mediator model (its response is the mediator).",
-        "localized": {
-          "ja": {
-            "label": "媒介変数モデル",
-            "help": "媒介変数モデルです (その応答が媒介変数です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1994,17 +1987,10 @@
         "order": 2,
         "label": "Outcome model",
         "help": "The outcome model (it includes the treatment and the mediator).",
-        "localized": {
-          "ja": {
-            "label": "結果モデル",
-            "help": "結果モデルです (処置と媒介変数を含みます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2016,17 +2002,10 @@
         "order": 3,
         "label": "Data",
         "help": "The data both models were fitted on.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "両方のモデルの当てはめに使ったデータです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2038,17 +2017,10 @@
         "order": 4,
         "label": "Treatment variable",
         "help": "The treatment: a numeric variable of both models.",
-        "localized": {
-          "ja": {
-            "label": "処置変数",
-            "help": "処置です: 両方のモデルの数値変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2060,17 +2032,10 @@
         "order": 5,
         "label": "Mediator variable",
         "help": "The mediator: the mediator model's response and a numeric variable of the outcome model.",
-        "localized": {
-          "ja": {
-            "label": "媒介変数",
-            "help": "媒介変数です: 媒介変数モデルの応答であり、結果モデルの数値変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2082,17 +2047,10 @@
         "order": 6,
         "label": "Treated value",
         "help": "The treatment's value for the treated condition (default 1).",
-        "localized": {
-          "ja": {
-            "label": "処置値",
-            "help": "処置条件での処置の値です (既定は 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2104,17 +2062,10 @@
         "order": 7,
         "label": "Control value",
         "help": "The treatment's value for the control condition (default 0).",
-        "localized": {
-          "ja": {
-            "label": "対照値",
-            "help": "対照条件での処置の値です (既定は 0)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2126,17 +2077,10 @@
         "order": 8,
         "label": "Fixed covariates",
         "help": "Covariates held at the given values in every observation's prediction (R's `covariates`); numeric variables.",
-        "localized": {
-          "ja": {
-            "label": "固定する共変量",
-            "help": "すべての観測値の予測で、指定した値に固定する共変量です (R の `covariates`)。数値変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2148,17 +2092,10 @@
         "order": 9,
         "label": "Number of simulations",
         "help": "Number of simulations or bootstrap replicates (default 1000).",
-        "localized": {
-          "ja": {
-            "label": "シミュレーション回数",
-            "help": "シミュレーションまたはブートストラップ反復の回数です (既定は 1000)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2170,17 +2107,10 @@
         "order": 10,
         "label": "Use bootstrap",
         "help": "Nonparametric bootstrap instead of the quasi-Bayesian approximation (default `false`).",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップを使う",
-            "help": "準ベイズ近似の代わりにノンパラメトリックブートストラップを使います (既定は `false`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2192,37 +2122,19 @@
         "order": 11,
         "label": "Bootstrap interval type",
         "help": "The bootstrap intervals: `\"perc\"` (percentile, the default) or `\"bca\"` (bias-corrected and accelerated).",
-        "localized": {
-          "ja": {
-            "label": "ブートストラップ区間の種類",
-            "help": "ブートストラップ区間の種類です: `\"perc\"` (パーセンタイル、既定) または `\"bca\"` (バイアス補正・加速)。"
-          }
-        },
         "choices": [
           {
             "value": "perc",
             "help": "Percentile intervals, the default",
-            "localized": {
-              "ja": {
-                "help": "パーセンタイル区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "bca",
             "help": "Bias-corrected and accelerated intervals",
-            "localized": {
-              "ja": {
-                "help": "バイアス補正・加速区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2231,7 +2143,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2243,17 +2154,10 @@
         "order": 12,
         "label": "Confidence level",
         "help": "Confidence level of the intervals (default 0.95).",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "区間の信頼水準です (既定は 0.95)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2265,17 +2169,10 @@
         "order": 13,
         "label": "Robust standard errors",
         "help": "Heteroskedasticity-consistent (HC3) covariances for the quasi-Bayesian draws (default `false`).",
-        "localized": {
-          "ja": {
-            "label": "頑健な標準誤差",
-            "help": "準ベイズの抽出に、不均一分散に頑健な (HC3) 共分散を使います (既定は `false`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

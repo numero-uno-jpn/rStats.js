@@ -744,17 +744,10 @@
         "order": 1,
         "label": "Survival regression fit",
         "help": "A fit returned by {@link survreg}.",
-        "localized": {
-          "ja": {
-            "label": "生存時間回帰の当てはめ結果",
-            "help": "{@link survreg} が返した当てはめ結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -766,89 +759,47 @@
         "order": 2,
         "label": "Prediction type",
         "help": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`:\nquantiles of the time; `\"uquantile\"`: quantiles on the model's scale. R's default is `\"response\"`; rStats.js keeps\n`\"lp\"` so that existing code does not change (see the differences from R).",
-        "localized": {
-          "ja": {
-            "label": "予測の種類",
-            "help": "`\"lp\"` (既定。`\"linear\"` と `\"link\"` も同じ): 線形予測子、`\"response\"`: 予測された時間、`\"quantile\"`: 時間の分位点、`\"uquantile\"`: モデルの尺度での分位点です。R の既定は `\"response\"` ですが、rStats.js は既存のコードが変わらないように `\"lp\"` を保ちます (R との違いを参照)。"
-          }
-        },
         "choices": [
           {
             "value": "link",
             "help": "Linear predictor, same as lp",
-            "localized": {
-              "ja": {
-                "help": "線形予測子 (lp と同じ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "response",
             "help": "Predicted survival time",
-            "localized": {
-              "ja": {
-                "help": "予測された生存時間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "quantile",
             "help": "Quantiles of the predicted time",
-            "localized": {
-              "ja": {
-                "help": "予測時間の分位点"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "lp",
             "help": "Linear predictor (default)",
-            "localized": {
-              "ja": {
-                "help": "線形予測子 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "linear",
             "help": "Linear predictor, same as lp",
-            "localized": {
-              "ja": {
-                "help": "線形予測子 (lp と同じ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "uquantile",
             "help": "Quantiles on the model scale",
-            "localized": {
-              "ja": {
-                "help": "モデル尺度での分位点"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -857,7 +808,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -869,17 +819,10 @@
         "order": 3,
         "label": "Quantile probabilities",
         "help": "The probabilities of the quantile types. Default `[0.1, 0.9]`.",
-        "localized": {
-          "ja": {
-            "label": "分位点の確率",
-            "help": "分位点の種類で使う確率です。既定は `[0.1, 0.9]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -891,17 +834,10 @@
         "order": 4,
         "label": "New covariates",
         "help": "New covariates, one row per case, without the intercept column. Default: the fit's own rows.",
-        "localized": {
-          "ja": {
-            "label": "新しい共変量",
-            "help": "新しい共変量です。観測値ごとに 1 行で、切片の列は含めません。既定: 当てはめに使った行です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -913,17 +849,10 @@
         "order": 5,
         "label": "New strata",
         "help": "The stratum of each new case; needed for a fit with several strata when `newX` is given.",
-        "localized": {
-          "ja": {
-            "label": "新しい層",
-            "help": "新しい各観測値の層です。複数の層がある当てはめで `newX` を指定するときに必要です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -935,17 +864,10 @@
         "order": 6,
         "label": "New offset",
         "help": "The offset of each new case (used when the fit had an offset).",
-        "localized": {
-          "ja": {
-            "label": "新しいオフセット",
-            "help": "新しい各観測値のオフセットです (当てはめにオフセットがあったときに使います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -957,17 +879,10 @@
         "order": 7,
         "label": "Return standard errors",
         "help": "Also return the standard errors of the predictions. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差を返す",
-            "help": "予測の標準誤差も返します。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -979,17 +894,10 @@
         "order": 8,
         "label": "New data",
         "help": "For a fit from a formula: new data with the formula's variables (instead of newX and newStrata).",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "式で当てはめた fit のとき: 式の変数を持つ新しいデータです (newX と newStrata の代わり)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

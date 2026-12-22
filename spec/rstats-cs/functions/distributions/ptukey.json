@@ -372,16 +372,10 @@
         "order": 1,
         "label": "Quantile",
         "help": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "分位点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -393,16 +387,10 @@
         "order": 2,
         "label": "Number of means",
         "help": "- Number of means (sample size of each range).",
-        "localized": {
-          "ja": {
-            "label": "平均の数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -414,16 +402,10 @@
         "order": 3,
         "label": "Degrees of freedom",
         "help": "- Degrees of freedom of the standard deviation estimate.",
-        "localized": {
-          "ja": {
-            "label": "自由度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -435,17 +417,10 @@
         "order": 4,
         "label": "Number of ranges",
         "help": "Number of groups whose ranges are compared; the statistic is the maximum of that many ranges. Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "範囲の数",
-            "help": "範囲を比較する群の数。統計量は、この数の範囲の最大値です。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -457,17 +432,10 @@
         "order": 5,
         "label": "Lower tail",
         "help": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "下側確率を使用",
-            "help": "`true` の場合は確率が P[X <= x]、`false` の場合は P[X > x] です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -479,17 +447,10 @@
         "order": 6,
         "label": "Log probability",
         "help": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数確率で返す",
-            "help": "`true` の場合、確率は (`q*` に対しては) 与えられ、(`p*` からは) log(p) として返されます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

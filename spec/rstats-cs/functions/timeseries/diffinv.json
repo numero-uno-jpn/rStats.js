@@ -315,16 +315,10 @@
         "order": 1,
         "label": "Differenced series",
         "help": "Differenced time-series values.",
-        "localized": {
-          "ja": {
-            "label": "差分系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -336,16 +330,10 @@
         "order": 2,
         "label": "Lag",
         "help": "Lag of the differencing operation. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "ラグ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -357,16 +345,10 @@
         "order": 3,
         "label": "Number of differences",
         "help": "Number of times differencing was applied. Default 1.",
-        "localized": {
-          "ja": {
-            "label": "差分の回数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -378,16 +360,10 @@
         "order": 4,
         "label": "Initial values",
         "help": "Initial values for the inverse operation; length must equal lag * differences. Default all zeros.",
-        "localized": {
-          "ja": {
-            "label": "初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -177,17 +177,10 @@
         "order": 1,
         "label": "Block text",
         "help": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).",
-        "localized": {
-          "ja": {
-            "label": "ブロックの文字",
-            "help": "ブロックの文字 (文字列、`{ label }`、`{ term }`、`{ msg, params }`、`{ join, sep }`、`{ explain, family }`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -199,17 +192,10 @@
         "order": 2,
         "label": "Locale",
         "help": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn }).",
-        "localized": {
-          "ja": {
-            "label": "ロケール",
-            "help": "言葉: `localeJa()`、`/locales` の言語、または独自のもの。既定は英語 ({@link localeEn})。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

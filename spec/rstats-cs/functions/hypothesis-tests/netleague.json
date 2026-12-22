@@ -399,16 +399,10 @@
         "order": 1,
         "label": "Fitted network model",
         "help": "A fitted network meta-analysis returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめたネットワークモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -420,16 +414,10 @@
         "order": 2,
         "label": "Random-effects model",
         "help": "Use random-effects (default) or common-effect network estimates.",
-        "localized": {
-          "ja": {
-            "label": "ランダム効果モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -441,16 +429,10 @@
         "order": 3,
         "label": "Decimal places",
         "help": "Number of decimal places for estimates and interval limits. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "小数桁数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -462,36 +444,19 @@
         "order": 4,
         "label": "Opening bracket",
         "help": "Opening bracket for confidence intervals. Default \"(\".",
-        "localized": {
-          "ja": {
-            "label": "開き括弧"
-          }
-        },
         "choices": [
           {
             "value": "(",
             "help": "Round opening bracket around the interval",
-            "localized": {
-              "ja": {
-                "help": "区間を囲む丸括弧"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "[",
             "help": "Square opening bracket around the interval",
-            "localized": {
-              "ja": {
-                "help": "区間を囲む角括弧"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -500,7 +465,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -512,16 +476,10 @@
         "order": 5,
         "label": "Limit separator",
         "help": "Separator between lower and upper confidence limits. Default \" to \".",
-        "localized": {
-          "ja": {
-            "label": "上下限の区切り文字"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -13,8 +13,8 @@ is in [differences from R](differences-from-r.md).
 | | |
 |---|---|
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
-| Functions compared with R | 845 (1 not on the covering arrays) |
-| Cases of the covering arrays (compared with R) | 146,092 (119 experiments) |
+| Functions compared with R | 848 (0 not on the covering arrays) |
+| Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
 | Tests | 12,302 |
 | Line coverage of src/ | 98.1 % (105,579 lines) |
 <!-- /reliability:summary -->
@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 633 |
-| R fails | 393 |
-| R inaccurate | 223 |
-| R bug | 120 |
-| matched to R | 51 |
-| unsupported | 34 |
-| note | 33 |
-| **total** | 1487 |
+| design choice | 659 |
+| R fails | 411 |
+| R inaccurate | 239 |
+| R bug | 144 |
+| matched to R | 67 |
+| note | 37 |
+| unsupported | 35 |
+| **total** | 1592 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,11 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| CO1 | cumulRmaMh with a missing key in order gave a wrong cumulative analysis without an error: null was read as 0, and NaN left the studies in a wrong order. The study is now left out of the steps, as metafor's cumul(), and dataUsage records it | medium | 1.48.0 | 1.49.0 | machine check |
+| DU3 | qccGroups counted an observation whose sample id was NaN in a group of its own ("NaN"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494) | low | 1.44.1 | 1.46.0 | contract audit |
+| DU2 | coxph with id and right-censored data (no start) gave the model-based variance when an id had more than one event, and robust: true clustered by row, not by id; survival's coxph makes the variance robust and clusters it by id with or without start (rStats.js did so only with start). Found by the R probes of the formula form's new id (experiments/levels146/09-fixes/02-03); the rule now holds with or without start | medium | ? | 1.46.0 | tests |
+| DU1 | metamean left out a study with a missing (NaN) mean without a word (its TE NaN, dropped from the pooling and from k), where 1.43.0 made a missing study value an error in the other meta functions (D1425, as rma, D1335); a missing sd or n was already an error. A missing or infinite mean is now the error "metamean: means must be finite", as metacont's | low | 1.43.0 | 1.46.0 | independent review |
+| EM1 | emmeans (and the reference grid) of an lm or glm fit whose numeric column the formula's levels option had made a factor took the column as a covariate, reduced it to its mean and stopped on "factor dose has new level 5.33333333333333"; R's emmeans of the same fit (the column a factor with those levels) gives the levels in their order. The grid now reads the fit's factors and keeps the order of levels | medium | 1.23.0 | 1.46.0 | tests |
 | PF1 | format and print showed the missing cells of analysis-of-variance and model-comparison tables as NaN or NA (lmerAnova and glmerAnova of several fits, nlsAnova, polrAnova, drop1, add1, step, glmNbAnova, multinomAnova, clmAnova, anovaLoess, coxmeAnova, loglmAnova), where R's print.anova leaves them empty, as rStats.js already did for anova of lm and glm; they are now empty | low | 1.39.0 | 1.45.1 | machine check |
 | OR6 | loglm on a data frame sorted the levels of a column of numbers as text (1, 10, 2), where R's factor orders them as numbers (1, 2, 10): the fitted values, the table and the parameters were in another order than R's (the deviance and the tests were the same) | low | 1.17.0 | 1.45.1 | independent review |
 | OR5 | lda sorted the classes of a numeric grouping as text (1, 10, 2), in the matrix and the formula forms, where R's lda orders them as numbers (1, 2, 10): lev, prior, the class means and the columns of the posteriors were in another order than R's (the fit itself was the same) | low | 1.9.0 | 1.45.1 | independent review |

@@ -503,16 +503,10 @@
         "order": 1,
         "label": "Wide data frame",
         "help": "Wide data frame to reshape into longer form.",
-        "localized": {
-          "ja": {
-            "label": "横長のデータフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -524,17 +518,10 @@
         "order": 2,
         "label": "Columns to pivot",
         "help": "The columns to pivot: their names, in this order, or a test of the name (selecting in the data's order).",
-        "localized": {
-          "ja": {
-            "label": "ピボットする列",
-            "help": "ピボットする列です。列名をこの順で並べたもの、または列名に対する判定関数です (データの順に選びます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -546,17 +533,10 @@
         "order": 3,
         "label": "Names to columns",
         "help": "The columns to make from the names, one per part of the names. `\".value\"` marks the part that names the value\ncolumns. With `[]`, no columns are made from the names (namesSep and namesPattern are not used). Default `\"name\"`.",
-        "localized": {
-          "ja": {
-            "label": "名前から作る列",
-            "help": "名前から作る列です。名前の部分ごとに 1 つずつ作ります。`\".value\"` は値の列の名前になる\n部分を示します。`[]` の場合は、名前から列を作りません (namesSep と namesPattern も使いません)。既定は `\"name\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -568,17 +548,10 @@
         "order": 4,
         "label": "Names prefix",
         "help": "A regular expression whose match at the start of the names is removed.",
-        "localized": {
-          "ja": {
-            "label": "名前の接頭辞",
-            "help": "名前の先頭で一致した部分を取り除く正規表現です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -590,17 +563,10 @@
         "order": 5,
         "label": "Names separator",
         "help": "A regular expression at whose matches the names are split into the parts.",
-        "localized": {
-          "ja": {
-            "label": "名前の区切り",
-            "help": "一致した箇所で名前を各部分に分ける正規表現です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -612,17 +578,10 @@
         "order": 6,
         "label": "Names pattern",
         "help": "A regular expression whose capture groups are the parts of the names.",
-        "localized": {
-          "ja": {
-            "label": "名前のパターン",
-            "help": "キャプチャグループが名前の各部分になる正規表現です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -634,17 +593,10 @@
         "order": 7,
         "label": "Transform name parts",
         "help": "Functions applied to the parts, by `namesTo` column (the part as a string; missing parts stay missing). Own\nproperties only: a `namesTo` column named toString has no transform unless one is given. The transform of\n`\".value\"` gives the names of the value columns, and must return strings.",
-        "localized": {
-          "ja": {
-            "label": "名前の部分の変換",
-            "help": "部分に適用する関数で、`namesTo` の列ごとに指定します (部分は文字列で、欠測の部分は欠測のままです)。\n自身のプロパティだけを対象にします。`namesTo` の列名が toString であっても、与えない限り変換はありません。`\".value\"` の変換は、\n値の列の名前を与えるもので、文字列を返す必要があります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -656,17 +608,10 @@
         "order": 8,
         "label": "Value column name",
         "help": "The name of the value column (without `\".value\"` in `namesTo`). Default `\"value\"`.",
-        "localized": {
-          "ja": {
-            "label": "値の列名",
-            "help": "値の列の名前です (`namesTo` に `\".value\"` を含めない場合)。既定は `\"value\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -678,17 +623,10 @@
         "order": 9,
         "label": "Drop missing value rows",
         "help": "Drop the rows where every value column is missing. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "欠測の値の行を除く",
-            "help": "すべての値の列が欠測である行を除きます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -700,37 +638,19 @@
         "order": 10,
         "label": "Column variation order",
         "help": "`\"fastest\"` (default): the pivoted columns vary within each input row; `\"slowest\"`: all rows for each column in\nturn. Any other value is an error, as in tidyr.",
-        "localized": {
-          "ja": {
-            "label": "列の変化の順序",
-            "help": "`\"fastest\"` (既定): ピボットした列は、入力の各行の中で変わります。`\"slowest\"`: 列ごとに、すべての行を\n順に並べます。それ以外の値はエラーです (tidyr と同じく)。"
-          }
-        },
         "choices": [
           {
             "value": "fastest",
             "help": "Pivoted columns vary within each input row",
-            "localized": {
-              "ja": {
-                "help": "ピボットした列は各入力行の中で変わります"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "slowest",
             "help": "All rows for each column in turn",
-            "localized": {
-              "ja": {
-                "help": "列ごとに、すべての行を順に並べます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -739,7 +659,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -751,17 +670,10 @@
         "order": 11,
         "label": "Warning handler",
         "help": "Called with each of tidyr's warnings, once per distinct warning, in order. Default: the warnings go to the handler\nof {@link setWarningHandler } (none by default).",
-        "localized": {
-          "ja": {
-            "label": "警告のハンドラー",
-            "help": "tidyr の警告を順に、相異なる警告ごとに 1 回ずつ渡して呼ばれます。既定: 警告は {@link setWarningHandler} の\nハンドラーに渡されます (既定では未設定です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

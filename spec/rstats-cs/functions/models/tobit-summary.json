@@ -283,16 +283,10 @@
         "order": 1,
         "label": "Tobit fit",
         "help": "Result returned by {@link tobit}.",
-        "localized": {
-          "ja": {
-            "label": "Tobit 当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

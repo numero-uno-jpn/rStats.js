@@ -222,15 +222,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Linear model fit",
-        "localized": {
-          "ja": {
-            "label": "線形モデルの当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -242,17 +236,10 @@
         "order": 2,
         "label": "Points to label",
         "help": "How many of the most extreme points each panel flags (R's `id.n`). Default `3`.",
-        "localized": {
-          "ja": {
-            "label": "ラベル表示の点数",
-            "help": "各パネルで最も極端な点のうち、ラベルを付ける数です (R の `id.n`)。既定は `3` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -264,17 +251,10 @@
         "order": 3,
         "label": "Cook's distance levels",
         "help": "The levels of Cook's distance contours. Default `[0.5, 1]`.",
-        "localized": {
-          "ja": {
-            "label": "Cook の距離の水準",
-            "help": "Cook の距離の等高線水準です。既定は `[0.5, 1]` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -286,17 +266,10 @@
         "order": 4,
         "label": "Smoother span",
         "help": "The span of the lowess smooths (panel.smooth's). Default `2/3`.",
-        "localized": {
-          "ja": {
-            "label": "平滑線の span",
-            "help": "lowess 平滑線の span です (panel.smooth のもの)。既定は `2/3` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

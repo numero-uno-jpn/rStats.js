@@ -397,17 +397,10 @@
         "order": 1,
         "label": "Significance level",
         "help": "the significance level",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -419,17 +412,10 @@
         "order": 2,
         "label": "Type II error rate",
         "help": "one minus the power",
-        "localized": {
-          "ja": {
-            "label": "第2種の過誤率",
-            "help": "1 − 検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -441,17 +427,10 @@
         "order": 3,
         "label": "Standard deviation",
         "help": "the pooled standard deviation",
-        "localized": {
-          "ja": {
-            "label": "標準偏差",
-            "help": "併合した標準偏差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -463,17 +442,10 @@
         "order": 4,
         "label": "Allocation ratio",
         "help": "the allocation ratio n1/n2",
-        "localized": {
-          "ja": {
-            "label": "割付比",
-            "help": "割付比 n1/n2"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -485,17 +457,10 @@
         "order": 5,
         "label": "Mean difference",
         "help": "the true difference of the means μ2 − μ1",
-        "localized": {
-          "ja": {
-            "label": "平均の差",
-            "help": "平均の真の差 μ2 − μ1"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

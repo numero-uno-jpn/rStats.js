@@ -5,7 +5,27 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 と rstats-ui 0.4.0 を公開 (2026-12-22、セッション 93。次の版は未定)
+## 今の状態: 1.49.0 は手元で完成、公開待ち (2026-12-23、セッション 94)
+
+作業ブランチ `dev/w-1.49` (worktree `.claude/worktrees/w149`、push していない)。中身は CHANGELOG 1.49.0、記録は experiments/w149-log.md と
+experiments/{usage-na,references,spec-locales,format-terms}/log.md。版上げ・ビルド・大きさの表・検査・独立レビューまで済み。
+**ユーザーの決定 (2026-12-23):** 日本語を別格にしない (英語が原文、7 言語は対等)。文献の解説は 8 言語。format の英語の表示の誤りも直す。
+cumulRmaMh の order の欠測は metafor と同じに除く。rstats-ui の見本アプリの文は日英のまま。
+
+**次にやること:**
+1. ユーザーが main に push (`git commit-tree dev/w-1.49^{tree} -p origin/main` の 1 コミット) → CI → タグ v1.49.0 → npm の承認 → 公開後の確認 (下の「公開の手順」)。
+   Pages では初めて scripts/add-references.mjs が動く: API のページ (英日) に「References」「文献」が出ることを見る。
+2. rstats-ui 0.5.0: 手元のブランチ dev/spec-locales (CHANGELOG は書いた)。v1.49.0 のタグができたら
+   `node scripts/build-metadata.mjs --rstats <rStats.js> --ref v1.49.0 --calls` で作り直し、版・peer・README・docs/guide・試験の版の表記を上げ、npm の公開後に
+   `npm install`・全試験。訳は rStats.js の spec/rstats-cs/locales だけが持つ (訳す前に terms/concepts.json を見る)。
+3. origin/chatgpt/statistical-glossary と origin/docs/statistical-references: 使う中身は取り込み済み。先端をタグ archive/statistical-glossary・
+   archive/statistical-references にして push し、ブランチを消す (その時にユーザーに確認)。
+4. 片づけ (ユーザーに聞いてから): worktree usage-na・references・spec-locales・format-terms・w149 と手元の同名のブランチ、rstats-ui の一時フォルダの worktree ui-locales。
+
+残り (急がない): 訳と説明文は語を絞った点検と抜き取りだけで、全件は読んでいない。format で英語のまま出る欄の一覧は experiments/format-terms/log.md。
+文献のうち DOI のない 136 件は機械の照合をしていない (experiments/references/log.md)。
+
+## 前の状態: 1.48.0 と rstats-ui 0.4.0 を公開 (2026-12-22、セッション 93)
 
 **1.48.0 を 2026-12-22 に公開** (公開のコミット main 90cf17995、CI run 51043904747 緑、タグ v1.48.0、Release run 51046228444、npm 承認済み
 (staged 0c1cff33))。公開後の確認: npm の latest 1.48.0、jsDelivr の入口 19 と読まれる 406 ファイルすべて 200

@@ -690,17 +690,10 @@
         "order": 1,
         "label": "Response values",
         "help": "Response values.",
-        "localized": {
-          "ja": {
-            "label": "応答変数",
-            "help": "応答変数の値。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -712,17 +705,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x`.",
-        "localized": {
-          "ja": {
-            "label": "群ラベル",
-            "help": "群のラベルです。`x` と対応します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -734,17 +720,10 @@
         "order": 3,
         "label": "Pool SD",
         "help": "Pool the standard deviation over all groups. Default `!paired`.",
-        "localized": {
-          "ja": {
-            "label": "標準偏差の併合",
-            "help": "標準偏差をすべての群で併合します。既定は `!paired`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -756,17 +735,10 @@
         "order": 4,
         "label": "Paired tests",
         "help": "Paired t tests (groups matched by position). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対応のある検定",
-            "help": "対応のある t 検定 (群は位置で対応させます)。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -778,17 +750,10 @@
         "order": 5,
         "label": "P-value adjustment",
         "help": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
-        "localized": {
-          "ja": {
-            "label": "p 値の調整法",
-            "help": "p 値の調整 (`pAdjust` を参照)。既定は `\"holm\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -800,89 +765,47 @@
         "order": 6,
         "label": "Alternative hypothesis",
         "help": "Alternative hypothesis for each comparison of row group against column group. Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "行の群と列の群を比べる各比較の対立仮説です。既定は `\"two.sided\"`。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Row group mean differs from column group mean, either direction",
-            "localized": {
-              "ja": {
-                "help": "行の群と列の群の平均が両方向に異なるかを検定します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "Row group mean is less than column group mean",
-            "localized": {
-              "ja": {
-                "help": "行の群の平均が列の群の平均より小さいかを検定します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Row group mean is greater than column group mean",
-            "localized": {
-              "ja": {
-                "help": "行の群の平均が列の群の平均より大きいかを検定します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "two",
             "help": "Alias of two.sided",
-            "localized": {
-              "ja": {
-                "help": "two.sided の別名です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -891,7 +814,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -903,17 +825,10 @@
         "order": 7,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

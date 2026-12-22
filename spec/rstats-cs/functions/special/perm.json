@@ -115,16 +115,10 @@
         "order": 1,
         "label": "Number of items",
         "help": "Number of available items.",
-        "localized": {
-          "ja": {
-            "label": "項目数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -136,16 +130,10 @@
         "order": 2,
         "label": "Items selected in order",
         "help": "Number of items selected in order.",
-        "localized": {
-          "ja": {
-            "label": "順序付きで選ぶ数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

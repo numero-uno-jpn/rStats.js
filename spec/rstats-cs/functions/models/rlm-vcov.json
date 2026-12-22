@@ -225,17 +225,10 @@
         "order": 1,
         "label": "Robust regression fit",
         "help": "A fit returned by {@link rlm}.",
-        "localized": {
-          "ja": {
-            "label": "ロバスト回帰の当てはめ",
-            "help": "{@link rlm} が返した当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -246,15 +239,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Options",
-        "localized": {
-          "ja": {
-            "label": "オプション"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

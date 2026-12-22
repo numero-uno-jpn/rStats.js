@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.49.0: 用語と文献。`format` の表示で、英語の語の別の意味に訳されていた語を 8 言語で (英語そのものも) 直した。フォームの文を
+rStats-CS の中に 8 言語とも同じ扱いで置き、多義語の意味の表を付けた (spec/rstats-cs/locales)。関数ごとの文献を API のページに
+出した (docs/references)。`cumulRmaMh` の `order` の欠測を metafor と同じにした。experiments/usage-na、references、spec-locales、format-terms。
+
 1.48.0: 1.47.0 の残り (briefs/w148/plan.ja.md)。rStats Studio の要望 (`cor`・`cov`・`covWt` のデータフレーム、ネットワーク・メタ分析の
 逆変換、`grubbsTest` の両側の p)、lme4・lmerTest の選択肢と関数 (`weights`・`offset`・`subset`・`control`・`start`・Kenward-Roger・`ranova`・`lsMeans`・
 `lmerStep`)、Cox モデルの残差・正確な同順位・concordance と、層と計数過程の当てはめからの曲線、pROC の `ci.se`・`ci.sp`・`ci.thresholds`、

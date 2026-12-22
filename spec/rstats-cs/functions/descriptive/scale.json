@@ -297,16 +297,10 @@
         "order": 1,
         "label": "Data matrix",
         "help": "Numeric vector or matrix to center and / or scale.",
-        "localized": {
-          "ja": {
-            "label": "データ行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -318,17 +312,10 @@
         "order": 2,
         "label": "Centre columns",
         "help": "Subtract the column means (`true`, default), nothing (`false`) or the given values.",
-        "localized": {
-          "ja": {
-            "label": "列の中心化",
-            "help": "列の平均を引きます (`true`、既定)。何も引かない (`false`) か、指定した値を引きます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -340,17 +327,10 @@
         "order": 3,
         "label": "Scale columns",
         "help": "Divide by the root mean square of each (centred) column, sqrt(sum v^2 / (n - 1)) (`true`, default: the standard\ndeviation when centred), by nothing (`false`) or by the given values.",
-        "localized": {
-          "ja": {
-            "label": "列のスケーリング",
-            "help": "(中心化された) 各列を二乗平均平方根で割ります。sqrt(sum v^2 / (n - 1)) です (`true`、既定: 中心化されている場合は標準偏差)。\n割らない (`false`) か、指定した値で割ります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

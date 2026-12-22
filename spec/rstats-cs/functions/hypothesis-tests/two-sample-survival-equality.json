@@ -542,17 +542,10 @@
         "order": 1,
         "label": "Significance level",
         "help": "the significance level",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -564,17 +557,10 @@
         "order": 2,
         "label": "Type II error rate (β)",
         "help": "one minus the power",
-        "localized": {
-          "ja": {
-            "label": "第二種の過誤の確率 (β)",
-            "help": "1 − 検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -586,17 +572,10 @@
         "order": 3,
         "label": "Control hazard rate",
         "help": "the hazard rate of the control group",
-        "localized": {
-          "ja": {
-            "label": "対照群のハザード率",
-            "help": "対照群のハザード率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -608,17 +587,10 @@
         "order": 4,
         "label": "Test hazard rate",
         "help": "the hazard rate of the test group",
-        "localized": {
-          "ja": {
-            "label": "試験群のハザード率",
-            "help": "試験群のハザード率"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -630,17 +602,10 @@
         "order": 5,
         "label": "Allocation ratio n1/n2",
         "help": "the allocation ratio n1/n2",
-        "localized": {
-          "ja": {
-            "label": "割付比 n1/n2",
-            "help": "割付比 n1/n2"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -652,17 +617,10 @@
         "order": 6,
         "label": "Total trial length",
         "help": "the total length of the trial",
-        "localized": {
-          "ja": {
-            "label": "試験全体の長さ",
-            "help": "試験全体の長さ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -674,17 +632,10 @@
         "order": 7,
         "label": "Accrual period length",
         "help": "the length of the accrual period",
-        "localized": {
-          "ja": {
-            "label": "登録期間の長さ",
-            "help": "登録期間の長さ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -696,17 +647,10 @@
         "order": 8,
         "label": "Entry distribution parameter",
         "help": "the parameter of the exponential entry distribution (0: uniform entry)",
-        "localized": {
-          "ja": {
-            "label": "登録分布のパラメータ",
-            "help": "登録の指数分布のパラメータ (0: 一様な登録)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

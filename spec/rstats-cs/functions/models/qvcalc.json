@@ -330,16 +330,10 @@
         "order": 1,
         "label": "Model or estimates",
         "help": "Bradley–Terry ability result or a named estimate vector with its covariance matrix.",
-        "localized": {
-          "ja": {
-            "label": "モデルまたは推定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

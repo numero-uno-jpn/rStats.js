@@ -771,17 +771,10 @@
         "order": 1,
         "label": "ROC curve",
         "help": "A curve from {@link roc}.",
-        "localized": {
-          "ja": {
-            "label": "ROC曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -793,17 +786,10 @@
         "order": 2,
         "label": "Points or thresholds",
         "help": "`\"all\"` (default: every point of the curve), `\"best\"`, or thresholds (a number or an array).",
-        "localized": {
-          "ja": {
-            "label": "点または閾値",
-            "help": "`\"all\"` (既定。曲線のすべての点)、`\"best\"`、または閾値 (数値または配列)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -815,17 +801,10 @@
         "order": 3,
         "label": "Best-threshold criterion",
         "help": "The criterion of `\"best\"`: `\"youden\"` (default; the maximum of se + r·sp) or `\"closest.topleft\"` (the minimum of\n(1 − se)² + r(1 − sp)²; `\"topleft\"` is the same); abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "最適閾値の基準",
-            "help": "`\"best\"` の基準です。`\"youden\"` (既定。se + r·sp の最大値) または `\"closest.topleft\"` (\n(1 − se)² + r(1 − sp)² の最小値。`\"topleft\"` も同じ)。曖昧さのない省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -837,17 +816,10 @@
         "order": 4,
         "label": "Cost and prevalence",
         "help": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1).",
-        "localized": {
-          "ja": {
-            "label": "コストと有病率",
-            "help": "`[cost, prevalence]` は、基準で特異度にかける重み r = (1 − prevalence)/(cost · prevalence) です。\ncost は正の値で、prevalence は (0, 1) の範囲にします。既定は `[1, 0.5]` (r = 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -859,16 +831,10 @@
         "order": 5,
         "label": "Input type",
         "help": "What the numbers of `x` are: `\"threshold\"` (default), or `\"specificity\"` or `\"sensitivity\"` (each in [0, 1]), when the\ncoordinates are those of the curve at that specificity (sensitivity): the other one is read off the curve, linearly\ninterpolated between its points, and the counts are then not integers. Where a point of the curve has exactly that\nvalue, its threshold is given (the upper-left-most point); otherwise the threshold is `NaN`. `x` as `\"all\"` or\n`\"best\"` ignores it.",
-        "localized": {
-          "ja": {
-            "label": "入力の種類"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

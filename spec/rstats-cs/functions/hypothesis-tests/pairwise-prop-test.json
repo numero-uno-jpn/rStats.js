@@ -398,17 +398,10 @@
         "order": 1,
         "label": "Successes per group",
         "help": "Numbers of successes per group.",
-        "localized": {
-          "ja": {
-            "label": "群ごとの成功数",
-            "help": "群ごとの成功数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -420,17 +413,10 @@
         "order": 2,
         "label": "Trials per group",
         "help": "Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then\nnumbered over the groups kept, as in R).",
-        "localized": {
-          "ja": {
-            "label": "群ごとの試行数",
-            "help": "群ごとの試行回数です。`x` または `n` に `NaN` を含む群は除外されます (その場合、行と列の番号は\n  残った群について、R と同じく振り直されます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -442,17 +428,10 @@
         "order": 3,
         "label": "Adjustment method",
         "help": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
-        "localized": {
-          "ja": {
-            "label": "調整法",
-            "help": "p 値の調整 (`pAdjust` を参照)。既定は `\"holm\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -464,17 +443,10 @@
         "order": 4,
         "label": "Continuity correction",
         "help": "Continuity correction in each two-group test. Default `true`.",
-        "localized": {
-          "ja": {
-            "label": "連続性補正",
-            "help": "各 2 群の検定における連続性補正です。既定は `true`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

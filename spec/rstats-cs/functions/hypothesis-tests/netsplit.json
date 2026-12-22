@@ -157,16 +157,10 @@
         "order": 1,
         "label": "Netmeta fit",
         "help": "Result returned by {@link netmeta}.",
-        "localized": {
-          "ja": {
-            "label": "netmeta の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

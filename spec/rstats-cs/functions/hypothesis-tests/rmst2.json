@@ -1531,17 +1531,10 @@
         "order": 1,
         "label": "Follow-up time",
         "help": "Follow-up times.",
-        "localized": {
-          "ja": {
-            "label": "追跡時間",
-            "help": "追跡時間です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1553,17 +1546,10 @@
         "order": 2,
         "label": "Event indicator",
         "help": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm).",
-        "localized": {
-          "ja": {
-            "label": "イベント指標",
-            "help": "イベントの指標で、R の `Surv()` と同じく群ごとに読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。\n群の最大の値が 2 のときの符号化)、true/false (true がイベント)。どの符号化にも当たらない値は、警告とともに除外します\n(survRM2 と同じ)。既定の tau も同じ符号化でイベントを読みます (survRM2 は、1/2 で符号化した群でも、\nそこでは 1 をイベントとして数えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1575,17 +1561,10 @@
         "order": 3,
         "label": "Treatment arm",
         "help": "Treatment indicator (0 or 1; booleans are also accepted).",
-        "localized": {
-          "ja": {
-            "label": "治療群指標",
-            "help": "治療群の指標です (0 または 1。真偽値も受け付けます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1597,17 +1576,10 @@
         "order": 4,
         "label": "Restriction time",
         "help": "Restriction time. Defaults to the largest follow-up time allowed by both arms.",
-        "localized": {
-          "ja": {
-            "label": "制限時間",
-            "help": "制限時間です。既定では、両群で許される追跡時間の最大値になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1619,17 +1591,10 @@
         "order": 5,
         "label": "Covariates",
         "help": "Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted.",
-        "localized": {
-          "ja": {
-            "label": "共変量",
-            "help": "観測値ごとに 1 行を持つ数値共変量です。ベクトルは 1 列として扱います。欠測値を含む行は除外します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1641,17 +1606,10 @@
         "order": 6,
         "label": "Covariate names",
         "help": "Optional names of matrix columns; a vector is named \"covariates\", an unnamed matrix has empty names.",
-        "localized": {
-          "ja": {
-            "label": "共変量名",
-            "help": "行列の列名を指定できます。ベクトルの場合の名前は \"covariates\"、名前のない行列の場合は空の名前になります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1663,17 +1621,10 @@
         "order": 7,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は 0.95 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1685,17 +1636,10 @@
         "order": 8,
         "label": "Value levels",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): `status: [<censored value>, <event value>]` and `arm: [<arm 0\nvalue>, <arm 1 value>]` (survRM2 with the data recoded to 0/1). Any value not listed and not missing is then an\nerror. Without it, the codings described for `status` and `arm` apply.",
-        "localized": {
-          "ja": {
-            "label": "値の水準",
-            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です): `status: [<censored value>, <event value>]` と `arm: [<arm 0\nvalue>, <arm 1 value>]` です (データを 0/1 に直した survRM2)。このとき並べていない欠測でない値は\nエラーです。与えないときは、`status` と `arm` に書いた符号化で読みます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

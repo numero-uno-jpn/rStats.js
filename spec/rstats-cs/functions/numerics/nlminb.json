@@ -944,15 +944,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Start values",
-        "localized": {
-          "ja": {
-            "label": "初期値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -963,15 +957,9 @@
         "widget": "object-editor",
         "order": 2,
         "label": "Objective function",
-        "localized": {
-          "ja": {
-            "label": "目的関数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -983,17 +971,10 @@
         "order": 3,
         "label": "Gradient",
         "help": "The gradient of the objective. Default: central differences.",
-        "localized": {
-          "ja": {
-            "label": "勾配",
-            "help": "目的関数の勾配です。既定: 中心差分です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1005,17 +986,10 @@
         "order": 4,
         "label": "Hessian",
         "help": "The hessian of the objective (rows), used to refine the solution.",
-        "localized": {
-          "ja": {
-            "label": "ヘッセ行列",
-            "help": "目的関数のヘッセ行列です (行の配列)。解の仕上げに使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1027,17 +1001,10 @@
         "order": 5,
         "label": "Parameter scale",
         "help": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "パラメータの尺度",
-            "help": "パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそパラメータの大きさの逆数)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1049,17 +1016,10 @@
         "order": 6,
         "label": "Control settings",
         "help": "The control.",
-        "localized": {
-          "ja": {
-            "label": "制御設定",
-            "help": "制御です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1071,17 +1031,10 @@
         "order": 7,
         "label": "Maximum evaluations",
         "help": "The largest number of evaluations of the objective. Default `200`.",
-        "localized": {
-          "ja": {
-            "label": "評価回数の上限",
-            "help": "目的関数の評価回数の上限です。既定は `200` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1093,17 +1046,10 @@
         "order": 8,
         "label": "Maximum iterations",
         "help": "The largest number of iterations. Default `150`.",
-        "localized": {
-          "ja": {
-            "label": "反復回数の上限",
-            "help": "反復の最大回数です。既定は `150` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1115,17 +1061,10 @@
         "order": 9,
         "label": "Absolute tolerance",
         "help": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
-        "localized": {
-          "ja": {
-            "label": "絶対許容誤差",
-            "help": "目的関数がこの値まで下がったら停止します (非負の目的関数の場合)。有限で 0 以上です。既定は `0` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1137,17 +1076,10 @@
         "order": 10,
         "label": "Relative tolerance",
         "help": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
-        "localized": {
-          "ja": {
-            "label": "相対許容誤差",
-            "help": "目的関数の相対許容誤差です。機械イプシロン (2.2e-16) から 0.1 までです。既定は `1e-10` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1159,17 +1091,10 @@
         "order": 11,
         "label": "Parameter tolerance",
         "help": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
-        "localized": {
-          "ja": {
-            "label": "パラメータの許容誤差",
-            "help": "パラメータの相対許容誤差です。0 から 1 までです。既定は `1.5e-8` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1181,17 +1106,10 @@
         "order": 12,
         "label": "False-convergence tolerance",
         "help": "Accepted (R's false-convergence tolerance). From 0 to 1.",
-        "localized": {
-          "ja": {
-            "label": "偽収束の許容誤差",
-            "help": "受け付けます (R の偽収束の許容誤差)。0 から 1 までです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1203,17 +1121,10 @@
         "order": 13,
         "label": "Minimum step",
         "help": "Accepted (R's smallest step). Finite and above 0.",
-        "localized": {
-          "ja": {
-            "label": "最小ステップ",
-            "help": "受け付けます (R のステップの最小値)。有限で 0 より大きいです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1225,17 +1136,10 @@
         "order": 14,
         "label": "Maximum step",
         "help": "Accepted (R's largest step). Finite and above 0.",
-        "localized": {
-          "ja": {
-            "label": "最大ステップ",
-            "help": "受け付けます (R のステップの最大値)。有限で 0 より大きいです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1247,17 +1151,10 @@
         "order": 15,
         "label": "Singular tolerance",
         "help": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
-        "localized": {
-          "ja": {
-            "label": "特異の許容誤差",
-            "help": "受け付けます (R の特異収束の許容誤差)。0 から 1 までです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1269,17 +1166,10 @@
         "order": 16,
         "label": "Initial scale",
         "help": "Accepted (R's initial scale). Finite and at least -10.",
-        "localized": {
-          "ja": {
-            "label": "初期尺度",
-            "help": "受け付けます (R の初期の尺度)。有限で −10 以上です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1291,17 +1181,10 @@
         "order": 17,
         "label": "Difference step factor",
         "help": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
-        "localized": {
-          "ja": {
-            "label": "差分ステップの係数",
-            "help": "受け付けます (R の差分のステップの係数)。機械イプシロン (2.2e-16、含む) より大きく、1 以下です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1313,17 +1196,10 @@
         "order": 18,
         "label": "Trace interval",
         "help": "Accepted (R's tracing interval; nothing is printed).",
-        "localized": {
-          "ja": {
-            "label": "追跡の間隔",
-            "help": "受け付けます (R の追跡の間隔。何も出力しません)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1335,17 +1211,10 @@
         "order": 19,
         "label": "Lower bounds",
         "help": "Lower bounds (recycled). Default `-Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "下限",
-            "help": "下限です (リサイクルされます)。既定は `-Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1357,17 +1226,10 @@
         "order": 20,
         "label": "Upper bounds",
         "help": "Upper bounds (recycled). Default `Infinity`.",
-        "localized": {
-          "ja": {
-            "label": "上限",
-            "help": "上限です (リサイクルされます)。既定は `Infinity` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

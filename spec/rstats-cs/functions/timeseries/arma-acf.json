@@ -314,16 +314,10 @@
         "order": 1,
         "label": "Autoregressive coefficients",
         "help": "Autoregressive coefficients.",
-        "localized": {
-          "ja": {
-            "label": "自己回帰係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -335,16 +329,10 @@
         "order": 2,
         "label": "Moving-average coefficients",
         "help": "Moving-average coefficients.",
-        "localized": {
-          "ja": {
-            "label": "移動平均係数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -356,17 +344,10 @@
         "order": 3,
         "label": "Maximum lag",
         "help": "The largest lag. Default `max(p, q + 1)`.",
-        "localized": {
-          "ja": {
-            "label": "最大ラグ",
-            "help": "最大のラグです。既定は `max(p, q + 1)`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -378,17 +359,10 @@
         "order": 4,
         "label": "Partial autocorrelations",
         "help": "The partial autocorrelations at lags 1..lagMax instead. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "偏自己相関",
-            "help": "代わりにラグ 1..lagMax の偏自己相関を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

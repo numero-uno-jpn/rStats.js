@@ -214,7 +214,10 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
    jsDelivr から読み込むタグ)、`README.md` と `README.ja.md` の状態と CDN の URL、`docs/api-reference.md` と
    `docs/ja/api-reference.md` の CDN の URL、`docs/plotting.md` と `docs/ja/plotting.md` の CDN の URL (`rstats@X.Y.Z`)、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
    `docs/performance.md` の大きさの表 (`npm run size`) を更新します。日本語の API の訳を更新し
-   (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
+   (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、フォームの
+   文言の 7 言語の訳 (`spec/rstats-cs/locales/`: `npm run spec:ui-metadata` の後、`node scripts/rstats-cs/locales.mjs
+   --sync`、`--export`、`--import`、`--check`。[spec/rstats-cs/README.md](spec/rstats-cs/README.md#locales) を参照。訳す前に、多義語の意味を `spec/rstats-cs/locales/terms/concepts.json` で確かめる) を
+   更新し、差異の
    データベースを確かめます (`node scripts/differences.mjs check`)。網羅の配列の照合に照合していないものが残っていないこと
    (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) を確かめ、全体の試験を Node 24 に加えて Node 22 でも流します
    (`npx --yes node@22 node_modules/vitest/vitest.mjs run`)。照合の試験は CI と同じく Linux x86_64 でも流します

@@ -253,16 +253,10 @@
         "order": 1,
         "label": "Fitted GEE model",
         "help": "Result returned by {@link geeglm}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめたGEEモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -274,37 +268,19 @@
         "order": 2,
         "label": "Covariance type",
         "help": "Covariance matrix to return: robust sandwich or model-based.",
-        "localized": {
-          "ja": {
-            "label": "共分散の種類",
-            "help": "返す共分散行列です。ロバストなサンドイッチ型またはモデルベースです。"
-          }
-        },
         "choices": [
           {
             "value": "robust",
             "help": "Robust sandwich covariance estimate.",
-            "localized": {
-              "ja": {
-                "help": "ロバストなサンドイッチ型の共分散推定です。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "naive",
             "help": "Model-based covariance from the working model.",
-            "localized": {
-              "ja": {
-                "help": "作業モデルに基づくモデルベースの共分散です。"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -313,7 +289,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

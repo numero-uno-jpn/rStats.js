@@ -833,17 +833,10 @@
         "order": 1,
         "label": "Samples",
         "help": "An array of samples, or one sample with group labels `g`.",
-        "localized": {
-          "ja": {
-            "label": "標本",
-            "help": "標本の配列、または群のラベル `g` をもつ 1 つの標本です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -855,17 +848,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload).",
-        "localized": {
-          "ja": {
-            "label": "群のラベル",
-            "help": "`x` と対応する群のラベルです (`x` が標本の配列の場合は、そのかわりにオプションを渡します)。\n\n式を使う形式もあります: `onewayTest(\"y ~ A + B\", data, options)` (次のオーバーロード)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -877,17 +863,10 @@
         "order": 3,
         "label": "Equal variances",
         "help": "Assume equal variances (the classical F test). Default `false` (Welch's test).",
-        "localized": {
-          "ja": {
-            "label": "等分散の仮定",
-            "help": "等分散を仮定します (古典的な F 検定)。既定は `false` (Welch の検定)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -899,37 +878,19 @@
         "order": 4,
         "label": "Missing values",
         "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drops rows with missing values in the formula variables",
-            "localized": {
-              "ja": {
-                "help": "式の変数に欠測値がある行を除きます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throws an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにします"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -938,7 +899,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -950,17 +910,10 @@
         "order": 5,
         "label": "Formula",
         "help": "`\"y ~ A\"` or `\"y ~ A + B + ...\"`.",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"y ~ A\"` または `\"y ~ A + B + ...\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -972,17 +925,10 @@
         "order": 6,
         "label": "Data frame",
         "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

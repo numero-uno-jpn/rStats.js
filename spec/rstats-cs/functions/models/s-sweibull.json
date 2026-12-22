@@ -197,16 +197,10 @@
         "order": 1,
         "label": "Predictor",
         "help": "Predictor values, typically time or dose.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -218,16 +212,10 @@
         "order": 2,
         "label": "Upper asymptote",
         "help": "Upper asymptote of the response.",
-        "localized": {
-          "ja": {
-            "label": "上側漸近値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -239,16 +227,10 @@
         "order": 3,
         "label": "Drop",
         "help": "Difference between the upper asymptote and the lower starting level.",
-        "localized": {
-          "ja": {
-            "label": "減少量"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -260,16 +242,10 @@
         "order": 4,
         "label": "Log rate parameter",
         "help": "Log rate parameter in the exponential term.",
-        "localized": {
-          "ja": {
-            "label": "対数レートパラメータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -281,16 +257,10 @@
         "order": 5,
         "label": "Power",
         "help": "Power applied to the predictor.",
-        "localized": {
-          "ja": {
-            "label": "べき乗指数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

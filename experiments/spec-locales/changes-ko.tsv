@@ -1,0 +1,44 @@
+id	before	after
+bizdays:options.frequency:label	주기	빈도
+cpgram:options.frequency:label	표본 주기	표본추출 빈도
+easter:options.frequency:label	주기	빈도
+epiSsequb:options.power:label	목표 거듭제곱 지수	목표 검정력
+epiSsequc:options.power:label	목표 거듭제곱 지수	목표 검정력
+epiSsninfb:options.power:label	목표 거듭제곱 지수	목표 검정력
+epiSsninfc:options.power:label	목표 거듭제곱 지수	목표 검정력
+epiSssupb:options.power:label	목표 거듭제곱 지수	목표 검정력
+epiSssupc:options.power:label	목표 거듭제곱 지수	목표 검정력
+forecastPlotData:options.frequency:label	주기	빈도
+gsdesignBinomial:options.power:label	거듭제곱	검정력
+gsdesignNormal:options.power:label	거듭제곱	검정력
+gsdesignSurvival:options.power:label	거듭제곱	검정력
+kalmanSmooth:options.nit:label	초기화 지수	초기화 인덱스
+kernelValue:i:label	지수	인덱스
+metabias:options.method:label	시험 방법	검정 방법
+monthdays:options.frequency:label	주기	빈도
+nextn:factors:label	요인	인수
+numDEpi:power:label	목표 거듭제곱 지수	목표 검정력
+powerAnovaTest:options.power:label	거듭제곱	검정력
+powerFree1wayTest:options.power:label	목표 거듭제곱 지수	목표 검정력
+powerPropTest:options.power:label	거듭제곱	검정력
+powerRocTest:options.power:label	거듭제곱	검정력
+powerTTest:options.power:label	거듭제곱	검정력
+pwr2p2nTest:options.power:label	거듭제곱	검정력
+pwr2pTest:options.power:label	거듭제곱	검정력
+pwrAnovaTest:options.power:label	거듭제곱	검정력
+pwrChisqTest:options.power:label	거듭제곱	검정력
+pwrF2Test:options.power:label	거듭제곱	검정력
+pwrNormTest:options.power:label	거듭제곱	검정력
+pwrPTest:options.power:label	거듭제곱	검정력
+pwrRTest:options.power:label	거듭제곱	검정력
+pwrT2nTest:options.power:label	거듭제곱	검정력
+pwrTTest:options.power:label	거듭제곱	검정력
+rocTest:options.method:label	시험 방법	검정 방법
+spectrum:options.frequency:label	표본 주기	표본추출 빈도
+ssizeCT:power:label	목표 거듭제곱 지수	목표 검정력
+ssizeEpi:power:label	목표 거듭제곱 지수	목표 검정력
+ssizeEpiInt:power:label	거듭제곱	검정력
+ssizePaired2x2:power:label	목표 거듭제곱 지수	목표 검정력
+ssizeStratify:power:label	거듭제곱	검정력
+wpCorrelation:options.power:label	거듭제곱	검정력
+wpRmanova:options.power:label	거듭제곱	검정력

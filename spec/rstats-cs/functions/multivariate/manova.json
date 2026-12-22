@@ -917,17 +917,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデルの式",
-            "help": "多変量の式です。例: `\"cbind(y1, y2, y3) ~ group + covariate\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -939,17 +932,10 @@
         "order": 2,
         "label": "Data",
         "help": "Data frame.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレーム。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -961,17 +947,10 @@
         "order": 3,
         "label": "Numerical tolerance",
         "help": "Numerical tolerance used to determine matrix and residual ranks. Default 1e-7.",
-        "localized": {
-          "ja": {
-            "label": "数値許容誤差",
-            "help": "行列および残差の階数を判定するために使用する数値許容誤差です。既定: 1e-7。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -983,50 +962,26 @@
         "order": 4,
         "label": "Missing value handling",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drops rows with missing values from the model",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行をモデルから除外する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throws an error when missing values are present",
-            "localized": {
-              "ja": {
-                "help": "欠測値があるとエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drops such rows, then pads per-row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "such 行を除外し、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1035,7 +990,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1047,16 +1001,10 @@
         "order": 5,
         "label": "Allow singular residuals",
         "help": "Fit although the residuals are not of full rank (fewer residual degrees of freedom than responses), as R's\n`lm(cbind(...) ~ ...)` does, for the estimated marginal means of the fit; the tests of the fit\n(`summary.manova`) are not defined then. Default false (R's `manova` stops: \"residuals have rank r < p\").",
-        "localized": {
-          "ja": {
-            "label": "特異な残差を許可"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

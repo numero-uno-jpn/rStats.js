@@ -335,17 +335,10 @@
         "order": 1,
         "label": "Square matrix",
         "help": "A square matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "正方行列",
-            "help": "正方行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -357,17 +350,10 @@
         "order": 2,
         "label": "Symmetric matrix",
         "help": "Treat the matrix as symmetric (only its lower triangle is then used). Default: detected automatically,\nlike R's `isSymmetric()` (relative difference between the matrix and its transpose at most `100 * eps`).",
-        "localized": {
-          "ja": {
-            "label": "対称行列",
-            "help": "行列を対称として扱います (その場合は下三角だけを使います)。既定: 自動的に判定されます。\nR の `isSymmetric()` と同じです (行列とその転置の相対差が最大でも `100 * eps` です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -379,17 +365,10 @@
         "order": 3,
         "label": "Eigenvalues only",
         "help": "Compute only the eigenvalues. Default: `false`. R's `only.values`.",
-        "localized": {
-          "ja": {
-            "label": "固有値のみ",
-            "help": "固有値だけを計算します。既定: `false` です。R の `only.values` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

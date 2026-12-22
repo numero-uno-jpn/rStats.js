@@ -1633,17 +1633,10 @@
         "order": 1,
         "label": "Model formula",
         "help": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`.",
-        "localized": {
-          "ja": {
-            "label": "モデル式",
-            "help": "`\"rating ~ temp + contact + (1 | judge)\"` のような式です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1655,17 +1648,10 @@
         "order": 2,
         "label": "Data",
         "help": "The data frame: an object of columns.",
-        "localized": {
-          "ja": {
-            "label": "データ",
-            "help": "データフレームです (列のオブジェクト)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1677,76 +1663,40 @@
         "order": 3,
         "label": "Link function",
         "help": "The link. Default `\"logit\"`.",
-        "localized": {
-          "ja": {
-            "label": "リンク関数",
-            "help": "リンクです。既定は `\"logit\"`。"
-          }
-        },
         "choices": [
           {
             "value": "logit",
             "help": "Logistic link, the default",
-            "localized": {
-              "ja": {
-                "help": "ロジスティックリンク (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "probit",
             "help": "Normal distribution link",
-            "localized": {
-              "ja": {
-                "help": "正規分布リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cauchit",
             "help": "Cauchy distribution link",
-            "localized": {
-              "ja": {
-                "help": "コーシー分布リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "cloglog",
             "help": "Complementary log-log link",
-            "localized": {
-              "ja": {
-                "help": "補対数対数リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "loglog",
             "help": "Log-log link",
-            "localized": {
-              "ja": {
-                "help": "対数対数リンク"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1755,7 +1705,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1767,63 +1716,33 @@
         "order": 4,
         "label": "Threshold structure",
         "help": "The structure of the thresholds. Default `\"flexible\"`.",
-        "localized": {
-          "ja": {
-            "label": "閾値の構造",
-            "help": "閾値の構造です。既定は `\"flexible\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "symmetric",
             "help": "Thresholds symmetric about zero",
-            "localized": {
-              "ja": {
-                "help": "0 について対称な閾値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "flexible",
             "help": "Free thresholds, the default",
-            "localized": {
-              "ja": {
-                "help": "自由な閾値 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "symmetric2",
             "help": "Second symmetric threshold structure",
-            "localized": {
-              "ja": {
-                "help": "2 番目の対称な閾値構造"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "equidistant",
             "help": "Equally spaced thresholds",
-            "localized": {
-              "ja": {
-                "help": "等間隔の閾値"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1832,7 +1751,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1844,17 +1762,10 @@
         "order": 5,
         "label": "Case weights",
         "help": "Non-negative case weights, or the name of a data column.",
-        "localized": {
-          "ja": {
-            "label": "観測値の重み",
-            "help": "非負の観測値の重み、またはデータ列の名前です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1866,17 +1777,10 @@
         "order": 6,
         "label": "Quadrature points",
         "help": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:\nnon-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:\n0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's\nnon-adaptive rule with one point does not depend on the variance, which stays at its start.",
-        "localized": {
-          "ja": {
-            "label": "求積点の数",
-            "help": "1 (既定) の場合は Laplace 近似です。K > 1 の場合は、K 個の点による適応的 Gauss-Hermite 求積です。K < −1 の場合は、|K| 個の点による非適応的な求積です (変量効果の項が 1 つのスカラーの場合のみ)。R と同じく整数に丸められます (偶数への丸め: 0.5 は 0、1.5 は 2)。0 は、R と同じく Laplace 近似です。(丸めた後で) −1 は RangeError です: R の 1 点の非適応的な規則は分散に依存せず、分散は開始値のままになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1888,17 +1792,10 @@
         "order": 7,
         "label": "Starting values",
         "help": "Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries).",
-        "localized": {
-          "ja": {
-            "label": "初期値",
-            "help": "初期値 c(alpha, beta, tau) です。tau は R と同じです (変量効果の項が 1 つのスカラーの場合は標準偏差の対数、それ以外の場合は Cholesky 因子の要素です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1910,17 +1807,10 @@
         "order": 8,
         "label": "Factor contrasts",
         "help": "Contrasts for factors of the fixed effects.",
-        "localized": {
-          "ja": {
-            "label": "因子の対比",
-            "help": "固定効果の因子の対比です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1932,17 +1822,10 @@
         "order": 9,
         "label": "Level order",
         "help": "Explicit level orders (the response's too: the order of its categories).",
-        "localized": {
-          "ja": {
-            "label": "水準の順序",
-            "help": "水準の順序を明示します (応答変数の分も含み、カテゴリの順序になります)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1954,50 +1837,26 @@
         "order": 10,
         "label": "Missing values",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values, the default",
-            "localized": {
-              "ja": {
-                "help": "欠測値のある行を除く (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error on missing values",
-            "localized": {
-              "ja": {
-                "help": "欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "exclude",
             "help": "Drop rows and pad row outputs with NaN",
-            "localized": {
-              "ja": {
-                "help": "行を除き、行ごとの出力に NaN を詰める"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2006,7 +1865,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

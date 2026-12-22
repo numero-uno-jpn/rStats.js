@@ -801,16 +801,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to smooth.",
-        "localized": {
-          "ja": {
-            "label": "時系列データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -822,17 +816,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "The seasonal period. Default 1 (no seasonal component).",
-        "localized": {
-          "ja": {
-            "label": "季節周期",
-            "help": "季節の周期です。既定は 1 (季節成分なし)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -844,17 +831,10 @@
         "order": 3,
         "label": "Level smoothing",
         "help": "Given, or estimated when undefined; `false` for beta / gamma leaves that component out.",
-        "localized": {
-          "ja": {
-            "label": "水準の平滑化",
-            "help": "指定された値です。undefined の場合は推定されます。beta / gamma に `false` を指定すると、その成分を含めません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -866,17 +846,10 @@
         "order": 4,
         "label": "Trend smoothing",
         "help": "The trend smoothing parameter, or `false` for no trend. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "トレンドの平滑化",
-            "help": "トレンドの平滑化パラメータです。トレンドなしの場合は `false` です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -888,17 +861,10 @@
         "order": 5,
         "label": "Seasonal smoothing",
         "help": "The seasonal smoothing parameter, or `false` for no seasonal component. Estimated when undefined.",
-        "localized": {
-          "ja": {
-            "label": "季節の平滑化",
-            "help": "季節の平滑化パラメータです。季節成分なしの場合は `false` です。undefined の場合は推定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -910,37 +876,19 @@
         "order": 6,
         "label": "Seasonal type",
         "help": "The kind of seasonal component. Default `\"additive\"`.",
-        "localized": {
-          "ja": {
-            "label": "季節成分の種類",
-            "help": "季節成分の種類です。既定は `\"additive\"`。"
-          }
-        },
         "choices": [
           {
             "value": "additive",
             "help": "Seasonal effects added to the level",
-            "localized": {
-              "ja": {
-                "help": "水準に季節効果を加法的に加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "multiplicative",
             "help": "Seasonal effects multiply the level",
-            "localized": {
-              "ja": {
-                "help": "水準に季節効果を乗法的に掛ける"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -949,7 +897,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -961,17 +908,10 @@
         "order": 7,
         "label": "Start periods",
         "help": "The number of periods at the start used for the start values. Default 2.",
-        "localized": {
-          "ja": {
-            "label": "開始周期数",
-            "help": "開始値の計算に使う、先頭の周期の数です。既定は 2。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -983,17 +923,10 @@
         "order": 8,
         "label": "Start level",
         "help": "The start value of the level.",
-        "localized": {
-          "ja": {
-            "label": "開始水準",
-            "help": "水準の開始値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1005,17 +938,10 @@
         "order": 9,
         "label": "Start trend",
         "help": "The start value of the trend.",
-        "localized": {
-          "ja": {
-            "label": "開始トレンド",
-            "help": "トレンドの開始値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1027,17 +953,10 @@
         "order": 10,
         "label": "Start seasonal values",
         "help": "The start values of the seasonal component, one per position in the period.",
-        "localized": {
-          "ja": {
-            "label": "開始季節値",
-            "help": "季節成分の開始値です。周期内の位置ごとに 1 つです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

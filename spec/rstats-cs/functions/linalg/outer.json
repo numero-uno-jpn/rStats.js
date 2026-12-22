@@ -271,16 +271,10 @@
         "order": 1,
         "label": "First vector",
         "help": "First numeric vector.",
-        "localized": {
-          "ja": {
-            "label": "第1ベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -292,16 +286,10 @@
         "order": 2,
         "label": "Second vector",
         "help": "Second numeric vector.",
-        "localized": {
-          "ja": {
-            "label": "第2ベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -313,16 +301,10 @@
         "order": 3,
         "label": "Operation",
         "help": "Operation applied to each pair; defaults to multiplication.",
-        "localized": {
-          "ja": {
-            "label": "演算"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -334,17 +316,10 @@
         "order": 4,
         "label": "Operation",
         "help": "The operation. Default `\"*\"`.",
-        "localized": {
-          "ja": {
-            "label": "演算",
-            "help": "演算です。既定は `\"*\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

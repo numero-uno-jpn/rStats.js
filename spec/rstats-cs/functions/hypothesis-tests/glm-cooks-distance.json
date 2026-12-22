@@ -208,16 +208,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted generalized linear model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめたモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -229,17 +223,10 @@
         "order": 2,
         "label": "Dispersion",
         "help": "Dispersion to use instead of the estimate (or 1 for binomial and poisson).",
-        "localized": {
-          "ja": {
-            "label": "分散パラメータ",
-            "help": "推定値の代わりに使う分散パラメータです (または二項分布とポアソン分布では 1)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

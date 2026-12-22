@@ -1647,17 +1647,10 @@
         "order": 1,
         "label": "First ROC curve",
         "help": "The first curve, from {@link roc }.",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の ROC 曲線",
-            "help": "1 つ目の曲線です ({@link roc} から得たもの)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1669,17 +1662,10 @@
         "order": 2,
         "label": "Second ROC curve",
         "help": "The second curve.",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の ROC 曲線",
-            "help": "2 つ目の曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1691,17 +1677,10 @@
         "order": 3,
         "label": "Test method",
         "help": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"venkatraman\"` (the permutation test of\nthe whole curves, two-sided only), `\"specificity\"` (the sensitivities at a specificity) or `\"sensitivity\"` (the\nspecificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "検定方法",
-            "help": "`\"delong\"` (既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、`\"venkatraman\"` (曲線全体の置換検定。両側のみ)、`\"specificity\"` (特異度における感度)、または `\"sensitivity\"` (感度における特異度) です。最後の 2 つは、どちらもブートストラップによります (Pepe et al. 2009)。省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1713,17 +1692,10 @@
         "order": 4,
         "label": "Specificity",
         "help": "The specificity, in [0, 1], of `method` `\"specificity\"`.",
-        "localized": {
-          "ja": {
-            "label": "特異度",
-            "help": "`method` が `\"specificity\"` のときの特異度です。[0, 1] の範囲で指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1735,17 +1707,10 @@
         "order": 5,
         "label": "Sensitivity",
         "help": "The sensitivity, in [0, 1], of `method` `\"sensitivity\"`.",
-        "localized": {
-          "ja": {
-            "label": "感度",
-            "help": "`method` が `\"sensitivity\"` のときの感度です。[0, 1] の範囲で指定します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1757,17 +1722,10 @@
         "order": 6,
         "label": "Partial AUC limits",
         "help": "The limits of a partial AUC, as {@link auc}'s `partialAuc`, for both curves (bootstrap only, as pROC).",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の範囲",
-            "help": "部分 AUC の限界です。{@link auc} の `partialAuc` と同じく、両方の曲線に適用します (pROC と同じくブートストラップの場合のみです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1779,17 +1737,10 @@
         "order": 7,
         "label": "Partial AUC axis",
         "help": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
-        "localized": {
-          "ja": {
-            "label": "部分 AUC の軸",
-            "help": "`partialAuc` の軸です。`\"specificity\"` (既定) または `\"sensitivity\"` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1801,17 +1752,10 @@
         "order": 8,
         "label": "McClish standardisation",
         "help": "McClish's standardisation of the partial AUC. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "McClish 標準化",
-            "help": "部分 AUC の McClish による標準化です。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1823,17 +1767,10 @@
         "order": 9,
         "label": "Alternative hypothesis",
         "help": "The alternative for the difference AUC₁ − AUC₂. Default `\"two.sided\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "差 AUC₁ − AUC₂ の対立仮説です。既定は `\"two.sided\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1845,17 +1782,10 @@
         "order": 10,
         "label": "Paired curves",
         "help": "Whether the curves are paired (on the same observations). Default: paired when both come from the same response\n(as pROC). `true` for curves that are not is an error; `false` for curves that are gives pROC's warning.",
-        "localized": {
-          "ja": {
-            "label": "対応のある曲線",
-            "help": "曲線が対応しているか (同じ観測値に基づくか) を指定します。既定: 両方の曲線が同じ応答から得られるときは対応あり (pROC と同じ)。\n対応しない曲線に `true` を指定するとエラーになります。対応する曲線に `false` を指定すると、pROC の警告が出ます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1867,17 +1797,10 @@
         "order": 11,
         "label": "Confidence level",
         "help": "Confidence level of the interval of the paired DeLong test, in [0, 1]. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "対応のある DeLong 検定の区間の信頼水準です ([0, 1] の範囲)。既定は `0.95`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1889,17 +1812,10 @@
         "order": 12,
         "label": "Number of replicates",
         "help": "Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`.",
-        "localized": {
-          "ja": {
-            "label": "反復回数",
-            "help": "ブートストラップの反復回数 (Venkatraman の検定では置換の回数)。既定は `2000`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1911,17 +1827,10 @@
         "order": 13,
         "label": "Stratified bootstrap",
         "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
-        "localized": {
-          "ja": {
-            "label": "層別ブートストラップ",
-            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1933,17 +1842,10 @@
         "order": 14,
         "label": "Response levels",
         "help": "With a response and two predictors: the control and case levels (see {@link RocOptions}).",
-        "localized": {
-          "ja": {
-            "label": "応答の水準",
-            "help": "応答と 2 つの説明変数を指定する場合は、対照と症例の水準です ({@link RocOptions} を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1955,50 +1857,26 @@
         "order": 15,
         "label": "Curve direction",
         "help": "With a response and two predictors: the direction of both curves (see {@link RocOptions}).",
-        "localized": {
-          "ja": {
-            "label": "曲線の向き",
-            "help": "応答と 2 つの説明変数を指定する場合は、両方の曲線の向きです ({@link RocOptions} を参照)。"
-          }
-        },
         "choices": [
           {
             "value": "auto",
             "help": "Choose the direction that fits the data",
-            "localized": {
-              "ja": {
-                "help": "データに合う向きを自動で選ぶ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "<",
             "help": "Larger predictor values indicate cases",
-            "localized": {
-              "ja": {
-                "help": "予測値が大きいほど症例を示す"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": ">",
             "help": "Smaller predictor values indicate cases",
-            "localized": {
-              "ja": {
-                "help": "予測値が小さいほど症例を示す"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2007,7 +1885,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2019,17 +1896,10 @@
         "order": 16,
         "label": "Response",
         "help": "The outcome (see {@link roc }).",
-        "localized": {
-          "ja": {
-            "label": "応答",
-            "help": "応答です ({@link roc} を参照)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2041,17 +1911,10 @@
         "order": 17,
         "label": "First predictor",
         "help": "The first predictor.",
-        "localized": {
-          "ja": {
-            "label": "1 つ目の説明変数",
-            "help": "1 つ目の説明変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2063,17 +1926,10 @@
         "order": 18,
         "label": "Second predictor",
         "help": "The second predictor.",
-        "localized": {
-          "ja": {
-            "label": "2 つ目の説明変数",
-            "help": "2 つ目の説明変数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

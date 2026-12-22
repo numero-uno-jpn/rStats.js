@@ -336,15 +336,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Survival fit",
-        "localized": {
-          "ja": {
-            "label": "生存曲線の当てはめ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -356,17 +350,10 @@
         "order": 2,
         "label": "Table times",
         "help": "The times of the table. Default: R's `pretty()` of 0 and the last time.",
-        "localized": {
-          "ja": {
-            "label": "表の時刻",
-            "help": "表の時刻です。既定: 0 と最後の時刻に対する R の `pretty()` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

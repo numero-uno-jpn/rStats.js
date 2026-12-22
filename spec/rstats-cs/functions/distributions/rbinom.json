@@ -133,17 +133,10 @@
         "order": 1,
         "label": "Number of values",
         "help": "Number of values to generate (fractions are truncated, as in R).",
-        "localized": {
-          "ja": {
-            "label": "生成個数",
-            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -155,17 +148,10 @@
         "order": 2,
         "label": "Number of trials",
         "help": "Number of trials.",
-        "localized": {
-          "ja": {
-            "label": "試行回数",
-            "help": "試行回数。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -177,17 +163,10 @@
         "order": 3,
         "label": "Success probability",
         "help": "Probability of success in each trial.",
-        "localized": {
-          "ja": {
-            "label": "成功確率",
-            "help": "各試行での成功確率。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

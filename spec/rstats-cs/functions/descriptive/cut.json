@@ -308,15 +308,9 @@
         "widget": "numeric-vector-input",
         "order": 1,
         "label": "Values",
-        "localized": {
-          "ja": {
-            "label": "値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -328,17 +322,10 @@
         "order": 2,
         "label": "Breaks or interval count",
         "help": "The break points (NaN among them is dropped, as R does; fewer than 2 left are an error), or a\nnumber of intervals (at least 2): then equal intervals over the range of `x`, widened by 1/1000 of the range at\neach end, as R does. That range must be finite.",
-        "localized": {
-          "ja": {
-            "label": "区切り点または区間数",
-            "help": "区切り点 (NaN は R と同じく除かれます。残りが 2 つ未満の場合はエラーです)、または\n  区間数 (2 以上): この場合は `x` の範囲を、両端をそれぞれ範囲の 1/1000 だけ広げたうえで、\n  等間隔に分割します (R と同じ)。その範囲は有限でなければなりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -350,17 +337,10 @@
         "order": 3,
         "label": "Closed on right",
         "help": "Intervals closed on the right, (a, b] (default `true`); otherwise [a, b).",
-        "localized": {
-          "ja": {
-            "label": "右端を閉じる",
-            "help": "区間は右端を閉じた (a, b] とします (既定は `true`)。それ以外は [a, b) です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -372,17 +352,10 @@
         "order": 4,
         "label": "Include lowest value",
         "help": "Close the first interval on the left (or the last on the right when `right` is false). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "最小値を含める",
-            "help": "左端の区間 (`right` が false の場合は右端の区間) を閉じます。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

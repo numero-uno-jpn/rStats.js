@@ -93,16 +93,10 @@
         "order": 1,
         "label": "Complementary error value",
         "help": "Value in [0, 2] whose complementary-error-function inverse is returned.",
-        "localized": {
-          "ja": {
-            "label": "相補誤差関数の値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

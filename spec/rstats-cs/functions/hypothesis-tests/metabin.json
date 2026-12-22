@@ -1566,16 +1566,10 @@
         "order": 1,
         "label": "Events in group 1",
         "help": "Number of events in the first group for each study.",
-        "localized": {
-          "ja": {
-            "label": "群1のイベント数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1587,16 +1581,10 @@
         "order": 2,
         "label": "Total in group 1",
         "help": "Total number of participants in the first group for each study.",
-        "localized": {
-          "ja": {
-            "label": "群1の総数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1608,16 +1596,10 @@
         "order": 3,
         "label": "Events in group 2",
         "help": "Number of events in the second group for each study.",
-        "localized": {
-          "ja": {
-            "label": "群2のイベント数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1629,16 +1611,10 @@
         "order": 4,
         "label": "Total in group 2",
         "help": "Total number of participants in the second group for each study.",
-        "localized": {
-          "ja": {
-            "label": "群2の総数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1650,50 +1626,26 @@
         "order": 5,
         "label": "Summary measure",
         "help": "\"RR\" (default), \"OR\" or \"RD\".",
-        "localized": {
-          "ja": {
-            "label": "効果尺度",
-            "help": "\"RR\" (既定)、\"OR\"、または \"RD\" です。"
-          }
-        },
         "choices": [
           {
             "value": "RR",
             "help": "Risk ratio (default)",
-            "localized": {
-              "ja": {
-                "help": "リスク比 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "OR",
             "help": "Odds ratio",
-            "localized": {
-              "ja": {
-                "help": "オッズ比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "RD",
             "help": "Risk difference",
-            "localized": {
-              "ja": {
-                "help": "リスク差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1702,7 +1654,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1714,50 +1665,26 @@
         "order": 6,
         "label": "Pooling method",
         "help": "\"MH\" (default), \"Inverse\" or \"Peto\" (OR only).",
-        "localized": {
-          "ja": {
-            "label": "統合方法",
-            "help": "\"MH\" (既定)、\"Inverse\"、または \"Peto\" (OR のみ) です。"
-          }
-        },
         "choices": [
           {
             "value": "MH",
             "help": "Mantel-Haenszel pooling (default)",
-            "localized": {
-              "ja": {
-                "help": "Mantel-Haenszel 法 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Inverse",
             "help": "Inverse variance pooling",
-            "localized": {
-              "ja": {
-                "help": "逆分散法"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Peto",
             "help": "Peto's method (OR only)",
-            "localized": {
-              "ja": {
-                "help": "Peto 法 (OR のみ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1766,7 +1693,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1778,17 +1704,10 @@
         "order": 7,
         "label": "Continuity correction",
         "help": "The continuity correction (default 0.5).",
-        "localized": {
-          "ja": {
-            "label": "連続性補正",
-            "help": "連続性補正です (既定 0.5)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1800,50 +1719,26 @@
         "order": 8,
         "label": "Studies receiving correction",
         "help": "Which studies get it: \"only0\" (studies with a zero cell, default), \"all\", \"if0all\" (all when any has a zero).",
-        "localized": {
-          "ja": {
-            "label": "補正を適用する研究",
-            "help": "補正を適用する研究です: \"only0\" (ゼロセルのある研究のみ、既定)、\"all\"、\"if0all\" (いずれかにゼロがあればすべて) です。"
-          }
-        },
         "choices": [
           {
             "value": "all",
             "help": "All studies",
-            "localized": {
-              "ja": {
-                "help": "すべての研究"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "only0",
             "help": "Only studies with a zero cell (default)",
-            "localized": {
-              "ja": {
-                "help": "ゼロセルのある研究のみ (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "if0all",
             "help": "All studies if any zero cell",
-            "localized": {
-              "ja": {
-                "help": "ゼロセルがあればすべての研究"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1852,7 +1747,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1864,17 +1758,10 @@
         "order": 9,
         "label": "Keep all-or-no-event studies",
         "help": "Keep studies with no or all events in both groups (default false; RD keeps them anyway).",
-        "localized": {
-          "ja": {
-            "label": "全例または無イベントの研究を保持",
-            "help": "両群ともイベントがない、または全例がイベントである研究を保持します (既定 false。RD では常に保持します)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1886,17 +1773,10 @@
         "order": 10,
         "label": "Exact MH estimate",
         "help": "The MH estimate without any increment (default false).",
-        "localized": {
-          "ja": {
-            "label": "補正なしの MH 推定",
-            "help": "補正値を加えない MH 推定値を使用します (既定 false)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1908,17 +1788,10 @@
         "order": 11,
         "label": "Cochrane Q",
         "help": "With methodTau \"DL\", Q about the MH estimate (default true).",
-        "localized": {
-          "ja": {
-            "label": "Cochrane の Q",
-            "help": "methodTau が \"DL\" の場合に、MH 推定値に関する Q を計算します (既定 true)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1930,115 +1803,61 @@
         "order": 12,
         "label": "Between-study variance",
         "help": "The between-study variance estimator (default \"REML\").",
-        "localized": {
-          "ja": {
-            "label": "研究間分散",
-            "help": "研究間分散の推定量です (既定 \"REML\")。"
-          }
-        },
         "choices": [
           {
             "value": "DL",
             "help": "DerSimonian-Laird estimator",
-            "localized": {
-              "ja": {
-                "help": "DerSimonian-Laird 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HE",
             "help": "Hedges estimator",
-            "localized": {
-              "ja": {
-                "help": "Hedges 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HS",
             "help": "Hunter-Schmidt estimator",
-            "localized": {
-              "ja": {
-                "help": "Hunter-Schmidt 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "SJ",
             "help": "Sidik-Jonkman estimator",
-            "localized": {
-              "ja": {
-                "help": "Sidik-Jonkman 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ML",
             "help": "Maximum likelihood estimator",
-            "localized": {
-              "ja": {
-                "help": "最尤推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "REML",
             "help": "Restricted maximum likelihood (default)",
-            "localized": {
-              "ja": {
-                "help": "制限付き最尤推定量 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "EB",
             "help": "Empirical Bayes estimator",
-            "localized": {
-              "ja": {
-                "help": "経験ベイズ推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PM",
             "help": "Paule-Mandel estimator",
-            "localized": {
-              "ja": {
-                "help": "Paule-Mandel 推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2047,7 +1866,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2059,37 +1877,19 @@
         "order": 13,
         "label": "Random-effects interval",
         "help": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
-        "localized": {
-          "ja": {
-            "label": "変量効果の区間",
-            "help": "\"classic\" (正規分布、既定) または \"HK\" (Hartung-Knapp、k - 1 の t 分布) です。"
-          }
-        },
         "choices": [
           {
             "value": "classic",
             "help": "Normal distribution interval (default)",
-            "localized": {
-              "ja": {
-                "help": "正規分布による区間 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HK",
             "help": "Hartung-Knapp t interval on k - 1",
-            "localized": {
-              "ja": {
-                "help": "Hartung-Knapp の k - 1 自由度 t 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2098,7 +1898,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2110,50 +1909,26 @@
         "order": 14,
         "label": "Tau-squared interval method",
         "help": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
-        "localized": {
-          "ja": {
-            "label": "tau2 区間の方法",
-            "help": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
-          }
-        },
         "choices": [
           {
             "value": "QP",
             "help": "Q-profile interval",
-            "localized": {
-              "ja": {
-                "help": "Q プロファイル区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "J",
             "help": "Jackson interval (default for DL)",
-            "localized": {
-              "ja": {
-                "help": "Jackson 区間 (DL の既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "BJ",
             "help": "Biggerstaff-Jackson interval",
-            "localized": {
-              "ja": {
-                "help": "Biggerstaff-Jackson 区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -2162,7 +1937,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2174,17 +1948,10 @@
         "order": 15,
         "label": "Study confidence level",
         "help": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
-        "localized": {
-          "ja": {
-            "label": "研究の信頼水準",
-            "help": "研究ごとの区間の信頼水準です (既定は 0.95)。meta と同じく、統合区間には影響しません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2196,17 +1963,10 @@
         "order": 16,
         "label": "Pooled confidence level",
         "help": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
-        "localized": {
-          "ja": {
-            "label": "統合区間の信頼水準",
-            "help": "統合区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.ma と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2218,17 +1978,10 @@
         "order": 17,
         "label": "Prediction interval level",
         "help": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準",
-            "help": "予測区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.predict と同じです)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2240,17 +1993,10 @@
         "order": 18,
         "label": "Heterogeneity interval level",
         "help": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
-        "localized": {
-          "ja": {
-            "label": "異質性統計量の区間の信頼水準",
-            "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -2262,17 +2008,10 @@
         "order": 19,
         "label": "Study labels",
         "help": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
-        "localized": {
-          "ja": {
-            "label": "研究ラベル",
-            "help": "研究ごとのラベルです。入力した研究ごとに 1 つの空でない文字列を指定します。重複を許します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

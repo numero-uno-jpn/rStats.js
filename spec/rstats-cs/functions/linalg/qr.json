@@ -371,17 +371,10 @@
         "order": 1,
         "label": "Matrix",
         "help": "A matrix (array of rows).",
-        "localized": {
-          "ja": {
-            "label": "行列",
-            "help": "行列です (行の配列です)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -393,17 +386,10 @@
         "order": 2,
         "label": "Tolerance",
         "help": "Tolerance for detecting linear dependence: a column whose remaining norm falls below `tol` times its\noriginal norm is moved to the right end and reduces the rank. Default: `1e-7`. Used only when `lapack` is `false`.",
-        "localized": {
-          "ja": {
-            "label": "許容誤差",
-            "help": "線形従属を検出するための許容誤差です。残りのノルムが元のノルムの `tol` 倍を下回る列は、\n右端へ移され、ランクが減ります。既定: `1e-7` です。`lapack` が `false` の場合にだけ使われます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -415,17 +401,10 @@
         "order": 3,
         "label": "LAPACK pivoting",
         "help": "Use LAPACK-style full column pivoting (R's `LAPACK = TRUE`). The rank is then always `min(nrow, ncol)`\nand is not detected. Default: `false` (R's LINPACK-style limited pivoting with `tol`).",
-        "localized": {
-          "ja": {
-            "label": "LAPACK 形式のピボット",
-            "help": "LAPACK 形式の完全な列ピボットを使います (R の `LAPACK = TRUE` です)。この場合、ランクは常に `min(nrow, ncol)` になり、\n検出されません。既定: `false` です (R の LINPACK 形式の制限付きピボットと `tol` を使います)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

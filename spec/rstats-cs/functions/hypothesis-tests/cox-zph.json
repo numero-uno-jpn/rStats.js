@@ -776,17 +776,10 @@
         "order": 1,
         "label": "Fitted Cox model",
         "help": "A result returned by `coxph`.",
-        "localized": {
-          "ja": {
-            "label": "Cox モデルの当てはめ結果",
-            "help": "`coxph` が返した結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -798,17 +791,10 @@
         "order": 2,
         "label": "Time transform",
         "help": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order.",
-        "localized": {
-          "ja": {
-            "label": "時間変換",
-            "help": "統合後の終了時刻に適用する変換です。既定は `\"km\"` です。関数を指定した場合は、使用したすべての行を入力順に受け取ります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -820,17 +806,10 @@
         "order": 3,
         "label": "Term column groups",
         "help": "Zero-based column groups defining formula terms; false makes each column its own term. A multi-column group is collapsed by default.",
-        "localized": {
-          "ja": {
-            "label": "項の列グループ",
-            "help": "式の項を定義する 0 始まりの列グループです。false の場合は、各列を独立した項として扱います。複数列からなるグループは、既定では 1 つにまとめます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -842,17 +821,10 @@
         "order": 4,
         "label": "Collapse grouped terms",
         "help": "Keep grouped columns separate in y, var and the test table. Default true.",
-        "localized": {
-          "ja": {
-            "label": "グループ列を統合",
-            "help": "y、var、検定表で、グループ化された列を個別に保持するかどうかです。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -864,17 +836,10 @@
         "order": 5,
         "label": "Global test row",
         "help": "Include the global test row. Default true.",
-        "localized": {
-          "ja": {
-            "label": "全体検定の行",
-            "help": "全体検定の行を含めるかどうかです。既定は true です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -897,26 +897,6 @@
               "helpMessageId": {
                 "type": "string",
                 "minLength": 1
-              },
-              "localized": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "ja": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "label": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "help": {
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    }
-                  }
-                }
               }
             }
           },
@@ -929,27 +909,6 @@
             "contract-argument",
             "container"
           ]
-        },
-        "localized": {
-          "type": "object",
-          "description": "Translations of label and help by language (ja: from the contract or the label dictionary).",
-          "additionalProperties": false,
-          "properties": {
-            "ja": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "label": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "help": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
-            }
-          }
         },
         "visibleWhenSource": {
           "enum": [

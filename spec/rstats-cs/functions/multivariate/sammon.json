@@ -713,16 +713,10 @@
         "order": 1,
         "label": "Dissimilarities",
         "help": "Dissimilarity result, distance matrix, or labeled observation table.",
-        "localized": {
-          "ja": {
-            "label": "非類似度"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -734,17 +728,10 @@
         "order": 2,
         "label": "Output dimensions",
         "help": "Number of output dimensions.",
-        "localized": {
-          "ja": {
-            "label": "出力次元数",
-            "help": "出力する次元数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -756,17 +743,10 @@
         "order": 3,
         "label": "Initial configuration",
         "help": "Initial configuration with one row per object and k columns.",
-        "localized": {
-          "ja": {
-            "label": "初期配置",
-            "help": "オブジェクトごとに 1 行、k 列を持つ初期配置です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -778,17 +758,10 @@
         "order": 4,
         "label": "Maximum iterations",
         "help": "Maximum number of update iterations.",
-        "localized": {
-          "ja": {
-            "label": "最大反復回数",
-            "help": "更新反復の最大回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -800,17 +773,10 @@
         "order": 5,
         "label": "Initial step size",
         "help": "Initial step-size multiplier in (0, 0.5].",
-        "localized": {
-          "ja": {
-            "label": "初期ステップサイズ",
-            "help": "初期ステップサイズの乗数です (0, 0.5]。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -822,17 +788,10 @@
         "order": 6,
         "label": "Stress tolerance",
         "help": "Stop when the stress has fallen by less than tol over the last 10 iterations (tested every 10, as R). Default `1e-4`.",
-        "localized": {
-          "ja": {
-            "label": "ストレス許容差",
-            "help": "ストレスが直近の 10 回の反復で tol 未満しか下がらなかったとき停止します (R と同じく 10 回ごとに判定)。既定は `1e-4` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -321,16 +321,10 @@
         "order": 1,
         "label": "Observed series",
         "help": "Observed time series to smooth.",
-        "localized": {
-          "ja": {
-            "label": "観測系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -342,16 +336,10 @@
         "order": 2,
         "label": "State-space model",
         "help": "State-space model with transition, observation, and covariance matrices.",
-        "localized": {
-          "ja": {
-            "label": "状態空間モデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -362,15 +350,9 @@
         "widget": "select",
         "order": 3,
         "label": "Initialisation index",
-        "localized": {
-          "ja": {
-            "label": "初期化インデックス"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

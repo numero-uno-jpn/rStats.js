@@ -512,17 +512,10 @@
         "order": 1,
         "label": "Fitted LDA model",
         "help": "A fitted LDA model.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済み LDA モデル",
-            "help": "当てはめ済みの LDA モデル。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -534,17 +527,10 @@
         "order": 2,
         "label": "Prediction method",
         "help": "Prediction method; only \"plug-in\" is supported. Default \"plug-in\".",
-        "localized": {
-          "ja": {
-            "label": "予測方法",
-            "help": "予測方法です。\"plug-in\" のみをサポートします。既定: \"plug-in\"。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -556,17 +542,10 @@
         "order": 3,
         "label": "New data",
         "help": "New predictor rows; omitted to predict the observations used to fit the model.",
-        "localized": {
-          "ja": {
-            "label": "新しいデータ",
-            "help": "新しい説明変数の行です。省略すると、モデルの当てはめに使用した観測値を予測します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -578,17 +557,10 @@
         "order": 4,
         "label": "Prior probabilities",
         "help": "Prior class probabilities for this prediction. Defaults to the fitted priors.",
-        "localized": {
-          "ja": {
-            "label": "事前確率",
-            "help": "この予測に用いるクラスの事前確率です。既定では、当てはめ時の事前確率を使用します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -600,17 +572,10 @@
         "order": 5,
         "label": "Number of dimensions",
         "help": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R.",
-        "localized": {
-          "ja": {
-            "label": "次元数",
-            "help": "返す判別得点の次元数です (1 以上の整数)。既定では、利用可能なすべての次元を返します。それより大きい値は、R と同じくすべてを使います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

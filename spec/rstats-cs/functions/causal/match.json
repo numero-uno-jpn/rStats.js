@@ -786,15 +786,9 @@
         "widget": "array-input",
         "order": 1,
         "label": "Treatment indicator",
-        "localized": {
-          "ja": {
-            "label": "処置指示変数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -805,15 +799,9 @@
         "widget": "array-input",
         "order": 2,
         "label": "Score (logit PS)",
-        "localized": {
-          "ja": {
-            "label": "スコア (logit PS)"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -825,50 +813,26 @@
         "order": 3,
         "label": "Estimand",
         "help": "The estimand (default `\"ATT\"`): the treated units are matched (ATT), the controls (ATC), or both (ATE).",
-        "localized": {
-          "ja": {
-            "label": "推定対象",
-            "help": "推定対象です (既定は `\"ATT\"`)。処置群の単位にマッチさせる (ATT)、対照群の単位にマッチさせる (ATC)、両方 (ATE) のいずれかです。"
-          }
-        },
         "choices": [
           {
             "value": "ATT",
             "help": "Match treated units to controls",
-            "localized": {
-              "ja": {
-                "help": "処置群の単位に対照をマッチさせる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATE",
             "help": "Match all units",
-            "localized": {
-              "ja": {
-                "help": "全単位をマッチさせる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ATC",
             "help": "Match control units to treated",
-            "localized": {
-              "ja": {
-                "help": "対照群の単位に処置群をマッチさせる"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -877,7 +841,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -889,17 +852,10 @@
         "order": 4,
         "label": "Matches per unit",
         "help": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R).",
-        "localized": {
-          "ja": {
-            "label": "単位あたりの相手数",
-            "help": "マッチさせる側の各単位に付ける相手の数です (既定は 1)。正の整数です。相手を選ぶ群の大きさを超える値は、その大きさになります (R と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -911,17 +867,10 @@
         "order": 5,
         "label": "Caliper",
         "help": "The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match\nfarther than `caliper * sd` is not made, and a unit with fewer than `M` controls within it is dropped.",
-        "localized": {
-          "ja": {
-            "label": "キャリパー",
-            "help": "`x` の標準偏差を単位とするキャリパーです (全単位で n で割った SD、R の `ecaliper` と同じ)。`caliper * sd` より遠い相手とはマッチさせず、その範囲内の対照が `M` 個に満たない単位は落とします。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -933,17 +882,10 @@
         "order": 6,
         "label": "Treatment value order",
         "help": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
-        "localized": {
-          "ja": {
-            "label": "処置値の順序",
-            "help": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

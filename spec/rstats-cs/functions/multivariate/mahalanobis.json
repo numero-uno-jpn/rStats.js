@@ -257,16 +257,10 @@
         "order": 1,
         "label": "Observation rows",
         "help": "Rows of observations; a vector is treated as one row.",
-        "localized": {
-          "ja": {
-            "label": "観測値の行"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -278,16 +272,10 @@
         "order": 2,
         "label": "Centre vector",
         "help": "Centre vector, or `false` to calculate distances without centring.",
-        "localized": {
-          "ja": {
-            "label": "中心ベクトル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -299,16 +287,10 @@
         "order": 3,
         "label": "Covariance matrix",
         "help": "Covariance matrix; when `options.inverted` is true, supply its inverse.",
-        "localized": {
-          "ja": {
-            "label": "共分散行列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -320,17 +302,10 @@
         "order": 4,
         "label": "Covariance is inverted",
         "help": "`cov` is already the inverse of the covariance matrix. Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "共分散の逆行列を指定",
-            "help": "`cov` が既に共分散行列の逆行列であることを示します。既定は `false` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

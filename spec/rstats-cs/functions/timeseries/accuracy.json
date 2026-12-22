@@ -356,16 +356,10 @@
         "order": 1,
         "label": "Training data",
         "help": "Training observations and fitted values used to calculate in-sample accuracy measures.",
-        "localized": {
-          "ja": {
-            "label": "学習データ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -377,16 +371,10 @@
         "order": 2,
         "label": "Seasonal period",
         "help": "Seasonal period used when scaling the mean absolute scaled error (MASE).",
-        "localized": {
-          "ja": {
-            "label": "季節周期"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -398,16 +386,10 @@
         "order": 3,
         "label": "Test set",
         "help": "Optional held-out observations and their forecasts.",
-        "localized": {
-          "ja": {
-            "label": "テストセット"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

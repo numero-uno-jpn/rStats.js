@@ -445,17 +445,10 @@
         "order": 1,
         "label": "Linear model fit",
         "help": "A fit from {@link lm } with a formula.",
-        "localized": {
-          "ja": {
-            "label": "線形モデルの当てはめ",
-            "help": "式を指定した {@link lm} の当てはめです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -467,17 +460,10 @@
         "order": 2,
         "label": "Test type",
         "help": "The type of the tests: 2 (default, as car) or 3; `\"II\"` and `\"III\"` are accepted too.",
-        "localized": {
-          "ja": {
-            "label": "検定の型",
-            "help": "検定の型: 2 (既定。car と同じ) または 3。`\"II\"` と `\"III\"` も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

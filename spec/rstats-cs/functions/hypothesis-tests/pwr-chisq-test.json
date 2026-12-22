@@ -582,17 +582,10 @@
         "order": 1,
         "label": "Effect size w",
         "help": "Effect size w ({@link esW1}, {@link esW2}), or `\"small\"`, `\"medium\"`, `\"large\"`.",
-        "localized": {
-          "ja": {
-            "label": "効果量 w",
-            "help": "効果量 w ({@link esW1}、{@link esW2})、または `\"small\"`、`\"medium\"`、`\"large\"`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -604,17 +597,10 @@
         "order": 2,
         "label": "Number of observations",
         "help": "Total number of observations.",
-        "localized": {
-          "ja": {
-            "label": "観測数",
-            "help": "観測数の総数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -626,17 +612,10 @@
         "order": 3,
         "label": "Degrees of freedom",
         "help": "Degrees of freedom.",
-        "localized": {
-          "ja": {
-            "label": "自由度",
-            "help": "自由度。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -648,17 +627,10 @@
         "order": 4,
         "label": "Significance level",
         "help": "Significance level. Default `0.05`.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "有意水準。既定は `0.05`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -670,17 +642,10 @@
         "order": 5,
         "label": "Power",
         "help": "Power of the test.",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検定の検出力です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

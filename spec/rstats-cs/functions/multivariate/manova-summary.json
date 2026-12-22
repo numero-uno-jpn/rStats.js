@@ -531,17 +531,10 @@
         "order": 1,
         "label": "Fitted MANOVA model",
         "help": "A result of {@link manova}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ済み MANOVA モデル",
-            "help": "{@link manova} の結果。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -553,17 +546,10 @@
         "order": 2,
         "label": "Numerical tolerance",
         "help": "Numerical tolerance used when recomputing the generalized roots. Default 1e-7.",
-        "localized": {
-          "ja": {
-            "label": "数値許容誤差",
-            "help": "一般化根を再計算するときに使用する数値許容誤差です。既定: 1e-7。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -575,17 +561,10 @@
         "order": 3,
         "label": "Include intercept row",
         "help": "Include the sequential intercept row when the fitted model has one. Default false.",
-        "localized": {
-          "ja": {
-            "label": "切片行を含める",
-            "help": "当てはめたモデルに切片がある場合、逐次切片行を含めます。既定: false。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

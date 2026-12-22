@@ -570,17 +570,10 @@
         "order": 1,
         "label": "Response values",
         "help": "Response values (missing values are dropped).",
-        "localized": {
-          "ja": {
-            "label": "反応値",
-            "help": "反応値です (欠測値は除かれます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -592,17 +585,10 @@
         "order": 2,
         "label": "Group labels",
         "help": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n\"2\"), the first being the control.",
-        "localized": {
-          "ja": {
-            "label": "群のラベル",
-            "help": "群のラベルです。`x` と対応します。対照と用量を並べ替えたラベルの順序です (例: \"0\"、\"1\"、\"2\")。最初が対照です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -614,63 +600,33 @@
         "order": 3,
         "label": "Alternative",
         "help": "`\"greater\"` (default: an increasing trend) or `\"less\"`.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "`\"greater\"` (既定: 増加傾向) または `\"less\"` です。"
-          }
-        },
         "choices": [
           {
             "value": "less",
             "help": "Tests for a decreasing trend",
-            "localized": {
-              "ja": {
-                "help": "減少傾向を検定する"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "Tests for an increasing trend (default)",
-            "localized": {
-              "ja": {
-                "help": "増加傾向を検定する (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "l",
             "help": "Abbreviation of less",
-            "localized": {
-              "ja": {
-                "help": "less の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "g",
             "help": "Abbreviation of greater",
-            "localized": {
-              "ja": {
-                "help": "greater の省略形"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -679,7 +635,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -691,17 +646,10 @@
         "order": 4,
         "label": "Group order",
         "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
-        "localized": {
-          "ja": {
-            "label": "群の順序",
-            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

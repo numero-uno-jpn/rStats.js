@@ -776,17 +776,10 @@
         "order": 1,
         "label": "First method",
         "help": "Measurements by the first method.",
-        "localized": {
-          "ja": {
-            "label": "1 番目の方法",
-            "help": "1 番目の方法による測定値です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -798,17 +791,10 @@
         "order": 2,
         "label": "Second method",
         "help": "Measurements by the second method, paired with `x`.",
-        "localized": {
-          "ja": {
-            "label": "2 番目の方法",
-            "help": "2 番目の方法による測定値で、`x` と対になっています。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -820,17 +806,10 @@
         "order": 3,
         "label": "SD multiple",
         "help": "The multiple of the standard deviation of the differences in the limits of agreement, positive. Default `1.96`.",
-        "localized": {
-          "ja": {
-            "label": "SD の倍数",
-            "help": "一致の限界に用いる差の標準偏差の倍数で、正の値です。既定は `1.96` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -842,17 +821,10 @@
         "order": 4,
         "label": "Difference direction",
         "help": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
-        "localized": {
-          "ja": {
-            "label": "差の向き",
-            "help": "差 `x - y` の場合は `1` (既定)、`y - x` の場合は `2` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -864,17 +836,10 @@
         "order": 5,
         "label": "Confidence level",
         "help": "Level of the confidence intervals, in [0, 1] (two-sided). Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼区間の水準 ([0, 1] の範囲、両側) です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -886,17 +851,10 @@
         "order": 6,
         "label": "Limit interval method",
         "help": "Interval of the two limits of agreement: `\"package\"` (the default), BlandAltmanLeh's `limit ± t sqrt(3 s²/n)` with\nt quantiles on n - 1 degrees of freedom (Bland and Altman 1986's approximation), or `\"exact\"`, the exact interval\nfrom the noncentral t distribution (Carkeet 2015), wider for small n. Unambiguous abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "限界の区間法",
-            "help": "2 つの一致の限界の区間です。`\"package\"` (既定) では BlandAltmanLeh の `limit ± t sqrt(3 s²/n)` を用い、\nt 分位点は自由度 n - 1 です (Bland と Altman (1986) の近似)。`\"exact\"` では、非心 t 分布による厳密な区間 (Carkeet (2015)) を用い、\n小さな n では幅が広くなります。曖昧でない省略形は受け付けられます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

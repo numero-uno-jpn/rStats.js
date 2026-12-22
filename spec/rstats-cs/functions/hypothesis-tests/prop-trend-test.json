@@ -763,17 +763,10 @@
         "order": 1,
         "label": "Events",
         "help": "Numbers of events.",
-        "localized": {
-          "ja": {
-            "label": "事象数",
-            "help": "事象の数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -785,17 +778,10 @@
         "order": 2,
         "label": "Trials",
         "help": "Numbers of trials.",
-        "localized": {
-          "ja": {
-            "label": "試行回数",
-            "help": "試行回数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -807,17 +793,10 @@
         "order": 3,
         "label": "Group scores",
         "help": "Scores of the groups. Default `1, 2, ..., k`. A group with a NaN score is left out of the regression\n(as R's `lm` omits it), but its counts stay in the pooled proportion and the weights, as in R. Other scores must\nbe finite, with at least two distinct values. With no events or only events (all proportions 0, or all 1) the test is not defined (an error, as in R).",
-        "localized": {
-          "ja": {
-            "label": "群の得点",
-            "help": "群の得点です。既定は `1, 2, ..., k` です。NaN の得点をもつ群は回帰から除かれます (R の `lm` が除くのと同じです)。\nただし、R と同じく、その度数は併合した比率と重みに残ります。ほかの得点は有限でなければならず、相異なる値を少なくとも 2 つもつ必要があります。\n事象がない場合、または事象しかない場合 (すべての比率が 0、またはすべてが 1) は、検定は定義されず、R と同じくエラーになります。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -829,17 +808,10 @@
         "order": 4,
         "label": "Group scores",
         "help": "Scores of the groups (as the third argument `score`). Default `1, 2, ..., k`.",
-        "localized": {
-          "ja": {
-            "label": "群の得点",
-            "help": "群の得点です (3 番目の引数 `score` として)。既定は `1, 2, ..., k`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

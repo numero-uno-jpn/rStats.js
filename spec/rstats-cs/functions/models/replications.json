@@ -315,16 +315,10 @@
         "order": 1,
         "label": "Formula",
         "help": "Formula describing the factors whose cell replication counts are requested.",
-        "localized": {
-          "ja": {
-            "label": "式"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -336,16 +330,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "Data frame containing the factor columns.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

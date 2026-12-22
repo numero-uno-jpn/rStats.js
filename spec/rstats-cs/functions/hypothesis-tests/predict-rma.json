@@ -355,16 +355,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "A fitted meta-analysis model returned by {@link rma}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -376,17 +370,10 @@
         "order": 2,
         "label": "Moderator values",
         "help": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
-        "localized": {
-          "ja": {
-            "label": "モデレーターの値",
-            "help": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値、2 つ以上のモデルでは 1 行として扱います (metafor と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -398,37 +385,19 @@
         "order": 3,
         "label": "Prediction interval type",
         "help": "The prediction interval: \"default\" or \"riley\" (a t critical value on k - p - 1 degrees of freedom).",
-        "localized": {
-          "ja": {
-            "label": "予測区間の種類",
-            "help": "予測区間です: \"default\" または \"riley\" (自由度 k - p - 1 の t 分布の臨界値)。"
-          }
-        },
         "choices": [
           {
             "value": "default",
             "help": "Default prediction interval from the fitted model",
-            "localized": {
-              "ja": {
-                "help": "当てはめモデルによる既定の予測区間"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "riley",
             "help": "t critical value on k - p - 1 degrees of freedom",
-            "localized": {
-              "ja": {
-                "help": "自由度 k - p - 1 の t 臨界値を使用"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -437,7 +406,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -449,17 +417,10 @@
         "order": 4,
         "label": "Confidence level",
         "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

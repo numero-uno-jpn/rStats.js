@@ -675,17 +675,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "The result of {@link lm } or {@link glm }.",
-        "localized": {
-          "ja": {
-            "label": "当てはめモデル",
-            "help": "{@link lm} または {@link glm} の結果です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -697,128 +690,68 @@
         "order": 2,
         "label": "Estimator type",
         "help": "The estimator: `\"HC3\"` (default), `\"const\"`, `\"HC0\"` (alias `\"HC\"`), `\"HC1\"`, `\"HC2\"`, `\"HC4\"`, `\"HC4m\"` or\n`\"HC5\"`. Unambiguous abbreviations are accepted, as R's `match.arg`.",
-        "localized": {
-          "ja": {
-            "label": "推定量の種類",
-            "help": "推定量です: `\"HC3\"` (既定)、`\"const\"`、`\"HC0\"` (別名 `\"HC\"`)、`\"HC1\"`、`\"HC2\"`、`\"HC4\"`、`\"HC4m\"`、または\n`\"HC5\"`。曖昧さのない省略形は、R の `match.arg` と同じく受け付けます。"
-          }
-        },
         "choices": [
           {
             "value": "const",
             "help": "Model-based covariance, sigma^2 times A",
-            "localized": {
-              "ja": {
-                "help": "モデルに基づく共分散 (sigma^2 掛ける A)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC",
             "help": "Alias of HC0",
-            "localized": {
-              "ja": {
-                "help": "HC0 の別名"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC0",
             "help": "White heteroskedasticity-consistent estimator",
-            "localized": {
-              "ja": {
-                "help": "White の不均一分散に一致する推定量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC1",
             "help": "HC0 scaled by n / (n - k)",
-            "localized": {
-              "ja": {
-                "help": "HC0 に n / (n - k) を掛けたもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC2",
             "help": "Meat divided by 1 minus hat value",
-            "localized": {
-              "ja": {
-                "help": "meat をハット値の 1 からの差で割ったもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC3",
             "help": "Meat divided by squared 1 minus hat value (default)",
-            "localized": {
-              "ja": {
-                "help": "meat を (1 - ハット値)^2 で割ったもの (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC4",
             "help": "Meat divided by (1 minus hat) to a leverage-based power",
-            "localized": {
-              "ja": {
-                "help": "meat を (1 - ハット値) の、てこ比に基づく冪で割ったもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC4m",
             "help": "HC4 with modified exponent using fixed gamma values",
-            "localized": {
-              "ja": {
-                "help": "固定の gamma を用いて指数を変えた HC4"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "HC5",
             "help": "Meat divided by square root of the HC4 factor",
-            "localized": {
-              "ja": {
-                "help": "HC4 の因子の平方根で meat を割ったもの"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -827,7 +760,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -839,17 +771,10 @@
         "order": 3,
         "label": "Meat weights",
         "help": "The weights omega_i of the meat instead of the type's: an array of one value per row of non-zero weight (or one per\nrow used, those of weight 0 then left out), or a function `(res, hat, df) => omega` of the residual factors, the\nhat values and n - k.",
-        "localized": {
-          "ja": {
-            "label": "meat の重み",
-            "help": "型の既定の重みの代わりに使う、meat の重み omega_i です。重みが 0 でない行ごとに 1 つの値の配列です\n(または、使った行ごとに 1 つ。その場合は重みが 0 の行を除きます)。あるいは、残差の因子、ハット値、n - k を受け取って omega を返す関数\n`(res, hat, df) => omega` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -861,17 +786,10 @@
         "order": 4,
         "label": "Return sandwich",
         "help": "Return the sandwich (default `true`) or the meat only (`false`).",
-        "localized": {
-          "ja": {
-            "label": "サンドイッチ全体を返す",
-            "help": "サンドイッチ全体 (既定は `true`) か、meat (中央の行列) のみ (`false`) を返します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -16,23 +16,6 @@ const catalog = await readJson("spec/rstats-cs/catalog.json");
 const uiPresets = await readJson("spec/rstats-cs/ui-presets.json");
 const presetByAlias = uiPresets.typeAliases ?? {};
 
-// The Japanese translations of the TSDoc (docs/ja/api/*.json, the Japanese API reference): English text -> Japanese,
-// for helps taken from the TSDoc that the contract does not translate.
-const normalizeDocText = (text) => String(text ?? "").replace(/^\s*-\s+/, "").replace(/\{@link\s+([^}\s]+)\s*\}/g, "{@link $1}").replace(/\s+/g, " ").trim();
-const japaneseDocs = new Map();
-{
-  const { readdir } = await import("node:fs/promises");
-  const dir = resolve(root, "docs/ja/api");
-  for (const file of (await readdir(dir)).filter((name) => name.endsWith(".json")).sort()) {
-    for (const entry of Object.values(JSON.parse(await readFile(resolve(dir, file), "utf8")))) {
-      if (typeof entry?.en === "string" && typeof entry?.ja === "string" && entry.ja.trim()) {
-        const key = normalizeDocText(entry.en);
-        if (!japaneseDocs.has(key)) japaneseDocs.set(key, entry.ja.trim());
-      }
-    }
-  }
-}
-
 const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
   const spec = await readJson("spec/rstats-cs/" + entry.spec);
   const implementation = spec.implementations?.typescript;
@@ -265,148 +248,116 @@ function makeParameter(parameter) {
 }
 
 
-// Labels of common argument and option names, in English and Japanese, for controls that the contract does not label
-// (labelSource "dictionary"; the Japanese is part of this table, not of a contract).
+// Labels of common argument and option names, for controls that the contract does not label (labelSource
+// "dictionary"). English only, as the contracts: the translations are in spec/rstats-cs/locales/.
 const COMMON_CONTROL_LABELS = new Map(Object.entries({
-  x: ["Input values", "入力値"],
-  y: ["Second values", "2 つ目の値"],
-  data: ["Data", "データ"],
-  formula: ["Model formula", "モデル式"],
-  alternative: ["Alternative hypothesis", "対立仮説"],
-  paired: ["Paired samples", "対応のある標本"],
-  varEqual: ["Assume equal variances", "等分散を仮定"],
-  mu: ["Null hypothesis value", "帰無仮説の値"],
-  confLevel: ["Confidence level", "信頼水準"],
-  level: ["Confidence level", "信頼水準"],
-  naRm: ["Remove missing values", "欠測値を除く"],
-  naAction: ["Missing-value action", "欠測値の扱い"],
-  exact: ["Exact calculation", "正確な計算"],
-  df: ["Degrees of freedom", "自由度"],
-  logP: ["Log probability", "確率の対数"],
-  lowerTail: ["Lower tail", "下側確率"],
-  upperTail: ["Upper tail", "上側確率"],
-  mean: ["Mean", "平均"],
-  sd: ["Standard deviation", "標準偏差"],
-  family: ["Model family", "分布族"],
-  link: ["Link function", "リンク関数"],
-  weights: ["Weights", "重み"],
-  offset: ["Offset", "オフセット"],
-  method: ["Method", "方法"],
-  n: ["Sample size", "標本サイズ"],
-  sigLevel: ["Significance level", "有意水準"],
-  frequency: ["Frequency", "頻度"],
-  power: ["Statistical power", "検出力"],
-  delta: ["Difference", "差"],
-  start: ["Start value", "初期値"],
-  input: ["Input", "入力"],
-  table: ["Data table", "データの表"],
-  newdata: ["New data", "新しいデータ"],
-  newx: ["New predictor values", "新しい説明変数の値"],
-  levels: ["Factor levels", "因子の水準"],
-  contrasts: ["Contrasts", "対比"],
-  adjust: ["Adjustment method", "調整の方法"],
-  correct: ["Apply continuity correction", "連続修正を行う"],
-  scale: ["Scale", "尺度"],
-  lag: ["Lag", "ラグ"],
-  sizes: ["Group sizes", "群の大きさ"],
-  shape: ["Shape parameter", "形状パラメータ"],
-  shape1: ["First shape parameter", "1 つ目の形状パラメータ"],
-  shape2: ["Second shape parameter", "2 つ目の形状パラメータ"],
-  rate: ["Rate parameter", "率パラメータ"],
-  prob: ["Probability parameter", "確率パラメータ"],
-  ncp: ["Noncentrality parameter", "非心度"],
-  lambda: ["Lambda parameter", "ラムダ"],
-  size: ["Size parameter", "サイズ"],
-  fit: ["Fitted model", "当てはめモデル"],
-  fits: ["Fitted models", "当てはめモデル"],
-  object: ["Input object", "入力オブジェクト"],
-  specs: ["Specification", "指定"],
-  cov: ["Covariance matrix", "共分散行列"],
-  g: ["Groups", "群"],
-  groups: ["Groups", "群"],
-  blocks: ["Blocks", "ブロック"],
-  eps: ["Tolerance", "許容誤差"],
-  epsilon: ["Tolerance", "許容誤差"],
-  tol: ["Tolerance", "許容誤差"],
-  reltol: ["Relative tolerance", "相対許容誤差"],
-  abstol: ["Absolute tolerance", "絶対許容誤差"],
-  iterMax: ["Maximum iterations", "最大反復回数"],
-  maxiter: ["Maximum iterations", "最大反復回数"],
-  maxit: ["Maximum iterations", "最大反復回数"],
-  trace: ["Trace output", "途中経過の出力"],
-  lower: ["Lower bound", "下限"],
-  upper: ["Upper bound", "上限"],
-  theta: ["Covariance parameters (theta)", "共分散パラメータ (θ)"],
-  beta: ["Fixed effects (beta)", "固定効果 (β)"],
-  fixef: ["Fixed effects", "固定効果"],
-  sigma: ["Residual standard deviation", "残差の標準偏差"],
-  coef: ["Coefficients", "係数"],
-  m: ["Half-width", "半幅"],
-  name: ["Name", "名前"],
-  e1: ["Events in group 1", "群 1 のイベント数"],
-  n1: ["Total in group 1", "群 1 の総数"],
-  e2: ["Events in group 2", "群 2 のイベント数"],
-  n2: ["Total in group 2", "群 2 の総数"],
-  forecast: ["Forecasts", "予測値"],
-  sigma2Init: ["Initial sigma^2 values", "σ² の初期値"],
-  tau2Init: ["Initial tau^2 values", "τ² の初期値"],
-  rhoInit: ["Initial rho values", "ρ の初期値"],
-  gamma2Init: ["Initial gamma^2 values", "γ² の初期値"],
-  phiInit: ["Initial phi values", "φ の初期値"],
-  verbose: ["Verbose output", "詳しい出力"],
-  seed: ["Random seed", "乱数の種"],
-  k: ["Kernel", "カーネル"],
-  a: ["Input", "入力"],
-  z: ["Input values", "入力値"],
-  history: ["Past values", "過去の値"],
-  fc: ["Forecast", "予測"],
-  grid: ["Reference grid", "参照グリッド"],
-  given: ["Given values", "与える値"],
-  acf: ["Autocorrelations", "自己相関"],
-  r: ["Upper triangular matrix", "上三角行列"],
-  l: ["Lower triangular matrix", "下三角行列"],
-  s: ["Penalty values", "罰則の値"],
-  L: ["Contrast matrix", "対比の行列"],
-  grouping: ["Grouping", "群分け"],
-  strata: ["Strata", "層"],
-  covariates: ["Covariates", "共変量"],
-  newsizes: ["New sample sizes", "新しい標本サイズ"],
-}).map(([name, [en, ja]]) => [name, { en, ja }]));
-// Japanese for English labels of contract controls written without a translation (labels of the hand-authored hints of
-// the first UI draft); the same table as COMMON_CONTROL_LABELS, keyed by the English label.
-const LABEL_TRANSLATIONS = new Map(Object.entries({
-  "Alternative": "対立仮説", "Alternative hypothesis": "対立仮説", "Assume equal variances": "等分散を仮定",
-  "CDF or second sample": "分布関数または 2 つ目の標本", "Center": "中心", "Confidence interval": "信頼区間",
-  "Confidence level": "信頼水準", "Contingency table": "分割表", "Continuity / Edgeworth correction": "連続修正 / Edgeworth 補正",
-  "Continuity correction": "連続修正", "Convergence tolerance": "収束の許容誤差", "Count threshold(s).": "回数の閾値",
-  "Count value(s).": "回数の値", "Counts or contingency table": "度数または分割表", "Data": "データ",
-  "Data frame": "データフレーム", "Degrees of freedom": "自由度", "Differences": "差", "Evaluation point(s)": "評価する点",
-  "Evaluation point(s).": "評価する点", "Exact calculation": "正確な計算", "Exact p-value": "正確な p 値",
-  "Expected probabilities": "期待確率", "Factor contrasts": "因子の対比", "Factor levels": "因子の水準", "Family": "分布族",
-  "First data input": "1 つ目のデータ", "First sample": "1 つ目の標本", "Formula": "モデル式", "Include intercept": "切片を含める",
-  "Lag": "ラグ", "Link function": "リンク関数", "Log probability": "確率の対数", "Lower tail": "下側確率",
-  "Maximum iterations": "最大反復回数", "Mean": "平均", "Method": "方法", "Mid-p test": "mid-p 検定",
-  "Missing-row action": "欠測のある行の扱い", "Missing-value action": "欠測値の扱い", "Missing-value placement": "欠測値の位置",
-  "Missing-value policy": "欠測値の扱い", "Model formula": "モデル式", "Monte Carlo p-value": "モンテカルロ法の p 値",
-  "N-1 statistic": "N-1 統計量", "Null odds ratio": "帰無仮説のオッズ比", "Null probability": "帰無仮説の確率",
-  "Null shift": "帰無仮説の位置のずれ", "Null-hypothesis mean or difference": "帰無仮説の平均または差",
-  "Number of trials": "試行回数", "Numeric observations": "数値の観測値", "Offset": "オフセット", "P-values": "p 値",
-  "Paired": "対応あり", "Paired test": "対応のある検定", "Predictors": "説明変数", "Prior weights": "事前の重み",
-  "Probability value(s)": "確率の値", "Probability value(s), or log probabilities when logP is true.": "確率の値 (logP が真なら確率の対数)",
-  "Quantile definition": "分位点の定義", "Quantile point(s)": "分位点", "Quantile probabilities": "分位点の確率",
-  "Quantile(s)": "分位点", "Rate / mean": "率 / 平均", "Remove missing values": "欠測値を除く", "Replicates": "反復回数",
-  "Rescale probabilities": "確率を合計 1 に直す", "Response": "応答", "Return log density": "密度の対数を返す",
-  "Return log probability": "確率の対数を返す", "Root tolerance": "根の許容誤差", "Sample": "標本",
-  "Second data input": "2 つ目のデータ", "Second factor": "2 つ目の因子", "Second sample": "2 つ目の標本",
-  "Second sample or options": "2 つ目の標本またはオプション", "Shape": "形状パラメータ", "Shape 1": "形状パラメータ 1",
-  "Shape 2": "形状パラメータ 2", "Standard deviation": "標準偏差", "Starting coefficients": "係数の初期値",
-  "Success count or pair": "成功回数または (成功, 失敗) の組", "Success probability": "成功確率", "Tie method": "同順位の扱い",
-  "Trim fraction": "刈り込みの割合", "Yates correction": "Yates の連続修正", "a": "a", "alpha": "α", "b": "b",
-  "df1": "自由度 1", "df2": "自由度 2", "log": "対数で返す", "logP": "確率の対数", "lowerTail": "下側確率",
+  x: "Input values",
+  y: "Second values",
+  data: "Data",
+  formula: "Model formula",
+  alternative: "Alternative hypothesis",
+  paired: "Paired samples",
+  varEqual: "Assume equal variances",
+  mu: "Null hypothesis value",
+  confLevel: "Confidence level",
+  level: "Confidence level",
+  naRm: "Remove missing values",
+  naAction: "Missing-value action",
+  exact: "Exact calculation",
+  df: "Degrees of freedom",
+  logP: "Log probability",
+  lowerTail: "Lower tail",
+  upperTail: "Upper tail",
+  mean: "Mean",
+  sd: "Standard deviation",
+  family: "Model family",
+  link: "Link function",
+  weights: "Weights",
+  offset: "Offset",
+  method: "Method",
+  n: "Sample size",
+  sigLevel: "Significance level",
+  frequency: "Frequency",
+  power: "Statistical power",
+  delta: "Difference",
+  start: "Start value",
+  input: "Input",
+  table: "Data table",
+  newdata: "New data",
+  newx: "New predictor values",
+  levels: "Factor levels",
+  contrasts: "Contrasts",
+  adjust: "Adjustment method",
+  correct: "Apply continuity correction",
+  scale: "Scale",
+  lag: "Lag",
+  sizes: "Group sizes",
+  shape: "Shape parameter",
+  shape1: "First shape parameter",
+  shape2: "Second shape parameter",
+  rate: "Rate parameter",
+  prob: "Probability parameter",
+  ncp: "Noncentrality parameter",
+  lambda: "Lambda parameter",
+  size: "Size parameter",
+  fit: "Fitted model",
+  fits: "Fitted models",
+  object: "Input object",
+  specs: "Specification",
+  cov: "Covariance matrix",
+  g: "Groups",
+  groups: "Groups",
+  blocks: "Blocks",
+  eps: "Tolerance",
+  epsilon: "Tolerance",
+  tol: "Tolerance",
+  reltol: "Relative tolerance",
+  abstol: "Absolute tolerance",
+  iterMax: "Maximum iterations",
+  maxiter: "Maximum iterations",
+  maxit: "Maximum iterations",
+  trace: "Trace output",
+  lower: "Lower bound",
+  upper: "Upper bound",
+  theta: "Covariance parameters (theta)",
+  beta: "Fixed effects (beta)",
+  fixef: "Fixed effects",
+  sigma: "Residual standard deviation",
+  coef: "Coefficients",
+  m: "Half-width",
+  name: "Name",
+  e1: "Events in group 1",
+  n1: "Total in group 1",
+  e2: "Events in group 2",
+  n2: "Total in group 2",
+  forecast: "Forecasts",
+  sigma2Init: "Initial sigma^2 values",
+  tau2Init: "Initial tau^2 values",
+  rhoInit: "Initial rho values",
+  gamma2Init: "Initial gamma^2 values",
+  phiInit: "Initial phi values",
+  verbose: "Verbose output",
+  seed: "Random seed",
+  k: "Kernel",
+  a: "Input",
+  z: "Input values",
+  history: "Past values",
+  fc: "Forecast",
+  grid: "Reference grid",
+  given: "Given values",
+  acf: "Autocorrelations",
+  r: "Upper triangular matrix",
+  l: "Lower triangular matrix",
+  s: "Penalty values",
+  L: "Contrast matrix",
+  grouping: "Grouping",
+  strata: "Strata",
+  covariates: "Covariates",
+  newsizes: "New sample sizes",
 }));
 // The label of a container of optional settings (an `options` parameter, or a group without a contract label).
-const CONTAINER_LABEL = { en: "Options", ja: "オプション" };
-const CONTAINER_HELP = { en: "Optional settings.", ja: "省略できる設定です。" };
+const CONTAINER_LABEL = "Options";
+const CONTAINER_HELP = "Optional settings.";
 const isContainerName = (segment) => /^(?:maybe)?options$/i.test(segment);
 
 function fallbackControlLabel(path) {
@@ -431,16 +382,6 @@ function judgedDescriptor(descriptor) {
 // model-result picker, never expanded into a group of its fields.
 const isResultObjectShape = (shape) => shape?.kind === "object" &&
   /(?:Result|Fit|Grid)$/.test(String(shape.alias ?? shape.text ?? "").trim());
-
-/** A localized text pair from a contract control or choice ({ ja: { label, help } }), or undefined. */
-function localizedOf(item) {
-  const ja = item?.localized?.ja;
-  if (!ja || typeof ja !== "object") return undefined;
-  const out = {};
-  if (typeof ja.label === "string" && ja.label) out.label = ja.label;
-  if (typeof ja.help === "string" && ja.help) out.help = ja.help;
-  return Object.keys(out).length > 0 ? { ja: out } : undefined;
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Applicability conditions (the contract's `conditional` of an option) as the manifest's visibleWhen, over control
@@ -639,22 +580,14 @@ function flattenControls(parameters, contractArguments, hints, context) {
     const labelSource = explicitLabel ? "explicit" : container && isContainerName(segment) ? "container"
       : dictionary ? "dictionary" : container ? "container" : "generated";
     const label = explicitLabel ? explicitLabel
-      : labelSource === "container" && isContainerName(segment) ? CONTAINER_LABEL.en
-      : dictionary ? dictionary.en : fallbackControlLabel(path);
+      : labelSource === "container" && isContainerName(segment) ? CONTAINER_LABEL
+      : dictionary ?? fallbackControlLabel(path);
     // help: the hint's, the TSDoc of the declaration, a judged contract description, a container's
     const tsHelp = typeof description === "string" ? description.trim() : "";
-    const help = hint?.help || tsHelp || descriptor?.description || (container ? CONTAINER_HELP.en : "");
+    // "@param x - text" leaves the dash in the comment's text; it is punctuation of the tag, not of the help
+    const help = (hint?.help || tsHelp || descriptor?.description || (container ? CONTAINER_HELP : "")).replace(/^- /, "");
     const helpSource = hint?.help ? "contract-control" : tsHelp ? "tsdoc"
       : descriptor?.description ? "contract-argument" : container && help ? "container" : undefined;
-    const hintLocalized = localizedOf(hint);
-    const jaLabel = (explicitLabel ? (hint?.label === explicitLabel ? hintLocalized?.ja.label : undefined)
-      : label === CONTAINER_LABEL.en ? CONTAINER_LABEL.ja
-      : labelSource === "dictionary" ? dictionary.ja : undefined) ?? LABEL_TRANSLATIONS.get(label);
-    const jaHelp = (helpSource === "contract-control" ? hintLocalized?.ja.help : undefined)
-      ?? (helpSource === "container" ? CONTAINER_HELP.ja : undefined)
-      ?? (help ? japaneseDocs.get(normalizeDocText(help)) : undefined);
-    const ja = { ...(jaLabel ? { label: jaLabel } : {}), ...(jaHelp ? { help: jaHelp } : {}) };
-
     // choices: one per accepted value when the values are known (the contract's descriptor where it has one)
     const acceptedValues = descriptor?.acceptedValues ?? shape?.acceptedValues;
     let choices;
@@ -665,7 +598,6 @@ function flattenControls(parameters, contractArguments, hints, context) {
         ...(choice.help !== undefined ? { help: choice.help } : {}),
         ...(choice.labelMessageId ? { labelMessageId: choice.labelMessageId } : {}),
         ...(choice.helpMessageId ? { helpMessageId: choice.helpMessageId } : {}),
-        ...(localizedOf(choice) ? { localized: localizedOf(choice) } : {}),
       });
       if (Array.isArray(acceptedValues) && acceptedValues.length > 0) {
         choices = acceptedValues.map((value) => {
@@ -699,7 +631,6 @@ function flattenControls(parameters, contractArguments, hints, context) {
       labelSource,
       help,
       ...(helpSource ? { helpSource } : {}),
-      ...(Object.keys(ja).length > 0 ? { localized: { ja } } : {}),
       ...(hint?.labelMessageId ? { labelMessageId: hint.labelMessageId } : {}),
       ...(hint?.helpMessageId ? { helpMessageId: hint.helpMessageId } : {}),
       ...(choices ? { choices } : {}),

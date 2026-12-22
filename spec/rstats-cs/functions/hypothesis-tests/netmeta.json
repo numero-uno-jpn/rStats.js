@@ -1292,16 +1292,10 @@
         "order": 1,
         "label": "Treatment effect estimates",
         "help": "Direct treatment-effect estimates, each comparing the treatment in `treat1` with the treatment in `treat2`.",
-        "localized": {
-          "ja": {
-            "label": "治療効果の推定値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1313,16 +1307,10 @@
         "order": 2,
         "label": "Standard errors",
         "help": "Standard errors corresponding to the direct treatment-effect estimates in `TE`.",
-        "localized": {
-          "ja": {
-            "label": "標準誤差"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1334,16 +1322,10 @@
         "order": 3,
         "label": "First treatment",
         "help": "First treatment label for each direct comparison.",
-        "localized": {
-          "ja": {
-            "label": "第1治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1355,16 +1337,10 @@
         "order": 4,
         "label": "Second treatment",
         "help": "Second treatment label for each direct comparison.",
-        "localized": {
-          "ja": {
-            "label": "第2治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1376,16 +1352,10 @@
         "order": 5,
         "label": "Study identifier",
         "help": "Study identifier for each direct comparison; comparisons with the same identifier belong to the same study.",
-        "localized": {
-          "ja": {
-            "label": "研究識別子"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1397,16 +1367,10 @@
         "order": 6,
         "label": "Reference treatment",
         "help": "Treatment used as the reference for relative treatment effects.",
-        "localized": {
-          "ja": {
-            "label": "基準治療"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1418,16 +1382,10 @@
         "order": 7,
         "label": "Heterogeneity confidence level",
         "help": "Confidence level used for heterogeneity intervals.",
-        "localized": {
-          "ja": {
-            "label": "異質性の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1439,16 +1397,10 @@
         "order": 8,
         "label": "Network estimate confidence level",
         "help": "Confidence level used for network common- and random-effects estimates.",
-        "localized": {
-          "ja": {
-            "label": "ネットワーク推定の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1460,16 +1412,10 @@
         "order": 9,
         "label": "Prediction interval level",
         "help": "Confidence level used for prediction intervals.",
-        "localized": {
-          "ja": {
-            "label": "予測区間の信頼水準"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1481,16 +1427,10 @@
         "order": 10,
         "label": "Between-study variance",
         "help": "Prespecified between-study heterogeneity variance; when omitted it is estimated from the network.",
-        "localized": {
-          "ja": {
-            "label": "研究間分散"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

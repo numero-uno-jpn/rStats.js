@@ -314,16 +314,10 @@
         "order": 1,
         "label": "Fitted model",
         "help": "Result returned by {@link free1way}.",
-        "localized": {
-          "ja": {
-            "label": "当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -335,63 +329,33 @@
         "order": 2,
         "label": "Test inverted",
         "help": "The test inverted. Default `\"Permutation\"` (two groups only), but `\"Wald\"` for a fit penalised by Jeffreys's prior (`MPL_Jeffreys`), where only `\"Wald\"` is available.",
-        "localized": {
-          "ja": {
-            "label": "反転する検定",
-            "help": "反転する検定です。既定は `\"Permutation\"` です (2 群のみ)。ただし、Jeffreys の事前分布で罰則をかけた当てはめ (`MPL_Jeffreys`) では `\"Wald\"` で、使えるのは `\"Wald\"` だけです。"
-          }
-        },
         "choices": [
           {
             "value": "LRT",
             "help": "Invert the likelihood ratio test",
-            "localized": {
-              "ja": {
-                "help": "尤度比検定を反転します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Rao",
             "help": "Invert Rao's score test",
-            "localized": {
-              "ja": {
-                "help": "Rao のスコア検定を反転します"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Permutation",
             "help": "Invert the permutation test (two groups only)",
-            "localized": {
-              "ja": {
-                "help": "置換検定を反転します (2 群のみ)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Wald",
             "help": "Wald interval; only option for Jeffreys fits",
-            "localized": {
-              "ja": {
-                "help": "Wald 区間です。Jeffreys の当てはめで使える唯一の方法です"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -400,7 +364,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -412,17 +375,10 @@
         "order": 3,
         "label": "Confidence level",
         "help": "The confidence level. Default `0.95`.",
-        "localized": {
-          "ja": {
-            "label": "信頼水準",
-            "help": "信頼水準です。既定は `0.95` です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -434,63 +390,33 @@
         "order": 4,
         "label": "Scale",
         "help": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
-        "localized": {
-          "ja": {
-            "label": "尺度",
-            "help": "尺度です: \"shift\" (delta、既定)、\"PI\" (= \"AUC\": 潜在尺度で 2 番目の群の方が大きい確率)、\"OVL\" (潜在密度の重なり) です。"
-          }
-        },
         "choices": [
           {
             "value": "shift",
             "help": "Shift on the latent scale (delta, default)",
-            "localized": {
-              "ja": {
-                "help": "潜在尺度でのずれ (delta、既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PI",
             "help": "Probability the second group is larger",
-            "localized": {
-              "ja": {
-                "help": "2 番目の群の方が大きい確率"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "AUC",
             "help": "Same as PI",
-            "localized": {
-              "ja": {
-                "help": "PI と同じです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "OVL",
             "help": "Overlap of the latent densities",
-            "localized": {
-              "ja": {
-                "help": "潜在密度の重なりです"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -499,7 +425,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

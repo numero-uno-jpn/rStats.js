@@ -226,16 +226,10 @@
         "order": 1,
         "label": "Source data frame",
         "help": "Source data frame.",
-        "localized": {
-          "ja": {
-            "label": "元データフレーム"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -247,16 +241,10 @@
         "order": 2,
         "label": "Row condition",
         "help": "Row-selection mask or predicate applied to each row.",
-        "localized": {
-          "ja": {
-            "label": "行の条件"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -268,17 +256,10 @@
         "order": 3,
         "label": "Columns to keep",
         "help": "The columns to keep, in this order. Default: all, in their order.",
-        "localized": {
-          "ja": {
-            "label": "残す列",
-            "help": "残す列を、この順で指定します。既定: すべての列を、元の順で残します。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

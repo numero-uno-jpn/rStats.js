@@ -937,16 +937,10 @@
         "order": 1,
         "label": "Categorical data",
         "help": "Categorical data table with one column per variable.",
-        "localized": {
-          "ja": {
-            "label": "カテゴリデータ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -958,63 +952,33 @@
         "order": 2,
         "label": "Analysis variant",
         "help": "Analysis variant: adjusted (default), indicator or Burt; JCA is explicitly unsupported.",
-        "localized": {
-          "ja": {
-            "label": "分析方式",
-            "help": "分析方式です: adjusted (既定)、indicator、または Burt。JCA は明示的にサポートされていません。"
-          }
-        },
         "choices": [
           {
             "value": "adjusted",
             "help": "Adjusted multiple correspondence analysis (default)",
-            "localized": {
-              "ja": {
-                "help": "調整済み分析 (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "indicator",
             "help": "Analysis of the indicator matrix",
-            "localized": {
-              "ja": {
-                "help": "指示行列に基づく分析"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "Burt",
             "help": "Analysis of the Burt matrix",
-            "localized": {
-              "ja": {
-                "help": "Burt 行列に基づく分析"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "JCA",
             "help": "Unsupported; throws a RangeError",
-            "localized": {
-              "ja": {
-                "help": "サポート外のため RangeError を投げます"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1023,7 +987,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1035,17 +998,10 @@
         "order": 3,
         "label": "Number of dimensions",
         "help": "Number of dimensions requested in the result.",
-        "localized": {
-          "ja": {
-            "label": "次元数",
-            "help": "結果に要求する次元数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1057,17 +1013,10 @@
         "order": 4,
         "label": "Supplementary variables",
         "help": "One-based variable indices treated as supplementary.",
-        "localized": {
-          "ja": {
-            "label": "補助変数",
-            "help": "補助として扱う変数の 1 始まりのインデックスです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1079,17 +1028,10 @@
         "order": 5,
         "label": "Active categories",
         "help": "One-based category indices in variable/level order to include in the active analysis.",
-        "localized": {
-          "ja": {
-            "label": "有効なカテゴリ",
-            "help": "有効な分析に含める、変数と水準の順序におけるカテゴリの 1 始まりのインデックスです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1101,17 +1043,10 @@
         "order": 6,
         "label": "Include indicator matrix",
         "help": "Whether to include the indicator matrix in the result.",
-        "localized": {
-          "ja": {
-            "label": "指示行列を含める",
-            "help": "結果に指示行列を含めるかどうかです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1123,17 +1058,10 @@
         "order": 7,
         "label": "Label separator",
         "help": "Separator used when constructing category labels.",
-        "localized": {
-          "ja": {
-            "label": "ラベル区切り文字",
-            "help": "カテゴリラベルの作成に使用する区切り文字です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

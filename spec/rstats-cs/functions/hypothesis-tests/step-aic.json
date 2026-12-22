@@ -917,17 +917,10 @@
         "order": 1,
         "label": "Start model",
         "help": "The start model: a fit of {@link lm} or {@link glm} with a formula.",
-        "localized": {
-          "ja": {
-            "label": "開始モデル",
-            "help": "開始モデルです: 式で当てはめた {@link lm} または {@link glm} です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -939,17 +932,10 @@
         "order": 2,
         "label": "Data frame",
         "help": "The data frame the fit was made from.",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "当てはめに使ったデータフレームです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -961,17 +947,10 @@
         "order": 3,
         "label": "Model scope",
         "help": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped.",
-        "localized": {
-          "ja": {
-            "label": "モデルの範囲",
-            "help": "モデルの範囲です: 最大のモデルの片側の式 (`\"~ x1 + x2 + f\"`)、または `{ lower, upper }` (どちらも省略でき、lower の既定は項なし、upper の既定は開始モデル)。scope がなければ、開始モデルの項を除くことだけができます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -983,50 +962,26 @@
         "order": 4,
         "label": "Search direction",
         "help": "`\"both\"` (default), `\"backward\"` or `\"forward\"`.",
-        "localized": {
-          "ja": {
-            "label": "探索の方向",
-            "help": "`\"both\"` (既定)、`\"backward\"` または `\"forward\"`。"
-          }
-        },
         "choices": [
           {
             "value": "both",
             "help": "Add and drop terms at each step (default)",
-            "localized": {
-              "ja": {
-                "help": "各段階で項を追加も削除もする (既定)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "backward",
             "help": "Only drop terms from the start model",
-            "localized": {
-              "ja": {
-                "help": "開始モデルから項を削除するだけ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "forward",
             "help": "Only add terms to the start model",
-            "localized": {
-              "ja": {
-                "help": "開始モデルに項を追加するだけ"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1035,7 +990,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1047,17 +1001,10 @@
         "order": 5,
         "label": "Penalty weight k",
         "help": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
-        "localized": {
-          "ja": {
-            "label": "罰則の重み k",
-            "help": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1069,17 +1016,10 @@
         "order": 6,
         "label": "Known scale",
         "help": "A known residual variance (lm: the criterion is Mallows' Cp) or dispersion (glm: the moves are chosen by the AIC\ncolumns of {@link drop1} and {@link add1} with this scale, while the path's AIC is the fit's own, as in R).\nDefault 0.",
-        "localized": {
-          "ja": {
-            "label": "既知のスケール",
-            "help": "既知の残差分散 (lm: 規準は Mallows の Cp) または分散パラメータ (glm: 動きは、この scale での {@link drop1} と {@link add1} の AIC の列で選ばれ、経路の AIC は R と同じく当てはめ自身のものです) です。既定は 0 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1091,17 +1031,10 @@
         "order": 7,
         "label": "Maximum moves",
         "help": "The largest number of moves. Default 1000.",
-        "localized": {
-          "ja": {
-            "label": "動きの最大回数",
-            "help": "動きの最大の回数です。既定は 1000。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

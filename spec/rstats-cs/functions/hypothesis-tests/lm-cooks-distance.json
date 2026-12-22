@@ -82,16 +82,10 @@
         "order": 1,
         "label": "Linear model fit",
         "help": "Result returned by {@link lm }.",
-        "localized": {
-          "ja": {
-            "label": "線形モデルの当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -111,15 +111,9 @@
         "widget": "model-result-picker",
         "order": 1,
         "label": "Network meta-analysis fit",
-        "localized": {
-          "ja": {
-            "label": "ネットワークメタ分析の当てはめ結果"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

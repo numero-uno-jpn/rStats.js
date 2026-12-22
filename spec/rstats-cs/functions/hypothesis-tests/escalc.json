@@ -1125,180 +1125,96 @@
         "order": 1,
         "label": "Effect size measure",
         "help": "One of RR, OR, RD, MD, SMD or ZCOR.",
-        "localized": {
-          "ja": {
-            "label": "効果量の種類",
-            "help": "RR、OR、RD、MD、SMD、ZCOR のいずれかです。"
-          }
-        },
         "choices": [
           {
             "value": "SMD",
             "help": "Standardized mean difference from group means and SDs",
-            "localized": {
-              "ja": {
-                "help": "群の平均と標準偏差からの標準化平均差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "RR",
             "help": "Risk ratio from a 2x2 table",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのリスク比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "OR",
             "help": "Odds ratio from a 2x2 table",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのオッズ比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "RD",
             "help": "Risk difference from a 2x2 table",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からのリスク差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PETO",
             "help": "Peto's odds ratio from a 2x2 table",
-            "localized": {
-              "ja": {
-                "help": "2x2 表からの Peto のオッズ比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "IRR",
             "help": "Incidence rate ratio from event counts and person-times",
-            "localized": {
-              "ja": {
-                "help": "イベント数と人時からの発生率比"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "IRD",
             "help": "Incidence rate difference from event counts and person-times",
-            "localized": {
-              "ja": {
-                "help": "イベント数と人時からの発生率差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PLO",
             "help": "Logit-transformed single-group proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の割合のロジット変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PLN",
             "help": "Log-transformed single-group proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の割合の対数変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "PR",
             "help": "Untransformed single-group proportion",
-            "localized": {
-              "ja": {
-                "help": "1 群の割合 (無変換)"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "IRLN",
             "help": "Log-transformed single-group incidence rate",
-            "localized": {
-              "ja": {
-                "help": "1 群の発生率の対数変換"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "MD",
             "help": "Raw mean difference from group means and SDs",
-            "localized": {
-              "ja": {
-                "help": "群の平均と標準偏差からの平均差"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "ZCOR",
             "help": "Fisher z-transformed correlation",
-            "localized": {
-              "ja": {
-                "help": "Fisher z 変換した相関"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1307,7 +1223,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1319,17 +1234,10 @@
         "order": 2,
         "label": "Events in group 1",
         "help": "The 2x2 tables (RR, OR, RD, PETO): events of group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 のイベント数",
-            "help": "2x2 表 (RR、OR、RD、PETO): 群 1 のイベント数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1341,17 +1249,10 @@
         "order": 3,
         "label": "Non-events in group 1",
         "help": "The 2x2 tables: non-events of group 1.",
-        "localized": {
-          "ja": {
-            "label": "群 1 の非イベント数",
-            "help": "2x2 表: 群 1 の非イベント数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1363,17 +1264,10 @@
         "order": 4,
         "label": "Events in group 2",
         "help": "The 2x2 tables: events of group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 のイベント数",
-            "help": "2x2 表: 群 2 のイベント数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1385,17 +1279,10 @@
         "order": 5,
         "label": "Non-events in group 2",
         "help": "The 2x2 tables: non-events of group 2.",
-        "localized": {
-          "ja": {
-            "label": "群 2 の非イベント数",
-            "help": "2x2 表: 群 2 の非イベント数です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1407,17 +1294,10 @@
         "order": 6,
         "label": "Mean of group 1",
         "help": "The means of group 1 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 1 の平均",
-            "help": "群 1 の平均です (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1429,17 +1309,10 @@
         "order": 7,
         "label": "SD of group 1",
         "help": "The standard deviations of group 1 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 1 の標準偏差",
-            "help": "群 1 の標準偏差です (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1451,17 +1324,10 @@
         "order": 8,
         "label": "Size of group 1",
         "help": "The sizes of group 1 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 1 の大きさ",
-            "help": "群 1 の大きさです (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1473,17 +1339,10 @@
         "order": 9,
         "label": "Mean of group 2",
         "help": "The means of group 2 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 の平均",
-            "help": "群 2 の平均です (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1495,17 +1354,10 @@
         "order": 10,
         "label": "SD of group 2",
         "help": "The standard deviations of group 2 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 の標準偏差",
-            "help": "群 2 の標準偏差です (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1517,17 +1369,10 @@
         "order": 11,
         "label": "Size of group 2",
         "help": "The sizes of group 2 (MD, SMD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 の大きさ",
-            "help": "群 2 の大きさです (MD、SMD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1539,17 +1384,10 @@
         "order": 12,
         "label": "Correlations",
         "help": "The correlations (ZCOR).",
-        "localized": {
-          "ja": {
-            "label": "相関係数",
-            "help": "相関係数です (ZCOR)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1561,17 +1399,10 @@
         "order": 13,
         "label": "Sample or group sizes",
         "help": "The sample sizes (ZCOR), or the group sizes of single groups (PLO; an alternative to `mi`).",
-        "localized": {
-          "ja": {
-            "label": "標本サイズまたは群の大きさ",
-            "help": "標本サイズです (ZCOR)、または 1 群の群の大きさです (PLO。`mi` の代わり)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1583,17 +1414,10 @@
         "order": 14,
         "label": "Events in group 1",
         "help": "Events of group 1 (IRR, IRD).",
-        "localized": {
-          "ja": {
-            "label": "群 1 のイベント数",
-            "help": "群 1 のイベント数です (IRR、IRD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1605,17 +1429,10 @@
         "order": 15,
         "label": "Person-time of group 1",
         "help": "Person-times of group 1 (IRR, IRD).",
-        "localized": {
-          "ja": {
-            "label": "群 1 の人時",
-            "help": "群 1 の人時です (IRR、IRD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1627,17 +1444,10 @@
         "order": 16,
         "label": "Events in group 2",
         "help": "Events of group 2 (IRR, IRD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 のイベント数",
-            "help": "群 2 のイベント数です (IRR、IRD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1649,17 +1459,10 @@
         "order": 17,
         "label": "Person-time of group 2",
         "help": "Person-times of group 2 (IRR, IRD).",
-        "localized": {
-          "ja": {
-            "label": "群 2 の人時",
-            "help": "群 2 の人時です (IRR、IRD)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1671,17 +1474,10 @@
         "order": 18,
         "label": "Events in single group",
         "help": "Events of single groups (PLO, IRLN).",
-        "localized": {
-          "ja": {
-            "label": "1 群のイベント数",
-            "help": "1 群のイベント数です (PLO、IRLN)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1693,17 +1489,10 @@
         "order": 19,
         "label": "Non-events in single group",
         "help": "Non-events of single groups (PLO; or give `ni`, the group sizes).",
-        "localized": {
-          "ja": {
-            "label": "1 群の非イベント数",
-            "help": "1 群の非イベント数です (PLO。または群の大きさ `ni` を与えます)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1715,17 +1504,10 @@
         "order": 20,
         "label": "Person-time of single group",
         "help": "Person-times of single groups (IRLN).",
-        "localized": {
-          "ja": {
-            "label": "1 群の人時",
-            "help": "1 群の人時です (IRLN)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1737,17 +1519,10 @@
         "order": 21,
         "label": "Amount added to cells",
         "help": "The amount added to the cells of the tables (default 1/2).",
-        "localized": {
-          "ja": {
-            "label": "セルに加える量",
-            "help": "表のセルに加える量です (既定 1/2)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1759,63 +1534,33 @@
         "order": 22,
         "label": "Tables receiving the addition",
         "help": "When `add` is added: to the tables with a zero cell, to all, to all if any has one, or never (default \"only0\").",
-        "localized": {
-          "ja": {
-            "label": "加算の対象となる表",
-            "help": "`add` を加える対象です: ゼロセルのある表のみ、すべての表、いずれかにゼロセルがあればすべての表、またはなし (既定 \"only0\")。"
-          }
-        },
         "choices": [
           {
             "value": "none",
             "help": "Never add the amount to any table",
-            "localized": {
-              "ja": {
-                "help": "どの表にも加えない"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "all",
             "help": "Add the amount to all tables",
-            "localized": {
-              "ja": {
-                "help": "すべての表に加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "only0",
             "help": "Add the amount only to tables with a zero cell",
-            "localized": {
-              "ja": {
-                "help": "ゼロセルのある表のみに加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "if0all",
             "help": "Add to all tables if any table has a zero cell",
-            "localized": {
-              "ja": {
-                "help": "いずれかにゼロセルがあればすべての表に加える"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -1824,7 +1569,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1836,17 +1580,10 @@
         "order": 23,
         "label": "Drop double-zero tables",
         "help": "Drop the tables with no events (or only events) in both groups (default true).",
-        "localized": {
-          "ja": {
-            "label": "両群ゼロの表を除外",
-            "help": "両群ともイベントがない (またはすべてイベントである) 表を除きます (既定 true)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

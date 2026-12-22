@@ -338,16 +338,10 @@
         "order": 1,
         "label": "Number of draws",
         "help": "Number of random statistics to generate.",
-        "localized": {
-          "ja": {
-            "label": "乱数の個数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -359,16 +353,10 @@
         "order": 2,
         "label": "Sample sizes",
         "help": "Sample sizes of the groups in the two-sample Smirnov statistic.",
-        "localized": {
-          "ja": {
-            "label": "標本サイズ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -380,17 +368,10 @@
         "order": 3,
         "label": "Pooled data",
         "help": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
-        "localized": {
-          "ja": {
-            "label": "合併データ",
-            "help": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -402,50 +383,26 @@
         "order": 4,
         "label": "Alternative",
         "help": "The statistic, as in {@link psmirnov}.",
-        "localized": {
-          "ja": {
-            "label": "対立仮説",
-            "help": "統計量の種類です。{@link psmirnov} と同じです。"
-          }
-        },
         "choices": [
           {
             "value": "two.sided",
             "help": "Two-sided statistic (the two-sample Smirnov statistic)",
-            "localized": {
-              "ja": {
-                "help": "両側の統計量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "less",
             "help": "One-sided statistic; draws use the rows swapped",
-            "localized": {
-              "ja": {
-                "help": "片側の統計量。行を入れ替えて引く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "greater",
             "help": "One-sided statistic for the greater alternative",
-            "localized": {
-              "ja": {
-                "help": "大きい側の片側統計量"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -454,7 +411,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

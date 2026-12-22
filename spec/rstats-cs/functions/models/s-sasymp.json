@@ -177,16 +177,10 @@
         "order": 1,
         "label": "Predictor values",
         "help": "Predictor values.",
-        "localized": {
-          "ja": {
-            "label": "入力値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -198,16 +192,10 @@
         "order": 2,
         "label": "Asymptote",
         "help": "Horizontal asymptote as the predictor increases.",
-        "localized": {
-          "ja": {
-            "label": "漸近値"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -219,16 +207,10 @@
         "order": 3,
         "label": "Response at zero",
         "help": "Model response at input equal to zero.",
-        "localized": {
-          "ja": {
-            "label": "入力ゼロ時の応答"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -240,16 +222,10 @@
         "order": 4,
         "label": "Log rate constant",
         "help": "Log rate constant controlling the approach to the asymptote.",
-        "localized": {
-          "ja": {
-            "label": "対数速度定数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

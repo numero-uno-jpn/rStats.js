@@ -55,6 +55,8 @@ Each line: where it was found, the case, what R does, the block that takes it.
     which would change what null means there. Do not run it in write mode for 1.48.0. P9: add by hand the lines the new
     exports need (concordance: time, x and options.weights; lmer: options.start), with a test of null; the tool's rules
     are for a later version.
+  - Later (dev/usage-na): the tool writes only with --write, keeps lines and imports at their place; what still
+    differs waits for the user (experiments/usage-na/log.md).
 - **From B3b (experiments/w148/b3b/log.md, 残り):**
   - A2: UNRESOLVED-B3b-1, glmer's PIRLS or minimisation does not end on extreme responses (100 times the median) or
     weights (1e8): inverse.gaussian sqrt/log, gaussian sqrt/logit, Gamma cloglog/logit (3 experiments).

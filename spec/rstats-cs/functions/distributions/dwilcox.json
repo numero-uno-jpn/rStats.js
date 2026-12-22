@@ -295,16 +295,10 @@
         "order": 1,
         "label": "Evaluation points",
         "help": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
-        "localized": {
-          "ja": {
-            "label": "評価点"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -316,16 +310,10 @@
         "order": 2,
         "label": "First sample size",
         "help": "- Size of the first sample.",
-        "localized": {
-          "ja": {
-            "label": "第1標本の大きさ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -337,16 +325,10 @@
         "order": 3,
         "label": "Second sample size",
         "help": "- Size of the second sample.",
-        "localized": {
-          "ja": {
-            "label": "第2標本の大きさ"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -358,17 +340,10 @@
         "order": 4,
         "label": "Log scale",
         "help": "If `true`, return the log of the density (or probability). Default `false`.",
-        "localized": {
-          "ja": {
-            "label": "対数スケール",
-            "help": "`true` の場合は、密度 (または確率) の対数を返します。既定は `false`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

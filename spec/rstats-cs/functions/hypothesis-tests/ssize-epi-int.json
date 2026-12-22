@@ -475,17 +475,10 @@
         "order": 1,
         "label": "Power",
         "help": "the power",
-        "localized": {
-          "ja": {
-            "label": "検出力",
-            "help": "検出力"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -497,17 +490,10 @@
         "order": 2,
         "label": "Interaction hazard ratio",
         "help": "the hazard ratio of the interaction",
-        "localized": {
-          "ja": {
-            "label": "交互作用のハザード比",
-            "help": "交互作用のハザード比"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -519,17 +505,10 @@
         "order": 3,
         "label": "Death proportion",
         "help": "the proportion of subjects who die of the disease of interest",
-        "localized": {
-          "ja": {
-            "label": "死亡割合",
-            "help": "関心のある病気で死亡する対象者の割合"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -541,17 +520,10 @@
         "order": 4,
         "label": "Covariate specification",
         "help": "`{ p, G, rho2 }`, `{ p00, p01, p10, p11 }` or `{ mya, myb, myc, myd }`",
-        "localized": {
-          "ja": {
-            "label": "共変量の指定",
-            "help": "`{ p, G, rho2 }`、`{ p00, p01, p10, p11 }`、または `{ mya, myb, myc, myd }`"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -563,17 +535,10 @@
         "order": 5,
         "label": "Significance level",
         "help": "The type I error rate of the two-sided test. Default 0.05.",
-        "localized": {
-          "ja": {
-            "label": "有意水準",
-            "help": "両側検定の第 1 種の過誤の確率です。既定値は 0.05 です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

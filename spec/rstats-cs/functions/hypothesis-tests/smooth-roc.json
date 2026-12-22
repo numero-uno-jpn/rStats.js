@@ -1038,17 +1038,10 @@
         "order": 1,
         "label": "ROC curve",
         "help": "A curve from {@link roc }.",
-        "localized": {
-          "ja": {
-            "label": "ROC 曲線",
-            "help": "{@link roc} から得られる曲線です。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1060,17 +1053,10 @@
         "order": 2,
         "label": "Smoothing method",
         "help": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
-        "localized": {
-          "ja": {
-            "label": "平滑化の方法",
-            "help": "`\"binormal\"` (既定) または `\"density\"` です。省略形も受け付けます。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1082,17 +1068,10 @@
         "order": 3,
         "label": "Number of points",
         "help": "The number of points of the smoothed curve (besides its two ends). Default `512`.",
-        "localized": {
-          "ja": {
-            "label": "点の数",
-            "help": "平滑化した曲線の点の数です (両端を除く)。既定は `512`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1104,17 +1083,10 @@
         "order": 4,
         "label": "Bandwidth",
         "help": "`\"density\"`: the bandwidth, a positive number or the rule `\"nrd0\"` (default) or `\"nrd\"`, applied to all the\nobservations together (as pROC).",
-        "localized": {
-          "ja": {
-            "label": "バンド幅",
-            "help": "`\"density\"`: バンド幅です。正の数、または規則 `\"nrd0\"` (既定) か `\"nrd\"` で、すべての観測値をまとめて\n当てはめます (pROC と同じ)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1126,17 +1098,10 @@
         "order": 5,
         "label": "Bandwidth adjustment",
         "help": "`\"density\"`: the bandwidth is multiplied by `adjust` (R's density). Default `1`.",
-        "localized": {
-          "ja": {
-            "label": "バンド幅の調整",
-            "help": "`\"density\"`: バンド幅に `adjust` を掛けます (R の density)。既定は `1`。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1148,17 +1113,10 @@
         "order": 6,
         "label": "Kernel",
         "help": "`\"density\"`: the kernel of R's density (default `\"gaussian\"`).",
-        "localized": {
-          "ja": {
-            "label": "カーネル",
-            "help": "`\"density\"`: R の density のカーネルです (既定は `\"gaussian\"`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1170,16 +1128,10 @@
         "order": 7,
         "label": "Density family",
         "help": "`\"fitdistr\"`: the density fitted by maximum likelihood to the controls and to the cases, as MASS's `fitdistr`'s\n`densfun`: `\"normal\"` (default), `\"logistic\"`, `\"lognormal\"`, `\"exponential\"`, `\"gamma\"`, `\"weibull\"`, `\"cauchy\"`,\n`\"geometric\"` or `\"poisson\"`.",
-        "localized": {
-          "ja": {
-            "label": "分布族"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1191,16 +1143,10 @@
         "order": 8,
         "label": "Density of controls",
         "help": "`\"fitdistr\"`: the density of the controls (default `density`).",
-        "localized": {
-          "ja": {
-            "label": "対照群の分布族"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -1212,16 +1158,10 @@
         "order": 9,
         "label": "Density of cases",
         "help": "`\"fitdistr\"`: the density of the cases (default `density`).",
-        "localized": {
-          "ja": {
-            "label": "症例群の分布族"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

@@ -118,16 +118,10 @@
         "order": 1,
         "label": "Numerator",
         "help": "Numerator scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "分子"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -139,16 +133,10 @@
         "order": 2,
         "label": "Denominator",
         "help": "Denominator scalar, vector, or matrix operand.",
-        "localized": {
-          "ja": {
-            "label": "分母"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

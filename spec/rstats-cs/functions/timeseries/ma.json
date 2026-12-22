@@ -322,16 +322,10 @@
         "order": 1,
         "label": "Time series",
         "help": "Numeric time series to smooth.",
-        "localized": {
-          "ja": {
-            "label": "時系列"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -343,16 +337,10 @@
         "order": 2,
         "label": "Window order",
         "help": "Moving-average window length.",
-        "localized": {
-          "ja": {
-            "label": "移動平均の次数"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -363,15 +351,9 @@
         "widget": "checkbox",
         "order": 3,
         "label": "Centred average",
-        "localized": {
-          "ja": {
-            "label": "中心化"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },

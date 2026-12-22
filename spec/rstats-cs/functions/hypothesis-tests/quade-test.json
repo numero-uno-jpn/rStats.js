@@ -607,17 +607,10 @@
         "order": 1,
         "label": "Block-by-treatment matrix",
         "help": "Blocks as rows, treatments as columns. Rows with a missing value are dropped.\n\nThere is also a formula form, `quadeTest(\"y ~ w | b\", data)` (next overload).",
-        "localized": {
-          "ja": {
-            "label": "ブロック×処理の行列",
-            "help": "ブロックを行、処理を列とします。欠測値を含む行は除かれます。\n\n式を使う形式もあります: `quadeTest(\"y ~ w | b\", data)` (次のオーバーロード)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -629,17 +622,10 @@
         "order": 2,
         "label": "Formula",
         "help": "`\"y ~ w | b\"` (one variable on each side of `|`).",
-        "localized": {
-          "ja": {
-            "label": "式",
-            "help": "`\"y ~ w | b\"` (`|` の両側にそれぞれ 1 つの変数)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -651,17 +637,10 @@
         "order": 3,
         "label": "Data frame",
         "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
-        "localized": {
-          "ja": {
-            "label": "データフレーム",
-            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
-          }
-        },
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
@@ -673,37 +652,19 @@
         "order": 4,
         "label": "Missing-value action",
         "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
-        "localized": {
-          "ja": {
-            "label": "欠測値の扱い",
-            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
-          }
-        },
         "choices": [
           {
             "value": "omit",
             "help": "Drop rows with missing values in the formula variables",
-            "localized": {
-              "ja": {
-                "help": "式の変数に欠測値がある行を除く"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           },
           {
             "value": "fail",
             "help": "Throw an error when any formula variable is missing",
-            "localized": {
-              "ja": {
-                "help": "式の変数に欠測値があればエラーにする"
-              }
-            },
             "provenance": {
-              "help": "llm",
-              "localized": "llm"
+              "help": "llm"
             }
           }
         ],
@@ -712,7 +673,6 @@
           "choices": "llm",
           "help": "tsdoc",
           "label": "llm",
-          "localized": "llm",
           "order": "scaffold",
           "widget": "scaffold"
         },
