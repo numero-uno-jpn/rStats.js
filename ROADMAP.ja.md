@@ -29,6 +29,13 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.48.0: 1.47.0 の残り (briefs/w148/plan.ja.md)。rStats Studio の要望 (`cor`・`cov`・`covWt` のデータフレーム、ネットワーク・メタ分析の
+逆変換、`grubbsTest` の両側の p)、lme4・lmerTest の選択肢と関数 (`weights`・`offset`・`subset`・`control`・`start`・Kenward-Roger・`ranova`・`lsMeans`・
+`lmerStep`)、Cox モデルの残差・正確な同順位・concordance と、層と計数過程の当てはめからの曲線、pROC の `ci.se`・`ci.sp`・`ci.thresholds`、
+metafor の rma.mh・rma.peto の 1 つ抜きと累積の分析、R のほかの乱数の種類と分布の関数の引数の使い回し、wilcox.test の同順位のある正確な区間を
+R-devel に、forecast 9.1.0。対応しない項目の台帳に残っていたものはユーザーの決定で絞り、ほかは「対応しない」で閉じた。差異 D1555〜D1593。
+experiments/w148-log.md。
+
 1.47.0: 当面の完成版 (briefs/w147/completion-plan.ja.md)。警告の 8 言語の訳 (`translateWarning`、`format` の警告の一覧) と
 APA 形式の結果の文 (`report`)。R との照合で残っていた誤りと数の違いを直し、乱数の照合の UNRESOLVED の差は、直すか理由つきで
 記録するか絞り込んだ。照合の一覧のすべての選択肢と値を新しい分野 `gaps` で R と照合し、rStats-CS の説明を埋めた。差異 D1495〜D1554。
