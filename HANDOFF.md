@@ -15,11 +15,11 @@ fuzz1351-mixed-w148-post-large が docker の 6 GB で落ちた)。ユーザー�
 しない (訳は Claude か Sonnet のエージェント)。エージェントは Sonnet 5.5 で 1 体ずつ、雛形 experiments/w148/request-agent-template.ja.md。
 
 **次にやること (公開の手順 3〜7):**
-1. ユーザーが main に push (`git push origin <sha>:refs/heads/main`、sha は `git commit-tree dev/1.48^{tree} -p origin/main -F <文>` で作った公開のコミット)。
-   dev/1.48 も origin に push (rStats Studio が読むため)。CI (約 25 分) を待つ。fuzz1351-mixed-w148-post-large (約 3.9 GB) が CI で落ちたら、その試験の n を見直す
+1. **済み (2026-12-22 20:08):** ユーザーが main に push (公開のコミット 4443b3b46 = dev/1.48 の de42a6dfc の tree) と dev/1.48 の push。
+   **CI は run 51042110542** (`gh run view 51042110542`)。セッション 92 は CI の途中で終わった (Claude Code の更新)。fuzz1351-mixed-w148-post-large (約 3.9 GB) が CI で落ちたら、その試験の n を見直す
 2. CI が緑ならタグ v1.48.0 を Claude が付けて push、ユーザーが `npm stage approve <id>`
 3. 公開後の確認: experiments/w147/release/ の cdn-check.py・live-demo.mjs (版を 1.48.0 に)、Pages の API 英日
-4. archive/w-1.48 のタグ、Issue #597 を閉じる、HANDOFF に公開の記録、手元の dev/w148-* (b3b・b4・b7・b5・b2・b6・b1・b10a〜b10d・p9a・p9b) と worktree w148a は聞いてから消す
+4. archive/w-1.48 のタグ、Issue #597 を閉じる、HANDOFF に公開の記録、手元の dev/w148-* 13 本は消した (ユーザーの指示 2026-12-22)、worktree w148a は dev/1.48 で detached (消すのは聞いてから)
 5. rstats-ui 0.4.0: メタデータは公開済みのタグからしか作れない (scripts/build-metadata.mjs --ref v1.48.0)。新しい文の 7 言語は Sonnet のエージェントで訳す
    (scripts/translate-locales.mjs は OpenRouter を呼ぶので使わない)、peer を ^1.48.0、KNOWN_FAILURES を見直す
 6. 次の版の候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)

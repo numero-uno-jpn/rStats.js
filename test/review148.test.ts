@@ -13,7 +13,7 @@ describe("1.48.0's review", () => {
     expect(() => bootMerLmer(fit, (f) => f.fixef, { nsim: 2, seed: 1, type: "semi" as never })).toThrow(/'type' should be one of/);
   });
   it("F3: subset: undefined is the default", () => {
-    expect(lmer("y ~ x + (1 | g)", d, { subset: undefined }).fixef).toEqual(lmer("y ~ x + (1 | g)", d).fixef);
+    expect(lmer("y ~ x + (1 | g)", d, { subset: undefined } as never).fixef).toEqual(lmer("y ~ x + (1 | g)", d).fixef);
   });
   it("F4: stlm's lower-case non-seasonal etsModel gives no warning", () => {
     const y = [160.1, 129.7, 84.8, 120.1, 160.1, 124.9, 84.8, 116.9, 169.7, 140.9, 89.7, 123.3, 187.3, 144.1, 92.9, 120.1, 176.1, 147.3, 89.7, 123.3];

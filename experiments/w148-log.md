@@ -157,3 +157,5 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - 最終の全体の試験 Node 22: 14471 件のうち通過 14420、失敗 0。
 - Linux x86_64 Node 24 (変わった試験 92 ファイル、レビューの直しの前の木で、4886 秒): 89 ファイル通過。失敗 3 はエミュレーションの時間切れ (autoArima の nottem・usacc_full 300 秒、rmamv135 の大きな当てはめ 60 秒)、エラー 1 は fuzz1351-mixed-w148-post-large のワーカーの SIGKILL (docker の 6 GB に重いワーカーが重なった)。数の違いによる失敗は 0。post-large とレビューで直した 8 ファイルを流し直し中。
 - Linux の流し直し (レビューで直した 8 ファイル): すべて通過。fuzz1351-mixed-w148-post-large は Linux の docker (6 GB) でワーカーが SIGKILL (2 回)。Mac での最大の記憶は約 3.9 GB (n = 10000 の Kenward-Roger)。CI は公開リポジトリの ubuntu-latest (16 GB) なので通る見込み。CHANGELOG の日付を 2026-12-22 に。
+- 手元の作業ブランチ dev/w148-* 13 本を消した (ユーザーの指示、すべて dev/1.48 に取り込み済みを確かめた)。worktree w148a は dev/1.48 で detached。
+- **main の CI (run 51042110542) が型検査で落ちた:** test/review148.test.ts の `{ subset: undefined }` が exactOptionalPropertyTypes に合わない (レビューの直しの試験を足した後に `npm run typecheck` を流していなかった)。`as never` にして typecheck・spec:validate・試験を確かめ、main に直しのコミットを載せる。
