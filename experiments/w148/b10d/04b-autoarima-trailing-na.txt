@@ -1,0 +1,5 @@
+20.1 NA -> 0,0,0  nobs 1 sigma2 404.01 
+NA 20.1 -> 0,0,0 20.1 nobs 1 sigma2 0 
+NA 20.1 NA -> 0,0,0  nobs 1 sigma2 404.01 
+20.1 NA 20.1 NA NA -> 0,0,0  nobs 2 sigma2 404.01 
+1 NA 3 -> 0,0,0 2 nobs 2 sigma2 2 

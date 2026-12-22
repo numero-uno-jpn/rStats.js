@@ -1,0 +1,17 @@
+one 5 order 0,0,0 coef intercept 5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast 5 5 lower80 5 5 
+one -2.5 order 0,0,0 coef intercept -2.5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast -2.5 -2.5 lower80 -2.5 -2.5 
+one 5 + NA order 0,0,0 coef intercept 5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast 5 5 lower80 5 5 
+two order 0,0,0 coef intercept 4 sigma2 2 loglik -2.83787706640935 aic 9.67575413281869 aicc -2.32424586718131 
+   forecast 4 4 lower80 2.18761239512635 2.18761239512635 
+three order 0,0,0 coef intercept 3.99999999998846 sigma2 1 loglik -3.64861793745177 aic 11.2972358749035 aicc Inf 
+   forecast 3.99999999998846 3.99999999998846 lower80 2.71844843444386 2.71844843444386 
+one, seasonal ts order 0,0,0 coef intercept 5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast 5 5 lower80 5 5 
+one 5, stepwise FALSE order 0,0,0 coef intercept 5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast 5 5 lower80 5 5 
+one 5, lambda 0 order 0,0,0 coef intercept 5 sigma2 0 loglik Inf aic -Inf aicc -Inf 
+   forecast 5 5 lower80 5 5 
+zero ERROR: 'ts' object must have one or more observations 

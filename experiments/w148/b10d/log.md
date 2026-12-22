@@ -14,3 +14,8 @@
 - R 9.1.0 (03-ets-model-string, 03b): 3 文字目が N でなければ警告 "The ETS model must be non-seasonal, ignoring the specified seasonal component." して N にする (AAA→AAN、ZZZ→ZZN、MNA→MNN)。4 文字の "MAdN" は警告の後 ets の "`model` must be a three-character string or the output of a previous call to `ets()`." で止まる。
 - 実装: src/timeseries/forecastDispatch.ts stlm、src/timeseries/ets.ts (長さ 3 でないモデルの文言)。test/stlmSeasonalModel148.test.ts。stlm の groups を --write-factors で更新 (timeseries.json の stlm だけ残した)。
 - 注: ZZN など季節なしでも rStats.js の ets は R より loglik が高い (-150.17 対 -150.21)。触っていない。
+
+## 4. 1 つの値の autoArima (済)
+- R 9.1.0 (04, 04b, 04c): 1 つの値は定数の系列として ARIMA(0,0,0) (平均 = その値、sigma2 0、loglik Inf、予測は値のまま)。その後ろに NA があるときは平均なしの ARIMA(0,0,0) (sigma2 = 値の 2 乗)。観測が 0 個はエラー。
+- 実装: src/timeseries/autoArima.ts (観測 1 個の分岐と sigma2 0)。test/check1351Fixes-p2f.test.ts の「1 つの値はエラー」を R の値に直した。
+- 残り (4c で見つけた別の件、触っていない): 定数の系列に内部・末尾の NA があるとき (5, NA, 5, 5 や 20.1, 20.1, NA) R は平均なしの ARIMA(0,0,0) (sigma2 25 や 404.01) を当てはめ、rStats.js は平均つきの定数の系列 (sigma2 0)。差異の DB に記録。

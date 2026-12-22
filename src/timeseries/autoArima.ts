@@ -146,11 +146,19 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before
   // any option is used (the differencing orders, xreg and lambda ignored; experiments/fuzz1351-timeseries-fcarima.json)
   const obs = x.filter(Number.isFinite);
-  // R: "Not enough data to proceed." for one observed value (experiments/fuzz1351-timeseries-fcarima.json)
-  if (obs.length < 2) throw new RangeError("Not enough data to proceed.");
+  // forecast 9.1.0 fits one observed value as a constant series, ARIMA(0,0,0) with the value as its mean (9.0.2 stopped
+  // with "Not enough data to proceed."; B10d: experiments/w148/b10d/04-autoarima-short.txt); none is an error
+  if (obs.length < 1) throw new RangeError("Not enough data to proceed.");
+  // one observed value with a missing value after it: forecast fits ARIMA(0,0,0) without a mean (sigma2 = the value
+  // squared, 9.1.0: experiments/w148/b10d/04b-autoarima-trailing-na.txt)
+  if (obs.length === 1 && x.findIndex(Number.isFinite) < x.length - 1) {
+    const fit = forecastArimaFixed(x, { frequency: m, includeConstant: false }, []);
+    return reported("autoArima", { ...arimaFields(fit), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: false, ic: fit.aicc }] });
+  }
   if (obs.every((v) => v === obs[0])) {
     const fit = forecastArimaFixed(x, { frequency: m, includeConstant: true }, [obs[0]!]);
-    return reported("autoArima", { ...arimaFields(fit), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
+    // (one observed value: the variance of its one residual is 0 in R, NaN from the degrees of freedom here)
+    return reported("autoArima", { ...arimaFields(fit), ...(obs.length === 1 ? { sigma2: 0 } : {}), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
   }
   // R's errors for a negative d or one between 0 and 1 (no model found; "bad value for 'lag' or 'differences'"), and a
   // fraction above 1 truncated by R's differences (experiments/check1351-p2k-autoarima-probe1.txt); D the same where

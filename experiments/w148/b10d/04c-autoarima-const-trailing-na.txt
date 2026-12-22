@@ -1,0 +1,4 @@
+20.1 20.1 NA -> 0,0,0  nobs 2 sigma2 404.01 loglik -8.83931669653941 
+5 5 5 NA NA -> 0,0,0  nobs 3 sigma2 25 loglik -9.08512933691632 
+NA 5 5 5 -> 0,0,0 5 nobs 3 sigma2 0 loglik Inf 
+5 NA 5 5 -> 0,0,0  nobs 3 sigma2 25 loglik -9.08512933691632 
