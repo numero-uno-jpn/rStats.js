@@ -35,6 +35,10 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - **token の節約 (ユーザー、2026-12-22): 比較的単純で外注できるものは OpenRouter の haiku 5.5 へ。** B4 から、エージェントは日本語の文を書かず印
   `[ja-todo]` つきの英語を入れる (差異の DB の ja、docs/ja/r-functions.json。雛形に書いた)。取り込みの後に Claude が haiku でまとめて訳す
   (道具は B4 の取り込みのときに作る: translate-api-ja.mjs と同じ作り、印のある項目だけ)。P9 で印 0 を確かめる。
+- **エージェントの効率 (ユーザーの決定 2026-12-22、B3 88 分・B3b 2 時間超と分野の fixture の作り直しに 1 時間以上かかったため):** 雛形を直した。
+  照合は新しい関数・選択肢・値を最低 1 回 (pairs・triples は todo へ)、数値を変えない選択肢は単体の試験と exempt、fixture は fuzz-fixture-splice.mjs で
+  差し込む (分野の作り直しをしない)、largeN は関数ごとに 1 件、全体の試験はエージェントが最後に 1 回 (Claude は取り込みの後に登録と網羅の試験だけ)、
+  塊ごとに約 2 時間・tool 約 150 回、ログは短く、塊を 2 段に分けない。**B4 からエージェントのモデルは Sonnet 5.5 を試す** (質は取り込みで見る)。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
 - 途中で見つけた他の塊の項目: experiments/w148/found.md。
 - **ブランチの片づけ (2026-12-22、ユーザーの決定):** archive/* のブランチ 29 本を同じ名前のタグに移した (SHA は確かめた、`git show archive/<名前>` はそのまま使える)。
@@ -410,7 +414,8 @@ briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
 - 網羅の配列 (fuzz1351): 仕様 `briefs/check-1.35.1/arrays/<name>.json` → `node scripts/fuzz-array.mjs <name>` (R のファイルの生成部分を
   書く) → R で流す → `node scripts/fuzz-array.mjs --check <name>` → 試験 (`FUZZ_FROM_EXPERIMENTS=1 FUZZ_SUMMARY=<dir>` で種類ごとに
   仕分け) → `oracle/_<name>.R` に写す → 分野ごとの fixture を `FUZZ1351_ONLY='^fuzz1351-<area>-' npm run oracle -- fuzz1351` (分野
-  全体を作り直す。regression で約 1.5 時間) → `node scripts/fuzz-fixture-check.mjs` → コミットの後に
+  全体を作り直す。regression で約 1.5 時間。**1.48.0 から: 代わりに `node scripts/fuzz-fixture-splice.mjs <name>` で実験の出力を差し込む**、R を
+  もう一度流さない) → `node scripts/fuzz-fixture-check.mjs` → コミットの後に
   `node scripts/fuzz-coverage.mjs --write-todo`。
 - 差異の DB: `node scripts/differences.mjs add --after <id> --en-file a.md --ja-file b.md classification=...`、`tag`、`set`、
   `render`、`check`。報告: `report new` → bugReport を reports.json に書く → `report repro <id>` → `render`。

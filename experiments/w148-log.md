@@ -64,3 +64,9 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   「日本語の文は書かない」を足した (B4 から): 差異の DB の ja は `- [ja-todo] <英語>`、docs/ja/r-functions.json は `"[ja-todo] <英語>"`、手引きの日本語の版は
   作らない。取り込みの後に Claude が haiku でまとめて訳す。P9 の検査に「`[ja-todo]` の印 0」を足した。一時の worktree で確かめた: 印つきの項目は
   `differences add`・`render`・`check` を通る (試験の落ちは review の未記入だけで、印とは関係ない)。
+- **ユーザーの決定 (2026-12-22): エージェントの効率の対策 1〜6 をすべて。** 原因: B3 は 88 分・tool 288 回・約 68 万 token、B3b は 2 時間を超え、そのうち
+  1 時間以上が混合の分野の fixture の作り直し (実験で流した R を分野の全部の配列ごと amd64 のエミュレーションでもう一度)、2 つ組・3 つ組の網羅で 2658 例
+  (largeN 54 件で 23 MB)、全体の試験の重複。対策: (1) 照合は新しい関数・選択肢・値を最低 1 回、pairs・triples は todo へ、数値を変えない選択肢は単体の
+  試験と exempt、(2) fixture は差し込み (新しい道具 scripts/fuzz-fixture-splice.mjs、mixed-new と linalg-fns で oracle と同じバイトを確かめた)・largeN は
+  関数ごとに 1 件、(3) 全体の試験はエージェントが最後に 1 回、Claude は取り込みの後に登録と網羅の試験だけ、(4) 塊ごとに約 2 時間・tool 約 150 回、
+  ログは短く、(5) 塊を 2 段に分けない、(6) B4 からエージェントのモデルを Sonnet 5.5 に (試し、質は取り込みで見る)。雛形 request-agent-template.ja.md を直した。
