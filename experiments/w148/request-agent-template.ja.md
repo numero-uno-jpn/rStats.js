@@ -41,7 +41,14 @@
   - fixture: 実験の R を流したら、**分野全体を `npm run oracle -- fuzz1351` で作り直さない**。実験を oracle/_<name>.R に写してから
     `node scripts/fuzz-fixture-splice.mjs <name>` で実験の出力を分野の fixture に差し込む (R をもう一度流さない。oracle と同じバイトになることは確かめてある)
 - 許容を緩めて通さない。許容を変えるときは理由を記録する
-- **試験は作業中は関係するファイルだけ。** 全体の試験 (Node 24、約 10 分、後ろで) は、既存の計算のコードを変えたときに**最後に 1 回だけ** (最後のコミットの後に) 流して失敗 0 を確かめる
+- **fixture で R と照合した選択肢・値・関数** (網羅の配列に入れなかったもの) は、`--write-todo` で todo に入れず、briefs/check-1.35.1/exempt.json に
+  理由 `compared with R in the fixture <name> (oracle/<name>.R, test/<file>.test.ts), not in a covering array: ...` で入れる (todo の functions・options・values は 0 のまま)
+- **道具の注意:** `node scripts/fuzz-coverage.mjs --write-factors` はほかの分野の factors も書き換える。この塊の関数の項目だけを残し、ほかは土台のコミットに戻す。
+  `node scripts/na-normalize.mjs` を引数なしで流さない
+- **新しい export には デモの例**を demo/examples.json に足し (同じ分野の例の書式のまま)、R の値は `DEMO_ONLY=<id> npm run demo:r` で作る。
+  NOT_IN_DEMO_YET や CHANGELOG の Unreleased で試験を通さない
+- **結果の表の新しいラベル**は src/format/ の 8 つの辞書 (locale.ts・ja・zh・ko・es・de・fr・pt) すべてに足す (短い語なので訳してよい)
+- **試験は作業中は関係するファイルだけ。** 全体の試験 (Node 24、約 10 分、後ろで) は、既存の計算のコードを変えたときに**最後に 1 回だけ** (最後のコミットの後に) 流して失敗 0 を確かめる。失敗があれば直して、直したファイルの試験を流し、報告に失敗の件名と直したかを書く (失敗を残したまま終えない)
 - TSDoc を書き、rStats-CS の契約の結果の欄の説明も合わせる。新しい警告は英語の文を src に書くだけにする (8 言語のカタログ・when・契約は公開の前に Claude がまとめて作る)。その代わり、新しい警告の文・出る関数と条件・src のファイルを changelog-lines.md の「## Warnings (to catalogue in P9)」の節に 1 行ずつ書く
 - TSDoc を変えたら `node scripts/r-index.mjs` と `node scripts/api-ja-extract.mjs` の数 (未訳・stale) を報告する。docs/ja/api の訳は Claude が後で haiku で作るので、戻してよい
 - 差異の DB の unsupported の項目は、実装したら直すか消す (`node scripts/differences.mjs set`・`check`)
@@ -62,4 +69,4 @@
 - ログは短く: 決定・結果・判断待ち・残りだけ (試した手順の細かい説明は書かない)。大きな出力 (実験の JSON・試験の全文) は全部読まず、件数と失敗だけを grep・head で見る
 - 別の塊に分けない: この塊の照合 (上の「照合の深さ」) までをこの塊で終える
 - 終わったら `git status` で未コミットの変更がないことを確かめる
-- 最後の報告は 1 画面に収める: 項目ごとの結末、判断待ち、残り、新しい差異の ID、全体の試験の結果、最後のコミット
+- 最後の報告は 1 画面に収める: 項目ごとの結末、判断待ち、残り、新しい差異の ID、全体の試験の結果、最後のコミット (短い SHA を `git log --oneline -1` で)

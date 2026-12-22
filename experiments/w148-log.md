@@ -76,3 +76,12 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   全体の試験 (36b33a5be) は 13821 件で失敗 0、その後はログだけ。取り込みの後は登録と網羅の試験 (fuzzCoverage・differences・rIndexDoc、21 件) を流して通った。
   判断待ち 5 件は推奨どおり (ユーザーの指示: 離席中は推奨で)。残りは found.md へ (A2・B5・P9 の報告)。
 - **B4 (生存) のエージェントを起動** (dev/w148-b4、土台 4cde9fdbb、差異は D1581 から、**モデル Sonnet 5.5**、新しい決まりの雛形で)。
+- **B4 を取り込んだ** (merge 05a450b50)。**Sonnet 5.5: 31 分・tool 127 回・約 26 万 token** (B3 の 88 分・68 万、B3b の 234 分・84 万に比べて大きく減った)。
+  済み: coxph の残差 5 種 (80 例が R と一致)、ties "exact" (12 例)、concordance (11 例)、survfitCoxph の scale、survfit の n.id、survreg の cluster・robust (8 例)。
+  差異 D1581・D1582、D0621・D0834 を書き直し、D1007 は解消で消した。**残り (推奨どおり 1.48.0 の外へ):** 項目 5 の大部分 (層・集落・計数過程の Cox からの
+  survfit、offset のある survfitCoxph、frailty・tt の id: 基準ハザードの中心の書き直しと出力の形の変更、1〜2 日)、項目 6 の D0834 の残り、exact で iterMax が小さいとき。
+  取り込みで直したもの (Sonnet の作業の穴): --write-factors でほかの分野の factors が書き換わっていた (B4 の生存の 5 関数だけ残して戻した)、fixture で照合した
+  項目を --write-todo で todo に入れていた (exempt.json に fixture の名前を理由として入れ、todo の functions・options・values を 0 に)、全体の試験の後の直しで
+  失敗 2 種が残っていた (format の 8 辞書に nId のラベル、concordance のデモの例を作り R の値と一致を確かめた。CHANGELOG の Unreleased と NOT_IN_DEMO_YET は戻した)。
+  [ja-todo] 6 件を haiku で訳した ($0.0073、「あてはめ」を「当てはめ」に、formulas.md のリンクを直した。道具に docs/ja のファイルの一覧と「当てはめ」を足した)。
+  雛形にこの教訓を足した (exempt の書き方、--write-factors の注意、デモの例、8 辞書のラベル、全体の試験の失敗を残さない、最後の SHA)。
