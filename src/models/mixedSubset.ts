@@ -65,10 +65,11 @@ function sameColumns(a: DataFrame, b: DataFrame): boolean {
 
 /**
  * The data and the options of a fit with `subset` applied (internal: lmer and glmer): the restricted data and the
- * options without `subset`, the arrays of `weights` and `offset` restricted to the same rows. Without `subset` the data
- * and the options as they are.
+ * options without `subset`, the arrays of `weights`, `offset` and glmer's `mustart` and `etastart` restricted to the same
+ * rows (the starting values were left whole until 1.48.0 B3b, and the fit was the error "variable lengths differ").
+ * Without `subset` the data and the options as they are.
  */
-export function withSubset<T extends { subset?: unknown; weights?: unknown; offset?: unknown }>(
+export function withSubset<T extends { subset?: unknown; weights?: unknown; offset?: unknown; mustart?: unknown; etastart?: unknown }>(
   data: DataFrame,
   options: T | undefined,
   fn: string,
@@ -87,6 +88,8 @@ export function withSubset<T extends { subset?: unknown; weights?: unknown; offs
   const out = { ...rest } as T;
   if (rest.weights !== undefined) (out as { weights?: unknown }).weights = restrict(rest.weights, "weights");
   if (rest.offset !== undefined) (out as { offset?: unknown }).offset = restrict(rest.offset, "offset");
+  if (rest.mustart !== undefined) (out as { mustart?: unknown }).mustart = restrict(rest.mustart, "mustart");
+  if (rest.etastart !== undefined) (out as { etastart?: unknown }).etastart = restrict(rest.etastart, "etastart");
   const fresh = atRows(data, rows);
   const key = rows.join(",");
   let byKey = CACHE.get(data);

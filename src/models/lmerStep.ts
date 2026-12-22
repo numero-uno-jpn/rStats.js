@@ -323,7 +323,8 @@ export interface LsMeansTable extends DataUsageResult {
  * The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by {@link lmer}, with
  * their t-tests and confidence intervals: lmerTest's `ls_means()`. A term qualifies when all its variables are factors
  * (string, boolean or given `levels`); the means average over the other factors with equal weights, the covariates at
- * their means, as {@link emmeans} does: the estimates and standard errors are emmeans' estimated marginal means, the
+ * their means, as {@link emmeans} does, over the full grid of the levels (no nesting is detected; a mean over an empty
+ * cell is not estimable, NaN, as lmerTest's NA): the estimates and standard errors are emmeans' estimated marginal means, the
  * degrees of freedom Satterthwaite's by default (emmeans' default for lmer fits is Kenward-Roger), and nothing is
  * adjusted for multiplicity. With `pairwise: true`, every difference of two means of a term. Equivalent to
  * `lmerTest::ls_means()` in R.
@@ -368,7 +369,9 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
   const lmerDf = ddf === "Kenward-Roger" ? "kenward-roger" : "satterthwaite";
   for (const term of which) {
     const vars = term.split(":");
-    const grid = unreported(() => emmeans(fit, vars, { lmerDf }));
+    // (lmerTest's means are over the full grid of the factors' levels, a mean with an empty cell under it not estimable:
+    // emmeans' detection of nesting from the data is switched off, as lmerTest has none)
+    const grid = unreported(() => emmeans(fit, vars, { lmerDf, nesting: null }));
     const names = grid.grid[vars[0]!]!.map((_, i) => vars.map((v) => `${v}${String(grid.grid[v]![i])}`).join(":"));
     const g = pairwise ? unreported(() => contrast(grid, "pairwise", { adjust: "none" })) : grid;
     const s = emmSummary(g, { infer: [true, true], adjust: "none", level } as never);
@@ -378,9 +381,10 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
     out.estimate.push(...est);
     out.stdError.push(...(s.data.SE as number[]));
     out.df.push(...(s.data.df as number[]));
-    out.tValue.push(...(s.data["t.ratio"] as number[]));
-    out.lower.push(...(s.data["lower.CL"] as number[]));
-    out.upper.push(...(s.data["upper.CL"] as number[]));
+    // (emmeans names the columns z.ratio and asymp.LCL/UCL where its df are infinite or missing: the same numbers)
+    out.tValue.push(...((s.data["t.ratio"] ?? s.data["z.ratio"]) as number[]));
+    out.lower.push(...((s.data["lower.CL"] ?? s.data["asymp.LCL"]) as number[]));
+    out.upper.push(...((s.data["upper.CL"] ?? s.data["asymp.UCL"]) as number[]));
     out.pValue.push(...(s.data["p.value"] as number[]));
   }
   return reported("lsMeans", inheritUsage(out, [fit]), fit);
@@ -477,8 +481,9 @@ function droppable(labels: readonly string[], keep: readonly string[]): string[]
  * by {@link lmer}: lmerTest's `step()`. The random part first: repeatedly the reduction of {@link ranova} with the
  * largest p-value is made while that p-value is above `alphaRandom`; then the fixed part: repeatedly the term with the
  * largest p-value of its Type III F-test (Satterthwaite's df), among the terms not contained in another term (and not
- * in `keep`), is dropped while it is above `alphaFixed`. When no random-effects term is left, the fixed terms are tested
- * by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.
+ * in `keep`, and with a test), is dropped while it is above `alphaFixed`. The last step's tests of the terms not contained
+ * in another (those of `keep` and the aliased ones, NaN, too) are the table's rows with step 0. When no random-effects
+ * term is left, the fixed terms are tested by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.
  *
  * @param fit A result of {@link lmer} (the object it returned, not a copy).
  * @param options `alphaRandom`, `alphaFixed`, `reduceRandom`, `reduceFixed`, `keep` (see {@link LmerStepOptions}).
@@ -552,11 +557,16 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
   let model = current.fit;
   let fixedStep = 0;
   for (;;) {
-    const candidates = droppable(labels, keep);
+    // (the terms not contained in another are tested and listed, those of keep too, as lmerTest's table lists them; the
+    // largest p-value is looked for among the others, a term without a test (aliased: NaN) left out as R's which.max
+    // leaves out NA. 1.48.0 B3b: the terms of keep and the aliased terms had been left out of the table, and an aliased
+    // term first had ended the elimination)
+    const candidates = droppable(labels, []);
     if (candidates.length === 0) break;
     const tests = model !== undefined ? fixedTestsLmer(model, candidates) : fixedTestsLm(fit, pieces, labels, candidates);
     let worst = -1;
     tests.forEach((t, k) => {
+      if (keep.includes(candidates[k]!) || Number.isNaN(t.pValue)) return;
       if (worst < 0 || t.pValue > tests[worst]!.pValue) worst = k;
     });
     const push = (t: FixedTest, term: string, e: number): void => {
@@ -571,7 +581,7 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
       fixed.F.push(t.F);
       fixed.pValue.push(t.pValue);
     };
-    if (!reduceFixed || !(tests[worst]!.pValue > alphaFixed)) {
+    if (!reduceFixed || worst < 0 || !(tests[worst]!.pValue > alphaFixed)) {
       // (the final model's terms in the order of its terms)
       tests.forEach((t, k) => push(t, candidates[k]!, 0));
       break;

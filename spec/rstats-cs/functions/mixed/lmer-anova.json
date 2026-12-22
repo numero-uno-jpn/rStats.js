@@ -289,7 +289,7 @@
         "id": "sumSq",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "R's `Sum Sq`: F σ² NumDF.",
+        "description": "R's `Sum Sq`: Mean Sq NumDF.",
         "required": true,
         "conditional": "overload == \"sig-01\"",
         "provenance": {
@@ -305,7 +305,7 @@
         "id": "meanSq",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "R's `Mean Sq`: F σ².",
+        "description": "R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out).",
         "required": true,
         "conditional": "overload == \"sig-01\"",
         "provenance": {

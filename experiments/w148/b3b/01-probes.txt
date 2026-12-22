@@ -1,0 +1,153 @@
+== anova two fits, ddf KR (0.2 s) 
+Data: GD
+Models:
+f0: y ~ x + (1 | S)
+f1: y ~ x + A + (1 | S)
+   npar    AIC    BIC  logLik -2*log(L) Chisq Df Pr(>Chisq)
+f0    4 122.48 129.24 -57.241    114.48                    
+f1    6 124.80 134.93 -56.398    112.80 1.685  2     0.4306
+MESSAGE: refitting model(s) with ML (instead of REML)
+== anova two fits, refit FALSE, ddf Satterthwaite (0.0 s) 
+Data: GD
+Models:
+f0: y ~ x + (1 | S)
+f1: y ~ x + A + (1 | S)
+   npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+f0    4 126.71 133.47 -59.356    118.71                     
+f1    6 129.52 139.66 -58.761    117.52 1.1888  2     0.5519
+== anova one fit, type 2, ddf KR (1.5 s) 
+Type II Analysis of Variance Table with Kenward-Roger's method
+   Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+x 27.5433 27.5433     1 30.026 28.9691 7.894e-06 ***
+A  1.4364  0.7182     2 33.194  0.7549    0.4779    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== anova one fit, ddf lme4 (0.0 s) 
+Analysis of Variance Table
+  npar Sum Sq Mean Sq F value
+x    1 31.461  31.461 33.0898
+A    2  1.478   0.739  0.7773
+== step alpha.fixed 2 (0.1 s) 
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC   LRT Df Pr(>Chisq)
+<none>                6 -58.761 129.52                    
+(1 | S)          1    5 -59.443 128.89 1.363  1      0.243
+
+Backward reduced fixed-effect table:
+  Eliminated Df Sum of Sq    RSS     AIC F value    Pr(>F)    
+x          0  1   27.2839 67.750 27.0781 24.2724 1.879e-05 ***
+A          0  2    2.8277 43.294  7.1657  1.2578    0.2965    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ x + A
+== step alpha.fixed -1 (0.1 s) 
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC   LRT Df Pr(>Chisq)
+<none>                6 -58.761 129.52                    
+(1 | S)          1    5 -59.443 128.89 1.363  1      0.243
+
+Backward reduced fixed-effect table:
+  Eliminated Df Sum of Sq    RSS     AIC F value    Pr(>F)    
+A          1  2    2.8277 43.294  7.1657  1.2578    0.2965    
+x          2  1   30.7893 74.084 26.6526 27.0242 7.131e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ 1
+== step alpha.random 2 (0.3 s) 
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC   LRT Df Pr(>Chisq)
+<none>                6 -58.761 129.52                    
+(1 | S)          0    5 -59.443 128.89 1.363  1      0.243
+
+Backward reduced fixed-effect table:
+Degrees of freedom method: Satterthwaite 
+
+  Eliminated Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+A          1  1.478   0.739     2 33.220  0.7773    0.4678    
+x          0 31.578  31.578     1 31.779 34.8791 1.463e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ x + (1 | S)
+== step alpha.random -1 (0.1 s) 
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC   LRT Df Pr(>Chisq)
+<none>                6 -58.761 129.52                    
+(1 | S)          1    5 -59.443 128.89 1.363  1      0.243
+
+Backward reduced fixed-effect table:
+  Eliminated Df Sum of Sq    RSS     AIC F value    Pr(>F)    
+A          1  2    2.8277 43.294  7.1657  1.2578    0.2965    
+x          0  1   30.7893 74.084 26.6526 27.0242 7.131e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ x
+== step alpha.fixed 0 (0.1 s) 
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC   LRT Df Pr(>Chisq)
+<none>                6 -58.761 129.52                    
+(1 | S)          1    5 -59.443 128.89 1.363  1      0.243
+
+Backward reduced fixed-effect table:
+  Eliminated Df Sum of Sq    RSS     AIC F value    Pr(>F)    
+A          1  2    2.8277 43.294  7.1657  1.2578    0.2965    
+x          2  1   30.7893 74.084 26.6526 27.0242 7.131e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ 1
+== predict, offset array, newdata (0.1 s) 
+       1        2        3 
+6.511644 7.425061 7.880132 
+== predict, offset array, no newdata (first 3) (0.0 s) 
+       1        2        3 
+7.285897 7.522329 6.723407 
+== predict, no offset (first 3) (0.2 s) 
+       1        2        3 
+7.367593 7.298283 6.971263 
+== predict, offset column, newdata (0.0 s) 
+       1        2        3 
+6.511644 7.425061 7.880132 
+== lmerControl tolPwrss (0.0 s) 
+ERROR: unused argument (tolPwrss = 1e-07) 
+== lmerControl compDev (0.0 s) 
+ERROR: unused argument (compDev = TRUE) 
+== lmerControl check.response.not.const (0.0 s) 
+ERROR: unused argument (check.response.not.const = "stop") 
+List of 2
+ $ action: chr "warning"
+ $ tol   : num 0.001
+== lmerControl check.conv.singular list (0.0 s) 
+NULL
+== lmer one row (0.0 s) 
+ERROR: grouping factors must have > 1 sampled level 
+== lmer one row, checks ignored (0.1 s) 
+ERROR: objective in x0 returns NA 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== glmer one row (0.1 s) 
+ERROR: grouping factors must have > 1 sampled level 
+== n 10000 summary Satterthwaite (0.0 s) 
+                Estimate  Std. Error         df     t value     Pr(>|t|)
+(Intercept)  4.952136682 0.160780375   52.31334  30.8006290 3.339481e-35
+x            0.502204110 0.004993342 9947.36222 100.5747405 0.000000e+00
+Aa2         -0.019974168 0.024354330 9947.46935  -0.8201485 4.121511e-01
+Aa3          0.002939703 0.024484166 9947.43593   0.1200655 9.044337e-01
+== n 10000 summary Kenward-Roger (47.3 s) 
+                Estimate  Std. Error         df     t value     Pr(>|t|)
+(Intercept)  4.952136682 0.160780379   52.31324  30.8006283 3.339828e-35
+x            0.502204110 0.004993346 9947.36211 100.5746653 0.000000e+00
+Aa2         -0.019974168 0.024354354 9947.46924  -0.8201477 4.121516e-01
+Aa3          0.002939703 0.024484188 9947.43582   0.1200654 9.044338e-01

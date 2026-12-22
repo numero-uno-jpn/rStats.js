@@ -121,7 +121,10 @@ export interface GlmerOptions extends NaActionOptions {
   start?: {
     /** Starting values of θ (R's `start = list(theta = ...)`). */
     theta?: readonly number[];
-    /** Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). */
+    /**
+     * Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). Where the
+     * minimisation does not finish from the start given, it is made again from glmer's own start.
+     */
     fixef?: readonly number[];
   };
   /**
@@ -464,7 +467,17 @@ export function glmer(formula: string, data: DataFrame, options?: GlmerOptions):
 }
 
 function glmerFit(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult {
-  return reported("glmer", fitGlmer(formula, data, options ?? {}));
+  const o = options ?? {};
+  try {
+    return reported("glmer", fitGlmer(formula, data, o));
+  } catch (err) {
+    // (a start far from the optimum, from which the minimisation does not finish: the fit from glmer's own start, whose
+    // estimate is the same unless the deviance has several minima. lme4 got there from start fixed effects of -6.5e5 and
+    // 5e5 where rStats.js stopped; 1.48.0 B3b, experiments/w148/b3b/log.md)
+    if ((err as Error).message !== OPTIMISATION_FAILED || o.start === undefined) throw err;
+    const { start: _start, ...rest } = o;
+    return reported("glmer", fitGlmer(formula, data, rest));
+  }
 }
 
 /**

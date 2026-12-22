@@ -21,7 +21,8 @@
 // export count too (escalc's ai, predict's newdata). Its axes are the case's `axes` when it has them, else inferred
 // from the input by inferAxes below.
 //
-// Not reached and not exempt (briefs/check-1.35.1/exempt.json, each item with its reason) is "uncovered". The test
+// Not reached and not exempt (briefs/check-1.35.1/exempt.json, each item with its reason) is "uncovered"; an exempt
+// option marked "combinations": true leaves out its factor's pairs and triples too. The test
 // test/fuzzCoverage.test.ts fails on an uncovered function, key or value that is not in briefs/check-1.35.1/todo.json
 // (written by --write-todo), and on an item of todo.json that is no longer uncovered; the axes are reported only.
 //
@@ -312,6 +313,19 @@ function readExempt(fns, problems) {
     };
     if (!out.combos.has(item.fn)) out.combos.set(item.fn, []);
     out.combos.get(item.fn).push(match);
+  }
+  // an exempt option marked "combinations": true (1.48.0 B3b: lme4's optimiser options, accepted without effect) leaves
+  // out every pair and triple of its factor too, at any level: with nothing to compare for the option, there is
+  // nothing for its combinations
+  for (const item of ex.options ?? []) {
+    if (item.combinations === undefined) continue;
+    const i = fns.get(item.fn)?.factors.findIndex((x) => x.name === item.key) ?? -1;
+    if (item.combinations !== true || i < 0) {
+      problems.push(`exempt.json options: ${item.fn} ${item.key} "combinations" must be true and name a factor of the function`);
+      continue;
+    }
+    if (!out.combos.has(item.fn)) out.combos.set(item.fn, []);
+    out.combos.get(item.fn).push((key) => key.split("|").some((p) => Number(p.slice(0, p.indexOf("."))) === i));
   }
   return out;
 }

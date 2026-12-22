@@ -7,7 +7,9 @@
     "  functions  [{ \"fn\": export, \"reason\": ... }]",
     "  options    [{ \"fn\": export, \"key\": key (nested keys as \"control.maxiter\"), \"reason\": ... }]",
     "  values     [{ \"fn\": export, \"key\": key, \"value\": value, \"reason\": ... }]",
-    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]"
+    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]",
+    "  options with \"combinations\": true leave out every pair and triple of the option's factor too (1.48.0 B3b)",
+    "  combos     [{ \"fn\": export, \"levels\": { factor: level or \"*\" (any level), ... two or more }, \"reason\": ... }]"
   ],
   "functions": [],
   "options": [
@@ -590,6 +592,174 @@
       "fn": "netleague",
       "key": "exponentiate",
       "reason": "compared outside the covering arrays' fixtures (1.48.0 B9): \"auto\" with sm \"OR\" against netmeta's backtransf = TRUE on the 70 netleague cases of fuzz1351-tests-Cnet, all their levels (test/netleagueBacktransfFuzz.test.ts, oracle/netleagueBacktransf.R); \"never\" is the scale of TE, the array's own cases (and \"auto\" without sm); \"always\" has no counterpart in netmeta (its backtransf exponentiates the ratio measures only)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.optimizer",
+      "combinations": true,
+      "reason": "lme4's choice of optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.restart_edge",
+      "combinations": true,
+      "reason": "whether lme4's optimiser restarts from a boundary: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.boundary.tol",
+      "combinations": true,
+      "reason": "lme4's tolerance for a boundary fit: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.calc.derivs",
+      "combinations": true,
+      "reason": "whether lme4 computes the finite-difference derivatives of its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.use.last.params",
+      "combinations": true,
+      "reason": "whether lme4 keeps its optimiser's last parameters: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.sparseX",
+      "combinations": true,
+      "reason": "lme4's sparse X (not used by lme4's lmer and glmer): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.standardize.X",
+      "combinations": true,
+      "reason": "lme4's scaling of X (not yet implemented in lme4): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.autoscale",
+      "combinations": true,
+      "reason": "lme4's scaling of the parameters for its optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.grad",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's gradient: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.hess",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's Hessian: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.nobsmax",
+      "combinations": true,
+      "reason": "the size up to which lme4 runs its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.nparmax",
+      "combinations": true,
+      "reason": "the number of parameters up to which lme4 runs its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.optCtrl",
+      "combinations": true,
+      "reason": "the control list of lme4's optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.mod.type",
+      "combinations": true,
+      "reason": "lme4's model type (for internal use): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.optimizer",
+      "combinations": true,
+      "reason": "lme4's choice of optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.restart_edge",
+      "combinations": true,
+      "reason": "whether lme4's optimiser restarts from a boundary: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.boundary.tol",
+      "combinations": true,
+      "reason": "lme4's tolerance for a boundary fit: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.use.last.params",
+      "combinations": true,
+      "reason": "whether lme4 keeps its optimiser's last parameters: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.sparseX",
+      "combinations": true,
+      "reason": "lme4's sparse X (not used by lme4's lmer and glmer): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.standardize.X",
+      "combinations": true,
+      "reason": "lme4's scaling of X (not yet implemented in lme4): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.autoscale",
+      "combinations": true,
+      "reason": "lme4's scaling of the parameters for its optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.check.conv.grad",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's gradient: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.check.conv.hess",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's Hessian: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.optCtrl",
+      "combinations": true,
+      "reason": "the control list of lme4's optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.mod.type",
+      "combinations": true,
+      "reason": "lme4's model type (for internal use): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.tolPwrss",
+      "combinations": true,
+      "reason": "lme4's tolerance of its penalised IRLS: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.compDev",
+      "combinations": true,
+      "reason": "whether lme4 computes the deviance in compiled code: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.nAGQ0initStep",
+      "combinations": true,
+      "reason": "whether lme4 starts with an nAGQ = 0 optimisation: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
     }
   ],
   "values": [

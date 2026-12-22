@@ -42,9 +42,9 @@ export interface LmerAnovaTable extends DataUsageResult {
   type: LmerAnovaType;
   /** The terms (R's row names), in the order of the formula's terms; terms without a test come last. */
   terms: string[];
-  /** R's `Sum Sq`: F σ² NumDF. */
+  /** R's `Sum Sq`: Mean Sq NumDF. */
   sumSq: number[];
-  /** R's `Mean Sq`: F σ². */
+  /** R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out). */
   meanSq: number[];
   /** R's `NumDF`. */
   numDF: number[];
