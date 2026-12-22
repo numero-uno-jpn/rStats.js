@@ -107,3 +107,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   道具に断った候補の保存を足した)、デモの題は手で。判断待ち 2 件は推奨どおり (fitdistr の許容 5e-4、digitsRank と正確な区間はエラー)。
   **残り (1.48.0 の外へ):** fisher.test の hybrid (数日)、ScheffeTest の複数の項 (式とデータの入口、半日)、power.williams.test (R に見つからない)、logcondens の平滑化、
   boot_log_TOST (1 日、R の出力は実験 10)、digitsRank の正確な区間、found.md の B2 の 3 項 (mcr の Theil-Sen、free1way の mu、R018)。
+- B2 の後の全体の試験 (32a2d1343): 14104 件で失敗 0。
