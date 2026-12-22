@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (237)
-- [意図的な違い](#design-choice) (657)
+- [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (66)
 - [対応していないもの](#unsupported) (32)
 - [補足](#note) (37)
@@ -1882,6 +1882,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1533 | 1.47.0 | 対比が閉じない多群試験での netmeta の Q.inconsistency | (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。 | R: netmeta |
 | D1546 | 1.47.0 | 基準の群を与えないときの netmeta | (`netmeta`; 1.47.0): netmeta は (処理の順で) 最初の処理を `reference.group` に入れます。rStats.js の `referenceGroup` は null (与えられていない) のままです。与えた基準は netmeta と同じ規則で処理に対応させます。 | R: netmeta |
 | D1566 | 1.48.0 | ネットワークメタ分析の逆変換 | (`netmeta`・`netsplit`・`netleague`・`format`、1.48.0。rStats Studio の 1.47.0 への意見から): netmeta の出力・`netsplit`・`netleague` は `backtransf` を受けます (既定は TRUE: 比の指標の `sm` では推定値と区間の exp を出します)。rStats.js の `netmeta` は `sm` を受け (netmeta と同じく当てはめには使わない名札です)、尺度は `format()` の `exponentiate` (netmeta と netsplit: 推定値と区間。標準誤差・z・p・入力の対比は変えません。summary.netmeta の「Original data」と同じ) と、`netleague` 自身の `exponentiate` (結果が文字の表のため) で選びます: `"auto"` (既定) は netmeta の `backtransf = TRUE`、`"never"` は `FALSE`、`"always"` は指標によらず指数変換します (netmeta にはない選択肢。Studio の例には `sm` がありません)。値は netmeta と一致します (experiments/w148/b9/03-netmeta-backtransf.txt。リーグ表は文字まで、網羅の配列 fuzz1351-tests-Cnet の70 件でも: test/netleagueBacktransfFuzz.test.ts)。`format()` のネットワークメタ分析の配置は netmeta の print とは違います (行列をすべて出す)。exp が溢れる推定値は netmeta と同じく "Inf" (digits + 1 文字に詰める) です。大きな exp は double の精度を超える桁まで出るので、その最後の桁が netmeta と違うことがあります (70 件中 1 件: netmeta の 778012582900816384.0000 に対して778012582900832896.0000。推定値の最後のビットが exp で拡大される)。 | R: netmeta |
+| D1586 | 1.48.0 | `rmaMv` | [ja-todo] **`rmaMv`'s `dist: "gcd"` and `cvvc`** (1.48.0): the great-circle distances are the geodesic on the WGS84 ellipsoid (Vincenty), which metafor's `dist = "gcd"` differs from by up to 3e-5 of the distance (not imitated; experiments/w148/b6/03 and 04); a fit with gcd agrees with metafor's to about 1e-4. `cvvc: true` (or `"varcor"`) gives `vvc`, the inverse Hessian of the (restricted) log-likelihood, to about 1e-3 of metafor's; `"varcov"` is not offered; a Hessian that cannot be inverted gives NaN with metafor's warning. | R: metafor, numDeriv |
+| D1587 | 1.48.0 | `leave1outRmaMh` | [ja-todo] **`leave1outRmaMh`, `cumulRmaMh` and `confintRma`'s `type: "HT"`** (1.48.0): metafor's `leave1out()` and `cumul()` of rma.mh and rma.peto fits refit with the fit's corrections, `drop00` and level and return arrays; `transf` is not offered; `order` is a vector of sort keys as in metafor. `type: "HT"` is the Higgins and Thompson (2002) test-based interval, matching metafor to 1e-9; an error with moderators or an equal-effects model. | R: metafor |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2399,7 +2401,7 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0816 | 1.20.0 | `netmeasures` | 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として扱います (R は重複のない x を返します)。 | 平滑化; R: R 本体 |
-| D0884 | 1.27.0 | `confintRma` | 提供しないもの: rma.mv の `cvvc` と大圏距離 (`dist = "gcd"`: 距離行列を渡す)。`confintRma` の type "HT"。rma.glmm のほかの当てはめのパッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。(推定量 PMM・GENQ・GENQM、`weights`、rma.mv の `R`・`Rscale`・空間・CAR・GEN の構造・`sparse`、robust の clubSandwich (CR2)、vcalc の `time2`・`rvars`、rma.glmm の試験的な尺度 RR・RD・PLN・PR は 1.35.0 で足しました: D1055〜D1066。) |  |
+| D0884 | 1.27.0 | `confintRma` | [ja-todo] Not offered: rma.glmm's other fitting packages; rma.mv's `cvvc = "varcov"`; the `transf` argument of the leave-one-out and cumulative analyses; the plots themselves. (`confintRma`'s type "HT", rma.mv's `cvvc` and `dist = "gcd"` and rma.mh's and rma.peto's leave1out and cumul were added in 1.48.0: D1586, D1587.) |  |
 
 <a id="unsupported-estimated-marginal-means"></a>
 

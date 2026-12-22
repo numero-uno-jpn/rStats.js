@@ -279,10 +279,11 @@ export interface RmaResult extends DataUsageResult {
 export interface ConfintRmaOptions {
   /**
    * The interval: "QP" (from the Q-profile), "GENQ" (the generalized Q-statistic interval of Jackson 2013 with the
-   * fit's weights; for fits by GENQ and GENQM) or "PL" (profile likelihood). Default: "GENQ" for the estimators GENQ and
-   * GENQM, otherwise "QP".
+   * fit's weights; for fits by GENQ and GENQM), "PL" (profile likelihood) or "HT" (the test-based method, method III of
+   * Higgins and Thompson 2002, for models without moderators; too narrow when the heterogeneity is large). Default:
+   * "GENQ" for the estimators GENQ and GENQM, otherwise "QP".
    */
-  type?: "QP" | "GENQ" | "PL";
+  type?: "QP" | "GENQ" | "PL" | "HT";
   /** Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
 }
@@ -1567,7 +1568,13 @@ export function confintRma(
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
     level = metaforLevel(options.level ?? object.level),
     alpha = 1 - level / 100;
-  if (type !== "QP" && type !== "PL" && type !== "GENQ") throw new RangeError("type must be 'QP', 'GENQ' or 'PL'");
+  if (type !== "QP" && type !== "PL" && type !== "GENQ" && type !== "HT")
+    throw new RangeError("type must be 'QP', 'GENQ', 'PL' or 'HT'");
+  if (type === "HT") {
+    if (object.method === "EE" || object.method === "FE") throw new RangeError("Model does not contain a random-effects component.");
+    if (object.mods[0]!.length !== 1)
+      throw new RangeError("Method only applicable to models without moderators.");
+  }
   // (metafor's error; 1.35.0)
   if (type === "GENQ" && object.method !== "GENQ" && object.method !== "GENQM")
     throw new RangeError('Model must be fitted with method="GENQ" or method="GENQM" to use this option.');
@@ -1642,8 +1649,19 @@ export function confintRma(
   const base = weightedFit(object.yi, object.vi, object.mods, 0);
   const vtilde = df > 0 ? (df * base.minVariance) / base.tracePNorm : 0;
   const transform = (t: number) => [t, Math.sqrt(t), (100 * t) / (t + vtilde), (t + vtilde) / vtilde];
-  const est = transform(object.tau2),
-    low = transform(lo),
+  const est = transform(object.tau2);
+  if (type === "HT") {
+    // Higgins and Thompson (2002) method III: the standard error of log H from Q alone (not from the fit's estimate), the
+    // interval of H^2 = estimate * exp(-/+ 2 z se) with the lower limit at least 1; tau^2 and I^2 follow from H^2 as
+    // metafor (the estimate stays the fit's; experiments/w148/b6/01-ht.R)
+    const k = object.k, q = base.qe, z = qnorm(1 - alpha / 2);
+    const seLogH = q > k ? (0.5 * (Math.log(q) - Math.log(k - 1))) / (Math.sqrt(2 * q) - Math.sqrt(2 * k - 3))
+      : Math.sqrt((1 / (2 * (k - 2))) * (1 - 1 / (3 * (k - 2) ** 2)));
+    const h2lb = Math.max(1, est[3]! * Math.exp(-2 * z * seLogH)), h2ub = est[3]! * Math.exp(2 * z * seLogH);
+    const fromH2 = (h: number) => { const t = (h - 1) * vtilde; return [t, Math.sqrt(t), (100 * (h - 1)) / h, h]; };
+    lo = fromH2(h2lb)[0]!; hi = fromH2(h2ub)[0]!;
+  }
+  const low = transform(lo),
     up = transform(hi);
   const labels = ["tau^2", "tau", "I^2(%)", "H^2"];
   return inheritUsage({

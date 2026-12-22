@@ -513,10 +513,10 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 510577,
-  "uncoveredPairs": 88201,
-  "triples": 194137,
-  "uncoveredTriples": 57940,
+  "pairs": 511136,
+  "uncoveredPairs": 88647,
+  "triples": 194477,
+  "uncoveredTriples": 58261,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -710,10 +710,10 @@
    "uncoveredKeys": 0,
    "values": 1043,
    "uncoveredValues": 0,
-   "pairs": 182032,
-   "uncoveredPairs": 48984,
-   "triples": 55878,
-   "uncoveredTriples": 20434,
+   "pairs": 182591,
+   "uncoveredPairs": 49430,
+   "triples": 56218,
+   "uncoveredTriples": 20755,
    "axisGaps": 1483,
    "functionsWithAxisGaps": 234
   },
@@ -1900,8 +1900,8 @@
     "3ac402c7669b"
    ],
    "confintRma": [
-    31,
-    "cd95429ca444"
+    58,
+    "5fd3eebb06f1"
    ],
    "coords": [
     106,
@@ -2260,8 +2260,8 @@
     "b6b8e1e016d3"
    ],
    "rmaMv": [
-    3570,
-    "7b3e8fa5b1fa"
+    3989,
+    "57ed1ab78d59"
    ],
    "rmaPeto": [
     820,
@@ -2718,8 +2718,8 @@
     "b0ae51c79599"
    ],
    "rmaMv": [
-    8678,
-    "a8721ac16b8d"
+    8999,
+    "cc83338ce112"
    ],
    "rmaPeto": [
     177,
@@ -25977,8 +25977,8 @@
    "factors": 13,
    "groups": 0,
    "pairs": {
-    "total": 435,
-    "uncovered": 31
+    "total": 462,
+    "uncovered": 58
    },
    "triples": {
     "total": 0,
@@ -35353,15 +35353,15 @@
     "offset",
     "outlier"
    ],
-   "factors": 39,
+   "factors": 40,
    "groups": 1,
    "pairs": {
-    "total": 8471,
-    "uncovered": 3570
+    "total": 9003,
+    "uncovered": 3989
    },
    "triples": {
-    "total": 10095,
-    "uncovered": 8678
+    "total": 10435,
+    "uncovered": 8999
    }
   },
   "rmaPeto": {
