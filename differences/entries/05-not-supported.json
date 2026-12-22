@@ -502,6 +502,51 @@
       ]
     },
     {
+      "id": "D1581",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxph` with `ties = \"exact\"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared).",
+        "ja": "- [ja-todo] **`coxph` with `ties = \"exact\"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared)."
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:large",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D0622",
       "kind": "item",
       "section": {

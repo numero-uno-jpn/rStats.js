@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (653)
+- [意図的な違い](#design-choice) (654)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (37)
@@ -1800,6 +1800,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0655 |  | `survreg` の score の座標系 | rStats.js は `oracle/survreg-behaviour.md` §3 の定義どおり、元の設計行列の座標 `(β, log(scale))` における対数尤度の解析的勾配を返します。R の fixture にある `score` は、未収束の一部の当てはめでこの座標系の勾配と一致しません。rStats.js では R の値を転記せず、自身の対数尤度を有限差分して score を検証します。 |  |
 | D0656 |  | `survregPredict` の newdata offset | rStats.js は仕様どおり、新しい線形予測子に `newOffset` を `η = Xβ + offset` として加えます。offset 付きモデルの newdata 予測では R の fixture と異なるため、テストでは `lp`/`uquantile` への加算と、対数時間の response/quantile に対する `exp(newOffset)` の倍率を独立に検証します。 |  |
 | D0657 |  | 1 件のイベントしかない分離状態の `survreg` 当てはめ | 反復を続けると情報行列が特異に近づき、個々の係数は反復経路に依存します。そのため該当 fixture では、R の係数との単純な一致ではなく、対数尤度と解析的 score を検証します。 |  |
+| D1581 |  | `coxph` | [ja-todo] **`coxph` with `ties = "exact"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared). | R: R 本体 |
 | D0735 | 1.13.0 | `coxph` | 1e-200 付近の重みでは R の `coxph` の係数が NA になります。rStats.js は尺度を変える前の重みと同じ係数と曲線を保ち、標準誤差も有限です。 | R: R 本体 |
 | D0736 | 1.13.0 | `coxph` | 曲線は共変量の尺度を誤差なくそろえた当てはめから求めます。そのため 1e±300 付近の共変量 (R の `coxph` は `infinite argument in coxph.wtest` で止まります) でも尺度を変える前の曲線になり、大きな共通の値 (1e15 + 小さな差) を持つ共変量でも桁を失いません (R の曲線は 6.6e-3、標準誤差は相対 0.43 ずれました)。時点は `coxph` の `timefix` と同じくまとめます (R の `aeqSurv`。絶対の許容 1.5e-8 があるので、1e-300 付近の時点は R と同じく 1 つになります)。 | R: R 本体 |
 | D0787 | 1.19.0 | `seSpPPVNPV` | 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。`iid: true` の `seSpPPVNPV` は症例のない時点について R の警告 ("no non-missing arguments to max; returning -Inf"、"NAs introduced by coercion to integer range") を出します。時点が 1 つのときも出します (R は足した時点 0 で警告します。rStats.js は 0 の値を返しません)。 | R: timeROC |
