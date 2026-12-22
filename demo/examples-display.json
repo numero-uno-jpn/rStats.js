@@ -2138,5 +2138,17 @@
  "clm-slice-convergence": {
   "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst fit = clm(\"rating ~ temp + contact\", d, { levels: { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] } });\nfit;",
   "values": "[...clmSlice(fit, { parm: \"tempwarm\", lambda: 2, grid: 5 }).slices[0].logLik, ...clmConvergence(fit).eigenValues]"
+ },
+ "rnegbin": {
+  "code": "setSeed(1);\nrnegbin(6, [2, 5], 3);",
+  "values": null
+ },
+ "simulate-lm": {
+  "code": "simulateLm(lm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9] }), { nsim: 2, seed: 1 }).flat();",
+  "values": null
+ },
+ "simulate-glm": {
+  "code": "simulateGlm(glm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1, 0, 3, 2, 5, 4, 9, 8, 14, 20] }, { family: \"poisson\" }), { nsim: 2, seed: 1 }).flat();",
+  "values": null
  }
 }

@@ -8,7 +8,8 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
-import { generate, powInt } from "./common.js";
+import { defined, generate, powInt, recycleDraws } from "./common.js";
+import type { Vectorizable } from "../internal/vectorize.js";
 import { qbinom } from "../distributions/binomial.js";
 import { maxOf } from "../internal/extremes.js";
 import { ddAdd, ddDiv, ddSub, type DD } from "../special/dd.js";
@@ -171,6 +172,8 @@ export function rbinom1(nin: number, pp: number): number {
  * two Stirling corrections with the wrong sign, and here the signs are right (`setSeed(439); rbinom(1, 10000, 0.5)` is
  * 4879, R 5023). Below 30 (inversion) the stream is R's.
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param size Number of trials.
  * @param prob Probability of success in each trial.
@@ -184,10 +187,11 @@ export function rbinom1(nin: number, pp: number): number {
  *
  * @category Random numbers
  */
-export function rbinom(n: number, size: number, prob: number): number[] {
+export function rbinom(n: number, size: Vectorizable, prob: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  size = naNumber(size); // generated: na-normalize.mjs
-  prob = naNumber(prob); // generated: na-normalize.mjs
+  size = naNumbers(naNumber(size)); // generated: na-normalize.mjs
+  prob = naNumbers(naNumber(prob)); // generated: na-normalize.mjs
+  if (typeof size !== "number" || typeof prob !== "number") return recycleDraws(n, [size, prob], (a, b) => rbinom(1, a!, b!)[0]!);
   return generate(n, () => rbinom1(size, prob));
 }
 

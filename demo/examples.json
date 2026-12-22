@@ -2200,6 +2200,37 @@
     { "id": "clm-slice-convergence", "tab": "models",
       "title": { "en": "Slice of the log-likelihood of a cumulative link model (slice) and the eigenvalues of its Hessian (convergence)", "ja": "累積リンクモデルの対数尤度の断面 (slice) とヘッセ行列の固有値 (convergence)" },
       "js": "(() => { const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) }; const fit = clm(\"rating ~ temp + contact\", d, { levels: { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] } }); return [...clmSlice(fit, { parm: \"tempwarm\", lambda: 2, grid: 5 }).slices[0].logLik, ...clmConvergence(fit).eigenValues]; })()",
-      "r": "{ d <- data.frame(rating = factor(strsplit(\"233444551213235423325544323232532343333332322454112223232223333412323244\", \"\")[[1]], levels = 1:5), temp = rep(rep(c(\"cold\", \"warm\"), each = 4), 9), contact = rep(rep(c(\"no\", \"yes\"), each = 2), 18)); fit <- ordinal::clm(rating ~ temp + contact, data = d); c(ordinal::slice(fit, parm = \"tempwarm\", lambda = 2, grid = 5)$tempwarm$logLik, ordinal::convergence(fit)$eigen.values) }" }
+      "r": "{ d <- data.frame(rating = factor(strsplit(\"233444551213235423325544323232532343333332322454112223232223333412323244\", \"\")[[1]], levels = 1:5), temp = rep(rep(c(\"cold\", \"warm\"), each = 4), 9), contact = rep(rep(c(\"no\", \"yes\"), each = 2), 18)); fit <- ordinal::clm(rating ~ temp + contact, data = d); c(ordinal::slice(fit, parm = \"tempwarm\", lambda = 2, grid = 5)$tempwarm$logLik, ordinal::convergence(fit)$eigen.values) }" },
+    {
+      "id": "rnegbin",
+      "tab": "random",
+      "title": {
+        "en": "Negative binomial random numbers as MASS makes them (mean and shape recycled)",
+        "ja": "[ja-todo] Negative binomial random numbers as MASS makes them (mean and shape recycled)"
+      },
+      "js": "(setSeed(1), rnegbin(6, [2, 5], 3))",
+      "r": "{ set.seed(1); MASS::rnegbin(6, mu = c(2, 5), theta = 3) }"
+    },
+    {
+      "id": "simulate-lm",
+      "tab": "models",
+      "title": {
+        "en": "Responses simulated from a linear model (two replicates, seed 1)",
+        "ja": "[ja-todo] Responses simulated from a linear model (two replicates, seed 1)"
+      },
+      "js": "simulateLm(lm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9] }), { nsim: 2, seed: 1 }).flat()",
+      "r": "{ d <- data.frame(x = 1:10, y = c(1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9)); as.vector(as.matrix(simulate(lm(y ~ x, d), nsim = 2, seed = 1))) }",
+      "tol": 1e-10
+    },
+    {
+      "id": "simulate-glm",
+      "tab": "models",
+      "title": {
+        "en": "Counts simulated from a Poisson regression (two replicates, seed 1)",
+        "ja": "[ja-todo] Counts simulated from a Poisson regression (two replicates, seed 1)"
+      },
+      "js": "simulateGlm(glm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1, 0, 3, 2, 5, 4, 9, 8, 14, 20] }, { family: \"poisson\" }), { nsim: 2, seed: 1 }).flat()",
+      "r": "{ d <- data.frame(x = 1:10, y = c(1, 0, 3, 2, 5, 4, 9, 8, 14, 20)); as.vector(as.matrix(simulate(glm(y ~ x, family = poisson, data = d), nsim = 2, seed = 1))) }"
+    }
   ]
 }

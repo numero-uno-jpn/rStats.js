@@ -24,7 +24,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (237)
 - [Deliberate differences](#design-choice) (659)
 - [Behaviour matched to R](#matched) (66)
-- [Not supported](#unsupported) (32)
+- [Not supported](#unsupported) (34)
 - [Notes](#note) (37)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2323,7 +2323,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0899 | 1.29.0 |  | Not offered: psmirnov's and qsmirnov's `simulate` and `B` (Monte Carlo); qsmirnov's limiting form (`exact = FALSE`). |  |
+| D0899 | 1.29.0 | `psmirnov` | `psmirnov` and `qsmirnov` offer `simulate` and `B` (Monte Carlo, drawn as `rsmirnov` does; `simulate` takes precedence over `exact`) and `qsmirnov` offers `exact = false` since 1.48.0. The simulated lower tail counts the statistics below `q` less 1e-7 on the scale of m n D, as R does. |  |
 
 <a id="unsupported-random-numbers"></a>
 
@@ -2331,8 +2331,8 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0612 |  |  | Recycling of distribution parameters (`rnorm(3, mean = c(0, 10, 100))`). |  |
-| D0613 |  |  | RNG kinds other than R's default. | R: base R |
+| D0612 | 1.48.0 |  | Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws). |  |
+| D0613 | 1.48.0 | `RNGkind` | The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage). |  |
 
 <a id="unsupported-descriptive-statistics"></a>
 
@@ -2474,6 +2474,8 @@ Features of R that rStats.js does not offer.
 | D0921 | 1.31.0 |  | Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued parameters, update and plot; polyroot with complex coefficients. |  |
 | D0934 | 1.32.0 |  | Not offered: fft of arrays of more than one dimension; complex input of convolve; spec.ar and StructTS for several series; tsSmooth of an arima fit (R: no method either); KalmanLike's nit >= 1; the plots themselves (spectrum, cpgram, tsdiag). |  |
 | D0944 | 1.33.0 |  | Not offered: ppr with several responses (`ww`); rfree1way's `offset`; the formula method of interpSpline; the plots. |  |
+| D1588 | 1.48.0 |  | `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does. | R: base R |
+| D1589 | 1.48.0 | `simulateGlm` | `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R. | R: MASS |
 
 <a id="note"></a>
 

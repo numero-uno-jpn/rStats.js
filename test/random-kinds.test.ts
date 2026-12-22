@@ -139,7 +139,7 @@ describe("RNG kinds", () => {
 
   it("rejects unsupported kinds and invalid states", () => {
     reset();
-    expect(() => RNGkind({ kind: "Wichmann-Hill" as RNGKindName })).toThrow(RangeError);
+    expect(() => RNGkind({ kind: "user-supplied" as RNGKindName })).toThrow(RangeError);
     expect(() => RNGkind({ kind: "L'Ecuyer-CMRG", sampleKind: "Rounded" as SampleKindName })).toThrow(RangeError);
     expect(() => RNGkind({ kind: "toString" as RNGKindName })).toThrow(RangeError);
     expect(RNGkind()).toEqual({ kind: "Mersenne-Twister", normalKind: "Inversion", sampleKind: "Rejection" });
@@ -227,7 +227,7 @@ describe("RNGkind seeds a generator that was never seeded", () => {
 
   it("an unsupported kind changes nothing", async () => {
     const m = await fresh();
-    expect(() => m.RNGkind({ kind: "Wichmann-Hill" as RNGKindName })).toThrow(RangeError);
+    expect(() => m.RNGkind({ kind: "user-supplied" as RNGKindName })).toThrow(RangeError);
     expect(m.isRandomSeeded()).toBe(false);
   });
 

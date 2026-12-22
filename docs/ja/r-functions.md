@@ -217,6 +217,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
 | `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
+| `simulate.lm()` | `simulateGlm` | [ja-todo] Simulated responses from a generalized linear model fit (gaussian, poisson, binomial, negative binomial). |
+| `simulate.lm()` | `simulateLm` | [ja-todo] Simulated responses from a linear model fit. |
 | `ordinal::slice.clm()` | `clmSlice` | 累積リンクモデルの対数尤度のスライス: 2 次近似つき |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
 | `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
@@ -529,6 +531,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `rlogis()` | `rlogis` | ロジスティック分布の乱数 |
 | `rmultinom()` | `rmultinom` | 多項分布の乱数ベクトル |
 | `rnbinom()` | `rnbinom` | 負の二項分布の乱数 |
+| `MASS::rnegbin()` | `rnegbin` | [ja-todo] Random numbers from the negative binomial distribution as MASS makes them (a Poisson variate with a gamma distributed mean). |
 | `RNGkind()` | `RNGkind` | 乱数生成の種類の取得と変更 |
 | `rnorm()` | `rnorm` | 正規分布の乱数 |
 | `extraDistr::rpareto()` | `rpareto` | Pareto 分布の乱数 |

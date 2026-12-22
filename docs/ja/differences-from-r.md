@@ -25,7 +25,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (237)
 - [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (66)
-- [対応していないもの](#unsupported) (32)
+- [対応していないもの](#unsupported) (34)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2324,7 +2324,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0899 | 1.29.0 |  | 含めていないもの: psmirnov と qsmirnov の `simulate` と `B` (モンテカルロ)、qsmirnov の極限分布 (`exact = FALSE`)。 |  |
+| D0899 | 1.29.0 | `psmirnov` | [ja-todo] `psmirnov` and `qsmirnov` offer `simulate` and `B` (Monte Carlo, drawn as `rsmirnov` does; `simulate` takes precedence over `exact`) and `qsmirnov` offers `exact = false` since 1.48.0. The simulated lower tail counts the statistics below `q` less 1e-7 on the scale of m n D, as R does. |  |
 
 <a id="unsupported-random-numbers"></a>
 
@@ -2332,8 +2332,8 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0612 |  |  | 分布パラメータのリサイクル (`rnorm(3, mean = c(0, 10, 100))`)。 |  |
-| D0613 |  |  | R の既定以外の RNG の種類。 | R: R 本体 |
+| D0612 | 1.48.0 |  | [ja-todo] Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws). |  |
+| D0613 | 1.48.0 | `RNGkind` | [ja-todo] The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage). |  |
 
 <a id="unsupported-descriptive-statistics"></a>
 
@@ -2475,6 +2475,8 @@ rStats.js にない R の機能。
 | D0921 | 1.31.0 |  | 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。 |  |
 | D0934 | 1.32.0 |  | 含めていないもの: 2 次元以上の配列の fft、convolve の複素数の入力、複数の系列の spec.ar と StructTS、arima の当てはめの tsSmooth (R にも方法がない)、KalmanLike の nit >= 1、図そのもの (spectrum・cpgram・tsdiag)。 |  |
 | D0944 | 1.33.0 |  | 含めていないもの: 複数の応答の ppr (`ww`)、rfree1way の `offset`、interpSpline の式の方法、図。 |  |
+| D1588 | 1.48.0 |  | [ja-todo] `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does. | R: R 本体 |
+| D1589 | 1.48.0 | `simulateGlm` | [ja-todo] `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R. | R: MASS |
 
 <a id="note"></a>
 
