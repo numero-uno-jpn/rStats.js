@@ -970,9 +970,9 @@
     "ja": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
   },
   "WeightitOptions.link#summary": {
-    "hash": "1ad9cd8e3c05",
-    "en": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
-    "ja": "傾向スコアのモデルのリンクです: glm では `\"logit\"` (既定)、`\"probit\"`、`\"cauchit\"` または `\"cloglog\"`、cbps では `\"logit\"` または `\"probit\"`、ipt では `\"logit\"` です。ebal にはありません。"
+    "hash": "381e0eb00cec",
+    "en": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"`, `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for cbps, `\"logit\"` for ipt; ebal has none.",
+    "ja": "傾向スコアのモデルのリンクです: glm では `\"logit\"` (既定)、`\"probit\"`、`\"cauchit\"` または `\"cloglog\"`、cbps では `\"logit\"`、`\"probit\"`、`\"cauchit\"` または `\"cloglog\"`、ipt では `\"logit\"` です。ebal にはありません。"
   },
   "WeightitOptions.method#summary": {
     "hash": "5a8af3e7487f",
