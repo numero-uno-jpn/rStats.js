@@ -51,3 +51,18 @@ describe("coxph ties = exact against R", () => {
     });
   });
 });
+
+describe("survfitCoxph scale (R's summary.survfit scale; experiments/w148/b4/05-scale.txt: the times and medians divided, times given in data units)", () => {
+  it("divides time, median and the times of at", () => {
+    const time = [5, 3, 8, 1, 9, 4, 12, 7, 2, 11];
+    const status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1];
+    const x = [[1.2], [0.3], [-0.5], [2], [0.7], [0.1], [0.9], [-1], [0.4], [1.5]];
+    const a = survfitCoxph(time, status, x, { newdata: [[0.5]], times: [4, 8] });
+    const b = survfitCoxph(time, status, x, { newdata: [[0.5]], times: [4, 8], scale: 4 });
+    expect(b.time).toEqual(a.time.map((t) => t / 4));
+    expect(b.at!.time).toEqual(a.at!.time.map((t) => t / 4));
+    expect(b.median[0]!.map(Number)).toEqual(a.median[0]!.map((v) => v / 4));
+    expect(b.surv).toEqual(a.surv);
+    expect(() => survfitCoxph(time, status, x, { scale: 0 })).toThrow("positive finite");
+  });
+});

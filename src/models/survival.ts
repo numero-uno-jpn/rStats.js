@@ -32,7 +32,7 @@ import type { DataUsageResult } from "../internal/dataUsage.js";
 import { checkOptions } from "../internal/checkOptions.js";
 import { isOptionsObject } from "../internal/optionalArgs.js";
 const SURVDIFF_KEYS = ["rho", "levels"] as const;
-const SURVFIT_KEYS_1 = ["newdata", "confType", "confInt", "times"] as const;
+const SURVFIT_KEYS_1 = ["newdata", "confType", "confInt", "times", "scale"] as const;
 const SURVFIT_KEYS_2 = /* @__PURE__ */ new Set([
   "group", "levels", "start", "id", "weights", "ctype", "stype", "robust", "rmean", "confType", "confInt", "scale",
   "naAction",
