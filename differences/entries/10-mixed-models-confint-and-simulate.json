@@ -106,7 +106,7 @@
       "version": null,
       "text": {
         "en": "- **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (`y ~ x * A + (1 | g)` with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153.",
-        "ja": "- [ja-todo] **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (`y ~ x * A + (1 | g)` with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153."
+        "ja": "- **変量効果の sd の境界付近でのプロファイルの区間の端** (`confintLmer`、`sig01`、1.48.0): lme4 は粗い格子のプロファイル点を通るスプラインで補間します。オフセット付きの 4 群の当てはめ (`y ~ x * A + (1 | g)`、16 行) では、下端が 0.1387 になります。一方、プロファイルした ML 逸脱度の符号付き平方根が 0.11532 で -1.96 を横切ります (sigma を自由にし sig01 を固定したときの逸脱度を手計算すると、最小値 (0.1153) より 3.8415 上、0.1387 で 3.788 です。experiments/w148/b10a/11-sig01-ml.R)。rStats.js は根を求め、0.1153 になります。"
       },
       "functions": [
         "confintLmer"
