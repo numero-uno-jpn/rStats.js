@@ -9,7 +9,7 @@
 // Clean room: the material is only this repository's English text.
 //
 //   node scripts/translate-ja-todo.mjs --model anthropic/claude-haiku-5.5 [--budget 0.5] [--batch 40] [--dry-run]
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chatJson, MODELS } from "./rstats-cs/lib/openrouter.mjs";
@@ -53,7 +53,9 @@ Two kinds of keys:
   lead-in translated). Links: the Japanese document is docs/ja/differences-from-r.md, one directory deeper than the
   English docs/differences-from-r.md, so a relative link "../X.md" becomes "../../X.ja.md" when X is ROADMAP, README or
   CHANGELOG, and "X.md" in docs/ becomes "X.md" relative to docs/ja/ only if it exists there; otherwise prefix "../".
-  Keep anchors and URLs as they are.
+  Keep anchors and URLs as they are. The Markdown files of docs/ja/ are: ${readdirSync(join(ROOT, "docs/ja")).filter((f) => f.endsWith(".md")).join(", ")}
+  (a link to one of them stays "X.md").
+- Words of this repository: "fit" (a fitted model, noun) is 当てはめ (not あてはめ), "fitted value" 当てはめ値.
 - "rf:name": a one-line description of a function for the index of R functions (a noun phrase, no final 。, as the
   examples in the glossary's style: "累積リンクモデルの当てはめ: 比例オッズモデルと…").
 
