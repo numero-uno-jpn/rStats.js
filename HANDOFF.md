@@ -29,12 +29,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - **B7・B5・B2・B6・B1 は取り込み済み** (Sonnet 5.5 でそれぞれ約 30〜37 分。中身と残りは experiments/w148-log.md)。
 - **ユーザーの決定 (2026-12-22): 残りを絞る** (briefs/w148/plan.ja.md の末尾)。入れるのは B10a (glmer の極端な入力・confintLmer の sig01・R018)、B10b (層と計数過程の
   Cox からの survfit)、B10c (d・p・q の使い回し)、B10d (found.md の時系列の件) だけ。各塊のほかの残り・元の B8・A2 の網羅の軸は「対応しない」で閉じた。
-- **B10a のエージェントが作業中** (dev/w148-b10a、土台 33e1f4d11、Sonnet 5.5、依頼文 $CLAUDE_JOB_DIR/tmp/b10a-prompt.md = 雛形 + request-agent-b10a.ja.md)。
-  続けて B10b → B10c → B10d (依頼文は組み立て済み: $CLAUDE_JOB_DIR/tmp/b10?-prompt.md、土台の行だけ起動のときに sed で書く)、その後 P9。
-  取り込みの手順: factors はこの塊の関数だけか (scripts/fuzz-factors-keep.py)、todo の functions・options・values が 0 か (fixture で照合したものは exempt に
-  fixture の名前)、`node scripts/translate-ja-todo.mjs --model anthropic/claude-haiku-5.5` (差異・r-functions・デモの題) → `differences.mjs render` → `r-index.mjs --ja`、
-  「あてはめ」→「当てはめ」、登録と網羅の試験、全体の試験を 1 回。ユーザーは離席中: 公開の準備まで推奨どおりで自律 (push・タグ・npm・ブランチの削除は戻ってから)。
-  手元の dev/w148-b3b・b4・b7・b5・b2・b6・b1 は残してある。
+- **機能の塊はすべて取り込み済み** (B10a〜B10d も、2026-12-22。中身は experiments/w148-log.md)。
+- **P9a (CHANGELOG・警告の 8 言語のカタログ・rStats-CS の契約) のエージェントが作業中** (dev/w148-p9a、土台 4217c9947、Sonnet 5.5、依頼文
+  experiments/w148/request-agent-p9a.ja.md)。次は P9b (日本語の API、request-agent-p9b.ja.md)。その後 Claude: 版上げ (VERSION v1.48.0 / PREVIOUS v1.47.0)、
+  build・size-tables、検査 (fuzz-coverage・differences check・api-ja・[ja-todo] 0・demo-examples --check)、全体の試験 Node 24・22、変わったファイルを Linux で、
+  独立レビュー (文脈なしの Claude のエージェント)、rstats-ui 0.4.0。外部委託 (haiku) はしない。ユーザーは離席中: push・タグ・npm・ブランチの削除は戻ってから。
+  手元の dev/w148-* (b3b・b4・b7・b5・b2・b6・b1・b10a〜b10d) は残してある。
 - **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
