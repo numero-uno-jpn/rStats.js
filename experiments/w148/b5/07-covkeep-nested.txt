@@ -1,0 +1,41 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+x: [11.865,9.318,7.288,7.31,9.368,11.904,13,11.825,9.269,7.267,7.332,9.417,11.943,12.998,11.785,9.221,7.246,7.356] 
+y: [8.2293,5.7161,4.5636,5.9122,8.3442,7.3619,5.4637,8.9483,8.0011,2.984,5.6348,9.7664,6.0599,5.7556,8.9321,7.4469,4.7271,5.4857] 
+NOTE: A nesting structure was detected in the fitted model:
+    x %in% (A*B)
+[1] NA NA
+[1] 108
+$x
+[1] "A" "B"
+
+NOTE: A nesting structure was detected in the fitted model:
+    x %in% (A*B)
+---- AB 
+emmean: [6.5843,6.80666666667,7.1656,5.4477,6.23536666667,7.538] 
+SE: [1.015698086,1.015698086,1.015698086,1.015698086,1.015698086,1.015698086] 
+NOTE: A nesting structure was detected in the fitted model:
+    x %in% (A*B)
+NOTE: Results may be misleading due to involvement in interactions
+---- A 
+emmean: [6.016,6.52101666667,7.3518] 
+SE: [0.718207004248,0.718207004248,0.718207004248] 
+NOTE: A nesting structure was detected in the fitted model:
+    x %in% (A*B)
+---- x-in-spec 
+emmean: [6.5843,6.80666666667,7.1656,5.4477,6.23536666667,7.538] 
+SE: [1.015698086,1.015698086,1.015698086,1.015698086,1.015698086,1.015698086] 
+NOTE: A nesting structure was detected in the fitted model:
+    x2 %in% (A*B)
+[1] 36
+$x2
+[1] "A" "B"
+
+NOTE: A nesting structure was detected in the fitted model:
+    x2 %in% (A*B)
+NOTE: Results may be misleading due to involvement in interactions
+---- x2-A 
+emmean: [6.016,6.52101666667,7.3518] 
+SE: [0.818876598977,0.818876598977,0.818876598977] 
+x2: [1,2,3,4,5,6,1,2,3,4,5,6,1,2,3,4,5,6] 

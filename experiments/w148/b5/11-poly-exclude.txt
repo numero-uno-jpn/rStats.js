@@ -1,0 +1,33 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+--- poly exclude 2
+ contrast  B  estimate   SE df t.ratio p.value
+ linear    b1    12.13 4.44 12   2.731  0.0182
+ quadratic b1     4.05 1.99 12   2.039  0.0642
+ cubic     b1    -1.49 4.44 12  -0.336  0.7429
+
+--- poly include 1,2,3
+ contrast  B  estimate   SE df t.ratio p.value
+ linear    b1    12.13 4.44 12   2.731  0.0182
+ quadratic b1     4.05 1.99 12   2.039  0.0642
+
+--- three-level a1,a3,a4 as own
+ contrast  B  estimate   SE df t.ratio p.value
+ linear    b1     3.49 1.56  9   2.244  0.0515
+ quadratic b1     2.39 2.69  9   0.887  0.3981
+
+--- poly interaction exclude
+ A_poly    B_poly    estimate    SE df t.ratio p.value
+ linear    linear       4.621  6.28 12   0.735  0.4762
+ quadratic linear      -3.103  2.81 12  -1.104  0.2910
+ cubic     linear      -3.233  6.28 12  -0.515  0.6162
+ linear    quadratic   -1.335 10.90 12  -0.123  0.9044
+ quadratic quadratic   -0.751  4.87 12  -0.154  0.8800
+ cubic     quadratic    0.934 10.90 12   0.086  0.9330
+
+--- both
+Error in UseMethod("conditionMessage") : 
+  no applicable method for 'conditionMessage' applied to an object of class "NULL"
+Calls: cat -> conditionMessage
+Execution halted

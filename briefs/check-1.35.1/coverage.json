@@ -513,10 +513,10 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 508318,
-  "uncoveredPairs": 86371,
-  "triples": 192593,
-  "uncoveredTriples": 56858,
+  "pairs": 509273,
+  "uncoveredPairs": 87234,
+  "triples": 193537,
+  "uncoveredTriples": 57742,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -570,10 +570,10 @@
    "uncoveredKeys": 0,
    "values": 182,
    "uncoveredValues": 0,
-   "pairs": 37666,
-   "uncoveredPairs": 18859,
-   "triples": 34842,
-   "uncoveredTriples": 28895,
+   "pairs": 38452,
+   "uncoveredPairs": 19576,
+   "triples": 35786,
+   "uncoveredTriples": 29779,
    "axisGaps": 34,
    "functionsWithAxisGaps": 12
   },
@@ -626,8 +626,8 @@
    "uncoveredKeys": 0,
    "values": 51,
    "uncoveredValues": 0,
-   "pairs": 17994,
-   "uncoveredPairs": 5194,
+   "pairs": 18063,
+   "uncoveredPairs": 5240,
    "triples": 2882,
    "uncoveredTriples": 1762,
    "axisGaps": 16,
@@ -654,8 +654,8 @@
    "uncoveredKeys": 0,
    "values": 31,
    "uncoveredValues": 0,
-   "pairs": 6042,
-   "uncoveredPairs": 356,
+   "pairs": 6142,
+   "uncoveredPairs": 456,
    "triples": 0,
    "uncoveredTriples": 0,
    "axisGaps": 5,
@@ -1240,16 +1240,16 @@
     "e867651386e2"
    ],
    "contrast": [
-    1487,
-    "4140a903ddca"
+    1652,
+    "7a9b5a23e86b"
    ],
    "emmConfint": [
     1388,
     "e4546827d926"
    ],
    "emmeans": [
-    3018,
-    "8ade9fe96574"
+    3126,
+    "a81652525642"
    ],
    "emmprep": [
     53,
@@ -1264,24 +1264,24 @@
     "e3e1e1d41c1c"
    ],
    "emtrends": [
-    4078,
-    "3ceb1f7511f7"
+    4198,
+    "8fe66176f2c7"
    ],
    "jointTests": [
-    2599,
-    "a742e5867310"
+    2695,
+    "6759632d1834"
    ],
    "kenwardRoger": [
     29,
     "33bc1a129e86"
    ],
    "pairs": [
-    1070,
-    "1e820c7c7dec"
+    1208,
+    "8108de27c1d3"
    ],
    "refGrid": [
-    2065,
-    "47a88a5a49af"
+    2155,
+    "c488589d3e8b"
    ],
    "regrid": [
     134,
@@ -1404,8 +1404,8 @@
     "5b2ef1e9e9ae"
    ],
    "manova": [
-    30,
-    "51f5ae63b48b"
+    76,
+    "9ba924a76d04"
    ],
    "naiveBayes": [
     108,
@@ -1416,8 +1416,8 @@
     "db6c029f35c8"
    ],
    "emmipData": [
-    283,
-    "f628da44574a"
+    383,
+    "e6678d23455e"
    ],
    "emmPlotData": [
     73,
@@ -2474,8 +2474,8 @@
     "71be68329a8d"
    ],
    "contrast": [
-    9532,
-    "7ab7fb500454"
+    10211,
+    "b75c3ddc1ddc"
    ],
    "emmConfint": [
     4256,
@@ -2490,12 +2490,12 @@
     "be622d916b4f"
    ],
    "pairs": [
-    1920,
-    "6073893d5037"
+    2063,
+    "6938d7cd8322"
    ],
    "refGrid": [
-    3904,
-    "4f519445d0bd"
+    3966,
+    "9a26f4375995"
    ],
    "confintGlmer": [
     157,
@@ -11925,15 +11925,15 @@
     "pow2",
     "offset"
    ],
-   "factors": 20,
+   "factors": 21,
    "groups": 2,
    "pairs": {
-    "total": 2176,
-    "uncovered": 1487
+    "total": 2383,
+    "uncovered": 1652
    },
    "triples": {
-    "total": 10731,
-    "uncovered": 9532
+    "total": 11466,
+    "uncovered": 10211
    }
   },
   "emmConfint": {
@@ -12091,8 +12091,8 @@
    "factors": 36,
    "groups": 0,
    "pairs": {
-    "total": 6151,
-    "uncovered": 3018
+    "total": 6259,
+    "uncovered": 3126
    },
    "triples": {
     "total": 0,
@@ -12369,8 +12369,8 @@
    "factors": 39,
    "groups": 0,
    "pairs": {
-    "total": 7552,
-    "uncovered": 4078
+    "total": 7672,
+    "uncovered": 4198
    },
    "triples": {
     "total": 0,
@@ -12452,8 +12452,8 @@
    "factors": 32,
    "groups": 0,
    "pairs": {
-    "total": 4895,
-    "uncovered": 2599
+    "total": 4991,
+    "uncovered": 2695
    },
    "triples": {
     "total": 0,
@@ -12541,15 +12541,15 @@
     "offset",
     "outlier"
    ],
-   "factors": 19,
+   "factors": 20,
    "groups": 1,
    "pairs": {
-    "total": 1406,
-    "uncovered": 1070
+    "total": 1571,
+    "uncovered": 1208
    },
    "triples": {
-    "total": 2009,
-    "uncovered": 1920
+    "total": 2156,
+    "uncovered": 2063
    }
   },
   "refGrid": {
@@ -12625,12 +12625,12 @@
    "factors": 30,
    "groups": 2,
    "pairs": {
-    "total": 4316,
-    "uncovered": 2065
+    "total": 4406,
+    "uncovered": 2155
    },
    "triples": {
-    "total": 5180,
-    "uncovered": 3904
+    "total": 5242,
+    "uncovered": 3966
    }
   },
   "regrid": {
@@ -17252,11 +17252,11 @@
    "axisGaps": [
     "optionsCombined"
    ],
-   "factors": 10,
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 234,
-    "uncovered": 30
+    "total": 303,
+    "uncovered": 76
    },
    "triples": {
     "total": 0,
@@ -18659,8 +18659,8 @@
    "factors": 32,
    "groups": 0,
    "pairs": {
-    "total": 5289,
-    "uncovered": 283
+    "total": 5389,
+    "uncovered": 383
    },
    "triples": {
     "total": 0,

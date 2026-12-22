@@ -176,6 +176,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `confint.polr()` | `polrConfint` | Equivalent to R's `confint.polr()`. |
 | `confint()` | `betaregConfint` | Wald confidence intervals of all coefficients of a `betareg` fit. |
 | `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
+| `ordinal::convergence()` | `clmConvergence` | The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the optimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the fit's convergence message. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
 | `dummy.coef()` | `dummyCoef` | The coefficients of a linear model expanded to all levels of each term: for a factor term the value of each cell, for a covariate its coefficient, for a term of several numeric columns all its coefficients. |
@@ -216,6 +217,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
 | `se.contrast()` | `seContrast` | The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of rows, or as columns of weights on the rows. |
+| `ordinal::slice.clm()` | `clmSlice` | Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood on a grid within `lambda` conditional standard errors of the estimate, the others held at their estimates, with the quadratic approximation. |
 | `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
 | `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
 | `SSasympOrig()` | `SSasympOrig` | The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. |

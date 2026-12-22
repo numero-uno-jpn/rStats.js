@@ -19,7 +19,7 @@ import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { rowValues } from "./glmerStructure.js";
 import { fixedPartDesign } from "./mixedStructure.js";
 import { kenwardRoger } from "./kenwardRoger.js";
-import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
+import { lm, predict as lmPredict, qrWeightExponent, type LmFormulaResult } from "./lm.js";
 import { lmerInternals, type LmerResult } from "./lmer.js";
 import { lmerSatterthwaite, tTestOf } from "./lmerTest.js";
 import { mixedFixedRows } from "./mixedPredict.js";
@@ -945,7 +945,7 @@ export interface EmmGrid extends DataUsageResult {
  *
  * @category Estimated marginal means
  */
-export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number | number[]);
+export type CovReduce = "mean" | "median" | "range" | (string & {}) | ((x: number[]) => number | number[]);
 
 /**
  * Options of {@link refGrid}.
@@ -955,7 +955,7 @@ export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number |
 export interface RefGridOptions {
   /** Values of variables: factor levels or covariate values (R's `at`). */
   at?: Record<string, readonly GridValue[]>;
-  /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". */
+  /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid. */
   covReduce?: CovReduce | Record<string, CovReduce>;
   /**
    * Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept
@@ -1175,7 +1175,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   const keepNumbers = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is number => typeof v === "number") : [];
   const keepThreshold = Array.isArray(options.covKeep) ? (keepNumbers.length > 0 ? maxOf(keepNumbers) : 0) : keepN;
   const nuisance = options.nuisance ?? [];
-  const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean }[] = [];
+  const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean; regressOn?: string }[] = [];
   for (const v of vars) {
     const col = data[v.name];
     if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
@@ -1204,6 +1204,14 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
       continue;
     }
     const how = options.covReduce === undefined ? "mean" : typeof options.covReduce === "object" ? (options.covReduce[v.name] ?? "mean") : options.covReduce;
+    // a two-sided formula "z ~ B": the covariate takes the value the regression of it on B predicts at each row of the
+    // grid (R's cov.reduce = z ~ B; one-sided is an error, names of functions are not accepted by R either)
+    if (typeof how === "string" && how.includes("~")) {
+      const parts = how.split("~");
+      if (parts.length !== 2 || parts[0]!.trim() === "" || parts[1]!.trim() === "") throw new RangeError(`${fn}: formulas in 'covReduce' must be two-sided, as "z ~ B"`);
+      gvars.push({ name: v.name, levels: [accurateMean(values)], counted: false, numeric: true, regressOn: how });
+      continue;
+    }
     gvars.push({ name: v.name, levels: reduce(v.name, values, how), counted: false, numeric: true });
   }
   // the factor(s) of a multivariate response: one (multName), or the dimensions of multLevs (1.35.0, log135 2.3)
@@ -1331,6 +1339,16 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const isBool = !(orig instanceof Float64Array) && orig.some((x) => typeof x === "boolean");
     return [v.name, isBool ? col.map((x) => x === "TRUE") : col.map(String)];
   }));
+  // covariates reduced by a formula: the regression of each on its right side, predicted at the rows of the grid (in
+  // the order of the variables, a later one may use an earlier one; experiments/w148/b5/05-d0843.txt)
+  for (const v of gvars) {
+    if (v.regressOn === undefined) continue;
+    const rhs = v.regressOn.split("~")[1]!.trim();
+    const used = [...rhs.matchAll(/[A-Za-z_.][\w.]*/g)].map((m) => m[0]);
+    for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
+    const fit = lm(`${v.name} ~ ${rhs}`, data);
+    newdata[v.name] = lmPredict(fit as never, newdata).fit;
+  }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
   if (multVars !== undefined) {
     // the row of response j: the model-matrix row in the j-th block of the stacked coefficients (j the combination of

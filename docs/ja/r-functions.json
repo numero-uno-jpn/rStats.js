@@ -8,6 +8,8 @@
   "classIntervals": "階級区分図などのための数値変数の階級の区切り (classInt の 14 の style)",
   "clm": "累積リンクモデルの当てはめ: 比例オッズモデルと、logit・probit・cloglog・loglog・cauchit のリンク、構造のある閾値、名義効果、尺度効果による拡張",
   "clmAnova": "累積リンクモデルの逸脱度分析: 1 つの当てはめなら位置の項の Wald χ² 検定の I・II・III 型の表、複数なら母数の数の順の尤度比検定",
+  "clmConvergence": "[ja-todo] Convergence diagnostics of a cumulative link model: estimates, standard errors, gradient, Newton error, eigenvalues of the Hessian",
+  "clmSlice": "[ja-todo] Slices of the log-likelihood of a cumulative link model, with the quadratic approximation",
   "clmConfint": "累積リンクモデルの信頼区間: プロファイル尤度または Wald",
   "clmm": "累積リンク混合モデルの当てはめ: 変量効果 `(lhs | group)` つきの累積リンクモデルを、ラプラス近似または Gauss-Hermite 求積で",
   "clmmAnova": "入れ子の累積リンク (混合) モデルの、母数の数の順の尤度比検定",

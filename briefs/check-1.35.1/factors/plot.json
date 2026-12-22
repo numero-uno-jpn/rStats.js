@@ -10,7 +10,7 @@
         "CIs": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
         "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},

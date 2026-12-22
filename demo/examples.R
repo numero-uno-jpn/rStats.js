@@ -1138,7 +1138,9 @@ examples <- list(
        value = function() {
          d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv")
          { s <- stl(ts(d$CO.GT., frequency = 24), s.window = "periodic"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }
-       })
+       }),
+  list(id = "clm-slice-convergence", title = "Slice of the log-likelihood of a cumulative link model (slice) and the eigenvalues of its Hessian (convergence)",
+       value = function() { d <- data.frame(rating = factor(strsplit("233444551213235423325544323232532343333332322454112223232223333412323244", "")[[1]], levels = 1:5), temp = rep(rep(c("cold", "warm"), each = 4), 9), contact = rep(rep(c("no", "yes"), each = 2), 18)); fit <- ordinal::clm(rating ~ temp + contact, data = d); c(ordinal::slice(fit, parm = "tempwarm", lambda = 2, grid = 5)$tempwarm$logLik, ordinal::convergence(fit)$eigen.values) })
 )
 
 if (!exists(".rstats_oracle")) {

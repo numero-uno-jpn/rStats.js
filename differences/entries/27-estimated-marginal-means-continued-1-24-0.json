@@ -777,8 +777,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453).",
-        "ja": "- **ほかの因子の中に入れ子になった因子として保持された共変量** (covKeep を指定する `emmeans`, 1.35.1): emmeans は x が A:B に入れ子になっている (各値が 1 つのセルにある) ことを検出し、各セル自身の値で平均します。rStats.js はすべての値で平均します (3.1453 に対して 3.1946)。"
+        "en": "- **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453). In 1.48.0 B5: the same grid by `emmeans(fit, ~ A * B, covKeep = [\"x\"])` and `~ A` on an lm matches R (test/emmeansCovKeepNested.test.ts, experiments/w148/b5/07-covkeep-nested.txt); only the emmip probe's cases (test/fuzz1351-plot-emmip.test.ts) still differ, not reproduced outside it.",
+        "ja": "- [ja-todo] **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453). In 1.48.0 B5: the same grid by `emmeans(fit, ~ A * B, covKeep = [\"x\"])` and `~ A` on an lm matches R (test/emmeansCovKeepNested.test.ts, experiments/w148/b5/07-covkeep-nested.txt); only the emmip probe's cases (test/fuzz1351-plot-emmip.test.ts) still differ, not reproduced outside it."
       },
       "functions": [
         "emmeans"

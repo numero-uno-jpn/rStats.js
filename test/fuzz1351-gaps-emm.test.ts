@@ -152,7 +152,7 @@ const D1541 = "D1541: not supported (an error): exclude or include with interact
 const R_COLUMNS = /numbers of columns of arguments do not match/;
 
 const KNOWN: KnownFuzz[] = [
-  { fn: "contrast.w4", when: (c) => c.opts.interaction !== undefined && (c.opts.exclude !== undefined || c.opts.include !== undefined) && /not supported with 'interaction'/.test(jsError(c)), reason: D1541 },
+  { fn: "contrast.w4", when: (c) => c.opts.interaction !== undefined && (c.opts.exclude !== undefined || c.opts.include !== undefined) && /fewer than 2 levels left|not supported with poly|invalid position/.test(jsError(c)), reason: "D0847: exclude/include check their values and are not supported with poly; R gives \"(nothing)\" rows with NA when fewer than two levels are left and ignores them with poly (1.48.0: D1541 supports them with interaction contrasts)" },
   // (simple = "each": the part of B, two levels, with exclude 1 or include c(1, 3))
   ...["contrast.w4", "pairs.w4"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.simple === "each" && /fewer than 2 levels left|invalid position 3 in 'include'/.test(jsError(c)), reason: "D0847: exclude/include check their values: R ignores a position out of range and gives \"(nothing)\" rows with NA when fewer than two levels are left; rStats.js throws" })),
   { fn: "contrast.w4", when: (c) => c.opts.reverse === true && (c.opts.interaction === undefined || c.opts.interaction === "pairwise" || c.opts.interaction === "revpairwise"), reason: "D1539: contrast's reverse with pairwise and revpairwise reverses the differences (as pairs); emmeans' contrast ignores reverse for those methods (pairwise.emmc takes none)" },

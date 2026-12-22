@@ -1,0 +1,178 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+--- list(c(A,B), C)
+[1] "emm_list" "list"    
+$`simple contrasts for A*B`
+C = c1:
+ contrast      estimate  SE df t.ratio p.value
+ a1 b1 - a2 b1    1.110 1.4 12   0.790  0.9640
+ a1 b1 - a3 b1   -0.550 1.4 12  -0.392  0.9985
+ a1 b1 - a1 b2   -0.990 1.4 12  -0.705  0.9777
+ a1 b1 - a2 b2   -0.830 1.4 12  -0.591  0.9898
+ a1 b1 - a3 b2   -0.189 1.4 12  -0.134  1.0000
+ a2 b1 - a3 b1   -1.661 1.4 12  -1.182  0.8371
+ a2 b1 - a1 b2   -2.101 1.4 12  -1.495  0.6735
+ a2 b1 - a2 b2   -1.940 1.4 12  -1.381  0.7371
+ a2 b1 - a3 b2   -1.299 1.4 12  -0.925  0.9325
+ a3 b1 - a1 b2   -0.440 1.4 12  -0.313  0.9995
+ a3 b1 - a2 b2   -0.280 1.4 12  -0.199  0.9999
+ a3 b1 - a3 b2    0.361 1.4 12   0.257  0.9998
+ a1 b2 - a2 b2    0.161 1.4 12   0.114  1.0000
+ a1 b2 - a3 b2    0.802 1.4 12   0.571  0.9912
+ a2 b2 - a3 b2    0.641 1.4 12   0.456  0.9969
+
+C = c2:
+ contrast      estimate  SE df t.ratio p.value
+ a1 b1 - a2 b1   -2.233 1.4 12  -1.589  0.6195
+ a1 b1 - a3 b1   -1.332 1.4 12  -0.948  0.9257
+ a1 b1 - a1 b2    0.411 1.4 12   0.293  0.9996
+ a1 b1 - a2 b2   -2.681 1.4 12  -1.909  0.4418
+ a1 b1 - a3 b2   -3.885 1.4 12  -2.765  0.1319
+ a2 b1 - a3 b1    0.901 1.4 12   0.641  0.9852
+ a2 b1 - a1 b2    2.644 1.4 12   1.882  0.4557
+ a2 b1 - a2 b2   -0.448 1.4 12  -0.319  0.9994
+ a2 b1 - a3 b2   -1.652 1.4 12  -1.176  0.8398
+ a3 b1 - a1 b2    1.743 1.4 12   1.241  0.8095
+ a3 b1 - a2 b2   -1.349 1.4 12  -0.961  0.9219
+ a3 b1 - a3 b2   -2.553 1.4 12  -1.817  0.4905
+ a1 b2 - a2 b2   -3.093 1.4 12  -2.201  0.3043
+ a1 b2 - a3 b2   -4.297 1.4 12  -3.058  0.0823
+ a2 b2 - a3 b2   -1.204 1.4 12  -0.857  0.9499
+
+P value adjustment: tukey method for comparing a family of 6 estimates 
+
+$`simple contrasts for C`
+A = a1, B = b1:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2     0.228 1.4 12   0.162  0.8739
+
+A = a2, B = b1:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2    -3.116 1.4 12  -2.218  0.0466
+
+A = a3, B = b1:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2    -0.554 1.4 12  -0.394  0.7003
+
+A = a1, B = b2:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2     1.629 1.4 12   1.160  0.2687
+
+A = a2, B = b2:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2    -1.624 1.4 12  -1.156  0.2703
+
+A = a3, B = b2:
+ contrast estimate  SE df t.ratio p.value
+ c1 - c2    -3.469 1.4 12  -2.469  0.0296
+
+
+--- list(A,C) combine
+[1] "emmGrid"
+attr(,"package")
+[1] "emmeans"
+ B  C  A  contrast estimate  SE df t.ratio p.value
+ b1 c1 .  a1 - a2     1.110 1.4 12   0.790  1.0000
+ b1 c1 .  a1 - a3    -0.550 1.4 12  -0.392  1.0000
+ b1 c1 .  a2 - a3    -1.661 1.4 12  -1.182  1.0000
+ b2 c1 .  a1 - a2     0.161 1.4 12   0.114  1.0000
+ b2 c1 .  a1 - a3     0.802 1.4 12   0.571  1.0000
+ b2 c1 .  a2 - a3     0.641 1.4 12   0.456  1.0000
+ b1 c2 .  a1 - a2    -2.233 1.4 12  -1.589  1.0000
+ b1 c2 .  a1 - a3    -1.332 1.4 12  -0.948  1.0000
+ b1 c2 .  a2 - a3     0.901 1.4 12   0.641  1.0000
+ b2 c2 .  a1 - a2    -3.093 1.4 12  -2.201  0.8645
+ b2 c2 .  a1 - a3    -4.297 1.4 12  -3.058  0.1788
+ b2 c2 .  a2 - a3    -1.204 1.4 12  -0.857  1.0000
+ b1 .  a1 c1 - c2     0.228 1.4 12   0.162  1.0000
+ b1 .  a2 c1 - c2    -3.116 1.4 12  -2.218  0.8395
+ b1 .  a3 c1 - c2    -0.554 1.4 12  -0.394  1.0000
+ b2 .  a1 c1 - c2     1.629 1.4 12   1.160  1.0000
+ b2 .  a2 c1 - c2    -1.624 1.4 12  -1.156  1.0000
+ b2 .  a3 c1 - c2    -3.469 1.4 12  -2.469  0.5319
+
+P value adjustment: bonferroni method for 18 tests 
+--- simple=c(A,B) combine
+[1] "emmGrid"
+attr(,"package")
+[1] "emmeans"
+C = c1:
+ contrast     estimate    SE df t.ratio p.value
+ a1 b1 effect  -0.2415 0.907 12  -0.266  0.9535
+ a2 b1 effect  -1.3518 0.907 12  -1.491  0.9535
+ a3 b1 effect   0.3088 0.907 12   0.340  0.9535
+ a1 b2 effect   0.7489 0.907 12   0.826  0.9535
+ a2 b2 effect   0.5884 0.907 12   0.649  0.9535
+ a3 b2 effect  -0.0527 0.907 12  -0.058  0.9546
+
+C = c2:
+ contrast     estimate    SE df t.ratio p.value
+ a1 b1 effect  -1.6201 0.907 12  -1.786  0.1986
+ a2 b1 effect   0.6130 0.907 12   0.676  0.6143
+ a3 b1 effect  -0.2882 0.907 12  -0.318  0.7561
+ a1 b2 effect  -2.0313 0.907 12  -2.240  0.1344
+ a2 b2 effect   1.0613 0.907 12   1.170  0.3969
+ a3 b2 effect   2.2652 0.907 12   2.498  0.1344
+
+P value adjustment: fdr method for 6 tests 
+--- simple=A combine adjust
+[1] "emmGrid"
+attr(,"package")
+[1] "emmeans"
+B = b1, C = c1:
+ contrast estimate  SE df t.ratio p.value
+ a1 - a2     1.110 1.4 12   0.790  1.0000
+ a1 - a3    -0.550 1.4 12  -0.392  1.0000
+ a2 - a3    -1.661 1.4 12  -1.182  0.7803
+
+B = b2, C = c1:
+ contrast estimate  SE df t.ratio p.value
+ a1 - a2     0.161 1.4 12   0.114  1.0000
+ a1 - a3     0.802 1.4 12   0.571  1.0000
+ a2 - a3     0.641 1.4 12   0.456  1.0000
+
+B = b1, C = c2:
+ contrast estimate  SE df t.ratio p.value
+ a1 - a2    -2.233 1.4 12  -1.589  0.4138
+ a1 - a3    -1.332 1.4 12  -0.948  1.0000
+ a2 - a3     0.901 1.4 12   0.641  1.0000
+
+B = b2, C = c2:
+ contrast estimate  SE df t.ratio p.value
+ a1 - a2    -3.093 1.4 12  -2.201  0.1441
+ a1 - a3    -4.297 1.4 12  -3.058  0.0298
+ a2 - a3    -1.204 1.4 12  -0.857  1.0000
+
+P value adjustment: bonferroni method for 3 tests 
+--- each combine
+[1] "emmGrid"
+attr(,"package")
+[1] "emmeans"
+ B  C  A  contrast estimate  SE df t.ratio p.value
+ b1 c1 .  a1 - a2     1.110 1.4 12   0.790  1.0000
+ b1 c1 .  a1 - a3    -0.550 1.4 12  -0.392  1.0000
+ b1 c1 .  a2 - a3    -1.661 1.4 12  -1.182  1.0000
+ b2 c1 .  a1 - a2     0.161 1.4 12   0.114  1.0000
+ b2 c1 .  a1 - a3     0.802 1.4 12   0.571  1.0000
+ b2 c1 .  a2 - a3     0.641 1.4 12   0.456  1.0000
+ b1 c2 .  a1 - a2    -2.233 1.4 12  -1.589  1.0000
+ b1 c2 .  a1 - a3    -1.332 1.4 12  -0.948  1.0000
+ b1 c2 .  a2 - a3     0.901 1.4 12   0.641  1.0000
+ b2 c2 .  a1 - a2    -3.093 1.4 12  -2.201  1.0000
+ b2 c2 .  a1 - a3    -4.297 1.4 12  -3.058  0.2384
+ b2 c2 .  a2 - a3    -1.204 1.4 12  -0.857  1.0000
+ .  c1 a1 b1 - b2    -0.990 1.4 12  -0.705  1.0000
+ .  c1 a2 b1 - b2    -1.940 1.4 12  -1.381  1.0000
+ .  c1 a3 b1 - b2     0.361 1.4 12   0.257  1.0000
+ .  c2 a1 b1 - b2     0.411 1.4 12   0.293  1.0000
+ .  c2 a2 b1 - b2    -0.448 1.4 12  -0.319  1.0000
+ .  c2 a3 b1 - b2    -2.553 1.4 12  -1.817  1.0000
+ b1 .  a1 c1 - c2     0.228 1.4 12   0.162  1.0000
+ b1 .  a2 c1 - c2    -3.116 1.4 12  -2.218  1.0000
+ b1 .  a3 c1 - c2    -0.554 1.4 12  -0.394  1.0000
+ b2 .  a1 c1 - c2     1.629 1.4 12   1.160  1.0000
+ b2 .  a2 c1 - c2    -1.624 1.4 12  -1.156  1.0000
+ b2 .  a3 c1 - c2    -3.469 1.4 12  -2.469  0.7092
+
+P value adjustment: bonferroni method for 24 tests 

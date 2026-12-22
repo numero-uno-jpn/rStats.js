@@ -2122,5 +2122,9 @@
   "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")).text()).data;\nconst s = stl(d[\"CO.GT.\"], { frequency: 24, sWindow: \"periodic\" });\ns;",
   "values": "[...s.seasonal.slice(0, 24), ...s.trend.slice(0, 24), ...s.remainder.slice(0, 24)]",
   "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")\n{ s <- stl(ts(d$CO.GT., frequency = 24), s.window = \"periodic\"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }"
+ },
+ "clm-slice-convergence": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst fit = clm(\"rating ~ temp + contact\", d, { levels: { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] } });\nfit;",
+  "values": "[...clmSlice(fit, { parm: \"tempwarm\", lambda: 2, grid: 5 }).slices[0].logLik, ...clmConvergence(fit).eigenValues]"
  }
 }

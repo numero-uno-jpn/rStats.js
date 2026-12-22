@@ -493,8 +493,15 @@ export interface ContrastOptions {
    * emmeans). `"each"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of
    * its list of them (the `by` columns of all of them, "." where a part has none); each part keeps its families and
    * adjustment, and the notes of only some parts follow "The following messages apply only to some rows:".
+   * A list of sets of variables (an array with an array in it, as `[["A", "B"], "C"]`, R's `simple = list(c("A", "B"),
+   * "C")`) gives the simple contrasts of each set in the same way, bound into one grid.
    */
-  simple?: string | readonly string[];
+  simple?: string | readonly (string | readonly string[])[];
+  /**
+   * With `simple` as a list or `"each"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the
+   * adjustment is `adjust` (default "bonferroni") over all the rows, with no `by` groups. Otherwise no effect.
+   */
+  combine?: boolean;
   /**
    * Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,
    * or their labels (R's `exclude`). Not with `include`, "poly", given coefficients or `interaction`.
@@ -515,7 +522,7 @@ function famOf(g: EmmGrid, rows: readonly number[]): number {
  * undefined when neither is given. Positions are 1-based integers or labels; anything else is an error (R ignores
  * unknown labels and invalid positions silently, log124 3.5); duplicates count once.
  */
-function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions, allLabels: ReadonlySet<string> = new Set(labels)): number[] | undefined {
+function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions, allLabels: ReadonlySet<string> = new Set(labels), maxPos = labels.length): number[] | undefined {
   if (opts.exclude !== undefined && opts.include !== undefined) throw new RangeError(`${fn}: cannot give both 'exclude' and 'include'`);
   const given = opts.exclude ?? opts.include;
   if (given === undefined) return undefined;
@@ -523,8 +530,8 @@ function includedLevels(fn: string, labels: readonly string[], opts: ContrastOpt
   const idx = new Set<number>();
   for (const v of list) {
     if (typeof v === "number") {
-      if (!(Number.isInteger(v) && v >= 1 && v <= labels.length)) throw new RangeError(`${fn}: invalid position ${v} in '${opts.exclude !== undefined ? "exclude" : "include"}' (1 to ${labels.length})`);
-      idx.add(v - 1);
+      if (!(Number.isInteger(v) && v >= 1 && v <= maxPos)) throw new RangeError(`${fn}: invalid position ${v} in '${opts.exclude !== undefined ? "exclude" : "include"}' (1 to ${maxPos})`);
+      if (v <= labels.length) idx.add(v - 1);
     } else if (typeof v === "string") {
       const i = labels.indexOf(v);
       // (a label of another by group, as in nests of different levels, does not apply to this group)
@@ -533,6 +540,28 @@ function includedLevels(fn: string, labels: readonly string[], opts: ContrastOpt
     } else throw new TypeError(`${fn}: 'exclude' and 'include' take positions or labels`);
   }
   return labels.map((_, i) => i).filter((i) => (opts.exclude !== undefined ? !idx.has(i) : idx.has(i)));
+}
+
+/**
+ * The coefficients of a method over the included levels (positions `inc` among `labels`), zero for the others
+ * (exclude/include; trt.vs.ctrl's ref is a position or label among all the levels and must be included).
+ */
+function subsetCoefficients(fn: string, method: ContrastMethod | Record<string, readonly number[]>, labels: string[], inc: number[], options: ContrastOptions): ReturnType<typeof methodCoefficients> {
+  if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
+  const minLevels = method === "identity" ? 1 : 2;
+  if (inc.length < minLevels) throw new RangeError(`${fn}: fewer than ${minLevels} levels left after 'exclude'/'include'`);
+  // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
+  let ref: number | string | undefined = options.ref;
+  const all = labels.length;
+  // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
+  const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
+  if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
+    if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
+    if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
+    ref = inc.indexOf(refAll) + 1;
+  }
+  const sub = methodCoefficients(fn, method === "trt.vs.ctrlk" || method === "trt.vs.ctrl1" ? "trt.vs.ctrl" : method, inc.map((i) => labels[i]!), { ...options, ...(ref === undefined ? {} : { ref }) });
+  return { ...sub, K: sub.K.map((row) => labels.map((_, i) => (inc.includes(i) ? row[inc.indexOf(i)]! : 0))) };
 }
 
 /** The coefficients (one row per contrast, one column per mean), labels, default adjustment and kind of a method */
@@ -749,14 +778,22 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid from emmeans or refGrid`);
   let by = options.by === undefined ? [...grid.by] : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   if (options.simple !== undefined) {
-    const simple = typeof options.simple === "string" ? [options.simple] : [...options.simple];
     const names = grid.variables.map((v) => v.name);
+    // a list of sets of variables (an array in the array): the simple contrasts of each set, bound into one grid
+    if (typeof options.simple !== "string" && options.simple.some((x) => typeof x !== "string")) {
+      const sets = options.simple.map((x) => (typeof x === "string" ? [x] : [...x]));
+      if (sets.length === 0 || sets.some((st) => st.length === 0)) throw new RangeError(`${fn}: 'simple' needs at least one variable in each set`);
+      const bound = bindSimple(sets.map((st) => contrast(grid, method, { ...omitCombine(options), simple: st })));
+      return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
+    }
+    const simple = typeof options.simple === "string" ? [options.simple] : [...(options.simple as readonly string[])];
     // simple = "each" (unless a variable has that name, as emmeans): the simple contrasts of each variable within the
     // levels of the others, bound into one grid as emmeans' data frame of its list of them (experiments/w147/w4/
     // 12-contrast-simple-each.txt); one variable: its contrasts. It was an error, an empty table before 1.47.0
     if (simple.length === 1 && simple[0] === "each" && !names.includes("each")) {
       if (names.length <= 1) return contrast(grid, method, { ...options, simple: names });
-      return inheritUsage(bindSimple(names.map((v) => contrast(grid, method, { ...options, simple: v }))), [grid]);
+      const bound = bindSimple(names.map((v) => contrast(grid, method, { ...omitCombine(options), simple: v })));
+      return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
     }
     // (a name that is not a variable of the grid: an error, not the empty table of R, whose by is then all the
     // variables; "all" too, which emmeans does not document; 1.47.0 W4, fuzz1351-gaps-emm)
@@ -773,7 +810,19 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   let desc = "";
   let labelVars = ["contrast"];
   let sumsZero = true;
-  if (options.interaction !== undefined && (options.exclude !== undefined || options.include !== undefined)) throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with 'interaction'`);
+  // interaction contrasts: exclude/include apply to each variable's own levels, positions beyond a variable's levels
+  // and labels that are not its levels leaving it as it is (experiments/w148/b5/01-interaction-exclude.txt)
+  if (options.interaction !== undefined && options.exclude !== undefined && options.include !== undefined && ![options.interaction].flat().includes("poly")) throw new RangeError(`${fn}: cannot give both 'exclude' and 'include'`);
+  const intAll = options.interaction === undefined ? undefined : primary.flatMap((pv) => grid.variables.find((x) => x.name === pv)!.levels.map(String));
+  const intMax = options.interaction === undefined ? 0 : Math.max(0, ...primary.map((pv) => grid.variables.find((x) => x.name === pv)!.levels.length));
+  const intOpts = (levels: readonly string[]): ContrastOptions => {
+    const key = options.exclude !== undefined ? "exclude" : "include";
+    const given = options.exclude ?? options.include;
+    if (given === undefined) return options;
+    const list = Array.isArray(given) ? given : [given as number | string];
+    const kept = list.filter((v) => typeof v === "number" ? v <= levels.length : levels.includes(v as string));
+    return { ...options, [key]: kept };
+  };
   const allLabels = new Set(groups.flatMap((grp) => grp.rows.map((r) => rowLabel(grid, primary, r))));
   for (const grp of groups) {
     const rows = grp.rows;
@@ -786,7 +835,10 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       // per variable coefficients over its levels; the product over the rows of the group
       const perVar = primary.map((pv, j) => {
         const v = grid.variables.find((x) => x.name === pv)!;
-        return methodCoefficients(fn, methods[j]!, v.levels.map(String), options);
+        const lv = v.levels.map(String);
+        if (options.exclude === undefined && options.include === undefined) return methodCoefficients(fn, methods[j]!, lv, options);
+        const inc = includedLevels(fn, lv, options.exclude !== undefined ? { exclude: options.exclude } : { include: options.include! }, new Set(intAll), intMax);
+        return inc === undefined ? methodCoefficients(fn, methods[j]!, lv, options) : subsetCoefficients(fn, methods[j]!, lv, inc, intOpts(lv));
       });
       labelVars = primary.map((pv, j) => `${pv}_${methods[j]}`);
       // combinations of the variables' contrasts, the first variable fastest
@@ -816,21 +868,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       // (a group whose levels are all kept, a nest of one level among others: as without exclude/include)
       if (inc === undefined || (inc.length === labels.length && labels.length < 2)) m = methodCoefficients(fn, method, labels, options);
       else {
-        if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
-        const minLevels = method === "identity" ? 1 : 2;
-        if (inc.length < minLevels) throw new RangeError(`${fn}: fewer than ${minLevels} levels left after 'exclude'/'include'`);
-        // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
-        let ref: number | string | undefined = options.ref;
-        const all = labels.length;
-        // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
-        const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
-        if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
-          if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
-          if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
-          ref = inc.indexOf(refAll) + 1;
-        }
-        const sub = methodCoefficients(fn, method === "trt.vs.ctrlk" || method === "trt.vs.ctrl1" ? "trt.vs.ctrl" : method, inc.map((i) => labels[i]!), { ...options, ...(ref === undefined ? {} : { ref }) });
-        m = { ...sub, K: sub.K.map((row) => labels.map((_, i) => (inc.includes(i) ? row[inc.indexOf(i)]! : 0))) };
+        m = subsetCoefficients(fn, method, labels, inc, options);
         famRows = inc.map((i) => rows[i]!);
       }
       K = m.K;
@@ -896,6 +934,22 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
   else delete (result as Partial<EmmGrid>).stillOn;
   return inheritUsage(result, [grid]);
+}
+
+/** The options without `combine` */
+function omitCombine(o: ContrastOptions): ContrastOptions {
+  const { combine: _c, ...rest } = o;
+  return rest;
+}
+
+/**
+ * The parts of a bound list as one family (contrast's `combine`, R's rbind of the list): no `by` groups, one
+ * adjustment over all the rows ("bonferroni" unless given)
+ */
+function combineParts(bound: EmmGrid, adjust: string | undefined): EmmGrid {
+  const out: EmmGrid = { ...bound, by: [], adjust: adjust ?? "bonferroni", famSize: bound.linfct.length, rowFam: bound.linfct.map(() => bound.linfct.length) };
+  delete out.simpleParts;
+  return out;
 }
 
 /**
@@ -1217,7 +1271,10 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const type = options.type ?? grid.type ?? "link";
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const adjustGiven = options.adjust ?? grid.adjust;
-  const { est, se, df, nonEst } = rowInference(grid, options.df);
+  const { est, se, df: dfShown, nonEst } = rowInference(grid, options.df);
+  // (a row whose df is missing is tested with the normal distribution, as R, while its df is shown as NaN; the
+  // columns are asymptotic only where every df is infinite or missing: experiments/w148/b5/12-df-nan.txt)
+  const df = dfShown.map((d) => (Number.isNaN(d) ? Infinity : d));
   const n = est.length;
   const nulls = options.null === undefined ? new Array<number>(n).fill(0) : typeof options.null === "number" ? new Array<number>(n).fill(options.null) : Array.from({ length: n }, (_, i) => (options.null as readonly number[])[i % (options.null as readonly number[]).length]!);
   const tran = grid.tran;
@@ -1226,7 +1283,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const warnings = grid.warnings.slice();
   const bias = back ? biasOf(tran!, options.biasAdjust ?? grid.biasAdjust ?? false, options.sigma ?? grid.sigma, n, warnings) : undefined;
   // (no finite df: asymptotic columns, also when every df is NaN as R, log124 2.8)
-  const asymp = df.every((d) => d === Infinity || Number.isNaN(d));
+  const asymp = df.every((d) => d === Infinity);
   const groups = familyGroups(grid, by.filter((b) => grid.variables.some((v) => v.name === b)), options.by !== undefined);
   const messages: string[] = [];
   const avg = grid.avgdOver.filter((a) => !grid.variables.some((v) => v.name === a));
@@ -1408,7 +1465,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const backEst = (x: number, i: number): number => (!back ? x : bias === undefined ? tran!.linkinv(x) : bias.value(x, i));
   put(estCol, est.map(backEst));
   put("SE", se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i)))));
-  put("df", df);
+  put("df", dfShown);
   columns.push(estCol, "SE", "df");
   if (infer[0]) {
     const [lo, hi] = asymp ? ["asymp.LCL", "asymp.UCL"] : ["lower.CL", "upper.CL"];
@@ -2257,8 +2314,10 @@ const EMMEANS_KEYS = /* @__PURE__ */ new Set([
   "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
-const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "exclude", "include"] as const;
-const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "exclude", "include"] as const;
+const CONTRAST_KEYS = /* @__PURE__ */ new Set([
+  "by", "adjust", "ref", "reverse", "interaction", "simple", "combine", "exclude", "include",
+]);
+const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "combine", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals", "by",

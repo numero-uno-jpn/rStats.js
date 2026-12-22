@@ -98,6 +98,8 @@
     "clm": [{ "test": "test/ordinal125.test.ts", "fixture": "test/fixtures/ordinal125.json" }],
     "clmAnova": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }],
     "clmConfint": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }],
+    "clmConvergence": [{ "test": "test/clmSliceConvergence.test.ts", "fixture": "test/fixtures/w148b5clm.json" }],
+    "clmSlice": [{ "test": "test/clmSliceConvergence.test.ts", "fixture": "test/fixtures/w148b5clm.json" }],
     "clmm": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }],
     "clmmAnova": [{ "test": "test/ordinal125.test.ts", "fixture": "test/fixtures/ordinal125.json" }],
     "clmmPredict": [{ "test": "test/ordinal125edge.test.ts", "fixture": "test/fixtures/ordinal125.json" }],
