@@ -176,7 +176,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint.polr()` | `polrConfint` | 順序回帰の傾きのプロファイル尤度または Wald の信頼区間 |
 | `confint()` | `betaregConfint` | ベータ回帰の係数の Wald 信頼区間 |
 | `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
-| `ordinal::convergence()` | `clmConvergence` | [ja-todo] Convergence diagnostics of a cumulative link model: estimates, standard errors, gradient, Newton error, eigenvalues of the Hessian |
+| `ordinal::convergence()` | `clmConvergence` | 累積リンクモデルの収束診断: 推定値、標準誤差、勾配、Newton の誤差、ヘッセ行列の固有値 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
 | `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
@@ -217,7 +217,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
 | `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
-| `ordinal::slice.clm()` | `clmSlice` | [ja-todo] Slices of the log-likelihood of a cumulative link model, with the quadratic approximation |
+| `ordinal::slice.clm()` | `clmSlice` | 累積リンクモデルの対数尤度のスライス: 2 次近似つき |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
 | `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
 | `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |
