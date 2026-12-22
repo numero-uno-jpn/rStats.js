@@ -103,9 +103,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "df",
@@ -122,9 +120,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "options",
@@ -149,10 +145,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "logP",
@@ -169,10 +163,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "ncp",
@@ -187,10 +179,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "provenance": {
@@ -212,9 +202,7 @@
           "resultType": "typescript",
           "tsSignature": "typescript"
         },
-        "pending": [
-          "description"
-        ]
+        "description": "Evaluate the lower- or upper-tail chi-squared cumulative probability; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
       }
     ]
   },

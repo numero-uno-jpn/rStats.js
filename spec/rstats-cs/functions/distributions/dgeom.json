@@ -121,9 +121,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "prob",
@@ -140,9 +138,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "options",
@@ -167,10 +163,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "provenance": {
@@ -192,9 +186,7 @@
           "resultType": "typescript",
           "tsSignature": "typescript"
         },
-        "pending": [
-          "description"
-        ]
+        "description": "Probability mass function of the geometric distribution (number of failures before the first success). Equivalent to R's `dgeom(x, prob, log = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
       }
     ]
   },

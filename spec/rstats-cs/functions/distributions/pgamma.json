@@ -113,9 +113,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "shape",
@@ -132,9 +130,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "options",
@@ -159,10 +155,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "scale",
@@ -179,10 +173,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "lowerTail",
@@ -199,10 +191,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "logP",
@@ -219,10 +209,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "provenance": {
@@ -244,9 +232,7 @@
           "resultType": "typescript",
           "tsSignature": "typescript"
         },
-        "pending": [
-          "description"
-        ]
+        "description": "Evaluate the gamma cumulative distribution function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
       }
     ]
   },

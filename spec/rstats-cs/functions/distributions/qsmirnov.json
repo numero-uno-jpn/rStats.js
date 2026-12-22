@@ -155,10 +155,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "simulate",
@@ -175,10 +173,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "B",
@@ -195,10 +191,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "provenance": {
@@ -363,10 +357,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "simulate",
@@ -383,10 +375,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               },
               {
                 "id": "B",
@@ -403,10 +393,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "description": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",

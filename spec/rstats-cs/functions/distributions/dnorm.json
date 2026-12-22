@@ -130,9 +130,9 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true
           },
           {
             "id": "options",
@@ -153,11 +153,11 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints",
-                  "description"
-                ]
+                "constraints": [],
+                "conditional": "always",
+                "description": "Population mean.",
+                "allowNaN": true,
+                "allowInfinity": true
               },
               {
                 "id": "sd",
@@ -170,11 +170,16 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints",
-                  "description"
-                ]
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "Standard deviation must be non-negative; negative values produce NaN.",
+                    "severity": "info"
+                  }
+                ],
+                "conditional": "always",
+                "description": "Population standard deviation."
               },
               {
                 "id": "log",
@@ -187,11 +192,9 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints",
-                  "description"
-                ]
+                "constraints": [],
+                "conditional": "always",
+                "description": "Return the log density."
               }
             ],
             "provenance": {
@@ -213,9 +216,7 @@
           "resultType": "typescript",
           "tsSignature": "typescript"
         },
-        "pending": [
-          "description"
-        ]
+        "description": "Evaluate the normal probability density for a scalar or vector of evaluation points; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
       }
     ]
   },

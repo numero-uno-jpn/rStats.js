@@ -140,9 +140,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "m",
@@ -159,9 +157,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "n",
@@ -178,9 +174,7 @@
               "tsType": "typescript",
               "type": "typescript"
             },
-            "pending": [
-              "constraints"
-            ]
+            "constraints": []
           },
           {
             "id": "options",
@@ -205,10 +199,8 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                "constraints": [],
+                "conditional": "always"
               }
             ],
             "provenance": {
@@ -230,9 +222,7 @@
           "resultType": "typescript",
           "tsSignature": "typescript"
         },
-        "pending": [
-          "description"
-        ]
+        "description": "Probability mass function of the distribution of the Wilcoxon rank sum statistic (Mann-Whitney U). Equivalent to R's `dwilcox(x, m, n, log = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
       }
     ]
   },
