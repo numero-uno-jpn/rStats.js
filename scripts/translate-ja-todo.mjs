@@ -88,6 +88,7 @@ const ledger = join(WORK, "ledger.jsonl");
 const log = join(WORK, "log.jsonl");
 let done = 0;
 const rejected = [];
+const candidates = {};
 const terms = [];
 for (let i = 0; i < keys.length; i += batchSize) {
   const batch = keys.slice(i, i + batchSize);
@@ -97,7 +98,7 @@ for (let i = 0; i < keys.length; i += batchSize) {
   terms.push(...(r.json?.newTerms ?? []));
   for (const k of batch) {
     const why = valid(k, items[k], ja[k]);
-    if (why) { rejected.push(`${k}: ${why}`); continue; }
+    if (why) { rejected.push(`${k}: ${why}`); candidates[k] = { en: items[k], ja: ja[k], why }; continue; }
     if (k.startsWith("diff:")) db.entries.get(k.slice(5)).text.ja = ja[k].replace(/\n+$/, "");
     else rf[k.slice(3)] = ja[k];
     done++;
@@ -107,5 +108,6 @@ for (let i = 0; i < keys.length; i += batchSize) {
 saveDb(db);
 writeFileSync(rfPath, `${JSON.stringify(rf, null, 2)}\n`);
 writeFileSync(join(WORK, "new-terms.json"), `${JSON.stringify(terms, null, 2)}\n`);
+writeFileSync(join(WORK, "rejected.json"), `${JSON.stringify(candidates, null, 2)}\n`);
 console.log(`translated ${done} of ${keys.length}; rejected ${rejected.length}${rejected.length ? `:\n  ${rejected.join("\n  ")}` : ""}`);
 console.log(`new terms: ${terms.length} (${join(WORK, "new-terms.json")}). Next: node scripts/differences.mjs render && node scripts/r-index.mjs --ja > docs/ja/r-functions.md`);

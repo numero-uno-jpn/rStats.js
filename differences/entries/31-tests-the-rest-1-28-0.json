@@ -454,7 +454,7 @@
       "version": "1.28.0",
       "text": {
         "en": "- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in PMCMRplus either), power.williams.test, pROC's smoothing by logcondens; the plots themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068; ci.se, ci.sp, ci.thresholds, the inputs sensitivity/specificity of coords and ci.coords, and smoothing by fitdistr in 1.48.0: D1584.)",
-        "ja": "- [ja-todo] Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in PMCMRplus either), power.williams.test, pROC's smoothing by logcondens; the plots themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068; ci.se, ci.sp, ci.thresholds, the inputs sensitivity/specificity of coords and ci.coords, and smoothing by fitdistr in 1.48.0: D1584.)"
+        "ja": "- 提供していないもの: 複数の項をもつ aov の当てはめに対する DescTools の ScheffeTest (`which`)、α = 0.01 の Williams の検定 (PMCMRplus にもありません)、power.williams.test、pROC の logcondens による平滑化、プロットそのもの。(pROC の Venkatraman 検定、平滑化した曲線、多クラスの曲線、ci.coords は 1.35.0 で追加しました: D1067、D1068。ci.se、ci.sp、ci.thresholds、coords と ci.coords の入力の sensitivity・specificity、および fitdistr による平滑化は 1.48.0 で追加しました: D1584)。"
       },
       "functions": [],
       "rFunctions": [],
