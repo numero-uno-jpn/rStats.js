@@ -5,26 +5,24 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 の公開の準備が済んだ (2026-12-22、セッション 92。次のセッションはここから)
+## 今の状態: 1.48.0 を公開 (2026-12-22、セッション 93。次は rstats-ui 0.4.0)
 
-**1.48.0 は main に載せる前まで済み** (dev/1.48 の先端。計画 briefs/w148/plan.ja.md、記録 experiments/w148-log.md、Issue #597)。機能の塊 B9・B3・B3b・B4・B7・B5・B2・B6・
-B1・B10a〜B10d と P9a (CHANGELOG・警告の 8 言語・rStats-CS の契約)・P9b (日本語の API) を取り込み、版上げ (1.48.0、デモの VERSION v1.48.0 / PREVIOUS v1.47.0)、大きさの表、
-README の表、独立レビュー (文脈なしの Claude のエージェント: 所見 7 件、6 件を直した。残る 1 件は lmer・glmer の dataUsage で offset の欠測が「重みの欠測」と記録される
-理由の名前だけで、次の版)。全体の試験 Node 24 14471 件・Node 22 失敗 0、Linux x86_64 Node 24 で変わった 92 ファイル (数の違いの失敗 0。時間切れ 3 と、約 3.9 GB の
-fuzz1351-mixed-w148-post-large が docker の 6 GB で落ちた)。ユーザーの決定 (2026-12-22): 1.48.0 の残りは絞り、ほかは「対応しない」で閉じた。外部委託 (haiku) は
-しない (訳は Claude か Sonnet のエージェント)。エージェントは Sonnet 5.5 で 1 体ずつ、雛形 experiments/w148/request-agent-template.ja.md。
+**1.48.0 を 2026-12-22 に公開** (公開のコミット main 90cf17995、CI run 51043904747 緑、タグ v1.48.0、Release run 51046228444、npm 承認済み
+(staged 0c1cff33))。公開後の確認: npm の latest 1.48.0、jsDelivr の入口 19 と読まれる 406 ファイルすべて 200
+(`python3 -I experiments/w148/release/cdn-check.py 1.48.0`、同時 8 本で約 10 秒。承認の後だけに流す)、Pages の API 英日 v1.48.0、公開中のデモ
+(`node experiments/w147/release/live-demo.mjs`: v1.48.0 を読み退避なし、エラー 0、「R と比べる」532 例すべて pass)。作業の記録はタグ archive/w-1.48、
+Issue #597 は閉じた。計画 briefs/w148/plan.ja.md、記録 experiments/w148-log.md。
+公開後に見つけて直した: docs/ja/api-reference.md の CDN が 1.45.1 のままだった (1.46.0 から上げ忘れ。次の公開から
+`git grep -nE 'rstats@[0-9]+\.[0-9]+\.[0-9]+' -- README.md README.ja.md docs demo` で漏れを見る)。
+エージェントは Sonnet 5.5 で 1 体ずつ、雛形 experiments/w148/request-agent-template.ja.md。外部委託 (haiku・ChatGPT) はしない。
 
-**次にやること (公開の手順 3〜7):**
-1. **済み (2026-12-22 20:08):** ユーザーが main に push (公開のコミット 4443b3b46 = dev/1.48 の de42a6dfc の tree) と dev/1.48 の push。
-   **CI は run 51042110542** (`gh run view 51042110542`)。セッション 92 は CI の途中で終わった (Claude Code の更新)。fuzz1351-mixed-w148-post-large (約 3.9 GB) が CI で落ちたら、その試験の n を見直す
-2. CI が緑ならタグ v1.48.0 を Claude が付けて push、ユーザーが `npm stage approve <id>`
-3. 公開後の確認: experiments/w147/release/ の cdn-check.py・live-demo.mjs (版を 1.48.0 に)、Pages の API 英日
-4. archive/w-1.48 のタグ、Issue #597 を閉じる、HANDOFF に公開の記録、手元の dev/w148-* 13 本は消した (ユーザーの指示 2026-12-22)、worktree w148a は dev/1.48 で detached (消すのは聞いてから)
-5. rstats-ui 0.4.0: メタデータは公開済みのタグからしか作れない (scripts/build-metadata.mjs --ref v1.48.0)。新しい文の 7 言語は Sonnet のエージェントで訳す
+**次にやること:**
+1. **rstats-ui 0.4.0** (`~/repos/EMUYN/rstats-ui`): メタデータをタグから作る (scripts/build-metadata.mjs --ref v1.48.0)。新しい文の 7 言語は Sonnet のエージェントで訳す
    (scripts/translate-locales.mjs は OpenRouter を呼ぶので使わない)、peer を ^1.48.0、KNOWN_FAILURES を見直す
-6. 次の版の候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)
+2. 次の版の候補: lmer・glmer の dataUsage の offset の理由 (レビューの F2)、na-normalize.mjs の書き込みの直し (experiments/w148/found.md)
+3. worktree w148・w148a と手元の dev/1.48 を消すかはユーザーに聞く
 
-## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
+## 前の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
 
 **1.47.0 を 2026-12-21 に公開** (main d93b7ab32 = CI 緑の公開のコミット、タグ v1.47.0、npm 承認済み (staged 8384f2fe)。その上に
 cd29a934b [skip ci]: docs/ja/api/other.json の重複キー (ReportEffectSize・ReportStyle、@category Output の前の残り) で Pages の日本語 API が
