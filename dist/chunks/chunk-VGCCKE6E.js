@@ -1,0 +1,2 @@
+/*! rStats.js 1.48.0 | MIT License | includes code ported from SciPy, Boost.Math, statsmodels, LAPACK and others: see THIRD_PARTY_NOTICES.md at https://github.com/numero-uno-jpn/rStats.js */
+import{b as g,f as b}from"./chunk-R7G7UNWS.js";import{a as c,c as f}from"./chunk-QFGFDTI5.js";import{a as p,b as n}from"./chunk-KK43WADR.js";function l(r,m,o){r=n(r),m=p(n(m)),o=p(n(o));let i=e=>typeof e!="number"&&e.length===0;if(i(m)||i(o))return c(r,()=>NaN);let s=b(r,o);return g(r,s.map((e,t)=>f(m,t)*e/f(o,t)))}export{l as a};
