@@ -911,6 +911,10 @@
   "code": "const time = [2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11];\nconst start = [0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9];\nconst status = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];\nconst id = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];\nconst x = [[0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1]];\nconst group = x.map(r => r[0] === 0 ? \"A\" : \"B\");\nconst sf = survfit(time, status, { start, id, group, stype: 2, ctype: 2, robust: true, confType: \"logit\", rmean: \"common\" });\nconst fit = coxph(time, status, x, { start, id, robust: true });\nconst z = coxZph(fit);\nz;",
   "values": "[...sf.surv, ...sf.cumhaz, ...sf.lower, ...sf.upper, ...sf.rmean, ...fit.coefficients, ...fit.robustSe, ...z.chisq, ...z.p]"
  },
+ "survfit-coxph-strata-counting": {
+  "code": "const f = coxph(\"Surv(t, s) ~ x + strata(g)\", { t: [5, 3, 8, 1, 9, 4, 7, 2, 6, 10, 3, 5], s: [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0], x: [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0], g: [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"] });\nconst sf = survfitCoxph(f, { newdata: { x: [0, 1] }, times: [2, 5, 8] });\nconst cp = { start: [0, 0, 3, 3, 5, 1, 2, 0, 4, 6], stop: [4, 6, 7, 9, 8, 2, 4, 3, 6, 10], s: [1, 0, 1, 1, 0, 1, 1, 0, 1, 1], x: [1, 0, 1, 0, 1, 0, 1, 0, 1, 1] };\nconst sc = survfitCoxph(coxph(\"Surv(start, stop, s) ~ x\", cp), { newdata: { x: [0, 1] } });\nsc;",
+  "values": "[...sf.surv[0], ...sf.surv[1], ...sf.stdErr[1], ...sc.surv[0], ...sc.surv[1], ...sc.stdErr[1]]"
+ },
  "rmst2-contrast": {
   "code": "const time = [1, 2, 3, 4, 5, 6, 1.5, 2.5, 3.5, 4.5, 7, 8];\nconst status = [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0];\nconst arm = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0];\nconst r = rmst2(time, status, arm);\nr;",
   "values": "[r.arm1.rmst.estimate, r.arm0.rmst.estimate, r.arm1.rmtl.estimate, r.arm0.rmtl.estimate, r.difference.estimate, r.ratio.estimate, r.rmtlRatio.estimate]"

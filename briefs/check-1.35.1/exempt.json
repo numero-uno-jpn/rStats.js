@@ -995,6 +995,16 @@
       "fn": "RNGkind",
       "key": "normalKind",
       "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "start",
+      "reason": "compared with R in the fixture survfitCoxStrata (oracle/survfitcoxstrata.R, test/survfitCoxStrata.test.ts), not in a covering array: strata() fits and (start, stop] data through the formula form (R's survfit(coxph(...), newdata))"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "strata",
+      "reason": "compared with R in the fixture survfitCoxStrata (oracle/survfitcoxstrata.R, test/survfitCoxStrata.test.ts), not in a covering array: strata() fits and (start, stop] data through the formula form (R's survfit(coxph(...), newdata))"
     }
   ],
   "values": [
