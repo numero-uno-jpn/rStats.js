@@ -49,3 +49,10 @@ Each line: where it was found, the case, what R does, the block that takes it.
   - B5: emmeans' joint_tests, the df2 of a (confounded) row, from R's basis of the null space by an SVD (Choice 35).
   - The tool `node scripts/na-normalize.mjs` run without arguments wrote broken changes (duplicate imports) to 19
     unrelated files (B3 reverted them). Fix it or make it refuse to run without arguments (Claude, before P9).
+- **From B3b (experiments/w148/b3b/log.md, 残り):**
+  - A2: UNRESOLVED-B3b-1, glmer's PIRLS or minimisation does not end on extreme responses (100 times the median) or
+    weights (1e8): inverse.gaussian sqrt/log, gaussian sqrt/logit, Gamma cloglog/logit (3 experiments).
+  - B5: emmSummary names its columns z.ratio and asymp.LCL when a df is NaN (found through lsMeans); compare with
+    emmeans in the same case.
+  - P9 (reports): D1576 (lmerTest's Type II depends on the scale of x) and D1580 (predict's se.fit length) are r-bug,
+    candidates to report (not checked against duplicates yet; the user sends).

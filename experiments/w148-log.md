@@ -70,3 +70,8 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   試験と exempt、(2) fixture は差し込み (新しい道具 scripts/fuzz-fixture-splice.mjs、mixed-new と linalg-fns で oracle と同じバイトを確かめた)・largeN は
   関数ごとに 1 件、(3) 全体の試験はエージェントが最後に 1 回、Claude は取り込みの後に登録と網羅の試験だけ、(4) 塊ごとに約 2 時間・tool 約 150 回、
   ログは短く、(5) 塊を 2 段に分けない、(6) B4 からエージェントのモデルを Sonnet 5.5 に (試し、質は取り込みで見る)。雛形 request-agent-template.ja.md を直した。
+- **B3b を取り込んだ** (merge 0ae3a8673)。234 分・tool 402 回・約 84 万 token (対策の前の決まりで動いた最後の塊)。todo.json の functions・options・values は 0、
+  pairs・triples は B3 の前からの項目だけ (B3 の前からの未網羅も大きく減った)。照合で rStats.js の誤り 6 件を直した (lsMeans の入れ子の検出、lmer の平らな基準の
+  誤ったエラー、KR の Sum Sq・Mean Sq、lmerStep の表、glmer の subset と mustart・etastart、glmer の start からのやり直し)。差異 D1574〜D1580。エージェントの
+  全体の試験 (36b33a5be) は 13821 件で失敗 0、その後はログだけ。取り込みの後は登録と網羅の試験 (fuzzCoverage・differences・rIndexDoc、21 件) を流して通った。
+  判断待ち 5 件は推奨どおり (ユーザーの指示: 離席中は推奨で)。残りは found.md へ (A2・B5・P9 の報告)。
