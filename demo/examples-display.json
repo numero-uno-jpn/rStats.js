@@ -1619,6 +1619,14 @@
   "code": "(t => { const o = rmaMh({ measure: \"OR\", ...t }); const r = rmaMh({ measure: \"RR\", ...t }); const p = rmaPeto(t); const e = escalc(\"OR\", t); const k = ranktest(e.yi, { vi: e.vi }); return [o.beta, o.se, o.QE, o.MH, o.TA, r.beta, r.se, p.beta, p.se, p.QE, k.tau, k.pval]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
   "values": null
  },
+ "meta-mh-leave1out": {
+  "code": "(t => { const l = leave1outRmaMh(rmaMh({ measure: \"OR\", ...t })); return [...l.estimate, ...l.se, ...l.Q, ...l.H2]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
+ "meta-mh-cumul": {
+  "code": "(t => { const c = cumulRmaMh(rmaPeto(t), { order: [1948, 1949, 1950, 1960, 1976, 1977] }); return [...c.estimate, ...c.se, ...c.Q]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
  "meta-mv-fixed": {
   "code": "(d => { const f = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01] }); const g = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01], method: \"ML\" }); const V = vcalc(d.v, { cluster: d.district, obs: d.obs, rho: 0.6 }).V; const h = rmaMv(d.y, V, { random: \"~ 1 | district\", data: d, sigma2: [0.03] }); const rb = robustRma(f, d.district); const pr = predictRmaMv(f); return [f.beta[0], f.se[0], f['fit.stats'].REML.ll, g['fit.stats'].ML.ll, f.QE, V[0][1], V[1][2], h.beta[0], h.se[0], rb.se[0], rb.pval[0], pr['pi.lb'][0], pr['pi.ub'][0]]; })({ y: [0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4, 0.35, 0.2], v: [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02, 0.03, 0.04], district: [1, 1, 1, 2, 2, 2, 3, 3, 4, 4], school: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2], obs: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2] });",
   "values": null
