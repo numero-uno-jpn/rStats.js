@@ -49,6 +49,12 @@ Each line: where it was found, the case, what R does, the block that takes it.
   - B5: emmeans' joint_tests, the df2 of a (confounded) row, from R's basis of the null space by an SVD (Choice 35).
   - The tool `node scripts/na-normalize.mjs` run without arguments wrote broken changes (duplicate imports) to 19
     unrelated files (B3 reverted them). Fix it or make it refuse to run without arguments (Claude, before P9).
+    Looked at (Claude, after B7; a throwaway worktree): its write mode on dev/1.48 changes 22 files, moving the generated
+    import above or below other imports and comment lines (statsTs, lda, solve) and removing generated lines whose
+    parameter types now name null in their elements (glm's y, svyglm's y, rankTests' y, timeROC's and rmst2's status...),
+    which would change what null means there. Do not run it in write mode for 1.48.0. P9: add by hand the lines the new
+    exports need (concordance: time, x and options.weights; lmer: options.start), with a test of null; the tool's rules
+    are for a later version.
 - **From B3b (experiments/w148/b3b/log.md, 残り):**
   - A2: UNRESOLVED-B3b-1, glmer's PIRLS or minimisation does not end on extreme responses (100 times the median) or
     weights (1e8): inverse.gaussian sqrt/log, gaussian sqrt/logit, Gamma cloglog/logit (3 experiments).
