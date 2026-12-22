@@ -151,6 +151,11 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "rlm",
+    when: (c) => c.opts.method === "MM" && c.opts.init !== undefined && c.opts.weights !== undefined,
+    reason: "D0531 (design; 1.48.0: MM ignores init, as R, so these cases are fitted, where they stopped at the init error): MM with case weights, whose S start is deterministic and weighted here, where MASS's lqs start is random and does not take the weights",
+  },
+  {
+    fn: "rlm",
     when: (c) => c.opts.method === "MM" && /MM estimation (always uses|requires a redescending|does not support case weights)/.test(thrownBy(c)),
     reason: "D0531 (design): MM is its own estimator: an init, the Huber psi and case weights are errors with it; MASS's MM ignores init and psi (its S start and bisquare step) and takes case weights",
   },

@@ -23,9 +23,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (655)
-- [R に合わせた挙動](#matched) (64)
-- [対応していないもの](#unsupported) (34)
+- [意図的な違い](#design-choice) (656)
+- [R に合わせた挙動](#matched) (66)
+- [対応していないもの](#unsupported) (32)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -1619,6 +1619,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業用の重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
 | D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業用の重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
 | D1500 | 1.47.0 | プロファイルの根であることを確かめた `glmConfint` の限界 | (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス) では NaN です (D0470 と同じ)。閾値より下で平らになるプロファイル (推定値からある距離とその 2 倍の距離で符号つきの根が閾値の 1e-9 まで同じ) では限界は無限大です (1.47.0、W3)。遠くの分離した poisson のデータ (以前は NaN: 閾値 -1.96 で z -2.14 の -4.7e14、当てはめが倍精度の範囲を出た所の飛び) と、群の平均が大きくなるにつれ群の係数のプロファイルが 1.774 < 1.96 にとどまる log リンクの逆ガウス (fuzz135-models の case 1875: 以前は 1178 標準誤差の所。R の限界は NA。experiments/w147/w3/33-confint-glm.R) がその例です。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。 | R: R 本体 |
+| D1583 | 1.48.0 | `glmNb` | [ja-todo] **No `epsilon` in glmNb** (`glmNb`, 1.48.0): R's `glm.nb(control = glm.control(epsilon = ...))` sets both the stopping rule of the alternation and the convergence of every inner glm; with a loose epsilon (1e-3 and above) R stops after one to three passes at values that depend on its path (e.g. theta 1.94906934 where the passes give 1.94904164 and 1.94993351; epsilon 0.1 stops at the first negative binomial fit with the Poisson fit's theta.ml). The path was not reproduced from public output (three experiments, experiments/w148/b7/08-10), so glmNb always iterates to its own tight convergence (1e-13 in theta), which is R's result at its default epsilon to about 1e-8. | R: MASS |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1641,13 +1642,13 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0520 |  | `type: "const"` は当てはめのモデルに基づく共分散です | (R の `vcov(fit)`。lm では σ̂² (X'WX)⁻¹、glm では`summary.glm` の分散パラメータ × (X'WX)⁻¹)。sandwich の `"const"` がこれになるのは重みのない lm だけです。重み付きのlm では重みのない X'X を、glm では Σ (W z)² / (n − k) を使い、テストの fixture では `vcov(fit)` から 7%〜75%ずれます。`sandwich: false` の meat は、そのサンドイッチが `vcov(fit)` になるものです (omega_i = 分散パラメータ× W_i / phi_s²)。 | R: R 本体, sandwich |
 | D0530 |  | 順序ロジスティック回帰 | `polr` の `method: "cauchit"` は標準 Cauchy 分布を使います。MASS 7.3-66 の`cauchit` はこの標準モデルを当てはめません。また、新しいデータの予測では、`lm` や `glm` と同じく式の offset を含めます。MASS 7.3-66 の `predict(fit, newdata)` は、当てはめでは offset を使うのに予測でだけ落とします。MASS の不具合と思われます。観測のない水準 (または重みがすべて 0 の水準) と、入れ子でないモデルの比較はエラーにします。MASS は前者で有限ですが意味のない推定値を返し、後者では負の尤度比統計量を返します。 | 一般化線形モデル, 線形モデルと分散分析; R: MASS |
-| D0531 |  | ロバスト回帰 | MM 推定の初期値は決定的な S 推定、`init: "lts"` は決定的な部分集合探索から求めます。MASS の MM と LTS は乱数による探索です。MM とケース重みの組み合わせはエラーにします。観測の過半数が直線上にある場合は、尺度 0、標準誤差と t 値は NaN、警告を返します。MASS は丸め誤差程度の尺度から標準誤差を計算します。 | R: MASS |
+| D0531 |  |  | [ja-todo] **Robust regression:** MM uses a deterministic S-estimator start, and `init: "lts"` uses a deterministic subset search; MASS's MM start and LTS search depend on random sampling. `init` is ignored for method "MM", as R's (1.48.0). MM with case weights is rejected here. If more than half the observations lie exactly on a line, the fit has scale 0 and inference is NaN with a warning; MASS reports a rounding-size scale and computes standard errors from it. | R: MASS |
 | D0532 |  | 非線形回帰 | 既定の反復は解まで進みます。R の既定の停止規則はその手前で止まることがあります。プロファイル信頼区間は厳密な根ですが、R はプロファイルの格子点を補間するため、最大 0.47% 程度ずれます。完全一致では推定値を返し、推論値は NaN になります (R はエラーで停止します)。初期値がない場合や観測数がパラメータ数以下の場合は、反復前にエラーにします。`port` は PORT ライブラリではなく、独自に実装した境界つき Gauss-Newton 法です。 | R: R 本体 |
 | D0533 |  | 同点のあるデータでの rank 区間 (既知の違い) | 観測値が同点になると双対問題が退化し、最適化の経路が別の最適頂点を通ることがあります。そのため、信頼区間の端点が R と異なる場合があります。選択された解の違いであり、R の不具合ではありません。 |  |
-| D0534 |  | 対応していないもの | summary の標準誤差 `se: "iid"`・`"ker"`・`"boot"` と、rank 区間の `iid: false` です。公開出力から定義を確定できませんでした。指定すると未対応のエラーになります。`"rank"` と `"nid"` は使えます。 |  |
+| D0534 |  |  | [ja-todo] **Not supported:** summary standard errors `se: "iid"` (the definition of R's sparsity could not be established from public output: not the Siddiqui estimate at the mean design row, nor the residual quantile difference, nor the harmonic mean of the row densities; experiments/w148/b7/01-03) and rank intervals with `iid: false`. They are rejected with an explicit unsupported-option error. `"rank"`, `"nid"`, `"ker"` and `"boot"` are supported; `"ker"` and `"boot"` (1.48.0) are not offered with case weights, and `"boot"` takes `bsmethod: "xy"` only (R's pwy, mcmb, wxy, wild and cluster are not offered); its replicates come from the package's random stream (`setSeed(s)` for R's `set.seed(s)`). | R: R 本体 |
 | D0535 |  | 固定した尺度 | rStats.js は、`scale.fix` と指定した尺度を固定して、文書化された推定方程式を解きます。R 4.6.2 と geepack 1.3.13 はこの呼び出しでエラーになります (GEE の動作仕様書を参照)。これは geepack の不具合であり、rStats.js が採用した数値上の違いではありません。 | R: geepack |
 | D0536 |  | クラスターの行順 (既知の違い) | 同じクラスターの行は連続している必要がありません。rStats.js は内部でまとめ直し、当てはめ値や残差を元の行順で返します。R は、id が連続している区間ごとに別のクラスターとして扱います。 |  |
-| D0537 |  | 対応していないもの | R の公開共分散出力と一致させられなかった削除クラスター標準誤差 `"jack"`・`"j1s"`・`"fij"` です。使える推定量は sandwich の `"san.se"` です。`genZcor` や `fixed2Zcor` などのヘルパーも export しません。検証済みの `zcor` 入力は使えます。 | R: sandwich |
+| D0537 |  |  | [ja-todo] **Not supported:** the helpers `genZcor` and `fixed2Zcor` are not exported; validated `zcor` input is accepted. The delete-cluster standard errors `"jack"`, `"j1s"` and `"fij"` are supported since 1.48.0 (`"jack"` and `"j1s"` are one value, as in R; the factor (K - q) / K with q the coefficients, the scale and the correlation parameters, about the fit's estimate), but not with `scale.fix` (not checked against R) and `"fij"` not with `zcor`. |  |
 | D0538 |  | 収束 (既知の違い) | rStats.js は各ペナルティ値について KKT 条件を満たす最適解まで解きます。R の既定の当てはめは、収束していないことがあります。iris の multinomial 例では、既定の係数が厳しい当て直しと最大 2.3 異なり、交差検証の `cvm` は 1.2e-5 異なります。rStats.js は厳しい当て直しと比べます。これは既定の当てはめの収束状態の違いであり、R の不具合ではありません。 |  |
 | D0539 |  | lambda 経路 (既知の違い) | R の経路の一部を文書化された方法で再現できない場合、rStats.js は別の経路に置き換えず、実際に当てはめたペナルティ値を返して違いを記録します。 | R: R 本体 |
 | D0540 |  | 交差検証と multinomial の範囲 | grouped と ungrouped の両方の CV 要約に対応し、multinomial も grouped と ungrouped のペナルティを使えます。R の既定の当てはめが収束しないデータがあるため、デモでは multinomial を使いません。 |  |
@@ -2205,6 +2206,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0593 |  | 反復 | 逸脱度が有限でないときと、平均や線形予測子が範囲外のときのステップの半減は、どちらもboundary を設定し、boundary は最後の反復のものを表します。"no observations informative at iteration k" は警告で、収束しないまま反復を終えます。返す作業用の重み (分散パラメータ、影響の尺度、標準誤差に使うもの) は最後の最小二乗のステップのもので、最後の更新の前の平均から計算します。QR の許容誤差は min(1e-7, epsilon/1000) なので、`epsilon: 1e-14` では完全に共線な列も aliased になりません。 |  |
 | D0594 |  | AIC | 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前の重み 0 の行は、すべてのfamily で尤度に入れません (R の gaussian の AIC は無限大になる。D0101)。 | R: R 本体 |
 | D0595 |  | `glmAnova` | 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わずエラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `"Chisq"`、そうでなければ`"F"` です (R 4.4.0 以降)。 族の初期値からの最初の一歩が無効な再当てはめは、切片だけの当てはめから始め直します (1.34.1。R はそこで失敗します。D1013)。 |  |
+| D1418 | 1.42.0 | `svyglm` | [ja-todo] **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)` (the weighted glm's coefficients, with the design's standard errors). rStats.js's svyglm takes it since 1.48.0, with the quasi family (`quasi(link, variance)`), as R's. geeglm refuses it as geepack does ("variance invalid."). | R: MASS, geepack, survey |
 | D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: "exclude"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。 | 回帰; R: R 本体 |
 | D0616 | 1.47.0 | `glm` の formula | (1.15.0 から対応): `glm(formula, data, { family, weights, offset, contrasts, levels })` は `lm` と同じ式の言語を受けます。この項目は 1.47.0 まで未対応と書いたままでした。 |  |
 
@@ -2245,6 +2247,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0667 |  | EB・PM・PMM の `se.tau2` | metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。 | R: metafor |
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
+| D0971 | 1.34.0 | `regtest` | [ja-todo] `regtest`'s `retFit` with `model: "lm"` returns the weighted lm fit, as R (1.48.0); with `model: "rma"` it returns the rma fit. | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
 | D1486 | 1.45.1 | 文字の inner 変数での AR と HAR | (`rmaMv`、1.45.1 の点検): metafor と同じく、inner の水準を並べ替え (コードポイント順)、その位置を時点とします。そのため "early"、"mid"、"late" は時点 1、3、2 になります (R の `rma.mv` は、その文字とその符号で同じ tau2 と rho を返し、水準を時間の順にした因子では時間の順の当てはめを返します)。時点は数で渡してください (experiments/levels/06-order.txt)。 | R: metafor |
 | D1425 | 1.47.0 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metapropGlmm`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0。1.47.0 から meta・metafor と同じ): 推定値・標準誤差・度数・平均・標準偏差・標本の大きさ・時間が欠測の研究は統合から除かれ (k は残りを数え、`dataUsage` の `nInput` が k.all、その研究は変数ごとに欠測として記録)、その TE と seTE は R が NA の所で NaN (metacont と metamean では平均か標本の大きさが欠測なら TE が NA、どれかが欠測なら seTE が NA)、重みは 0 です。すべての研究が欠測なら統合の値は NaN、k は 0 です (R の NA)。`escalc` は欠測の値が入る yi と vi を NaN にします (R の NA。metafor と同じく、平均が欠測の MD や時間が欠測の IRR は vi を保つ)。1.47.0 より前の rStats.js は止まりました ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes"。`metamean` は 1.46.0 より前は平均の欠測を黙って除き、1.46.0 では止まった)。無限大や不正な値は今もエラーです。残る違いは D1496 (Mantel-Haenszel の和)・D1497 (metaprop の n の欠測)・D1498 (meta の注記)・D1499 (baujat)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/01-meta-missing.R (1.47.0)。 | R: meta, metafor |
@@ -2369,14 +2372,6 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0622 |  | `omega` | `omega`: minres 以外の因子抽出法、oblimin 以外の回転、`n.iter` (ブートストラップの区間)、`poly = TRUE`。 |  |
 
-<a id="unsupported-generalized-linear-models"></a>
-
-### 一般化線形モデル
-
-| 番号 | 版 | 対象 | 違い | 関連 |
-|---|---|---|---|---|
-| D1418 | 1.42.0 | negative.binomial の family の svyglm | (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受けます (重みつきのglm の係数とデザインの標準誤差)。rStats.js の svyglm はこの family を断ります ("the negative.binomial family is not available in svyglm")。geeglm は geepack と同じく断ります ("variance invalid.")。 | R: MASS, geepack, survey |
-
 <a id="unsupported-regression"></a>
 
 ### 回帰
@@ -2403,7 +2398,6 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0816 | 1.20.0 | `netmeasures` | 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として扱います (R は重複のない x を返します)。 | 平滑化; R: R 本体 |
 | D0884 | 1.27.0 | `confintRma` | 提供しないもの: rma.mv の `cvvc` と大圏距離 (`dist = "gcd"`: 距離行列を渡す)。`confintRma` の type "HT"。rma.glmm のほかの当てはめのパッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。(推定量 PMM・GENQ・GENQM、`weights`、rma.mv の `R`・`Rscale`・空間・CAR・GEN の構造・`sparse`、robust の clubSandwich (CR2)、vcalc の `time2`・`rvars`、rma.glmm の試験的な尺度 RR・RD・PLN・PR は 1.35.0 で足しました: D1055〜D1066。) |  |
-| D0971 | 1.34.0 | `regtest` | 提供しないもの: `model: "lm"` での `regtest` の `retFit` (R は lm の当てはめを返します)。`model: "rma"` では R と同じく rma の当てはめを返します。 | R: metafor |
 
 <a id="unsupported-estimated-marginal-means"></a>
 
@@ -2423,8 +2417,8 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0732 | 1.13.0 |  | デザインは `svydesign(ids = ~1, weights)` だけです (クラスター、層、有限母集団修正はありません)。共変量は行列で与えます (式はありません)。quasi 族は使えません。AIC は返しません (R は NA を返します)。 | R: R 本体 |
-| D1174 | 1.35.1 | weightit のリンク | : 方法 cbps はリンク logit と probit、ipt は logit だけを受け付けます。WeightIt は cauchit と cloglog も受け付けます。 | R: WeightIt |
+| D0732 | 1.13.0 |  | [ja-todo] Only the design `svydesign(ids = ~1, weights)` (no clusters, strata or finite population corrections). The covariates are given as a matrix (no formula). The quasi family is available since 1.48.0. AIC is not given (R gives NA). | R: R 本体 |
+| D1174 | 1.35.1 |  | [ja-todo] **weightit's links** (1.35.1): method cbps takes the links logit, probit, cauchit and cloglog (the last two since 1.48.0); ipt takes logit only, where WeightIt takes cauchit and cloglog too (its weights follow the link). | R: WeightIt |
 
 <a id="unsupported-multivariate-analysis"></a>
 

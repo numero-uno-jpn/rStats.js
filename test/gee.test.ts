@@ -84,11 +84,9 @@ describe("generalized estimating equations", () => {
   });
 
 
-  it("rejects jackknife standard-error methods not included in 1.8.0", () => {
-    for (const method of ["jack", "j1s", "fij"] as const) {
-      expect(() => geeglm("y ~ x", data, { id: "id", "std.err": method as never }))
-        .toThrow(`std.err = "${method}" is not supported; use "san.se"`);
-    }
+  it("rejects an unknown standard-error method (the jackknife ones are in test/w148b7gee.test.ts since 1.48.0)", () => {
+    expect(() => geeglm("y ~ x", data, { id: "id", "std.err": "model" as never }))
+      .toThrow('std.err = "model" is not supported; use "san.se", "jack", "j1s" or "fij"');
   });
 
 

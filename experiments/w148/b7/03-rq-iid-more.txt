@@ -1,0 +1,14 @@
+tau 0.5 implied s 4.80129883083 
+ alpha 0.05 1/mean(f) 4.82497698359 mean(dy)/2h 4.90889893683 1/mean(pmax(0,f)) 4.82497698359 
+   order-stat 5.30436882951  scaled by n/(n-p): 5.51522008867 
+   nonzero resid quantile 7: 5.27795152298  type1: 5.50484611643 
+ alpha 0.1 1/mean(f) 4.2844814705 mean(dy)/2h 4.29751731408 1/mean(pmax(0,f)) 4.2844814705 
+   order-stat 5.80825313022  scaled by n/(n-p): 6.03913403714 
+   nonzero resid quantile 7: 5.44895691924  type1: 5.40398246708 
+tau 0.25 implied s 4.71196507509 
+ alpha 0.05 1/mean(f) 5.51528871489 mean(dy)/2h 6.57718956808 1/mean(pmax(0,f)) 5.51528871489 
+   order-stat 5.32616694273  scaled by n/(n-p): 5.53788468757 
+   nonzero resid quantile 7: 5.29050781622  type1: 5.87050002079 
+ alpha 0.1 1/mean(f) 4.14747756903 mean(dy)/2h 4.29880095094 1/mean(pmax(0,f)) 4.14747756903 
+   order-stat 5.98634852167  scaled by n/(n-p): 6.22430880764 
+   nonzero resid quantile 7: 5.06111726407  type1: 5.70647603275 

@@ -4,6 +4,7 @@
 // likelihood, and moment equations; no R or package implementation is used.
 
 // generated: na-normalize.mjs (import)
+import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
@@ -312,7 +313,7 @@ export interface RegtestOptions {
   predictor?: "sei" | "vi" | "ni" | "ninv" | "sqrtni" | "sqrtninv";
   /** The sample sizes of the studies, for the predictors "ni", "ninv", "sqrtni" and "sqrtninv" (as metafor's `ni`). */
   ni?: readonly number[];
-  /** Return the fitted meta-regression (model "rma") in the result's `fit`. */
+  /** Return the fitted model in the result's `fit`: the meta-regression (model "rma") or, since 1.48.0, the weighted lm (model "lm", columns: the intercept, the fit's moderators, the predictor). */
   retFit?: boolean;
   /** Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
@@ -1759,8 +1760,8 @@ export function regtest(
   "ci.ub": number;
   /** The warnings of the call. */
   warnings: string[];
-  /** The fitted meta-regression (model "rma" with retFit). */
-  fit?: RmaResult;
+  /** The fitted model with retFit: the meta-regression (model "rma") or the weighted linear regression (model "lm", 1.48.0). */
+  fit?: RmaResult | LmResult;
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
@@ -1809,6 +1810,7 @@ export function regtest(
   const noLimit = hasMods || predictor === "ni" || predictor === "sqrtni";
   let est: number, se: number, stat: number, df: number, pv: number;
   let fitted: RmaResult | undefined;
+  let lmFit: LmResult | undefined;
   if (model === "lm") {
     // the weighted regression of yi on the predictor (weights 1 / vi) as an ordinary one of yi / sei on predictor / sei
     // and 1 / sei: the test is on the first column, the limit estimate the second (for "sei" the first column is 1;
@@ -1823,6 +1825,10 @@ export function regtest(
     se = seLimit;
     df = y.length - xx[0]!.length;
     pv = 2 * pt(-Math.abs(stat), df);
+    // ret.fit: R's lm of yi on the predictor (the fit's moderators first) with the weights 1 / vi
+    if (options.retFit) {
+      lmFit = unreported(() => lm(z.map((a, i) => [...fitMods[i]!, a]), y, { weights: v.map((a) => 1 / a), intercept: fitIntercept }));
+    }
   } else {
     // a fit with user weights: the refit with them (metafor, experiments/feat135-metafor-est3.R; 1.35.0)
     const weights = isFit ? ((x as RmaResult).weights ?? undefined) : undefined;
@@ -1856,7 +1862,7 @@ export function regtest(
     warnings,
   };
   // (dataUsage, 1.46.0: a fit's counts; the studies of yi and vi, none left out: a missing value is an error above)
-  const result = reported("regtest", options.retFit && fitted !== undefined ? { ...out, fit: fitted } : out);
+  const result = reported("regtest", options.retFit && (fitted ?? lmFit) !== undefined ? { ...out, fit: (fitted ?? lmFit)! } : out);
   return isFit ? inheritUsage(result, [x]) : attachUsage(result, y.length, "study");
 }
 function linearRegression(X0: number[][], y: number[]) {

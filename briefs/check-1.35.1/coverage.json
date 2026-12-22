@@ -513,10 +513,10 @@
   "uncoveredKeys": 0,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 507805,
-  "uncoveredPairs": 85929,
-  "triples": 192297,
-  "uncoveredTriples": 56598,
+  "pairs": 508318,
+  "uncoveredPairs": 86371,
+  "triples": 192593,
+  "uncoveredTriples": 56858,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -668,10 +668,10 @@
    "uncoveredKeys": 0,
    "values": 206,
    "uncoveredValues": 0,
-   "pairs": 62151,
-   "uncoveredPairs": 7632,
-   "triples": 28502,
-   "uncoveredTriples": 2802,
+   "pairs": 62664,
+   "uncoveredPairs": 8074,
+   "triples": 28798,
+   "uncoveredTriples": 3062,
    "axisGaps": 57,
    "functionsWithAxisGaps": 45
   },
@@ -1496,8 +1496,8 @@
     "627e79e2a3f8"
    ],
    "geeglm": [
-    1418,
-    "c481bd9f721c"
+    1709,
+    "2ead11d79535"
    ],
    "geePredict": [
     72,
@@ -1704,8 +1704,8 @@
     "cf2a0cf0d872"
    ],
    "rqSummary": [
-    85,
-    "0ef14ffac009"
+    236,
+    "66d429b53f57"
    ],
    "seContrast": [
     17,
@@ -2546,8 +2546,8 @@
     "39fa124b2ae5"
    ],
    "geeglm": [
-    366,
-    "314c9b738414"
+    426,
+    "1134e39d8721"
    ],
    "geePredict": [
     58,
@@ -2590,8 +2590,8 @@
     "94805e35c142"
    ],
    "rqSummary": [
-    75,
-    "bf27ccc28e66"
+    275,
+    "7fbaba4823c7"
    ],
    "tobit": [
     124,
@@ -19693,12 +19693,12 @@
    "factors": 35,
    "groups": 2,
    "pairs": {
-    "total": 4695,
-    "uncovered": 1418
+    "total": 4986,
+    "uncovered": 1709
    },
    "triples": {
-    "total": 1824,
-    "uncovered": 366
+    "total": 1884,
+    "uncovered": 426
    }
   },
   "geePredict": {
@@ -21897,15 +21897,15 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 16,
+   "factors": 18,
    "groups": 2,
    "pairs": {
-    "total": 602,
-    "uncovered": 85
+    "total": 824,
+    "uncovered": 236
    },
    "triples": {
-    "total": 534,
-    "uncovered": 75
+    "total": 770,
+    "uncovered": 275
    }
   },
   "seContrast": {

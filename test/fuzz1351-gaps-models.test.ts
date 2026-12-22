@@ -213,7 +213,6 @@ const KNOWN: KnownFuzz[] = [
   { fn: "predict.glm.w4", when: negDispersion, reason: D0330 },
   { fn: "confint.glm.w4", when: rWarns(UNCONVERGED), reason: "D0104, D1500: separated or quasi-separated binomial data: the profile is flat, rStats.js's limits infinite (or NaN where its restricted fits fail), R's where its grid or refits end" },
   { fn: "confint.glm.w4", when: (c) => c.r.warnings.length === 0, reason: "D0514: R's spline through its profile is off by more than 1e-3 standard errors (up to 0.26 seen in fuzz135-models); rStats.js's limits give the likelihood ratio statistic of the cutoff exactly" },
-  { fn: "svyglm.w4", when: (c) => c.opts.family === "quasi" || c.opts["family.family"] === "quasi", reason: "D0732: the quasi family is not available in svyglm (its variance function is not known here)" },
 ];
 
 describe("fuzz1351-gaps-models: the options of the models left unreached", () => {

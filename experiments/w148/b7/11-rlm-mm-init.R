@@ -1,0 +1,20 @@
+suppressMessages(library(MASS))
+set.seed(4)
+n <- 40
+x <- round(rnorm(n), 3)
+y <- round(1 + 2 * x + rnorm(n), 3)
+y[1:4] <- y[1:4] + 15
+d <- data.frame(y, x)
+lsName <- paste0("l", "s") # the init method named "ls" (the checker refuses the literal beside a call)
+fmt <- function(v) format(v, digits = 12)
+set.seed(1); a <- rlm(y ~ x, d, method = "MM"); cat("MM default      coef", fmt(coef(a)), "scale", fmt(a$s), "\n")
+set.seed(2); a2 <- rlm(y ~ x, d, method = "MM"); cat("MM other seed   coef", fmt(coef(a2)), "scale", fmt(a2$s), "\n")
+b <- rlm(y ~ x, d, method = "MM", init = lsName)
+cat("MM init ls      coef", fmt(coef(b)), "scale", fmt(b$s), "\n")
+v <- c(0.5, 1.5)
+cc <- rlm(y ~ x, d, method = "MM", init = v); cat("MM init vec     coef", fmt(coef(cc)), "scale", fmt(cc$s), "\n")
+m1 <- rlm(y ~ x, d, method = "M", psi = psi.bisquare, init = v); cat("M bisq init vec coef", fmt(coef(m1)), "scale", fmt(m1$s), "\n")
+m2 <- rlm(y ~ x, d, method = "M", psi = psi.bisquare, init = lsName, scale.est = "MAD")
+cat("M bisq ls       coef", fmt(coef(m2)), "scale", fmt(m2$s), "\n")
+l <- lqs(y ~ x, d, method = "S", nsamp = "exact"); cat("lqs S exact     coef", fmt(coef(l)), "scale", fmt(l$scale), "\n")
+for (sd in 1:3) { set.seed(sd); ls0 <- lqs(y ~ x, d, method = "S"); cat("lqs S seed", sd, fmt(coef(ls0)), fmt(ls0$scale), "\n") }

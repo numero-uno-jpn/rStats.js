@@ -127,8 +127,7 @@ describe("the family with theta known, elsewhere", () => {
     const e = G.emmeans_fixed;
     for (const c of ["emmean", "SE", "df"]) close(c, s.data[c] as number[], (e[c] as unknown[]).map((v) => (v === null ? Infinity : Number(v))), 1e-6);
   });
-  it("svyglm and geeglm do not take it", () => {
-    expect(() => svyglm([1, 2, 3, 4], [1, 0, 3, 2], { weights: [1, 1, 1, 1], family: negativeBinomial(2) })).toThrow(/not available in svyglm/);
+  it("geeglm does not take it (svyglm does since 1.48.0: test/w148b7misc.test.ts)", () => {
     expect(() => geeglm("Days ~ Sex", d, { id: d.z!, family: negativeBinomial(2) })).toThrow(/not available in geeglm/);
   });
 });

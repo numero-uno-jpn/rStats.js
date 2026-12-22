@@ -55,7 +55,7 @@ export type GeeId = readonly (number | string | boolean)[];
 /** Coefficient covariance estimators.
  * @category Regression
  */
-export type GeeStdErr = "san.se";
+export type GeeStdErr = "san.se" | "jack" | "j1s" | "fij";
 
 /** Options for a marginal generalized estimating equation fit.
  * @category Regression
@@ -532,6 +532,7 @@ function geeStep(
   const ev = evaluate(x, y, beta, offset, family, weights);
   const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
+  const locals: { bread: number[][]; score: number[] }[] = [];
   const maxSize = Math.max(0, maxOf(clusterGroups.map((g) => g.length)));
   for (const rows of clusterGroups) {
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
@@ -545,10 +546,11 @@ function geeStep(
     const localScore = multiply(transpose(D), ViR.map((v) => [v])).map((r) => r[0]!);
     for (let j = 0; j < p; j++) score[j]! += localScore[j]!;
     const localBread = multiply(multiply(transpose(D), Vi), D);
+    locals.push({ bread: localBread, score: localScore });
     for (let j = 0; j < p; j++) for (let k = 0; k < p; k++) bread[j]![k] = bread[j]![k]! + localBread[j]![k]!;
     for (let j = 0; j < p; j++) for (let k = 0; k < p; k++) meat[j]![k] = meat[j]![k]! + localScore[j]! * localScore[k]!;
   }
-  return { delta: solve(bread, score), bread, meat, eval: ev };
+  return { delta: solve(bread, score), bread, meat, eval: ev, locals };
 }
 
 /** The scale's moment estimate: the weighted mean of the squared Pearson residuals (sum(w r^2 / V) / sum(w)), as geepack's */
@@ -687,9 +689,9 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   const corstr = options.corstr ?? "independence";
   if (!["independence", "exchangeable", "ar1", "unstructured", "userdefined", "fixed"].includes(corstr)) throw new RangeError("unknown working correlation");
   const requestedStdErr = options["std.err"] as string | undefined;
-  if (requestedStdErr !== undefined && requestedStdErr !== "san.se")
-    throw new RangeError(`std.err = "${requestedStdErr}" is not supported; use "san.se"`);
-  const stdErr: GeeStdErr = requestedStdErr ?? "san.se";
+  if (requestedStdErr !== undefined && !["san.se", "jack", "j1s", "fij"].includes(requestedStdErr))
+    throw new RangeError(`std.err = "${requestedStdErr}" is not supported; use "san.se", "jack", "j1s" or "fij"`);
+  const stdErr = (requestedStdErr ?? "san.se") as GeeStdErr;
   const epsilon = options.epsilon ?? 1e-4, maxit = options.maxit ?? 25;
   if (!(epsilon > 0) || !Number.isFinite(epsilon) || !Number.isInteger(maxit) || maxit < 1) throw new RangeError("invalid convergence controls");
   const split = splitOffsets(formula);
@@ -886,6 +888,46 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     meat = finalStep.meat;
     const breadInv = inverse(bread);
     let covariance = multiply(multiply(breadInv, meat), breadInv);
+    // the jackknife covariances (std.err "jack", "j1s", "fij"): (K - q) / K times the scatter of the K leave-one-cluster-out
+    // estimates, q counting the coefficients, the scale (unless fixed) and the correlation parameters. R's "jack" and
+    // "j1s" are one value: the one-step estimate of each deletion, with the correlation and scale held at the fit's
+    // (experiments/w148/b7/05..07); "fij" refits every deletion
+    let covarianceGiven: number[][] | undefined;
+    if (stdErr !== "san.se") {
+      const K = clusterGroups.length;
+      const q = p + 1 + alpha.length;
+      if (scaleFix) throw new RangeError(`std.err = "${stdErr}" with scale.fix is not supported`);
+      const deltas: number[][] = [];
+      if (stdErr === "fij") {
+        if (zcor !== undefined) throw new RangeError('std.err = "fij" with zcor is not supported');
+        const inputRows = clusterGroups.map((g) => new Set(g.map((i) => rows[i]!)));
+        const keep = (len: number, drop: Set<number>) => { const out: number[] = []; for (let i = 0; i < len; i++) if (!drop.has(i)) out.push(i); return out; };
+        const pick = (v: unknown, kept: readonly number[]): unknown => (Array.isArray(v) || ArrayBuffer.isView(v)) && (v as ArrayLike<unknown>).length === inputN
+          ? kept.map((i) => (v as ArrayLike<unknown>)[i]) : v;
+        for (const drop of inputRows) {
+          const kept = keep(inputN, drop);
+          const sub: Record<string, unknown> = {};
+          for (const [k, v] of Object.entries(data)) sub[k] = pick(v, kept);
+          const subOptions = { ...options, "std.err": "san.se" as const } as Record<string, unknown>;
+          for (const key of ["id", "waves", "weights", "offset"]) if (subOptions[key] !== undefined && typeof subOptions[key] !== "string") subOptions[key] = pick(subOptions[key], kept);
+          const refit = geeglmFit(formula, sub as DataFrame, subOptions as unknown as GeeOptions);
+          if (refit.coefficients.length !== p) throw new RangeError('std.err = "fij": a deleted cluster changed the model matrix');
+          deltas.push(refit.coefficients.map((v, j) => v - back(beta)[j]!));
+        }
+      } else {
+        for (const l of finalStep.locals) {
+          const reduced = bread.map((r, a) => r.map((v, b) => v - l.bread[a]![b]!));
+          deltas.push(solve(reduced, l.score));
+        }
+      }
+      // (about the fit's own estimate, not the mean of the deletions: R's values differ from the mean-centred ones by 1e-4)
+      const scatter = zeros(p, p);
+      for (const d2 of deltas) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) scatter[a]![b]! += d2[a]! * d2[b]!;
+      const factor = (K - q) / K;
+      // (the one-step deletions are in the fitted columns, the refits' differences in the given ones: only the former go back)
+      covariance = scatter.map((r) => r.map((v) => v * factor));
+      if (stdErr === "fij") covarianceGiven = covariance;
+    }
     const modelCovariance = breadInv.map((r) => r.slice());
     const independentFit = corstr === "independence" ? { beta, scale } :
       fitIndependenceForQIC(x, y, startFit.coefficients, offset, weights, family, clusterGroups, waves,
@@ -913,7 +955,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     }
     const result: GeeResult = {
       coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
-      covariance: backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
+      covariance: covarianceGiven ?? backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
       model: { formula, meanFormula: split.meanFormula, offsetTerms: split.terms,

@@ -18,6 +18,8 @@
     }
   ],
   "options": [
+    {"fn": "rqSummary", "key": "R", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the number of bootstrap replicates of se boot"},
+    {"fn": "rqSummary", "key": "bsmethod", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the bootstrap method (xy only)"},
     {
       "fn": "naiveBayes",
       "key": "names",
@@ -798,6 +800,12 @@
     }
   ],
   "values": [
+    {"fn": "rqSummary", "key": "se", "value": "ker", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {"fn": "rqSummary", "key": "se", "value": "boot", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {"fn": "rqSummary", "key": "bsmethod", "value": "xy", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {"fn": "geeglm", "key": "std.err", "value": "jack", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {"fn": "geeglm", "key": "std.err", "value": "j1s", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {"fn": "geeglm", "key": "std.err", "value": "fij", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
     {
       "fn": "rlm",
       "key": "init",
