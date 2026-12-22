@@ -1,0 +1,221 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.clm-convergence",
+    "name": "clmConvergence",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmResult",
+            "description": "A fit returned by {@link clm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: ClmResult): ClmConvergenceResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the\noptimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the\nfit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`\n(decimals and significant digits of the estimates, rounded from the predicted error, which is itself of the order of\n1e-13 and not reproducible) are not given.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "info",
+        "type": "typescript-type",
+        "tsType": "{ nobs: number; logLik: number; niter: [number, number]; maxGrad: number; condH: number; }",
+        "description": "The summary line: the number of observations, the log-likelihood, the iterations (outer, inner), the largest absolute gradient and the condition number of the Hessian.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The coefficient names (R's order; the aliased ones are left out).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "typescript-type",
+        "tsType": "{ estimate: number[]; stdErr: number[]; gradient: number[]; error: number[]; }",
+        "description": "Per coefficient: the estimate, its standard error, the gradient of the log-likelihood and the error of the estimate that one more Newton step would remove (the inverse Hessian times the gradient).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "eigenValues",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The eigenvalues of the Hessian (in R's parameters), decreasing.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "convergence",
+        "type": "typescript-type",
+        "tsType": "{ code: number; message: string; }",
+        "description": "The convergence code and message of the fit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmConvergence",
+      "source": "src/models/clm.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: [\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"a\",\"a\",\"b\",\"b\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"a\",\"a\",\"b\",\"b\"] };\nclmConvergence(clm(\"y ~ x + g\", d, { levels: { y: [\"lo\", \"mid\", \"hi\"] } })).info.condH;\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/clmSliceConvergence.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/w148b5clm.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/clmSliceConvergence.test.ts",
+        "fixture": "test/fixtures/w148b5clm.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

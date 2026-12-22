@@ -172,6 +172,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "invZ",
+                "type": "matrix",
+                "required": false,
+                "tsType": "MatrixInput",
+                "description": "With `exact: true` and a norm other than `\"2\"`: the inverse of `z` (or an approximation, a pseudo-inverse for a\nrectangular `z`) used in `norm(z) * norm(invZ)` in place of `solve(z)` (R's `inv_z`). Its size is not checked (as\nR); `z` may then be singular or not square. Ignored for the 2-norm and when `exact` is `false`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -728,6 +746,7 @@
       "test/issue131.test.ts",
       "test/issue56.test.ts",
       "test/issue73.test.ts",
+      "test/kappaInvZ.test.ts",
       "test/review31.test.ts",
       "test/svd.test.ts"
     ],

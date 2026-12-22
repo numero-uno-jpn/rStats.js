@@ -72,7 +72,7 @@
                   "specificity",
                   "sensitivity"
                 ],
-                "description": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC).",
+                "description": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC; without the threshold when `input` is not `\"threshold\"`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -255,6 +255,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "input",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | \"threshold\" | (string & {})",
+                "defaultExpression": "threshold",
+                "description": "What the numbers of `x` are, as {@link coords}' `input`: `\"threshold\"` (default), `\"specificity\"` or `\"sensitivity\"`\n(each in [0, 1]; the threshold is then `NaN` between the points of a replicate's curve). Ignored for `x = \"best\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -1143,6 +1163,7 @@
       "test/ciCoords.test.ts",
       "test/diag135RocEdge.test.ts",
       "test/fuzz1351-tests-cicoords.test.ts",
+      "test/rocCi.test.ts",
       "test/tests1443d.test.ts"
     ],
     "fixtures": [

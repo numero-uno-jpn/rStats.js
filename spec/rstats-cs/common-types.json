@@ -4544,6 +4544,12 @@
           "description": "Root-search tolerance."
         },
         {
+          "id": "digitsRank",
+          "type": "number",
+          "required": false,
+          "description": "Significant digits before ranking (R's digits.rank)."
+        },
+        {
           "id": "levels",
           "type": "level-list-map",
           "required": false,

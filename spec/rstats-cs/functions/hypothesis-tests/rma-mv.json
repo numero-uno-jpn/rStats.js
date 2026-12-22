@@ -207,6 +207,27 @@
                 }
               },
               {
+                "id": "cvvc",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "\"varcor\" | boolean",
+                "description": "Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's\n`cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the\ncomponents' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `\"varcov\"`. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "default": false,
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "R",
                 "type": "typescript-type",
                 "required": false,
@@ -581,25 +602,6 @@
                 }
               },
               {
-                "id": "cvvc",
-                "type": "typescript-type",
-                "required": false,
-                "tsType": "boolean | \"varcor\"",
-                "description": "Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's\n`cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the\ncomponents' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `\"varcov\"`. Default false.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                },
-                "constraints": []
-              },
-              {
                 "id": "slab",
                 "type": "string-vector",
                 "required": false,
@@ -677,6 +679,34 @@
   "result": {
     "type": "typescript-type",
     "fields": [
+      {
+        "id": "vvc",
+        "type": "matrix",
+        "description": "With `cvvc`: the variance-covariance matrix of the estimated components (NaN where the Hessian cannot be inverted).",
+        "required": false,
+        "tsType": "number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vvcNames",
+        "type": "string-vector",
+        "description": "With `cvvc`: the names of the rows and columns of `vvc` (sigma^2, tau^2, rho, gamma^2, phi, numbered when more than one).",
+        "required": false,
+        "tsType": "string[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
       {
         "id": "model",
         "type": "string",
@@ -1266,34 +1296,6 @@
         }
       },
       {
-        "id": "vvc",
-        "type": "typescript-type",
-        "description": "With `cvvc`: the variance-covariance matrix of the estimated components (NaN where the Hessian cannot be inverted).",
-        "required": false,
-        "tsType": "number[][]",
-        "provenance": {
-          "description": "tsdoc",
-          "id": "typescript",
-          "required": "typescript",
-          "tsType": "typescript",
-          "type": "scaffold"
-        }
-      },
-      {
-        "id": "vvcNames",
-        "type": "typescript-type",
-        "description": "With `cvvc`: the names of the rows and columns of `vvc` (sigma^2, tau^2, rho, gamma^2, phi, numbered when more than one).",
-        "required": false,
-        "tsType": "string[]",
-        "provenance": {
-          "description": "tsdoc",
-          "id": "typescript",
-          "required": "typescript",
-          "tsType": "typescript",
-          "type": "scaffold"
-        }
-      },
-      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",
@@ -1597,6 +1599,20 @@
         "id": "meta.nan-produced",
         "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mv.hessian-inversion-failed",
+        "when": "cvvc is requested and the Hessian of the variance components cannot be inverted",
+        "message": "Error when trying to invert the Hessian.",
         "evidence": [
           "static"
         ],
@@ -2483,13 +2499,15 @@
       "test/options134.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/rmamv135.test.ts",
-      "test/unresolved147.test.ts"
+      "test/unresolved147.test.ts",
+      "test/w148b6.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/guide05.json",
-      "test/fixtures/rmamv135.json"
+      "test/fixtures/rmamv135.json",
+      "test/fixtures/w148b6.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -2500,6 +2518,10 @@
       {
         "test": "test/rmamv135.test.ts",
         "fixture": "test/fixtures/rmamv135.json"
+      },
+      {
+        "test": "test/w148b6.test.ts",
+        "fixture": "test/fixtures/w148b6.json"
       }
     ],
     "fuzz": [

@@ -156,7 +156,7 @@
     ]
   },
   "semantics": {
-    "summary": "Croston's method for intermittent demand (forecast's `croston()`): SES with alpha on the non-zero demands and on the\nintervals between them (counted from time 0), each started at its first value; forecast k z / p with k = 1 (croston),\n1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. Departs from R when the last observation is a\ndemand: R's forecast is the state before it (the last fitted value, the last observation unused; log 91), rStats.js\nforecasts from the state after it.\nEquivalent to `forecast::croston()` in R.",
+    "summary": "Croston's method for intermittent demand (forecast's `croston()`): SES with alpha on the non-zero demands and on the\nintervals between them (counted from time 0), each started at its first value; forecast k z / p with k = 1 (croston),\n1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. The forecast is that of the state after the last\nobservation, and the fitted values are missing (NaN) up to and including the first demand, before the smoothing\nstarts, as forecast 9.1.0 (9.0.2 forecast from the state before the last observation and fitted 0 before the\nfirst demand).\nEquivalent to `forecast::croston()` in R.",
     "details": [
       "The forecast is k z / p, where z is the smoothed non-zero demand size, p is the smoothed inter-demand interval, and k is 1 for \"croston\", 1 - alpha/2 for \"sba\", and 1 - alpha/(2 - alpha) for \"sbj\".",
       "The same alpha smooths both the non-zero demand sizes and the inter-demand intervals. Each smoothed series starts at its first value.",
@@ -191,7 +191,7 @@
         "id": "fitted",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "The in-sample fitted values (NaN at the first time).",
+        "description": "The in-sample fitted values (NaN up to and including the first demand).",
         "required": true,
         "provenance": {
           "description": "tsdoc",

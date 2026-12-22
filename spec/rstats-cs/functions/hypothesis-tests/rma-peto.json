@@ -1447,7 +1447,8 @@
       "test/fuzz1351-gaps-meta.test.ts",
       "test/guide05.test.ts",
       "test/meta127.test.ts",
-      "test/meta127edge.test.ts"
+      "test/meta127edge.test.ts",
+      "test/w148b6.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",

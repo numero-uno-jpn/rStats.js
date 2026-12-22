@@ -1,0 +1,447 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.cumul-rma-mh",
+    "name": "cumulRmaMh",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaMhResult",
+            "description": "A result of {@link rmaMh} or {@link rmaPeto}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CumulRmaMhOptions",
+            "default": {},
+            "description": "The sort keys of the studies (`order`), as metafor's.",
+            "options": [
+              {
+                "id": "order",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: RmaMhResult, options?: CumulRmaMhOptions): RmaMhStepsResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Cumulative meta-analysis of an rma.mh or rma.peto fit. Equivalent to `metafor::cumul()` in R. The fit is repeated with the first 1, 2, ...\nstudies, with the same corrections, level and drop00 as the fit. Apply `Math.exp` to the estimate and the limits for the\nratio measures (the `transf` argument is not offered).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "slab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The labels of the steps: the left-out study (\"-1\", \"-2\", ...: the study label with a minus sign) or the study added.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The number of studies in each step (cumulative: 1, 2, ...; empty for leave-one-out).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The pooled estimate of each step (log scale for OR, RR, IRR and PETO; NaN where the fit has none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard errors.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zval",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The z statistics.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The p-values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.lb",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The lower bounds of the confidence intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.ub",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The upper bounds of the confidence intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The heterogeneity statistic Q of each step.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Qp",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The p-values of Q.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The I^2 of each step in percent.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "H2",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The H^2 of each step.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "order",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study indices (0-based) the steps used, in the order of the steps.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [
+      {
+        "id": "meta.escalc.large-smd",
+        "when": "some standardized mean difference has absolute value above 2",
+        "message": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.one-study-na-omitted",
+        "when": "one study is omitted from the Mantel-Haenszel fit because of missing values",
+        "message": "1 study with NAs omitted from model fitting.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.some-yi-vi-na",
+        "when": "some study estimates or variances are missing and not used in the fit",
+        "message": "Some yi/vi values are NA.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.studies-na-omitted",
+        "when": "several studies are omitted from the Mantel-Haenszel fit because of missing values",
+        "message": "{count} studies with NAs omitted from model fitting.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.infinite-yi-vi-recoded",
+        "when": "some yi or vi input values are infinite and get replaced with NA",
+        "message": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.variance-ni-small",
+        "when": "a sample size ni is 3 or smaller so the sampling variance cannot be estimated",
+        "message": "Cannot estimate the sampling variance when ni <= 3.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "cumulRmaMh",
+      "source": "src/meta/rmaMh.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ],
+      "examples": [
+        "```ts\nconst f = rmaPeto({ ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\ncumulRmaMh(f, { order: [1999, 1995, 2003] }).estimate; // the studies added in the order of their years\n```"
+      ],
+      "returns": [
+        "The number of studies, the estimate, its test and interval, Q, its p-value, I^2 and H^2 of each step; the\nlabels are those of the studies in the order added."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/w148b6.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/w148b6.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/w148b6.test.ts",
+        "fixture": "test/fixtures/w148b6.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

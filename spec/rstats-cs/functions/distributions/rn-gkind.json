@@ -30,10 +30,15 @@
                 "required": false,
                 "tsType": "\"default\" | RNGKindName | undefined",
                 "defaultExpression": ", or",
-                "description": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, or `\"default\"`.",
+                "description": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, `\"Wichmann-Hill\"`, `\"Marsaglia-Multicarry\"`,\n`\"Super-Duper\"`, `\"Knuth-TAOCP\"`, `\"Knuth-TAOCP-2002\"`, or `\"default\"`.",
                 "acceptedValues": [
                   "Mersenne-Twister",
                   "L'Ecuyer-CMRG",
+                  "Wichmann-Hill",
+                  "Marsaglia-Multicarry",
+                  "Super-Duper",
+                  "Knuth-TAOCP",
+                  "Knuth-TAOCP-2002",
                   "default"
                 ],
                 "conditional": "always",
@@ -50,6 +55,33 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "normalKind",
+                "type": "string",
+                "required": false,
+                "tsType": "\"default\" | NormalKindName | undefined",
+                "defaultExpression": ", or",
+                "description": "Normal generator: `\"Inversion\"` (R's default), `\"Box-Muller\"`, `\"Kinderman-Ramage\"`, or `\"default\"`.",
+                "acceptedValues": [
+                  "default",
+                  "Inversion",
+                  "Box-Muller",
+                  "Kinderman-Ramage"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "sampleKind",
@@ -134,8 +166,8 @@
       {
         "id": "normalKind",
         "type": "string",
-        "tsType": "\"Inversion\"",
-        "description": "Always `\"Inversion\"` (the only normal kind supported).",
+        "tsType": "NormalKindName",
+        "description": "The normal generator.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -379,10 +411,12 @@
       "test/fuzz1351-distributions-extra.test.ts",
       "test/fuzz1351-distributions-random.test.ts",
       "test/random-kinds.test.ts",
-      "test/review20.test.ts"
+      "test/review20.test.ts",
+      "test/rngKinds.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/rngKinds.json",
       "test/fixtures/rngRounding.json"
     ],
     "oracle": [],
@@ -390,6 +424,10 @@
       {
         "test": "test/random-kinds.test.ts",
         "fixture": "test/fixtures/rngRounding.json"
+      },
+      {
+        "test": "test/rngKinds.test.ts",
+        "fixture": "test/fixtures/rngKinds.json"
       }
     ],
     "fuzz": [

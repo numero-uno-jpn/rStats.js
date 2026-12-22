@@ -180,6 +180,7 @@
       "test/guide12.test.ts",
       "test/guide14.test.ts",
       "test/report-w147.test.ts",
+      "test/reportStrata148.test.ts",
       "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],

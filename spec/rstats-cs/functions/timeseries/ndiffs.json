@@ -410,7 +410,7 @@
       {
         "id": "timeseries.auto-arima.alpha-above-maximum",
         "when": "the alpha given for the unit-root test exceeds 0.1 and is capped",
-        "message": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+        "message": "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.",
         "evidence": [
           "runtime",
           "static"
@@ -425,7 +425,7 @@
       {
         "id": "timeseries.auto-arima.alpha-below-minimum",
         "when": "the alpha given for the unit-root test is below 0.01 and is raised",
-        "message": "Specified alpha value is less than the minimum, setting alpha=0.01",
+        "message": "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.",
         "evidence": [
           "runtime",
           "static"

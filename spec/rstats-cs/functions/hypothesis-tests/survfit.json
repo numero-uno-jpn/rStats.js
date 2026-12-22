@@ -385,14 +385,14 @@
                 "default": "log",
                 "description": "Transformation of the pointwise confidence intervals. Default \"log\".",
                 "acceptedValues": [
-                  "none",
                   "log",
+                  "a",
+                  "none",
                   "logit",
                   "log-log",
                   "plain",
                   "p",
                   "arcsin",
-                  "a",
                   "n",
                   "log-",
                   "logi"
@@ -629,6 +629,39 @@
                 }
               },
               {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "confInt",
                 "type": "number",
                 "required": false,
@@ -843,14 +876,14 @@
                 "default": "log",
                 "description": "Transformation of the pointwise confidence intervals. Default \"log\".",
                 "acceptedValues": [
-                  "none",
                   "log",
+                  "a",
+                  "none",
                   "logit",
                   "log-log",
                   "plain",
                   "p",
                   "arcsin",
-                  "a",
                   "n",
                   "log-",
                   "logi"
@@ -874,39 +907,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "scale",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "default": 1,
-                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.scale must be > 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1060,8 +1060,8 @@
                 "default": "log",
                 "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
                 "acceptedValues": [
-                  "none",
                   "log",
+                  "none",
                   "log-log",
                   "plain"
                 ],
@@ -1143,6 +1143,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "description": "See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.",
@@ -1190,13 +1210,9 @@
         "type": "string-vector",
         "tsType": "string[]",
         "description": "Stratum label for every time row.",
-        "required": true,
-        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
         "provenance": {
-          "conditional": "typescript",
           "description": "tsdoc",
           "id": "typescript",
-          "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
         }
@@ -1438,6 +1454,22 @@
         }
       },
       {
+        "id": "nId",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "With `id`: the number of subjects of each curve (R's `n.id`, which the table has in place of `n.max`); NaN without `id`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "nStart",
         "type": "typescript-type",
         "description": "Per stratum: the number at risk at the first time (summary table).",
@@ -1593,6 +1625,38 @@
         "tsType": "CoxphResult",
         "description": "The Cox fit.",
         "required": true,
+        "conditional": "overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "With strata: the names of the strata, in the order of their rows.",
+        "required": false,
+        "conditional": "overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataSummary",
+        "type": "typescript-type",
+        "tsType": "{ name: string; records: number; nMax: number; nStart: number; events: number; }[]",
+        "description": "With strata: R's table columns per stratum (records, n.max, n.start, events).",
+        "required": false,
         "conditional": "overload == \"sig-03\"",
         "provenance": {
           "conditional": "typescript",

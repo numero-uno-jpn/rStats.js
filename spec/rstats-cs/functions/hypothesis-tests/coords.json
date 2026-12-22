@@ -132,6 +132,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "input",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | \"threshold\" | (string & {})",
+                "defaultExpression": "threshold",
+                "description": "What the numbers of `x` are: `\"threshold\"` (default), or `\"specificity\"` or `\"sensitivity\"` (each in [0, 1]), when the\ncoordinates are those of the curve at that specificity (sensitivity): the other one is read off the curve, linearly\ninterpolated between its points, and the counts are then not integers. Where a point of the curve has exactly that\nvalue, its threshold is given (the upper-left-most point); otherwise the threshold is `NaN`. `x` as `\"all\"` or\n`\"best\"` ignores it.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -874,6 +894,7 @@
       "test/fuzz1351-tests-Croc.test.ts",
       "test/fuzz1351-tests-cicoords.test.ts",
       "test/roc.test.ts",
+      "test/rocCi.test.ts",
       "test/tests1443d.test.ts"
     ],
     "fixtures": [

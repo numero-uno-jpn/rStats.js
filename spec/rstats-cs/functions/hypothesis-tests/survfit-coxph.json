@@ -138,8 +138,8 @@
                 "default": "log",
                 "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
                 "acceptedValues": [
-                  "none",
                   "log",
+                  "none",
                   "log-log",
                   "plain"
                 ],
@@ -209,6 +209,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "confLevel",
@@ -302,13 +322,32 @@
                 }
               },
               {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Start times for counting-process data; when present, time is the stop time.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "ties",
                 "type": "string",
                 "required": false,
-                "tsType": "\"breslow\" | \"efron\"",
+                "tsType": "\"breslow\" | \"efron\" | \"exact\"",
                 "default": "efron",
-                "description": "Handling of tied event times. Default `\"efron\"`.",
+                "description": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror.",
                 "acceptedValues": [
+                  "exact",
                   "efron",
                   "breslow"
                 ],
@@ -336,6 +375,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "strata",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[]",
+                "description": "Stratum labels, one per observation: a separate baseline hazard per stratum.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "init",
@@ -613,8 +670,8 @@
                 "default": "log",
                 "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
                 "acceptedValues": [
-                  "none",
                   "log",
+                  "none",
                   "log-log",
                   "plain"
                 ],
@@ -684,6 +741,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -881,7 +958,7 @@
       },
       {
         "id": "strata",
-        "type": "typescript-type",
+        "type": "string-vector",
         "tsType": "string[]",
         "description": "With strata: the stratum of each row of `time`, `surv` etc. (the curves of the strata one after another, as R).",
         "required": false,
@@ -895,7 +972,7 @@
       },
       {
         "id": "strataNames",
-        "type": "typescript-type",
+        "type": "string-vector",
         "tsType": "string[]",
         "description": "With strata: the names of the strata, in the order of their rows.",
         "required": false,
@@ -910,7 +987,7 @@
       {
         "id": "strataSummary",
         "type": "typescript-type",
-        "tsType": "{ name: string; records: number; nMax: number; nStart: number; events: number }[]",
+        "tsType": "{ name: string; records: number; nMax: number; nStart: number; events: number; }[]",
         "description": "With strata: R's table columns per stratum (records, n.max, n.start, events).",
         "required": false,
         "provenance": {
@@ -2183,6 +2260,7 @@
   },
   "verification": {
     "tests": [
+      "test/coxphExact.test.ts",
       "test/coxphId146.test.ts",
       "test/debug144-survival.test.ts",
       "test/fix135-survival.test.ts",
@@ -2193,6 +2271,7 @@
       "test/levels1451.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
+      "test/survfitCoxStrata.test.ts",
       "test/survfitCoxph.test.ts"
     ],
     "fixtures": [

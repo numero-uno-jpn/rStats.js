@@ -1,0 +1,426 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ci-se",
+    "name": "ciSe",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "curve",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "A curve from {@link roc}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "specificities",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": false,
+            "tsType": "number | readonly number[] | undefined",
+            "default": 0,
+            "description": "Specificities in [0, 1] (default 0, 0.1, ..., 1).",
+            "provenance": {
+              "default": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CiRocOptions",
+            "default": {},
+            "description": "See {@link CiRocOptions}.",
+            "options": [
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in [0, 1]. Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bootN",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "Number of bootstrap replicates. Default `2000`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bootStratified",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(curve: RocResult, specificities?: number | readonly number[], options?: CiRocOptions): CiRocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities. Equivalent to `pROC::ci.se()` in R.\n\nEach of `bootN` replicates resamples the controls and then the cases (stratified, the default) or all the\nobservations (a replicate without controls or cases is left out with pROC's warning, where pROC stops), with R's\nrandom stream; the curve of the replicate keeps the original direction, and its sensitivity at each specificity is\nread off the curve (the upper-left-most point where one has exactly that specificity, otherwise linearly\ninterpolated). The interval is the percentile interval of the replicates.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "at",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The specificities (`ciSe`) or sensitivities (`ciSp`) given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci",
+        "type": "typescript-type",
+        "tsType": "[number, number, number][]",
+        "description": "For each of `at`: `[lower, median, upper]` of the other coordinate, the quantiles α/2, ½ and 1 − α/2 of the replicates (type 7).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bootN",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of replicates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bootStratified",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the bootstrap was stratified.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [
+      {
+        "id": "htest.roc.bootstrap-na-ignored",
+        "when": "some bootstrap resamples produce NA values that are dropped from the results",
+        "message": "NA value(s) produced during bootstrap were ignored.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "htest.roc.ci-se-perfect-auc",
+        "when": "the ROC curve has an AUC of 1",
+        "message": "ci.se() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "htest.roc.ci-sp-perfect-auc",
+        "when": "the ROC curve has an AUC of 1",
+        "message": "ci.sp() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "htest.roc.response-more-than-two-levels",
+        "when": "the response has more than two levels and no levels argument is given",
+        "message": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ciSe",
+      "source": "src/htest/ciRoc.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7, 4, 3], cases: [2, 4, 5, 5, 8, 9, 10, 6] });\nsetSeed(1);\nciSe(r, [0.2, 0.5, 0.8], { bootN: 20 }).ci[0]; // [0.61875, 0.9875, 1]\n```"
+      ],
+      "throws": [
+        "RangeError for a specificity outside [0, 1] (`Input specificity (2) not in range (0-1)`), a level outside\n[0, 1] or a `bootN` that is not a positive integer; Error for fewer than two controls or cases in a stratified bootstrap."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/rocCi.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/rocCi.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rocCi.test.ts",
+        "fixture": "test/fixtures/rocCi.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -149,6 +149,7 @@
       "test/optim131mle.test.ts",
       "test/options134.test.ts",
       "test/special.test.ts",
+      "test/special1b1deep.test.ts",
       "test/thresholds.test.ts"
     ],
     "fixtures": [

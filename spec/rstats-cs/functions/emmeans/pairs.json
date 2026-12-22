@@ -125,10 +125,10 @@
               },
               {
                 "id": "simple",
-                "type": "string-scalar-or-vector",
+                "type": "typescript-type",
                 "required": false,
-                "tsType": "readonly string[] | string",
-                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
+                "tsType": "readonly (readonly string[] | string)[] | string",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".\nA list of sets of variables (an array with an array in it, as `[[\"A\", \"B\"], \"C\"]`, R's `simple = list(c(\"A\", \"B\"),\n\"C\")`) gives the simple contrasts of each set in the same way, bound into one grid.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -204,6 +204,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "combine",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "include",
@@ -795,7 +813,7 @@
         "id": "sigma",
         "type": "number",
         "tsType": "number",
-        "description": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids).",
+        "description": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no\nbias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not\nadjust again (`biasAdjust` false; R's do: D1560).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1126,6 +1144,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansMlmRank.test.ts",
       "test/emmeansSimpleEach.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",

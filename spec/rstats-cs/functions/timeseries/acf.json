@@ -60,9 +60,9 @@
                 "default": "correlation",
                 "description": "Statistic to return: correlation, covariance or partial autocorrelation.",
                 "acceptedValues": [
+                  "partial",
                   "correlation",
-                  "covariance",
-                  "partial"
+                  "covariance"
                 ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",

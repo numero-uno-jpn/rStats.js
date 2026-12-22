@@ -77,8 +77,7 @@
             "position": 4,
             "type": "typescript-type",
             "required": false,
-            "tsType": "DensityOptions",
-            "default": {},
+            "tsType": "DensityOptions | undefined",
             "description": "- `log` (see {@link DensityOptions}).",
             "options": [
               {
@@ -94,7 +93,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -104,7 +103,6 @@
               }
             ],
             "provenance": {
-              "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -116,11 +114,125 @@
           }
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, m: number, n: number, options?: DensityOptions): VectorResult<T>",
+        "description": "Probability mass function of the distribution of the Wilcoxon rank sum statistic (Mann-Whitney U). Equivalent to R's `dwilcox(x, m, n, log = FALSE)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
         }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "m",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Size of the first sample.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 3,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Size of the second sample.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<DensityOptions> | undefined",
+            "description": "- `log` (see {@link DensityOptions}).",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
       }
     ]
   },
@@ -307,7 +419,7 @@
         "The probability (or log probability)."
       ],
       "throws": [
-        "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available)."
+        "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam})."
       ]
     },
     "provenance": {
@@ -316,6 +428,7 @@
   },
   "verification": {
     "tests": [
+      "test/drecycle.test.ts",
       "test/glm1443-distributions.test.ts",
       "test/issue37.test.ts",
       "test/issue496.test.ts",

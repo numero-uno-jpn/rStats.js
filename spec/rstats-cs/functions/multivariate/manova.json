@@ -96,6 +96,26 @@
                 }
               },
               {
+                "id": "singularResiduals",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Fit although the residuals are not of full rank (fewer residual degrees of freedom than responses), as R's\n`lm(cbind(...) ~ ...)` does, for the estimated marginal means of the fit; the tests of the fit\n(`summary.manova`) are not defined then. Default false (R's `manova` stops: \"residuals have rank r < p\").",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "naAction",
                 "type": "na-action",
                 "required": false,
@@ -1059,6 +1079,7 @@
       "test/emmeans123.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansMlmRank.test.ts",
       "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",

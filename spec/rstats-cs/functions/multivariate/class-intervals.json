@@ -101,12 +101,12 @@
                 "default": "quantile",
                 "description": "The style (classInt's `style`). Default \"quantile\"",
                 "acceptedValues": [
+                  "sd",
                   "fisher",
                   "fixed",
                   "equal",
                   "quantile",
                   "maximum",
-                  "sd",
                   "pretty",
                   "kmeans",
                   "hclust",

@@ -58,8 +58,7 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "TailOptions",
-            "default": {},
+            "tsType": "TailOptions | undefined",
             "description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
             "options": [
               {
@@ -75,7 +74,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -96,7 +95,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -106,7 +105,6 @@
               }
             ],
             "provenance": {
-              "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -118,16 +116,131 @@
           }
         ],
         "tsSignature": "<T extends Vectorizable>(q: T, prob: number, options?: TailOptions): VectorResult<T>",
+        "description": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
         }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "prob",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Probability of success on each trial.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<TailOptions> | undefined",
+            "description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(q: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
       }
     ]
   },
   "semantics": {
-    "summary": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`.",
+    "summary": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
     "details": [
       "q may be a single number, a number[] or a Float64Array, and the result has the same shape as q.",
       "With lowerTail set to true the function returns P[X <= q]; with false it returns P[X > q].",
@@ -315,6 +428,7 @@
   },
   "verification": {
     "tests": [
+      "test/drecycle.test.ts",
       "test/extremeAccuracy.test.ts",
       "test/issue145.test.ts",
       "test/issue327.test.ts",

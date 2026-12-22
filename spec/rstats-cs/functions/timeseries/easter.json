@@ -169,7 +169,7 @@
     ]
   },
   "semantics": {
-    "summary": "The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..\nMonday with `easterMon`) falling in the period, rounded to two decimals (as R). Departs from R for quarterly data\nwith `easterMon` when the holidays span two quarters: R's shares are shifted there (it warns about a replacement\nlength; log 91), rStats.js gives each quarter its share.\nEquivalent to `forecast::easter()` in R.",
+    "summary": "The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..\nMonday with `easterMon`) falling in the period, rounded to two decimals (as R). For quarterly data with `easterMon`\nwhere the holidays span two quarters each quarter gets its share, as forecast 9.1.0 (9.0.2 shifted the shares\nthere and warned about a replacement length; log 91).\nEquivalent to `forecast::easter()` in R.",
     "details": [
       "The result is the share of the Easter holiday days (Good Friday to Easter Sunday, plus Easter Monday when easterMon is true) that fall in each period, rounded to two decimals.",
       "frequency defaults to 12 (monthly); with frequency 4 the periods are quarters.",

@@ -537,6 +537,42 @@
                 }
               },
               {
+                "id": "robust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cluster",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (boolean | null | number | string)[]",
+                "description": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "intercept",
                 "type": "boolean",
                 "required": false,
@@ -698,6 +734,37 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed scale (positive). Default: estimated. It is not valid with several strata.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -919,6 +986,24 @@
                 }
               },
               {
+                "id": "robust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "df",
                 "type": "number",
                 "required": false,
@@ -944,37 +1029,6 @@
                   "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "scale",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "A fixed scale (positive). Default: estimated. It is not valid with several strata.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.scale must be > 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1259,8 +1313,50 @@
         "id": "var",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "Covariance of the coefficients and log scales.",
+        "description": "Covariance of the coefficients and log scales (the robust one when `usedRobust`).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "usedRobust",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether `var` is the robust variance (a `cluster` or `robust: true`; R's `robust`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naiveVar",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The model-based variance (R's `naive.var`), only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nCluster",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of clusters, only with a `cluster`.",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -3228,6 +3324,7 @@
       "test/survreg.fixture.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",
       "test/survreg.test.ts",
+      "test/survregCluster.test.ts",
       "test/tobit.test.ts"
     ],
     "fixtures": [

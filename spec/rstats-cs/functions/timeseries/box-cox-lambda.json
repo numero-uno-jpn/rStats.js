@@ -455,7 +455,7 @@
       {
         "id": "timeseries.auto-arima.guerrero-positive",
         "when": "automatic lambda selection is requested for data with non-positive values",
-        "message": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+        "message": "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.",
         "evidence": [
           "runtime",
           "static"

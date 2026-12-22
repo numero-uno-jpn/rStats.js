@@ -59,7 +59,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "GlmerOptions | undefined",
-            "description": "`family`, `link`, `weights`, `offset`, `nAGQ`, `start`, and `contrasts` and `levels` as in\n{@link lmer } (see {@link GlmerOptions} for the keys accepted).",
+            "description": "`family`, `link`, `weights`, `offset`, `nAGQ`, `start`, `mustart`, `etastart`, `subset`, `control`,\n`naAction`, and `contrasts` and `levels` as in {@link lmer } (see {@link GlmerOptions} for the keys accepted).",
             "options": [
               {
                 "id": "family",
@@ -98,8 +98,8 @@
                 "default": "inverse",
                 "description": "The link: any of `\"logit\"`, `\"probit\"`, `\"cauchit\"`, `\"cloglog\"`, `\"identity\"`, `\"log\"`, `\"sqrt\"`, `\"1/mu^2\"`,\n`\"inverse\"` (default: the family's, as in R: binomial logit, poisson log, Gamma inverse, inverse.gaussian\n1/mu^2, gaussian identity).",
                 "acceptedValues": [
-                  "identity",
                   "log",
+                  "identity",
                   "inverse",
                   "logit",
                   "probit",
@@ -307,6 +307,605 @@
                   "required": "typescript",
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "subset",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "MixedSubset",
+                "description": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "MixedControl",
+                "description": "lme4's glmerControl() as an object, with R's names (see {@link MixedControl}): its checking options, the\nsingular-fit check, `calc.derivs`, `check.conv.nobsmax` and `check.conv.nparmax` (whether `vcov` comes from the\nHessian and whether the singular message is given, as lme4's convergence checks) change the result; the other\noptions of lme4's optimiser are accepted and change nothing (the estimate is the exact optimum).",
+                "options": [
+                  {
+                    "id": "optimizer",
+                    "type": "typescript-type",
+                    "required": false,
+                    "tsType": "null | readonly string[] | string",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "restart_edge",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "boundary.tol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "calc.derivs",
+                    "type": "boolean-or-null",
+                    "required": false,
+                    "tsType": "boolean | null",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "use.last.params",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "sparseX",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "standardize.X",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "autoscale",
+                    "type": "boolean-or-null",
+                    "required": false,
+                    "tsType": "boolean | null",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.nobs.vs.rankZ",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"stop\" | \"stopSmall\" | \"warning\" | \"warningSmall\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning",
+                      "warningSmall",
+                      "stopSmall"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.nobs.vs.nlev",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"message\" | \"stop\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning",
+                      "message"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.nlev.gtreq.5",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"stop\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.nlev.gtr.1",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"stop\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.nobs.vs.nRE",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"stop\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.rankX",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"message+drop.cols\" | \"silent.drop.cols\" | \"stop.deficient\" | \"warn+drop.cols\"",
+                    "acceptedValues": [
+                      "ignore",
+                      "message+drop.cols",
+                      "silent.drop.cols",
+                      "warn+drop.cols",
+                      "stop.deficient"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.scaleX",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"message+rescale\" | \"silent.rescale\" | \"stop\" | \"warn+rescale\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning",
+                      "silent.rescale",
+                      "message+rescale",
+                      "warn+rescale"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.formula.LHS",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"stop\"",
+                    "acceptedValues": [
+                      "stop"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.conv.nobsmax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.conv.nparmax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.conv.grad",
+                    "type": "typescript-type",
+                    "required": false,
+                    "tsType": "unknown",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.conv.hess",
+                    "type": "typescript-type",
+                    "required": false,
+                    "tsType": "unknown",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.conv.singular",
+                    "type": "typescript-type",
+                    "required": false,
+                    "tsType": "MixedCheckAction | { action?: MixedCheckAction; tol?: number; }",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "optCtrl",
+                    "type": "typescript-type",
+                    "required": false,
+                    "tsType": "Record<string, unknown>",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "mod.type",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"glmer\" | \"lmer\"",
+                    "acceptedValues": [
+                      "lmer",
+                      "glmer"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "tolPwrss",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "compDev",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "nAGQ0initStep",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "provenance": {
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  },
+                  {
+                    "id": "check.response.not.const",
+                    "type": "string",
+                    "required": false,
+                    "tsType": "\"ignore\" | \"stop\" | \"warning\"",
+                    "acceptedValues": [
+                      "stop",
+                      "ignore",
+                      "warning"
+                    ],
+                    "provenance": {
+                      "acceptedValues": "typescript",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints",
+                      "description"
+                    ]
+                  }
+                ],
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mustart",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "description": "Starting means of the initial penalised IRLS, as lme4's `mustart` (one per row of `data`, `null` or NaN missing;\na column name is read from `data`). They change where the search begins only: the estimate is the same unless\nthe deviance has several minima.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "etastart",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "description": "Starting linear predictors, as lme4's `etastart` (taken before `mustart` when both are given); as `mustart`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "naAction",
@@ -1302,6 +1901,48 @@
         }
       },
       {
+        "id": "models.glmer.observations-below-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has more random effects than observations",
+        "message": "number of observations (={n}) < number of random effects (={count}) for term ({term}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations are fewer than rank(Z)",
+        "message": "number of observations (={n}) < rank(Z) (={count}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.response-constant",
+        "when": "check.response.not.const is \"warning\" and the response is constant",
+        "message": "Response is constant",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.glmer.separation-warning",
         "when": "fitted means reach 0 or 1 or coefficients are infinite, indicating separated data",
         "message": "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
@@ -1361,11 +2002,137 @@
         }
       },
       {
+        "id": "models.lmer.observations-not-above-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
+        "message": "number of observations (={n}) <= number of random effects (={count}) for term ({term}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations do not exceed rank(Z)",
+        "message": "number of observations (={n}) <= rank(Z) (={count}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.boundary-singular-fit",
+        "when": "check.conv.singular is \"warning\" and a random-effect parameter is at its boundary",
+        "message": "boundary (singular) fit: see help('isSingular')",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.few-grouping-levels",
+        "when": "check.nlev.gtreq.5 is \"warning\" and a grouping factor has fewer than 5 levels",
+        "message": "grouping factors with < 5 sampled levels may give unreliable estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.levels-not-below-observations",
+        "when": "check.nobs.vs.nlev is \"warning\" and a grouping factor has as many levels as there are observations",
+        "message": "number of levels of each grouping factor must be < number of observations (problems: {names})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-rescaled",
+        "when": "check.scaleX is \"warn+rescale\" and predictors have very different scales",
+        "message": "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.mixed.predictor-scale-warning",
         "when": "predictor variables differ greatly in scale",
         "message": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
         "evidence": [
           "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-columns",
+        "when": "check.rankX is \"warn+drop.cols\" and several columns of the fixed-effects matrix are aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping {count} columns / coefficients",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-one-column",
+        "when": "check.rankX is \"warn+drop.cols\" and one column of the fixed-effects matrix is aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping 1 column / coefficient",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.single-level-grouping",
+        "when": "check.nlev.gtr.1 is \"warning\" and a grouping factor has only one level",
+        "message": "grouping factors must have > 1 sampled level",
+        "evidence": [
           "static"
         ],
         "provenance": {
@@ -1949,11 +2716,14 @@
       "test/mixed135Edge.test.ts",
       "test/mixed1443.test.ts",
       "test/mixedBoot.test.ts",
+      "test/mixedBootSemi148.test.ts",
       "test/mixedConfint.test.ts",
+      "test/mixedControl148.test.ts",
       "test/mixedPredict.test.ts",
       "test/mixedProfileAgq.test.ts",
       "test/mixedSimulate.test.ts",
       "test/mixedSimulateNew.test.ts",
+      "test/mixedSubset148.test.ts",
       "test/mixfix135.test.ts",
       "test/naaction143review.test.ts"
     ],

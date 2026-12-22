@@ -51,9 +51,9 @@
                 "default": "no",
                 "description": "Count missing values: `\"no\"` (default), `\"ifany\"` (when there are some) or `\"always\"`.",
                 "acceptedValues": [
+                  "always",
                   "no",
-                  "ifany",
-                  "always"
+                  "ifany"
                 ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",

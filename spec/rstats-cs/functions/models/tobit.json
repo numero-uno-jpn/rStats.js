@@ -603,8 +603,50 @@
         "id": "var",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "Covariance of the coefficients and log scales.",
+        "description": "Covariance of the coefficients and log scales (the robust one when `usedRobust`).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "usedRobust",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether `var` is the robust variance (a `cluster` or `robust: true`; R's `robust`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naiveVar",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The model-based variance (R's `naive.var`), only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nCluster",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of clusters, only with a `cluster`.",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -2144,6 +2186,7 @@
       "test/naaction143review.test.ts",
       "test/regression117Edge.test.ts",
       "test/resultWarnings134.test.ts",
+      "test/scaleState148.test.ts",
       "test/scalesilent.test.ts",
       "test/tobit.test.ts"
     ],

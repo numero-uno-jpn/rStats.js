@@ -493,6 +493,7 @@
       "test/fuzz1351-timeseries-arima.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/review1444.test.ts",
+      "test/scaleState148.test.ts",
       "test/tsEdge120.test.ts"
     ],
     "fixtures": [

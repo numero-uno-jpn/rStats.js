@@ -236,7 +236,7 @@
     ]
   },
   "semantics": {
-    "summary": "A generalised linear model for weighted data with design-based (sandwich) standard errors. Equivalent to\n`survey::svyglm()` in R. The call followed is `summary(svyglm(y ~ ..., design, family))` for the design\n`svydesign(ids = ~1, weights = ~w, data)`, the design of inverse probability of treatment weighting.\n\nThe coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times\nn / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table\n(binomial warns about the non-integer successes, as R). AIC is not given (R gives NA).\n\nThe rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n\n(svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are\n√(N (n − 1) / ((N − 1) n)) times these, √((n² − 1) / n²) for one missing row (slightly smaller); give the complete\nrows to compare.\nA weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).",
+    "summary": "A generalised linear model for weighted data with design-based (sandwich) standard errors. Equivalent to\n`survey::svyglm()` in R. The call followed is `summary(svyglm(y ~ ..., design, family))` for the design\n`svydesign(ids = ~1, weights = ~w, data)`, the design of inverse probability of treatment weighting.\n\nThe coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times\nn / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table\n(binomial warns about the non-integer successes, as R). AIC is not given (R gives NA). The negative binomial family\n(`negativeBinomial(theta)`) and the quasi family (`quasi(link, variance)`) are taken since 1.48.0.\n\nThe rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n\n(svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are\n√(N (n − 1) / ((N − 1) n)) times these, √((n² − 1) / n²) for one missing row (slightly smaller); give the complete\nrows to compare.\nA weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).",
     "details": [
       "The coefficients are those of a weighted glm fit with the given weights; the variance is the HC0 sandwich of that fit multiplied by n / (n − 1), and the tests are t tests on n − p degrees of freedom.",
       "The binomial and quasibinomial families give the same table; binomial warns about non-integer successes, as R does. The AIC is not returned (R gives NA).",
@@ -1414,7 +1414,8 @@
       "test/iptwEdge.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
-      "test/svyglm.test.ts"
+      "test/svyglm.test.ts",
+      "test/w148b7misc.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",

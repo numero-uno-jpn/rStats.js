@@ -93,7 +93,7 @@
                 }
               }
             ],
-            "tsType": "TailOptions & TriangParams",
+            "tsType": "(TailOptions & TriangParams) | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -103,6 +103,160 @@
         "provenance": {
           "tsSignature": "typescript"
         }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "Quantiles at which to evaluate the triangular distribution function.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<TailOptions & TriangParams> | undefined",
+            "description": "See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.",
+            "options": [
+              {
+                "id": "a",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": -1,
+                "description": "Minimum. Default `-1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "b",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 1,
+                "description": "Maximum. Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "c",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "defaultExpression": "(a + b) / 2",
+                "description": "Mode. Default `(a + b) / 2`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(q: T, options?: Recycled<TailOptions & TriangParams>): RecycledOut<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
       }
     ]
   },
@@ -244,7 +398,7 @@
         "Distributions"
       ],
       "examples": [
-        "```ts\nptriang(0);                            // 0.5\nptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666\n```"
+        "```ts\nptriang(0);                            // 0.5\nptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666\n```\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam})."
       ]
     },
     "provenance": {

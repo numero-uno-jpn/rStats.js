@@ -139,6 +139,16 @@
                 }
               },
               {
+                "id": "digitsRank",
+                "type": "number",
+                "required": false,
+                "description": "R's digits.rank: the values are rounded to this many significant digits before they are ranked, so that values equal to that precision tie. Default Infinity (no rounding); a number below 1 means 1, a non-integer is rounded and NaN means no rounding.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
                 "id": "naAction",
                 "type": "string",
                 "required": false,
@@ -303,6 +313,16 @@
                 "required": false,
                 "default": 0.0001,
                 "description": "Root-search tolerance.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "digitsRank",
+                "type": "number",
+                "required": false,
+                "description": "R's digits.rank: the values are rounded to this many significant digits before they are ranked, so that values equal to that precision tie. Default Infinity (no rounding); a number below 1 means 1, a non-integer is rounded and NaN means no rounding.",
                 "tsType": "number",
                 "provenance": {
                   "tsType": "typescript"
@@ -712,6 +732,12 @@
           }
         },
         "order": 14
+      },
+      {
+        "argument": "options.digitsRank",
+        "widget": "number-input",
+        "label": "Rank digits",
+        "order": 15
       }
     ]
   },

@@ -1382,7 +1382,8 @@
       "test/regression18-edge.test.ts",
       "test/regression18-oracle-all.test.ts",
       "test/resultWarnings134b.test.ts",
-      "test/rq.test.ts"
+      "test/rq.test.ts",
+      "test/w148b7rq.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

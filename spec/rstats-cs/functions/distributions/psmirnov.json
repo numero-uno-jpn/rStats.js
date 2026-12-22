@@ -152,6 +152,46 @@
                 }
               },
               {
+                "id": "simulate",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute the probabilities by Monte Carlo simulation (R's `simulate`): the share of `B` random statistics (as\n{@link rsmirnov} draws them, from the current seed) below `q`. Default `false`. It takes precedence over `exact`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "B",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "The number of simulated statistics with `simulate`. Default `2000`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
@@ -351,6 +391,46 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "simulate",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute the probabilities by Monte Carlo simulation (R's `simulate`): the share of `B` random statistics (as\n{@link rsmirnov} draws them, from the current seed) below `q`. Default `false`. It takes precedence over `exact`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "B",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "The number of simulated statistics with `simulate`. Default `2000`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "lowerTail",
@@ -889,18 +969,24 @@
       "test/core129distributions.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-na-elem.test.ts",
-      "test/guide07.test.ts"
+      "test/guide07.test.ts",
+      "test/smirnovSim.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",
       "test/fixtures/fuzz1351/na.json",
-      "test/fixtures/guide07.json"
+      "test/fixtures/guide07.json",
+      "test/fixtures/smirnovSim.json"
     ],
     "oracle": [],
     "comparisons": [
       {
         "test": "test/guide07.test.ts",
         "fixture": "test/fixtures/guide07.json"
+      },
+      {
+        "test": "test/smirnovSim.test.ts",
+        "fixture": "test/fixtures/smirnovSim.json"
       }
     ],
     "fuzz": [

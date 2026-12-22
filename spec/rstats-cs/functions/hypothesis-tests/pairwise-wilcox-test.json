@@ -155,12 +155,12 @@
                 }
               },
               {
-                "id": "confLevel",
+                "id": "mu",
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 0.95,
-                "description": "Confidence level of the interval. Default `0.95`.",
+                "default": 0,
+                "description": "Location under the null hypothesis (location shift for two samples). Default `0`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -176,12 +176,12 @@
                 }
               },
               {
-                "id": "mu",
+                "id": "confLevel",
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 0,
-                "description": "Location under the null hypothesis (location shift for two samples). Default `0`.",
+                "default": 0.95,
+                "description": "Confidence level of the interval. Default `0.95`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -313,6 +313,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "digitsRank",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "Infinity",
+                "description": "R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked\n(the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.\nDefault `Infinity` (no rounding). A number below 1 means 1; a non-integer is rounded; `NaN` means no rounding.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {

@@ -737,7 +737,7 @@
     ]
   },
   "semantics": {
-    "summary": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.",
+    "summary": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.",
     "details": [
       "A constant series is fitted as ARIMA(0,0,0) with the constant as its mean and sigma2 of 0, whatever the options are.",
       "d is truncated from a fraction above 1, and D likewise; a value between 0 and 1 for d (or for D when the model is seasonal) is an error, as in R.",
@@ -1597,7 +1597,7 @@
       {
         "id": "timeseries.auto-arima.alpha-above-maximum",
         "when": "the alpha given for the unit-root test exceeds 0.1 and is capped",
-        "message": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+        "message": "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.",
         "evidence": [
           "runtime",
           "static"
@@ -1612,7 +1612,7 @@
       {
         "id": "timeseries.auto-arima.alpha-below-minimum",
         "when": "the alpha given for the unit-root test is below 0.01 and is raised",
-        "message": "Specified alpha value is less than the minimum, setting alpha=0.01",
+        "message": "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.",
         "evidence": [
           "runtime",
           "static"
@@ -1627,7 +1627,7 @@
       {
         "id": "timeseries.auto-arima.excessive-differences",
         "when": "the total of given differencing orders is three or more",
-        "message": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
+        "message": "Three or more differences are not recommended. Consider reducing the total number of differences.",
         "evidence": [
           "runtime",
           "static"
@@ -1642,7 +1642,7 @@
       {
         "id": "timeseries.auto-arima.guerrero-positive",
         "when": "automatic lambda selection is requested for data with non-positive values",
-        "message": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+        "message": "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.",
         "evidence": [
           "runtime",
           "static"
@@ -1657,7 +1657,7 @@
       {
         "id": "timeseries.auto-arima.multiple-seasonal-differences",
         "when": "the seasonal differencing order given is two or more",
-        "message": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
+        "message": "More than one seasonal difference is not recommended. Consider using only one seasonal difference.",
         "evidence": [
           "runtime",
           "static"
@@ -1672,7 +1672,21 @@
       {
         "id": "timeseries.nsdiffs.frequency-too-low",
         "when": "the frequency given is below 1",
-        "message": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+        "message": "Seasonality is not supported for data with frequency less than {count}, ignoring it.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.nsdiffs.test-failed",
+        "when": "the seasonal unit root test fails while differencing: a series too short for the test, an internal missing value for ocsb, fewer than two periods for seas",
+        "message": "The chosen seasonal unit root test encountered an error when testing for the {nth} difference.\nFrom {function}(): {message}\n{count} seasonal differences will be used. Consider using a different unit root test.",
         "evidence": [
           "static"
         ],
@@ -2500,6 +2514,7 @@
     "tests": [
       "test/autoArima.test.ts",
       "test/check1351Fixes-p2f.test.ts",
+      "test/scaleState148.test.ts",
       "test/sizeedge.test.ts",
       "test/tsEdge120.test.ts"
     ],

@@ -919,6 +919,7 @@
   "verification": {
     "tests": [
       "test/coxZph.test.ts",
+      "test/coxphExact.test.ts",
       "test/degenerate134-survival.test.ts",
       "test/fitState.test.ts",
       "test/formula122.test.ts",

@@ -136,7 +136,7 @@
                 "required": false,
                 "tsType": "\"cauchit\" | \"cloglog\" | \"logit\" | \"probit\"",
                 "default": "logit",
-                "description": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
+                "description": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"`, `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for cbps, `\"logit\"` for ipt; ebal has none.",
                 "acceptedValues": [
                   "logit",
                   "probit",
@@ -1499,6 +1499,7 @@
       "test/resultWarnings134b.test.ts",
       "test/survfitCoxph.test.ts",
       "test/svyglm.test.ts",
+      "test/w148b7misc.test.ts",
       "test/weightit.test.ts"
     ],
     "fixtures": [

@@ -6475,6 +6475,104 @@
       "area": "format",
       "spec": "functions/format/translate-warning.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.distribution.rnegbin",
+      "name": "rnegbin",
+      "area": "distributions",
+      "spec": "functions/distributions/rnegbin.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.ci-se",
+      "name": "ciSe",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/ci-se.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.ci-sp",
+      "name": "ciSp",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/ci-sp.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.ci-thresholds",
+      "name": "ciThresholds",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/ci-thresholds.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.concordance",
+      "name": "concordance",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/concordance.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.cumul-rma-mh",
+      "name": "cumulRmaMh",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/cumul-rma-mh.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.leave1out-rma-mh",
+      "name": "leave1outRmaMh",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/leave1out-rma-mh.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.mixed.lmer-step",
+      "name": "lmerStep",
+      "area": "mixed",
+      "spec": "functions/mixed/lmer-step.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.mixed.ls-means",
+      "name": "lsMeans",
+      "area": "mixed",
+      "spec": "functions/mixed/ls-means.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.mixed.ranova",
+      "name": "ranova",
+      "area": "mixed",
+      "spec": "functions/mixed/ranova.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.models.clm-convergence",
+      "name": "clmConvergence",
+      "area": "regression",
+      "spec": "functions/models/clm-convergence.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.models.clm-slice",
+      "name": "clmSlice",
+      "area": "regression",
+      "spec": "functions/models/clm-slice.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.models.simulate-glm",
+      "name": "simulateGlm",
+      "area": "regression",
+      "spec": "functions/models/simulate-glm.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.models.simulate-lm",
+      "name": "simulateLm",
+      "area": "regression",
+      "spec": "functions/models/simulate-lm.json",
+      "status": "scaffold"
     }
   ]
 }

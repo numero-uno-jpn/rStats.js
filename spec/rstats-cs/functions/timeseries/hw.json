@@ -556,7 +556,7 @@
       {
         "id": "timeseries.ets.frequency-too-high",
         "when": "seasonal selection is requested for a frequency above 24",
-        "message": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+        "message": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
         "evidence": [
           "static"
         ],
@@ -570,7 +570,7 @@
       {
         "id": "timeseries.ets.not-enough-data-for-damping",
         "when": "a damped trend is requested but the chosen simple fit drops the damping",
-        "message": "Not enough data to use damping",
+        "message": "Not enough data to use damping.",
         "evidence": [
           "static"
         ],

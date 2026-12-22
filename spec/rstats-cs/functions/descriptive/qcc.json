@@ -50,6 +50,7 @@
                 "tsType": "QccType",
                 "description": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
                 "acceptedValues": [
+                  "c",
                   "g",
                   "p",
                   "xbar",
@@ -57,7 +58,6 @@
                   "S",
                   "xbar.one",
                   "np",
-                  "c",
                   "u"
                 ],
                 "conditional": "always",

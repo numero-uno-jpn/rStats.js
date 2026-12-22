@@ -1176,6 +1176,7 @@
       "test/ca-acf-sammon-numerics.test.ts",
       "test/fuzz1351-multivariate-ca.test.ts",
       "test/mjca.test.ts",
+      "test/mjcaSubset.test.ts",
       "test/resultWarnings134.test.ts",
       "test/unresolved147.test.ts"
     ],

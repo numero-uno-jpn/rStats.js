@@ -167,7 +167,7 @@
     ]
   },
   "semantics": {
-    "summary": "The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L)\ncoefficients a of w by least squares (no mean), then the regression of w_t on w_{t-1..L} and the two auxiliary\nseries filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic\nis the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. A frequency of 1 or below is an error, as R. With `lagMethod` \"fixed\" (the\ndefault) L = `maxlag` (R's default 0). With \"AIC\", \"BIC\" or \"AICc\" the lags 0..maxlag are compared on a common\nsample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +\n2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares\nL = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's\ndecision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.",
+    "summary": "The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L)\ncoefficients a of w by least squares (no mean), then the regression of w_t on w_{t-1..L} and the two auxiliary\nseries filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic\nis the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. A frequency of 1 or below is an error, as R. With `lagMethod` \"fixed\" (the\ndefault) L = `maxlag` (R's default 0). With \"AIC\", \"BIC\" or \"AICc\" the lags 0..maxlag are compared on a common\nsample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +\n2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares\nL = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's\ndecision 2026-11-27 is not to imitate it). A candidate with as many coefficients as rows has the criterion -Inf and is chosen (the first of them), as forecast 9.1.0, and its fit then stops with \"Model did not reach a solution\" (an error here too); a candidate with more coefficients than rows is left out; any other perfect fit is skipped. With fewer than m + maxlag + 3 values no lag can be compared and an error is raised (R's, from inside ts(), at m + maxlag + 2).",
     "details": [
       "x is first converted by naNumbers before the test is run.",
       "With lagMethod \"fixed\" the lag order is maxlag; with \"AIC\", \"BIC\" or \"AICc\" the lags 0..maxlag are compared on a common sample of rows that have maxlag lags, and the prefilter uses that same sample.",
@@ -605,6 +605,7 @@
       "test/check1351Fixes-p2f.test.ts",
       "test/cs145Lib.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
+      "test/ocsbShortLag148.test.ts",
       "test/stl.test.ts",
       "test/tsEdge120.test.ts"
     ],
