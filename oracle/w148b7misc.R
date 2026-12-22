@@ -50,4 +50,10 @@ mm1 <- rlm(y ~ x, rd, method = "MM", init = lsName)
 mm2 <- rlm(y ~ x, rd, method = "MM", init = c(0.5, 1.5))
 out$rlm <- list(data = rd, mm = list(coef = unname(coef(mm0)), scale = mm0$s), mmLs = list(coef = unname(coef(mm1)), scale = mm1$s),
                 mmVec = list(coef = unname(coef(mm2)), scale = mm2$s))
+# regtest with model "lm" and ret.fit
+suppressMessages(library(metafor))
+yi <- c(0.12, 0.45, -0.20, 0.63, 0.31, 0.05, 0.52, 0.28, 0.71, -0.10)
+vi <- c(0.05, 0.03, 0.08, 0.02, 0.06, 0.09, 0.04, 0.07, 0.015, 0.1)
+r1 <- regtest(rma(yi, vi), model = "lm", ret.fit = TRUE)
+out$regtest <- list(yi = yi, vi = vi, zval = r1$zval, pval = r1$pval, dfs = r1$dfs, est = r1$est, fit = list(coef = unname(coef(r1$fit)), weights = unname(r1$fit$weights), residuals = unname(resid(r1$fit))))
 writeLines(toJSON(out, digits = NA, auto_unbox = TRUE, null = "null", na = "string"), file.path("/out", "w148b7misc.json"))

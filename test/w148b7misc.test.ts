@@ -57,3 +57,17 @@ describe("rlm method MM ignores init, as R (1.48.0 B7)", () => {
     });
   }
 });
+
+describe("regtest model lm with retFit (1.48.0 B7)", () => {
+  it("returns R's lm fit: the weighted regression of yi on sei", async () => {
+    const { regtest } = await import("../src/models/metaAnalysis.js");
+    const ref = fx.regtest;
+    const r = regtest(ref.yi, ref.vi, { model: "lm", retFit: true });
+    expect(rel(r.zval, ref.zval)).toBeLessThan(1e-9);
+    const fit = r.fit as unknown as { coefficients: Record<string, number> | number[]; residuals: number[]; weights?: number[] };
+    const coefs = Array.isArray(fit.coefficients) ? fit.coefficients : Object.values(fit.coefficients);
+    coefs.forEach((v, j) => expect(rel(v, ref.fit.coef[j])).toBeLessThan(1e-9));
+    fit.residuals.forEach((v, i) => expect(Math.abs(v - ref.fit.residuals[i])).toBeLessThan(1e-9));
+    expect(regtest(ref.yi, ref.vi, { model: "lm" }).fit).toBeUndefined();
+  });
+});
