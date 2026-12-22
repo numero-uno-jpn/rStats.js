@@ -22,7 +22,7 @@
   "ContrastOptions.combine#summary": {
     "hash": "340b748adf28",
     "en": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
-    "ja": ""
+    "ja": "`simple` がリストまたは `\"each\"` のとき: 各部分を 1 つの族として扱います (R の `combine = TRUE`、リストの rbind)。調整は `adjust` (既定は \"bonferroni\") で、すべての行にわたって行い、`by` の群はありません。それ以外では効果はありません。"
   },
   "ContrastOptions.exclude#summary": {
     "hash": "79c955009877",
@@ -52,8 +52,7 @@
   "ContrastOptions.simple#summary": {
     "hash": "49f60a06a01b",
     "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".\nA list of sets of variables (an array with an array in it, as `[[\"A\", \"B\"], \"C\"]`, R's `simple = list(c(\"A\", \"B\"),\n\"C\")`) gives the simple contrasts of each set in the same way, bound into one grid.",
-    "ja": "単純対比: 対比する変数を指定します。ほかの変数は `by` 変数になります (指定された `by` は無視されます。emmeans と同じです)。`\"each\"`: 各変数の単純対比を順に求め、emmeans の対比のリストのデータフレームと同じように 1 つのグリッドにまとめます (すべての部分の `by` 列を含み、ある部分にその列がない所は \".\" です)。各部分は族と調整を保持します。一部の部分にだけ当てはまる注記は \"The following messages apply only to some rows:\" の後に続きます。",
-    "stale": true
+    "ja": "単純対比です: 対比する変数を指定します。ほかの変数は `by` 変数になります (指定された `by` は無視されます。emmeans と同じです)。`\"each\"`: 各変数の単純対比を順に求め、emmeans の対比のリストのデータフレームと同じように 1 つのグリッドにまとめます (すべての部分の `by` 列を含み、ある部分にその列がない所は \".\" です)。各部分は族と調整を保持します。一部の部分にだけ当てはまる注記は \"The following messages apply only to some rows:\" の後に続きます。変数の集合のリスト (配列の中の配列。例: `[[\"A\", \"B\"], \"C\"]`、R の `simple = list(c(\"A\", \"B\"),\n\"C\")`) を与えると、各集合の単純対比を同じ方法で求め、1 つのグリッドにまとめます。"
   },
   "CovReduce#summary": {
     "hash": "0db1c553a5cc",
@@ -168,8 +167,7 @@
   "EmmGrid.sigma#summary": {
     "hash": "a431c17b2201",
     "en": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no\nbias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not\nadjust again (`biasAdjust` false; R's do: D1560).",
-    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `misc$sigma`): lm、lmer、gaussian の glm の当てはめでは残差の SD、\nまたは与えた `sigma`。無いときは NaN です (他の分布族、対比、regrid したグリッド)。",
-    "stale": true
+    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `misc$sigma`): lm、lmer、gaussian の glm の当てはめでは残差の SD、または与えた `sigma` です。無いときは NaN です (他の分布族、対比、regrid したグリッド)。作成時の呼び出しの `regrid` オプションで regrid したグリッドは、その regrid が偏りの補正を行わなかった場合 (元に戻す変換がない、または有効な sigma がない) は R と同じく sigma を保持します。行った場合は、その要約で再度補正は行いません (`biasAdjust` は false。R は行います: D1560)。"
   },
   "EmmGrid.tran#summary": {
     "hash": "de9e1991802a",
@@ -499,7 +497,7 @@
   "KenwardRoger.fScaling#summary": {
     "hash": "48c34a5da799",
     "en": "Kenward and Roger's scaling λ of the F statistic of the rows of L (pbkrtest's `F.scaling`, by which lmerTest's\n`ddf = \"Kenward-Roger\"` multiplies the Wald F of the adjusted covariance); 1 for one row, NaN when it cannot be\ncomputed",
-    "ja": ""
+    "ja": "L の行の F 統計量に対する Kenward と Roger の尺度化 λ です (pbkrtest の `F.scaling`。lmerTest の `ddf = \"Kenward-Roger\"` は、調整した共分散の Wald F にこれを掛けます)。1 行のときは 1、計算できないときは NaN です"
   },
   "KenwardRoger.vcov#summary": {
     "hash": "2f254108eee4",
@@ -554,8 +552,7 @@
   "RefGridOptions.covReduce#summary": {
     "hash": "3edc5617cea7",
     "en": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\". A two-sided formula string such as `\"z ~ B\"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.",
-    "ja": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。",
-    "stale": true
+    "ja": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。`\"z ~ B\"` のような両側の式の文字列 (R の `cov.reduce = z ~ B`) では、共変量はグリッドの各行で B への回帰により予測されます。"
   },
   "RefGridOptions.df#summary": {
     "hash": "fe6cd373aad6",

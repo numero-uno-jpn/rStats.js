@@ -732,42 +732,42 @@
   "ClmConvergenceResult#summary": {
     "hash": "0d657a4b910c",
     "en": "The convergence diagnostics of a cumulative link model: R's `ordinal::convergence()`.",
-    "ja": ""
+    "ja": "累積リンクモデルの収束の診断です: R の `ordinal::convergence()`。"
   },
   "ClmConvergenceResult.coefficients#summary": {
     "hash": "092cc22e1d8d",
     "en": "Per coefficient: the estimate, its standard error, the gradient of the log-likelihood and the error of the estimate that one more Newton step would remove (the inverse Hessian times the gradient).",
-    "ja": ""
+    "ja": "係数ごとの、推定値、その標準誤差、対数尤度の勾配、およびもう 1 回 Newton 法のステップを行えば取り除かれる推定値の誤差 (逆ヘッセ行列と勾配の積) です。"
   },
   "ClmConvergenceResult.convergence#summary": {
     "hash": "6c70757fc707",
     "en": "The convergence code and message of the fit.",
-    "ja": ""
+    "ja": "当てはめの収束コードとメッセージです。"
   },
   "ClmConvergenceResult.convergence.code#summary": {
     "hash": "6e0bfacef561",
     "en": "The code: 0 success, 1 the Hessian singular, -1, -2, -3 failures.",
-    "ja": ""
+    "ja": "コードです: 0 は成功、1 はヘッセ行列が特異、-1、-2、-3 は失敗です。"
   },
   "ClmConvergenceResult.convergence.message#summary": {
     "hash": "07210f742609",
     "en": "The message belonging to the code.",
-    "ja": ""
+    "ja": "コードに対応するメッセージです。"
   },
   "ClmConvergenceResult.eigenValues#summary": {
     "hash": "b327ece1522a",
     "en": "The eigenvalues of the Hessian (in R's parameters), decreasing.",
-    "ja": ""
+    "ja": "ヘッセ行列の固有値です (R のパラメータ順)。降順です。"
   },
   "ClmConvergenceResult.info#summary": {
     "hash": "538967b2b951",
     "en": "The summary line: the number of observations, the log-likelihood, the iterations (outer, inner), the largest absolute gradient and the condition number of the Hessian.",
-    "ja": ""
+    "ja": "要約の行です: 観測数、対数尤度、反復回数 (外側、内側)、絶対値が最大の勾配、ヘッセ行列の条件数です。"
   },
   "ClmConvergenceResult.rows#summary": {
     "hash": "0ab39422b75e",
     "en": "The coefficient names (R's order; the aliased ones are left out).",
-    "ja": ""
+    "ja": "係数の名前です (R と同じ順序。縮退した係数は除きます)。"
   },
   "ClmLink#summary": {
     "hash": "e82c7c9deaa8",
@@ -1167,37 +1167,37 @@
   "ClmSliceOptions#summary": {
     "hash": "1bbfc1dda47f",
     "en": "Options of {@link clmSlice}.",
-    "ja": ""
+    "ja": "{@link clmSlice} のオプションです。"
   },
   "ClmSliceOptions.grid#summary": {
     "hash": "1e98a2c76216",
     "en": "The number of points of each slice. Default 100.",
-    "ja": ""
+    "ja": "各スライスの点の数です。既定は 100 です。"
   },
   "ClmSliceOptions.lambda#summary": {
     "hash": "edc43cde5179",
     "en": "The slice reaches this many (conditional) standard errors from the estimate. Default 3.",
-    "ja": ""
+    "ja": "スライスが推定値から何個分の (条件付き) 標準誤差まで届くかを指定します。既定は 3 です。"
   },
   "ClmSliceOptions.parm#summary": {
     "hash": "c41392ee49e2",
     "en": "Coefficient names or 1-based positions among all the coefficients (alpha, beta, zeta); omitted for all.",
-    "ja": ""
+    "ja": "係数の名前、またはすべての係数 (alpha、beta、zeta) の中での 1 始まりの位置です。省略するとすべてです。"
   },
   "ClmSliceOptions.quadApprox#summary": {
     "hash": "473f84cfaf7a",
     "en": "Add the quadratic approximation of the slice. Default true.",
-    "ja": ""
+    "ja": "スライスの 2 次近似を加えます。既定は true です。"
   },
   "ClmSliceResult#summary": {
     "hash": "bbbdabe12968",
     "en": "Slices of the log-likelihood of a cumulative link model: R's `ordinal::slice()`.",
-    "ja": ""
+    "ja": "累積リンクモデルの対数尤度のスライスです: R の `ordinal::slice()`。"
   },
   "ClmSliceResult.slices#summary": {
     "hash": "e6d459e364e0",
     "en": "One slice per coefficient.",
-    "ja": ""
+    "ja": "係数ごとに 1 つのスライスです。"
   },
   "ClmSummaryResult#summary": {
     "hash": "e46f3838c67e",
@@ -4582,12 +4582,12 @@
   "RqSummaryOptions.R#summary": {
     "hash": "a03736acb135",
     "en": "Number of bootstrap replicates for `se: \"boot\"` (R's `R`, default 200). The resampling draws from the package's random\nstream, so `setSeed(s)` before the call gives R's result after `set.seed(s)`.",
-    "ja": ""
+    "ja": "`se: \"boot\"` のブートストラップの反復回数です (R の `R`、既定は 200)。再標本抽出は本パッケージの乱数のストリームから行うので、呼び出しの前に `setSeed(s)` を実行すると、R の `set.seed(s)` の後と同じ結果になります。"
   },
   "RqSummaryOptions.bsmethod#summary": {
     "hash": "8acea336476a",
     "en": "Bootstrap method for `se: \"boot\"`. Only `\"xy\"` (the pairs bootstrap, R's default) is supported.",
-    "ja": ""
+    "ja": "`se: \"boot\"` のブートストラップの方法です。`\"xy\"` (ペアのブートストラップ、R の既定) だけに対応しています。"
   },
   "RqSummaryOptions.covariance#summary": {
     "hash": "fe8c9488dde0",
@@ -5392,17 +5392,17 @@
   "clmConvergence#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "clmConvergence#@param fit": {
     "hash": "145a74bd3d7d",
     "en": "A fit returned by {@link clm}.",
-    "ja": ""
+    "ja": "{@link clm} が返した当てはめです。"
   },
   "clmConvergence#summary": {
     "hash": "d1fb1ab550d8",
     "en": "The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the\noptimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the\nfit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`\n(decimals and significant digits of the estimates, rounded from the predicted error, which is itself of the order of\n1e-13 and not reproducible) are not given.",
-    "ja": ""
+    "ja": "累積リンクモデルの収束の診断です: 推定値、標準誤差、最適点での勾配、もう 1 回 Newton 法のステップを行ったときに予測される各推定値の誤差、ヘッセ行列の固有値、当てはめの収束メッセージを返します。R の `ordinal::convergence()` と同等です。列 `Cor.Dec` と `Sig.Dig` (予測される誤差から丸めた推定値の小数桁数と有効数字。この誤差自体が 1e-13 程度で再現できません) は返しません。"
   },
   "clmNominalTest#@example": {
     "hash": "f2167be5edf2",
@@ -5482,22 +5482,22 @@
   "clmSlice#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "clmSlice#@param fit": {
     "hash": "145a74bd3d7d",
     "en": "A fit returned by {@link clm}.",
-    "ja": ""
+    "ja": "{@link clm} が返した当てはめです。"
   },
   "clmSlice#@param options": {
     "hash": "2bcf22199b3a",
     "en": "The coefficients, `lambda`, `grid` and `quadApprox`.",
-    "ja": ""
+    "ja": "係数、`lambda`、`grid`、`quadApprox` です。"
   },
   "clmSlice#summary": {
     "hash": "fb6a690042aa",
     "en": "Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood (relative to its\nmaximum) on a grid within `lambda` conditional standard errors of the estimate (1 / sqrt of the Hessian's diagonal),\nthe others held at their estimates, with the quadratic approximation. Equivalent to R's `ordinal::slice.clm()`. The\ngrid is `seq(est - lambda s, est + lambda s, length = grid)`.",
-    "ja": ""
+    "ja": "累積リンクモデルの対数尤度のスライスです: 係数ごとに、推定値から `lambda` 個分の条件付き標準誤差 (ヘッセ行列の対角成分の平方根の逆数) の範囲にとった格子の上で、ほかの係数を推定値に固定したときの (最大値に対する) 対数尤度を、2 次近似とともに返します。R の `ordinal::slice.clm()` と同等です。格子は `seq(est - lambda s, est + lambda s, length = grid)` です。"
   },
   "clmSummary#@example": {
     "hash": "f2167be5edf2",
