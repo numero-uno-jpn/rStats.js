@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (237)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (238)
 - [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (66)
 - [対応していないもの](#unsupported) (34)
@@ -1177,6 +1177,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1590 |  | `confintLmer` | [ja-todo] **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (<code>y ~ x * A + (1 &#124; g)</code> with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153. | 回帰; R: R 本体, lme4; R の誤り: 確定 |
 | D1404 | 1.26.0 | 最大点の手前で止まる coxme の疎な近似 | (`coxme`、1.40.2): 群が 50 以上 (各群が行の 2% 以下) のとき、R の内側の Newton 法は疎な近似の情報行列を使い、相対変化 1e-8 で止まります。これはペナルティ付き部分尤度の最大点の手前です。分散を固定すると、R の係数は最大点 (rStats.js の値、密な計算と同じ) から相対 1e-5 ずれ、`coxme.control(eps = 1e-14)` で当て直すとそこへ近づきます(0.580903789 から 0.580902990。rStats.js は 0.5809029864)。R を内側・外側とも厳しく当て直しても、rStats.js の IPL は同じか高く、IPL が分散についてとても平らなので、分散は相対 3e-4 ほど違うことがあります。D0866 の一致は、R がすぐ収束するデータ (ラットの腹) の場合です。 | R: coxme |
 | D1000 | 1.34.0 | `lmer` | 変量効果でほぼ当てはまる応答 (群内の差が 0.001、θ ≈ 1826 に有限の最大点) の `lmer`: lme4 の最適化は θ = 1825.66787 で "unable to evaluate scaled gradient" と退化した Hessian の警告を出して止まります。rStats.js は (1.35.1 から。以前は最小化が失敗 ("did not converge")) 警告なしで 1825.66349 に収束し、その REML 基準は lme4 の値より 2e-11 小さくなります (experiments/w147/w1num/c5-near.mts)。 | R: lme4 |
 | D1050 | 1.35.0 | glmer の当てはめのプロファイル区間 | : R の端はプロファイル表の補間で、相対で最大 1.7e-4 ずれます (cbpp の nAGQ 1・5・25、nAGQ 7 の Poisson、nAGQ 3 の Bernoulli)。R の端での offset による当てはめ直しの ζ は 1.96019 (cbpp の period2、nAGQ 1)、−1.960003 / 1.959937 (Bernoulli の x) で、±1.959964 ではありません。rStats.js は ζ の根を 2e-10 まで求めます (自身の offset による当てはめ直しで ζ = ±z を 1e-8 で確認)。1.35.0 から nAGQ > 1 の当てはめのプロファイルも (AGQ の逸脱度で) 計算します。 | R: lme4 |

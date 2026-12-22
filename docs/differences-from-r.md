@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (144)
 - [Where R fails and rStats.js returns a value](#r-fails) (411)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (237)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (238)
 - [Deliberate differences](#design-choice) (659)
 - [Behaviour matched to R](#matched) (66)
 - [Not supported](#unsupported) (34)
@@ -1176,6 +1176,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1590 |  | A profile endpoint of a random-effect sd near the boundary | (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (<code>y ~ x * A + (1 &#124; g)</code> with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153. | Regression; R: base R, lme4; error of R: confirmed |
 | D1404 | 1.26.0 | coxme's sparse approximation stops short of the maximum | (`coxme`, 1.40.2): with 50 groups or more (each at most 2 % of the rows) R's inner Newton steps use the sparse, approximate information and stop at a relative change of 1e-8, before the maximum of the penalized partial likelihood: at a fixed variance its coefficient is 1e-5 off the maximum (rStats.js's, equal to the dense fit's), and refitting R with `coxme.control(eps = 1e-14)` moves it there (0.580903789 to 0.580902990; rStats.js 0.5809029864). With R refitted tightly inside and outside, rStats.js's IPL is as high or higher; the IPL is flat in the variance, so the variance can differ by 3e-4. D0866's agreement holds where R converges fast (the rats' litters). | R: coxme |
 | D1000 | 1.34.0 | `lmer` | `lmer` with a response nearly fitted by the random effects (within-group differences of 0.001, a finite maximum at θ ≈ 1826): lme4's optimiser stops at θ = 1825.66787 with "unable to evaluate scaled gradient" and a degenerate-Hessian warning; rStats.js (since 1.35.1; before, its minimiser failed with "did not converge") converges to 1825.66349 without warnings, its REML criterion 2e-11 below lme4's (experiments/w147/w1num/c5-near.mts). | R: lme4 |
 | D1050 | 1.35.0 | Profile intervals of glmer fits | : R's endpoints are interpolated in its profile table and are off by up to 1.7e-4 relative (cbpp, nAGQ 1, 5 and 25; a Poisson fit with nAGQ 7; a Bernoulli fit with nAGQ 3): at R's endpoints offset refits give ζ = 1.96019 (cbpp period2, nAGQ 1) and −1.960003 / 1.959937 (Bernoulli x), not ±1.959964. rStats.js finds the roots of ζ to 2e-10 (ζ = ±z to 1e-8 by its own offset refits). Since 1.35.0 the profiles of nAGQ > 1 fits are computed (on the AGQ deviance). | R: lme4 |

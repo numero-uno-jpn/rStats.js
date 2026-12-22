@@ -2,13 +2,13 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1588 entries (1146 list items, 442 table rows) and 84 reports.
+1589 entries (1147 list items, 442 table rows) and 84 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 237 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 238 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 411 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 144 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 659 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
@@ -22,13 +22,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1429 | not a question of a bug in R |
 | `suspected` | 93 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 59 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 60 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1588 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1588 reviewed, 1 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -43,7 +43,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
 | Sample size and power for trial designs | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
-| Mixed models: confint and simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
+| Mixed models: confint and simulate | 21 | 4 | 7 | 3 | 7 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 13 |  | 2 | 2 | 8 | 1 |  |  |
 | Multivariate analysis: manova, lda and cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
@@ -91,8 +91,8 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 92 | 11 | 30 | 8 | 33 | 7 |  | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
-| Mixed models (`mixed-models`) | 93 | 7 | 23 | 12 | 46 |  | 2 | 3 |
+| Regression (`regression`) | 143 | 16 | 31 | 4 | 77 | 7 | 1 | 7 |
+| Mixed models (`mixed-models`) | 94 | 8 | 23 | 12 | 46 |  | 2 | 3 |
 | Survival analysis (`survival-analysis`) | 121 | 5 | 28 | 9 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 83 | 14 | 14 | 5 | 39 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
@@ -112,8 +112,8 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 461 | 61 | 112 | 39 | 220 | 13 | 8 | 8 |
-| `lme4` | 66 | 8 | 13 | 8 | 33 |  | 2 | 2 |
+| `base-r` | 462 | 62 | 112 | 39 | 220 | 13 | 8 | 8 |
+| `lme4` | 67 | 9 | 13 | 8 | 33 |  | 2 | 2 |
 | `emmeans` | 45 | 7 | 11 | 4 | 17 |  | 4 | 2 |
 | `metafor` | 43 | 11 | 9 | 2 | 15 | 6 |  |  |
 | `MASS` | 34 | 4 | 10 | 5 | 11 | 2 | 1 | 1 |
@@ -209,12 +209,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 221 | checking of the input: what is an error in one and accepted in the other | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
 | `convergence` | 247 | iterations and optimisers: where they stop, maxima, starting values | 50 | 52 | 17 | 99 | 11 | 3 | 15 |
-| `random` | 132 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 15 | 75 | 3 | 7 | 2 |
+| `random` | 133 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 12 | 19 | 15 | 75 | 3 | 7 | 2 |
 | `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 73 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 40 | 1 |  | 1 |
 | `interface` | 121 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 77 | 5 | 9 |  |
 | `output` | 230 | messages, warnings, printing and labels | 7 | 43 | 18 | 137 | 10 | 5 | 10 |
-| `intervals` | 153 | confidence and prediction intervals | 17 | 36 | 20 | 63 | 9 | 6 | 2 |
+| `intervals` | 154 | confidence and prediction intervals | 18 | 36 | 20 | 63 | 9 | 6 | 2 |
 | `p-values` | 101 | p-values and test statistics | 20 | 15 | 13 | 47 | 6 |  |  |
 | `r-version` | 73 | depends on the version of R or of the package | 26 | 11 | 17 | 13 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
@@ -429,6 +429,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0661 | confirmed | epiR | R038 | Superiority power for proportions with unequal allocation (epiSssupb): epiR's value follows no formula found … |
 | D0663 | confirmed | exact2x2 | R039 | powerPaired2x2 with errbound = 0: exact2x2's value is not the exact power (for pb = 0.5, pc = 0.3, npairs = … |
 | D1076 | suspected | powerSurvEpi |  | powerCT and ssizeCT with pilot data (1.35.0): powerSurvEpi's lambda at the control group's first time counts … |
+| D1590 | confirmed | base-r, lme4 |  | A profile endpoint of a random-effect sd near the boundary (confintLmer, sig01, 1.48.0): lme4 interpolates a … |
 | D1051 | suspected | lme4 |  | The bootstrap's standard deviations for families with a dispersion (confintGlmer with method: "boot" … |
 | D1053 | suspected | lme4 |  | simulate with newdata for a binomial cbind() response (simulateGlmer, 1.35.0): lme4 takes the numbers of … |
 | D1105 | suspected | lme4 |  | simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer; 1.35.1) … |

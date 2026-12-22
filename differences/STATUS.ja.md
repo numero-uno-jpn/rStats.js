@@ -2,13 +2,13 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1588 件 (箇条書き 1146、表の行 442)、報告 84 件。
+項目 1589 件 (箇条書き 1147、表の行 442)、報告 84 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 237 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 238 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 411 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 144 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 659 | rStats.js の設計上の選択 |
@@ -22,13 +22,13 @@
 |---|---|---|
 | `n/a` | 1429 | 該当しない |
 | `suspected` | 93 | 疑い |
-| `confirmed` | 59 | 確定 |
+| `confirmed` | 60 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1588 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1588 件、未確認 1 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -43,7 +43,7 @@
 | パラメトリック生存時間回帰 | 11 |  |  |  | 10 |  |  | 1 |
 | 試験デザインの標本サイズと検出力 | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
-| 混合モデルの confint と simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
+| 混合モデルの confint と simulate | 21 | 4 | 7 | 3 | 7 |  |  |  |
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 13 |  | 2 | 2 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
@@ -91,8 +91,8 @@
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | 一般化線形モデル (`generalized-linear-models`) | 92 | 11 | 30 | 8 | 33 | 7 |  | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| 回帰 (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
-| 混合モデル (`mixed-models`) | 93 | 7 | 23 | 12 | 46 |  | 2 | 3 |
+| 回帰 (`regression`) | 143 | 16 | 31 | 4 | 77 | 7 | 1 | 7 |
+| 混合モデル (`mixed-models`) | 94 | 8 | 23 | 12 | 46 |  | 2 | 3 |
 | 生存時間解析 (`survival-analysis`) | 121 | 5 | 28 | 9 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 83 | 14 | 14 | 5 | 39 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
@@ -112,8 +112,8 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 461 | 61 | 112 | 39 | 220 | 13 | 8 | 8 |
-| `lme4` | 66 | 8 | 13 | 8 | 33 |  | 2 | 2 |
+| `base-r` | 462 | 62 | 112 | 39 | 220 | 13 | 8 | 8 |
+| `lme4` | 67 | 9 | 13 | 8 | 33 |  | 2 | 2 |
 | `emmeans` | 45 | 7 | 11 | 4 | 17 |  | 4 | 2 |
 | `metafor` | 43 | 11 | 9 | 2 | 15 | 6 |  |  |
 | `MASS` | 34 | 4 | 10 | 5 | 11 | 2 | 1 | 1 |
@@ -209,12 +209,12 @@
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 221 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
 | `convergence` | 247 | 反復と最適化: 止まる所、最大点、初期値 | 50 | 52 | 17 | 99 | 11 | 3 | 15 |
-| `random` | 132 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 15 | 75 | 3 | 7 | 2 |
+| `random` | 133 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 12 | 19 | 15 | 75 | 3 | 7 | 2 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 73 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 40 | 1 |  | 1 |
 | `interface` | 121 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 77 | 5 | 9 |  |
 | `output` | 230 | メッセージ、警告、表示、ラベル | 7 | 43 | 18 | 137 | 10 | 5 | 10 |
-| `intervals` | 153 | 信頼区間と予測区間 | 17 | 36 | 20 | 63 | 9 | 6 | 2 |
+| `intervals` | 154 | 信頼区間と予測区間 | 18 | 36 | 20 | 63 | 9 | 6 | 2 |
 | `p-values` | 101 | p 値と検定統計量 | 20 | 15 | 13 | 47 | 6 |  |  |
 | `r-version` | 73 | R やパッケージの版による | 26 | 11 | 17 | 13 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
@@ -429,6 +429,7 @@
 | D0661 | 確定 | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
 | D0663 | 確定 | exact2x2 | R039 | errbound = 0 の powerPaired2x2: exact2x2 の値は正確な検出力ではありません (pb = 0.5、pc = 0.3、 npairs = 40 で … |
 | D1076 | 疑い | powerSurvEpi |  | パイロットデータの powerCT と ssizeCT (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / … |
+| D1590 | 確定 | base-r, lme4 |  | [ja-todo] A profile endpoint of a random-effect sd near the boundary (confintLmer, sig01, 1.48.0): lme4 … |
 | D1051 | 疑い | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 疑い | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 疑い | lme4 |  | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
