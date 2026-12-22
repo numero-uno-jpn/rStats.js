@@ -9,10 +9,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 238 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 411 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-fails` | 410 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 144 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 659 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 66 | rStats.js deliberately matches R, including R's quirks |
+| `matched` | 67 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 37 | background or context, not a difference by itself |
 
@@ -56,7 +56,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Tobit, beta regression and log-linear models (1.17.0) | 41 | 4 | 9 | 4 | 20 | 4 |  |  |
 | Control charts and paired comparisons (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | Time-dependent ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| Time series and meta-analysis (1.20.0) | 64 | 4 | 9 | 12 | 30 | 2 | 1 | 6 |
+| Time series and meta-analysis (1.20.0) | 64 | 4 | 8 | 12 | 30 | 3 | 1 | 6 |
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 7 |  | 1 |  | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
@@ -98,7 +98,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 67 | 4 | 12 | 13 | 29 | 3 | 1 | 5 |
-| Time series (`time-series`) | 84 | 8 | 9 | 21 | 36 | 3 |  | 7 |
+| Time series (`time-series`) | 84 | 8 | 8 | 21 | 36 | 4 |  | 7 |
 | Smoothing (`smoothing`) | 41 | 1 | 5 | 12 | 20 |  | 1 | 2 |
 | Plot data (`plot-data`) | 20 |  | 2 | 1 | 15 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 59 | 3 | 22 | 1 | 21 | 8 | 2 | 2 |
@@ -119,7 +119,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `MASS` | 34 | 4 | 10 | 5 | 11 | 2 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 11 |  | 2 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
-| `forecast` | 23 | 1 | 2 | 7 | 9 | 2 |  | 2 |
+| `forecast` | 23 | 1 | 1 | 7 | 9 | 3 |  | 2 |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `pROC` | 20 | 4 | 2 | 3 | 10 |  | 1 |  |
@@ -204,7 +204,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 327 | overflow and underflow beyond the double range | 52 | 196 | 6 | 67 | 2 |  | 4 |
 | `scale` | 176 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 102 | 2 | 47 |  |  | 2 |
 | `ties` | 72 | ties and tied ranks | 5 | 12 | 9 | 34 | 6 | 3 | 3 |
-| `degenerate` | 255 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 20 | 64 | 24 | 119 | 12 | 1 | 15 |
+| `degenerate` | 255 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 20 | 63 | 24 | 119 | 13 | 1 | 15 |
 | `missing` | 166 | missing values (NA, NaN in data) | 1 | 59 | 17 | 76 | 11 |  | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 221 | checking of the input: what is an error in one and accepted in the other | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
@@ -271,7 +271,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
-| 1.48.0 | 24 | 3 | 1 | 4 | 6 | 1 | 8 | 1 |
+| 1.48.0 | 24 | 3 |  | 4 | 6 | 2 | 8 | 1 |
 
 ## Reports to R and package authors
 
@@ -462,7 +462,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0803 | confirmed | forecast | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
 | D1556 | suspected | forecast |  | auto.arima's candidate fits that stop at a saddle point (autoArima; 1.48.0, forecast 9.1.0): on LakeHuron … |
 | D0804 | confirmed | forecast | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
-| D1555 | suspected | forecast |  | nsdiffs and ocsb.test on a short series with lag selection (nsdiffs, ocsbTest; 1.48.0, forecast 9.1.0) … |
+| D1555 | suspected | forecast |  | nsdiffs and ocsb.test lag selection on a short series (nsdiffs, ocsbTest; 1.48.0, forecast 9.1.0): resolved … |
 | D0805 | confirmed | forecast | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
 | D1518 | suspected | metafor |  | rma without intercept: Q_E and τ² as if yi were centred (rma with intercept: false; 1.47.0): metafor's rma … |
 | D0807 | confirmed | forecast | R014 | meanf with a missing value: the interval uses the number of observed values (R uses the length). forecast … |

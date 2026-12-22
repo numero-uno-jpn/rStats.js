@@ -37,18 +37,18 @@ describe("nsdiffs: forecast's warning when the OCSB test fails", () => {
   // forecast 9.1.0's ocsb.test with lag.method "AIC" picks among the lags it can fit (with m = 4: lag 0 on 10 values,
   // lag 1 on 11, lag 2 on 12; nsdiffs differences once), and on 13 values stops with "Model did not reach a solution"
   // (nsdiffs: 0 with the warning): experiments/w148/a0/02-ocsb-short.R, -9.1.0.txt and 01-nsdiffs-ocsb-fail-9.1.0.txt.
-  // rStats.js compares the lags on the common sample of maxlag lags, which is empty there, and the test fails. To fix in
-  // 1.48.0's B8 (time series): when this passes, make it an ordinary it().
-  it.fails("on 10 values, where R fits lag 0 (B8)", () => {
+  // The lags are compared on the common sample of maxlag lags; a lag with no residual degrees of freedom is -Inf and
+  // chosen (B10d: experiments/w148/b10d/01-ocsb-aic-short.txt).
+  it("on 10 values, where R fits lag 0", () => {
     expect(collect(() => nsdiffs(full.slice(0, 10), { frequency: 4, test: "ocsb" }))).toEqual([1, []]);
   });
-  it.fails("on 12 values, where R fits lag 1 (B8)", () => {
+  it("on 12 values, where R fits lag 1", () => {
     expect(collect(() => nsdiffs(full.slice(0, 12), { frequency: 4, test: "ocsb" }))).toEqual([1, []]);
   });
-  it.fails("on 13 values with maxD 2, where R's first test stops (B8)", () => {
+  it("on 13 values with maxD 2, where R's first test stops", () => {
     expect(collect(() => nsdiffs(full.slice(0, 13), { frequency: 4, test: "ocsb", maxD: 2 }))).toEqual([0, [failure("first", "From ocsb.test(): Model did not reach a solution. Consider using a longer series or a different test.", 0)]]);
   });
-  it.fails("on 14 values with maxD 2, the second test on 10 values (B8)", () => {
+  it("on 14 values with maxD 2, the second test on 10 values", () => {
     expect(collect(() => nsdiffs(full.slice(0, 14), { frequency: 4, test: "ocsb", maxD: 2 }))).toEqual([1, []]);
   });
 });

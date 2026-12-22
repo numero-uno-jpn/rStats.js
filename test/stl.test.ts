@@ -71,11 +71,10 @@ describe("nsdiffs and ocsb.test (forecast)", () => {
     });
     // nsdiffs(test = "ocsb") chooses ocsb.test's lag by AIC (maxlag 3) over the lags 0..3 and uses the chosen one, as
     // forecast 9.1.0 (R007; 9.0.2 compared 1..3 and used one lag fewer, an off-by-one: experiments/tsmeta120-log.md
-    // items 89-90, its 5 differing decisions 26, 46, 72, 78 and 82 agree now). Case 40 (13 values, frequency 4): 9.1.0's
-    // ocsb.test stops on the lag-3 candidate, whose regression has 5 rows ("Model did not reach a solution ..."), and
-    // nsdiffs warns and uses 0 seasonal differences; rStats.js chooses lag 0 from the lags it can fit, as R does with
-    // maxlag 1 or 2, and differences once (9.0.2's answer): D1555 (experiments/w148/a1/06b-ocsb-case40-maxlag.txt)
-    expect(bad.slice(0, 20)).toEqual(["40 ocsb"]);
+    // items 89-90). Case 40 (13 values, frequency 4): 9.1.0's ocsb.test chooses the lag-3 candidate, whose regression
+    // has no residual degrees of freedom, and stops ("Model did not reach a solution ..."); nsdiffs warns and uses 0
+    // seasonal differences, as R (B10d: experiments/w148/b10d/01-ocsb-aic-short.txt)
+    expect(bad.slice(0, 20)).toEqual([]);
   });
 
   // The selection's criterion against R's (experiments/tsmeta120-nsdiffs-ocsb2/3.json: ocsb.test's lag.order for
