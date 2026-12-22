@@ -153,3 +153,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   mu 0.5 の期待値も R-devel ではなかったので R-devel の値に直した)、**S3 は本物** (R の slice の grid 1 は下端)。F1・F3・F4・S1・S2・S3 を直し試験 (test/review148.test.ts
   など) をつけた。F2 は dataUsage の理由の名前だけの誤りで、直すには混合モデルの model frame に offset の列を通す必要があるので次の版に回す (glmer も 1.44.3 から同じ)。
   D0079 と CHANGELOG に mu の扱いとレビューの一文を書いた。
+- 最終の全体の試験 Node 24 (b6da76f75): 14471 件で失敗 0。
