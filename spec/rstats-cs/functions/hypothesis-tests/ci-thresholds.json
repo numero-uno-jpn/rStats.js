@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RocResult",
             "description": "A curve from {@link roc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "thresholds",
@@ -42,7 +42,10 @@
             "tsType": "\"all\" | \"best\" | \"local maximas\" | (string & {}) | number | readonly number[]",
             "default": "local maximas",
             "description": "Thresholds (a number or an array), `\"all\"`, `\"best\"` or `\"local maximas\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -70,17 +70,18 @@
                 "required": false,
                 "tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
                 "description": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
+                "conditional": "thresholds == \"best\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bestWeights",
@@ -88,17 +89,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The weights of the criterion, as {@link coords}' `bestWeights`.",
+                "conditional": "thresholds == \"best\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -107,18 +109,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level, in [0, 1]. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bootN",
@@ -127,18 +142,42 @@
                 "tsType": "number",
                 "default": 2000,
                 "description": "Number of bootstrap replicates. Default `2000`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 16777216",
+                    "message": "options.bootN must be >= 1 and <= 16777216",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.bootN must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bootStratified",
@@ -147,18 +186,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -184,14 +224,15 @@
   },
   "semantics": {
     "summary": "Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds. Equivalent to `pROC::ci.thresholds()` in R.\n\nThe thresholds are numbers, `\"all\"` (every point of the curve), `\"best\"` (the best threshold(s) of the curve itself,\nby `bestMethod` and `bestWeights`; each is then a fixed threshold in the replicates) or `\"local maximas\"` (default:\nthe corners of the curve). The replicates are those of {@link ciSe}; their coordinates at the thresholds are those of\n{@link coords}.",
-    "details": [],
+    "details": [
+      "Bootstrap intervals of the sensitivity and specificity at given thresholds (numbers), at every threshold of the curve (\"all\"), at the best threshold (\"best\") or at the local maxima of the curve (\"local maximas\"), with R's random stream.",
+      "A curve with AUC 1 gives a null interval and a warning."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -315,7 +356,46 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no threshold is given (an empty array)",
+        "message": "Numeric 'x' has length 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            },
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
     "warnings": [
       {
         "id": "htest.roc.bootstrap-na-ignored",
@@ -388,22 +468,172 @@
         }
       }
     ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "curve",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "ROC curve",
+        "help": "A curve from {@link roc}.",
+        "localized": {
+          "ja": {
+            "label": "ROC 曲線",
+            "help": "{@link roc} から得られる曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "thresholds",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Thresholds",
+        "help": "Thresholds (a number or an array), `\"all\"`, `\"best\"` or `\"local maximas\"`.",
+        "localized": {
+          "ja": {
+            "label": "閾値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.bestMethod",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Best-threshold criterion",
+        "help": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
+        "localized": {
+          "ja": {
+            "label": "最良の閾値の基準",
+            "help": "`\"best\"` の基準です。{@link coords} の `bestMethod` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.bestWeights",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Criterion weights",
+        "help": "The weights of the criterion, as {@link coords}' `bestWeights`.",
+        "localized": {
+          "ja": {
+            "label": "基準の重み",
+            "help": "基準の重みです。{@link coords} の `bestWeights` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level, in [0, 1]. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.bootN",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Bootstrap replicates",
+        "help": "Number of bootstrap replicates. Default `2000`.",
+        "localized": {
+          "ja": {
+            "label": "ブートストラップ回数",
+            "help": "ブートストラップの反復回数。既定は `2000`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.bootStratified",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Stratified bootstrap",
+        "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
+        "localized": {
+          "ja": {
+            "label": "層別ブートストラップ",
+            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

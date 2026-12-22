@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ClmResult",
             "description": "A fit returned by {@link clm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: ClmResult): ClmConvergenceResult",
@@ -46,14 +46,14 @@
   },
   "semantics": {
     "summary": "The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the\noptimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the\nfit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`\n(decimals and significant digits of the estimates, rounded from the predicted error, which is itself of the order of\n1e-13 and not reproducible) are not given.",
-    "details": [],
+    "details": [
+      "The convergence report of a clm fit (ordinal's convergence()): the maximum absolute gradient, the condition number of the Hessian, the number of iterations and the evaluations, and the message. The columns Cor.Dec and Sig.Dig are not given."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -151,22 +151,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Ordinal model fit",
+        "help": "A fit returned by {@link clm}.",
+        "localized": {
+          "ja": {
+            "label": "順序モデルの当てはめ",
+            "help": "{@link clm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmNbResult | GlmResult",
             "description": "Result returned by {@link glm } or {@link glmNb }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Number of simulated responses. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nsim must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seed",
@@ -69,17 +82,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's\n`simulate(seed = )`. Default: the current stream.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -105,14 +119,15 @@
   },
   "semantics": {
     "summary": "Simulated responses from a generalized linear model fit, also of {@link glmNb }'s (at its theta). Equivalent to R's `simulate.lm()`.\nR's `simulate()` of a `glm` is this function. Supported families: gaussian (normal errors with the dispersion divided\nby the prior weights), poisson (prior weights ignored, with a warning), binomial (sizes = the prior weights; the\nresult is the proportion of successes, also for a two-column response, where R returns the two columns) and the\nnegative binomial of {@link glmNb } (`rnegbin` at the fitted theta).",
-    "details": [],
+    "details": [
+      "Responses simulated from a glm or glm.nb fit at its fitted means (R's simulate()): Gaussian, Poisson, binomial and negative binomial families. A Gamma, inverse Gaussian or quasi family is an error; prior weights are used as R does (a binomial response is simulated as a proportion), and ignored with a warning for a Poisson or negative binomial fit.",
+      "With a seed the generator's state before the call is restored afterwards."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -152,7 +167,80 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "nsim is below 1",
+        "message": "nsim <- as.integer(nsim[1])) > 0 is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                },
+                {
+                  "family": "gaussian"
+                }
+              ]
+            },
+            {
+              "nsim": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
     "warnings": [
       {
         "id": "models.simulate.prior-weights-ignored",
@@ -169,22 +257,82 @@
         }
       }
     ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "GLM fit",
+        "help": "Result returned by {@link glm } or {@link glmNb }.",
+        "localized": {
+          "ja": {
+            "label": "GLM の当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.nsim",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of simulations",
+        "help": "Number of simulated responses. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "シミュレーション回数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.seed",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Seed",
+        "help": "A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's\n`simulate(seed = )`. Default: the current stream.",
+        "localized": {
+          "ja": {
+            "label": "乱数の種"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

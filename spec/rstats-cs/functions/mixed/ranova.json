@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "A result of {@link lmer} (the object it returned, not a copy).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,18 +49,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Reduce the terms (default `true`): each variable of a term's left-hand side is removed in turn (`(x | g)` to\n`(1 | g)`), a term of the intercept alone is removed. With `false` each term is removed. R's `reduce.terms`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -85,14 +86,14 @@
   },
   "semantics": {
     "summary": "The likelihood-ratio tests of the random-effects terms of a linear mixed model fitted by {@link lmer}: lmerTest's\n`ranova()`. Each term is reduced (or removed) in turn and the model refitted by the fit's criterion (REML or ML, on\nthe fit's rows, with its weights and offset); without random effects left, the reduced model is a linear model.\nEquivalent to `lmerTest::ranova()` in R.",
-    "details": [],
+    "details": [
+      "Likelihood-ratio tests of the random-effects terms, as lmerTest's ranova(): each term is reduced (each variable of its left-hand side is removed in turn) or removed, and the reduced model is compared with the full one."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -555,22 +556,62 @@
         }
       }
     ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Mixed model fit",
+        "help": "A result of {@link lmer} (the object it returned, not a copy).",
+        "localized": {
+          "ja": {
+            "label": "混合モデルの当てはめ",
+            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.reduceTerms",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Reduce terms",
+        "help": "Reduce the terms (default `true`): each variable of a term's left-hand side is removed in turn (`(x | g)` to\n`(1 | g)`), a term of the intercept alone is removed. With `false` each term is removed. R's `reduce.terms`.",
+        "localized": {
+          "ja": {
+            "label": "項を縮小"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

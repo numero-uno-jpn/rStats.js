@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "A result of {@link lmer} (the object it returned, not a copy).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "The factor terms whose means to compute, such as `\"A\"` or `[\"A\", \"A:B\"]` (default all; R's `which`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "pairwise",
@@ -67,18 +68,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Differences of every pair of means of each term in place of the means (default `false`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ddf",
@@ -91,19 +93,20 @@
                   "Satterthwaite",
                   "Kenward-Roger"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -112,18 +115,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "The confidence level of the intervals (default 0.95).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -148,14 +164,15 @@
   },
   "semantics": {
     "summary": "The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by {@link lmer}, with\ntheir t-tests and confidence intervals: lmerTest's `ls_means()`. A term qualifies when all its variables are factors\n(string, boolean or given `levels`); the means average over the other factors with equal weights, the covariates at\ntheir means, as {@link emmeans} does, over the full grid of the levels (no nesting is detected; a mean over an empty\ncell is not estimable, NaN, as lmerTest's NA): the estimates and standard errors are emmeans' estimated marginal means, the\ndegrees of freedom Satterthwaite's by default (emmeans' default for lmer fits is Kenward-Roger), and nothing is\nadjusted for multiplicity. With `pairwise: true`, every difference of two means of a term. Equivalent to\n`lmerTest::ls_means()` in R.",
-    "details": [],
+    "details": [
+      "The least-squares means of the factor terms of the fixed part, as lmerTest's ls_means(): the means over the full grid of the factors' levels, with Satterthwaite's or Kenward-Roger's degrees of freedom. A mean over an empty cell is not estimable (NaN).",
+      "With `pairwise: true`, the differences of every pair of the levels of each term are given in place of the means."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -349,7 +366,218 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "ddf is Kenward-Roger for a fit by maximum likelihood",
+        "message": "only available for REML model fits",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                },
+                {
+                  "REML": false
+                }
+              ]
+            },
+            {
+              "ddf": "Kenward-Roger"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "when": "level is not strictly between 0 and 1",
+        "message": "level must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "level": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "when": "which names a term that is not a factor of the fixed part",
+        "message": "is not a factor term of the fixed part",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "which": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
     "warnings": [
       {
         "id": "causal.mediate.rank-deficient-prediction",
@@ -758,22 +986,155 @@
         }
       }
     ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Mixed model fit",
+        "help": "A result of {@link lmer} (the object it returned, not a copy).",
+        "localized": {
+          "ja": {
+            "label": "混合モデルの当てはめ",
+            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.which",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Factor terms",
+        "help": "The factor terms whose means to compute, such as `\"A\"` or `[\"A\", \"A:B\"]` (default all; R's `which`).",
+        "localized": {
+          "ja": {
+            "label": "因子の項"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.pairwise",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Pairwise differences",
+        "help": "Differences of every pair of means of each term in place of the means (default `false`).",
+        "localized": {
+          "ja": {
+            "label": "対ごとの差"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.ddf",
+        "widget": "select",
+        "order": 4,
+        "label": "Degrees of freedom method",
+        "help": "The degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (REML fits only).",
+        "localized": {
+          "ja": {
+            "label": "自由度の方法"
+          }
+        },
+        "choices": [
+          {
+            "value": "Satterthwaite",
+            "help": "Satterthwaite's approximation",
+            "localized": {
+              "ja": {
+                "help": "Satterthwaite の近似"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Kenward-Roger",
+            "help": "Kenward-Roger, REML fits only",
+            "localized": {
+              "ja": {
+                "help": "Kenward-Roger 法 (REML のみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "The confidence level of the intervals (default 0.95).",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準です (既定は 0.95)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

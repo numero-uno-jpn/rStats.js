@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaMhResult",
             "description": "A result of {@link rmaMh} or {@link rmaPeto}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -85,14 +86,14 @@
   },
   "semantics": {
     "summary": "Cumulative meta-analysis of an rma.mh or rma.peto fit. Equivalent to `metafor::cumul()` in R. The fit is repeated with the first 1, 2, ...\nstudies, with the same corrections, level and drop00 as the fit. Apply `Math.exp` to the estimate and the limits for the\nratio measures (the `transf` argument is not offered).",
-    "details": [],
+    "details": [
+      "The pooled estimate, test, interval and heterogeneity statistics of a Mantel-Haenszel or Peto fit after adding the studies one at a time, in the order of the sort keys `order` (the order of the input when not given)."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -373,22 +374,61 @@
         }
       }
     ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fit",
+        "help": "A result of {@link rmaMh} or {@link rmaPeto}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Order of the studies",
+        "help": "The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by\nwhich the studies are sorted, ascending, ties in the order given (not the indices of the studies). Default: as given.",
+        "localized": {
+          "ja": {
+            "label": "研究の順序"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {
