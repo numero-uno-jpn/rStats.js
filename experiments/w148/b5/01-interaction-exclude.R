@@ -1,0 +1,13 @@
+library(emmeans)
+set.seed(1)
+d <- expand.grid(A=factor(c("a1","a2","a3","a4")), B=factor(c("b1","b2","b3")), C=factor(c("c1","c2")), rep=1:2)
+d$y <- rnorm(nrow(d)) + as.integer(d$A) + 0.5*as.integer(d$B)*as.integer(d$C)
+m <- lm(y ~ A*B*C, d)
+e <- emmeans(m, ~ A*B)
+p <- function(x) { print(as.data.frame(x)[, c(1:3)]); invisible() }
+cat("--- ex2 pairwise,pairwise\n"); print(contrast(e, interaction=c("pairwise","pairwise"), exclude=2), digits=5)
+cat("--- inc 1,3 pairwise,consec\n"); print(contrast(e, interaction=c("pairwise","consec"), include=c(1,3)), digits=5)
+cat("--- ex 4 trt.vs.ctrl\n"); print(contrast(e, interaction="trt.vs.ctrl", exclude=4), digits=5)
+cat("--- ex 1 by C\n"); e2 <- emmeans(m, ~ A*B | C); print(contrast(e2, interaction=c("eff","pairwise"), exclude=1), digits=5)
+cat("--- ex a2 by label\n"); r <- try(contrast(e, interaction=c("pairwise","pairwise"), exclude="a2")); print(r)
+cat("--- ex 4 (B has 3 levels)\n"); r <- try(contrast(e, interaction=c("pairwise","pairwise"), exclude=4)); print(r)

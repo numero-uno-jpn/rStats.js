@@ -515,7 +515,7 @@ function famOf(g: EmmGrid, rows: readonly number[]): number {
  * undefined when neither is given. Positions are 1-based integers or labels; anything else is an error (R ignores
  * unknown labels and invalid positions silently, log124 3.5); duplicates count once.
  */
-function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions, allLabels: ReadonlySet<string> = new Set(labels)): number[] | undefined {
+function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions, allLabels: ReadonlySet<string> = new Set(labels), maxPos = labels.length): number[] | undefined {
   if (opts.exclude !== undefined && opts.include !== undefined) throw new RangeError(`${fn}: cannot give both 'exclude' and 'include'`);
   const given = opts.exclude ?? opts.include;
   if (given === undefined) return undefined;
@@ -523,8 +523,8 @@ function includedLevels(fn: string, labels: readonly string[], opts: ContrastOpt
   const idx = new Set<number>();
   for (const v of list) {
     if (typeof v === "number") {
-      if (!(Number.isInteger(v) && v >= 1 && v <= labels.length)) throw new RangeError(`${fn}: invalid position ${v} in '${opts.exclude !== undefined ? "exclude" : "include"}' (1 to ${labels.length})`);
-      idx.add(v - 1);
+      if (!(Number.isInteger(v) && v >= 1 && v <= maxPos)) throw new RangeError(`${fn}: invalid position ${v} in '${opts.exclude !== undefined ? "exclude" : "include"}' (1 to ${maxPos})`);
+      if (v <= labels.length) idx.add(v - 1);
     } else if (typeof v === "string") {
       const i = labels.indexOf(v);
       // (a label of another by group, as in nests of different levels, does not apply to this group)
@@ -533,6 +533,28 @@ function includedLevels(fn: string, labels: readonly string[], opts: ContrastOpt
     } else throw new TypeError(`${fn}: 'exclude' and 'include' take positions or labels`);
   }
   return labels.map((_, i) => i).filter((i) => (opts.exclude !== undefined ? !idx.has(i) : idx.has(i)));
+}
+
+/**
+ * The coefficients of a method over the included levels (positions `inc` among `labels`), zero for the others
+ * (exclude/include; trt.vs.ctrl's ref is a position or label among all the levels and must be included).
+ */
+function subsetCoefficients(fn: string, method: ContrastMethod | Record<string, readonly number[]>, labels: string[], inc: number[], options: ContrastOptions): ReturnType<typeof methodCoefficients> {
+  if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
+  const minLevels = method === "identity" ? 1 : 2;
+  if (inc.length < minLevels) throw new RangeError(`${fn}: fewer than ${minLevels} levels left after 'exclude'/'include'`);
+  // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
+  let ref: number | string | undefined = options.ref;
+  const all = labels.length;
+  // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
+  const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
+  if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
+    if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
+    if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
+    ref = inc.indexOf(refAll) + 1;
+  }
+  const sub = methodCoefficients(fn, method === "trt.vs.ctrlk" || method === "trt.vs.ctrl1" ? "trt.vs.ctrl" : method, inc.map((i) => labels[i]!), { ...options, ...(ref === undefined ? {} : { ref }) });
+  return { ...sub, K: sub.K.map((row) => labels.map((_, i) => (inc.includes(i) ? row[inc.indexOf(i)]! : 0))) };
 }
 
 /** The coefficients (one row per contrast, one column per mean), labels, default adjustment and kind of a method */
@@ -773,7 +795,18 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   let desc = "";
   let labelVars = ["contrast"];
   let sumsZero = true;
-  if (options.interaction !== undefined && (options.exclude !== undefined || options.include !== undefined)) throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with 'interaction'`);
+  // interaction contrasts: exclude/include apply to each variable's own levels, positions beyond a variable's levels
+  // and labels that are not its levels leaving it as it is (experiments/w148/b5/01-interaction-exclude.txt)
+  const intAll = options.interaction === undefined ? undefined : primary.flatMap((pv) => grid.variables.find((x) => x.name === pv)!.levels.map(String));
+  const intMax = options.interaction === undefined ? 0 : Math.max(0, ...primary.map((pv) => grid.variables.find((x) => x.name === pv)!.levels.length));
+  const intOpts = (levels: readonly string[]): ContrastOptions => {
+    const key = options.exclude !== undefined ? "exclude" : "include";
+    const given = options.exclude ?? options.include;
+    if (given === undefined) return options;
+    const list = Array.isArray(given) ? given : [given as number | string];
+    const kept = list.filter((v) => typeof v === "number" ? v <= levels.length : levels.includes(v as string));
+    return { ...options, [key]: kept };
+  };
   const allLabels = new Set(groups.flatMap((grp) => grp.rows.map((r) => rowLabel(grid, primary, r))));
   for (const grp of groups) {
     const rows = grp.rows;
@@ -786,7 +819,10 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       // per variable coefficients over its levels; the product over the rows of the group
       const perVar = primary.map((pv, j) => {
         const v = grid.variables.find((x) => x.name === pv)!;
-        return methodCoefficients(fn, methods[j]!, v.levels.map(String), options);
+        const lv = v.levels.map(String);
+        if (options.exclude === undefined && options.include === undefined) return methodCoefficients(fn, methods[j]!, lv, options);
+        const inc = includedLevels(fn, lv, options.exclude !== undefined ? { exclude: options.exclude } : { include: options.include }, new Set(intAll), intMax);
+        return inc === undefined ? methodCoefficients(fn, methods[j]!, lv, options) : subsetCoefficients(fn, methods[j]!, lv, inc, intOpts(lv));
       });
       labelVars = primary.map((pv, j) => `${pv}_${methods[j]}`);
       // combinations of the variables' contrasts, the first variable fastest
@@ -816,21 +852,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       // (a group whose levels are all kept, a nest of one level among others: as without exclude/include)
       if (inc === undefined || (inc.length === labels.length && labels.length < 2)) m = methodCoefficients(fn, method, labels, options);
       else {
-        if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
-        const minLevels = method === "identity" ? 1 : 2;
-        if (inc.length < minLevels) throw new RangeError(`${fn}: fewer than ${minLevels} levels left after 'exclude'/'include'`);
-        // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
-        let ref: number | string | undefined = options.ref;
-        const all = labels.length;
-        // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
-        const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
-        if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
-          if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
-          if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
-          ref = inc.indexOf(refAll) + 1;
-        }
-        const sub = methodCoefficients(fn, method === "trt.vs.ctrlk" || method === "trt.vs.ctrl1" ? "trt.vs.ctrl" : method, inc.map((i) => labels[i]!), { ...options, ...(ref === undefined ? {} : { ref }) });
-        m = { ...sub, K: sub.K.map((row) => labels.map((_, i) => (inc.includes(i) ? row[inc.indexOf(i)]! : 0))) };
+        m = subsetCoefficients(fn, method, labels, inc, options);
         famRows = inc.map((i) => rows[i]!);
       }
       K = m.K;

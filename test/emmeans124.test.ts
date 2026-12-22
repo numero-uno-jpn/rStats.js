@@ -421,7 +421,7 @@ describe("exclude and include (log124 3)", () => {
     expect(() => contrast(emm, "poly", { include: [2, 4] })).toThrow(/poly/);
     expect(() => contrast(emm, { a: [1, -1, 0, 0, 0] }, { exclude: 3 })).toThrow(/given coefficients/);
     const emm3 = emmeans(fit, "~ G * H");
-    expect(() => contrast(emm3, "eff", { interaction: ["consec", "pairwise"], exclude: 2 })).toThrow(/interaction/);
+    expect(() => contrast(emm3, "eff", { interaction: ["consec", "pairwise"], exclude: 2 })).toThrow(/fewer|invalid/);
     // duplicates count once (R's family is inconsistent): the same as exclude = 2
     expect(emmSummary(pairs(emm, { exclude: [2, 2] }))).toEqual(emmSummary(pairs(emm, { exclude: 2 })));
   });
