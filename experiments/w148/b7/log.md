@@ -35,3 +35,10 @@
 - rStats-CS の契約 (spec/rstats-cs/functions/models の rq-summary・geeglm・svyglm・weightit・regtest) の選択肢の列挙の更新 (未着手)、デモの例 (新しい export はなく、既存関数の新しい選択肢のみのため未追加)。
 - [ja-todo]: 差異の DB の ja (D0534・D0537・D0531・D1418・D0732・D1174・D0971・D1583) は印つきの英語。
 - TSDoc を変えたので docs/ja/api の stale (api-ja-extract の合計: 12342 / 145 / 61 / 774) は Claude が後で訳す。
+
+## 全体の試験
+
+Node 24 の全体: 9 件の失敗 → 8 件は新しい振る舞いに合わせて試験を直した (options134・rq・gee・unknownOptions (option-keys --write)・
+fuzz1351-regression-robust (MM と init と重みを既知の差に)・fuzz1351-gaps-models・fuzz1351-tests-Bsvy (quasi の maxit 2 を既知の差に)・
+differences (D1583 を reviewed))。残り 1 件 (fuzz1351-mixed-w148-post-large) は負荷による 120 秒の時間切れで、単独では通る (70 秒)。
+直したファイルの試験は通した。全体の再実行はしていない。
