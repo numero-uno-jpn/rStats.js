@@ -97,3 +97,7 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   D1230 は再現せず (注記)。新しい差異なし、5 項目を書き直し。[ja-todo] は haiku で 6 件 ($0.0094)、D1113 は haiku が 2 回とも inline code を変えたので手で訳した。
   判断待ち 3 件は推奨どおり (singularResiduals の名前、cov.reduce の式を文字列で、interaction と poly はエラーのまま)。**残り (1.48.0 の外へ):** clm の柔軟な
   リンク (2〜3 日)、fac.reduce、D1113 と joint_tests の (confounded) の df2 (R の零空間の基底)、scale のモデルの linear.predictor の平均、D1046、手引き、rStats-CS の契約 (P9)。
+- B5 の後の全体の試験 (b881abf74): 14027 件のうち失敗 4、すべて fuzzCoverage (clmSlice・clmConvergence を comparisons.json に足した後に網羅を流し直していなかった)。
+  factors に 2 関数を足し (scripts/fuzz-factors-keep.py: 土台の factors のうち名前の関数だけ新しくする道具)、fixture w148b5clm で exempt、todo を書き直した (c10d4e960)。
+  雛形に「comparisons.json に足したら fuzz-coverage を流し直す」と道具を足した。
+- **B2 (検定) のエージェントを起動** (dev/w148-b2、土台 2bac49f6a、差異は D1584 から、Sonnet 5.5)。found.md の B2 の 3 項 (mcr の Theil-Sen、free1way の mu、R018) も入れた。
