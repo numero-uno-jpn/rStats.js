@@ -44,6 +44,7 @@ export { runif, rnorm, rexp, rlnorm, rlogis, rcauchy, rweibull } from "../random
 export { rgamma, rchisq, rt, rf } from "../random/gamma.js";
 export { rbeta } from "../random/beta.js";
 export { rpois, rgeom, rnbinom } from "../random/poisson.js";
+export { rnegbin } from "../random/negbin.js";
 export { rbinom, rmultinom } from "../random/binomial.js";
 export { rsignrank, rwilcox } from "../random/rank.js";
 export { sample, sampleInt, type SampleOptions } from "../random/sample.js";

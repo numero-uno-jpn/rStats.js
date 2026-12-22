@@ -278,4 +278,5 @@ export {
   type GlmNbAnovaRow,
   type GlmNbAnovaResult,
 } from "../models/glmNb.js";
+export { simulateLm, simulateGlm, type SimulateFitOptions, type FitSimulations } from "../models/simulateFit.js";
 export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";
