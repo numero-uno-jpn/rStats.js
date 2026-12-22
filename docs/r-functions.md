@@ -608,6 +608,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `survival::coxph()` | `coxph` | Cox proportional hazards regression. |
 | `cmprsk::crr()` | `crr` | Fine-Gray proportional subdistribution hazards regression. |
 | `cmprsk::cuminc()` | `cuminc` | Cumulative incidence functions and Gray's tests for competing risks. |
+| `metafor::cumul()` | `cumulRmaMh` | Cumulative meta-analysis of an rma.mh or rma.peto fit. |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises test for normality. |
 | `netmeta::decomp.design()` | `decompDesign` | Q decomposed by design (netmeta's `decomp.design()`): the Q of each design = that of the network fitted to its studies alone, df(arms - 1); within = their sum, between = total - within. |
 | `dfbeta()` | `glmDfbeta` | The approximate change of each coefficient when each row is left out, for a `glm` fit. |
@@ -674,6 +675,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | Conover's many-to-one comparison of mean ranks against the control. |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | Dunn's many-to-one test of mean ranks against the control. |
 | `coin::lbl_test()` | `lblTest` | Asymptotic linear-by-linear association test of a table of two ordered classifications. |
+| `metafor::leave1out()` | `leave1outRmaMh` | Leave-one-out analysis of an rma.mh or rma.peto fit. |
 | `car::leveneTest()` | `leveneTest` | Levene's test for homogeneity of variance across groups. |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors test for normality. |
 | `lm.influence()`, `influence()` | `glmInfluence` | The basic quantities of the influence diagnostics of a generalized linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted working residuals, one entry per row of non-zero prior weight. |

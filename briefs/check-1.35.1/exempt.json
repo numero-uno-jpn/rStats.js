@@ -35,6 +35,14 @@
     {
       "fn": "ciThresholds",
       "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); pROC's ci.se, ci.sp, ci.thresholds"
+    },
+    {
+      "fn": "leave1outRmaMh",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); metafor's leave1out() of rma.mh and rma.peto fits"
+    },
+    {
+      "fn": "cumulRmaMh",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); metafor's cumul() of rma.mh and rma.peto fits"
     }
   ],
   "options": [
@@ -935,6 +943,16 @@
       "fn": "pairwiseWilcoxTest",
       "key": "digitsRank",
       "reason": "passed to wilcoxTest unchanged (R passes digits.rank to wilcox.test): compared in test/wilcoxDigitsRank.test.ts against wilcoxTest"
+    },
+    {
+      "fn": "cumulRmaMh",
+      "key": "order",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); the sort keys of cumul(order =)"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "cvvc",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = TRUE, the variance-covariance matrix vvc of the components"
     }
   ],
   "values": [
@@ -1369,6 +1387,24 @@
       "key": "method",
       "value": "fitdistr",
       "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "confintRma",
+      "key": "type",
+      "value": "HT",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); type HT, the test-based interval of Higgins and Thompson"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "dist",
+      "value": "gcd",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); great-circle distances (metafor's differ from the geodesic by up to 3e-5, D1586: fits compared to 1e-3)"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "cvvc",
+      "value": "varcor",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = \"varcor\", the same as TRUE"
     }
   ],
   "axes": [
