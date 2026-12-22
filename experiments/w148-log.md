@@ -154,3 +154,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   など) をつけた。F2 は dataUsage の理由の名前だけの誤りで、直すには混合モデルの model frame に offset の列を通す必要があるので次の版に回す (glmer も 1.44.3 から同じ)。
   D0079 と CHANGELOG に mu の扱いとレビューの一文を書いた。
 - 最終の全体の試験 Node 24 (b6da76f75): 14471 件で失敗 0。
+- 最終の全体の試験 Node 22: 14471 件のうち通過 14420、失敗 0。
