@@ -1,0 +1,23 @@
+suppressMessages(library(geepack))
+ctl <- geese.control(epsilon = 1e-10, maxit = 100)
+run <- function(K, m, cs, fam = gaussian, resp = "y", seed = 3) {
+  set.seed(seed)
+  d <- data.frame(id = rep(1:K, each = m))
+  d$x <- round(rnorm(nrow(d)), 3)
+  u <- rep(rnorm(K, sd = 0.7), each = m)
+  d$y <- round(1 + 0.5 * d$x + u + rnorm(nrow(d)), 3)
+  d$b <- rbinom(nrow(d), 1, plogis(0.3 * d$x + u))
+  f <- as.formula(paste(resp, "~ x"))
+  fj <- geeglm(f, id = id, data = d, family = fam, corstr = cs, std.err = "jack", control = ctl)
+  ff <- geeglm(f, id = id, data = d, family = fam, corstr = cs, std.err = "fij", control = ctl)
+  bi <- t(sapply(1:K, function(k) coef(geeglm(f, id = id, data = d[d$id != k, ], family = fam, corstr = cs, control = ctl))))
+  S <- crossprod(sweep(bi, 2, colMeans(bi)))
+  cat("K", K, "m", m, cs, resp, " jack/S:", format(diag(vcov(fj)) / diag(S), digits = 8), " offdiag:", format(vcov(fj)[1,2] / S[1,2], digits = 8),
+      " fij/S:", format(diag(vcov(ff)) / diag(S), digits = 8), "\n")
+}
+run(12, 4, "independence")
+run(20, 4, "independence")
+run(12, 2, "independence")
+run(12, 4, "exchangeable")
+run(20, 4, "exchangeable")
+run(12, 4, "independence", binomial, "b")
