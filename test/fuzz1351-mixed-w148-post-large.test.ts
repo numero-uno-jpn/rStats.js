@@ -7,5 +7,5 @@ describe("fuzz1351-mixed-w148, part post-large", () => {
     const counts = checkPart("post-large");
     expect(Object.keys(counts).length).toBeGreaterThan(0);
     for (const fn of Object.keys(counts)) expect(PARTS.find((x) => x.name === "post-large")!.fns).toContain(fn);
-  });
+  }, 400_000); // about 70 s alone, over the default 120 s under a full run (the runs after B4 to B1)
 });

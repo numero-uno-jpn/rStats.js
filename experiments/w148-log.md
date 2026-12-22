@@ -119,3 +119,6 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   (新しい export、18 例、デモの例 3 つ)。差異 D1588・D1589、3 項目を書き直し。[ja-todo] は haiku ($0.0072)。B2 の試験の型エラー (wilcoxDigitsRank) を直した。
   判断待ち 3 件は推奨どおり (二列の binomial は割合、rnegbin の mu・theta は必須、psmirnov は simulate が優先)。**残り (1.48.0 の外へ):** d・p・q の使い回し (86 関数、
   約 1 日)、n のベクトル、Ahrens-Dieter、Gamma・逆ガウス・quasi の simulate、Marsaglia-Multicarry の R の警告。
+- **ユーザーの決定 (2026-12-22): 1.48.0 の残りを絞る。** 各塊の「残り」のうち、glmer の極端な入力、confintLmer の sig01、層と計数過程の Cox からの survfit、
+  d・p・q の使い回し、R018 と、元の B8 のうち found.md の時系列の件だけを入れ、ほかはすべて「対応しない」で閉じる (元の B8 の 9 項目と A2 の網羅の軸も)。
+  新しい塊 B10a (混合 2 件と R018)・B10b (survfit)・B10c (d・p・q)・B10d (時系列) の依頼文を書いた (briefs/w148/plan.ja.md の末尾)。
