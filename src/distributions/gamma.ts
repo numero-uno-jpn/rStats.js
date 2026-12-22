@@ -310,10 +310,10 @@ export function dgamma<T extends Vectorizable>(x: T, shape: number, options?: Ga
 /** @hidden */
 export function dgamma<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<GammaParams & DensityOptions>): RecycledOut<T>;
 export function dgamma(x: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dgamma0, x, [shape], options);
+  return recycleDpq(dgammaScalar, x, [shape], options);
 }
 
-function dgamma0<T extends Vectorizable>(
+function dgammaScalar<T extends Vectorizable>(
   x: T,
   shape: number,
   options: GammaParams & DensityOptions = {},
@@ -350,10 +350,10 @@ export function pgamma<T extends Vectorizable>(q: T, shape: number, options?: Ga
 /** @hidden */
 export function pgamma<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function pgamma(q: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(pgamma0, q, [shape], options);
+  return recycleDpq(pgammaScalar, q, [shape], options);
 }
 
-function pgamma0<T extends Vectorizable>(
+function pgammaScalar<T extends Vectorizable>(
   q: T,
   shape: number,
   options: GammaParams & TailOptions = {},
@@ -389,10 +389,10 @@ export function qgamma<T extends Vectorizable>(p: T, shape: number, options?: Ga
 /** @hidden */
 export function qgamma<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function qgamma(p: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qgamma0, p, [shape], options);
+  return recycleDpq(qgammaScalar, p, [shape], options);
 }
 
-function qgamma0<T extends Vectorizable>(
+function qgammaScalar<T extends Vectorizable>(
   p: T,
   shape: number,
   options: GammaParams & TailOptions = {},

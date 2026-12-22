@@ -290,10 +290,10 @@ export function dt<T extends Vectorizable>(x: T, df: number, options?: DensityOp
 /** @hidden */
 export function dt<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dt(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(dt0, x, [df], options);
+  return recycleDpq(dtScalar, x, [df], options);
 }
 
-function dt0<T extends Vectorizable>(
+function dtScalar<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
@@ -329,10 +329,10 @@ export function pt<T extends Vectorizable>(q: T, df: number, options?: TailOptio
 /** @hidden */
 export function pt<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pt(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(pt0, q, [df], options);
+  return recycleDpq(ptScalar, q, [df], options);
 }
 
-function pt0<T extends Vectorizable>(
+function ptScalar<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
@@ -368,10 +368,10 @@ export function qt<T extends Vectorizable>(p: T, df: number, options?: TailOptio
 /** @hidden */
 export function qt<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qt(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(qt0, p, [df], options);
+  return recycleDpq(qtScalar, p, [df], options);
 }
 
-function qt0<T extends Vectorizable>(
+function qtScalar<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},

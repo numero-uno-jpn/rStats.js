@@ -124,10 +124,10 @@ export function dlaplace<T extends Vectorizable>(x: T, options?: LaplaceParams &
 /** @hidden */
 export function dlaplace<T extends Vectorizable>(x: T, options?: Recycled<LaplaceParams & DensityOptions>): RecycledOut<T>;
 export function dlaplace(x: Vectorizable, options: Recycled<LaplaceParams & DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dlaplace0, x, [], options);
+  return recycleDpq(dlaplaceScalar, x, [], options);
 }
 
-function dlaplace0<T extends Vectorizable>(x: T, options: LaplaceParams & DensityOptions = {}): VectorResult<T> {
+function dlaplaceScalar<T extends Vectorizable>(x: T, options: LaplaceParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DLAPLACE_KEYS, "dlaplace"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
@@ -152,10 +152,10 @@ export function plaplace<T extends Vectorizable>(q: T, options?: LaplaceParams &
 /** @hidden */
 export function plaplace<T extends Vectorizable>(q: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
 export function plaplace(q: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(plaplace0, q, [], options);
+  return recycleDpq(plaplaceScalar, q, [], options);
 }
 
-function plaplace0<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
+function plaplaceScalar<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PLAPLACE_KEYS, "plaplace"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
@@ -180,10 +180,10 @@ export function qlaplace<T extends Vectorizable>(p: T, options?: LaplaceParams &
 /** @hidden */
 export function qlaplace<T extends Vectorizable>(p: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
 export function qlaplace(p: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qlaplace0, p, [], options);
+  return recycleDpq(qlaplaceScalar, p, [], options);
 }
 
-function qlaplace0<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
+function qlaplaceScalar<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QLAPLACE_KEYS, "qlaplace"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs

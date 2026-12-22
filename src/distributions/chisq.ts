@@ -44,10 +44,10 @@ export function dchisq<T extends Vectorizable>(x: T, df: number, options?: Densi
 /** @hidden */
 export function dchisq<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dchisq(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(dchisq0, x, [df], options);
+  return recycleDpq(dchisqScalar, x, [df], options);
 }
 
-function dchisq0<T extends Vectorizable>(
+function dchisqScalar<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
@@ -85,10 +85,10 @@ export function pchisq<T extends Vectorizable>(q: T, df: number, options?: TailO
 /** @hidden */
 export function pchisq<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pchisq(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(pchisq0, q, [df], options);
+  return recycleDpq(pchisqScalar, q, [df], options);
 }
 
-function pchisq0<T extends Vectorizable>(
+function pchisqScalar<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
@@ -125,10 +125,10 @@ export function qchisq<T extends Vectorizable>(p: T, df: number, options?: TailO
 /** @hidden */
 export function qchisq<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qchisq(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(qchisq0, p, [df], options);
+  return recycleDpq(qchisqScalar, p, [df], options);
 }
 
-function qchisq0<T extends Vectorizable>(
+function qchisqScalar<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},

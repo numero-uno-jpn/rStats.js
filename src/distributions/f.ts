@@ -308,10 +308,10 @@ export function df<T extends Vectorizable>(x: T, df1: number, df2: number, optio
 /** @hidden */
 export function df<T extends Vectorizable>(x: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function df(x: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(df0, x, [df1, df2], options);
+  return recycleDpq(dfScalar, x, [df1, df2], options);
 }
 
-function df0<T extends Vectorizable>(
+function dfScalar<T extends Vectorizable>(
   x: T,
   df1: number,
   df2: number,
@@ -349,10 +349,10 @@ export function pf<T extends Vectorizable>(q: T, df1: number, df2: number, optio
 /** @hidden */
 export function pf<T extends Vectorizable>(q: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pf(q: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(pf0, q, [df1, df2], options);
+  return recycleDpq(pfScalar, q, [df1, df2], options);
 }
 
-function pf0<T extends Vectorizable>(
+function pfScalar<T extends Vectorizable>(
   q: T,
   df1: number,
   df2: number,
@@ -391,10 +391,10 @@ export function qf<T extends Vectorizable>(p: T, df1: number, df2: number, optio
 /** @hidden */
 export function qf<T extends Vectorizable>(p: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qf(p: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(qf0, p, [df1, df2], options);
+  return recycleDpq(qfScalar, p, [df1, df2], options);
 }
 
-function qf0<T extends Vectorizable>(
+function qfScalar<T extends Vectorizable>(
   p: T,
   df1: number,
   df2: number,

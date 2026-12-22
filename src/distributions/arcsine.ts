@@ -144,10 +144,10 @@ export function darcsine<T extends Vectorizable>(x: T, options?: ArcsineParams &
 /** @hidden */
 export function darcsine<T extends Vectorizable>(x: T, options?: Recycled<ArcsineParams & DensityOptions>): RecycledOut<T>;
 export function darcsine(x: Vectorizable, options: Recycled<ArcsineParams & DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(darcsine0, x, [], options);
+  return recycleDpq(darcsineScalar, x, [], options);
 }
 
-function darcsine0<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
+function darcsineScalar<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DARCSINE_KEYS, "darcsine"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
@@ -173,10 +173,10 @@ export function parcsine<T extends Vectorizable>(q: T, options?: ArcsineParams &
 /** @hidden */
 export function parcsine<T extends Vectorizable>(q: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
 export function parcsine(q: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(parcsine0, q, [], options);
+  return recycleDpq(parcsineScalar, q, [], options);
 }
 
-function parcsine0<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
+function parcsineScalar<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PARCSINE_KEYS, "parcsine"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
@@ -202,10 +202,10 @@ export function qarcsine<T extends Vectorizable>(p: T, options?: ArcsineParams &
 /** @hidden */
 export function qarcsine<T extends Vectorizable>(p: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
 export function qarcsine(p: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qarcsine0, p, [], options);
+  return recycleDpq(qarcsineScalar, p, [], options);
 }
 
-function qarcsine0<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
+function qarcsineScalar<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QARCSINE_KEYS, "qarcsine"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs

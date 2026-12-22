@@ -321,10 +321,10 @@ export function dhyper<T extends Vectorizable>(x: T, m: number, n: number, k: nu
 /** @hidden */
 export function dhyper<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dhyper(x: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dhyper0, x, [m, n, k], options);
+  return recycleDpq(dhyperScalar, x, [m, n, k], options);
 }
 
-function dhyper0<T extends Vectorizable>(
+function dhyperScalar<T extends Vectorizable>(
   x: T,
   m: number,
   n: number,
@@ -362,10 +362,10 @@ export function phyper<T extends Vectorizable>(q: T, m: number, n: number, k: nu
 /** @hidden */
 export function phyper<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function phyper(q: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(phyper0, q, [m, n, k], options);
+  return recycleDpq(phyperScalar, q, [m, n, k], options);
 }
 
-function phyper0<T extends Vectorizable>(
+function phyperScalar<T extends Vectorizable>(
   q: T,
   m: number,
   n: number,
@@ -403,10 +403,10 @@ export function qhyper<T extends Vectorizable>(p: T, m: number, n: number, k: nu
 /** @hidden */
 export function qhyper<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qhyper(p: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qhyper0, p, [m, n, k], options);
+  return recycleDpq(qhyperScalar, p, [m, n, k], options);
 }
 
-function qhyper0<T extends Vectorizable>(
+function qhyperScalar<T extends Vectorizable>(
   p: T,
   m: number,
   n: number,

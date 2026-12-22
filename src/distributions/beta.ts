@@ -316,10 +316,10 @@ export function dbeta<T extends Vectorizable>(x: T, shape1: number, shape2: numb
 /** @hidden */
 export function dbeta<T extends Vectorizable>(x: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dbeta(x: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(dbeta0, x, [shape1, shape2], options);
+  return recycleDpq(dbetaScalar, x, [shape1, shape2], options);
 }
 
-function dbeta0<T extends Vectorizable>(
+function dbetaScalar<T extends Vectorizable>(
   x: T,
   shape1: number,
   shape2: number,
@@ -357,10 +357,10 @@ export function pbeta<T extends Vectorizable>(q: T, shape1: number, shape2: numb
 /** @hidden */
 export function pbeta<T extends Vectorizable>(q: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pbeta(q: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(pbeta0, q, [shape1, shape2], options);
+  return recycleDpq(pbetaScalar, q, [shape1, shape2], options);
 }
 
-function pbeta0<T extends Vectorizable>(
+function pbetaScalar<T extends Vectorizable>(
   q: T,
   shape1: number,
   shape2: number,
@@ -399,10 +399,10 @@ export function qbeta<T extends Vectorizable>(p: T, shape1: number, shape2: numb
 /** @hidden */
 export function qbeta<T extends Vectorizable>(p: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qbeta(p: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  return recycleDpq(qbeta0, p, [shape1, shape2], options);
+  return recycleDpq(qbetaScalar, p, [shape1, shape2], options);
 }
 
-function qbeta0<T extends Vectorizable>(
+function qbetaScalar<T extends Vectorizable>(
   p: T,
   shape1: number,
   shape2: number,

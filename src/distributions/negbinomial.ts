@@ -442,10 +442,10 @@ export function dnbinom<T extends Vectorizable>(x: T, size: number, options: Neg
 /** @hidden */
 export function dnbinom<T extends Vectorizable>(x: T, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): RecycledOut<T>;
 export function dnbinom(x: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): number | number[] | Float64Array {
-  return recycleDpq(dnbinom0, x, [size], options);
+  return recycleDpq(dnbinomScalar, x, [size], options);
 }
 
-function dnbinom0<T extends Vectorizable>(
+function dnbinomScalar<T extends Vectorizable>(
   x: T,
   size: number,
   options: NegBinomialParams & DensityOptions,
@@ -485,10 +485,10 @@ export function pnbinom<T extends Vectorizable>(q: T, size: number, options: Neg
 /** @hidden */
 export function pnbinom<T extends Vectorizable>(q: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
 export function pnbinom(q: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
-  return recycleDpq(pnbinom0, q, [size], options);
+  return recycleDpq(pnbinomScalar, q, [size], options);
 }
 
-function pnbinom0<T extends Vectorizable>(
+function pnbinomScalar<T extends Vectorizable>(
   q: T,
   size: number,
   options: NegBinomialParams & TailOptions,
@@ -528,10 +528,10 @@ export function qnbinom<T extends Vectorizable>(p: T, size: number, options: Neg
 /** @hidden */
 export function qnbinom<T extends Vectorizable>(p: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
 export function qnbinom(p: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
-  return recycleDpq(qnbinom0, p, [size], options);
+  return recycleDpq(qnbinomScalar, p, [size], options);
 }
 
-function qnbinom0<T extends Vectorizable>(
+function qnbinomScalar<T extends Vectorizable>(
   p: T,
   size: number,
   options: NegBinomialParams & TailOptions,

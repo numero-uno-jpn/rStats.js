@@ -1055,10 +1055,10 @@ export function ptukey<T extends Vectorizable>(q: T, nmeans: number, df: number,
 /** @hidden */
 export function ptukey<T extends Vectorizable>(q: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function ptukey(q: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(ptukey0, q, [nmeans, df], options);
+  return recycleDpq(ptukeyScalar, q, [nmeans, df], options);
 }
 
-function ptukey0<T extends Vectorizable>(
+function ptukeyScalar<T extends Vectorizable>(
   q: T,
   nmeans: number,
   df: number,
@@ -1096,10 +1096,10 @@ export function qtukey<T extends Vectorizable>(p: T, nmeans: number, df: number,
 /** @hidden */
 export function qtukey<T extends Vectorizable>(p: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function qtukey(p: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qtukey0, p, [nmeans, df], options);
+  return recycleDpq(qtukeyScalar, p, [nmeans, df], options);
 }
 
-function qtukey0<T extends Vectorizable>(
+function qtukeyScalar<T extends Vectorizable>(
   p: T,
   nmeans: number,
   df: number,

@@ -180,10 +180,10 @@ export function dweibull<T extends Vectorizable>(x: T, shape: number, options?: 
 /** @hidden */
 export function dweibull<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<WeibullParams & DensityOptions>): RecycledOut<T>;
 export function dweibull(x: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dweibull0, x, [shape], options);
+  return recycleDpq(dweibullScalar, x, [shape], options);
 }
 
-function dweibull0<T extends Vectorizable>(
+function dweibullScalar<T extends Vectorizable>(
   x: T,
   shape: number,
   options: WeibullParams & DensityOptions = {},
@@ -218,10 +218,10 @@ export function pweibull<T extends Vectorizable>(q: T, shape: number, options?: 
 /** @hidden */
 export function pweibull<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function pweibull(q: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(pweibull0, q, [shape], options);
+  return recycleDpq(pweibullScalar, q, [shape], options);
 }
 
-function pweibull0<T extends Vectorizable>(
+function pweibullScalar<T extends Vectorizable>(
   q: T,
   shape: number,
   options: WeibullParams & TailOptions = {},
@@ -256,10 +256,10 @@ export function qweibull<T extends Vectorizable>(p: T, shape: number, options?: 
 /** @hidden */
 export function qweibull<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function qweibull(p: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qweibull0, p, [shape], options);
+  return recycleDpq(qweibullScalar, p, [shape], options);
 }
 
-function qweibull0<T extends Vectorizable>(
+function qweibullScalar<T extends Vectorizable>(
   p: T,
   shape: number,
   options: WeibullParams & TailOptions = {},

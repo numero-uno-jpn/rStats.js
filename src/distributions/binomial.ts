@@ -130,10 +130,10 @@ export function dbinom<T extends Vectorizable>(x: T, size: number, prob: number,
 /** @hidden */
 export function dbinom<T extends Vectorizable>(x: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dbinom(x: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dbinom0, x, [size, prob], options);
+  return recycleDpq(dbinomScalar, x, [size, prob], options);
 }
 
-function dbinom0<T extends Vectorizable>(
+function dbinomScalar<T extends Vectorizable>(
   x: T,
   size: number,
   prob: number,
@@ -168,10 +168,10 @@ export function pbinom<T extends Vectorizable>(q: T, size: number, prob: number,
 /** @hidden */
 export function pbinom<T extends Vectorizable>(q: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pbinom(q: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(pbinom0, q, [size, prob], options);
+  return recycleDpq(pbinomScalar, q, [size, prob], options);
 }
 
-function pbinom0<T extends Vectorizable>(
+function pbinomScalar<T extends Vectorizable>(
   q: T,
   size: number,
   prob: number,
@@ -206,10 +206,10 @@ export function qbinom<T extends Vectorizable>(p: T, size: number, prob: number,
 /** @hidden */
 export function qbinom<T extends Vectorizable>(p: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qbinom(p: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qbinom0, p, [size, prob], options);
+  return recycleDpq(qbinomScalar, p, [size, prob], options);
 }
 
-function qbinom0<T extends Vectorizable>(
+function qbinomScalar<T extends Vectorizable>(
   p: T,
   size: number,
   prob: number,

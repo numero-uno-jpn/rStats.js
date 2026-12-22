@@ -98,10 +98,10 @@ export function dunif<T extends Vectorizable>(x: T, options?: UniformParams & De
 /** @hidden */
 export function dunif<T extends Vectorizable>(x: T, options?: Recycled<UniformParams & DensityOptions>): RecycledOut<T>;
 export function dunif(x: Vectorizable, options: Recycled<UniformParams & DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dunif0, x, [], options);
+  return recycleDpq(dunifScalar, x, [], options);
 }
 
-function dunif0<T extends Vectorizable>(x: T, options: UniformParams & DensityOptions = {}): VectorResult<T> {
+function dunifScalar<T extends Vectorizable>(x: T, options: UniformParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DUNIF_KEYS, "dunif"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
@@ -130,10 +130,10 @@ export function punif<T extends Vectorizable>(q: T, options?: UniformParams & Ta
 /** @hidden */
 export function punif<T extends Vectorizable>(q: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function punif(q: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(punif0, q, [], options);
+  return recycleDpq(punifScalar, q, [], options);
 }
 
-function punif0<T extends Vectorizable>(q: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
+function punifScalar<T extends Vectorizable>(q: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PUNIF_KEYS, "punif"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
@@ -162,10 +162,10 @@ export function qunif<T extends Vectorizable>(p: T, options?: UniformParams & Ta
 /** @hidden */
 export function qunif<T extends Vectorizable>(p: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function qunif(p: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qunif0, p, [], options);
+  return recycleDpq(qunifScalar, p, [], options);
 }
 
-function qunif0<T extends Vectorizable>(p: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
+function qunifScalar<T extends Vectorizable>(p: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QUNIF_KEYS, "qunif"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs

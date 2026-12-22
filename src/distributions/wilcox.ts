@@ -394,10 +394,10 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
 /** @hidden */
 export function dwilcox<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dwilcox(x: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(dwilcox0, x, [m, n], options);
+  return recycleDpq(dwilcoxScalar, x, [m, n], options);
 }
 
-function dwilcox0<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
+function dwilcoxScalar<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DWILCOX_KEYS, "dwilcox"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
@@ -435,10 +435,10 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
 /** @hidden */
 export function pwilcox<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pwilcox(q: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(pwilcox0, q, [m, n], options);
+  return recycleDpq(pwilcoxScalar, q, [m, n], options);
 }
 
-function pwilcox0<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
+function pwilcoxScalar<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PWILCOX_KEYS, "pwilcox"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
@@ -476,10 +476,10 @@ export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, opti
 /** @hidden */
 export function qwilcox<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qwilcox(p: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  return recycleDpq(qwilcox0, p, [m, n], options);
+  return recycleDpq(qwilcoxScalar, p, [m, n], options);
 }
 
-function qwilcox0<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
+function qwilcoxScalar<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QWILCOX_KEYS, "qwilcox"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
