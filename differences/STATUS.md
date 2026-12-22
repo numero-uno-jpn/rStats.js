@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1581 entries (1139 list items, 442 table rows) and 84 reports.
+1582 entries (1140 list items, 442 table rows) and 84 reports.
 
 ## By class
 
@@ -13,14 +13,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-bug` | 144 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 656 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 66 | rStats.js deliberately matches R, including R's quirks |
-| `unsupported` | 31 | a feature of R that rStats.js does not offer |
+| `unsupported` | 32 | a feature of R that rStats.js does not offer |
 | `note` | 37 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1422 | not a question of a bug in R |
+| `n/a` | 1423 | not a question of a bug in R |
 | `suspected` | 93 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 59 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1581 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1582 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -60,7 +60,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 7 |  | 1 |  | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
-| Estimated marginal means, continued (1.24.0) | 15 |  | 4 | 2 | 8 |  |  | 1 |
+| Estimated marginal means, continued (1.24.0) | 16 |  | 4 | 2 | 8 |  | 1 | 1 |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 50 | 10 | 10 | 2 | 21 | 4 | 1 | 2 |
@@ -95,7 +95,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Mixed models (`mixed-models`) | 93 | 7 | 23 | 12 | 46 |  | 2 | 3 |
 | Survival analysis (`survival-analysis`) | 121 | 5 | 28 | 9 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 81 | 14 | 14 | 5 | 37 | 6 | 2 | 3 |
-| Estimated marginal means (`estimated-marginal-means`) | 50 | 6 | 11 | 5 | 23 |  | 4 | 1 |
+| Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 67 | 4 | 12 | 13 | 29 | 3 | 1 | 5 |
 | Time series (`time-series`) | 84 | 8 | 9 | 21 | 36 | 3 |  | 7 |
@@ -114,7 +114,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 459 | 60 | 112 | 39 | 220 | 13 | 7 | 8 |
 | `lme4` | 66 | 8 | 13 | 8 | 33 |  | 2 | 2 |
-| `emmeans` | 44 | 7 | 11 | 4 | 17 |  | 3 | 2 |
+| `emmeans` | 45 | 7 | 11 | 4 | 17 |  | 4 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 6 |  |  |
 | `MASS` | 33 | 4 | 10 | 5 | 11 | 2 |  | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 11 |  | 2 | 1 |
@@ -252,7 +252,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 2 |  | 6 |
 | 1.34.1 | 40 | 16 | 14 | 4 | 4 | 1 | 1 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 299 | 43 | 90 | 35 | 107 |  | 4 | 20 |
+| 1.35.1 | 300 | 43 | 90 | 35 | 107 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |

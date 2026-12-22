@@ -812,6 +812,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   let sumsZero = true;
   // interaction contrasts: exclude/include apply to each variable's own levels, positions beyond a variable's levels
   // and labels that are not its levels leaving it as it is (experiments/w148/b5/01-interaction-exclude.txt)
+  if (options.interaction !== undefined && options.exclude !== undefined && options.include !== undefined && ![options.interaction].flat().includes("poly")) throw new RangeError(`${fn}: cannot give both 'exclude' and 'include'`);
   const intAll = options.interaction === undefined ? undefined : primary.flatMap((pv) => grid.variables.find((x) => x.name === pv)!.levels.map(String));
   const intMax = options.interaction === undefined ? 0 : Math.max(0, ...primary.map((pv) => grid.variables.find((x) => x.name === pv)!.levels.length));
   const intOpts = (levels: readonly string[]): ContrastOptions => {

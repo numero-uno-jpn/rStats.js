@@ -1,4 +1,4 @@
-// A covariate kept as a factor (covKeep) that is nested in A:B (D1230, found resolved in 1.48.0 B5): emmeans averages
+// A covariate kept as a factor (covKeep) that is nested in A:B (D1230, the lm cases match R in 1.48.0 B5; D1230 stays for the emmip probe): emmeans averages
 // over each cell's own values. R's values: experiments/w148/b5/07-covkeep-nested.R (.txt).
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
