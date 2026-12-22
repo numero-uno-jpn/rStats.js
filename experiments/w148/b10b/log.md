@@ -24,3 +24,6 @@ D0834 の文を直した (層・計数過程は対応、クラスターは未対
 
 ## 試験
 test/survfitCoxStrata.test.ts (5 件)、fuzz135-survival・debug144-survival・fix135-survival・formula122・coxphId146・coxphExact・levels1451・iptwEdge・fuzz1351-gaps-surv・demo は通る。全体の試験は最後に 1 回 (下)。
+
+## 全体の試験 (最後のコミットの前の状態)
+2 失敗 (1206 ファイル・14311 件中): fuzz1351-regression-tobit と tdroc119Edge の「small adjusted p-values」。どちらも負荷 (load average 約 36) による時間切れで、単独で再実行すると両方通った (47 件)。コードの直しは不要。
