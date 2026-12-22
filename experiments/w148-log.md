@@ -143,3 +143,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   短い系列を forecast 9.1.0 に合わせた (n 9〜22 × AIC・BIC・AICc で n=9 以外一致、it.fails 4 件を it に、D1555 は matched)、ets AAN で alpha を固定したときの止まりは
   rStats.js の誤りで直した (開始点を足し、対数尤度は R 以上)、stlm の季節の etsModel は R の警告で落とす、1 つの値の autoArima は R と同じ ARIMA(0,0,0)。差異 D1592・
   D1593 (どちらも R に合わせない)。日本語は私が訳した。**これで 1.48.0 の機能の塊はすべて取り込み済み。** 次は P9a (CHANGELOG・警告のカタログ・契約) → P9b (日本語の API)。
+- **P9a を取り込んだ** (merge 4c31f071a、Sonnet 5.5 で 46 分、全体の試験 14429 件で失敗 0): CHANGELOG 1.48.0 の節、新しい警告 24 種の 8 言語のカタログ (forecast 9.1.0 の文の 6 件の訳も直した、warning:audit で訳のない警告 0)、rStats-CS の契約 (不一致 194 → 0、新しい 14 関数、d・p・q のベクトルの overload)。CHANGELOG の Fixed から 1.48.0 で新しいコードの 2 行 (concordance の null、recycleDpq の速い道) を消した。**P9b (日本語の API) を起動** (dev/w148-p9b、土台 5cac57902、未訳 380・stale 181)。
