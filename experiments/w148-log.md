@@ -133,3 +133,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   tdroc119Edge、単独で通る)。取り込みの後は関係する試験 564 件を流して通った (全体の試験は P9 で Node 24・22 で流す)。判断待ち 2 件は推奨どおり (newdata に層の変数が
   あるときはエラー、strata は行ごとの名前)。**残り (閉じる):** id ごとの曲線、summary の censored の選択。[ja-todo]: デモの題は haiku ($0.0057)、D0834 は haiku が
   inline code を 1 つ落としたので手で。
+- **ユーザーの決定 (2026-12-22 夕方): token は潤沢になったので外部委託 (OpenRouter の haiku) はしない。** 訳は Claude か Sonnet のエージェント。[ja-todo] の決まりはそのまま (取り込みのときに Claude が訳す)。
