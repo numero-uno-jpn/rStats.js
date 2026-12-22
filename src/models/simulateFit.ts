@@ -86,7 +86,7 @@ function gaussian(fitted: readonly number[], deviance: number, df: number, weigh
 
 /**
  * Simulated responses from a linear model fit: the fitted values plus normal errors with the residual variance (divided
- * by the weights of a weighted fit). Equivalent to R's `simulate()` of an `lm`.
+ * by the weights of a weighted fit). Equivalent to R's `simulate.lm()`.
  *
  * @param fit Result returned by {@link lm}.
  * @param options See {@link SimulateFitOptions}.
@@ -111,11 +111,11 @@ export function simulateLm(fit: LmResult, options: SimulateFitOptions = {}): Fit
 }
 
 /**
- * Simulated responses from a generalized linear model fit. Equivalent to R's `simulate()` of a `glm` (and, with
- * `MASS::glm.nb`'s theta, of a negative binomial fit). Supported families: gaussian (normal errors with the dispersion
- * divided by the prior weights), poisson (prior weights ignored, with a warning), binomial (sizes = the prior weights;
- * the result is the proportion of successes, also for a two-column response, where R returns the two columns) and
- * the negative binomial of {@link glmNb} (`rnegbin` at the fitted theta).
+ * Simulated responses from a generalized linear model fit, also of {@link glmNb}'s (at its theta). Equivalent to R's `simulate.lm()`.
+ * R's `simulate()` of a `glm` is this function. Supported families: gaussian (normal errors with the dispersion divided
+ * by the prior weights), poisson (prior weights ignored, with a warning), binomial (sizes = the prior weights; the
+ * result is the proportion of successes, also for a two-column response, where R returns the two columns) and the
+ * negative binomial of {@link glmNb} (`rnegbin` at the fitted theta).
  *
  * @param fit Result returned by {@link glm} or {@link glmNb}.
  * @param options See {@link SimulateFitOptions}.

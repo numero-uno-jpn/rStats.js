@@ -13,7 +13,7 @@ import type { Vectorizable } from "../internal/vectorize.js";
 
 /**
  * Random numbers from the negative binomial distribution with mean `mu` and variance `mu + mu^2 / theta`, made as in MASS:
- * a Poisson variate with mean `mu G / theta`, `G` a gamma variate of shape `theta`. Equivalent to R's `MASS::rnegbin()`.
+ * a Poisson variate with mean `mu G / theta`, `G` a gamma variate of shape `theta`. Equivalent to `MASS::rnegbin()` in R.
  * (`rnbinom(n, size = theta, mu = mu)` is the same distribution drawn another way, so its numbers differ.)
  *
  * All the gamma variates are drawn first, then all the Poisson variates, as R does. `mu` and `theta` may be arrays,

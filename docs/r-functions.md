@@ -217,6 +217,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
 | `se.contrast()` | `seContrast` | The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of rows, or as columns of weights on the rows. |
+| `simulate.lm()` | `simulateGlm` | Simulated responses from a generalized linear model fit, also of `glmNb`'s. |
+| `simulate.lm()` | `simulateLm` | Simulated responses from a linear model fit: the fitted values plus normal errors with the residual variance. |
 | `ordinal::slice.clm()` | `clmSlice` | Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood on a grid within `lambda` conditional standard errors of the estimate, the others held at their estimates, with the quadratic approximation. |
 | `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
 | `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
@@ -529,6 +531,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `rlogis()` | `rlogis` | Random numbers from the logistic distribution. |
 | `rmultinom()` | `rmultinom` | Random vectors from the multinomial distribution. |
 | `rnbinom()` | `rnbinom` | Random numbers from the negative binomial distribution. |
+| `MASS::rnegbin()` | `rnegbin` | Random numbers from the negative binomial distribution with mean `mu` and variance `mu + mu^2 / theta`, made as in MASS: a Poisson variate with mean `mu G / theta`, `G` a gamma variate of shape `theta`. |
 | `RNGkind()` | `RNGkind` | Reads or changes the kinds of random number generation. |
 | `rnorm()` | `rnorm` | Random numbers from the normal distribution. |
 | `extraDistr::rpareto()` | `rpareto` | Random numbers from the Pareto distribution. |
