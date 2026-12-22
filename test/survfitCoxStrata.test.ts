@@ -60,3 +60,34 @@ describe("survfitCoxph strata and counting process", () => {
     expect(cmp.failures.slice(0, 15)).toEqual([]);
   });
 });
+
+describe("survfitCoxph strata and start: the array form and the limits", () => {
+  const time = [5, 3, 8, 1, 9, 4, 7, 2, 6, 10, 3, 5], status = [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0];
+  const x = [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0];
+  const g = ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"];
+  it("the array form with strata equals the formula form", () => {
+    const fit = coxph("Surv(t, s) ~ x + strata(g)", { t: time, s: status, x, g });
+    const a = survfitCoxph(fit, { newdata: { x: [0, 1] } });
+    const b = survfitCoxph(time, status, x.map((v) => [v]), { strata: g, newdata: [[0], [1]] });
+    expect(b.surv).toEqual(a.surv);
+    expect(b.strata).toEqual(["a", "a", "a", "a", "b", "b", "b", "c", "c", "c", "c"]);
+    expect(b.strataSummary!.map((s) => s.records)).toEqual([4, 4, 4]);
+    expect(b.median.length).toBe(6); // 2 curves times 3 strata
+  });
+  it("a fit without strata keeps its shape", () => {
+    const r = survfitCoxph(time, status, x.map((v) => [v]));
+    expect(r.strata).toBeUndefined();
+    expect(r.strataSummary).toBeUndefined();
+    expect(r.median.length).toBe(1);
+  });
+  it("newdata that names the strata variable is refused", () => {
+    const fit = coxph("Surv(t, s) ~ x + strata(g)", { t: time, s: status, x, g });
+    expect(() => survfitCoxph(fit, { newdata: { x: [0, 1], g: ["a", "b"] } })).toThrow(/strata variable/);
+  });
+  it("the first interval of a stratum may start after 0 (start)", () => {
+    const r = survfitCoxph([4, 6, 7, 9], [1, 1, 1, 0], [[0], [1], [0], [1]], { start: [0, 2, 3, 3], strata: ["u", "u", "v", "v"], newdata: [[0]] });
+    expect(r.strata).toEqual(["u", "u", "v", "v"]);
+    expect(r.nRisk).toEqual([2, 1, 2, 1]);
+    expect(r.surv[0]!.every((v) => v >= 0 && v <= 1)).toBe(true);
+  });
+});
