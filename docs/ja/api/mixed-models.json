@@ -732,8 +732,7 @@
   "GlmerOptions#summary": {
     "hash": "1cba03f33d41",
     "en": "Options of {@link glmer}. Only the keys below are accepted: R's `na.action` (see `naAction`), `verbose` and\n`devFunOnly` give the Error `glmer: argument '<key>' is not supported`, any\nother key a RangeError (a key whose value is `undefined` included).",
-    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `subset`、`na.action`、`control`、\n`verbose`、`devFunOnly`、`mustart`、`etastart` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。",
-    "stale": true
+    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `na.action` (`naAction` を参照)、`verbose`、`devFunOnly` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
   },
   "GlmerOptions.contrasts#summary": {
     "hash": "a729b039aa75",
@@ -743,12 +742,12 @@
   "GlmerOptions.control#summary": {
     "hash": "26840ecd54b1",
     "en": "lme4's glmerControl() as an object, with R's names (see {@link MixedControl}): its checking options, the\nsingular-fit check, `calc.derivs`, `check.conv.nobsmax` and `check.conv.nparmax` (whether `vcov` comes from the\nHessian and whether the singular message is given, as lme4's convergence checks) change the result; the other\noptions of lme4's optimiser are accepted and change nothing (the estimate is the exact optimum).",
-    "ja": ""
+    "ja": "lme4 の glmerControl() をオブジェクトにしたもので、名前は R と同じです ({@link MixedControl} を参照): 検査のオプション、特異な当てはめの検査、`calc.derivs`、`check.conv.nobsmax`、`check.conv.nparmax` (`vcov` をヘッセ行列から求めるかどうか、および lme4 の収束の検査のように特異のメッセージを出すかどうか) は結果を変えます。lme4 の最適化のそのほかのオプションは受け付けますが、何も変えません (推定値は厳密な最適値です)。"
   },
   "GlmerOptions.etastart#summary": {
     "hash": "6f7e1db99103",
     "en": "Starting linear predictors, as lme4's `etastart` (taken before `mustart` when both are given); as `mustart`.",
-    "ja": ""
+    "ja": "線形予測子の初期値です。lme4 の `etastart` と同じで、両方を与えたときは `mustart` より先に使います。それ以外は `mustart` と同じです。"
   },
   "GlmerOptions.family#summary": {
     "hash": "53003fbee864",
@@ -768,7 +767,7 @@
   "GlmerOptions.mustart#summary": {
     "hash": "79cd2b7a2de7",
     "en": "Starting means of the initial penalised IRLS, as lme4's `mustart` (one per row of `data`, `null` or NaN missing;\na column name is read from `data`). They change where the search begins only: the estimate is the same unless\nthe deviance has several minima.",
-    "ja": ""
+    "ja": "最初の罰則付き IRLS の平均の初期値です。lme4 の `mustart` と同じで、`data` の行ごとに 1 つです (`null` または NaN は欠測。列名を与えると `data` から読みます)。探索の出発点を変えるだけで、逸脱度に複数の極小があるのでない限り、推定値は同じです。"
   },
   "GlmerOptions.nAGQ#summary": {
     "hash": "78304762d4d0",
@@ -788,8 +787,7 @@
   "GlmerOptions.start.fixef#summary": {
     "hash": "02c667ee7f9e",
     "en": "Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). Where the\nminimisation does not finish from the start given, it is made again from glmer's own start.",
-    "ja": "固定効果の初期値です (R の `start = list(fixef = ...)`。R と同じく、nAGQ = 0 では使えません)。",
-    "stale": true
+    "ja": "固定効果の初期値です (R の `start = list(fixef = ...)`。R と同じく、nAGQ = 0 では使えません)。与えた初期値から最小化が終わらないときは、glmer 自身の初期値からやり直します。"
   },
   "GlmerOptions.start.theta#summary": {
     "hash": "67372eb592e1",
@@ -799,7 +797,7 @@
   "GlmerOptions.subset#summary": {
     "hash": "69d8df38846c",
     "en": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
-    "ja": ""
+    "ja": "使う `data` の行です。lme4 の `subset` と同じで、行ごとの真偽値、または 0 始まりの行の添字です ({@link MixedSubset} を参照)。\n当てはめはそれらの行に絞ったデータのものになり、`rows`、`naAction`、行ごとの出力は絞ったデータに対する相対的なものです。"
   },
   "GlmerOptions.weights#summary": {
     "hash": "67f27ef197f3",
@@ -809,8 +807,7 @@
   "GlmerPredictOptions#summary": {
     "hash": "9bd2a9bf756e",
     "en": "Options of {@link glmerPredict}: those of {@link LmerPredictOptions}. Only these keys are accepted:\nR's `re.form`, `allow.new.levels`, `random.only`, `se.fit`, `newparams`, `terms`, `na.action` and `naAction` give\nthe Error `glmerPredict: argument '<key>' is not supported`, any other key a RangeError.",
-    "ja": "{@link glmerPredict} のオプションです: {@link LmerPredictOptions} のものと `newoffset` です。以下のキーだけを受け付けます。\nR の `re.form`、`allow.new.levels`、`random.only`、`se.fit`、`newparams`、`terms`、`na.action`、`naAction` は、\nエラー `glmerPredict: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。",
-    "stale": true
+    "ja": "{@link glmerPredict} のオプションです: {@link LmerPredictOptions} のものです。以下のキーだけを受け付けます。\nR の `re.form`、`allow.new.levels`、`random.only`、`se.fit`、`newparams`、`terms`、`na.action`、`naAction` は、\nエラー `glmerPredict: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。"
   },
   "GlmerResult#summary": {
     "hash": "35902b7bdd2e",
@@ -1105,13 +1102,12 @@
   "LmerAnovaOptions#summary": {
     "hash": "294b8b9cbd3f",
     "en": "Options of {@link lmerAnova} for one fit. Any other key is a RangeError.",
-    "ja": "1 つの当てはめに対する {@link lmerAnova} のオプションです。R の `ddf` は、エラー `lmerAnova: argument 'ddf' is not supported` になります。\nそれ以外のキーは RangeError になります。",
-    "stale": true
+    "ja": "1 つの当てはめに対する {@link lmerAnova} のオプションです。それ以外のキーは RangeError になります。"
   },
   "LmerAnovaOptions.ddf#summary": {
     "hash": "8a5558561043",
     "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (each term's Wald F of\nKenward and Roger's adjusted covariance times their scaling λ, with their df, as lmerTest's with pbkrtest; REML fits\nonly, an Error for an ML fit as in lmerTest).",
-    "ja": ""
+    "ja": "分母の自由度です: `\"Satterthwaite\"` (既定) または `\"Kenward-Roger\"` (各項について、Kenward と Roger の調整した共分散の Wald F にその尺度化 λ を掛け、その自由度を使います。pbkrtest を使う lmerTest と同じです。REML の当てはめだけで、ML の当てはめでは lmerTest と同じくエラーです)。"
   },
   "LmerAnovaOptions.type#summary": {
     "hash": "4bca57a13dae",
@@ -1131,14 +1127,12 @@
   "LmerAnovaTable.denDF#summary": {
     "hash": "7c3647aff72e",
     "en": "R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom.",
-    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。",
-    "stale": true
+    "ja": "R の `DenDF` です: Satterthwaite (または Kenward と Roger) の分母の自由度です。"
   },
   "LmerAnovaTable.meanSq#summary": {
     "hash": "3e14e6b2fbe3",
     "en": "R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out).",
-    "ja": "R の `Mean Sq` は F σ² です。",
-    "stale": true
+    "ja": "R の `Mean Sq` です: F σ² (Kenward-Roger では lmerTest と同じく、尺度化していない Wald F に σ² を掛けたもので、pbkrtest の尺度化は除きます)。"
   },
   "LmerAnovaTable.messages#summary": {
     "hash": "f465b1aa4813",
@@ -1158,8 +1152,7 @@
   "LmerAnovaTable.sumSq#summary": {
     "hash": "d9e59ac922af",
     "en": "R's `Sum Sq`: Mean Sq NumDF.",
-    "ja": "R の `Sum Sq` は F σ² NumDF です。",
-    "stale": true
+    "ja": "R の `Sum Sq` です: Mean Sq NumDF。"
   },
   "LmerAnovaTable.terms#summary": {
     "hash": "e06c2815d464",
@@ -1264,14 +1257,12 @@
   "LmerContestF.F#summary": {
     "hash": "8ab414730c98",
     "en": "R's `F value` (with `ddf: \"Kenward-Roger\"`, the Wald F of the adjusted covariance times Kenward and Roger's scaling).",
-    "ja": "R の `F value` です。",
-    "stale": true
+    "ja": "R の `F value` です (`ddf: \"Kenward-Roger\"` では、調整した共分散の Wald F に Kenward と Roger の尺度化を掛けたもの)。"
   },
   "LmerContestF.denDF#summary": {
     "hash": "7c3647aff72e",
     "en": "R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom.",
-    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。",
-    "stale": true
+    "ja": "R の `DenDF` です: Satterthwaite (または Kenward と Roger) の分母の自由度です。"
   },
   "LmerContestF.joint#summary": {
     "hash": "9ddb336d9354",
@@ -1281,8 +1272,7 @@
   "LmerContestF.meanSq#summary": {
     "hash": "3e14e6b2fbe3",
     "en": "R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out).",
-    "ja": "R の `Mean Sq` は F σ² です。",
-    "stale": true
+    "ja": "R の `Mean Sq` です: F σ² (Kenward-Roger では lmerTest と同じく、尺度化していない Wald F に σ² を掛けたもので、pbkrtest の尺度化は除きます)。"
   },
   "LmerContestF.messages#summary": {
     "hash": "ec32d73e8d25",
@@ -1302,8 +1292,7 @@
   "LmerContestF.sumSq#summary": {
     "hash": "d9e59ac922af",
     "en": "R's `Sum Sq`: Mean Sq NumDF.",
-    "ja": "R の `Sum Sq` は F σ² NumDF です。",
-    "stale": true
+    "ja": "R の `Sum Sq` です: Mean Sq NumDF。"
   },
   "LmerContestF.warnings#summary": {
     "hash": "c87b6fca54fa",
@@ -1313,8 +1302,7 @@
   "LmerContestOptions#summary": {
     "hash": "99f58348860c",
     "en": "Options of {@link lmerContest}. R's `collect`, `checkEstimability` and `check_estimability` give the Error\n`lmerContest: argument '<key>' is not supported`, any other key a RangeError.",
-    "ja": "{@link lmerContest} のオプションです。R の `collect`、`checkEstimability`、`check_estimability`、`ddf` は、\nエラー `lmerContest: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。",
-    "stale": true
+    "ja": "{@link lmerContest} のオプションです。R の `collect`、`checkEstimability`、`check_estimability` は、エラー\n`lmerContest: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。"
   },
   "LmerContestOptions.confint#summary": {
     "hash": "4856f0cdc75b",
@@ -1324,7 +1312,7 @@
   "LmerContestOptions.ddf#summary": {
     "hash": "ae4da50033d4",
     "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
-    "ja": ""
+    "ja": "分母の自由度です: `\"Satterthwaite\"` (既定) または `\"Kenward-Roger\"` (Kenward と Roger の調整した共分散、その自由度、同時検定では F 統計量のその尺度化で、pbkrtest と同じです。REML の当てはめだけ)。"
   },
   "LmerContestOptions.joint#summary": {
     "hash": "5ccf1b591a4f",
@@ -1349,8 +1337,7 @@
   "LmerContestT.df#summary": {
     "hash": "2140711971e8",
     "en": "R's `df`: Satterthwaite's (or Kenward and Roger's) degrees of freedom.",
-    "ja": "R の `df` は、Satterthwaite の自由度です。",
-    "stale": true
+    "ja": "R の `df` です: Satterthwaite (または Kenward と Roger) の自由度です。"
   },
   "LmerContestT.estimate#summary": {
     "hash": "00c9ae961fd4",
@@ -1405,8 +1392,7 @@
   "LmerOptions#summary": {
     "hash": "54041c669a1f",
     "en": "Options of {@link lmer}. Only the keys below are accepted: R's `na.action` (see `naAction`), `verbose` and\n`devFunOnly` give the Error `lmer: argument '<key>' is not supported`, any other key a RangeError (a key whose value\nis `undefined` included).",
-    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `weights`、`offset`、`subset`、\n`na.action`、`control`、`start`、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not\nsupported` になります。それ以外のキー (値が `undefined` のものを含みます) は RangeError になります。",
-    "stale": true
+    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `na.action` (`naAction` を参照)、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
   },
   "LmerOptions.REML#summary": {
     "hash": "de481ef271e6",
@@ -1421,7 +1407,7 @@
   "LmerOptions.control#summary": {
     "hash": "6b8edee43c23",
     "en": "lme4's lmerControl() as an object, with R's names (see {@link MixedControl}): its checking options and the\nsingular-fit check change what the fit stops on, warns or tells about; the options of lme4's optimiser are\naccepted and change nothing (the estimate is the exact optimum).",
-    "ja": ""
+    "ja": "lme4 の lmerControl() をオブジェクトにしたもので、名前は R と同じです ({@link MixedControl} を参照): 検査のオプションと特異な当てはめの検査は、当てはめが何で止まるか、何を警告するか、何を知らせるかを変えます。lme4 の最適化のオプションは受け付けますが、何も変えません (推定値は厳密な最適値です)。"
   },
   "LmerOptions.levels#summary": {
     "hash": "e4863b3798a1",
@@ -1431,22 +1417,22 @@
   "LmerOptions.offset#summary": {
     "hash": "54a83f9d90f9",
     "en": "An offset added to the linear predictor, as lme4's `offset`: one number per row of `data` (`null` or NaN is\nmissing), or the name of a numeric column. `offset()` terms of the formula add to it.",
-    "ja": ""
+    "ja": "線形予測子に加えるオフセットです。lme4 の `offset` と同じで、`data` の行ごとに 1 つの数 (`null` または NaN は欠測)、または数値の列の名前です。式の `offset()` の項はそれに加算されます。"
   },
   "LmerOptions.start#summary": {
     "hash": "0b15b7696c20",
     "en": "The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the\nresult's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has\nseveral local minima.",
-    "ja": ""
+    "ja": "θ の初期値です。lme4 の `start` と同じで (`{ theta: [...] }` またはそのベクトル自体)、θ の要素ごとに 1 つの値です (結果の `theta` が並びを示します)。最小化はそこから始まり、基準に複数の局所的な極小があるのでない限り、推定値は同じです。"
   },
   "LmerOptions.subset#summary": {
     "hash": "69d8df38846c",
     "en": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
-    "ja": ""
+    "ja": "使う `data` の行です。lme4 の `subset` と同じで、行ごとの真偽値、または 0 始まりの行の添字です ({@link MixedSubset} を参照)。\n当てはめはそれらの行に絞ったデータのものになり、`rows`、`naAction`、行ごとの出力は絞ったデータに対する相対的なものです。"
   },
   "LmerOptions.weights#summary": {
     "hash": "46f5e201e740",
     "en": "Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`\n(`null` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at\nleast 0; a row of weight 0 carries no information and is left out of the likelihood (its fitted value and\nresidual are still given; lme4 counts it, so that its log-likelihood is -Infinity: D1567).",
-    "ja": ""
+    "ja": "事前の重みです。lme4 の `weights` と同じで、行 i の残差分散は σ² / w_i です。`data` の行ごとに 1 つの数 (`null` または NaN は欠測で、その行は除かれます)、または数値の列の名前です。重みは有限で 0 以上でなければなりません。重み 0 の行は情報を持たず、尤度から除かれます (その当てはめ値と残差は返します。lme4 はその行を数えるので、対数尤度は -Infinity になります: D1567)。"
   },
   "LmerPredictOptions#summary": {
     "hash": "5c5c257a4af8",
@@ -1466,7 +1452,7 @@
   "LmerPredictOptions.newoffset#summary": {
     "hash": "26b4d81d6e71",
     "en": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to the fit as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`. (R's predict ignores the `offset` argument of\nthe fit for new data, and has no `newoffset`: D0565.)",
-    "ja": ""
+    "ja": "`newdata` の行のオフセットです (行ごとに 1 つの数。既定はすべて 0)。当てはめのオフセットを配列で与えた (またはまったく与えなかった) ときに使います。当てはめにオフセットを列名で与えたときは、代わりに `newdata` のその列から読み、`newoffset` は `newdata` がないときと同じく RangeError になります。(R の predict は、新しいデータに対して当てはめの `offset` 引数を無視し、`newoffset` はありません: D0565。)"
   },
   "LmerPredictOptions.randomOnly#summary": {
     "hash": "aacd8aa5540e",
@@ -1571,8 +1557,7 @@
   "LmerResult.fitted#summary": {
     "hash": "4c3a88db6553",
     "en": "Fitted values Xβ̂ + Zb̂ (plus the offset), one per row used (R's `fitted()`).",
-    "ja": "当てはめ値 Xβ̂ + Zb̂ です。使った行ごとに 1 つあります (R の `fitted()`)。",
-    "stale": true
+    "ja": "当てはめ値 Xβ̂ + Zb̂ (オフセットを加えたもの) で、使った行ごとに 1 つです (R の `fitted()`)。"
   },
   "LmerResult.fixef#summary": {
     "hash": "7109001cba63",
@@ -1602,8 +1587,7 @@
   "LmerResult.nObs#summary": {
     "hash": "0169a7780f5f",
     "en": "Number of rows used (rows of prior weight 0 not counted).",
-    "ja": "使った行の数です。",
-    "stale": true
+    "ja": "使った行の数です (事前の重みが 0 の行は数えません)。"
   },
   "LmerResult.ranef#summary": {
     "hash": "4d9b571080c8",
@@ -1613,14 +1597,12 @@
   "LmerResult.residuals#summary": {
     "hash": "959631c634c3",
     "en": "Residuals y − fitted (R's `residuals()`, the response residuals also for a weighted fit).",
-    "ja": "残差 y − 当てはめ値 です (R の `residuals()`)。",
-    "stale": true
+    "ja": "残差 y − 当てはめ値です (R の `residuals()`。重み付きの当てはめでも応答残差です)。"
   },
   "LmerResult.rows#summary": {
     "hash": "36a76a3e25d0",
     "en": "0-based indices of the rows of `data` used (rows with a missing value in a variable of the formula dropped; rows of\nweight 0 kept). With `subset`, of the rows of the restricted data.",
-    "ja": "使った `data` の行の、0 始まりの添字です (式の変数に欠測値がある行は除きます)。",
-    "stale": true
+    "ja": "使った `data` の行の、0 始まりの添字です (式の変数に欠測値がある行は除き、重み 0 の行は残します)。`subset` を指定したときは、絞ったデータの行のものです。"
   },
   "LmerResult.sigma#summary": {
     "hash": "fd83011ddaf3",
@@ -1655,127 +1637,127 @@
   "LmerStepFixedTable#summary": {
     "hash": "2ee1337b6571",
     "en": "The fixed-effects table of {@link lmerStep}: the eliminated terms in order, then the tests of the terms of the\nfinal model that could be eliminated (not contained in another term).",
-    "ja": ""
+    "ja": "{@link lmerStep} の固定効果の表です: 除いた項を順に並べ、その後に、最終モデルの項のうち除けるもの (ほかの項に含まれていないもの) の検定が続きます。"
   },
   "LmerStepFixedTable.AIC#summary": {
     "hash": "289143d49a4d",
     "en": "`\"lm\"`: R's `AIC` of the model without the term, as extractAIC (NaN for `\"lmer\"`).",
-    "ja": ""
+    "ja": "`\"lm\"`: その項を除いたモデルの R の `AIC` です (extractAIC と同じ。`\"lmer\"` では NaN)。"
   },
   "LmerStepFixedTable.F#summary": {
     "hash": "d6426a6c8d5b",
     "en": "R's `F value`.",
-    "ja": ""
+    "ja": "R の `F value` です。"
   },
   "LmerStepFixedTable.RSS#summary": {
     "hash": "8925bb61dc5c",
     "en": "`\"lm\"`: R's `RSS`, of the model without the term (NaN for `\"lmer\"`).",
-    "ja": ""
+    "ja": "`\"lm\"`: その項を除いたモデルの R の `RSS` です (`\"lmer\"` では NaN)。"
   },
   "LmerStepFixedTable.denDF#summary": {
     "hash": "1524a66c0257",
     "en": "`\"lmer\"`: R's `DenDF`, Satterthwaite's; `\"lm\"`: the residual degrees of freedom of the model the term is dropped from.",
-    "ja": ""
+    "ja": "`\"lmer\"`: R の `DenDF` (Satterthwaite のもの)。`\"lm\"`: その項を除く元のモデルの残差の自由度です。"
   },
   "LmerStepFixedTable.eliminated#summary": {
     "hash": "4732a337e573",
     "en": "The step at which the term was eliminated (1, 2, ...), 0 for the terms kept.",
-    "ja": ""
+    "ja": "その項を除いたステップです (1、2、...)。残した項は 0 です。"
   },
   "LmerStepFixedTable.kind#summary": {
     "hash": "aff8c4ec7f83",
     "en": "`\"lmer\"`: Satterthwaite's F-tests (lmerTest's columns); `\"lm\"`: lm's drop1 F-tests (no random effects left).",
-    "ja": ""
+    "ja": "`\"lmer\"`: Satterthwaite の F 検定 (lmerTest の列)。`\"lm\"`: lm の drop1 の F 検定 (変量効果が残っていないとき) です。"
   },
   "LmerStepFixedTable.meanSq#summary": {
     "hash": "dbf6019c7f3f",
     "en": "`\"lmer\"`: R's `Mean Sq` (NaN for `\"lm\"`).",
-    "ja": ""
+    "ja": "`\"lmer\"`: R の `Mean Sq` です (`\"lm\"` では NaN)。"
   },
   "LmerStepFixedTable.numDF#summary": {
     "hash": "434fde37aa47",
     "en": "`\"lmer\"`: R's `NumDF`; `\"lm\"`: R's `Df`.",
-    "ja": ""
+    "ja": "`\"lmer\"`: R の `NumDF`。`\"lm\"`: R の `Df` です。"
   },
   "LmerStepFixedTable.pValue#summary": {
     "hash": "8678453719c6",
     "en": "R's `Pr(>F)`.",
-    "ja": ""
+    "ja": "R の `Pr(>F)` です。"
   },
   "LmerStepFixedTable.sumSq#summary": {
     "hash": "a34dde6456f4",
     "en": "`\"lmer\"`: R's `Sum Sq`; `\"lm\"`: R's `Sum of Sq`.",
-    "ja": ""
+    "ja": "`\"lmer\"`: R の `Sum Sq`。`\"lm\"`: R の `Sum of Sq` です。"
   },
   "LmerStepFixedTable.terms#summary": {
     "hash": "e237ea79b007",
     "en": "The terms (R's row names).",
-    "ja": ""
+    "ja": "項です (R の行名)。"
   },
   "LmerStepOptions#summary": {
     "hash": "500436a60817",
     "en": "Options of {@link lmerStep}.",
-    "ja": ""
+    "ja": "{@link lmerStep} のオプションです。"
   },
   "LmerStepOptions.alphaFixed#summary": {
     "hash": "152ca9d77100",
     "en": "The level above which a fixed-effects term is eliminated (default 0.05; R's `alpha.fixed`).",
-    "ja": ""
+    "ja": "これを超えると固定効果の項を除く水準です (既定は 0.05。R の `alpha.fixed`)。"
   },
   "LmerStepOptions.alphaRandom#summary": {
     "hash": "9f54035bf4db",
     "en": "The level above which a random-effects term is eliminated (default 0.1; R's `alpha.random`).",
-    "ja": ""
+    "ja": "これを超えると変量効果の項を除く水準です (既定は 0.1。R の `alpha.random`)。"
   },
   "LmerStepOptions.keep#summary": {
     "hash": "bbf4facc6537",
     "en": "Fixed-effects terms never eliminated, such as `[\"A\"]` (R's `keep`).",
-    "ja": ""
+    "ja": "除かない固定効果の項です。たとえば `[\"A\"]` (R の `keep`)。"
   },
   "LmerStepOptions.reduceFixed#summary": {
     "hash": "cd51f847bc82",
     "en": "Eliminate fixed-effects terms (default `true`; R's `reduce.fixed`).",
-    "ja": ""
+    "ja": "固定効果の項を除きます (既定は `true`。R の `reduce.fixed`)。"
   },
   "LmerStepOptions.reduceRandom#summary": {
     "hash": "e2e760308099",
     "en": "Eliminate random-effects terms (default `true`; R's `reduce.random`).",
-    "ja": ""
+    "ja": "変量効果の項を除きます (既定は `true`。R の `reduce.random`)。"
   },
   "LmerStepRandomTable#summary": {
     "hash": "aa0ec5b3ea98",
     "en": "The random-effects table of {@link lmerStep}: the rows of {@link RanovaTable} with the step at which each term was\neliminated (0: kept).",
-    "ja": ""
+    "ja": "{@link lmerStep} の変量効果の表です: {@link RanovaTable} の行に、各項を除いたステップ (0: 残した) を加えたものです。"
   },
   "LmerStepRandomTable.eliminated#summary": {
     "hash": "d672fb784a87",
     "en": "The step at which the row's term was eliminated (1, 2, ...), 0 for the terms kept; NaN in the first row.",
-    "ja": ""
+    "ja": "その行の項を除いたステップです (1、2、...)。残した項は 0 で、最初の行は NaN です。"
   },
   "LmerStepResult#summary": {
     "hash": "9412e3d8cecf",
     "en": "Result of {@link lmerStep}.",
-    "ja": ""
+    "ja": "{@link lmerStep} の結果です。"
   },
   "LmerStepResult.fixed#summary": {
     "hash": "da849dd39297",
     "en": "The backward elimination of the fixed-effects terms.",
-    "ja": ""
+    "ja": "固定効果の項の後退消去です。"
   },
   "LmerStepResult.formula#summary": {
     "hash": "61d203e27863",
     "en": "The formula of the final model (R's `get_model()`; the fixed terms first, then the random-effects terms).",
-    "ja": ""
+    "ja": "最終モデルの式です (R の `get_model()`。固定効果の項が先で、変量効果の項が続きます)。"
   },
   "LmerStepResult.messages#summary": {
     "hash": "ec32d73e8d25",
     "en": "R's messages (none so far).",
-    "ja": ""
+    "ja": "R のメッセージです (今のところありません)。"
   },
   "LmerStepResult.model#summary": {
     "hash": "56bbe7808fef",
     "en": "The final model refitted by lmer, or undefined when no random-effects term is left (fit `formula` with lm).",
-    "ja": ""
+    "ja": "lmer で当てはめ直した最終モデルです。変量効果の項が残っていないときは undefined です (`formula` を lm で当てはめてください)。"
   },
   "LmerStepResult.random#summary": {
     "hash": "b0cbb6baf0dd",
@@ -1888,7 +1870,7 @@
   "LsMeansOptions.level#summary": {
     "hash": "09d119a11108",
     "en": "The confidence level of the intervals (default 0.95).",
-    "ja": ""
+    "ja": "区間の信頼水準です (既定は 0.95)。"
   },
   "LsMeansOptions.pairwise#summary": {
     "hash": "b8bc4e04bd38",
@@ -1908,7 +1890,7 @@
   "LsMeansTable.ddf#summary": {
     "hash": "eff3d17cc456",
     "en": "The method of the degrees of freedom.",
-    "ja": ""
+    "ja": "自由度の計算方法です。"
   },
   "LsMeansTable.df#summary": {
     "hash": "d58d976f4537",
@@ -1923,7 +1905,7 @@
   "LsMeansTable.level#summary": {
     "hash": "b01d237f1ff5",
     "en": "The confidence level.",
-    "ja": ""
+    "ja": "信頼水準です。"
   },
   "LsMeansTable.lower#summary": {
     "hash": "b718ebc0b020",
@@ -1933,7 +1915,7 @@
   "LsMeansTable.messages#summary": {
     "hash": "ec32d73e8d25",
     "en": "R's messages (none so far).",
-    "ja": ""
+    "ja": "R のメッセージです (今のところありません)。"
   },
   "LsMeansTable.pValue#summary": {
     "hash": "be74ebb5b0db",
@@ -1943,7 +1925,7 @@
   "LsMeansTable.stdError#summary": {
     "hash": "8db1bc430681",
     "en": "R's `Std. Error`.",
-    "ja": ""
+    "ja": "R の `Std. Error` です。"
   },
   "LsMeansTable.tValue#summary": {
     "hash": "34d21f1a1a8d",
@@ -2723,7 +2705,7 @@
   "RanovaTable.AIC#summary": {
     "hash": "3cb9f11ead6a",
     "en": "Akaike's information criterion, −2 logLik + 2 npar.",
-    "ja": ""
+    "ja": "Akaike の情報量規準で、−2 対数尤度 + 2 npar です。"
   },
   "RanovaTable.Df#summary": {
     "hash": "95feed4b1078",
@@ -2743,12 +2725,12 @@
   "RanovaTable.messages#summary": {
     "hash": "ec32d73e8d25",
     "en": "R's messages (none so far).",
-    "ja": ""
+    "ja": "R のメッセージです (今のところありません)。"
   },
   "RanovaTable.npar#summary": {
     "hash": "1c8cf72c3ffc",
     "en": "The number of parameters of each model (fixed effects, θ and σ).",
-    "ja": ""
+    "ja": "モデルごとのパラメータの数です (固定効果、θ、σ)。"
   },
   "RanovaTable.pValue#summary": {
     "hash": "af8dc6dc75ff",
@@ -3288,12 +3270,12 @@
   "lmerStep#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "lmerStep#@param fit": {
     "hash": "3d029ca65b0f",
     "en": "A result of {@link lmer} (the object it returned, not a copy).",
-    "ja": ""
+    "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerStep#@param options": {
     "hash": "0ffe6dd8a2ab",
@@ -3335,12 +3317,12 @@
   "lsMeans#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "lsMeans#@param fit": {
     "hash": "3d029ca65b0f",
     "en": "A result of {@link lmer} (the object it returned, not a copy).",
-    "ja": ""
+    "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lsMeans#@param options": {
     "hash": "38c44e484b17",
@@ -3360,12 +3342,12 @@
   "ranova#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "ranova#@param fit": {
     "hash": "3d029ca65b0f",
     "en": "A result of {@link lmer} (the object it returned, not a copy).",
-    "ja": ""
+    "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "ranova#@param options": {
     "hash": "2d1f874a6919",
