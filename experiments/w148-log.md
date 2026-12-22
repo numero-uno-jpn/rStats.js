@@ -108,3 +108,8 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   **残り (1.48.0 の外へ):** fisher.test の hybrid (数日)、ScheffeTest の複数の項 (式とデータの入口、半日)、power.williams.test (R に見つからない)、logcondens の平滑化、
   boot_log_TOST (1 日、R の出力は実験 10)、digitsRank の正確な区間、found.md の B2 の 3 項 (mcr の Theil-Sen、free1way の mu、R018)。
 - B2 の後の全体の試験 (32a2d1343): 14104 件で失敗 0。
+- **B6 を取り込んだ** (merge 04411a43f、Sonnet 5.5 で 32 分・tool 120 回・約 24 万 token)。済み: confintRma の type "HT" (1e-9)、leave1outRmaMh・cumulRmaMh
+  (新しい export、9 の当てはめで 1e-9、デモの例 2 つ)、rma.mv の cvvc (TRUE と "varcor"、3e-3)、dist "gcd" (正確な測地線。R の距離は WGS84 の測地線と 3e-5 まで違い、
+  規則は実験 3 回で分からず: D1586)。差異 D1586・D1587、D0884 を書き直し。[ja-todo] は haiku ($0.0080、道具がデモの題も訳すようにした)。判断待ち 4 件は推奨どおり
+  (order は R の並べ替えキーの意味、名前 leave1outRmaMh・cumulRmaMh、gcd は正確な測地線、suspected の 4 件 (D1518・D1064・D1066・D1496) はこの版では触らない)。
+  **残り (1.48.0 の外へ):** cvvc "varcov"、rma.uni の leave1out・cumul (既にあるか確かめる)、R の gcd の式、手引き。
