@@ -33,3 +33,4 @@
 ## Whole test (first run, 2 failures, both fixed)
 - test/unknownOptions.test.ts: the generated check (option-keys.mjs --write) moved from the old body to the new wrapper (26 files); written.
 - test/thresholds.test.ts: line numbers of src/distributions anchors shifted by the overloads; mapped by the diff (186 numbers), anchors unchanged.
+- Whole test after the last commit: 1206 files passed, 14416 tests passed, 0 failed.
