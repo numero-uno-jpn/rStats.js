@@ -783,7 +783,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     if (typeof options.simple !== "string" && options.simple.some((x) => typeof x !== "string")) {
       const sets = options.simple.map((x) => (typeof x === "string" ? [x] : [...x]));
       if (sets.length === 0 || sets.some((st) => st.length === 0)) throw new RangeError(`${fn}: 'simple' needs at least one variable in each set`);
-      const bound = bindSimple(sets.map((st) => contrast(grid, method, { ...options, simple: st, combine: undefined })));
+      const bound = bindSimple(sets.map((st) => contrast(grid, method, { ...omitCombine(options), simple: st })));
       return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
     }
     const simple = typeof options.simple === "string" ? [options.simple] : [...(options.simple as readonly string[])];
@@ -792,7 +792,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     // 12-contrast-simple-each.txt); one variable: its contrasts. It was an error, an empty table before 1.47.0
     if (simple.length === 1 && simple[0] === "each" && !names.includes("each")) {
       if (names.length <= 1) return contrast(grid, method, { ...options, simple: names });
-      const bound = bindSimple(names.map((v) => contrast(grid, method, { ...options, simple: v, combine: undefined })));
+      const bound = bindSimple(names.map((v) => contrast(grid, method, { ...omitCombine(options), simple: v })));
       return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
     }
     // (a name that is not a variable of the grid: an error, not the empty table of R, whose by is then all the
@@ -836,7 +836,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
         const v = grid.variables.find((x) => x.name === pv)!;
         const lv = v.levels.map(String);
         if (options.exclude === undefined && options.include === undefined) return methodCoefficients(fn, methods[j]!, lv, options);
-        const inc = includedLevels(fn, lv, options.exclude !== undefined ? { exclude: options.exclude } : { include: options.include }, new Set(intAll), intMax);
+        const inc = includedLevels(fn, lv, options.exclude !== undefined ? { exclude: options.exclude } : { include: options.include! }, new Set(intAll), intMax);
         return inc === undefined ? methodCoefficients(fn, methods[j]!, lv, options) : subsetCoefficients(fn, methods[j]!, lv, inc, intOpts(lv));
       });
       labelVars = primary.map((pv, j) => `${pv}_${methods[j]}`);
@@ -933,6 +933,12 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
   else delete (result as Partial<EmmGrid>).stillOn;
   return inheritUsage(result, [grid]);
+}
+
+/** The options without `combine` */
+function omitCombine(o: ContrastOptions): ContrastOptions {
+  const { combine: _c, ...rest } = o;
+  return rest;
 }
 
 /**
