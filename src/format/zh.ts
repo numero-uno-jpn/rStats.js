@@ -256,6 +256,7 @@ const labels: Record<string, string> = {
   exactFit: "精确拟合",
   nStart: "起始人数",
   nMax: "n 的最大值",
+  nId: "id 的数量",
   cumhaz: "累积风险",
   cumulativeIncidence: "累积发生率",
   survProb: "生存概率",

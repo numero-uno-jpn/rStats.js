@@ -507,18 +507,18 @@
   }
  ],
  "totals": {
-  "functions": 849,
-  "uncoveredFunctions": 1,
-  "keys": 3155,
-  "uncoveredKeys": 6,
-  "values": 2169,
-  "uncoveredValues": 6,
-  "pairs": 508451,
-  "uncoveredPairs": 86575,
+  "functions": 848,
+  "uncoveredFunctions": 0,
+  "keys": 3149,
+  "uncoveredKeys": 0,
+  "values": 2163,
+  "uncoveredValues": 0,
+  "pairs": 507805,
+  "uncoveredPairs": 85929,
   "triples": 192297,
   "uncoveredTriples": 56598,
-  "axisGaps": 3449,
-  "functionsWithAxisGaps": 607
+  "axisGaps": 3434,
+  "functionsWithAxisGaps": 606
  },
  "areas": {
   "causal": {
@@ -704,18 +704,18 @@
    "functionsWithAxisGaps": 18
   },
   "tests": {
-   "functions": 278,
-   "uncoveredFunctions": 1,
-   "keys": 1160,
-   "uncoveredKeys": 6,
-   "values": 1049,
-   "uncoveredValues": 6,
-   "pairs": 181464,
-   "uncoveredPairs": 48708,
+   "functions": 277,
+   "uncoveredFunctions": 0,
+   "keys": 1154,
+   "uncoveredKeys": 0,
+   "values": 1043,
+   "uncoveredValues": 0,
+   "pairs": 180818,
+   "uncoveredPairs": 48062,
    "triples": 55296,
    "uncoveredTriples": 20245,
-   "axisGaps": 1498,
-   "functionsWithAxisGaps": 235
+   "axisGaps": 1483,
+   "functionsWithAxisGaps": 234
   },
   "timeseries": {
    "functions": 94,
@@ -1073,67 +1073,9 @@
  "factorFiles": [],
  "problems": [],
  "uncovered": {
-  "functions": [
-   "concordance"
-  ],
-  "options": [
-   [
-    "concordance",
-    "reverse"
-   ],
-   [
-    "concordance",
-    "weights"
-   ],
-   [
-    "concordance",
-    "strata"
-   ],
-   [
-    "survfitCoxph",
-    "scale"
-   ],
-   [
-    "survreg",
-    "robust"
-   ],
-   [
-    "survreg",
-    "cluster"
-   ]
-  ],
-  "values": [
-   [
-    "coxphResiduals",
-    "type",
-    "deviance"
-   ],
-   [
-    "coxphResiduals",
-    "type",
-    "martingale"
-   ],
-   [
-    "coxphResiduals",
-    "type",
-    "partial"
-   ],
-   [
-    "coxphResiduals",
-    "type",
-    "scaledsch"
-   ],
-   [
-    "coxphResiduals",
-    "type",
-    "schoenfeld"
-   ],
-   [
-    "survfitCoxph",
-    "ties",
-    "exact"
-   ]
-  ]
+  "functions": [],
+  "options": [],
+  "values": []
  },
  "combos": {
   "pairs": {
@@ -1948,10 +1890,6 @@
    "cochranQTest": [
     8,
     "f74b64067dff"
-   ],
-   "concordance": [
-    646,
-    "31cbc779022e"
    ],
    "confint": [
     134,
@@ -25951,64 +25889,6 @@
     "uncovered": 0
    }
   },
-  "concordance": {
-   "area": "tests",
-   "r": [
-    "survival::concordance"
-   ],
-   "direct": 0,
-   "via": 0,
-   "keys": {
-    "reverse": 0,
-    "weights": 0,
-    "strata": 0
-   },
-   "values": {},
-   "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
-    "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "weights0": 0,
-    "weightsExtreme": 0,
-    "weightsFrac": 0,
-    "optionsCombined": 0
-   },
-   "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "weights0",
-    "weightsExtreme",
-    "weightsFrac",
-    "optionsCombined"
-   ],
-   "factors": 18,
-   "groups": 0,
-   "pairs": {
-    "total": 646,
-    "uncovered": 646
-   },
-   "triples": {
-    "total": 0,
-    "uncovered": 0
-   }
-  },
   "confint": {
    "area": "tests",
    "r": [
@@ -26517,13 +26397,8 @@
     "collapse": 46
    },
    "values": {
-    "type=deviance": 0,
     "type=dfbeta": 22,
     "type=dfbetas": 18,
-    "type=martingale": 0,
-    "type=partial": 0,
-    "type=scaledsch": 0,
-    "type=schoenfeld": 0,
     "type=score": 20
    },
    "axes": {
@@ -36490,7 +36365,6 @@
     "confType": 97,
     "confInt": 82,
     "times": 14,
-    "scale": 0,
     "ties": 103,
     "weights": 150,
     "init": 13,
@@ -36509,8 +36383,7 @@
     "confType=none": 22,
     "confType=plain": 30,
     "ties=breslow": 9,
-    "ties=efron": 10,
-    "ties=exact": 0
+    "ties=efron": 10
    },
    "axes": {
     "na": 0,
@@ -36618,7 +36491,6 @@
     "df": 62,
     "parms": 60,
     "control": 93,
-    "robust": 0,
     "control.maxiter": 93,
     "control.relTolerance": 93,
     "control.tolerChol": 93,
@@ -36626,7 +36498,6 @@
     "time2": 72,
     "offset": 90,
     "strata": 73,
-    "cluster": 0,
     "intercept": 71
    },
    "values": {

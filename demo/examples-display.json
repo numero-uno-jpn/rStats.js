@@ -875,6 +875,10 @@
   "code": "const sbp = [152, 148, 155, 140, 137, 143, 160, 157, 163, 147, 143, 150, 150, 153, 147, 141, 143, 138, 151, 154, 149, 148, 150, 145, 158, 161, 156, 151, 149, 154, 147, 144, 150, 145, 146, 144];\nconst clinic = Array.from({ length: 36 }, (_, i) => Math.floor(i / 6) + 1);\nconst d = { sbp, treat: clinic.map((c) => (c <= 3 ? 1 : 0)), post: Array.from({ length: 36 }, (_, i) => Math.floor(i / 3) % 2) };\nconst f = lm(\"sbp ~ treat * post\", d);\nconst v = vcovCL(f, { cluster: clinic });\nconst ct = coeftest(f, { vcov: v });\nconst ci = coefci(f, { vcov: v, parm: \"treat:post\" });\nci;",
   "values": "[...ct.estimate, ...ct.stdError, ...ct.statistic, ...ct.pValue, ci.lower[0], ci.upper[0], ...coeftest(f, { vcov: (g) => vcovHC(g) }).stdError]"
  },
+ "concordance": {
+  "code": "const time = [12, 8, 20, 15, 7, 5, 30, 22, 18, 9, 25, 14, 10, 10, 28, 19, 16, 6, 21, 13, 9, 4, 26, 17];\nconst status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1];\nconst age = [61, 55, 48, 70, 66, 59, 45, 52, 63, 68, 50, 57, 64, 64, 47, 53, 58, 72, 49, 60, 67, 71, 46, 56];\nconst c1 = concordance(time, status, age);\nconst fit = coxph(time, status, age.map((v) => [v]));\nconst c2 = concordance(fit);\nc2;",
+  "values": "[c1.concordance, c1.count.concordant, c1.count.discordant, c1.count.tiedX, c1.count.tiedY, c1.count.tiedXY, c1.std, c2.concordance, c2.std]"
+ },
  "coxph-cluster": {
   "code": "const time = [12, 8, 20, 15, 7, 5, 30, 22, 18, 9, 25, 14, 10, 10, 28, 19, 16, 6, 21, 13, 9, 4, 26, 17];\nconst status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1];\nconst coated = time.map((_, i) => (i % 2 === 0 ? 1 : 0));\nconst patient = time.map((_, i) => Math.floor(i / 2) + 1);\nconst cox = coxph(time, status, coated.map((v) => [v]), { cluster: patient });\ncox;",
   "values": "[...cox.coefficients, ...cox.se, ...cox.robustSe, ...cox.z, ...cox.p, ...cox.lower, ...cox.upper]"

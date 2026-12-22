@@ -7,10 +7,6 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
-
-- Added `concordance` (survival's concordance with its counts and variance); see experiments/w148/b4/changelog-lines.md for the b4 block.
-
 ## 1.47.0 - 2026-12-21
 
 The release that finishes, for now, what was known to be left undone (the plan briefs/w147/completion-plan.ja.md and

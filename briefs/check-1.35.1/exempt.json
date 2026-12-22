@@ -11,7 +11,12 @@
     "  options with \"combinations\": true leave out every pair and triple of the option's factor too (1.48.0 B3b)",
     "  combos     [{ \"fn\": export, \"levels\": { factor: level or \"*\" (any level), ... two or more }, \"reason\": ... }]"
   ],
-  "functions": [],
+  "functions": [
+    {
+      "fn": "concordance",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    }
+  ],
   "options": [
     {
       "fn": "naiveBayes",
@@ -760,6 +765,36 @@
       "key": "control.nAGQ0initStep",
       "combinations": true,
       "reason": "whether lme4 starts with an nAGQ = 0 optimisation: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "concordance",
+      "key": "reverse",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "concordance",
+      "key": "strata",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "concordance",
+      "key": "weights",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survreg",
+      "key": "cluster",
+      "reason": "compared with R in the fixture survregCluster (oracle/survregcluster.R, test/survregCluster.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survreg",
+      "key": "robust",
+      "reason": "compared with R in the fixture survregCluster (oracle/survregcluster.R, test/survregCluster.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "scale",
+      "reason": "a change of the time unit (time, median and the times of `at` divided by scale, as R's summary.survfit's scale): checked against the unscaled fit in test/coxphExact.test.ts (1.48.0 B4)"
     }
   ],
   "values": [
@@ -1062,6 +1097,42 @@
       "key": "family.family",
       "value": "negative.binomial",
       "reason": "rStats.js's geeglm refuses the negative.binomial family (\"the negative.binomial family is not available in geeglm\"): 1.42.0 added the family for glm and glmNb only; the family under glm is compared (experiments/fuzz1351-regression-glmnb.R)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "deviance",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "martingale",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "partial",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "scaledsch",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "schoenfeld",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "ties",
+      "value": "exact",
+      "reason": "compared with R in the fixture coxphExact (oracle/coxphexact.R, test/coxphExact.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
     }
   ],
   "axes": [

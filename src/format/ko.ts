@@ -256,6 +256,7 @@ const labels: Record<string, string> = {
   exactFit: "완전 적합",
   nStart: "시작 시점의 n",
   nMax: "n의 최대값",
+  nId: "id의 수",
   cumhaz: "누적 위험",
   cumulativeIncidence: "누적 발생률",
   survProb: "생존 확률",

@@ -256,6 +256,7 @@ const labels: Record<string, string> = {
   exactFit: "ajustement exact",
   nStart: "n au départ",
   nMax: "n maximal",
+  nId: "nombre d'identifiants",
   cumhaz: "risque cumulé",
   cumulativeIncidence: "incidence cumulée",
   survProb: "probabilité de survie",
