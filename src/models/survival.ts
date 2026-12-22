@@ -187,6 +187,8 @@ export interface SurvfitResult extends NaActionResult {
   records: number[];
   /** Per stratum: the largest number at risk (summary table). */
   nMax: number[];
+  /** With `id`: the number of subjects of each curve (R's `n.id`, which the table has in place of `n.max`); NaN without `id`. */
+  nId: number[];
   /** Per stratum: the number at risk at the first time (summary table). */
   nStart: number[];
   /** Per stratum: the weighted total number of events (summary table). */
@@ -662,7 +664,7 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
   const a2=(1-confInt)/2, z=a2<1e-8?qnorm(a2,{lowerTail:false}):qnorm(1-a2);
   const stdErr:number[]=[];
   const out: SurvfitResult = {strata:[],time:[],nRisk:[],nEvent:[],nCensor:[],surv:[],stdErr,stdError:stdErr,
-    lower:[],upper:[],cumhaz:[],stdChaz:[],logse:!robust||ctype===2,n:[],records:[],nMax:[],nStart:[],events:[],
+    lower:[],upper:[],cumhaz:[],stdChaz:[],logse:!robust||ctype===2,n:[],records:[],nMax:[],nId:[],nStart:[],events:[],
     rmean:[],seRmean:[],median:[],medianRows:names,table:{colNames:[],rowNames:names,table:[]},warnings:[]};
   if(weights!==undefined) out.counts={nRisk:[],nEvent:[],nCensor:[]};
   const tableRows:number[][]=[];
@@ -845,6 +847,7 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
     const tt=out.time.slice(start), ss=out.surv.slice(start), ll=out.lower.slice(start), uu=out.upper.slice(start);
     out.median.push([curveMedian(tt,ss),confType==="none"?NaN:curveMedian(tt,ll),confType==="none"?NaN:curveMedian(tt,uu)]);
     out.n.push(records);out.records.push(records);
+    out.nId.push(subjectRows === undefined ? NaN : subjectRows.size);
     const risks=out.nRisk.slice(start);out.nMax.push(maxOf(risks));out.nStart.push(risks[0]??0);
     out.events.push(rows.reduce((v,o)=>v+ (o.event?o.weight:0),0));
     const tau= rmean==="none"?NaN:rmean==="common"?maxOf(allTimes):rmean==="individual"?maxTime:rmean;
@@ -898,12 +901,12 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
     const meanValue=noMean?NaN:area, meanSe=noMean?NaN:Math.sqrt(varianceScaled)*timeScale;
     out.rmean.push(rmean==="none"?NaN:meanValue);out.seRmean.push(rmean==="none"?NaN:meanSe);
     tableRows.push(rmean==="none"
-      ? (confType==="none"?[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,out.median[g]![0]!]
-        :[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!])
-      : (confType==="none"?[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!]
-        :[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!]));
+      ? (confType==="none"?[records,(id === undefined ? out.nMax[g]! : out.nId[g]!),out.nStart[g]!,out.events[g]!,out.median[g]![0]!]
+        :[records,(id === undefined ? out.nMax[g]! : out.nId[g]!),out.nStart[g]!,out.events[g]!,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!])
+      : (confType==="none"?[records,(id === undefined ? out.nMax[g]! : out.nId[g]!),out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!]
+        :[records,(id === undefined ? out.nMax[g]! : out.nId[g]!),out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!]));
   }
-  out.table={colNames:[...(rmean==="none"?["records","n.max","n.start","events","median"]:["records","n.max","n.start","events","rmean","se(rmean)","median"]),
+  out.table={colNames:[...(rmean==="none"?["records",id === undefined ? "n.max" : "n.id","n.start","events","median"]:["records",id === undefined ? "n.max" : "n.id","n.start","events","rmean","se(rmean)","median"]),
     ...(confType==="none"?[]:[`${confInt}LCL`,`${confInt}UCL`])],rowNames:names,table:tableRows};
   if (scale !== 1) {
     // summary(fit, scale)'s division of the times (the counts, curves and hazards unchanged)

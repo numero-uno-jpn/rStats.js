@@ -43,8 +43,8 @@ const CALLS: Record<string, FuzzCall> = {
       return {
         time: f.time, "n.risk": f.nRisk, "n.event": f.nEvent, "n.censor": f.nCensor, surv: f.surv, "std.err": f.stdErr,
         lower: none ? [] : f.lower, upper: none ? [] : f.upper, cumhaz: f.cumhaz, "std.chaz": f.stdChaz, strata: single ? [] : f.strata,
-        // (R's table has n.id in place of n.max with id; rStats.js has no n.id: D1007)
-        records: f.records, "n.max": f.nMax, "n.id": f.nMax, "n.start": f.nStart, events: f.events,
+        // (R's table has n.id in place of n.max with id, 1.48.0)
+        records: f.records, "n.max": f.nMax, "n.id": f.nId, "n.start": f.nStart, events: f.events,
         median: f.median.map((r) => r[0]), lcl: f.median.map((r) => r[1]), ucl: f.median.map((r) => r[2]),
         rmean: f.rmean, "se.rmean": f.seRmean, warnings: f.warnings,
       };
@@ -164,7 +164,6 @@ const UNBOUNDED = "D0987, D0657: the likelihood has no maximum (an event alone, 
 const NOT_CONVERGED = "D0485: R's fit did not converge (\"Ran out of iterations\" or \"coefficient may be infinite\", a likelihood without a maximum): the iterations of R and rStats.js agree to 1e-12 for the first steps and part where the information becomes singular as the coefficients run off (experiments/check135-survival-probe2.R), so the coefficients and all that derives from them are where each stopped";
 const KNOWN: KnownFuzz[] = [
   // survfit
-  { fn: "survfit", when: (c) => "n.id" in rValue(c), reason: "D1007: with id, R's summary table has n.id (the number of subjects) in place of n.max; rStats.js's table keeps n.max (the largest number at risk)" },
   { fn: "survfit", when: (c) => nonInteger(c) && c.opts.stype === 2, reason: "D0628: non-integer weights with stype 2 (robust variance) are not supported (an error); R gives a value" },
   { fn: "survfit", when: rError(/Truncation point/), reason: "D0630: a numeric rmean before the first time: R stops, rStats.js gives the area (survival 1 there)" },
   // survdiff
