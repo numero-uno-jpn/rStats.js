@@ -122,3 +122,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **ユーザーの決定 (2026-12-22): 1.48.0 の残りを絞る。** 各塊の「残り」のうち、glmer の極端な入力、confintLmer の sig01、層と計数過程の Cox からの survfit、
   d・p・q の使い回し、R018 と、元の B8 のうち found.md の時系列の件だけを入れ、ほかはすべて「対応しない」で閉じる (元の B8 の 9 項目と A2 の網羅の軸も)。
   新しい塊 B10a (混合 2 件と R018)・B10b (survfit)・B10c (d・p・q)・B10d (時系列) の依頼文を書いた (briefs/w148/plan.ja.md の末尾)。
+- B1 の後の全体の試験: 14305 件のうち失敗 1 (fuzz1351-mixed-w148-post-large の 120 秒の時間切れ、単独で約 70 秒)。この試験の上限を 400 秒にした。
