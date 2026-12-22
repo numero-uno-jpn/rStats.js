@@ -26,12 +26,15 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   ほかの塊への項目は found.md (A2: confintLmer の sig01、B5: joint_tests の df2、道具: na-normalize.mjs)。dev/w148-b3 は消した (ユーザーの指示 2026-12-22)。
 - **B3b は取り込み済み** (merge 0ae3a8673、D1574〜D1580、誤り 6 件を直した。判断待ちは推奨どおり)。残りは found.md (A2・B5・P9 の報告)。手元の dev/w148-b3b は残してある。
 - **B4 は取り込み済み** (merge 05a450b50、Sonnet 5.5 で 31 分、D1581・D1582。取り込みの直しと残りは experiments/w148-log.md。全体の試験 13937 件で失敗 0)。
-- **B7・B5 は取り込み済み** (merge d8b028561・fd590cae7、Sonnet 5.5 でそれぞれ約 30 分。残りは experiments/w148-log.md)。
-- **B2 (検定) のエージェントが作業中** (dev/w148-b2、土台 2bac49f6a、差異は D1584 から、Sonnet 5.5、依頼文は $CLAUDE_JOB_DIR/tmp/b2-prompt.md =
-  雛形 + request-agent-b2.ja.md + 補足)。取り込みの手順: factors はこの塊の関数だけか (scripts/fuzz-factors-keep.py)、todo の functions・options・values が 0 か
-  (fixture で照合したものは exempt に fixture の名前)、[ja-todo] を `node scripts/translate-ja-todo.mjs --model anthropic/claude-haiku-5.5` → `differences.mjs render` →
-  `r-index.mjs --ja` (demo/examples.json の title.ja の印は手で)、登録と網羅の試験、計算のコードが変わったら全体の試験を 1 回。続けて B6 → B1 → B8 → A2。
-  ユーザーは離席中: 1.48.0 の公開の準備まで推奨どおりで自律 (push・タグ・npm・ブランチの削除は戻ってから)。手元の dev/w148-b3b・b4・b7・b5 は残してある。
+- **B7・B5・B2・B6・B1 は取り込み済み** (Sonnet 5.5 でそれぞれ約 30〜37 分。中身と残りは experiments/w148-log.md)。
+- **ユーザーの決定 (2026-12-22): 残りを絞る** (briefs/w148/plan.ja.md の末尾)。入れるのは B10a (glmer の極端な入力・confintLmer の sig01・R018)、B10b (層と計数過程の
+  Cox からの survfit)、B10c (d・p・q の使い回し)、B10d (found.md の時系列の件) だけ。各塊のほかの残り・元の B8・A2 の網羅の軸は「対応しない」で閉じた。
+- **B10a のエージェントが作業中** (dev/w148-b10a、土台 33e1f4d11、Sonnet 5.5、依頼文 $CLAUDE_JOB_DIR/tmp/b10a-prompt.md = 雛形 + request-agent-b10a.ja.md)。
+  続けて B10b → B10c → B10d (依頼文は組み立て済み: $CLAUDE_JOB_DIR/tmp/b10?-prompt.md、土台の行だけ起動のときに sed で書く)、その後 P9。
+  取り込みの手順: factors はこの塊の関数だけか (scripts/fuzz-factors-keep.py)、todo の functions・options・values が 0 か (fixture で照合したものは exempt に
+  fixture の名前)、`node scripts/translate-ja-todo.mjs --model anthropic/claude-haiku-5.5` (差異・r-functions・デモの題) → `differences.mjs render` → `r-index.mjs --ja`、
+  「あてはめ」→「当てはめ」、登録と網羅の試験、全体の試験を 1 回。ユーザーは離席中: 公開の準備まで推奨どおりで自律 (push・タグ・npm・ブランチの削除は戻ってから)。
+  手元の dev/w148-b3b・b4・b7・b5・b2・b6・b1 は残してある。
 - **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
