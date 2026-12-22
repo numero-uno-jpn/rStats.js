@@ -47,13 +47,14 @@
                 "id": "type",
                 "type": "string",
                 "required": false,
-                "tsType": "\"GENQ\" | \"PL\" | \"QP\"",
+                "tsType": "\"GENQ\" | \"HT\" | \"PL\" | \"QP\"",
                 "default": "GENQ",
-                "description": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM) or \"PL\" (profile likelihood). Default: \"GENQ\" for the estimators GENQ and\nGENQM, otherwise \"QP\".",
+                "description": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM), \"PL\" (profile likelihood) or \"HT\" (the test-based method, method III of\nHiggins and Thompson 2002, for models without moderators; too narrow when the heterogeneity is large). Default:\n\"GENQ\" for the estimators GENQ and GENQM, otherwise \"QP\".",
                 "acceptedValues": [
                   "GENQ",
                   "QP",
-                  "PL"
+                  "PL",
+                  "HT"
                 ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",

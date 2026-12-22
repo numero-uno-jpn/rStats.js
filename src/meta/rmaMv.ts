@@ -48,7 +48,7 @@ export interface RmaMvNamedMatrix {
   values: readonly (readonly number[])[];
 }
 
-/** The distances of a spatial structure of {@link rmaMv}: of the coordinates ("euclidean", "maximum", "manhattan"), or
+/** The distances of a spatial structure of {@link rmaMv}: of the coordinates ("euclidean", "maximum", "manhattan", "gcd"), or
  * a distance matrix of the locations.
  * @category Meta-analysis
  */
@@ -81,7 +81,6 @@ export interface RmaMvOptions {
    * "maximum" or "manhattan" between the coordinates, "gcd" (great-circle distances in km on the WGS84 ellipsoid between
    * points given as `~ lon + lat | outer`, in decimal degrees; accurate to the geodesic, which metafor's distances differ from by
    * up to 3e-5), or a distance matrix named by the levels of the inner variable.
-   * (R's "gcd", great-circle distances, is not offered: give the distance matrix.)
    */
   dist?: RmaMvDist;
   /**

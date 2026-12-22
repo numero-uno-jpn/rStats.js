@@ -191,7 +191,7 @@
                 "required": false,
                 "tsType": "RmaMvDist",
                 "defaultExpression": "euclidean",
-                "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
+                "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, \"gcd\" (great-circle distances in km on the WGS84 ellipsoid between\npoints given as `~ lon + lat | outer`, in decimal degrees; accurate to the geodesic, which metafor's distances differ from by\nup to 3e-5), or a distance matrix named by the levels of the inner variable.",
                 "conditional": "struct == \"SPEXP\" or struct == \"SPGAU\" or struct == \"SPLIN\" or struct == \"SPRAT\" or struct == \"SPSPH\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -579,6 +579,25 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "cvvc",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | \"varcor\"",
+                "description": "Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's\n`cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the\ncomponents' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `\"varcov\"`. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "constraints": []
               },
               {
                 "id": "slab",
@@ -1244,6 +1263,34 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
+        }
+      },
+      {
+        "id": "vvc",
+        "type": "typescript-type",
+        "description": "With `cvvc`: the variance-covariance matrix of the estimated components (NaN where the Hessian cannot be inverted).",
+        "required": false,
+        "tsType": "number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      },
+      {
+        "id": "vvcNames",
+        "type": "typescript-type",
+        "description": "With `cvvc`: the names of the rows and columns of `vvc` (sigma^2, tau^2, rho, gamma^2, phi, numbered when more than one).",
+        "required": false,
+        "tsType": "string[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
         }
       },
       {
