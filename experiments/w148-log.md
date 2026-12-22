@@ -134,3 +134,7 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   あるときはエラー、strata は行ごとの名前)。**残り (閉じる):** id ごとの曲線、summary の censored の選択。[ja-todo]: デモの題は haiku ($0.0057)、D0834 は haiku が
   inline code を 1 つ落としたので手で。
 - **ユーザーの決定 (2026-12-22 夕方): token は潤沢になったので外部委託 (OpenRouter の haiku) はしない。** 訳は Claude か Sonnet のエージェント。[ja-todo] の決まりはそのまま (取り込みのときに Claude が訳す)。
+- **B10c を取り込んだ** (merge e35d00465、Sonnet 5.5 で 33 分・tool 98 回・約 19 万 token、エージェントの全体の試験は失敗 0)。d・p・q の 77 関数が R の規則で使い回す
+  (67 例、数の呼び出しはビットも型も同じ、src/internal/recycle.ts の recycleDpq)。判断待ち 2 件は推奨どおり (ベクトルの引数なら number[]、Float64Array は x のときだけ)。
+  取り込みで速さを測った: 数だけの pnorm・dnorm・qnorm が 1 回あたり約 1.5 倍遅くなっていた (2e6 回で pnorm 167 → 253 ms)。recycleDpq に配列を作らない速い道を
+  足して 190 ms に (重い関数は 4% 以内)。D0612 は私が訳した (外部委託はしない)。
