@@ -729,6 +729,46 @@
     "en": "Warnings raised by the calculation.",
     "ja": "計算で出た警告です。"
   },
+  "ClmConvergenceResult#summary": {
+    "hash": "0d657a4b910c",
+    "en": "The convergence diagnostics of a cumulative link model: R's `ordinal::convergence()`.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.coefficients#summary": {
+    "hash": "092cc22e1d8d",
+    "en": "Per coefficient: the estimate, its standard error, the gradient of the log-likelihood and the error of the estimate that one more Newton step would remove (the inverse Hessian times the gradient).",
+    "ja": ""
+  },
+  "ClmConvergenceResult.convergence#summary": {
+    "hash": "6c70757fc707",
+    "en": "The convergence code and message of the fit.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.convergence.code#summary": {
+    "hash": "6e0bfacef561",
+    "en": "The code: 0 success, 1 the Hessian singular, -1, -2, -3 failures.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.convergence.message#summary": {
+    "hash": "07210f742609",
+    "en": "The message belonging to the code.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.eigenValues#summary": {
+    "hash": "b327ece1522a",
+    "en": "The eigenvalues of the Hessian (in R's parameters), decreasing.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.info#summary": {
+    "hash": "538967b2b951",
+    "en": "The summary line: the number of observations, the log-likelihood, the iterations (outer, inner), the largest absolute gradient and the condition number of the Hessian.",
+    "ja": ""
+  },
+  "ClmConvergenceResult.rows#summary": {
+    "hash": "0ab39422b75e",
+    "en": "The coefficient names (R's order; the aliased ones are left out).",
+    "ja": ""
+  },
   "ClmLink#summary": {
     "hash": "e82c7c9deaa8",
     "en": "The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,\nnormal, Gumbel min, Gumbel max, Cauchy)",
@@ -1123,6 +1163,41 @@
     "hash": "c282acb0f7e0",
     "en": "The scale coefficients (aliased ones NaN).",
     "ja": "尺度の係数です (縮退したものは NaN)。"
+  },
+  "ClmSliceOptions#summary": {
+    "hash": "1bbfc1dda47f",
+    "en": "Options of {@link clmSlice}.",
+    "ja": ""
+  },
+  "ClmSliceOptions.grid#summary": {
+    "hash": "1e98a2c76216",
+    "en": "The number of points of each slice. Default 100.",
+    "ja": ""
+  },
+  "ClmSliceOptions.lambda#summary": {
+    "hash": "edc43cde5179",
+    "en": "The slice reaches this many (conditional) standard errors from the estimate. Default 3.",
+    "ja": ""
+  },
+  "ClmSliceOptions.parm#summary": {
+    "hash": "c41392ee49e2",
+    "en": "Coefficient names or 1-based positions among all the coefficients (alpha, beta, zeta); omitted for all.",
+    "ja": ""
+  },
+  "ClmSliceOptions.quadApprox#summary": {
+    "hash": "473f84cfaf7a",
+    "en": "Add the quadratic approximation of the slice. Default true.",
+    "ja": ""
+  },
+  "ClmSliceResult#summary": {
+    "hash": "bbbdabe12968",
+    "en": "Slices of the log-likelihood of a cumulative link model: R's `ordinal::slice()`.",
+    "ja": ""
+  },
+  "ClmSliceResult.slices#summary": {
+    "hash": "e6d459e364e0",
+    "en": "One slice per coefficient.",
+    "ja": ""
   },
   "ClmSummaryResult#summary": {
     "hash": "e46f3838c67e",
@@ -4504,6 +4579,16 @@
     "en": "Options for rqSummary.",
     "ja": "rqSummary のオプションです。"
   },
+  "RqSummaryOptions.R#summary": {
+    "hash": "a03736acb135",
+    "en": "Number of bootstrap replicates for `se: \"boot\"` (R's `R`, default 200). The resampling draws from the package's random\nstream, so `setSeed(s)` before the call gives R's result after `set.seed(s)`.",
+    "ja": ""
+  },
+  "RqSummaryOptions.bsmethod#summary": {
+    "hash": "8acea336476a",
+    "en": "Bootstrap method for `se: \"boot\"`. Only `\"xy\"` (the pairs bootstrap, R's default) is supported.",
+    "ja": ""
+  },
   "RqSummaryOptions.covariance#summary": {
     "hash": "fe8c9488dde0",
     "en": "Estimated coefficient covariance matrix or matrices.",
@@ -5304,6 +5389,21 @@
     "en": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
     "ja": "累積リンクモデルの信頼区間です: プロファイル尤度 (位置と尺度の係数について、尤度比統計量の符号付き平方根の正確な限界) または Wald です。R の `ordinal::confint.clm()` と同等です。\nR は約 8 点のプロファイルのステップを通るスプラインを補間し (約 1e−5 ずれます)、`parm` を無視します。"
   },
+  "clmConvergence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmConvergence#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": ""
+  },
+  "clmConvergence#summary": {
+    "hash": "d1fb1ab550d8",
+    "en": "The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the\noptimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the\nfit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`\n(decimals and significant digits of the estimates, rounded from the predicted error, which is itself of the order of\n1e-13 and not reproducible) are not given.",
+    "ja": ""
+  },
   "clmNominalTest#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -5378,6 +5478,26 @@
     "hash": "ca22b32d6fa9",
     "en": "Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time.\nEquivalent to R's `ordinal::scale_test()`.",
     "ja": "尺度効果の尤度比検定です: 位置の式の各項を、一度に 1 項ずつ尺度部分に加えます。\nR の `ordinal::scale_test()` と同等です。"
+  },
+  "clmSlice#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmSlice#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": ""
+  },
+  "clmSlice#@param options": {
+    "hash": "2bcf22199b3a",
+    "en": "The coefficients, `lambda`, `grid` and `quadApprox`.",
+    "ja": ""
+  },
+  "clmSlice#summary": {
+    "hash": "fb6a690042aa",
+    "en": "Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood (relative to its\nmaximum) on a grid within `lambda` conditional standard errors of the estimate (1 / sqrt of the Hessian's diagonal),\nthe others held at their estimates, with the quadratic approximation. Equivalent to R's `ordinal::slice.clm()`. The\ngrid is `seq(est - lambda s, est + lambda s, length = grid)`.",
+    "ja": ""
   },
   "clmSummary#@example": {
     "hash": "f2167be5edf2",

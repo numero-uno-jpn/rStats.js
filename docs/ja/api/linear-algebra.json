@@ -169,6 +169,11 @@
     "en": "Compute the condition number exactly instead of estimating it. Default: `false`.",
     "ja": "条件数を推定せず、正確に計算します。既定: `false` です。"
   },
+  "KappaOptions.invZ#summary": {
+    "hash": "dcc58a3e60b9",
+    "en": "With `exact: true` and a norm other than `\"2\"`: the inverse of `z` (or an approximation, a pseudo-inverse for a\nrectangular `z`) used in `norm(z) * norm(invZ)` in place of `solve(z)` (R's `inv_z`). Its size is not checked (as\nR); `z` may then be singular or not square. Ignored for the 2-norm and when `exact` is `false`.",
+    "ja": "`exact: true` で、ノルムが `\"2\"` 以外のとき: `norm(z) * norm(invZ)` で `solve(z)` の代わりに使う `z` の逆行列です (近似でもよく、長方形の `z` では擬似逆行列、R の `inv_z`)。大きさは検査しません (R と同じ)。そのため `z` は特異でも正方でなくてもかまいません。2-ノルムのとき、および `exact` が `false` のときは無視されます。"
+  },
   "KappaOptions.method#summary": {
     "hash": "1188b77016c3",
     "en": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`. A matrix\nthat is not square takes the `\"qr\"` route whatever the method and `triangular`, as in R.",

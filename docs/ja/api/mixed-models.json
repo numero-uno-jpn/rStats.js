@@ -730,14 +730,25 @@
     "ja": "{@link glmer} が当てはめる分布族です (glm の分布族から quasi 系を除いたもの)。"
   },
   "GlmerOptions#summary": {
-    "hash": "6cea3e23ed88",
-    "en": "Options of {@link glmer}. Only the keys below are accepted: R's `subset`, `na.action`, `control`,\n`verbose`, `devFunOnly`, `mustart` and `etastart` give the Error `glmer: argument '<key>' is not supported`, any\nother key a RangeError (a key whose value is `undefined` included).",
-    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `subset`、`na.action`、`control`、\n`verbose`、`devFunOnly`、`mustart`、`etastart` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
+    "hash": "1cba03f33d41",
+    "en": "Options of {@link glmer}. Only the keys below are accepted: R's `na.action` (see `naAction`), `verbose` and\n`devFunOnly` give the Error `glmer: argument '<key>' is not supported`, any\nother key a RangeError (a key whose value is `undefined` included).",
+    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `subset`、`na.action`、`control`、\n`verbose`、`devFunOnly`、`mustart`、`etastart` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。",
+    "stale": true
   },
   "GlmerOptions.contrasts#summary": {
     "hash": "a729b039aa75",
     "en": "A contrast per factor of the fixed-effects part, as in {@link lmer} (see {@link LmerContrastName}); the\nrandom-effects terms always use treatment contrasts.",
     "ja": "固定効果の部分の因子ごとの対比です。{@link lmer} と同じく ({@link LmerContrastName} を参照)、\n変量効果の項は常に処理対比を使います。"
+  },
+  "GlmerOptions.control#summary": {
+    "hash": "26840ecd54b1",
+    "en": "lme4's glmerControl() as an object, with R's names (see {@link MixedControl}): its checking options, the\nsingular-fit check, `calc.derivs`, `check.conv.nobsmax` and `check.conv.nparmax` (whether `vcov` comes from the\nHessian and whether the singular message is given, as lme4's convergence checks) change the result; the other\noptions of lme4's optimiser are accepted and change nothing (the estimate is the exact optimum).",
+    "ja": ""
+  },
+  "GlmerOptions.etastart#summary": {
+    "hash": "6f7e1db99103",
+    "en": "Starting linear predictors, as lme4's `etastart` (taken before `mustart` when both are given); as `mustart`.",
+    "ja": ""
   },
   "GlmerOptions.family#summary": {
     "hash": "53003fbee864",
@@ -753,6 +764,11 @@
     "hash": "ace7feba4583",
     "en": "The link: any of `\"logit\"`, `\"probit\"`, `\"cauchit\"`, `\"cloglog\"`, `\"identity\"`, `\"log\"`, `\"sqrt\"`, `\"1/mu^2\"`,\n`\"inverse\"` (default: the family's, as in R: binomial logit, poisson log, Gamma inverse, inverse.gaussian\n1/mu^2, gaussian identity).",
     "ja": "リンクです。`\"logit\"`、`\"probit\"`、`\"cauchit\"`、`\"cloglog\"`、`\"identity\"`、`\"log\"`、`\"sqrt\"`、`\"1/mu^2\"`、\n`\"inverse\"` のいずれかです (既定は分布族のリンクで、R と同じく binomial は logit、poisson は log、Gamma は inverse、inverse.gaussian は\n1/mu^2、gaussian は identity です)。"
+  },
+  "GlmerOptions.mustart#summary": {
+    "hash": "79cd2b7a2de7",
+    "en": "Starting means of the initial penalised IRLS, as lme4's `mustart` (one per row of `data`, `null` or NaN missing;\na column name is read from `data`). They change where the search begins only: the estimate is the same unless\nthe deviance has several minima.",
+    "ja": ""
   },
   "GlmerOptions.nAGQ#summary": {
     "hash": "78304762d4d0",
@@ -770,14 +786,20 @@
     "ja": "探索の開始点です (逸脱度に複数の極小値がない限り、推定値は変わりません): `theta` (共分散パラメータ。θ の長さであり、\n対角要素は負でないこと) と `fixef` (固定効果。\nnAGQ = 1 の場合のみ)。いずれも R と同じエラーメッセージを出します。"
   },
   "GlmerOptions.start.fixef#summary": {
-    "hash": "21e185ae654d",
-    "en": "Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R).",
-    "ja": "固定効果の初期値です (R の `start = list(fixef = ...)`。R と同じく、nAGQ = 0 では使えません)。"
+    "hash": "02c667ee7f9e",
+    "en": "Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). Where the\nminimisation does not finish from the start given, it is made again from glmer's own start.",
+    "ja": "固定効果の初期値です (R の `start = list(fixef = ...)`。R と同じく、nAGQ = 0 では使えません)。",
+    "stale": true
   },
   "GlmerOptions.start.theta#summary": {
     "hash": "67372eb592e1",
     "en": "Starting values of θ (R's `start = list(theta = ...)`).",
     "ja": "θ の初期値です (R の `start = list(theta = ...)`)。"
+  },
+  "GlmerOptions.subset#summary": {
+    "hash": "69d8df38846c",
+    "en": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
+    "ja": ""
   },
   "GlmerOptions.weights#summary": {
     "hash": "67f27ef197f3",
@@ -785,14 +807,10 @@
     "ja": "事前の重み (非負) です: `data` の行ごとに 1 つ (`null` または NaN は欠測で、その行は除かれます)、\nまたは数値列の名前です。応答変数として比率を与える二項分布族の場合は、試行数です。"
   },
   "GlmerPredictOptions#summary": {
-    "hash": "88bcd094b1f3",
-    "en": "Options of {@link glmerPredict}: those of {@link LmerPredictOptions} and `newoffset`. Only these keys are accepted:\nR's `re.form`, `allow.new.levels`, `random.only`, `se.fit`, `newparams`, `terms`, `na.action` and `naAction` give\nthe Error `glmerPredict: argument '<key>' is not supported`, any other key a RangeError.",
-    "ja": "{@link glmerPredict} のオプションです: {@link LmerPredictOptions} のものと `newoffset` です。以下のキーだけを受け付けます。\nR の `re.form`、`allow.new.levels`、`random.only`、`se.fit`、`newparams`、`terms`、`na.action`、`naAction` は、\nエラー `glmerPredict: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。"
-  },
-  "GlmerPredictOptions.newoffset#summary": {
-    "hash": "1f403f47ef64",
-    "en": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to glmer as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`.",
-    "ja": "`newdata` の行のオフセットです (行ごとに 1 つの数値。既定はすべて 0)。当てはめのオフセットが配列で与えられた場合 (または与えられなかった場合) に使います。\nglmer に列名で与えられたオフセットは、代わりに `newdata` のその列から読みます。\nその場合、`newoffset` は RangeError になります (`newdata` がない場合と同じです)。"
+    "hash": "9bd2a9bf756e",
+    "en": "Options of {@link glmerPredict}: those of {@link LmerPredictOptions}. Only these keys are accepted:\nR's `re.form`, `allow.new.levels`, `random.only`, `se.fit`, `newparams`, `terms`, `na.action` and `naAction` give\nthe Error `glmerPredict: argument '<key>' is not supported`, any other key a RangeError.",
+    "ja": "{@link glmerPredict} のオプションです: {@link LmerPredictOptions} のものと `newoffset` です。以下のキーだけを受け付けます。\nR の `re.form`、`allow.new.levels`、`random.only`、`se.fit`、`newparams`、`terms`、`na.action`、`naAction` は、\nエラー `glmerPredict: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。",
+    "stale": true
   },
   "GlmerResult#summary": {
     "hash": "35902b7bdd2e",
@@ -1085,9 +1103,15 @@
     "ja": "{@link glmerSummary} のオプションです。現時点ではオプションはありません。R の `correlation`、`use.hessian`、`useHessian` は、\nエラー `glmerSummary: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。"
   },
   "LmerAnovaOptions#summary": {
-    "hash": "ad65a9ceb8c0",
-    "en": "Options of {@link lmerAnova} for one fit. R's `ddf` gives the Error `lmerAnova: argument 'ddf' is not supported`,\nany other key a RangeError.",
-    "ja": "1 つの当てはめに対する {@link lmerAnova} のオプションです。R の `ddf` は、エラー `lmerAnova: argument 'ddf' is not supported` になります。\nそれ以外のキーは RangeError になります。"
+    "hash": "294b8b9cbd3f",
+    "en": "Options of {@link lmerAnova} for one fit. Any other key is a RangeError.",
+    "ja": "1 つの当てはめに対する {@link lmerAnova} のオプションです。R の `ddf` は、エラー `lmerAnova: argument 'ddf' is not supported` になります。\nそれ以外のキーは RangeError になります。",
+    "stale": true
+  },
+  "LmerAnovaOptions.ddf#summary": {
+    "hash": "8a5558561043",
+    "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (each term's Wald F of\nKenward and Roger's adjusted covariance times their scaling λ, with their df, as lmerTest's with pbkrtest; REML fits\nonly, an Error for an ML fit as in lmerTest).",
+    "ja": ""
   },
   "LmerAnovaOptions.type#summary": {
     "hash": "4bca57a13dae",
@@ -1105,14 +1129,16 @@
     "ja": "R の `F value` です。"
   },
   "LmerAnovaTable.denDF#summary": {
-    "hash": "3f9c5e9214e1",
-    "en": "R's `DenDF`: Satterthwaite's denominator degrees of freedom.",
-    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。"
+    "hash": "7c3647aff72e",
+    "en": "R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom.",
+    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。",
+    "stale": true
   },
   "LmerAnovaTable.meanSq#summary": {
-    "hash": "e14293db9cea",
-    "en": "R's `Mean Sq`: F σ².",
-    "ja": "R の `Mean Sq` は F σ² です。"
+    "hash": "3e14e6b2fbe3",
+    "en": "R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out).",
+    "ja": "R の `Mean Sq` は F σ² です。",
+    "stale": true
   },
   "LmerAnovaTable.messages#summary": {
     "hash": "f465b1aa4813",
@@ -1130,9 +1156,10 @@
     "ja": "R の `Pr(>F)` です。"
   },
   "LmerAnovaTable.sumSq#summary": {
-    "hash": "25071bfbc2fb",
-    "en": "R's `Sum Sq`: F σ² NumDF.",
-    "ja": "R の `Sum Sq` は F σ² NumDF です。"
+    "hash": "d9e59ac922af",
+    "en": "R's `Sum Sq`: Mean Sq NumDF.",
+    "ja": "R の `Sum Sq` は F σ² NumDF です。",
+    "stale": true
   },
   "LmerAnovaTable.terms#summary": {
     "hash": "e06c2815d464",
@@ -1235,14 +1262,16 @@
     "ja": "`joint: true` (既定) の {@link lmerContest} の結果です: F 表の 1 行です。\nL の行のランクが 0 の場合は、行はありません。"
   },
   "LmerContestF.F#summary": {
-    "hash": "d6426a6c8d5b",
-    "en": "R's `F value`.",
-    "ja": "R の `F value` です。"
+    "hash": "8ab414730c98",
+    "en": "R's `F value` (with `ddf: \"Kenward-Roger\"`, the Wald F of the adjusted covariance times Kenward and Roger's scaling).",
+    "ja": "R の `F value` です。",
+    "stale": true
   },
   "LmerContestF.denDF#summary": {
-    "hash": "3f9c5e9214e1",
-    "en": "R's `DenDF`: Satterthwaite's denominator degrees of freedom.",
-    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。"
+    "hash": "7c3647aff72e",
+    "en": "R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom.",
+    "ja": "R の `DenDF` は、Satterthwaite の分母の自由度です。",
+    "stale": true
   },
   "LmerContestF.joint#summary": {
     "hash": "9ddb336d9354",
@@ -1250,9 +1279,10 @@
     "ja": "行を同時に検定したかどうかです。ここでは常に `true` です。"
   },
   "LmerContestF.meanSq#summary": {
-    "hash": "e14293db9cea",
-    "en": "R's `Mean Sq`: F σ².",
-    "ja": "R の `Mean Sq` は F σ² です。"
+    "hash": "3e14e6b2fbe3",
+    "en": "R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out).",
+    "ja": "R の `Mean Sq` は F σ² です。",
+    "stale": true
   },
   "LmerContestF.messages#summary": {
     "hash": "ec32d73e8d25",
@@ -1270,9 +1300,10 @@
     "ja": "R の `Pr(>F)` です。"
   },
   "LmerContestF.sumSq#summary": {
-    "hash": "25071bfbc2fb",
-    "en": "R's `Sum Sq`: F σ² NumDF.",
-    "ja": "R の `Sum Sq` は F σ² NumDF です。"
+    "hash": "d9e59ac922af",
+    "en": "R's `Sum Sq`: Mean Sq NumDF.",
+    "ja": "R の `Sum Sq` は F σ² NumDF です。",
+    "stale": true
   },
   "LmerContestF.warnings#summary": {
     "hash": "c87b6fca54fa",
@@ -1280,14 +1311,20 @@
     "ja": "R の警告です (ヘッセ行列の固有値に関するもの、`Contrast is rank deficient and test may be affected`)。"
   },
   "LmerContestOptions#summary": {
-    "hash": "a0b3e693e704",
-    "en": "Options of {@link lmerContest}. R's `collect`, `checkEstimability`, `check_estimability` and `ddf` give the Error\n`lmerContest: argument '<key>' is not supported`, any other key a RangeError.",
-    "ja": "{@link lmerContest} のオプションです。R の `collect`、`checkEstimability`、`check_estimability`、`ddf` は、\nエラー `lmerContest: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。"
+    "hash": "99f58348860c",
+    "en": "Options of {@link lmerContest}. R's `collect`, `checkEstimability` and `check_estimability` give the Error\n`lmerContest: argument '<key>' is not supported`, any other key a RangeError.",
+    "ja": "{@link lmerContest} のオプションです。R の `collect`、`checkEstimability`、`check_estimability`、`ddf` は、\nエラー `lmerContest: argument '<key>' is not supported` になります。それ以外のキーは RangeError になります。",
+    "stale": true
   },
   "LmerContestOptions.confint#summary": {
     "hash": "4856f0cdc75b",
     "en": "With `joint: false`, whether to add the confidence intervals (default `true`; a logical value as `joint`).",
     "ja": "`joint: false` の場合に、信頼区間を追加するかどうかです (既定は `true`。値の扱いは `joint` と同じです)。"
+  },
+  "LmerContestOptions.ddf#summary": {
+    "hash": "ae4da50033d4",
+    "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+    "ja": ""
   },
   "LmerContestOptions.joint#summary": {
     "hash": "5ccf1b591a4f",
@@ -1310,9 +1347,10 @@
     "ja": "`joint: false` の {@link lmerContest} の結果です: L の行ごとに 1 つの t 検定があります。"
   },
   "LmerContestT.df#summary": {
-    "hash": "e8de5fb45e2d",
-    "en": "R's `df`: Satterthwaite's degrees of freedom.",
-    "ja": "R の `df` は、Satterthwaite の自由度です。"
+    "hash": "2140711971e8",
+    "en": "R's `df`: Satterthwaite's (or Kenward and Roger's) degrees of freedom.",
+    "ja": "R の `df` は、Satterthwaite の自由度です。",
+    "stale": true
   },
   "LmerContestT.estimate#summary": {
     "hash": "00c9ae961fd4",
@@ -1365,9 +1403,10 @@
     "ja": "lmer の固定効果の因子の対比です: R の `contr.treatment`、`contr.sum`、`contr.helmert`、または `contr.poly` です\n(水準の得点 1、2、... に対する直交多項式で、列は `.L`、`.Q`、`.C`、`^4`、... です)。"
   },
   "LmerOptions#summary": {
-    "hash": "ab07e551ab75",
-    "en": "Options of {@link lmer}. Only the keys below are accepted: R's `weights`, `offset`, `subset`,\n`na.action`, `control`, `start`, `verbose` and `devFunOnly` give the Error `lmer: argument '<key>' is not\nsupported`, any other key a RangeError (a key whose value is `undefined` included).",
-    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `weights`、`offset`、`subset`、\n`na.action`、`control`、`start`、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not\nsupported` になります。それ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
+    "hash": "54041c669a1f",
+    "en": "Options of {@link lmer}. Only the keys below are accepted: R's `na.action` (see `naAction`), `verbose` and\n`devFunOnly` give the Error `lmer: argument '<key>' is not supported`, any other key a RangeError (a key whose value\nis `undefined` included).",
+    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `weights`、`offset`、`subset`、\n`na.action`、`control`、`start`、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not\nsupported` になります。それ以外のキー (値が `undefined` のものを含みます) は RangeError になります。",
+    "stale": true
   },
   "LmerOptions.REML#summary": {
     "hash": "de481ef271e6",
@@ -1379,10 +1418,35 @@
     "en": "A contrast per factor of the fixed-effects part: `\"contr.treatment\"` (default), `\"contr.sum\"`, `\"contr.helmert\"` or\n`\"contr.poly\"` (see {@link LmerContrastName}); the random-effects terms always use treatment contrasts. A name that\nis not a variable of the fixed-effects part (a grouping variable alone included) gives the warning\n`variable 'B' is absent, its contrast will be ignored`.",
     "ja": "固定効果の部分の因子ごとの対比です: `\"contr.treatment\"` (既定)、`\"contr.sum\"`、`\"contr.helmert\"`、または\n`\"contr.poly\"` です ({@link LmerContrastName} を参照)。変量効果の項は常に処理対比を使います。固定効果の部分の変数でない名前\n(グループ化変数だけのものを含みます) は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。"
   },
+  "LmerOptions.control#summary": {
+    "hash": "6b8edee43c23",
+    "en": "lme4's lmerControl() as an object, with R's names (see {@link MixedControl}): its checking options and the\nsingular-fit check change what the fit stops on, warns or tells about; the options of lme4's optimiser are\naccepted and change nothing (the estimate is the exact optimum).",
+    "ja": ""
+  },
   "LmerOptions.levels#summary": {
     "hash": "e4863b3798a1",
     "en": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
     "ja": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じです。"
+  },
+  "LmerOptions.offset#summary": {
+    "hash": "54a83f9d90f9",
+    "en": "An offset added to the linear predictor, as lme4's `offset`: one number per row of `data` (`null` or NaN is\nmissing), or the name of a numeric column. `offset()` terms of the formula add to it.",
+    "ja": ""
+  },
+  "LmerOptions.start#summary": {
+    "hash": "0b15b7696c20",
+    "en": "The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the\nresult's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has\nseveral local minima.",
+    "ja": ""
+  },
+  "LmerOptions.subset#summary": {
+    "hash": "69d8df38846c",
+    "en": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
+    "ja": ""
+  },
+  "LmerOptions.weights#summary": {
+    "hash": "46f5e201e740",
+    "en": "Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`\n(`null` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at\nleast 0; a row of weight 0 carries no information and is left out of the likelihood (its fitted value and\nresidual are still given; lme4 counts it, so that its log-likelihood is -Infinity: D1567).",
+    "ja": ""
   },
   "LmerPredictOptions#summary": {
     "hash": "5c5c257a4af8",
@@ -1398,6 +1462,11 @@
     "hash": "bc121fac8bb2",
     "en": "The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of\nthe fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.",
     "ja": "予測する行です: 予測に使う、当てはめのデータの列をもつデータフレームです (固定効果の部分と、選ばれた変量効果の項の変数です。応答変数は含みません)。\n既定は当てはめの行です。"
+  },
+  "LmerPredictOptions.newoffset#summary": {
+    "hash": "26b4d81d6e71",
+    "en": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to the fit as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`. (R's predict ignores the `offset` argument of\nthe fit for new data, and has no `newoffset`: D0565.)",
+    "ja": ""
   },
   "LmerPredictOptions.randomOnly#summary": {
     "hash": "aacd8aa5540e",
@@ -1500,9 +1569,10 @@
     "ja": "対数尤度の自由度です: 固定効果の数と θ の数の和に 1 を加えたものです (σ の分)。"
   },
   "LmerResult.fitted#summary": {
-    "hash": "7c06054270a1",
-    "en": "Fitted values Xβ̂ + Zb̂, one per row used (R's `fitted()`).",
-    "ja": "当てはめ値 Xβ̂ + Zb̂ です。使った行ごとに 1 つあります (R の `fitted()`)。"
+    "hash": "4c3a88db6553",
+    "en": "Fitted values Xβ̂ + Zb̂ (plus the offset), one per row used (R's `fitted()`).",
+    "ja": "当てはめ値 Xβ̂ + Zb̂ です。使った行ごとに 1 つあります (R の `fitted()`)。",
+    "stale": true
   },
   "LmerResult.fixef#summary": {
     "hash": "7109001cba63",
@@ -1530,9 +1600,10 @@
     "ja": "R のメッセージです (ランク不足の固定効果のモデル行列、特異な当てはめ)。"
   },
   "LmerResult.nObs#summary": {
-    "hash": "f7b5890229ca",
-    "en": "Number of rows used.",
-    "ja": "使った行の数です。"
+    "hash": "0169a7780f5f",
+    "en": "Number of rows used (rows of prior weight 0 not counted).",
+    "ja": "使った行の数です。",
+    "stale": true
   },
   "LmerResult.ranef#summary": {
     "hash": "4d9b571080c8",
@@ -1540,14 +1611,16 @@
     "ja": "変量効果の条件付きモードです。グループ化因子ごとに 1 つの要素があります (R の `ranef()`)。"
   },
   "LmerResult.residuals#summary": {
-    "hash": "85ce6ff74d87",
-    "en": "Residuals y − fitted (R's `residuals()`).",
-    "ja": "残差 y − 当てはめ値 です (R の `residuals()`)。"
+    "hash": "959631c634c3",
+    "en": "Residuals y − fitted (R's `residuals()`, the response residuals also for a weighted fit).",
+    "ja": "残差 y − 当てはめ値 です (R の `residuals()`)。",
+    "stale": true
   },
   "LmerResult.rows#summary": {
-    "hash": "8e4e4cf19616",
-    "en": "0-based indices of the rows of `data` used (rows with a missing value in a variable of the formula dropped).",
-    "ja": "使った `data` の行の、0 始まりの添字です (式の変数に欠測値がある行は除きます)。"
+    "hash": "36a76a3e25d0",
+    "en": "0-based indices of the rows of `data` used (rows with a missing value in a variable of the formula dropped; rows of\nweight 0 kept). With `subset`, of the rows of the restricted data.",
+    "ja": "使った `data` の行の、0 始まりの添字です (式の変数に欠測値がある行は除きます)。",
+    "stale": true
   },
   "LmerResult.sigma#summary": {
     "hash": "fd83011ddaf3",
@@ -1579,6 +1652,141 @@
     "en": "R's warnings (predictors on very different scales).",
     "ja": "R の警告です (説明変数の尺度が大きく異なること)。"
   },
+  "LmerStepFixedTable#summary": {
+    "hash": "2ee1337b6571",
+    "en": "The fixed-effects table of {@link lmerStep}: the eliminated terms in order, then the tests of the terms of the\nfinal model that could be eliminated (not contained in another term).",
+    "ja": ""
+  },
+  "LmerStepFixedTable.AIC#summary": {
+    "hash": "289143d49a4d",
+    "en": "`\"lm\"`: R's `AIC` of the model without the term, as extractAIC (NaN for `\"lmer\"`).",
+    "ja": ""
+  },
+  "LmerStepFixedTable.F#summary": {
+    "hash": "d6426a6c8d5b",
+    "en": "R's `F value`.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.RSS#summary": {
+    "hash": "8925bb61dc5c",
+    "en": "`\"lm\"`: R's `RSS`, of the model without the term (NaN for `\"lmer\"`).",
+    "ja": ""
+  },
+  "LmerStepFixedTable.denDF#summary": {
+    "hash": "1524a66c0257",
+    "en": "`\"lmer\"`: R's `DenDF`, Satterthwaite's; `\"lm\"`: the residual degrees of freedom of the model the term is dropped from.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.eliminated#summary": {
+    "hash": "4732a337e573",
+    "en": "The step at which the term was eliminated (1, 2, ...), 0 for the terms kept.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.kind#summary": {
+    "hash": "aff8c4ec7f83",
+    "en": "`\"lmer\"`: Satterthwaite's F-tests (lmerTest's columns); `\"lm\"`: lm's drop1 F-tests (no random effects left).",
+    "ja": ""
+  },
+  "LmerStepFixedTable.meanSq#summary": {
+    "hash": "dbf6019c7f3f",
+    "en": "`\"lmer\"`: R's `Mean Sq` (NaN for `\"lm\"`).",
+    "ja": ""
+  },
+  "LmerStepFixedTable.numDF#summary": {
+    "hash": "434fde37aa47",
+    "en": "`\"lmer\"`: R's `NumDF`; `\"lm\"`: R's `Df`.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.pValue#summary": {
+    "hash": "8678453719c6",
+    "en": "R's `Pr(>F)`.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.sumSq#summary": {
+    "hash": "a34dde6456f4",
+    "en": "`\"lmer\"`: R's `Sum Sq`; `\"lm\"`: R's `Sum of Sq`.",
+    "ja": ""
+  },
+  "LmerStepFixedTable.terms#summary": {
+    "hash": "e237ea79b007",
+    "en": "The terms (R's row names).",
+    "ja": ""
+  },
+  "LmerStepOptions#summary": {
+    "hash": "500436a60817",
+    "en": "Options of {@link lmerStep}.",
+    "ja": ""
+  },
+  "LmerStepOptions.alphaFixed#summary": {
+    "hash": "152ca9d77100",
+    "en": "The level above which a fixed-effects term is eliminated (default 0.05; R's `alpha.fixed`).",
+    "ja": ""
+  },
+  "LmerStepOptions.alphaRandom#summary": {
+    "hash": "9f54035bf4db",
+    "en": "The level above which a random-effects term is eliminated (default 0.1; R's `alpha.random`).",
+    "ja": ""
+  },
+  "LmerStepOptions.keep#summary": {
+    "hash": "bbf4facc6537",
+    "en": "Fixed-effects terms never eliminated, such as `[\"A\"]` (R's `keep`).",
+    "ja": ""
+  },
+  "LmerStepOptions.reduceFixed#summary": {
+    "hash": "cd51f847bc82",
+    "en": "Eliminate fixed-effects terms (default `true`; R's `reduce.fixed`).",
+    "ja": ""
+  },
+  "LmerStepOptions.reduceRandom#summary": {
+    "hash": "e2e760308099",
+    "en": "Eliminate random-effects terms (default `true`; R's `reduce.random`).",
+    "ja": ""
+  },
+  "LmerStepRandomTable#summary": {
+    "hash": "aa0ec5b3ea98",
+    "en": "The random-effects table of {@link lmerStep}: the rows of {@link RanovaTable} with the step at which each term was\neliminated (0: kept).",
+    "ja": ""
+  },
+  "LmerStepRandomTable.eliminated#summary": {
+    "hash": "d672fb784a87",
+    "en": "The step at which the row's term was eliminated (1, 2, ...), 0 for the terms kept; NaN in the first row.",
+    "ja": ""
+  },
+  "LmerStepResult#summary": {
+    "hash": "9412e3d8cecf",
+    "en": "Result of {@link lmerStep}.",
+    "ja": ""
+  },
+  "LmerStepResult.fixed#summary": {
+    "hash": "da849dd39297",
+    "en": "The backward elimination of the fixed-effects terms.",
+    "ja": ""
+  },
+  "LmerStepResult.formula#summary": {
+    "hash": "61d203e27863",
+    "en": "The formula of the final model (R's `get_model()`; the fixed terms first, then the random-effects terms).",
+    "ja": ""
+  },
+  "LmerStepResult.messages#summary": {
+    "hash": "ec32d73e8d25",
+    "en": "R's messages (none so far).",
+    "ja": ""
+  },
+  "LmerStepResult.model#summary": {
+    "hash": "56bbe7808fef",
+    "en": "The final model refitted by lmer, or undefined when no random-effects term is left (fit `formula` with lm).",
+    "ja": ""
+  },
+  "LmerStepResult.random#summary": {
+    "hash": "b0cbb6baf0dd",
+    "en": "The backward elimination of the random-effects terms.",
+    "ja": ""
+  },
+  "LmerStepResult.warnings#summary": {
+    "hash": "69060bea3998",
+    "en": "R's warnings (none so far).",
+    "ja": ""
+  },
   "LmerSummary#summary": {
     "hash": "d428d69115fb",
     "en": "Result of {@link lmerSummary}: the coefficient table of lmerTest's `summary()`.",
@@ -1590,9 +1798,10 @@
     "ja": "自由度の計算方法です。"
   },
   "LmerSummary.df#summary": {
-    "hash": "f43aba2ffa01",
-    "en": "Satterthwaite's degrees of freedom (R's `df`; not with `ddf: \"lme4\"`).",
-    "ja": "Satterthwaite の自由度です (R の `df`。`ddf: \"lme4\"` の場合はありません)。"
+    "hash": "47e14e5f7421",
+    "en": "The degrees of freedom, Satterthwaite's or Kenward and Roger's (R's `df`; not with `ddf: \"lme4\"`).",
+    "ja": "Satterthwaite の自由度です (R の `df`。`ddf: \"lme4\"` の場合はありません)。",
+    "stale": true
   },
   "LmerSummary.estimate#summary": {
     "hash": "f1f615e4279b",
@@ -1625,9 +1834,10 @@
     "ja": "t 統計量です (R の `t value`)。"
   },
   "LmerSummary.warnings#summary": {
-    "hash": "1e5f15e620f6",
-    "en": "R's warnings: those about the eigenvalues of the Hessian of the deviance in the variance parameters.",
-    "ja": "R の警告です (分散パラメータについての逸脱度のヘッセ行列の固有値に関するもの)。"
+    "hash": "d95bac87935d",
+    "en": "R's warnings: those about the eigenvalues of the Hessian of the deviance in the variance parameters (Satterthwaite).",
+    "ja": "R の警告です (分散パラメータについての逸脱度のヘッセ行列の固有値に関するもの)。",
+    "stale": true
   },
   "LmerSummaryOptions#summary": {
     "hash": "d8447b5c0c87",
@@ -1635,9 +1845,10 @@
     "ja": "{@link lmerSummary} のオプションです。それ以外のキーは RangeError になります (R の lmerTest は、未知の引数を\n警告付きで無視します)。"
   },
   "LmerSummaryOptions.ddf#summary": {
-    "hash": "093599091028",
-    "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default; with df and p-values) or `\"lme4\"` (lme4's table:\nestimates, standard errors and t values only).",
-    "ja": "分母の自由度です: `\"Satterthwaite\"` (既定。df と p 値を含みます) または `\"lme4\"` (lme4 の表で、\n推定値、標準誤差、t 値のみを含みます)。"
+    "hash": "be96aad8f1b5",
+    "en": "The denominator degrees of freedom: `\"Satterthwaite\"` (default; with df and p-values), `\"Kenward-Roger\"` (the\nstandard errors of Kenward and Roger's adjusted covariance with their df, as pbkrtest's; REML fits only, an Error\nfor an ML fit as in lmerTest) or `\"lme4\"` (lme4's table: estimates, standard errors and t values only).",
+    "ja": "分母の自由度です: `\"Satterthwaite\"` (既定。df と p 値を含みます) または `\"lme4\"` (lme4 の表で、\n推定値、標準誤差、t 値のみを含みます)。",
+    "stale": true
   },
   "LmerVarCorr#summary": {
     "hash": "38d2d3df3ad9",
@@ -1664,6 +1875,96 @@
     "en": "The standard deviations of the random effects, one per column.",
     "ja": "変量効果の標準偏差です。列ごとに 1 つあります。"
   },
+  "LsMeansOptions#summary": {
+    "hash": "cf10ff9cf527",
+    "en": "Options of {@link lsMeans}.",
+    "ja": ""
+  },
+  "LsMeansOptions.ddf#summary": {
+    "hash": "dee96eb09820",
+    "en": "The degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (REML fits only).",
+    "ja": ""
+  },
+  "LsMeansOptions.level#summary": {
+    "hash": "09d119a11108",
+    "en": "The confidence level of the intervals (default 0.95).",
+    "ja": ""
+  },
+  "LsMeansOptions.pairwise#summary": {
+    "hash": "b8bc4e04bd38",
+    "en": "Differences of every pair of means of each term in place of the means (default `false`).",
+    "ja": ""
+  },
+  "LsMeansOptions.which#summary": {
+    "hash": "85f66567b891",
+    "en": "The factor terms whose means to compute, such as `\"A\"` or `[\"A\", \"A:B\"]` (default all; R's `which`).",
+    "ja": ""
+  },
+  "LsMeansTable#summary": {
+    "hash": "fdc46d749521",
+    "en": "Result of {@link lsMeans}: lmerTest's least-squares means table.",
+    "ja": ""
+  },
+  "LsMeansTable.ddf#summary": {
+    "hash": "eff3d17cc456",
+    "en": "The method of the degrees of freedom.",
+    "ja": ""
+  },
+  "LsMeansTable.df#summary": {
+    "hash": "d58d976f4537",
+    "en": "R's `df`.",
+    "ja": ""
+  },
+  "LsMeansTable.estimate#summary": {
+    "hash": "6e121e74c74b",
+    "en": "R's `Estimate`.",
+    "ja": ""
+  },
+  "LsMeansTable.level#summary": {
+    "hash": "b01d237f1ff5",
+    "en": "The confidence level.",
+    "ja": ""
+  },
+  "LsMeansTable.lower#summary": {
+    "hash": "b718ebc0b020",
+    "en": "The lower limit of the confidence interval (R's `lower`).",
+    "ja": ""
+  },
+  "LsMeansTable.messages#summary": {
+    "hash": "ec32d73e8d25",
+    "en": "R's messages (none so far).",
+    "ja": ""
+  },
+  "LsMeansTable.pValue#summary": {
+    "hash": "be74ebb5b0db",
+    "en": "R's `Pr(>|t|)`, two-sided, without adjustment for multiplicity.",
+    "ja": ""
+  },
+  "LsMeansTable.stdError#summary": {
+    "hash": "8db1bc430681",
+    "en": "R's `Std. Error`.",
+    "ja": ""
+  },
+  "LsMeansTable.tValue#summary": {
+    "hash": "34d21f1a1a8d",
+    "en": "R's `t value`.",
+    "ja": ""
+  },
+  "LsMeansTable.terms#summary": {
+    "hash": "6f96705cec59",
+    "en": "The rows (R's row names): the term's variables with their levels, `\"Ap\"`, `\"Ap:Bu\"`, or pairs `\"Bu - Bv\"`.",
+    "ja": ""
+  },
+  "LsMeansTable.upper#summary": {
+    "hash": "185feda75f36",
+    "en": "The upper limit (R's `upper`).",
+    "ja": ""
+  },
+  "LsMeansTable.warnings#summary": {
+    "hash": "69060bea3998",
+    "en": "R's warnings (none so far).",
+    "ja": ""
+  },
   "MixedBootOptions#summary": {
     "hash": "d1e210ceeee4",
     "en": "Options of {@link bootMerLmer} and {@link bootMerGlmer}.",
@@ -1683,6 +1984,11 @@
     "hash": "0f8cc85cb831",
     "en": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
     "ja": "シミュレーションの前に、R と互換性のある共有乱数ストリームを設定します (R の `seed`)。null または省略した場合は、現在の状態を使います。"
+  },
+  "MixedBootOptions.type#summary": {
+    "hash": "8e291568b39b",
+    "en": "The bootstrap (R's `type`): `\"parametric\"` (default), responses simulated from the fit, or `\"semiparametric\"`\n(lmer only, with `useU: true`, as lme4): the fitted values (with the random effects) plus residuals drawn with\nreplacement, R's `sample(n, replace = TRUE)` in R's stream, so that the replicates are R's. For a weighted fit the\nPearson residuals √w r are drawn and divided by √w of their new row (lme4 draws the raw residuals: D1573), a row\nof weight 0 gets NaN.",
+    "ja": ""
   },
   "MixedBootOptions.useU#summary": {
     "hash": "3fee232774b3",
@@ -1738,6 +2044,11 @@
     "hash": "0f03716f707d",
     "en": "The kinds of bootstrap interval of confint (R's `boot.type`).",
     "ja": "confint のブートストラップ区間の種類です (R の `boot.type`)。"
+  },
+  "MixedCheckAction#summary": {
+    "hash": "767e00cf5b88",
+    "en": "The action of a check of lme4's control: R's values.",
+    "ja": ""
   },
   "MixedConfintOptions#summary": {
     "hash": "faeb526c1f83",
@@ -1803,6 +2114,11 @@
     "hash": "f84900daffab",
     "en": "Warnings from profiling or parameter selection.",
     "ja": "プロファイル計算またはパラメータの選択による警告です。"
+  },
+  "MixedControl#summary": {
+    "hash": "1ab15534d947",
+    "en": "lme4's lmerControl() and glmerControl() as an object (the option `control` of {@link lmer} and {@link glmer}), with\nR's names. Unknown keys and values are errors.\n\nThe checks: `check.nlev.gtr.1` (\"stop\" default, \"warning\", \"ignore\"), `check.nobs.vs.nlev` (\"stop\" default,\n\"warning\", \"message\", \"ignore\"; as in lme4, \"message\" gives no message), `check.nobs.vs.nRE` (\"stop\" default,\n\"warning\", \"ignore\"), `check.nlev.gtreq.5` (\"ignore\" default, \"warning\", \"stop\"), `check.nobs.vs.rankZ` (\"ignore\"\ndefault, \"warning\", \"stop\", \"warningSmall\", \"stopSmall\": rank(Z) by a pivoted QR, the Small forms only when Z has\nfewer than 1e6 elements), `check.rankX` (\"message+drop.cols\" default, \"silent.drop.cols\", \"warn+drop.cols\",\n\"stop.deficient\", \"ignore\": no columns dropped, an error if X is rank deficient), `check.scaleX` (\"warning\" default,\n\"stop\", \"silent.rescale\", \"message+rescale\", \"warn+rescale\", \"ignore\": the fit is the same, only the warning or\nerror changes; as in lme4, \"message+rescale\" gives no message), `check.conv.singular` (an action, default \"message\",\nor `{ action, tol }`: the singular-fit message, a diagonal element of θ below `tol`, default 1e-4), glmer's\n`check.response.not.const` (\"stop\" default, \"warning\", \"ignore\") and `check.formula.LHS` (\"stop\" only).\n\nAccepted with no effect (lme4's optimiser): `optimizer` (lme4's names: \"nloptwrap\", \"bobyqa\", \"Nelder_Mead\",\n\"nlminbwrap\", \"optimx\"; one, or two for glmer; `null`, lme4's \"no optimisation\", is an error), `restart_edge`,\n`boundary.tol`, `calc.derivs`, `use.last.params`, `sparseX`, `standardize.X`, `autoscale`, `check.conv.grad`,\n`check.conv.hess`, `check.conv.nobsmax`, `check.conv.nparmax`, `optCtrl`, `mod.type`, and glmer's `tolPwrss`,\n`compDev` and `nAGQ0initStep`.",
+    "ja": ""
   },
   "MixedPrediction#summary": {
     "hash": "eeca8f1e500a",
@@ -2384,6 +2700,71 @@
     "en": "R's warnings (newparams that leave parameters out).",
     "ja": "R の警告です (パラメータを省いた newparams)。"
   },
+  "MixedSubset#summary": {
+    "hash": "94251d54ab68",
+    "en": "The rows of a fit's data to use (lme4's `subset`): booleans, one per row of the data (`true` keeps the row; `false`,\n`null` and `undefined` drop it), or 0-based row indices (in any order, repeats allowed, as R's 1-based indices).",
+    "ja": ""
+  },
+  "RanovaOptions#summary": {
+    "hash": "3e276f801b15",
+    "en": "Options of {@link ranova}.",
+    "ja": ""
+  },
+  "RanovaOptions.reduceTerms#summary": {
+    "hash": "9802c537483d",
+    "en": "Reduce the terms (default `true`): each variable of a term's left-hand side is removed in turn (`(x | g)` to\n`(1 | g)`), a term of the intercept alone is removed. With `false` each term is removed. R's `reduce.terms`.",
+    "ja": ""
+  },
+  "RanovaTable#summary": {
+    "hash": "f2bf4abdf9bf",
+    "en": "Result of {@link ranova}: lmerTest's table of single term deletions of the random effects, the fit first.",
+    "ja": ""
+  },
+  "RanovaTable.AIC#summary": {
+    "hash": "3cb9f11ead6a",
+    "en": "Akaike's information criterion, −2 logLik + 2 npar.",
+    "ja": ""
+  },
+  "RanovaTable.Df#summary": {
+    "hash": "95feed4b1078",
+    "en": "The difference of the numbers of parameters (NaN in the first row).",
+    "ja": ""
+  },
+  "RanovaTable.LRT#summary": {
+    "hash": "1bbfd05a11c9",
+    "en": "The likelihood-ratio statistic 2 (logLik of the fit − logLik of the row's model) (NaN in the first row).",
+    "ja": ""
+  },
+  "RanovaTable.logLik#summary": {
+    "hash": "dc4f96b28bca",
+    "en": "The log-likelihood of each model, by the fit's criterion (REML or ML; R's `logLik`).",
+    "ja": ""
+  },
+  "RanovaTable.messages#summary": {
+    "hash": "ec32d73e8d25",
+    "en": "R's messages (none so far).",
+    "ja": ""
+  },
+  "RanovaTable.npar#summary": {
+    "hash": "1c8cf72c3ffc",
+    "en": "The number of parameters of each model (fixed effects, θ and σ).",
+    "ja": ""
+  },
+  "RanovaTable.pValue#summary": {
+    "hash": "af8dc6dc75ff",
+    "en": "R's `Pr(>Chisq)`: the upper tail of χ²(Df) at LRT (NaN in the first row).",
+    "ja": ""
+  },
+  "RanovaTable.terms#summary": {
+    "hash": "cfe7f3733aa8",
+    "en": "The rows: `\"<none>\"` (the fit), then each reduction, such as `\"x in (x | g)\"` or `\"(1 | h)\"` (R's row names).",
+    "ja": ""
+  },
+  "RanovaTable.warnings#summary": {
+    "hash": "69060bea3998",
+    "en": "R's warnings (none so far).",
+    "ja": ""
+  },
   "bootMerGlmer#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2425,9 +2806,10 @@
     "ja": "{@link lmer} が返した当てはめです。"
   },
   "bootMerLmer#@param options": {
-    "hash": "0965884d59ea",
-    "en": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
-    "ja": "`nsim`、`seed`、`useU`、`reForm` です (R の `nsim`、`seed`、`use.u`、`re.form`)。"
+    "hash": "f7743df60762",
+    "en": "`nsim`, `seed`, `useU`, `reForm` and `type` (R's `nsim`, `seed`, `use.u`, `re.form`, `type`).",
+    "ja": "`nsim`、`seed`、`useU`、`reForm` です (R の `nsim`、`seed`、`use.u`、`re.form`)。",
+    "stale": true
   },
   "bootMerLmer#@param statistic": {
     "hash": "33f1efb38715",
@@ -2440,9 +2822,10 @@
     "ja": "`t0`、`t` (反復ごとに 1 行)、`names`、失敗と、当てはめ直しのメッセージと警告です。"
   },
   "bootMerLmer#summary": {
-    "hash": "3215e38ff072",
-    "en": "The parametric bootstrap of a linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.\nEquivalent to R's `lme4::bootMer()`.\n\nThe bootstrap is R's `type = \"parametric\"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may\nreturn an array or an object of numbers. A replicate whose refit or statistic throws is a row of NaN, counted in\n`failures`. The refits are exact optima (as {@link lmer}'s), so the rows differ from R's by lme4's optimisation\ntolerance.",
-    "ja": "線形混合モデルの当てはめのパラメトリック・ブートストラップです。当てはめから `nsim` 個の応答をシミュレーションし\n({@link simulateLmer} と同じく R の乱数の流れで)、それぞれにモデルを当てはめ直し、各当てはめ直しの統計量を求めます。\nR の `lme4::bootMer()` と同等です。\n\nブートストラップは R の `type = \"parametric\"` です。統計量は当てはめを受け取る JavaScript の関数で (R の `FUN`)、\n数の配列またはオブジェクトを返します。当てはめ直しか統計量がエラーになった反復は NaN の行で、\n`failures` に数えます。当てはめ直しは ({@link lmer} と同じく) 厳密な最適値なので、各行は lme4 の最適化の許容誤差\nの分だけ R と異なります。"
+    "hash": "21ebe4ab7a85",
+    "en": "The parametric bootstrap of a linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.\nEquivalent to R's `lme4::bootMer()`.\n\nThe bootstrap is R's `type = \"parametric\"` by default, or `type: \"semiparametric\"` with `useU: true` (the fitted\nvalues plus resampled residuals, R's replicates for the same seed). The statistic is a JavaScript function of a fit (R's `FUN`); it may\nreturn an array or an object of numbers. A replicate whose refit or statistic throws is a row of NaN, counted in\n`failures`. The refits are exact optima (as {@link lmer}'s), so the rows differ from R's by lme4's optimisation\ntolerance.",
+    "ja": "線形混合モデルの当てはめのパラメトリック・ブートストラップです。当てはめから `nsim` 個の応答をシミュレーションし\n({@link simulateLmer} と同じく R の乱数の流れで)、それぞれにモデルを当てはめ直し、各当てはめ直しの統計量を求めます。\nR の `lme4::bootMer()` と同等です。\n\nブートストラップは R の `type = \"parametric\"` です。統計量は当てはめを受け取る JavaScript の関数で (R の `FUN`)、\n数の配列またはオブジェクトを返します。当てはめ直しか統計量がエラーになった反復は NaN の行で、\n`failures` に数えます。当てはめ直しは ({@link lmer} と同じく) 厳密な最適値なので、各行は lme4 の最適化の許容誤差\nの分だけ R と異なります。",
+    "stale": true
   },
   "clmm#@example": {
     "hash": "f2167be5edf2",
@@ -2665,9 +3048,10 @@
     "ja": "`\"cbind(inc, notinc) ~ period + (1 | herd)\"` や `\"y ~ x + (1 | g)\"` のような式です。"
   },
   "glmer#@param options": {
-    "hash": "ba0059c7107b",
-    "en": "`family`, `link`, `weights`, `offset`, `nAGQ`, `start`, and `contrasts` and `levels` as in\n  {@link lmer} (see {@link GlmerOptions} for the keys accepted).",
-    "ja": "`family`、`link`、`weights`、`offset`、`nAGQ`、`start`、および `contrasts` と `levels` (\n  {@link lmer} と同じ。受け付けるキーは {@link GlmerOptions} を参照)。"
+    "hash": "a8c8ffd28e1e",
+    "en": "`family`, `link`, `weights`, `offset`, `nAGQ`, `start`, `mustart`, `etastart`, `subset`, `control`,\n  `naAction`, and `contrasts` and `levels` as in {@link lmer} (see {@link GlmerOptions} for the keys accepted).",
+    "ja": "`family`、`link`、`weights`、`offset`、`nAGQ`、`start`、および `contrasts` と `levels` (\n  {@link lmer} と同じ。受け付けるキーは {@link GlmerOptions} を参照)。",
+    "stale": true
   },
   "glmer#summary": {
     "hash": "e78d1c46b3eb",
@@ -2765,14 +3149,16 @@
     "ja": "`\"Reaction ~ Days + (Days | Subject)\"` のような式です。"
   },
   "lmer#@param options": {
-    "hash": "92839f7b18dd",
-    "en": "`REML`, and `contrasts` and `levels` as in {@link lm} (see {@link LmerOptions} for the keys accepted).",
-    "ja": "`REML`、および `contrasts` と `levels` は {@link lm} と同じです ({@link LmerOptions} で受け付けるキーを参照)。"
+    "hash": "5dc664fc9ae7",
+    "en": "`REML`, `weights`, `offset`, `subset`, `control`, `start`, `naAction`, and `contrasts` and `levels`\n  as in {@link lm} (see {@link LmerOptions} for the keys accepted).",
+    "ja": "`REML`、および `contrasts` と `levels` は {@link lm} と同じです ({@link LmerOptions} で受け付けるキーを参照)。",
+    "stale": true
   },
   "lmer#summary": {
-    "hash": "4484f60af654",
-    "en": "Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the\nquantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,\n`ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.\n\nThe formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level\nof `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and\n`a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a\nmessage). Rows with a missing value in a variable of the formula are dropped (`rows` lists those used).\n\nThe covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate\nis the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically\ndiffer in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.\nElements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group\nonly, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.\nWhere the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and\nthe residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that\ndepends on the case). A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in\nthe units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.\n\nThe functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need\nthe object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the\ninternal values they use and is a TypeError. The fields of a copy keep their values.",
-    "ja": "REML (既定) または最尤法で線形混合モデルを当てはめます。R の `lme4::lmer()` と同等です。メソッドに対応する量として、次を持ちます: `fixef()`、`coef(summary())` (p 値なし)、`vcov()`、`sigma()`、`VarCorr()`、`ranef()`、`fitted()`、`residuals()`、`logLik()`、`AIC()`、`BIC()`、`deviance()`、`REMLcrit()`、`isSingular()`。\n\n式の変量効果の項は、`(lhs | group)` (`group` の各水準の中での `lhs` の列の、相関のある効果) または `(lhs || group)` (相関なし) です。`group` は `a:b` (組み合わせ)、`a/b` (入れ子: `b:a` と `a`) などでもよく、lme4 と同じです。固定効果の部分は {@link lm} と同じように符号化されます。別名の列は (メッセージとともに) 除かれます。式の変数に欠測値がある行は除かれます (使った行は `rows` に示されます)。\n\n共分散パラメータ θ は、項の相対共分散因子の下三角部分です。推定値は、プロファイルされた基準の厳密な最小化点です (lme4 の最適化はその近くで止まるため、lme4 の値は通常、5 から 9 桁目の有効数字が異なります)。境界上の要素は厳密に 0 になり、そのとき当てはめは特異になります。推定値で基準が依存しない要素 (切片の要素が 0 のとき、1 つの群にしかない水準の変量傾き) は、lme4 と同じく、開始値 (対角は 1、非対角は 0) のままです。固定効果と変量効果が応答に厳密に当てはまる場合 (θ が大きくなるにつれて基準が際限なく小さくなり、残差分散が 0 に近づく場合) は、推定値がなく、Error になります (lme4 は、場合によって異なる収束の警告を出して止まります)。変量効果の項の列で大きさが 2^±500 を超え、その推定値がデータの単位では評価できない (θ がそこでオーバーフローする) ものは RangeError です: その説明変数を再スケーリングしてください。計算は疎です (lme4 と同じく、疎な Cholesky 分解を使います)。そのため、多くの群も速く扱えます。\n\n{@link lmerSummary}、{@link lmerAnova}、{@link lmerContest} など、当てはめを受け取る関数には、`lmer` が返したオブジェクトそのものが必要です。そのコピー (`structuredClone`、`{ ...fit }`、JSON、`postMessage`) は、それらが使う内部の値を持たず、TypeError になります。コピーのフィールドは、値を保ちます。"
+    "hash": "be636c608dcd",
+    "en": "Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the\nquantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,\n`ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.\n\nThe formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level\nof `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and\n`a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a\nmessage). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`\nlists those used; see `naAction`), and `subset` restricts the data first. Prior `weights` make the residual variance\nof row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a\nrow of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its\nchecks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`\nthe starting θ.\n\nThe covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate\nis the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically\ndiffer in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.\nElements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group\nonly, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.\nWhere the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and\nthe residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that\ndepends on the case, or at a local minimum on the boundary). A criterion that does not depend on θ (REML with one\nresidual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in\nthe units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.\n\nThe functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need\nthe object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the\ninternal values they use and is a TypeError. The fields of a copy keep their values.",
+    "ja": "REML (既定) または最尤法で線形混合モデルを当てはめます。R の `lme4::lmer()` と同等です。メソッドに対応する量として、次を持ちます: `fixef()`、`coef(summary())` (p 値なし)、`vcov()`、`sigma()`、`VarCorr()`、`ranef()`、`fitted()`、`residuals()`、`logLik()`、`AIC()`、`BIC()`、`deviance()`、`REMLcrit()`、`isSingular()`。\n\n式の変量効果の項は、`(lhs | group)` (`group` の各水準の中での `lhs` の列の、相関のある効果) または `(lhs || group)` (相関なし) です。`group` は `a:b` (組み合わせ)、`a/b` (入れ子: `b:a` と `a`) などでもよく、lme4 と同じです。固定効果の部分は {@link lm} と同じように符号化されます。別名の列は (メッセージとともに) 除かれます。式の変数に欠測値がある行は除かれます (使った行は `rows` に示されます)。\n\n共分散パラメータ θ は、項の相対共分散因子の下三角部分です。推定値は、プロファイルされた基準の厳密な最小化点です (lme4 の最適化はその近くで止まるため、lme4 の値は通常、5 から 9 桁目の有効数字が異なります)。境界上の要素は厳密に 0 になり、そのとき当てはめは特異になります。推定値で基準が依存しない要素 (切片の要素が 0 のとき、1 つの群にしかない水準の変量傾き) は、lme4 と同じく、開始値 (対角は 1、非対角は 0) のままです。固定効果と変量効果が応答に厳密に当てはまる場合 (θ が大きくなるにつれて基準が際限なく小さくなり、残差分散が 0 に近づく場合) は、推定値がなく、Error になります (lme4 は、場合によって異なる収束の警告を出して止まります)。変量効果の項の列で大きさが 2^±500 を超え、その推定値がデータの単位では評価できない (θ がそこでオーバーフローする) ものは RangeError です: その説明変数を再スケーリングしてください。計算は疎です (lme4 と同じく、疎な Cholesky 分解を使います)。そのため、多くの群も速く扱えます。\n\n{@link lmerSummary}、{@link lmerAnova}、{@link lmerContest} など、当てはめを受け取る関数には、`lmer` が返したオブジェクトそのものが必要です。そのコピー (`structuredClone`、`{ ...fit }`、JSON、`postMessage`) は、それらが使う内部の値を持たず、TypeError になります。コピーのフィールドは、値を保ちます。",
+    "stale": true
   },
   "lmerAnova(0)#@example": {
     "hash": "f2167be5edf2",
@@ -2785,14 +3171,16 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。または、少なくとも 2 つの当てはめの配列です。"
   },
   "lmerAnova(0)#@param options": {
-    "hash": "8c8adc64295f",
-    "en": "For one fit `type`; for several `refit` and `names`.",
-    "ja": "1 つの当てはめの場合は `type`、複数の場合は `refit` と `names` です。"
+    "hash": "160146511d80",
+    "en": "For one fit `type` and `ddf`; for several `refit` and `names`.",
+    "ja": "1 つの当てはめの場合は `type`、複数の場合は `refit` と `names` です。",
+    "stale": true
   },
   "lmerAnova(0)#summary": {
-    "hash": "5715021f5c68",
-    "en": "The ANOVA table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest} for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの分散分析表です。\n分母の自由度は Satterthwaite のものです (lmerTest の `anova()`)。または、当てはめの配列を与えた場合は、\nモデルの尤度比による比較です (複数の当てはめに対する lme4 の `anova()`)。R の `lmerTest::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項は同時に検定されます (その仮説行列の F 検定です。既定は Type III で、\nlmerTest と同じく II または I を指定できます。検定の内容は {@link lmerContest} を参照)。Type III で交互作用に空のセルがある場合は、\nメッセージ `Missing cells for: ...` を出します。検定のない項は最後に並び、NaN になります。\n\n複数の当てはめの場合 (同じデータオブジェクトで、同じ行を使って当てはめたもの): REML の当てはめは、\nまず最尤法で当てはめ直します (`refit: false` でない限り)。\nモデルはパラメータの数で並べ替えられ、それぞれ 1 つ前のモデルと尤度比検定で比べられます。"
+    "hash": "1aa56470a849",
+    "en": "The ANOVA table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest} for the test), with Satterthwaite's denominator df or, with\n`ddf: \"Kenward-Roger\"`, Kenward and Roger's (REML fits only). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
+    "ja": "{@link lmer} で当てはめた線形混合モデルの分散分析表です。\n分母の自由度は Satterthwaite のものです (lmerTest の `anova()`)。または、当てはめの配列を与えた場合は、\nモデルの尤度比による比較です (複数の当てはめに対する lme4 の `anova()`)。R の `lmerTest::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項は同時に検定されます (その仮説行列の F 検定です。既定は Type III で、\nlmerTest と同じく II または I を指定できます。検定の内容は {@link lmerContest} を参照)。Type III で交互作用に空のセルがある場合は、\nメッセージ `Missing cells for: ...` を出します。検定のない項は最後に並び、NaN になります。\n\n複数の当てはめの場合 (同じデータオブジェクトで、同じ行を使って当てはめたもの): REML の当てはめは、\nまず最尤法で当てはめ直します (`refit: false` でない限り)。\nモデルはパラメータの数で並べ替えられ、それぞれ 1 つ前のモデルと尤度比検定で比べられます。",
+    "stale": true
   },
   "lmerAnova(1)#@param fits": {
     "hash": "653c8fbc48a2",
@@ -2825,14 +3213,16 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerContest(0)#@param options": {
-    "hash": "3ab4f10205c2",
-    "en": "`rhs`, `joint`, `confint`, `level`.",
-    "ja": "`rhs`、`joint`、`confint`、`level`。"
+    "hash": "6c127ec9871e",
+    "en": "`rhs`, `joint`, `confint`, `level`, `ddf`.",
+    "ja": "`rhs`、`joint`、`confint`、`level`。",
+    "stale": true
   },
   "lmerContest(0)#summary": {
-    "hash": "6740d99277a6",
-    "en": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの固定効果について、対比 L β = rhs を検定します。\n自由度は Satterthwaite のものです。R の `lmerTest::contest()` と同等です。\n\n`L` は 1 つの対比 (ベクトル。固定効果ごとに 1 つの値) か、複数 (行の配列) です。既定では、\n行は同時に検定されます。これは、仮説の F 検定を固有ベクトルに回転したものです (線形従属な行は 1 回として数えます。\nランクが 0 の行の集合は空の表になります)。`joint: false` の場合は、\n行ごとに自身の t 検定を行い、`confint` が false でない限り、`level` の信頼区間を付けます。\n自由度は、厳密な最適点での解析的な導関数から求めます ({@link lmerSummary} を参照)。"
+    "hash": "f286fbfdd2c5",
+    "en": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's\ndegrees of freedom, or with `ddf: \"Kenward-Roger\"` Kenward and Roger's (REML fits only). Equivalent to\n`lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
+    "ja": "{@link lmer} で当てはめた線形混合モデルの固定効果について、対比 L β = rhs を検定します。\n自由度は Satterthwaite のものです。R の `lmerTest::contest()` と同等です。\n\n`L` は 1 つの対比 (ベクトル。固定効果ごとに 1 つの値) か、複数 (行の配列) です。既定では、\n行は同時に検定されます。これは、仮説の F 検定を固有ベクトルに回転したものです (線形従属な行は 1 回として数えます。\nランクが 0 の行の集合は空の表になります)。`joint: false` の場合は、\n行ごとに自身の t 検定を行い、`confint` が false でない限り、`level` の信頼区間を付けます。\n自由度は、厳密な最適点での解析的な導関数から求めます ({@link lmerSummary} を参照)。",
+    "stale": true
   },
   "lmerContest(1)#@param L": {
     "hash": "7150a5de7a06",
@@ -2885,14 +3275,40 @@
     "ja": "{@link lmer} が返したオブジェクトです (そのコピーではありません)。"
   },
   "lmerPredict#@param options": {
-    "hash": "be003799a093",
-    "en": "`newdata`, `reForm`, `allowNewLevels`, `randomOnly`, `type` and `seFit` (see {@link LmerPredictOptions}).",
-    "ja": "`newdata`、`reForm`、`allowNewLevels`、`randomOnly`、`type`、`seFit` ({@link LmerPredictOptions} を参照)。"
+    "hash": "2c112bc20442",
+    "en": "`newdata`, `reForm`, `allowNewLevels`, `randomOnly`, `type`, `seFit` and `newoffset` (see {@link LmerPredictOptions}).",
+    "ja": "`newdata`、`reForm`、`allowNewLevels`、`randomOnly`、`type`、`seFit` ({@link LmerPredictOptions} を参照)。",
+    "stale": true
   },
   "lmerPredict#summary": {
     "hash": "d2899113d3b5",
     "en": "Predictions of a linear mixed model fitted by {@link lmer}, at the rows of the fit or at new data, with all, some\nor none of the random-effects terms, optionally with their standard errors. Equivalent to `lme4::predict()` in R.\n\nThe prediction of a row is x'β̂ + Σ z'b̂ over the selected terms, x built from the row as the fit built its\nfixed-effects matrix (its terms, contrasts, factor levels and dropped columns) and b̂ the conditional mode of the\nrow's level. A missing value in a variable gives NaN for its row; a factor level of the fixed part that the fit did\nnot have is the RangeError `factor <name> has new level <value>` (R: `non-conformable arguments`). The standard\nerrors are those of the conditional covariance σ² A K⁻¹ A' of (b, β) at θ̂ (Henderson's equations), computed\ncorrectly also where lme4's are wrong (crossed grouping factors, some `reForm` subsets).",
     "ja": "{@link lmer} で当てはめた線形混合モデルの予測値です。当てはめの行、または新しいデータの行について、変量効果の項をすべて、\n一部、またはどれも含めずに計算します。必要に応じて、標準誤差も付けます。R の `lme4::predict()` と同等です。\n\n行の予測値は、選ばれた項の上での x'β̂ + Σ z'b̂ です。ここで x は、当てはめが固定効果の行列を作ったのと同じ方法で、\nその行から作ったものです (項、対比、因子の水準、除かれた列を含みます)。b̂ は、その行の水準の条件付きモードです。\n変数に欠測値がある行は NaN になります。固定部分の因子の水準が当てはめになかった場合は、\nRangeError `factor <name> has new level <value>` になります (R では `non-conformable arguments`)。\n標準誤差は、θ̂ での (b, β) の条件付き共分散 σ² A K⁻¹ A' のものです (Henderson の方程式)。\nlme4 の値が誤っている場合 (交差するグループ化因子、一部の `reForm` の部分集合など) でも、正しく計算されます。"
+  },
+  "lmerStep#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "lmerStep#@param fit": {
+    "hash": "3d029ca65b0f",
+    "en": "A result of {@link lmer} (the object it returned, not a copy).",
+    "ja": ""
+  },
+  "lmerStep#@param options": {
+    "hash": "0ffe6dd8a2ab",
+    "en": "`alphaRandom`, `alphaFixed`, `reduceRandom`, `reduceFixed`, `keep` (see {@link LmerStepOptions}).",
+    "ja": ""
+  },
+  "lmerStep#@returns": {
+    "hash": "6d1fa6b94118",
+    "en": "The two tables, the final formula and model.",
+    "ja": ""
+  },
+  "lmerStep#summary": {
+    "hash": "99bf1fbccac2",
+    "en": "Backward elimination of the random-effects terms and then of the fixed-effects terms of a linear mixed model fitted\nby {@link lmer}: lmerTest's `step()`. The random part first: repeatedly the reduction of {@link ranova} with the\nlargest p-value is made while that p-value is above `alphaRandom`; then the fixed part: repeatedly the term with the\nlargest p-value of its Type III F-test (Satterthwaite's df), among the terms not contained in another term (and not\nin `keep`, and with a test), is dropped while it is above `alphaFixed`. The last step's tests of the terms not contained\nin another (those of `keep` and the aliased ones, NaN, too) are the table's rows with step 0. When no random-effects\nterm is left, the fixed terms are tested by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.",
+    "ja": ""
   },
   "lmerSummary#@example": {
     "hash": "f2167be5edf2",
@@ -2905,14 +3321,66 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerSummary#@param options": {
-    "hash": "69005bbfbe63",
-    "en": "`ddf`: `\"Satterthwaite\"` (default) or `\"lme4\"`.",
-    "ja": "`ddf`: `\"Satterthwaite\"` (既定) または `\"lme4\"`。"
+    "hash": "d90ef375b4f2",
+    "en": "`ddf`: `\"Satterthwaite\"` (default), `\"Kenward-Roger\"` or `\"lme4\"`.",
+    "ja": "`ddf`: `\"Satterthwaite\"` (既定) または `\"lme4\"`。",
+    "stale": true
   },
   "lmerSummary#summary": {
-    "hash": "673ae9f45af9",
-    "en": "The coefficient table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's degrees of freedom and\nthe p-values of the t-tests: the `summary()` of a fit by lmerTest. Equivalent to `lmerTest::summary()` in R.\n\nThe degrees of freedom of each coefficient are Satterthwaite's: 2 var² / (g'Ag), with var its variance, g its\nderivative in the variance parameters (θ, σ) and A their asymptotic covariance (twice the inverse Hessian of the\ndeviance). The derivatives are computed analytically at the exact optimum (lmerTest differentiates numerically at\nlme4's optimum, so its degrees of freedom typically differ in the 5th to 8th significant digit). With\n`ddf: \"lme4\"` the table is lme4's (as `coefTable` of the fit), without degrees of freedom and p-values.",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの係数表です。Satterthwaite の自由度と、t 検定の p 値を含みます。\nlmerTest による当てはめの `summary()` です。R の `lmerTest::summary()` と同等です。\n\n各係数の自由度は Satterthwaite のもので、2 var² / (g'Ag) です。var はその分散、\ng は分散パラメータ (θ、σ) についての導関数、A はそれらの漸近共分散です (逸脱度の逆ヘッセ行列の 2 倍です)。\n導関数は、厳密な最適点で解析的に計算されます (lmerTest は lme4 の最適点で数値的に微分するため、\nその自由度は通常、\n5 から 8 桁目の有効数字が異なります)。`ddf: \"lme4\"` の場合の表は lme4 のもの (当てはめの `coefTable`) で、自由度と p 値はありません。"
+    "hash": "2da084d01d50",
+    "en": "The coefficient table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's degrees of freedom and\nthe p-values of the t-tests: the `summary()` of a fit by lmerTest. Equivalent to `lmerTest::summary()` in R.\n\nThe degrees of freedom of each coefficient are Satterthwaite's: 2 var² / (g'Ag), with var its variance, g its\nderivative in the variance parameters (θ, σ) and A their asymptotic covariance (twice the inverse Hessian of the\ndeviance). The derivatives are computed analytically at the exact optimum (lmerTest differentiates numerically at\nlme4's optimum, so its degrees of freedom typically differ in the 5th to 8th significant digit). With\n`ddf: \"Kenward-Roger\"` the standard errors are those of Kenward and Roger's adjusted covariance of the fixed effects\nand the degrees of freedom theirs (pbkrtest's `vcovAdj` and `get_Lb_ddf`; REML fits only). With\n`ddf: \"lme4\"` the table is lme4's (as `coefTable` of the fit), without degrees of freedom and p-values.",
+    "ja": "{@link lmer} で当てはめた線形混合モデルの係数表です。Satterthwaite の自由度と、t 検定の p 値を含みます。\nlmerTest による当てはめの `summary()` です。R の `lmerTest::summary()` と同等です。\n\n各係数の自由度は Satterthwaite のもので、2 var² / (g'Ag) です。var はその分散、\ng は分散パラメータ (θ、σ) についての導関数、A はそれらの漸近共分散です (逸脱度の逆ヘッセ行列の 2 倍です)。\n導関数は、厳密な最適点で解析的に計算されます (lmerTest は lme4 の最適点で数値的に微分するため、\nその自由度は通常、\n5 から 8 桁目の有効数字が異なります)。`ddf: \"lme4\"` の場合の表は lme4 のもの (当てはめの `coefTable`) で、自由度と p 値はありません。",
+    "stale": true
+  },
+  "lsMeans#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "lsMeans#@param fit": {
+    "hash": "3d029ca65b0f",
+    "en": "A result of {@link lmer} (the object it returned, not a copy).",
+    "ja": ""
+  },
+  "lsMeans#@param options": {
+    "hash": "38c44e484b17",
+    "en": "`which`, `pairwise`, `ddf`, `level` (see {@link LsMeansOptions}).",
+    "ja": ""
+  },
+  "lsMeans#@returns": {
+    "hash": "023c0ac46649",
+    "en": "The table, one row per mean (or difference).",
+    "ja": ""
+  },
+  "lsMeans#summary": {
+    "hash": "325e27b983f1",
+    "en": "The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by {@link lmer}, with\ntheir t-tests and confidence intervals: lmerTest's `ls_means()`. A term qualifies when all its variables are factors\n(string, boolean or given `levels`); the means average over the other factors with equal weights, the covariates at\ntheir means, as {@link emmeans} does, over the full grid of the levels (no nesting is detected; a mean over an empty\ncell is not estimable, NaN, as lmerTest's NA): the estimates and standard errors are emmeans' estimated marginal means, the\ndegrees of freedom Satterthwaite's by default (emmeans' default for lmer fits is Kenward-Roger), and nothing is\nadjusted for multiplicity. With `pairwise: true`, every difference of two means of a term. Equivalent to\n`lmerTest::ls_means()` in R.",
+    "ja": ""
+  },
+  "ranova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "ranova#@param fit": {
+    "hash": "3d029ca65b0f",
+    "en": "A result of {@link lmer} (the object it returned, not a copy).",
+    "ja": ""
+  },
+  "ranova#@param options": {
+    "hash": "2d1f874a6919",
+    "en": "`reduceTerms` (see {@link RanovaOptions}).",
+    "ja": ""
+  },
+  "ranova#@returns": {
+    "hash": "cd4403712d7a",
+    "en": "The table: the fit, then one row per reduction.",
+    "ja": ""
+  },
+  "ranova#summary": {
+    "hash": "bc16d55a6559",
+    "en": "The likelihood-ratio tests of the random-effects terms of a linear mixed model fitted by {@link lmer}: lmerTest's\n`ranova()`. Each term is reduced (or removed) in turn and the model refitted by the fit's criterion (REML or ML, on\nthe fit's rows, with its weights and offset); without random effects left, the reduced model is a linear model.\nEquivalent to `lmerTest::ranova()` in R.",
+    "ja": ""
   },
   "simulateGlmer#@example": {
     "hash": "f2167be5edf2",

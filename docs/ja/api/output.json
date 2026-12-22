@@ -45,9 +45,9 @@
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
   "FormatOptions.backtransf#@deprecated": {
-    "hash": "713d9ec6b422",
-    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"`. Cannot be combined with `exponentiate`.",
-    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
+    "hash": "bb140b5deb5e",
+    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"` (an error for a result that does not use it, as `\"never\"`). Cannot be combined with `exponentiate`.",
+    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します (これを使わない結果に対しては、`\"never\"` と同じくエラーです)。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -60,9 +60,9 @@
     "ja": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
   },
   "FormatOptions.exponentiate#summary": {
-    "hash": "67541a4f464a",
-    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
-    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
+    "hash": "1ad0501ccc5b",
+    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never\nkeeps the original scale. Default auto. It applies to meta's results, metacum, metainf, subgroups, trimfill and (from\n1.48.0) netmeta and netsplit (whose estimates and limits it exponentiates; see `netleague`'s own `exponentiate` for\nthe league table); \"always\" or \"never\" for any other result (metareg, metabias, a test, a model) is a RangeError\n(1.48.0; before, it was ignored).",
+    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。meta の結果、metacum、metainf、subgroups、trimfill、および (1.48.0 から) netmeta と netsplit (推定値と限界を指数変換します。リーグ表については `netleague` 自身の `exponentiate` を参照) に適用されます。それ以外の結果 (metareg、metabias、検定、モデル) に \"always\" または \"never\" を指定すると RangeError です (1.48.0 から。以前は無視されていました)。"
   },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",

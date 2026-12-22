@@ -1705,9 +1705,10 @@
     "ja": "⟦code1⟧"
   },
   "cor(0)#summary": {
-    "hash": "cf09210b7032",
-    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data).",
-    "ja": "2 つのベクトルの相関、または行列の列どうしの相関行列を返します (`x` と\n`y` の列どうしの場合も同様)。R の `cor()` と同等です。Pearson の相関は double-double で計算されるため、R の結果より\nわずかに正確になる場合があります (完全に相関するデータでは正確に 1 になります)。"
+    "hash": "dcc1ab642ce8",
+    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data). Given a data frame (an object of columns; 1.48.0), the\nresult is a named matrix (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cor(d)` with its\ndimnames; with a second data frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data\nframe, `null` (and NaN) is a missing value, booleans count as 1 and 0, and a column with a string is an error (R's\n\"'x' must be numeric\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": "2 つのベクトルの相関、または行列の列どうしの相関行列を返します (`x` と\n`y` の列どうしの場合も同様)。R の `cor()` と同等です。Pearson の相関は double-double で計算されるため、R の結果より\nわずかに正確になる場合があります (完全に相関するデータでは正確に 1 になります)。",
+    "stale": true
   },
   "cor(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1715,9 +1716,30 @@
     "ja": "⟦code1⟧"
   },
   "cor(1)#summary": {
-    "hash": "cf09210b7032",
-    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data).",
-    "ja": "2 つのベクトルの相関、または行列の列どうしの相関行列を返します (`x` と\n`y` の列どうしの場合も同様)。R の `cor()` と同等です。Pearson の相関は double-double で計算されるため、R の結果より\nわずかに正確になる場合があります (完全に相関するデータでは正確に 1 になります)。"
+    "hash": "dcc1ab642ce8",
+    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data). Given a data frame (an object of columns; 1.48.0), the\nresult is a named matrix (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cor(d)` with its\ndimnames; with a second data frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data\nframe, `null` (and NaN) is a missing value, booleans count as 1 and 0, and a column with a string is an error (R's\n\"'x' must be numeric\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": "2 つのベクトルの相関、または行列の列どうしの相関行列を返します (`x` と\n`y` の列どうしの場合も同様)。R の `cor()` と同等です。Pearson の相関は double-double で計算されるため、R の結果より\nわずかに正確になる場合があります (完全に相関するデータでは正確に 1 になります)。",
+    "stale": true
+  },
+  "cor(2)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "cor(2)#summary": {
+    "hash": "dcc1ab642ce8",
+    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data). Given a data frame (an object of columns; 1.48.0), the\nresult is a named matrix (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cor(d)` with its\ndimnames; with a second data frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data\nframe, `null` (and NaN) is a missing value, booleans count as 1 and 0, and a column with a string is an error (R's\n\"'x' must be numeric\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": ""
+  },
+  "cor(3)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "cor(3)#summary": {
+    "hash": "dcc1ab642ce8",
+    "en": "Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and\n`y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more\naccurate than R's (exactly 1 for perfectly correlated data). Given a data frame (an object of columns; 1.48.0), the\nresult is a named matrix (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cor(d)` with its\ndimnames; with a second data frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data\nframe, `null` (and NaN) is a missing value, booleans count as 1 and 0, and a column with a string is an error (R's\n\"'x' must be numeric\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": ""
   },
   "cov(0)#@example": {
     "hash": "f2167be5edf2",
@@ -1725,9 +1747,10 @@
     "ja": "⟦code1⟧"
   },
   "cov(0)#summary": {
-    "hash": "c92cd1aa50d0",
-    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`.",
-    "ja": "2 つのベクトルの共分散、または行列の列どうしの共分散行列を返します (`x` と `y` の列どうしの場合も同様)。\nR の `cov()` と同等です。"
+    "hash": "ee444f725bcc",
+    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`. Given a data frame (an object of columns; 1.48.0), the result is a named matrix\n(`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data\nframe `y`, the rows are the columns of `x` and the columns those of `y`. In a data frame, `null` (and NaN) is a\nmissing value, booleans count as 1 and 0, and a column with a string is an error (R's \"is.numeric(x) ||\nis.logical(x) is not TRUE\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": "2 つのベクトルの共分散、または行列の列どうしの共分散行列を返します (`x` と `y` の列どうしの場合も同様)。\nR の `cov()` と同等です。",
+    "stale": true
   },
   "cov(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1735,9 +1758,30 @@
     "ja": "⟦code1⟧"
   },
   "cov(1)#summary": {
-    "hash": "c92cd1aa50d0",
-    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`.",
-    "ja": "2 つのベクトルの共分散、または行列の列どうしの共分散行列を返します (`x` と `y` の列どうしの場合も同様)。\nR の `cov()` と同等です。"
+    "hash": "ee444f725bcc",
+    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`. Given a data frame (an object of columns; 1.48.0), the result is a named matrix\n(`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data\nframe `y`, the rows are the columns of `x` and the columns those of `y`. In a data frame, `null` (and NaN) is a\nmissing value, booleans count as 1 and 0, and a column with a string is an error (R's \"is.numeric(x) ||\nis.logical(x) is not TRUE\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": "2 つのベクトルの共分散、または行列の列どうしの共分散行列を返します (`x` と `y` の列どうしの場合も同様)。\nR の `cov()` と同等です。",
+    "stale": true
+  },
+  "cov(2)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "cov(2)#summary": {
+    "hash": "ee444f725bcc",
+    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`. Given a data frame (an object of columns; 1.48.0), the result is a named matrix\n(`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data\nframe `y`, the rows are the columns of `x` and the columns those of `y`. In a data frame, `null` (and NaN) is a\nmissing value, booleans count as 1 and 0, and a column with a string is an error (R's \"is.numeric(x) ||\nis.logical(x) is not TRUE\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": ""
+  },
+  "cov(3)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "cov(3)#summary": {
+    "hash": "ee444f725bcc",
+    "en": "Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).\nEquivalent to R's `cov()`. Given a data frame (an object of columns; 1.48.0), the result is a named matrix\n(`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data\nframe `y`, the rows are the columns of `x` and the columns those of `y`. In a data frame, `null` (and NaN) is a\nmissing value, booleans count as 1 and 0, and a column with a string is an error (R's \"is.numeric(x) ||\nis.logical(x) is not TRUE\"). A data frame with a vector or a matrix is not supported (a TypeError).",
+    "ja": ""
   },
   "cummax#@example": {
     "hash": "f2167be5edf2",

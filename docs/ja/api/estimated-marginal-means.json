@@ -19,6 +19,11 @@
     "en": "The `by` variables (default: those of the grid).",
     "ja": "`by` の変数です (既定は参照グリッドのもの)。"
   },
+  "ContrastOptions.combine#summary": {
+    "hash": "340b748adf28",
+    "en": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
+    "ja": ""
+  },
   "ContrastOptions.exclude#summary": {
     "hash": "79c955009877",
     "en": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
@@ -45,9 +50,10 @@
     "ja": "比較の向きを反転します: 対比較の差 (pairs。加えて、emmeans の contrast では無視される pairwise と revpairwise もここでは反転します)、対照から各処理を引いた値 (trt.vs.ctrl、trt.vs.ctrl1、trt.vs.ctrlk、dunnett)、各水準から次の水準を引いた値 (consec)、平均の変化の符号を反対にした値 (mean_chg)。emmeans と同じです。eff、del.eff、poly、identity では無視されます (emmeans と同じです)。"
   },
   "ContrastOptions.simple#summary": {
-    "hash": "68cc670d53ee",
-    "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
-    "ja": "単純対比: 対比する変数を指定します。ほかの変数は `by` 変数になります (指定された `by` は無視されます。emmeans と同じです)。`\"each\"`: 各変数の単純対比を順に求め、emmeans の対比のリストのデータフレームと同じように 1 つのグリッドにまとめます (すべての部分の `by` 列を含み、ある部分にその列がない所は \".\" です)。各部分は族と調整を保持します。一部の部分にだけ当てはまる注記は \"The following messages apply only to some rows:\" の後に続きます。"
+    "hash": "49f60a06a01b",
+    "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".\nA list of sets of variables (an array with an array in it, as `[[\"A\", \"B\"], \"C\"]`, R's `simple = list(c(\"A\", \"B\"),\n\"C\")`) gives the simple contrasts of each set in the same way, bound into one grid.",
+    "ja": "単純対比: 対比する変数を指定します。ほかの変数は `by` 変数になります (指定された `by` は無視されます。emmeans と同じです)。`\"each\"`: 各変数の単純対比を順に求め、emmeans の対比のリストのデータフレームと同じように 1 つのグリッドにまとめます (すべての部分の `by` 列を含み、ある部分にその列がない所は \".\" です)。各部分は族と調整を保持します。一部の部分にだけ当てはまる注記は \"The following messages apply only to some rows:\" の後に続きます。",
+    "stale": true
   },
   "CovReduce#summary": {
     "hash": "0db1c553a5cc",
@@ -160,9 +166,10 @@
     "ja": "各行のオフセットです (R の `.offset.`)。"
   },
   "EmmGrid.sigma#summary": {
-    "hash": "942003420ff5",
-    "en": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids).",
-    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `misc$sigma`): lm、lmer、gaussian の glm の当てはめでは残差の SD、\nまたは与えた `sigma`。無いときは NaN です (他の分布族、対比、regrid したグリッド)。"
+    "hash": "a431c17b2201",
+    "en": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no\nbias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not\nadjust again (`biasAdjust` false; R's do: D1560).",
+    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `misc$sigma`): lm、lmer、gaussian の glm の当てはめでは残差の SD、\nまたは与えた `sigma`。無いときは NaN です (他の分布族、対比、regrid したグリッド)。",
+    "stale": true
   },
   "EmmGrid.tran#summary": {
     "hash": "de9e1991802a",
@@ -489,6 +496,11 @@
     "en": "The denominator df for the rows of L (ℓ = rank of L); NaN when they cannot be computed",
     "ja": "L の行に対する分母の自由度です (ℓ = L のランク)。計算できない場合は NaN。"
   },
+  "KenwardRoger.fScaling#summary": {
+    "hash": "48c34a5da799",
+    "en": "Kenward and Roger's scaling λ of the F statistic of the rows of L (pbkrtest's `F.scaling`, by which lmerTest's\n`ddf = \"Kenward-Roger\"` multiplies the Wald F of the adjusted covariance); 1 for one row, NaN when it cannot be\ncomputed",
+    "ja": ""
+  },
   "KenwardRoger.vcov#summary": {
     "hash": "2f254108eee4",
     "en": "The unadjusted covariance Φ (equal to the fit's vcov)",
@@ -540,9 +552,10 @@
     "ja": "因子として残す共変量です: 名前、または数 n です。n 以下の相異なる値をもつ共変量が残ります\n(既定は 2 で、R の `cov.keep = \"2\"` と同じです)。"
   },
   "RefGridOptions.covReduce#summary": {
-    "hash": "3d63c78703dd",
-    "en": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
-    "ja": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。"
+    "hash": "3edc5617cea7",
+    "en": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\". A two-sided formula string such as `\"z ~ B\"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.",
+    "ja": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。",
+    "stale": true
   },
   "RefGridOptions.df#summary": {
     "hash": "fe6cd373aad6",
