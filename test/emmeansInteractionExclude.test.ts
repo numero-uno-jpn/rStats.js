@@ -51,3 +51,46 @@ describe("contrast with interaction and exclude/include", () => {
     expect(() => contrast(e, "eff", { interaction: "pairwise", exclude: "zz" })).toThrow(/not one of the levels/);
   });
 });
+
+// simple as a list of sets of variables, and combine (D1541): experiments/w148/b5/04-simple-list-values.R (.txt)
+const TXT4 = readFileSync("experiments/w148/b5/04-simple-list-values.txt", "utf8").split("\n");
+const Y4 = JSON.parse(/^y: (\[.*\])/.exec(TXT4.find((l) => l.startsWith("y: "))!)![1]!) as number[];
+const R4 = new Map<string, Record<string, unknown[]>>();
+let c4: Record<string, unknown[]> | undefined;
+for (const line of TXT4) {
+  const h = /^---- (.*?)\s*$/.exec(line);
+  if (h !== null) R4.set(h[1]!, (c4 = {}));
+  const f = /^(cols|estimate|SE|p\.value): (\[.*\])\s*$/.exec(line);
+  if (f !== null && c4 !== undefined) c4[f[1]!] = JSON.parse(f[2]!);
+}
+const D4: Record<string, (string | number)[]> = { A: [], B: [], C: [], y: Y4 };
+for (let r = 0; r < 2; r++) for (const c of ["c1", "c2"]) for (const b of ["b1", "b2"]) for (const a of ["a1", "a2", "a3"]) {
+  D4.A!.push(a);
+  D4.B!.push(b);
+  D4.C!.push(c);
+}
+const e3 = emmeans(lm("y ~ A * B * C", D4), "~ A * B * C");
+function like4(label: string, g: ReturnType<typeof contrast>): void {
+  const s = emmSummary(g);
+  const r = R4.get(label)!;
+  expect(s.columns).toEqual(r.cols);
+  for (const k of ["estimate", "SE", "p.value"]) {
+    const v = s.data[k] as number[];
+    expect(v, k).toHaveLength(r[k]!.length);
+    (r[k] as number[]).forEach((x, i) => expect(v[i]!, `${k}[${i}]`).toBeCloseTo(x, 8));
+  }
+}
+describe("contrast with simple as a list and combine", () => {
+  it("list of two variables, combined (bonferroni over all the rows)", () => like4("list-AC-combine", contrast(e3, "pairwise", { simple: ["A", "C"].map((x) => [x]), combine: true })));
+  it("each, combined, with adjust none and holm", () => {
+    like4("each-combine", contrast(e3, "pairwise", { simple: "each", combine: true }));
+    like4("each-combine-none", contrast(e3, "pairwise", { simple: "each", combine: true, adjust: "none" }));
+    like4("each-combine-holm", contrast(e3, "eff", { simple: "each", combine: true, adjust: "holm" }));
+  });
+  it("a set of two variables and a variable", () => like4("list-ABxC-combine", contrast(e3, "pairwise", { simple: [["A", "B"], "C"], combine: true })));
+  it("without combine the parts stay their families (the first part is R's first list element)", () => {
+    const s = emmSummary(contrast(e3, "pairwise", { simple: [["A", "B"], "C"] }));
+    const r = R4.get("list-AB-C-nocombine")!;
+    (r.estimate as number[]).forEach((x, i) => expect(s.data.estimate![i] as number).toBeCloseTo(x, 8));
+  });
+});

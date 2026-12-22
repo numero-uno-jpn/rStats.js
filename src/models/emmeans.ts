@@ -493,8 +493,15 @@ export interface ContrastOptions {
    * emmeans). `"each"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of
    * its list of them (the `by` columns of all of them, "." where a part has none); each part keeps its families and
    * adjustment, and the notes of only some parts follow "The following messages apply only to some rows:".
+   * A list of sets of variables (an array with an array in it, as `[["A", "B"], "C"]`, R's `simple = list(c("A", "B"),
+   * "C")`) gives the simple contrasts of each set in the same way, bound into one grid.
    */
-  simple?: string | readonly string[];
+  simple?: string | readonly (string | readonly string[])[];
+  /**
+   * With `simple` as a list or `"each"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the
+   * adjustment is `adjust` (default "bonferroni") over all the rows, with no `by` groups. Otherwise no effect.
+   */
+  combine?: boolean;
   /**
    * Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,
    * or their labels (R's `exclude`). Not with `include`, "poly", given coefficients or `interaction`.
@@ -771,14 +778,22 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid from emmeans or refGrid`);
   let by = options.by === undefined ? [...grid.by] : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   if (options.simple !== undefined) {
-    const simple = typeof options.simple === "string" ? [options.simple] : [...options.simple];
     const names = grid.variables.map((v) => v.name);
+    // a list of sets of variables (an array in the array): the simple contrasts of each set, bound into one grid
+    if (typeof options.simple !== "string" && options.simple.some((x) => typeof x !== "string")) {
+      const sets = options.simple.map((x) => (typeof x === "string" ? [x] : [...x]));
+      if (sets.length === 0 || sets.some((st) => st.length === 0)) throw new RangeError(`${fn}: 'simple' needs at least one variable in each set`);
+      const bound = bindSimple(sets.map((st) => contrast(grid, method, { ...options, simple: st, combine: undefined })));
+      return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
+    }
+    const simple = typeof options.simple === "string" ? [options.simple] : [...(options.simple as readonly string[])];
     // simple = "each" (unless a variable has that name, as emmeans): the simple contrasts of each variable within the
     // levels of the others, bound into one grid as emmeans' data frame of its list of them (experiments/w147/w4/
     // 12-contrast-simple-each.txt); one variable: its contrasts. It was an error, an empty table before 1.47.0
     if (simple.length === 1 && simple[0] === "each" && !names.includes("each")) {
       if (names.length <= 1) return contrast(grid, method, { ...options, simple: names });
-      return inheritUsage(bindSimple(names.map((v) => contrast(grid, method, { ...options, simple: v }))), [grid]);
+      const bound = bindSimple(names.map((v) => contrast(grid, method, { ...options, simple: v, combine: undefined })));
+      return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
     }
     // (a name that is not a variable of the grid: an error, not the empty table of R, whose by is then all the
     // variables; "all" too, which emmeans does not document; 1.47.0 W4, fuzz1351-gaps-emm)
@@ -918,6 +933,16 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
   else delete (result as Partial<EmmGrid>).stillOn;
   return inheritUsage(result, [grid]);
+}
+
+/**
+ * The parts of a bound list as one family (contrast's `combine`, R's rbind of the list): no `by` groups, one
+ * adjustment over all the rows ("bonferroni" unless given)
+ */
+function combineParts(bound: EmmGrid, adjust: string | undefined): EmmGrid {
+  const out: EmmGrid = { ...bound, by: [], adjust: adjust ?? "bonferroni", famSize: bound.linfct.length, rowFam: bound.linfct.map(() => bound.linfct.length) };
+  delete out.simpleParts;
+  return out;
 }
 
 /**
@@ -2279,8 +2304,8 @@ const EMMEANS_KEYS = /* @__PURE__ */ new Set([
   "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
-const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "exclude", "include"] as const;
-const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "exclude", "include"] as const;
+const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "combine", "exclude", "include"] as const;
+const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "combine", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals", "by",
