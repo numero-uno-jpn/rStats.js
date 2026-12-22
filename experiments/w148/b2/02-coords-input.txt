@@ -1,0 +1,55 @@
+  threshold specificity sensitivity
+1      -Inf       0.000       1.000
+2       1.5       0.125       1.000
+3       2.5       0.375       0.875
+4       5.5       0.875       0.500
+5       7.5       1.000       0.375
+  threshold specificity sensitivity
+1       Inf       1.000       0.000
+2       9.5       1.000       0.125
+3       7.5       1.000       0.375
+4       5.5       0.875       0.500
+5       3.5       0.625       0.875
+6       1.5       0.125       1.000
+ERR: Input specificity (-0.1) not in range (0-1) 
+          tp fp       ppv
+threshold  7  4 0.6363636
+  threshold specificity sensitivity
+1        NA       0.300      0.9125
+2        NA       0.600      0.8750
+3      -5.5       0.875      0.5000
+  threshold specificity sensitivity
+1        NA       1.000         0.3
+2        NA       0.825         0.6
+  threshold specificity sensitivity
+1        NA         0.5       0.875
+     threshold specificity sensitivity
+[1,]        NA         0.5       0.875
+Warning message:
+In coords.roc(r, 0.5, input = "specificity", ret = rt, as.matrix = TRUE) :
+  'as.matrix' is deprecated and will be removed in a future version.
+   threshold specificity sensitivity
+1       -Inf       0.000       1.000
+2        1.5       0.125       1.000
+3        2.5       0.375       0.875
+4        3.5       0.625       0.875
+5        4.5       0.750       0.750
+6        5.5       0.875       0.500
+7        6.5       0.875       0.375
+8        7.5       1.000       0.375
+9        8.5       1.000       0.250
+10       9.5       1.000       0.125
+11       Inf       1.000       0.000
+  threshold specificity sensitivity
+1        NA         0.5       0.875
+ERR: 'arg' should be one of “threshold”, “specificity”, “sensitivity”, “accuracy”, “tn”, “tp”, “fn”, “fp”, “npv”, “ppv”, “fdr”, “fpr”, “tpr”, “tnr”, “fnr”, “1-specificity”, “1-sensitivity”, “1-accuracy”, “1-npv”, “1-ppv”, “precision”, “recall”, “lr_pos”, “lr_neg”, “youden”, “closest.topleft” 
+  threshold specificity sensitivity
+1        NA         0.5       0.875
+80% CI (15 stratified bootstrap replicates):
+    sp se.low se.median se.high
+ 0.000 1.0000       1.0   1.000
+ 0.125 0.9625       1.0   1.000
+ 1.000 0.1750       0.5   0.625
+ERR: Input specificity (2) not in range (0-1) 
+Error: unexpected ';' in "res <- try(print(ci.se(r, specificities = c(0.3, 0.9), boot.n = 15, boot.stratified = FALSE));"
+Execution halted
