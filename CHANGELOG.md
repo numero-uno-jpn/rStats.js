@@ -16,8 +16,8 @@ generators, vector parameters of the distribution functions, the comparisons wit
 What the ledger of unsupported items still held (about 35 entries) was narrowed to what a request or a comparison asked
 for; the rest is closed as not supported, each with its reason in the differences database. An independent review of the
 change (a Claude agent without the work's context, reading the diff of src and calling the functions) found four
-minor faults and three suspicions, two of them confirmed with R and R-devel, all fixed before the release
-(experiments/w148-log.md).
+minor faults and three suspicions, which R and R-devel confirmed; all were fixed before the release but one, a
+reason's label in lmer's and glmer's `dataUsage` (a missing offset is recorded as a missing weight; experiments/w148-log.md).
 
 ### Added
 
