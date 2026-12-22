@@ -113,3 +113,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   規則は実験 3 回で分からず: D1586)。差異 D1586・D1587、D0884 を書き直し。[ja-todo] は haiku ($0.0080、道具がデモの題も訳すようにした)。判断待ち 4 件は推奨どおり
   (order は R の並べ替えキーの意味、名前 leave1outRmaMh・cumulRmaMh、gcd は正確な測地線、suspected の 4 件 (D1518・D1064・D1066・D1496) はこの版では触らない)。
   **残り (1.48.0 の外へ):** cvvc "varcov"、rma.uni の leave1out・cumul (既にあるか確かめる)、R の gcd の式、手引き。
+- B6 の後の全体の試験: 14133 件で失敗 0。
