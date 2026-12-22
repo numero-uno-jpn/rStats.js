@@ -726,11 +726,13 @@ describe("translateWarning", () => {
   it("leaves GLMER messages and optimizer failure text outside warning translation", () => {
     const messages = [
       "glmer: the minimisation of the deviance did not converge",
-      "boundary (singular) fit: see help('isSingular')",
     ];
     for (const message of messages) {
       for (const locale of locales) expect(translateWarning(message, locale)).toBe(message);
     }
+    // (1.48.0: the singular-fit text is a message by default, which format() does not translate; with
+    // control check.conv.singular = "warning" it is a warning, and so catalogued)
+    for (const locale of locales) if (locale.tag !== "en") expect(translateWarning("boundary (singular) fit: see help('isSingular')", locale)).not.toBe("boundary (singular) fit: see help('isSingular')");
   });
 
 

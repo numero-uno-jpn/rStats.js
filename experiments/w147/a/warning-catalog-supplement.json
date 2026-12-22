@@ -1,5 +1,5 @@
 {
-  "recordCount": 113,
+  "recordCount": 132,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1356,6 +1356,237 @@
         "timeseries.thetaf.missing-values-deleted"
       ],
       "rationale": "thetaf's count of the missing values ets skips (R's words, singular for one), added in 1.47.0's W1 and found untranslated by the last runtime audit (session 90)."
+    },
+    {
+      "file": "src/models/lmer.ts",
+      "line": 945,
+      "function": "lmerWithCriterion",
+      "kind": "literal",
+      "text": "REML with one residual degree of freedom",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.lmer.reml-one-residual-df"
+      ],
+      "rationale": "1.48.0 (D1551): a REML fit with n - p = 1 and a random-effect parameter."
+    },
+    {
+      "file": "src/timeseries/stl.ts",
+      "line": 627,
+      "function": "nsdiffs",
+      "kind": "template",
+      "text": "The chosen seasonal unit root test encountered an error when testing for the ${nth} difference.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.nsdiffs.test-failed"
+      ],
+      "rationale": "1.48.0: nsdiffs' test failed; forecast 9.1.0's warning with the difference being tested, the function and message, and the differences kept."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 382,
+      "function": "checkMixedStructure",
+      "kind": "literal",
+      "text": "grouping factors must have > 1 sampled level",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.single-level-grouping"
+      ],
+      "rationale": "1.48.0: lmer/glmer with control check.nlev.gtr.1 = \"warning\"."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 387,
+      "function": "checkMixedStructure",
+      "kind": "template",
+      "text": "number of levels of each grouping factor must be < number of observations (problems: ${tooMany.join(\", \")})",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.levels-not-below-observations"
+      ],
+      "rationale": "1.48.0: lmer with check.nobs.vs.nlev = \"warning\"."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 394,
+      "function": "checkMixedStructure",
+      "kind": "template",
+      "text": "the random-effects parameters are probably unidentifiable",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glmer.observations-below-random-effects"
+      ],
+      "rationale": "1.48.0: glmer with check.nobs.vs.nRE = \"warning\" (the message is built in two pieces)."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 400,
+      "function": "checkMixedStructure",
+      "kind": "template",
+      "text": "the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.lmer.observations-not-above-random-effects"
+      ],
+      "rationale": "1.48.0: lmer with check.nobs.vs.nRE = \"warning\" (the message is built in two pieces)."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 404,
+      "function": "checkMixedStructure",
+      "kind": "literal",
+      "text": "grouping factors with < 5 sampled levels may give unreliable estimates",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.few-grouping-levels"
+      ],
+      "rationale": "1.48.0: lmer/glmer with check.nlev.gtreq.5 = \"warning\"."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 464,
+      "function": "checkMixedStructure",
+      "kind": "template",
+      "text": "; the random-effects parameters${generalised",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.lmer.observations-not-above-rank-z",
+        "models.glmer.observations-below-rank-z"
+      ],
+      "rationale": "1.48.0: lmer/glmer with check.nobs.vs.rankZ = \"warning\" or \"warningSmall\"."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 485,
+      "function": "checkMixedStructure",
+      "kind": "template",
+      "text": "fixed-effect model matrix is rank deficient so dropping ${aliased.size}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.rank-deficient-one-column",
+        "models.mixed.rank-deficient-columns"
+      ],
+      "rationale": "1.48.0: lmer/glmer with check.rankX = \"warn+drop.cols\" (one column, or several)."
+    },
+    {
+      "file": "src/models/mixedStructure.ts",
+      "line": 509,
+      "function": "checkMixedStructure",
+      "kind": "literal",
+      "text": "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.predictor-scale-rescaled"
+      ],
+      "rationale": "1.48.0: lmer/glmer with check.scaleX = \"warn+rescale\"."
+    },
+    {
+      "file": "src/models/lmer.ts",
+      "line": 933,
+      "function": "lmerWithCriterion",
+      "kind": "literal",
+      "text": "boundary (singular) fit: see help('isSingular')",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed.boundary-singular-fit"
+      ],
+      "rationale": "1.48.0: lmer with check.conv.singular = \"warning\"."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 255,
+      "function": "glmerWithStart",
+      "kind": "literal",
+      "text": "boundary (singular) fit: see help('isSingular')",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed.boundary-singular-fit"
+      ],
+      "rationale": "1.48.0: glmer with check.conv.singular = \"warning\" (SINGULAR_MESSAGE)."
+    },
+    {
+      "file": "src/models/glmerStructure.ts",
+      "line": 192,
+      "function": "checkResponse",
+      "kind": "literal",
+      "text": "Response is constant",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glmer.response-constant"
+      ],
+      "rationale": "1.48.0: glmer with check.response.not.const = \"warning\"."
+    },
+    {
+      "file": "src/htest/ciRoc.ts",
+      "line": 283,
+      "function": "ciThresholds",
+      "kind": "literal",
+      "text": "ci.thresholds() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.roc.ci-thresholds-perfect-auc"
+      ],
+      "rationale": "1.48.0: ciThresholds of a ROC curve with AUC 1."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1240,
+      "function": "rmaMv",
+      "kind": "literal",
+      "text": "Error when trying to invert the Hessian.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.hessian-inversion-failed"
+      ],
+      "rationale": "1.48.0: rmaMv with cvvc when the Hessian of the components cannot be inverted."
+    },
+    {
+      "file": "src/models/simulateFit.ts",
+      "line": 144,
+      "function": "simulateGlm",
+      "kind": "literal",
+      "text": "ignoring prior weights",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.simulate.prior-weights-ignored"
+      ],
+      "rationale": "1.48.0: simulateGlm of a Poisson or negative binomial fit with prior weights other than 1."
+    },
+    {
+      "file": "src/models/simulateFit.ts",
+      "line": 152,
+      "function": "simulateGlm",
+      "kind": "literal",
+      "text": "ignoring prior weights",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.simulate.prior-weights-ignored"
+      ],
+      "rationale": "1.48.0: simulateGlm of a Poisson or negative binomial fit with prior weights other than 1."
+    },
+    {
+      "file": "src/timeseries/forecastDispatch.ts",
+      "line": 131,
+      "function": "stlm",
+      "kind": "literal",
+      "text": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.stlm.ets-seasonal-ignored"
+      ],
+      "rationale": "1.48.0: stlm with an etsModel whose third letter is not N."
+    },
+    {
+      "file": "src/htest/ciRoc.ts",
+      "line": 163,
+      "function": "ciRocBase",
+      "kind": "template",
+      "text": "of a ROC curve with AUC == 1 is always a null interval",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.roc.ci-se-perfect-auc",
+        "htest.roc.ci-sp-perfect-auc"
+      ],
+      "rationale": "1.48.0: ciSe and ciSp of a ROC curve with AUC 1 (the function's name is in the text)."
     }
   ]
 }
