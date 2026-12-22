@@ -114,3 +114,8 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   (order は R の並べ替えキーの意味、名前 leave1outRmaMh・cumulRmaMh、gcd は正確な測地線、suspected の 4 件 (D1518・D1064・D1066・D1496) はこの版では触らない)。
   **残り (1.48.0 の外へ):** cvvc "varcov"、rma.uni の leave1out・cumul (既にあるか確かめる)、R の gcd の式、手引き。
 - B6 の後の全体の試験: 14133 件で失敗 0。
+- **B1 を取り込んだ** (merge 498f26115、Sonnet 5.5 で 37 分・tool 131 回・約 31 万 token)。済み: r 関数 24 本の引数の使い回し (数だけの呼び出しはビットが同じ、30 例)、
+  RNGkind のほかの種類 5 つと正規の Box-Muller・Kinderman-Ramage (102 例)、psmirnov・qsmirnov の simulate・B・exact false (20 例)、rnegbin・simulateLm・simulateGlm
+  (新しい export、18 例、デモの例 3 つ)。差異 D1588・D1589、3 項目を書き直し。[ja-todo] は haiku ($0.0072)。B2 の試験の型エラー (wilcoxDigitsRank) を直した。
+  判断待ち 3 件は推奨どおり (二列の binomial は割合、rnegbin の mu・theta は必須、psmirnov は simulate が優先)。**残り (1.48.0 の外へ):** d・p・q の使い回し (86 関数、
+  約 1 日)、n のベクトル、Ahrens-Dieter、Gamma・逆ガウス・quasi の simulate、Marsaglia-Multicarry の R の警告。
