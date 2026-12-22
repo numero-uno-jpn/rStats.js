@@ -100,7 +100,7 @@ describe("coxphResiduals: edge cases", () => {
     expect(coxphResiduals(fc, { type: "dfbetas" }).every((r) => Number.isNaN(r[1]))).toBe(true);
   });
   it("errors: type, weighted, a fit not from coxph, tt() and frailty fits", () => {
-    expect(() => coxphResiduals(fit, { type: "martingale" } as never)).toThrow(RangeError);
+    expect(() => coxphResiduals(fit, { type: "nonsense" } as never)).toThrow(RangeError);
     expect(() => coxphResiduals(fit, { type: "score", weighted: 1 } as never)).toThrow(TypeError);
     // (a copy of the fit has its residualInputs: before they were a field, a copy was refused)
     expect(coxphResiduals({ ...fit }, { type: "score" })).toEqual(coxphResiduals(fit, { type: "score" }));

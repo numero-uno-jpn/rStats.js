@@ -462,8 +462,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `coxph`: `ties = \"exact\"`, the martingale, deviance, Schoenfeld and partial residuals (the score, dfbeta and dfbetas residuals are `coxphResiduals`, from 1.35.0); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)",
-        "ja": "- `coxph`: `ties = \"exact\"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。)"
+        "en": "- `coxph`: the exact method's residuals other than martingale, deviance and partial (R has none either), `coxZph` and a frailty term with `ties = \"exact\"`; the martingale, deviance, Schoenfeld, scaled Schoenfeld and partial residuals of a fit with a frailty or `tt()` term (since 1.48.0 the other fits' are `coxphResiduals`; the score, dfbeta and dfbetas residuals since 1.35.0); `concordance`'s `timewt`, `ymin`, `ymax` and `cvar`, and `concordance` of a counting-process fit (`concordance` itself, with its variance, is there since 1.48.0). (Counting-process data, `tt()` terms, the formula's `offset()` and, since 1.48.0, `ties = \"exact\"` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)",
+        "ja": "- [ja-todo] `coxph`: the exact method's residuals other than martingale, deviance and partial (R has none either), `coxZph` and a frailty term with `ties = \"exact\"`; the martingale, deviance, Schoenfeld, scaled Schoenfeld and partial residuals of a fit with a frailty or `tt()` term (since 1.48.0 the other fits' are `coxphResiduals`; the score, dfbeta and dfbetas residuals since 1.35.0); `concordance`'s `timewt`, `ymin`, `ymax` and `cvar`, and `concordance` of a counting-process fit (`concordance` itself, with its variance, is there since 1.48.0). (Counting-process data, `tt()` terms, the formula's `offset()` and, since 1.48.0, `ties = \"exact\"` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)"
       },
       "functions": [
         "coxph",
@@ -496,8 +496,105 @@
       "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:survival-analysis",
+        "topic:exact",
         "topic:ties",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1581",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxph` with `ties = \"exact\"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared).",
+        "ja": "- [ja-todo] **`coxph` with `ties = \"exact\"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared)."
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:large",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1582",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxph` with `ties = \"exact\"` and case weights, `robust` or `cluster`:** rStats.js stops with R's messages (\"Case weights are not supported for the exact method\"; the robust variance needs dfbeta residuals, which are \"not available for the exact method\"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with \"$ operator is invalid for atomic vectors\"); not reproduced by hand (experiments/w148/b4/log.md).",
+        "ja": "- [ja-todo] **`coxph` with `ties = \"exact\"` and case weights, `robust` or `cluster`:** rStats.js stops with R's messages (\"Case weights are not supported for the exact method\"; the robust variance needs dfbeta residuals, which are \"not available for the exact method\"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with \"$ operator is invalid for atomic vectors\"); not reproduced by hand (experiments/w148/b4/log.md)."
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:exact",
+        "topic:output",
+        "topic:random",
+        "topic:ties",
+        "topic:weights"
       ]
     },
     {

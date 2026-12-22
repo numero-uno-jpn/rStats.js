@@ -22,9 +22,9 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (144)
 - [Where R fails and rStats.js returns a value](#r-fails) (411)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
-- [Deliberate differences](#design-choice) (653)
+- [Deliberate differences](#design-choice) (655)
 - [Behaviour matched to R](#matched) (64)
-- [Not supported](#unsupported) (35)
+- [Not supported](#unsupported) (34)
 - [Notes](#note) (37)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -1799,6 +1799,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0655 |  | `survreg` score coordinates | rStats.js reports the analytic likelihood gradient in the original design-matrix coordinates `(β, log(scale))`, as defined in `oracle/survreg-behaviour.md` §3. The `score` field in R fixtures does not match that coordinate gradient for some non-converged fits; rStats.js validates its score against finite differences of its own log-likelihood instead of copying those R values. |  |
 | D0656 |  | `survregPredict` newdata offsets | rStats.js applies `newOffset` to the new linear predictor as specified by `η = Xβ + offset`. This differs from the R fixture's newdata predictions for the offset model; tests verify the additive effect on `lp`/`uquantile` and the corresponding `exp(newOffset)` multiplier on log-time response/quantiles. |  |
 | D0657 |  | Separated one-event `survreg` fits | in the one-event fixtures, continued iterations can drive the information matrix toward rank deficiency and make individual coefficients iteration-path dependent. Tests therefore validate the likelihood and analytic score rather than requiring unstable coefficient-by-coefficient equality with R. |  |
+| D1581 |  | `coxph` with `ties = "exact"` from a far `init` | the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared). | R: base R |
+| D1582 |  | `coxph` with `ties = "exact"` and case weights, `robust` or `cluster` | rStats.js stops with R's messages ("Case weights are not supported for the exact method"; the robust variance needs dfbeta residuals, which are "not available for the exact method"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with "$ operator is invalid for atomic vectors"); not reproduced by hand (experiments/w148/b4/log.md). | R: survival |
 | D0735 | 1.13.0 | `coxph` | For weights near 1e-200 R's `coxph` gives NA coefficients; rStats.js keeps the coefficients and curves of the unscaled weights, with finite standard errors. | R: base R |
 | D0736 | 1.13.0 | `coxph` | The curves come from a fit on the covariates rescaled exactly, so covariates near 1e±300 (R's `coxph` stops: `infinite argument in coxph.wtest`) give the unscaled curves, and a covariate with a large common offset (1e15 + small differences) keeps its digits (R's curves were off by 6.6e-3 and its standard errors by 0.43 relative). The times are merged as `coxph`'s `timefix` merges them (R's `aeqSurv`, with an absolute tolerance of 1.5e-8: times near 1e-300 become one time, as in R). | R: base R |
 | D0787 | 1.19.0 | `seSpPPVNPV` | The times are used as given: R adds the time 0 to a single time (with NA there). With `iid: true`, `seSpPPVNPV` gives R's warnings for a time without cases ("no non-missing arguments to max; returning -Inf", "NAs introduced by coercion to integer range"), also for a single time, where R gives them at the added time 0 (rStats.js gives no values at 0). | R: timeROC |
@@ -2388,8 +2390,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0621 |  | `coxph` | `coxph`: `ties = "exact"`, the martingale, deviance, Schoenfeld and partial residuals (the score, dfbeta and dfbetas residuals are `coxphResiduals`, from 1.35.0); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.) |  |
-| D1007 | 1.34.1 | `survfit` with `id` | R's summary table has `n.id` (the number of subjects) in place of `n.max`; rStats.js's table keeps `n.max` (the largest number at risk) and has no `n.id` (1.34.1). | R: survival |
+| D0621 |  | `coxph` | `coxph`: the exact method's residuals other than martingale, deviance and partial (R has none either), `coxZph` and a frailty term with `ties = "exact"`; the martingale, deviance, Schoenfeld, scaled Schoenfeld and partial residuals of a fit with a frailty or `tt()` term (since 1.48.0 the other fits' are `coxphResiduals`; the score, dfbeta and dfbetas residuals since 1.35.0); `concordance`'s `timewt`, `ymin`, `ymax` and `cvar`, and `concordance` of a counting-process fit (`concordance` itself, with its variance, is there since 1.48.0). (Counting-process data, `tt()` terms, the formula's `offset()` and, since 1.48.0, `ties = "exact"` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.) |  |
 | D1017 | 1.34.1 | `survfitCoxph` on a fit with an `offset()` term | an error (the curves would need the offset of each profile); also `offset()` together with a frailty or `tt()` term in `coxph` (1.34.1; before, the offset was ignored). | R: survival |
 | D1493 | 1.46.0 | coxph's `id` with a frailty() or tt() term, and `survfitCoxph` on a fit clustered by `id` | : the formula form of `coxph` takes `id` as survival's `coxph(..., id = id)` does (`nId`, and the robust variance clustered by id when an id has more than one event among the rows used; experiments/levels146/09-fixes/02-coxph-id.txt, 03-coxph-id-rule.txt), but not together with a frailty() or tt() term, and `survfitCoxph` refuses a fit whose variance the ids made robust, as it refuses clusters (D0834): an error says so. R fits them (not compared). | R: survival |
 
@@ -2463,7 +2464,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0834 | 1.22.0 | Not supported | `cluster()` in `survreg` (its robust variance), `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). | Survival analysis; R: betareg |
+| D0834 | 1.22.0 | Not supported | `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | Survival analysis; R: betareg |
 
 <a id="unsupported-general"></a>
 

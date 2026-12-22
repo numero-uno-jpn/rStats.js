@@ -23,9 +23,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (653)
+- [意図的な違い](#design-choice) (655)
 - [R に合わせた挙動](#matched) (64)
-- [対応していないもの](#unsupported) (35)
+- [対応していないもの](#unsupported) (34)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -1800,6 +1800,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0655 |  | `survreg` の score の座標系 | rStats.js は `oracle/survreg-behaviour.md` §3 の定義どおり、元の設計行列の座標 `(β, log(scale))` における対数尤度の解析的勾配を返します。R の fixture にある `score` は、未収束の一部の当てはめでこの座標系の勾配と一致しません。rStats.js では R の値を転記せず、自身の対数尤度を有限差分して score を検証します。 |  |
 | D0656 |  | `survregPredict` の newdata offset | rStats.js は仕様どおり、新しい線形予測子に `newOffset` を `η = Xβ + offset` として加えます。offset 付きモデルの newdata 予測では R の fixture と異なるため、テストでは `lp`/`uquantile` への加算と、対数時間の response/quantile に対する `exp(newOffset)` の倍率を独立に検証します。 |  |
 | D0657 |  | 1 件のイベントしかない分離状態の `survreg` 当てはめ | 反復を続けると情報行列が特異に近づき、個々の係数は反復経路に依存します。そのため該当 fixture では、R の係数との単純な一致ではなく、対数尤度と解析的 score を検証します。 |  |
+| D1581 |  | `coxph` | [ja-todo] **`coxph` with `ties = "exact"` from a far `init`:** the coefficients, variance and log partial likelihood agree with R's to 1e-8, but the iteration count `iter` can differ (7 against R's 6 from `init = 0.5` on data with many ties): the step halving of R's exact fitter differs from the one rStats.js shares with the Efron and Breslow fits. Without `init` the counts agree (experiments/w148/b4/log.md). A fit that runs out of iterations (`control.iterMax`) also ends at a different point than R's (not compared). | R: R 本体 |
+| D1582 |  | `coxph` | [ja-todo] **`coxph` with `ties = "exact"` and case weights, `robust` or `cluster`:** rStats.js stops with R's messages ("Case weights are not supported for the exact method"; the robust variance needs dfbeta residuals, which are "not available for the exact method"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with "$ operator is invalid for atomic vectors"); not reproduced by hand (experiments/w148/b4/log.md). | R: survival |
 | D0735 | 1.13.0 | `coxph` | 1e-200 付近の重みでは R の `coxph` の係数が NA になります。rStats.js は尺度を変える前の重みと同じ係数と曲線を保ち、標準誤差も有限です。 | R: R 本体 |
 | D0736 | 1.13.0 | `coxph` | 曲線は共変量の尺度を誤差なくそろえた当てはめから求めます。そのため 1e±300 付近の共変量 (R の `coxph` は `infinite argument in coxph.wtest` で止まります) でも尺度を変える前の曲線になり、大きな共通の値 (1e15 + 小さな差) を持つ共変量でも桁を失いません (R の曲線は 6.6e-3、標準誤差は相対 0.43 ずれました)。時点は `coxph` の `timefix` と同じくまとめます (R の `aeqSurv`。絶対の許容 1.5e-8 があるので、1e-300 付近の時点は R と同じく 1 つになります)。 | R: R 本体 |
 | D0787 | 1.19.0 | `seSpPPVNPV` | 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。`iid: true` の `seSpPPVNPV` は症例のない時点について R の警告 ("no non-missing arguments to max; returning -Inf"、"NAs introduced by coercion to integer range") を出します。時点が 1 つのときも出します (R は足した時点 0 で警告します。rStats.js は 0 の値を返しません)。 | R: timeROC |
@@ -2389,8 +2391,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0621 |  | `coxph` | `coxph`: `ties = "exact"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。) |  |
-| D1007 | 1.34.1 | `id` つきの `survfit` | R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。 | R: survival |
+| D0621 |  | `coxph` | [ja-todo] `coxph`: the exact method's residuals other than martingale, deviance and partial (R has none either), `coxZph` and a frailty term with `ties = "exact"`; the martingale, deviance, Schoenfeld, scaled Schoenfeld and partial residuals of a fit with a frailty or `tt()` term (since 1.48.0 the other fits' are `coxphResiduals`; the score, dfbeta and dfbetas residuals since 1.35.0); `concordance`'s `timewt`, `ymin`, `ymax` and `cvar`, and `concordance` of a counting-process fit (`concordance` itself, with its variance, is there since 1.48.0). (Counting-process data, `tt()` terms, the formula's `offset()` and, since 1.48.0, `ties = "exact"` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.) |  |
 | D1017 | 1.34.1 | `offset()` 項のある当てはめへの `survfitCoxph` | エラーです (曲線には各プロファイルの offset が要ります)。`coxph` で `offset()` と frailty・`tt()` 項を一緒に使うこともエラーです (1.34.1。それまでは offset を無視していました)。 | R: survival |
 | D1493 | 1.46.0 | frailty() や tt() の項と一緒の coxph の `id`、`id` でクラスター化した fit への `survfitCoxph` | : `coxph` の式の形は survival の `coxph(..., id = id)` と同じく `id` を受けます (`nId` と、使った行の中で 2 つ以上のイベントを持つ id があるときの id ごとのロバスト分散。experiments/levels146/09-fixes/02-coxph-id.txt・03-coxph-id-rule.txt)。ただし frailty() やtt() の項とは一緒に使えず、`survfitCoxph` は id でロバスト分散になった fit を、クラスターと同じく受けません (D0834)。どちらもエラーで知らせます。R はどちらも当てはめます (照合していません)。 | R: survival |
 
@@ -2464,7 +2465,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0834 | 1.22.0 | 対応しないもの | `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。 | 生存時間解析; R: betareg |
+| D0834 | 1.22.0 | `survfit` | [ja-todo] **Not supported:** `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | 生存時間解析; R: betareg |
 
 <a id="unsupported-general"></a>
 

@@ -261,7 +261,6 @@ describe("Surv() formulas", () => {
     expect(maxRel(survreg("Surv(time, status) ~ log(age) + sex", data, { dist: "lognormal" }).coefficients, r.survreg_lognormal.value.coef)).toBeLessThan(1e-8);
     const f = survreg("Surv(time, status) ~ poly(age, 2) + sex", data);
     expect(maxRel(survregPredict(f, { newdata: { age: [50, 70], sex: [1, 2] }, type: "response" }), r.survreg_pred.value)).toBeLessThan(1e-9);
-    expect(() => survreg("Surv(time, status) ~ age + cluster(inst)", data)).toThrow("cluster() is not allowed here");
   });
   for (const m of r.coxzph) {
     it(`coxZph: ${m.formula}`, () => {

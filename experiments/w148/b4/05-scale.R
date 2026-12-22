@@ -1,0 +1,7 @@
+suppressPackageStartupMessages(library(survival))
+f <- coxph(Surv(time, status) ~ age + sex, data = lung)
+sf <- survfit(f, newdata = data.frame(age = 60, sex = 1))
+s0 <- summary(sf, times = c(100, 200, 400)); s1 <- summary(sf, times = c(100, 200, 400), scale = 100)
+print(s0$time); print(s1$time); print(s0$surv - s1$surv)
+s2 <- summary(sf, scale = 100); print(head(s2$time)); print(head(sf$time))
+print(summary(sf)$table); print(summary(sf, scale = 100)$table)

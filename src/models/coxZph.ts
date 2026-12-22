@@ -188,6 +188,7 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
   if (fit.nevent === 0) throw new Error("the proportional-hazards test requires events");
   const data = fit.coxZphData;
   if (data === undefined) throw new TypeError("coxZph requires a CoxphResult returned by coxph");
+  if (data.ties === "exact") throw new RangeError("coxZph is not supported for a fit with ties \"exact\"");
 
   const columns = fit.coefficients.map((v, i) => (Number.isNaN(v) ? -1 : i)).filter((i) => i >= 0);
   const p = columns.length;
