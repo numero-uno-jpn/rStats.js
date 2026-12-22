@@ -1057,6 +1057,7 @@ export function ptukey<T extends Vectorizable>(q: T, nmeans: number, df: number,
 /** @hidden */
 export function ptukey<T extends Vectorizable>(q: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function ptukey(q: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PTUKEY_KEYS, "ptukey"); // generated: option-keys.mjs
   return recycleDpq(ptukeyScalar, q, [nmeans, df], options);
 }
 
@@ -1066,7 +1067,6 @@ function ptukeyScalar<T extends Vectorizable>(
   df: number,
   options: TukeyOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PTUKEY_KEYS, "ptukey"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   nmeans = naNumber(nmeans); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
@@ -1100,6 +1100,7 @@ export function qtukey<T extends Vectorizable>(p: T, nmeans: number, df: number,
 /** @hidden */
 export function qtukey<T extends Vectorizable>(p: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function qtukey(p: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QTUKEY_KEYS, "qtukey"); // generated: option-keys.mjs
   return recycleDpq(qtukeyScalar, p, [nmeans, df], options);
 }
 
@@ -1109,7 +1110,6 @@ function qtukeyScalar<T extends Vectorizable>(
   df: number,
   options: TukeyOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QTUKEY_KEYS, "qtukey"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   nmeans = naNumber(nmeans); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs

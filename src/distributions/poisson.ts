@@ -105,11 +105,11 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options?: De
 /** @hidden */
 export function dpois<T extends Vectorizable>(x: T, lambda: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dpois(x: Vectorizable, lambda: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
   return recycleDpq(dpoisScalar, x, [lambda], options);
 }
 
 function dpoisScalar<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -138,11 +138,11 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options?: Ta
 /** @hidden */
 export function ppois<T extends Vectorizable>(q: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function ppois(q: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
   return recycleDpq(ppoisScalar, q, [lambda], options);
 }
 
 function ppoisScalar<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -171,11 +171,11 @@ export function qpois<T extends Vectorizable>(p: T, lambda: number, options?: Ta
 /** @hidden */
 export function qpois<T extends Vectorizable>(p: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qpois(p: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
   return recycleDpq(qpoisScalar, p, [lambda], options);
 }
 
 function qpoisScalar<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

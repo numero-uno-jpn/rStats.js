@@ -444,6 +444,7 @@ export function dnbinom<T extends Vectorizable>(x: T, size: number, options: Neg
 /** @hidden */
 export function dnbinom<T extends Vectorizable>(x: T, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): RecycledOut<T>;
 export function dnbinom(x: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): number | number[] | Float64Array {
+  checkOptions(options, DNBINOM_KEYS, "dnbinom"); // generated: option-keys.mjs
   return recycleDpq(dnbinomScalar, x, [size], options);
 }
 
@@ -452,7 +453,6 @@ function dnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & DensityOptions,
 ): VectorResult<T> {
-  checkOptions(options, DNBINOM_KEYS, "dnbinom"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
@@ -489,6 +489,7 @@ export function pnbinom<T extends Vectorizable>(q: T, size: number, options: Neg
 /** @hidden */
 export function pnbinom<T extends Vectorizable>(q: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
 export function pnbinom(q: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  checkOptions(options, PNBINOM_KEYS, "pnbinom"); // generated: option-keys.mjs
   return recycleDpq(pnbinomScalar, q, [size], options);
 }
 
@@ -497,7 +498,6 @@ function pnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  checkOptions(options, PNBINOM_KEYS, "pnbinom"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
@@ -534,6 +534,7 @@ export function qnbinom<T extends Vectorizable>(p: T, size: number, options: Neg
 /** @hidden */
 export function qnbinom<T extends Vectorizable>(p: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
 export function qnbinom(p: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  checkOptions(options, QNBINOM_KEYS, "qnbinom"); // generated: option-keys.mjs
   return recycleDpq(qnbinomScalar, p, [size], options);
 }
 
@@ -542,7 +543,6 @@ function qnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  checkOptions(options, QNBINOM_KEYS, "qnbinom"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs

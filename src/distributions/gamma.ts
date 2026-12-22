@@ -312,6 +312,7 @@ export function dgamma<T extends Vectorizable>(x: T, shape: number, options?: Ga
 /** @hidden */
 export function dgamma<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<GammaParams & DensityOptions>): RecycledOut<T>;
 export function dgamma(x: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
   return recycleDpq(dgammaScalar, x, [shape], options);
 }
 
@@ -320,7 +321,6 @@ function dgammaScalar<T extends Vectorizable>(
   shape: number,
   options: GammaParams & DensityOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
@@ -354,6 +354,7 @@ export function pgamma<T extends Vectorizable>(q: T, shape: number, options?: Ga
 /** @hidden */
 export function pgamma<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function pgamma(q: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
   return recycleDpq(pgammaScalar, q, [shape], options);
 }
 
@@ -362,7 +363,6 @@ function pgammaScalar<T extends Vectorizable>(
   shape: number,
   options: GammaParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
@@ -395,6 +395,7 @@ export function qgamma<T extends Vectorizable>(p: T, shape: number, options?: Ga
 /** @hidden */
 export function qgamma<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function qgamma(p: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
   return recycleDpq(qgammaScalar, p, [shape], options);
 }
 
@@ -403,7 +404,6 @@ function qgammaScalar<T extends Vectorizable>(
   shape: number,
   options: GammaParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs

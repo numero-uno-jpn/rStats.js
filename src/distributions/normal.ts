@@ -196,6 +196,7 @@ export function dnorm<T extends Vectorizable>(x: T, options?: { mean?: number; s
 /** @hidden */
 export function dnorm<T extends Vectorizable>(x: T, options?: Recycled<{ mean?: number; sd?: number; log?: boolean }>): RecycledOut<T>;
 export function dnorm(x: Vectorizable, options: Recycled<{ mean?: number; sd?: number; log?: boolean }> = {}): number | number[] | Float64Array {
+  checkOptions(options, DNORM_KEYS, "dnorm"); // generated: option-keys.mjs
   return recycleDpq(dnormScalar, x, [], options);
 }
 
@@ -203,7 +204,6 @@ function dnormScalar<T extends Vectorizable>(
   x: T,
   options: { mean?: number; sd?: number; log?: boolean } = {},
 ): VectorResult<T> {
-  checkOptions(options, DNORM_KEYS, "dnorm"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, log = false } = options;
@@ -234,11 +234,11 @@ export function pnorm<T extends Vectorizable>(q: T, options?: NormalOptions): Ve
 /** @hidden */
 export function pnorm<T extends Vectorizable>(q: T, options?: Recycled<NormalOptions>): RecycledOut<T>;
 export function pnorm(q: Vectorizable, options: Recycled<NormalOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PNORM_KEYS, "pnorm"); // generated: option-keys.mjs
   return recycleDpq(pnormScalar, q, [], options);
 }
 
 function pnormScalar<T extends Vectorizable>(q: T, options: NormalOptions = {}): VectorResult<T> {
-  checkOptions(options, PNORM_KEYS, "pnorm"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, lowerTail = true, logP = false } = options;
@@ -267,11 +267,11 @@ export function qnorm<T extends Vectorizable>(p: T, options?: NormalOptions): Ve
 /** @hidden */
 export function qnorm<T extends Vectorizable>(p: T, options?: Recycled<NormalOptions>): RecycledOut<T>;
 export function qnorm(p: Vectorizable, options: Recycled<NormalOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QNORM_KEYS, "qnorm"); // generated: option-keys.mjs
   return recycleDpq(qnormScalar, p, [], options);
 }
 
 function qnormScalar<T extends Vectorizable>(p: T, options: NormalOptions = {}): VectorResult<T> {
-  checkOptions(options, QNORM_KEYS, "qnorm"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, lowerTail = true, logP = false } = options;

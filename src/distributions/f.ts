@@ -310,6 +310,7 @@ export function df<T extends Vectorizable>(x: T, df1: number, df2: number, optio
 /** @hidden */
 export function df<T extends Vectorizable>(x: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function df(x: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, DF_KEYS, "df"); // generated: option-keys.mjs
   return recycleDpq(dfScalar, x, [df1, df2], options);
 }
 
@@ -319,7 +320,6 @@ function dfScalar<T extends Vectorizable>(
   df2: number,
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, DF_KEYS, "df"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs
@@ -353,6 +353,7 @@ export function pf<T extends Vectorizable>(q: T, df1: number, df2: number, optio
 /** @hidden */
 export function pf<T extends Vectorizable>(q: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pf(q: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, PF_KEYS, "pf"); // generated: option-keys.mjs
   return recycleDpq(pfScalar, q, [df1, df2], options);
 }
 
@@ -362,7 +363,6 @@ function pfScalar<T extends Vectorizable>(
   df2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, PF_KEYS, "pf"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs
@@ -397,6 +397,7 @@ export function qf<T extends Vectorizable>(p: T, df1: number, df2: number, optio
 /** @hidden */
 export function qf<T extends Vectorizable>(p: T, df1: RecycledParam, df2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qf(p: Vectorizable, df1: RecycledParam, df2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, QF_KEYS, "qf"); // generated: option-keys.mjs
   return recycleDpq(qfScalar, p, [df1, df2], options);
 }
 
@@ -406,7 +407,6 @@ function qfScalar<T extends Vectorizable>(
   df2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, QF_KEYS, "qf"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs

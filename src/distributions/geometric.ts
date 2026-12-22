@@ -150,11 +150,11 @@ export function dgeom<T extends Vectorizable>(x: T, prob: number, options?: Dens
 /** @hidden */
 export function dgeom<T extends Vectorizable>(x: T, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dgeom(x: Vectorizable, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DGEOM_KEYS, "dgeom"); // generated: option-keys.mjs
   return recycleDpq(dgeomScalar, x, [prob], options);
 }
 
 function dgeomScalar<T extends Vectorizable>(x: T, prob: number, options: DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DGEOM_KEYS, "dgeom"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -183,11 +183,11 @@ export function pgeom<T extends Vectorizable>(q: T, prob: number, options?: Tail
 /** @hidden */
 export function pgeom<T extends Vectorizable>(q: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pgeom(q: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PGEOM_KEYS, "pgeom"); // generated: option-keys.mjs
   return recycleDpq(pgeomScalar, q, [prob], options);
 }
 
 function pgeomScalar<T extends Vectorizable>(q: T, prob: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PGEOM_KEYS, "pgeom"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -216,11 +216,11 @@ export function qgeom<T extends Vectorizable>(p: T, prob: number, options?: Tail
 /** @hidden */
 export function qgeom<T extends Vectorizable>(p: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qgeom(p: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QGEOM_KEYS, "qgeom"); // generated: option-keys.mjs
   return recycleDpq(qgeomScalar, p, [prob], options);
 }
 
 function qgeomScalar<T extends Vectorizable>(p: T, prob: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QGEOM_KEYS, "qgeom"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

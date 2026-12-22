@@ -210,11 +210,11 @@ export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options?:
 /** @hidden */
 export function dinvgamma<T extends Vectorizable>(x: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & DensityOptions>): RecycledOut<T>;
 export function dinvgamma(x: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DINVGAMMA_KEYS, "dinvgamma"); // generated: option-keys.mjs
   return recycleDpq(dinvgammaScalar, x, [alpha], options);
 }
 
 function dinvgammaScalar<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DINVGAMMA_KEYS, "dinvgamma"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
@@ -243,11 +243,11 @@ export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options?:
 /** @hidden */
 export function pinvgamma<T extends Vectorizable>(q: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
 export function pinvgamma(q: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PINVGAMMA_KEYS, "pinvgamma"); // generated: option-keys.mjs
   return recycleDpq(pinvgammaScalar, q, [alpha], options);
 }
 
 function pinvgammaScalar<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PINVGAMMA_KEYS, "pinvgamma"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
@@ -276,11 +276,11 @@ export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options?:
 /** @hidden */
 export function qinvgamma<T extends Vectorizable>(p: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
 export function qinvgamma(p: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QINVGAMMA_KEYS, "qinvgamma"); // generated: option-keys.mjs
   return recycleDpq(qinvgammaScalar, p, [alpha], options);
 }
 
 function qinvgammaScalar<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QINVGAMMA_KEYS, "qinvgamma"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs

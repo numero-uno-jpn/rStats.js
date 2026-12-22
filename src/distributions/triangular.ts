@@ -185,11 +185,11 @@ export function dtriang<T extends Vectorizable>(x: T, options?: TriangParams & D
 /** @hidden */
 export function dtriang<T extends Vectorizable>(x: T, options?: Recycled<TriangParams & DensityOptions>): RecycledOut<T>;
 export function dtriang(x: Vectorizable, options: Recycled<TriangParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DTRIANG_KEYS, "dtriang"); // generated: option-keys.mjs
   return recycleDpq(dtriangScalar, x, [], options);
 }
 
 function dtriangScalar<T extends Vectorizable>(x: T, options: TriangParams & DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DTRIANG_KEYS, "dtriang"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, log = false } = options;
@@ -216,11 +216,11 @@ export function ptriang<T extends Vectorizable>(q: T, options?: TriangParams & T
 /** @hidden */
 export function ptriang<T extends Vectorizable>(q: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
 export function ptriang(q: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PTRIANG_KEYS, "ptriang"); // generated: option-keys.mjs
   return recycleDpq(ptriangScalar, q, [], options);
 }
 
 function ptriangScalar<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PTRIANG_KEYS, "ptriang"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, lowerTail = true, logP = false } = options;
@@ -247,11 +247,11 @@ export function qtriang<T extends Vectorizable>(p: T, options?: TriangParams & T
 /** @hidden */
 export function qtriang<T extends Vectorizable>(p: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
 export function qtriang(p: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QTRIANG_KEYS, "qtriang"); // generated: option-keys.mjs
   return recycleDpq(qtriangScalar, p, [], options);
 }
 
 function qtriangScalar<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QTRIANG_KEYS, "qtriang"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1, lowerTail = true, logP = false } = options;

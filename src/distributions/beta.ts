@@ -318,6 +318,7 @@ export function dbeta<T extends Vectorizable>(x: T, shape1: number, shape2: numb
 /** @hidden */
 export function dbeta<T extends Vectorizable>(x: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dbeta(x: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, DBETA_KEYS, "dbeta"); // generated: option-keys.mjs
   return recycleDpq(dbetaScalar, x, [shape1, shape2], options);
 }
 
@@ -327,7 +328,6 @@ function dbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, DBETA_KEYS, "dbeta"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs
@@ -361,6 +361,7 @@ export function pbeta<T extends Vectorizable>(q: T, shape1: number, shape2: numb
 /** @hidden */
 export function pbeta<T extends Vectorizable>(q: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pbeta(q: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, PBETA_KEYS, "pbeta"); // generated: option-keys.mjs
   return recycleDpq(pbetaScalar, q, [shape1, shape2], options);
 }
 
@@ -370,7 +371,6 @@ function pbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, PBETA_KEYS, "pbeta"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs
@@ -405,6 +405,7 @@ export function qbeta<T extends Vectorizable>(p: T, shape1: number, shape2: numb
 /** @hidden */
 export function qbeta<T extends Vectorizable>(p: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qbeta(p: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, QBETA_KEYS, "qbeta"); // generated: option-keys.mjs
   return recycleDpq(qbetaScalar, p, [shape1, shape2], options);
 }
 
@@ -414,7 +415,6 @@ function qbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, QBETA_KEYS, "qbeta"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs

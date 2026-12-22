@@ -100,11 +100,11 @@ export function dunif<T extends Vectorizable>(x: T, options?: UniformParams & De
 /** @hidden */
 export function dunif<T extends Vectorizable>(x: T, options?: Recycled<UniformParams & DensityOptions>): RecycledOut<T>;
 export function dunif(x: Vectorizable, options: Recycled<UniformParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DUNIF_KEYS, "dunif"); // generated: option-keys.mjs
   return recycleDpq(dunifScalar, x, [], options);
 }
 
 function dunifScalar<T extends Vectorizable>(x: T, options: UniformParams & DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DUNIF_KEYS, "dunif"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `log` is R's NA, not the default false
@@ -134,11 +134,11 @@ export function punif<T extends Vectorizable>(q: T, options?: UniformParams & Ta
 /** @hidden */
 export function punif<T extends Vectorizable>(q: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function punif(q: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PUNIF_KEYS, "punif"); // generated: option-keys.mjs
   return recycleDpq(punifScalar, q, [], options);
 }
 
 function punifScalar<T extends Vectorizable>(q: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PUNIF_KEYS, "punif"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
@@ -168,11 +168,11 @@ export function qunif<T extends Vectorizable>(p: T, options?: UniformParams & Ta
 /** @hidden */
 export function qunif<T extends Vectorizable>(p: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function qunif(p: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QUNIF_KEYS, "qunif"); // generated: option-keys.mjs
   return recycleDpq(qunifScalar, p, [], options);
 }
 
 function qunifScalar<T extends Vectorizable>(p: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QUNIF_KEYS, "qunif"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)

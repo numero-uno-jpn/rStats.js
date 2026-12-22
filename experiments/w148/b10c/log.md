@@ -29,3 +29,7 @@
 - rStats-CS contract (result descriptions of d/p/q: now may be vectors from vector parameters), no demo example (no new export), ja: [ja-todo] in D0612 only.
 - pgrubbs/qgrubbs (htest) are not included (n is a sample size there).
 - Whole test: see the last line.
+
+## Whole test (first run, 2 failures, both fixed)
+- test/unknownOptions.test.ts: the generated check (option-keys.mjs --write) moved from the old body to the new wrapper (26 files); written.
+- test/thresholds.test.ts: line numbers of src/distributions anchors shifted by the overloads; mapped by the diff (186 numbers), anchors unchanged.

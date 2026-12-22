@@ -140,11 +140,11 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
 /** @hidden */
 export function dkumar<T extends Vectorizable>(x: T, a: RecycledParam, b: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dkumar(x: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
   return recycleDpq(dkumarScalar, x, [a, b], options);
 }
 
 function dkumarScalar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
@@ -173,11 +173,11 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
 /** @hidden */
 export function pkumar<T extends Vectorizable>(q: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pkumar(q: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
   return recycleDpq(pkumarScalar, q, [a, b], options);
 }
 
 function pkumarScalar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
@@ -206,11 +206,11 @@ export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, optio
 /** @hidden */
 export function qkumar<T extends Vectorizable>(p: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qkumar(p: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
   return recycleDpq(qkumarScalar, p, [a, b], options);
 }
 
 function qkumarScalar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs

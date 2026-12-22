@@ -182,6 +182,7 @@ export function dweibull<T extends Vectorizable>(x: T, shape: number, options?: 
 /** @hidden */
 export function dweibull<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<WeibullParams & DensityOptions>): RecycledOut<T>;
 export function dweibull(x: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DWEIBULL_KEYS, "dweibull"); // generated: option-keys.mjs
   return recycleDpq(dweibullScalar, x, [shape], options);
 }
 
@@ -190,7 +191,6 @@ function dweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & DensityOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, DWEIBULL_KEYS, "dweibull"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
@@ -222,6 +222,7 @@ export function pweibull<T extends Vectorizable>(q: T, shape: number, options?: 
 /** @hidden */
 export function pweibull<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function pweibull(q: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PWEIBULL_KEYS, "pweibull"); // generated: option-keys.mjs
   return recycleDpq(pweibullScalar, q, [shape], options);
 }
 
@@ -230,7 +231,6 @@ function pweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PWEIBULL_KEYS, "pweibull"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
@@ -262,6 +262,7 @@ export function qweibull<T extends Vectorizable>(p: T, shape: number, options?: 
 /** @hidden */
 export function qweibull<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function qweibull(p: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QWEIBULL_KEYS, "qweibull"); // generated: option-keys.mjs
   return recycleDpq(qweibullScalar, p, [shape], options);
 }
 
@@ -270,7 +271,6 @@ function qweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QWEIBULL_KEYS, "qweibull"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs

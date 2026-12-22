@@ -280,11 +280,11 @@ export function dsignrank<T extends Vectorizable>(x: T, n: number, options?: Den
 /** @hidden */
 export function dsignrank<T extends Vectorizable>(x: T, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dsignrank(x: Vectorizable, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DSIGNRANK_KEYS, "dsignrank"); // generated: option-keys.mjs
   return recycleDpq(dsignrankScalar, x, [n], options);
 }
 
 function dsignrankScalar<T extends Vectorizable>(x: T, n: number, options: DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DSIGNRANK_KEYS, "dsignrank"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -315,11 +315,11 @@ export function psignrank<T extends Vectorizable>(q: T, n: number, options?: Tai
 /** @hidden */
 export function psignrank<T extends Vectorizable>(q: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function psignrank(q: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PSIGNRANK_KEYS, "psignrank"); // generated: option-keys.mjs
   return recycleDpq(psignrankScalar, q, [n], options);
 }
 
 function psignrankScalar<T extends Vectorizable>(q: T, n: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PSIGNRANK_KEYS, "psignrank"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -350,11 +350,11 @@ export function qsignrank<T extends Vectorizable>(p: T, n: number, options?: Tai
 /** @hidden */
 export function qsignrank<T extends Vectorizable>(p: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qsignrank(p: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QSIGNRANK_KEYS, "qsignrank"); // generated: option-keys.mjs
   return recycleDpq(qsignrankScalar, p, [n], options);
 }
 
 function qsignrankScalar<T extends Vectorizable>(p: T, n: number, options: TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QSIGNRANK_KEYS, "qsignrank"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

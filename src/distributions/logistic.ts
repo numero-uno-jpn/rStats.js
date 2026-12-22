@@ -107,11 +107,11 @@ export function dlogis<T extends Vectorizable>(x: T, options?: LocationScalePara
 /** @hidden */
 export function dlogis<T extends Vectorizable>(x: T, options?: Recycled<LocationScaleParams & DensityOptions>): RecycledOut<T>;
 export function dlogis(x: Vectorizable, options: Recycled<LocationScaleParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DLOGIS_KEYS, "dlogis"); // generated: option-keys.mjs
   return recycleDpq(dlogisScalar, x, [], options);
 }
 
 function dlogisScalar<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DLOGIS_KEYS, "dlogis"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, log = false } = options;
@@ -139,11 +139,11 @@ export function plogis<T extends Vectorizable>(q: T, options?: LocationScalePara
 /** @hidden */
 export function plogis<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function plogis(q: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PLOGIS_KEYS, "plogis"); // generated: option-keys.mjs
   return recycleDpq(plogisScalar, q, [], options);
 }
 
 function plogisScalar<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PLOGIS_KEYS, "plogis"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
@@ -171,11 +171,11 @@ export function qlogis<T extends Vectorizable>(p: T, options?: LocationScalePara
 /** @hidden */
 export function qlogis<T extends Vectorizable>(p: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function qlogis(p: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QLOGIS_KEYS, "qlogis"); // generated: option-keys.mjs
   return recycleDpq(qlogisScalar, p, [], options);
 }
 
 function qlogisScalar<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QLOGIS_KEYS, "qlogis"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;

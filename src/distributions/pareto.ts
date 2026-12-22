@@ -102,11 +102,11 @@ export function dpareto<T extends Vectorizable>(x: T, options?: ParetoParams & D
 /** @hidden */
 export function dpareto<T extends Vectorizable>(x: T, options?: Recycled<ParetoParams & DensityOptions>): RecycledOut<T>;
 export function dpareto(x: Vectorizable, options: Recycled<ParetoParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DPARETO_KEYS, "dpareto"); // generated: option-keys.mjs
   return recycleDpq(dparetoScalar, x, [], options);
 }
 
 function dparetoScalar<T extends Vectorizable>(x: T, options: ParetoParams & DensityOptions = {}): VectorResult<T> {
-  checkOptions(options, DPARETO_KEYS, "dpareto"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, log = false } = options;
@@ -132,11 +132,11 @@ export function ppareto<T extends Vectorizable>(q: T, options?: ParetoParams & T
 /** @hidden */
 export function ppareto<T extends Vectorizable>(q: T, options?: Recycled<ParetoParams & TailOptions>): RecycledOut<T>;
 export function ppareto(q: Vectorizable, options: Recycled<ParetoParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PPARETO_KEYS, "ppareto"); // generated: option-keys.mjs
   return recycleDpq(pparetoScalar, q, [], options);
 }
 
 function pparetoScalar<T extends Vectorizable>(q: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, PPARETO_KEYS, "ppareto"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, lowerTail = true, logP = false } = options;
@@ -162,11 +162,11 @@ export function qpareto<T extends Vectorizable>(p: T, options?: ParetoParams & T
 /** @hidden */
 export function qpareto<T extends Vectorizable>(p: T, options?: Recycled<ParetoParams & TailOptions>): RecycledOut<T>;
 export function qpareto(p: Vectorizable, options: Recycled<ParetoParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QPARETO_KEYS, "qpareto"); // generated: option-keys.mjs
   return recycleDpq(qparetoScalar, p, [], options);
 }
 
 function qparetoScalar<T extends Vectorizable>(p: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {
-  checkOptions(options, QPARETO_KEYS, "qpareto"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, lowerTail = true, logP = false } = options;
