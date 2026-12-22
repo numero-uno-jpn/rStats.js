@@ -191,7 +191,7 @@
                 "required": false,
                 "tsType": "RmaMvDist",
                 "defaultExpression": "euclidean",
-                "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
+                "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, \"gcd\" (great-circle distances in km on the WGS84 ellipsoid between\npoints given as `~ lon + lat | outer`, in decimal degrees; accurate to the geodesic, which metafor's distances differ from by\nup to 3e-5), or a distance matrix named by the levels of the inner variable.",
                 "conditional": "struct == \"SPEXP\" or struct == \"SPGAU\" or struct == \"SPLIN\" or struct == \"SPRAT\" or struct == \"SPSPH\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -199,6 +199,27 @@
                   "conditional": "verified",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cvvc",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "\"varcor\" | boolean",
+                "description": "Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's\n`cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the\ncomponents' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `\"varcov\"`. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "default": false,
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -658,6 +679,34 @@
   "result": {
     "type": "typescript-type",
     "fields": [
+      {
+        "id": "vvc",
+        "type": "matrix",
+        "description": "With `cvvc`: the variance-covariance matrix of the estimated components (NaN where the Hessian cannot be inverted).",
+        "required": false,
+        "tsType": "number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vvcNames",
+        "type": "string-vector",
+        "description": "With `cvvc`: the names of the rows and columns of `vvc` (sigma^2, tau^2, rho, gamma^2, phi, numbered when more than one).",
+        "required": false,
+        "tsType": "string[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
       {
         "id": "model",
         "type": "string",
@@ -1561,6 +1610,20 @@
         }
       },
       {
+        "id": "meta.rma-mv.hessian-inversion-failed",
+        "when": "cvvc is requested and the Hessian of the variance components cannot be inverted",
+        "message": "Error when trying to invert the Hessian.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "meta.rma-mv.inner-factor-single-level",
         "when": "a CAR random term has only one time level so its rho is fixed at zero",
         "message": "Inner factor has only a single level, so fixed value of rho to 0.",
@@ -2436,13 +2499,15 @@
       "test/options134.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/rmamv135.test.ts",
-      "test/unresolved147.test.ts"
+      "test/unresolved147.test.ts",
+      "test/w148b6.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/guide05.json",
-      "test/fixtures/rmamv135.json"
+      "test/fixtures/rmamv135.json",
+      "test/fixtures/w148b6.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -2453,6 +2518,10 @@
       {
         "test": "test/rmamv135.test.ts",
         "fixture": "test/fixtures/rmamv135.json"
+      },
+      {
+        "test": "test/w148b6.test.ts",
+        "fixture": "test/fixtures/w148b6.json"
       }
     ],
     "fuzz": [

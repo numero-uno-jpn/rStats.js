@@ -214,9 +214,39 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1554 (r-fails; part of UNRESOLVED-plot-2 until 1.47.0): an ordinal mode (prob, cum.prob, exc.prob, mean.class, linear.predictor) of a clm fit whose x is aliased (constant, or 1e8 plus small differences, or near 1e-300), at x values where the grid's rows are not estimable (at = 3, 7, cov.reduce range or a quantile): emmeans stops (\"Argument eta must be a nonempty numeric vector\"; without the mode or the x values it gives the grid: experiments/w147/w3/47-clm-emmip-shrink.txt); rStats.js gives the rows, NaN where not estimable",
   },
+  // the clm cases of UNRESOLVED-plot-2 (1.47.0), sorted in 1.48.0 A1 (experiments/w148/a1/log.md; #71 agrees from then:
+  // a sigma given with regrid kept for the summaries, D1560)
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "clm") return false;
+      // (only the warnings differ: R's yvar and SE are rStats.js's, missing values in the same rows)
+      const a = jsResult(c); const r = c.r.value as Record<string, unknown> | undefined;
+      if (a === undefined || r === undefined) return false;
+      const same = (f: string): boolean => { const x = nums(a[f]), y = nums(r[f]); return x.length === y.length && x.every((v, j) => (Number.isNaN(v) ? Number.isNaN(y[j]!) : Math.abs(v - y[j]!) <= 1e-6 * Math.max(1, Math.abs(y[j]!)))); };
+      return same("yvar") && same("SE") && c.r.warnings.some((w) => /Hessian is numerically singular|Model failed to converge/.test(w));
+    },
+    reason: "D1561 (note): clm fits with an aliased x (a constant, 1e8 plus small differences, near 1e+-300): the fits' convergence messages (\"(1) Hessian is numerically singular ...\" with or without R's \"In addition: ...\" line, R's \"(-1) Model failed to converge ...\") follow each optimiser's path; the plot data are the same",
+  },
+  {
+    fn: "emmip",
+    when: (c) => model(c) === "clm" && has(c, "offset") && Number(c.opts.offset) !== 0 && (["prob", "cum.prob", "exc.prob", "mean.class"].includes(String(c.opts.mode)) || has(c, "regrid")),
+    reason: "D1549 (r-bug, suspected): emmeans adds the offset after a regrid in the same call, on the new scale, and an ordinal probability mode (prob, cum.prob, exc.prob, mean.class) is such a regrid: R adds the offset to the probabilities (cum.prob 0.856 + 0.5 = 1.356 on experiments/w147/w3/46-clm-emmip-offset.txt; #145 prob 0.333 + 0.5), or with regrid sqrt as (sqrt(mu) + 0.5)^2 (#277: 7.6823 to 10.7039); rStats.js applies the offset to the linear predictor only (the probability modes without it)",
+  },
+  {
+    fn: "emmip",
+    when: (c) => {
+      if (model(c) !== "clm") return false;
+      // (rStats.js's fit has x aliased, and its rows at the grid's x are NaN where R gives values)
+      const f = fitOf(c.input).fit as { coefficients: number[]; coefNames: string[] };
+      const a = jsResult(c); const r = nums((c.r.value as Record<string, unknown> | undefined)?.yvar);
+      return Number.isNaN(f.coefficients[f.coefNames.indexOf("x")] ?? 0) && a !== undefined && nums(a.yvar).some((v, j) => Number.isNaN(v) && Number.isFinite(r[j]!));
+    },
+    reason: "D0839's kind (design-choice): rows at x values of a clm fit whose x is aliased (constant, or 1e8 plus small differences) are not estimable in rStats.js (NaN), where R's emmeans gives values from its own alias (as D1554, where R stops instead)",
+  },
   {
     fn: "emmip", when: (c) => model(c) === "clm",
-    reason: "UNRESOLVED-plot-2 (narrowed in 1.47.0; 2 R experiments, 46-clm-emmip-offset.R and 47-clm-emmip-shrink.R): 19 clm cases whose values differ, under combined options: the offset with an ordinal mode (R adds it after regrid on the new scale, D1549's kind, or in place of the mode's own offsets: on designed data prob gives the offset itself, mean.class the mean less 3 plus the offset, cum.prob 1.36; rStats.js leaves the offset out of the probability modes and adds it to latent and linear.predictor), rows of an aliased x that rStats.js judges not estimable where R gives values (D0839's kind), and regrid or rescale of the latent and linear.predictor modes on top; not separated case by case",
+    reason: "UNRESOLVED-plot-2 (narrowed in 1.48.0 A1; 3 R experiments, experiments/w147/w3/46-clm-emmip-offset.R, 47-clm-emmip-shrink.R, experiments/w148/a1/10-emm-regrid-sigma.R): #289 (latent, regrid logit, rescale: one value 2e-6 relative apart) and #294 (prob, offset 0, regrid probit, rescale: 1% apart), not separated",
   },
   // (UNRESOLVED-plot-3 until 1.47.0: its 8 cases sorted and settled by the five entries below and the separation
   // warning left out of the plot's warnings, case 20; experiments/w147/w3/log.md, batch 4)

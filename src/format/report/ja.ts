@@ -7,6 +7,7 @@ export const messages = {
   meanDiffCiNoLevel:"平均差の信頼区間 [{lower}, {upper}]", meanDiffCi: "平均差の {level}% 信頼区間 [{lower}, {upper}]",
   ciNoLevel: "信頼区間 [{lower}, {upper}]",
   forTerm: "{term} では",
+  forTermInStratum: "{stratum} の層の {term} では",
   welch: "Welch の {symbol}",
   logrank: "ログランク検定: ",
   d: "{name} = {value}",

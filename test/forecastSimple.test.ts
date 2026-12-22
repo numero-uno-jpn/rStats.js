@@ -106,15 +106,15 @@ describe("simple methods (forecast)", () => {
   });
   it("croston", () => {
     const c = fx.croston; const y = arr(c.y);
-    expect(rel(croston(y).fitted, arr(c.croston.fitted))).toBeLessThan(1e-12);
-    // R's forecast is the state before the last observation (its last fitted value; log 91, not imitated): ours is
-    // the state after it, i.e. what the next fitted value would be
-    expect(arr(c.croston.mean)[0]).toBe(arr(c.croston.fitted).at(-1));
+    // forecast 9.1.0: the fitted values are missing up to and including the first demand (9.0.2: 0 before it), and the
+    // forecast is the state after the last observation (9.0.2: before it, log 91; R009)
+    const fit = croston(y).fitted; const rf = arr(c.croston.fitted);
+    expect(fit.map(Number.isNaN), "missing fitted values").toEqual(rf.map(Number.isNaN));
+    expect(rel(fit.filter((v) => !Number.isNaN(v)), rf.filter((v) => !Number.isNaN(v)))).toBeLessThan(1e-12);
     for (const [type, alpha, e] of [["croston", 0.1, c.croston.mean], ["sba", 0.1, c.sba], ["sbj", 0.2, c.sbj]] as const) {
       const f = croston(y, { h: 4, type, alpha }); const next = croston([...y, 0], { type, alpha }).fitted.at(-1)!;
       expect(f.mean, type).toEqual(new Array(4).fill(next));
-      // R's value is that of the series without its last demand
-      expect(Math.abs(croston(y, { type, alpha }).fitted.at(-1)! - arr(e)[0]!), type).toBeLessThan(1e-12);
+      expect(rel(f.mean, arr(e)), type).toBeLessThan(1e-12);
     }
   });
   it("thetaf", () => {
@@ -181,11 +181,11 @@ describe("small functions (forecast)", () => {
       const o = { startYear: num(c.startYear), startPeriod: num(c.startPeriod), n: num(c.n), frequency: num(c.frequency) as 12 | 4 };
       expect(monthdays(o), k).toEqual(arr(c.monthdays));
       expect(easter(o), k).toEqual(arr(c.easter));
-      // quarterly with Easter Monday: R shifts the shares where the holidays span two quarters (Easter 2013, 31 March:
-      // R warns about a replacement length; a departure, log 91). Ours: 2012 Q2 1, 2013 Q1 0.75, 2013 Q2 0.25
+      // quarterly with Easter Monday where the holidays span two quarters (Easter 2013, 31 March): each quarter its
+      // share, as forecast 9.1.0 (9.0.2 shifted the shares there, a departure of log 91; R040): 2012 Q2 1, 2013 Q1
+      // 0.75, 2013 Q2 0.25
       const em = easter({ ...o, easterMon: true }); const rm = arr(c.easter_mon);
-      const differ = em.map((v, i) => (v === rm[i] ? -1 : i)).filter((i) => i >= 0);
-      expect(differ, k).toEqual(k === "q2010_2" ? [8, 11, 12] : []);
+      expect(em, k).toEqual(rm);
       if (k === "q2010_2") expect([em[8], em[11], em[12]]).toEqual([1, 0.75, 0.25]);
       for (const fc of ["New York", "London", "NERC", "Toronto", "Zurich"] as const) expect(bizdays({ ...o, finCenter: fc }), `${k} ${fc}`).toEqual(arr(c.bizdays[fc]));
     }

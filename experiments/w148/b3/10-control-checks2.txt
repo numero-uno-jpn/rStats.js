@@ -1,0 +1,53 @@
+== scaleX warning 
+theta 4.126349965 fixef 10.50510898 0.2802789053 -1.613077201e-06 sigma 0.4571570292 
+WARNING: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+== scaleX stop 
+ERROR: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+== scaleX silent.rescale 
+theta 4.126349965 fixef 10.50510898 0.2802789053 -1.613077201e-06 sigma 0.4571570292 
+== scaleX message+rescale 
+theta 4.126349965 fixef 10.50510898 0.2802789053 -1.613077201e-06 sigma 0.4571570292 
+== scaleX warn+rescale 
+theta 4.126349965 fixef 10.50510898 0.2802789053 -1.613077201e-06 sigma 0.4571570292 
+WARNING: Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted) 
+== scaleX ignore 
+theta 4.126349965 fixef 10.50510898 0.2802789053 -1.613077201e-06 sigma 0.4571570292 
+== singular default 
+theta 0 fixef 9.575 0.1875 sigma 0.3047539992 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+== conv.singular warning 
+theta 0 fixef 9.575 0.1875 sigma 0.3047539992 
+WARNING: boundary (singular) fit: see help('isSingular') 
+== conv.singular ignore 
+theta 0 fixef 9.575 0.1875 sigma 0.3047539992 
+== conv.singular stop 
+ERROR: boundary (singular) fit: see help('isSingular') 
+== nlev.gtreq.5 message 
+ERROR: unknown check level for 'check.nlev.gtreq.5' 
+== nlev.gtreq.5 ignore 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+== nobs.vs.nlev stop 
+ERROR: number of levels of each grouping factor must be < number of observations (problems: id) 
+== nobs.vs.rankZ warningSmall 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+WARNING: number of observations (=12) <= rank(Z) (=12); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable 
+== nobs.vs.rankZ stopSmall 
+ERROR: number of observations (=12) <= rank(Z) (=12); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable 
+== nobs.vs.rankZ message 
+ERROR: unknown check level for 'check.nobs.vs.rankZ' 
+== rankX message+drop.cols 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== bad level 
+ERROR: 'arg' should be one of “message+drop.cols”, “silent.drop.cols”, “warn+drop.cols”, “stop.deficient”, “ignore” 
+== glmer mustart short 
+ERROR: variable lengths differ (found for '(mustart)') 
+== glmer mustart and etastart 
+ERROR: cannot generate feasible simplex 
+== glmer mustart out of range 
+ERROR: Value 1.5 out of range (0, 1) 
+== glmer control scaleX 
+ERROR: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 

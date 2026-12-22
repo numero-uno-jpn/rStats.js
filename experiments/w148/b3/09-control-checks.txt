@@ -1,0 +1,133 @@
+== nlev.gtr.1 warning 
+theta 0 fixef 10.49166667 -0.0625 sigma 1.783126935 
+colnames X (Intercept) x 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+WARNING: grouping factors must have > 1 sampled level 
+== nlev.gtr.1 message 
+ERROR: unknown check level for 'check.nlev.gtr.1' 
+== nlev.gtr.1 ignore 
+theta 0 fixef 10.49166667 -0.0625 sigma 1.783126935 
+colnames X (Intercept) x 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+== nobs.vs.nlev warning 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+colnames X (Intercept) x 
+WARNING: number of levels of each grouping factor must be < number of observations (problems: id) 
+== nobs.vs.nlev message 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+colnames X (Intercept) x 
+== nobs.vs.nlev ignore 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+colnames X (Intercept) x 
+== nobs.vs.nRE warning 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+colnames X (Intercept) x 
+WARNING: number of observations (=12) <= number of random effects (=12) for term (1 | id); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable 
+== nobs.vs.nRE message 
+ERROR: unknown check level for 'check.nobs.vs.nRE' 
+== nlev.gtreq.5 warning 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+colnames X (Intercept) x 
+WARNING: grouping factors with < 5 sampled levels may give unreliable estimates 
+== nlev.gtreq.5 stop 
+ERROR: grouping factors with < 5 sampled levels may give unreliable estimates 
+== nobs.vs.rankZ warning 
+theta 4.322247089 -0.339600254 0 fixef 10.49166667 -0.0625 sigma 0.4942885723 
+colnames X (Intercept) x 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+== nobs.vs.rankZ stop 
+theta 4.322247089 -0.339600254 0 fixef 10.49166667 -0.0625 sigma 0.4942885723 
+colnames X (Intercept) x 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+== nobs.vs.rankZ id warning 
+theta 2.5 fixef 10.49166667 -0.0625 sigma 0.6622367185 
+colnames X (Intercept) x 
+WARNING: number of observations (=12) <= rank(Z) (=12); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable 
+== nobs.vs.rankZ id stop 
+ERROR: number of observations (=12) <= rank(Z) (=12); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable 
+== rankX silent.drop.cols 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+colnames X (Intercept) x 
+== rankX warn+drop.cols 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+colnames X (Intercept) x 
+WARNING: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient 
+== rankX stop.deficient 
+ERROR: the fixed-effects model matrix is column rank deficient (rank(X) = 2 < 3 = p);
+the fixed effects will be jointly unidentifiable 
+== rankX ignore 
+ERROR: Downdated VtV is not positive definite 
+== scaleX stop 
+theta 3.622980182 fixef 9.2 1.4875 -0.3875 sigma 0.4969350435 
+colnames X (Intercept) x I(x^2) 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== scaleX silent.rescale 
+theta 3.622980182 fixef 9.2 1.4875 -0.3875 sigma 0.4969350435 
+colnames X (Intercept) x I(x^2) 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== scaleX message+rescale 
+theta 3.622980182 fixef 9.2 1.4875 -0.3875 sigma 0.4969350435 
+colnames X (Intercept) x I(x^2) 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== scaleX warn+rescale 
+theta 3.622980182 fixef 9.2 1.4875 -0.3875 sigma 0.4969350435 
+colnames X (Intercept) x I(x^2) 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== scaleX ignore 
+theta 3.622980182 fixef 9.2 1.4875 -0.3875 sigma 0.4969350435 
+colnames X (Intercept) x I(x^2) 
+MESSAGE: fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+== conv.singular warning 
+theta 1425925.575 2566106.958 fixef 10.51964809 -0.07272727273 sigma 3.232895516e-07 
+colnames X (Intercept) x 
+WARNING: unable to evaluate scaled gradient 
+WARNING: Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+== conv.singular ignore 
+theta 1425925.575 2566106.958 fixef 10.51964809 -0.07272727273 sigma 3.232895516e-07 
+colnames X (Intercept) x 
+WARNING: unable to evaluate scaled gradient 
+WARNING: Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+== conv.singular tol 
+theta 3.468207097 fixef 10.49166667 -0.0625 sigma 0.5185258403 
+colnames X (Intercept) x 
+MESSAGE: boundary (singular) fit: see help('isSingular')
+== formula.LHS ignore 
+ERROR: external pointer is not valid 
+== response.not.const warning 
+ERROR: pwrssUpdate did not converge in (maxit) iterations 
+WARNING: Response is constant 
+== response.not.const ignore 
+ERROR: pwrssUpdate did not converge in (maxit) iterations 
+== optimizer bobyqa 
+theta 3.468207086 fixef 10.49166667 -0.0625 sigma 0.5185258408 
+colnames X (Intercept) x 
+== optimizer Nelder_Mead 
+theta 3.468203056 fixef 10.49166667 -0.0625 sigma 0.5185260167 
+colnames X (Intercept) x 
+== optimizer NULL 
+theta 3.954003837 fixef 10.49166667 -0.0625 sigma 0.5006542732 
+colnames X (Intercept) x 
+== start theta 
+theta 3.468207087 fixef 10.49166667 -0.0625 sigma 0.5185258408 
+colnames X (Intercept) x 
+== start numeric 
+theta 3.468207087 fixef 10.49166667 -0.0625 sigma 0.5185258408 
+colnames X (Intercept) x 
+== start fixef 
+ERROR: 'start' has invalid names "fixef" 
+== start wrong length 
+ERROR: starting value of 'par' has length not equal to 1 
+== glmer mustart 
+theta 0.5693959933 fixef -2.009293844 1.222450671 sigma 1 
+colnames X (Intercept) x 
+== glmer etastart 
+theta 0.5693959933 fixef -2.009293844 1.222450671 sigma 1 
+colnames X (Intercept) x 
+== glmer default 
+theta 0.5693959932 fixef -2.009293844 1.222450671 sigma 1 
+colnames X (Intercept) x 
+== glmer nAGQ0initStep 
+theta 0.5697013916 fixef -2.009469989 1.222589391 sigma 1 
+colnames X (Intercept) x 

@@ -1,6 +1,8 @@
 # issue: 570
 # oracle-platform: amd64
-# Public outputs of stats' stl and supsmu (R 4.6.2) and forecast 9.0.2's mstl, seasadj, nsdiffs and ocsb.test for
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
+# Public outputs of stats' stl and supsmu (R 4.6.2) and forecast 9.1.0's (9.0.2's before 1.48.0) mstl, seasadj, nsdiffs and ocsb.test for
 # test/fixtures/stl.json (1.20.0). The behaviour is in oracle/tsmeta-behaviour.md; the experiments behind it in
 # experiments/tsmeta120-stl*.R, -supsmu.R, -outliers.R, -fdecomp.R, -ndiffs*.R. stl's robust configurations are the
 # ones whose robustness scale is R's true median (R bug 19370 takes a wrong order statistic for some even n; log 27).

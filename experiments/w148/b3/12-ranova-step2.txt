@@ -1,0 +1,118 @@
+== ranova (x + z | g)
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + z + (x + z | g)
+                 npar            logLik              AIC               LRT Df
+<none>             11 -78.2751912371356 178.550382474271                     
+x in (x + z | g)    8 -78.4007442527759 172.801488505552 0.251106031280557  3
+z in (x + z | g)    8 -78.3904954605259 172.780990921052 0.230608446780536  3
+                 Pr(>Chisq)
+<none>                     
+x in (x + z | g)    0.96895
+z in (x + z | g)    0.97250
+== ranova (A | g)
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (A | g)
+             npar            logLik              AIC              LRT Df
+<none>          7 -76.2252615397023 166.450523079405                    
+A in (A | g)    5 -76.8737246062441 163.747449212488 1.29692613308362  2
+             Pr(>Chisq)
+<none>                 
+A in (A | g)    0.52285
+== ranova (0 + A | g)
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (0 + A | g)
+                 npar            logLik              AIC              LRT Df
+<none>              7 -76.2252615397385 166.450523079477                    
+A in (0 + A | g)    5 -76.8737246062441 163.747449212488 1.29692613301131  2
+                 Pr(>Chisq)
+<none>                     
+A in (0 + A | g)    0.52285
+== ranova (1 | g/h)
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (1 | h:g) + (1 | g)
+          npar            logLik              AIC              LRT Df
+<none>       6 -75.9410038070198 163.882007614040                    
+(1 | h:g)    5 -76.8737246062441 163.747449212488 1.86544159844874  1
+(1 | g)      5 -78.6773450532821 167.354690106564 5.47268249252471  1
+          Pr(>Chisq)  
+<none>                
+(1 | h:g)   0.171998  
+(1 | g)     0.019316 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== ranova weights
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (1 | g)
+        npar            logLik              AIC             LRT Df Pr(>Chisq)
+<none>     5 -81.1599138547953 172.319827709591                              
+(1 | g)    4 -91.6391711471773 191.278342294355 20.958514584764  1 4.6934e-06
+           
+<none>     
+(1 | g) ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== step (all random terms removed)
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+Backward reduced random-effect table:
+
+        Eliminated npar  logLik    AIC         LRT Df Pr(>Chisq)
+<none>                8 -58.613 133.23                          
+(1 | g)          1    7 -58.613 131.23  0.0000e+00  1          1
+(1 | h)          2    6 -58.613 129.23 -5.6843e-14  1          1
+
+Backward reduced fixed-effect table:
+  Eliminated Df Sum of Sq    RSS     AIC F value    Pr(>F)    
+B          1  2    0.0092 17.605 -95.412  0.0176    0.9826    
+A          2  1    0.3027 17.907 -96.185  1.1864    0.2799    
+x          0  1    8.9835 26.891 -68.911 35.1168 1.058e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y2 ~ x
+
+Call:
+lm(formula = y2 ~ x, data = d)
+
+Coefficients:
+(Intercept)            x  
+     9.9653       0.3475  
+
+== ls_means weights
+Least Squares Means table:
+
+             Estimate         Std. Error  df  t value              lower
+Ap  9.188152405169273  0.228528831896876 5.9 40.20566  8.626449300885163
+Aq 10.105606374067710  0.228412116687718 5.9 44.24286  9.543910252410116
+Bu  9.666328962084226  0.230320356424303 6.1 41.96906  9.104473721564856
+Bv 10.084273987489933  0.247900619141631 8.1 40.67870  9.513982070435093
+Bw  9.190035219281315  0.233917666208022 6.5 39.28748  8.627413002989732
+                upper   Pr(>|t|)    
+Ap  9.749855509453383 2.0511e-08 ***
+Aq 10.667302495725304 1.2040e-08 ***
+Bu 10.228184202603595 1.0172e-08 ***
+Bv 10.654565904544773 1.1448e-10 ***
+Bw  9.752657435572898 6.1968e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Satterthwaite 

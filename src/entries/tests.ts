@@ -310,6 +310,7 @@ export {
   type CoxphTest,
   type TimeTransform,
 } from "../models/coxph.js";
+export { concordance, type ConcordanceOptions, type ConcordanceResult } from "../models/concordance.js";
 export { coxphResiduals, type CoxphResidualType, type CoxphResidualsOptions } from "../models/coxphResiduals.js";
 // Frailty terms, survSplit and tmerge (1.26.0)
 export type { CoxphFrailty } from "../models/frailty.js";
@@ -369,6 +370,7 @@ export {
 export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
 export { smoothRoc, type SmoothRocOptions, type SmoothRocResult } from "../htest/smoothRoc.js";
 export { ciCoords, type CiCoordsOptions, type CiCoordsResult, type CiCoordsRet } from "../htest/ciCoords.js";
+export { ciSe, ciSp, ciThresholds, type CiRocOptions, type CiRocResult, type CiThresholdsOptions, type CiThresholdsResult } from "../htest/ciRoc.js";
 export {
   ciAuc,
   rocTest,
@@ -594,7 +596,7 @@ export {
 // metafor's rma.mh, rma.peto, rma.glmm, rma.mv and their companions (1.27.0)
 export {
   rmaMh, rmaPeto, type RmaMhOptions, type RmaPetoOptions, type RmaTableOptions, type RmaMhResult, type RmaMhMeasure,
-  type RmaCorrectionTo, type RmaFitStats,
+  type RmaCorrectionTo, type RmaFitStats, leave1outRmaMh, cumulRmaMh, type RmaMhStepsResult, type CumulRmaMhOptions,
 } from "../meta/rmaMh.js";
 export { rmaGlmm, type RmaGlmmOptions, type RmaGlmmResult, type RmaGlmmModel, type RmaGlmmMeasure, type RmaGlmmFitStats } from "../meta/rmaGlmm.js";
 export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats, type RmaMvNamedMatrix, type RmaMvDist } from "../meta/rmaMv.js";

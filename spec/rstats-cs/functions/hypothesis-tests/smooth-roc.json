@@ -47,9 +47,9 @@
                 "id": "method",
                 "type": "string",
                 "required": false,
-                "tsType": "\"binormal\" | \"density\" | (string & {})",
+                "tsType": "\"binormal\" | \"density\" | \"fitdistr\" | (string & {})",
                 "defaultExpression": "binormal",
-                "description": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
+                "description": "`\"binormal\"` (default), `\"density\"` or `\"fitdistr\"`; abbreviations are accepted.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -194,6 +194,105 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "density",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "defaultExpression": "normal",
+                "description": "`\"fitdistr\"`: the density fitted by maximum likelihood to the controls and to the cases, as MASS's `fitdistr`'s\n`densfun`: `\"normal\"` (default), `\"logistic\"`, `\"lognormal\"`, `\"exponential\"`, `\"gamma\"`, `\"weibull\"`, `\"cauchy\"`,\n`\"geometric\"` or `\"poisson\"`.",
+                "conditional": "method == \"fitdistr\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"normal\" or value == \"logistic\" or value == \"lognormal\" or value == \"exponential\" or value == \"gamma\" or value == \"weibull\" or value == \"cauchy\" or value == \"geometric\" or value == \"poisson\"",
+                    "message": "options.density must be one of \"normal\", \"logistic\", \"lognormal\", \"exponential\", \"gamma\", \"weibull\", \"cauchy\", \"geometric\", \"poisson\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "densityControls",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "defaultExpression": "density",
+                "description": "`\"fitdistr\"`: the density of the controls (default `density`).",
+                "conditional": "method == \"fitdistr\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"normal\" or value == \"logistic\" or value == \"lognormal\" or value == \"exponential\" or value == \"gamma\" or value == \"weibull\" or value == \"cauchy\" or value == \"geometric\" or value == \"poisson\"",
+                    "message": "options.densityControls must be one of \"normal\", \"logistic\", \"lognormal\", \"exponential\", \"gamma\", \"weibull\", \"cauchy\", \"geometric\", \"poisson\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "densityCases",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "defaultExpression": "density",
+                "description": "`\"fitdistr\"`: the density of the cases (default `density`).",
+                "conditional": "method == \"fitdistr\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"normal\" or value == \"logistic\" or value == \"lognormal\" or value == \"exponential\" or value == \"gamma\" or value == \"weibull\" or value == \"cauchy\" or value == \"geometric\" or value == \"poisson\"",
+                    "message": "options.densityCases must be one of \"normal\", \"logistic\", \"lognormal\", \"exponential\", \"gamma\", \"weibull\", \"cauchy\", \"geometric\", \"poisson\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -280,7 +379,7 @@
       {
         "id": "method",
         "type": "string",
-        "tsType": "\"binormal\" | \"density\"",
+        "tsType": "\"binormal\" | \"density\" | \"fitdistr\"",
         "description": "The method, in full.",
         "required": true,
         "provenance": {
@@ -813,6 +912,104 @@
         }
       },
       {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.bounds-method",
+        "when": "finite bounds are given with a method other than L-BFGS-B or Brent",
+        "message": "bounds can only be used with method L-BFGS-B (or Brent)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.integer-range-na",
+        "when": "the lmm control value lies outside the integer range",
+        "message": "NAs introduced by coercion to integer range",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.lbfgsb-control-ignored",
+        "when": "L-BFGS-B is used with reltol or abstol given, which it does not use",
+        "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.nelder-mead-1d",
+        "when": "Nelder-Mead is applied to a one-dimensional problem",
+        "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "smoothing.spline.endpoint-y-mismatch",
         "when": "a periodic interpolation's first and last regularized y values differ",
         "message": "{function}: first and last y values differ - using y[{index}] for both",
@@ -966,6 +1163,69 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.density",
+        "widget": "text-input",
+        "order": 7,
+        "label": "Density family",
+        "help": "`\"fitdistr\"`: the density fitted by maximum likelihood to the controls and to the cases, as MASS's `fitdistr`'s\n`densfun`: `\"normal\"` (default), `\"logistic\"`, `\"lognormal\"`, `\"exponential\"`, `\"gamma\"`, `\"weibull\"`, `\"cauchy\"`,\n`\"geometric\"` or `\"poisson\"`.",
+        "localized": {
+          "ja": {
+            "label": "分布族"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.densityControls",
+        "widget": "text-input",
+        "order": 8,
+        "label": "Density of controls",
+        "help": "`\"fitdistr\"`: the density of the controls (default `density`).",
+        "localized": {
+          "ja": {
+            "label": "対照群の分布族"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.densityCases",
+        "widget": "text-input",
+        "order": 9,
+        "label": "Density of cases",
+        "help": "`\"fitdistr\"`: the density of the cases (default `density`).",
+        "localized": {
+          "ja": {
+            "label": "症例群の分布族"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1010,6 +1270,7 @@
     "tests": [
       "test/diag135RocEdge.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
+      "test/rocCi.test.ts",
       "test/smoothRoc.test.ts",
       "test/tests1443d.test.ts"
     ],

@@ -29,6 +29,15 @@ against R and are not a priority.
 
 ## Status
 
+1.48.0: what 1.47.0 left open (briefs/w148/plan.ja.md): rStats Studio's requests (data frames in `cor`, `cov` and
+`covWt`, network meta-analysis back-transformed, `grubbsTest`'s two-sided p); lme4's and lmerTest's options and
+functions (`weights`, `offset`, `subset`, `control`, `start`, Kenward-Roger, `ranova`, `lsMeans`, `lmerStep`); the
+residuals, exact ties and concordance of Cox models and the curves of stratified and counting-process fits; pROC's
+`ci.se`, `ci.sp` and `ci.thresholds`; metafor's leave-one-out and cumulative analyses of rma.mh and rma.peto; R's other
+random number generators and the recycling of the distribution functions' parameters; wilcox.test's exact intervals
+with ties as R-devel; forecast 9.1.0. What the ledger of unsupported items still held was narrowed by the user's
+decision, the rest closed as not supported. Differences D1555-D1593. experiments/w148-log.md.
+
 1.47.0: the finished release for now (briefs/w147/completion-plan.ja.md): warnings in eight languages
 (`translateWarning`, and the warning lists of `format`) and APA-style result sentences (`report`); the faults and
 differences of numbers that the comparisons with R had left open; the UNRESOLVED differences of the randomized

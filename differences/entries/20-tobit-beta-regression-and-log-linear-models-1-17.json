@@ -1826,6 +1826,172 @@
       }
     },
     {
+      "id": "D1583",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **No `epsilon` in glmNb** (`glmNb`, 1.48.0): R's `glm.nb(control = glm.control(epsilon = ...))` sets both the stopping rule of the\n  alternation and the convergence of every inner glm; with a loose epsilon (1e-3 and above) R stops after one to three passes\n  at values that depend on its path (e.g. theta 1.94906934 where the passes give 1.94904164 and 1.94993351; epsilon 0.1 stops\n  at the first negative binomial fit with the Poisson fit's theta.ml). The path was not reproduced from public output (three\n  experiments, experiments/w148/b7/08-10), so glmNb always iterates to its own tight convergence (1e-13 in theta), which is\n  R's result at its default epsilon to about 1e-8.",
+        "ja": "- **glmNb に `epsilon` はありません** (`glmNb`、1.48.0): R の `glm.nb(control = glm.control(epsilon = ...))` は、交互の繰り返しの停止規則と、内側の各 glm の収束の両方を決めます。許容誤差が緩い (1e-3 以上) と、R は経路に依る値で 1 回から 3 回の繰り返しの後に止まります (例: theta 1.94906934。繰り返しの結果は 1.94904164 と 1.94993351 で、epsilon 0.1 では Poisson 当てはめの theta.ml を使う最初の負の二項当てはめで止まります)。経路は公開された出力からは再現できず (3 つの実験、experiments/w148/b7/08-10)、glmNb は常に自前の厳しい収束 (theta で 1e-13) まで繰り返します。これは R の既定の epsilon で約 1e-8 までの精度の結果と一致します。"
+      },
+      "functions": [
+        "glmNb"
+      ],
+      "rFunctions": [
+        "glm.nb"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1584",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **Smoothing by `fitdistr`** (`smoothRoc`, `method: \"fitdistr\"`; pROC's `smooth(method = \"fitdistr\")`): the normal, log-normal, exponential, geometric and Poisson densities are fitted in closed form, the logistic, Cauchy, gamma and Weibull ones by BFGS to the optimum of the likelihood. R's `fitdistr` stops short of the optimum with `optim`'s default tolerance (a logistic fit of 25 values: the location 4.11041 against the optimum 4.11090, experiments/w148/b2/06), so that a smoothed sensitivity differs from R's by up to 1e-4 for those four. A fit of a constant sample (R: a curve of NaN) is an error; `t`, negative binomial and the other densities of `fitdistr`, and a density function with start values, are not offered; `logcondens` is not offered.",
+        "ja": "- **`fitdistr` による平滑化** (`smoothRoc`、`method: \"fitdistr\"`; pROC の `smooth(method = \"fitdistr\")`): 正規、対数正規、指数、幾何、ポアソンの密度は閉じた形で当てはめ、ロジスティック、コーシー、ガンマ、ワイブルは BFGS で尤度の最適値まで当てはめます。R の `fitdistr` は `optim` の既定の許容誤差で最適値の手前で止まります (25 個の値のロジスティックの当てはめ: 位置は 4.11041、最適値は 4.11090、experiments/w148/b2/06)。そのため、それら 4 つの分布で平滑化した感度は R と最大 1e-4 違います。定数の標本の当てはめ (R: NaN の曲線) はエラーです。`t`、負の二項分布、そのほかの `fitdistr` の密度、開始値をもつ密度関数は提供していません。`logcondens` も提供していません。"
+      },
+      "functions": [
+        "optim",
+        "smoothRoc",
+        "t",
+        "smoothRoc"
+      ],
+      "rFunctions": [
+        "smooth"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "area:numerical-methods",
+        "area:smoothing",
+        "pkg:base-r",
+        "pkg:pROC",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1585",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **Rounded ranks and the three bootstrap intervals of pROC** (`wilcoxTest`'s `digitsRank`, `ciSe`, `ciSp`, `ciThresholds`; 1.48.0): `digitsRank` is an error with `confInt` unless `exact: false` (R's exact interval of rounded ranks takes its end points by a rule that three experiments did not find: one-sample 1.7903 where rounding the ranks gives 1.79005 and the data 1.79015), and `NaN` is an error as for every option (R reads NA as no rounding). In a non-stratified bootstrap a replicate with no controls or no cases is left out with the warning \"NA value(s) produced during bootstrap were ignored.\" where pROC stops (\"missing value where TRUE/FALSE needed\"), as `ciCoords`. The thresholds `\"local maximas\"` of `ciThresholds` are the points of the curve whose step in raises the specificity and whose step out lowers the sensitivity (found from R's outputs: experiments/w148/b2/01 and 03).",
+        "ja": "- **丸めた順位と pROC の 3 つのブートストラップ区間** (`wilcoxTest` の `digitsRank`、`ciSe`、`ciSp`、`ciThresholds`; 1.48.0): `confInt` では `exact: false` でない限り `digitsRank` はエラーです (R の丸めた順位の正確な区間は、端点を、3 つの実験では見つけられなかった規則で決めます。1 標本で R は 1.7903 となり、順位を丸めると 1.79005、データでは 1.79015 になります)。`NaN` は、すべてのオプションと同じくエラーです (R は NA を丸めなしとして読みます)。層別なしのブートストラップでは、対照がない、または症例がない反復は、\"NA value(s) produced during bootstrap were ignored.\" という警告を出して除きます。pROC は止まります (\"missing value where TRUE/FALSE needed\")。これは `ciCoords` と同様です。`ciThresholds` の `\"local maximas\"` の閾値は、曲線上の点のうち、ステップインで特異度が上がり、ステップアウトで感度が下がる点です (R の出力 experiments/w148/b2/01 と 03 から確かめました)。"
+      },
+      "functions": [
+        "ciCoords",
+        "ciSe",
+        "ciSp",
+        "ciThresholds",
+        "wilcoxTest",
+        "wilcoxTest",
+        "ciThresholds"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:exact",
+        "topic:interface",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1416",
       "kind": "item",
       "section": {
@@ -1966,8 +2132,8 @@
       },
       "version": "1.42.0",
       "text": {
-        "en": "- **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors); rStats.js's svyglm refuses the family (\"the\n  negative.binomial family is not available in svyglm\"). geeglm refuses it as geepack does (\"variance invalid.\").",
-        "ja": "- **negative.binomial の family の svyglm** (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受けます (重みつきの\n  glm の係数とデザインの標準誤差)。rStats.js の svyglm はこの family を断ります (\"the negative.binomial family is not available in\n  svyglm\")。geeglm は geepack と同じく断ります (\"variance invalid.\")。"
+        "en": "- **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors). rStats.js's svyglm takes it since 1.48.0, with the\n  quasi family (`quasi(link, variance)`), as R's. geeglm refuses it as geepack does (\"variance invalid.\").",
+        "ja": "- **負の二項の分布族の svyglm** (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受け付けます (重み付き glm の係数を、計画の標準誤差とともに求めます)。rStats.js の svyglm は 1.48.0 から、R と同じく quasi 族 (`quasi(link, variance)`) とともにこれを受け付けます。geeglm は geepack と同じく、これを断ります (\"variance invalid.\")。"
       },
       "functions": [
         "svyglm"
@@ -1979,7 +2145,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",

@@ -13,6 +13,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import type { LocationScaleParams } from "./logistic.js";
 import { locationScale } from "../internal/ddexp.js";
@@ -186,6 +187,8 @@ export function qcauchy1(p: number, location: number, scale: number, lowerTail: 
 /**
  * Density of the Cauchy distribution. Equivalent to R's `dcauchy(x, location = 0, scale = 1, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `location` and `scale` (see {@link LocationScaleParams}) and `log` (see {@link DensityOptions}).
  * @returns The density (or log density).
@@ -198,8 +201,15 @@ export function qcauchy1(p: number, location: number, scale: number, lowerTail: 
  *
  * @category Distributions
  */
-export function dcauchy<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
+export function dcauchy<T extends Vectorizable>(x: T, options?: LocationScaleParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dcauchy<T extends Vectorizable>(x: T, options?: Recycled<LocationScaleParams & DensityOptions>): RecycledOut<T>;
+export function dcauchy(x: Vectorizable, options: Recycled<LocationScaleParams & DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DCAUCHY_KEYS, "dcauchy"); // generated: option-keys.mjs
+  return recycleDpq(dcauchyScalar, x, [], options);
+}
+
+function dcauchyScalar<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, log = false } = options;
@@ -208,6 +218,8 @@ export function dcauchy<T extends Vectorizable>(x: T, options: LocationScalePara
 
 /**
  * Distribution function of the Cauchy distribution. Equivalent to R's `pcauchy(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `location` and `scale` (see {@link LocationScaleParams}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -221,8 +233,15 @@ export function dcauchy<T extends Vectorizable>(x: T, options: LocationScalePara
  *
  * @category Distributions
  */
-export function pcauchy<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
+export function pcauchy<T extends Vectorizable>(q: T, options?: LocationScaleParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pcauchy<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
+export function pcauchy(q: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PCAUCHY_KEYS, "pcauchy"); // generated: option-keys.mjs
+  return recycleDpq(pcauchyScalar, q, [], options);
+}
+
+function pcauchyScalar<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
@@ -231,6 +250,8 @@ export function pcauchy<T extends Vectorizable>(q: T, options: LocationScalePara
 
 /**
  * Quantile function of the Cauchy distribution. Equivalent to R's `qcauchy(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `location` and `scale` (see {@link LocationScaleParams}), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -244,8 +265,15 @@ export function pcauchy<T extends Vectorizable>(q: T, options: LocationScalePara
  *
  * @category Distributions
  */
-export function qcauchy<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
+export function qcauchy<T extends Vectorizable>(p: T, options?: LocationScaleParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qcauchy<T extends Vectorizable>(p: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
+export function qcauchy(p: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QCAUCHY_KEYS, "qcauchy"); // generated: option-keys.mjs
+  return recycleDpq(qcauchyScalar, p, [], options);
+}
+
+function qcauchyScalar<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;

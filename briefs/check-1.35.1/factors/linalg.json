@@ -206,7 +206,8 @@
         "norm": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]},{"level":"E","eq":["E"]},{"level":"F","eq":["F"]},{"level":"I","eq":["I"]},{"level":"M","eq":["M"]},{"level":"O","eq":["O"]},{"level":"e","eq":["e"]},{"level":"f","eq":["f"]},{"level":"i","eq":["i"]},{"level":"m","eq":["m"]},{"level":"o","eq":["o"]}]},
         "method": {"levels":[{"level":"default","absent":true},{"level":"direct","eq":["direct"]},{"level":"qr","eq":["qr"]}]},
         "triangular": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
-        "uplo": {"levels":[{"level":"default","absent":true},{"level":"L","eq":["L"]},{"level":"U","eq":["U"]}]}
+        "uplo": {"levels":[{"level":"default","absent":true},{"level":"L","eq":["L"]},{"level":"U","eq":["U"]}]},
+        "invZ": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "ginv": {

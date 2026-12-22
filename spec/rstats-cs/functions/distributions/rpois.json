@@ -37,9 +37,9 @@
           {
             "id": "lambda",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Mean.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -54,7 +54,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, lambda: number): number[]",
+        "tsSignature": "(n: number, lambda: Vectorizable): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -64,7 +64,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the Poisson distribution. Equivalent to R's `rpois()`.",
+    "summary": "Random numbers from the Poisson distribution. Equivalent to R's `rpois()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "Fractional n is truncated to an integer count, as in R.",
       "Invalid parameters produce NaN rather than an exception, as stated in @returns; the result is an array of n values, each NaN in that case.",
@@ -182,6 +182,7 @@
   "verification": {
     "tests": [
       "test/random.test.ts",
+      "test/rrecycle.test.ts",
       "test/stepEdge.test.ts"
     ],
     "fixtures": [

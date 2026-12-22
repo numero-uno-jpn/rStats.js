@@ -9,6 +9,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -301,6 +302,8 @@ export function qhyper1(
 /**
  * Probability mass function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `dhyper(x, m, n, k, log = FALSE)`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.
  * @param n - Number of black balls in the urn.
@@ -316,14 +319,21 @@ export function qhyper1(
  *
  * @category Distributions
  */
-export function dhyper<T extends Vectorizable>(
+export function dhyper<T extends Vectorizable>(x: T, m: number, n: number, k: number, options?: DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dhyper<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
+export function dhyper(x: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DHYPER_KEYS, "dhyper"); // generated: option-keys.mjs
+  return recycleDpq(dhyperScalar, x, [m, n, k], options);
+}
+
+function dhyperScalar<T extends Vectorizable>(
   x: T,
   m: number,
   n: number,
   k: number,
   options: DensityOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, DHYPER_KEYS, "dhyper"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -334,6 +344,8 @@ export function dhyper<T extends Vectorizable>(
 
 /**
  * Distribution function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.
@@ -350,14 +362,21 @@ export function dhyper<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function phyper<T extends Vectorizable>(
+export function phyper<T extends Vectorizable>(q: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function phyper<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function phyper(q: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PHYPER_KEYS, "phyper"); // generated: option-keys.mjs
+  return recycleDpq(phyperScalar, q, [m, n, k], options);
+}
+
+function phyperScalar<T extends Vectorizable>(
   q: T,
   m: number,
   n: number,
   k: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PHYPER_KEYS, "phyper"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
@@ -368,6 +387,8 @@ export function phyper<T extends Vectorizable>(
 
 /**
  * Quantile function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param m - Number of white balls in the urn.
@@ -384,14 +405,21 @@ export function phyper<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qhyper<T extends Vectorizable>(
+export function qhyper<T extends Vectorizable>(p: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>;
+/** @hidden */
+export function qhyper<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
+export function qhyper(p: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QHYPER_KEYS, "qhyper"); // generated: option-keys.mjs
+  return recycleDpq(qhyperScalar, p, [m, n, k], options);
+}
+
+function qhyperScalar<T extends Vectorizable>(
   p: T,
   m: number,
   n: number,
   k: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QHYPER_KEYS, "qhyper"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs

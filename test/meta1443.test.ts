@@ -125,7 +125,7 @@ describe("K6 regtest keeps the fit's moderators", () => {
     const r = regtest(rma(yr, vr, { mods: xr }), { retFit: true });
     close([r.zval, r.pval], [2.84672282927160492, 0.00441718031027452]);
     expect([r.dfs, r.est, r["ci.lb"], r["ci.ub"]].every(Number.isNaN)).toBe(true);
-    close(coef(r.fit!), [-0.3280441537055474, 0.0187336065031305, 3.5196052795924535], 1e-5);
+    close(coef(r.fit as Parameters<typeof coef>[0]), [-0.3280441537055474, 0.0187336065031305, 3.5196052795924535], 1e-5);
     const k = regtest(rma(yr, vr, { mods: xr, test: "knha" }));
     close([k.zval, k.pval, k.dfs], [2.845600866281115, 0.0248444620901937, 7]);
     const l = regtest(rma(yr, vr, { mods: xr }), { model: "lm" });

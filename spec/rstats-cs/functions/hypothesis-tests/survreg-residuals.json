@@ -442,6 +442,7 @@
   "verification": {
     "tests": [
       "test/fuzz135-survival.test.ts",
+      "test/scaleState148.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",
       "test/survreg.test.ts"
     ],

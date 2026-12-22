@@ -1043,6 +1043,7 @@
       "test/fuzz135-survival.test.ts",
       "test/fuzz1351-gaps-surv.test.ts",
       "test/levels146Same.test.ts",
+      "test/scaleState148.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",
       "test/survreg.test.ts"
     ],

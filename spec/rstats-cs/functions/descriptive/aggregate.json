@@ -113,7 +113,7 @@
                 }
               }
             ],
-            "description": "See {@link AggregateOptions} (the order of the groups).\nGroup ordering and other aggregation settings.",
+            "description": "See {@link AggregateOptions}; controls the ordering of group levels and other aggregation settings.",
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -160,6 +160,7 @@
             "tsType": "DataFrame",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The data frame whose columns are summarised.",
             "provenance": {
               "constraints": "llm",
               "id": "typescript",
@@ -167,10 +168,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "by",
@@ -180,6 +178,7 @@
             "tsType": "Readonly<Record<string, GroupingLabels>>",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The grouping variables: an object of columns of labels, each as long as the rows of `x`.",
             "provenance": {
               "constraints": "llm",
               "id": "typescript",
@@ -187,10 +186,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -250,7 +246,7 @@
                 }
               }
             ],
-            "description": "See {@link AggregateOptions} (the order of the groups).\nGroup ordering and other aggregation settings.",
+            "description": "See {@link AggregateOptions}; controls the ordering of group levels and other aggregation settings.",
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -263,14 +259,12 @@
           }
         ],
         "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
+        "description": "The values of the columns of a data frame summarised by a function within each group of the grouping variables `by`.",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

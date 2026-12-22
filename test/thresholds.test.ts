@@ -579,7 +579,7 @@ const IGAMI: Entry[] = [
 
 const GAMMA: Entry[] = [
   {
-    where: "distributions/gamma.ts:94, :120",
+    where: "distributions/gamma.ts:95, :121",
     fns: "dgamma, dchisq, qgamma (density in Newton steps)",
     condition: "shape < 1",
     methods: "dpois(shape - 1; x) | dpois(shape; x) shape / x",
@@ -590,7 +590,7 @@ const GAMMA: Entry[] = [
     ],
   },
   {
-    where: "distributions/gamma.ts:208",
+    where: "distributions/gamma.ts:209",
     fns: "qgamma, qchisq",
     condition: "shape > 1 && log p <= -700 (smaller tail); else log p > -700; else lower / upper",
     methods: "Wilson-Hilferty | DiDonato & Morris | x^a / Gamma(a + 1) or Q iteration",
@@ -779,7 +779,7 @@ const INCBET: Entry[] = [
 
 const PREFACTOR: Entry[] = [
   {
-    where: "special/incbetPrefactor.ts:52, distributions/f.ts:93",
+    where: "special/incbetPrefactor.ts:52, distributions/f.ts:94",
     fns: "pbeta, pt, pf, pbinom, pnbinom, df",
     condition: "min(a, b) < 1",
     methods: "Loader's binomial form | 1/B(a, b) = ab/(a + b) Γ(1+a+b)/(Γ(1+a) Γ(1+b))",
@@ -1221,7 +1221,7 @@ const NORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/normal.ts:54",
+    where: "distributions/normal.ts:55",
     fns: "pnorm",
     condition: "a = -t < sqrt(2) (smaller tail)",
     methods: "erfcx(a/sqrt(2)) exp(-a²/2) / 2 | 0.5 - 0.5 erf(a/sqrt(2))",
@@ -1229,7 +1229,7 @@ const NORMAL: Entry[] = [
     cases: () => pPairs("pnorm(t)", (t, o) => pnorm(t, o), flipPoint((t) => -t < Math.SQRT2, -1.5, -1.3), { tails: TAILS.slice(0, 2) }),
   },
   {
-    where: "distributions/normal.ts:61",
+    where: "distributions/normal.ts:62",
     fns: "pnorm (log)",
     condition: "logP: t > -1",
     methods: "log(erfcx(a/sqrt(2)) / 2) - a²/2 | log1p(-(other tail))",
@@ -1240,7 +1240,7 @@ const NORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/normal.ts:109",
+    where: "distributions/normal.ts:110",
     fns: "qnorm (log), qlnorm, qt start, qnt start",
     condition: "log p < -2048",
     methods: "Cephes tail approximation | with one Newton step on log Φ",
@@ -1248,7 +1248,7 @@ const NORMAL: Entry[] = [
     cases: () => [pair("qnorm(lp, log)", (lp) => qnorm(lp, { logP: true }), down(-2048))],
   },
   {
-    where: "distributions/normal.ts:132",
+    where: "distributions/normal.ts:133",
     fns: "dnorm",
     condition: "1 / (sd sqrt(2π)) finite",
     methods: "exp(-z²/2) / (sd sqrt(2π)) with sd scaled by 2^600 | the same unscaled",
@@ -1332,7 +1332,7 @@ const NORMAL: Entry[] = [
 
 const ELEMENTARY: Entry[] = [
   {
-    where: "distributions/lognormal.ts:60",
+    where: "distributions/lognormal.ts:61",
     fns: "plnorm",
     condition: "-sqrt(2) < z < sqrt(2) (z = log x in double-double)",
     methods: "erfcx form of the smaller tail | pnorm(z)",
@@ -1343,7 +1343,7 @@ const ELEMENTARY: Entry[] = [
     ],
   },
   {
-    where: "distributions/lognormal.ts:53, :43",
+    where: "distributions/lognormal.ts:54, :44",
     fns: "plnorm, dlnorm (log scale; the values are 0 or 1)",
     condition: "|z| > 1e150 (z² in double); |z| < 1e300 (z in double-double)",
     methods: "double-double | double",
@@ -1360,7 +1360,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/lognormal.ts:91, :95",
+    where: "distributions/lognormal.ts:92, :96",
     fns: "qlnorm",
     condition: "s <= -sqrt(2); s >= sqrt(2) (s the standard normal point on the lower side)",
     methods: "residual from pnorm | from the erfcx form of either tail",
@@ -1377,7 +1377,7 @@ const ELEMENTARY: Entry[] = [
       ),
   },
   {
-    where: "distributions/cauchy.ts:73, :105",
+    where: "distributions/cauchy.ts:74, :106",
     fns: "dcauchy, pcauchy",
     condition: "|z| <= 1",
     methods: "forms in y = 1/|z| | forms in z",
@@ -1389,7 +1389,7 @@ const ELEMENTARY: Entry[] = [
     ],
   },
   {
-    where: "distributions/cauchy.ts:117",
+    where: "distributions/cauchy.ts:118",
     fns: "pcauchy (log)",
     condition: "w = 1/|z| < 1e-150",
     methods: "log(atan(w)/π) | log w - log π",
@@ -1397,7 +1397,7 @@ const ELEMENTARY: Entry[] = [
     cases: () => [pair("pcauchy(x, upper log)", (x) => pcauchy(x, { lowerTail: false, logP: true }), flipPoint((x) => 1 / x < 1e-150, 5e149, 2e150))],
   },
   {
-    where: "distributions/cauchy.ts:147",
+    where: "distributions/cauchy.ts:148",
     fns: "qcauchy",
     condition: "s <= 0.25",
     methods: "-tan(π (1/2 - s)) | -1/tan(π s)",
@@ -1409,7 +1409,7 @@ const ELEMENTARY: Entry[] = [
     ],
   },
   {
-    where: "distributions/cauchy.ts:160, :164",
+    where: "distributions/cauchy.ts:161, :165",
     fns: "qcauchy",
     condition: "p < 1e-200; log p < -460",
     methods: "tan forms | scale / (π p) (tan(πp) = πp to (πp)²/3)",
@@ -1421,7 +1421,7 @@ const ELEMENTARY: Entry[] = [
     ],
   },
   {
-    where: "distributions/cauchy.ts:54",
+    where: "distributions/cauchy.ts:55",
     fns: "dcauchy, pcauchy",
     condition: "x - location overflows (both finite)",
     methods: "x - location | from the halves x/2 - location/2",
@@ -1433,7 +1433,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/logistic.ts:62",
+    where: "distributions/logistic.ts:63",
     fns: "qlogis",
     condition: "p < 0.25",
     methods: "log1p((2p - 1)/(1 - p)) | log(p/(1 - p))",
@@ -1441,7 +1441,7 @@ const ELEMENTARY: Entry[] = [
     cases: () => [pair("qlogis(p)", (p) => qlogis(p), down(0.25)), pair("qlogis(p, upper)", (p) => qlogis(p, { lowerTail: false }), down(0.25))],
   },
   {
-    where: "distributions/kumaraswamy.ts:34, :44",
+    where: "distributions/kumaraswamy.ts:35, :45",
     fns: "dkumar, pkumar",
     condition: "x^a < 0.5",
     methods: "-expm1(a log x) | 1 - x^a",
@@ -1452,7 +1452,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/kumaraswamy.ts:102",
+    where: "distributions/kumaraswamy.ts:103",
     fns: "dkumar",
     condition: "x^a > 1e-290",
     methods: "x^(a-1) by pow | as x^a / x",
@@ -1472,7 +1472,7 @@ const ELEMENTARY: Entry[] = [
     ],
   },
   {
-    where: "distributions/kumaraswamy.ts:125",
+    where: "distributions/kumaraswamy.ts:128",
     fns: "pkumar (lower tail, log)",
     condition: "max(b, 1) x^a < 1e-10",
     methods: "log1mExp(b log(1 - x^a)) | log(b) + a log x + log1p(-(b - 1) x^a / 2)",
@@ -1494,7 +1494,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/triangular.ts:46",
+    where: "distributions/triangular.ts:47",
     fns: "dtriang",
     condition: "r < 0.5 (r the fraction from the mode to the end)",
     methods: "distance to the end | 1 - r",
@@ -1508,7 +1508,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/triangular.ts:66, :125",
+    where: "distributions/triangular.ts:67, :126",
     fns: "ptriang, qtriang",
     condition: "q <= c; lower <= (c - a)/w",
     methods: "forms from the upper end | from the lower end",
@@ -1523,7 +1523,7 @@ const ELEMENTARY: Entry[] = [
     },
   },
   {
-    where: "distributions/arcsine.ts:47, :56",
+    where: "distributions/arcsine.ts:48, :57",
     fns: "parcsine, qarcsine",
     condition: "q - a <= b - q; qbeta(p, 1/2, 1/2) <= 1/2",
     methods: "from the upper end | from the lower end",
@@ -1540,7 +1540,7 @@ const ELEMENTARY: Entry[] = [
 
 const BETA_T_F: Entry[] = [
   {
-    where: "distributions/beta.ts:43, :48",
+    where: "distributions/beta.ts:44, :49",
     fns: "dbeta",
     condition: "linear scale: E < 700, x and 1 - x > 1e-290, v = exp(-E) sqrt(m/2π) within 1e±290",
     methods: "log form | product on the linear scale",
@@ -1551,7 +1551,7 @@ const BETA_T_F: Entry[] = [
     ],
   },
   {
-    where: "distributions/beta.ts:55, :57",
+    where: "distributions/beta.ts:56, :58",
     fns: "dbeta (log, and linear where the product form is not used)",
     condition: "x and 1 - x > 1e-290; 1e-290 < m < 1e290",
     methods: "log x + log(1 - x), separate logs of a, b, a + b | log of the products",
@@ -1563,7 +1563,7 @@ const BETA_T_F: Entry[] = [
     ],
   },
   {
-    where: "distributions/beta.ts:117",
+    where: "distributions/beta.ts:118",
     fns: "dbeta (log)",
     condition: "a == 1 or b == 1",
     methods: "Loader's form | elementary log(b) + (b - 1) log(1 - x)",
@@ -1571,7 +1571,7 @@ const BETA_T_F: Entry[] = [
     cases: () => [pair("dbeta(0.3, a, 3, log)", (a) => dbeta(0.3, a, 3, { log: true }), down(1)), pair("dbeta(0.3, a, 3, log)", (a) => dbeta(0.3, a, 3, { log: true }), up(1))],
   },
   {
-    where: "distributions/beta.ts:170",
+    where: "distributions/beta.ts:171",
     fns: "qbeta",
     condition: "coefficient of variation sqrt(b / (a (a + b + 1))) < 1e-15 (and the target bracketed in m (1 ± 1e-13))",
     methods: "Newton's method in log x | bisection of the doubles around the mean m",
@@ -1615,7 +1615,7 @@ const BETA_T_F: Entry[] = [
     ],
   },
   {
-    where: "distributions/beta.ts:211",
+    where: "distributions/beta.ts:212",
     fns: "qbeta",
     condition: "tail guess x^a / (a B(a, b)) < 1e-3",
     methods: "A&S 26.5.22 start | tail start",
@@ -1629,7 +1629,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/beta.ts:260",
+    where: "distributions/beta.ts:261",
     fns: "qbeta, qarcsine",
     condition: "target vs the distribution function at 1/2",
     methods: "1 - (lower quantile of Beta(b, a)) | lower quantile",
@@ -1643,7 +1643,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:36",
+    where: "distributions/t.ts:37",
     fns: "dt",
     condition: "x²/n >= 1e30",
     methods: "Loader's form | log(x²/n) + log1p(n/x²) in double-double",
@@ -1651,7 +1651,7 @@ const BETA_T_F: Entry[] = [
     cases: () => dPairs("dt(x, 1)", (x, log) => dt(x, 1, { log }), flipPoint((x) => x * x < 1e30, 5e14, 2e15)),
   },
   {
-    where: "distributions/t.ts:48",
+    where: "distributions/t.ts:49",
     fns: "dt, qt (density in Newton steps)",
     condition: "x² > 0.2 n",
     methods: "bd0(n/2, (n + x²)/2) - x²/2 | -n/2 log1p(x²/n)",
@@ -1659,7 +1659,7 @@ const BETA_T_F: Entry[] = [
     cases: () => dPairs("dt(x, 10)", (x, log) => dt(x, 10, { log }), flipPoint((x) => x * x > 2, 1.3, 1.5)),
   },
   {
-    where: "distributions/t.ts:144, :162",
+    where: "distributions/t.ts:145, :163",
     fns: "pt, qt",
     condition: "n/(n + t²) <= 1e-250",
     methods: "incomplete beta | first series term in logs",
@@ -1667,7 +1667,7 @@ const BETA_T_F: Entry[] = [
     cases: () => pPairs("pt(t, 2)", (v, t) => pt(v, 2, t), flipPoint((v) => 2 / (2 + v * v) > 1e-250, 1e125, 2e125)),
   },
   {
-    where: "distributions/t.ts:225",
+    where: "distributions/t.ts:226",
     fns: "qt",
     condition: "log p < -30 and t0^2 > e n (start value; the power law t0 only in its region t^2 >> n)",
     methods: "Cornish-Fisher | power law t0 = (n^(n/2) / (n B(n/2, 1/2) p))^(1/n)",
@@ -1703,7 +1703,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:62",
+    where: "distributions/f.ts:63",
     fns: "df, pf, qf",
     condition: "|m x| < 1e290",
     methods: "1 - z = n/(m x) in double | z, 1 - z as double-double quotients",
@@ -1714,7 +1714,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:96",
+    where: "distributions/f.ts:97",
     fns: "df, qf (density in Newton steps)",
     condition: "m >= 2",
     methods: "dbinom(m/2; (m+n)/2) form | dbinom((m-2)/2; (m+n-2)/2) form",
@@ -1722,7 +1722,7 @@ const BETA_T_F: Entry[] = [
     cases: () => dPairs("df(0.7, m, 5)", (m, log) => df(0.7, m, 5, { log }), down(2)),
   },
   {
-    where: "distributions/f.ts:64",
+    where: "distributions/f.ts:65",
     fns: "df, pf, qf",
     condition: "x > 0, m x < 1e-290 && n < 1e127",
     methods: "m x and n as they are | both scaled by 2^600",
@@ -1733,7 +1733,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:78, :79, :139, :140",
+    where: "distributions/f.ts:79, :80, :140, :141",
     fns: "df, pf, qf",
     condition: "m x/n < DBL_MIN or n/(m x) < DBL_MIN (in logs)",
     methods: "the ratios m x/(n + m x), n/(n + m x) | the incomplete beta function (betaIncTinyX) and the density from the log of the tiny ratio",
@@ -1750,7 +1750,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:236, :244, :245",
+    where: "distributions/f.ts:237, :245, :246",
     fns: "qf",
     condition:
       "upper tail whose leading term overflows, confirmed by pf at the largest double; lower tail and n < 1 with pf(largest " +
@@ -2176,7 +2176,7 @@ function hyperCdfRef(x: number, m: number, n: number, k: number): number {
 
 const DISCRETE: Entry[] = [
   {
-    where: "distributions/geometric.ts:28",
+    where: "distributions/geometric.ts:29",
     fns: "dgeom, pgeom",
     condition: "n < 1e290 (n = x for dgeom, x + 1 for pgeom)",
     methods: "n log q in double-double, scaled by 2^±64 | Loader's form",
@@ -2190,7 +2190,7 @@ const DISCRETE: Entry[] = [
     },
   },
   {
-    where: "distributions/negbinomial.ts:95",
+    where: "distributions/negbinomial.ts:96",
     fns: "pnbinom, qnbinom",
     condition: "size <= 1 && q >= 0.95 && p >= 1e-4 (series for the upper tail)",
     methods: "incomplete beta | positive-term series",
@@ -2206,7 +2206,7 @@ const DISCRETE: Entry[] = [
     },
   },
   {
-    where: "distributions/negbinomial.ts:106, :119",
+    where: "distributions/negbinomial.ts:107, :120",
     fns: "pnbinom, qnbinom",
     condition: "prefactor > 1e-290; series value <= 0.5",
     methods: "incomplete beta | series",
@@ -2224,7 +2224,7 @@ const DISCRETE: Entry[] = [
     },
   },
   {
-    where: "distributions/negbinomial.ts:134, :148",
+    where: "distributions/negbinomial.ts:135, :149",
     fns: "qnbinom",
     condition: "prob < 0.05 (gamma start); start > 1e4 (continuous refinement)",
     methods: "Cornish-Fisher | gamma quantile / -log q; integer search from the start | after Newton/secant steps",
@@ -2238,7 +2238,7 @@ const DISCRETE: Entry[] = [
     },
   },
   {
-    where: "distributions/hypergeometric.ts:34",
+    where: "distributions/hypergeometric.ts:35",
     fns: "dhyper, phyper",
     condition: "b < 0.1 at the ends of the support (x = 0 or x = k)",
     methods: "n log a | -bd0(n, n a) - n b",
@@ -2264,7 +2264,7 @@ const DISCRETE: Entry[] = [
     ],
   },
   {
-    where: "distributions/hypergeometric.ts:120",
+    where: "distributions/hypergeometric.ts:121",
     fns: "phyper, qhyper",
     condition: "x N < k m (which tail to sum); tail > 0.5 (sum the other)",
     methods: "upper tail summed | lower tail summed",
@@ -2293,7 +2293,7 @@ const DISCRETE: Entry[] = [
     ],
   },
   {
-    where: "distributions/hypergeometric.ts:133",
+    where: "distributions/hypergeometric.ts:134",
     fns: "phyper (log)",
     condition: "tail > 1e-300",
     methods: "log form of the end probability + log of the sum | log of the linear tail",
@@ -3115,7 +3115,7 @@ const ratio300 = (t: number) => (t / 1e150) ** 2;
 
 const T_ENDS: Entry[] = [
   {
-    where: "distributions/t.ts:71, :178, :194; distributions/nt.ts:730, :753, :772",
+    where: "distributions/t.ts:72, :179, :195; distributions/nt.ts:730, :753, :772",
     fns: "pt, dt, qt (also with ncp)",
     condition: "df > 1e200",
     methods: "incomplete beta, Loader's density, the integral | the normal, or -(df/2) log1p(t²/df) in the far tail",
@@ -3136,7 +3136,7 @@ const T_ENDS: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:72, :178, :197; distributions/nt.ts:731, :754, :775",
+    where: "distributions/t.ts:73, :179, :198; distributions/nt.ts:731, :754, :775",
     fns: "pt, dt, qt (also with ncp), df > 1e200",
     condition: "t²/df < 1e-17",
     methods: "-(df/2) log1p(t²/df) | the normal",
@@ -3190,7 +3190,7 @@ const T_ENDS: Entry[] = [
     cases: () => [pair("qt(lp, 1e300, upper log)", (l) => qt(l, 1e300, { lowerTail: false, logP: true }), flipPoint((l) => 2 * (-l / 1e300) < 700, -3.6e302, -3.4e302))],
   },
   {
-    where: "distributions/t.ts:76",
+    where: "distributions/t.ts:77",
     fns: "dt",
     condition: "df < 1e-20",
     methods: "Loader's form | sqrt(df) / (2 sqrt(1 + x²/df))",
@@ -3198,7 +3198,7 @@ const T_ENDS: Entry[] = [
     cases: () => [0, 3, 1e100].flatMap((v) => dPairs(`dt(${v}, df)`, (n, log) => dt(v, n, { log }), down(1e-20))),
   },
   {
-    where: "distributions/t.ts:202",
+    where: "distributions/t.ts:203",
     fns: "qt",
     condition: "df < 1e-15",
     methods: "Newton | 1/2 - (df/2) asinh(t / sqrt(df)) inverted",
@@ -3298,7 +3298,7 @@ const T_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/t.ts:145, :167, :247",
+    where: "distributions/t.ts:146, :168, :248",
     anchors: ["t === Infinity", "t === Infinity", "Number.isFinite(x0)"],
     fns: "qt",
     skip: "the limit at t = Infinity for steps of the solver, and the normal point as the start where the Cornish-Fisher terms overflow: the same quantile",
@@ -3325,7 +3325,7 @@ const GAMMA_ENDS: Entry[] = [
     cases: () => [1e-200, 1, 30].flatMap((x) => pPairs(`pgamma(${x}, shape)`, pgShape(x), down(1e-300), { tails: upperTails })),
   },
   {
-    where: "distributions/gamma.ts:161, :165",
+    where: "distributions/gamma.ts:162, :166",
     fns: "pgamma, pchisq, pinvgamma (upper tail, log scale), y = q / scale below 2^-1022",
     condition: "log P > -1e-10; shape < 1e-300 inside",
     methods: "log(-expm1(log P)) | log(shape) + log(-m) + log1p(log P / 2), m = log y - lgamma1p(shape) / shape (-γ below 1e-300)",
@@ -3388,7 +3388,7 @@ const GAMMA_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/lognormal.ts:44",
+    where: "distributions/lognormal.ts:45",
     fns: "plnorm, dlnorm",
     condition: "sdlog < 1e300",
     methods: "z = (log x - meanlog) / sdlog in double-double | the same with both scaled by 2^-64",
@@ -3400,7 +3400,7 @@ const GAMMA_ENDS: Entry[] = [
       ]),
   },
   {
-    where: "distributions/lognormal.ts:162",
+    where: "distributions/lognormal.ts:163",
     fns: "qlnorm",
     condition: "sdlog >= 1e300",
     methods: "exp(meanlog + sdlog z) with the exponent in double-double | in double (0 or Infinity unless z = 0)",
@@ -3503,7 +3503,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/beta.ts:267",
+    where: "distributions/beta.ts:268",
     fns: "qbeta",
     condition: "the answer's distance y from 1 below 2^-55 (the right half)",
     methods: "search for y | 1",
@@ -3511,7 +3511,7 @@ const BETA_F_ENDS: Entry[] = [
     cases: () => [pair("qbeta(p, 3, 0.5, upper)", (p) => qbeta(p, 3, 0.5, { lowerTail: false }), around(pbeta(2 ** -55, 0.5, 3)))],
   },
   {
-    where: "distributions/f.ts:228",
+    where: "distributions/f.ts:229",
     fns: "qf",
     condition: "n > 1e20 (m + 2 |log p| + 1e3)² (p the smaller tail)",
     methods: "the search on pf | the quantile of χ²_m / m",
@@ -3519,7 +3519,7 @@ const BETA_F_ENDS: Entry[] = [
     cases: () => [pair("qf(0.3, 2, n)", (n) => qf(0.3, 2, n), flipPoint((n) => n > 1e20 * (2 - 2 * Math.log(0.3) + 1e3) ** 2, 1e26, 1.1e26))],
   },
   {
-    where: "distributions/f.ts:188, :195",
+    where: "distributions/f.ts:189, :196",
     fns: "pf, qf (df2 = Inf)",
     condition: "q m below 2^-1022 (the χ² quantile or the answer below 2^-1022), with m above 2^-1022",
     methods: "pgamma(q m, m/2, scale 2) (qgamma / m) | with scale 2/m",
@@ -3599,7 +3599,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:714",
+    where: "distributions/tukey.ts:715",
     fns: "ptukey, qtukey (nranges > 1, upper tail, log)",
     condition: "log(1 - W) < -700",
     methods: "log(1 - (1 - (1 - W))^r) | log r + log(1 - W)",
@@ -3611,7 +3611,7 @@ const BETA_F_ENDS: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:525; special/incbetPrefactor.ts:67, :108; distributions/beta.ts:40; distributions/nbeta.ts:802",
+    where: "special/loader.ts:525; special/incbetPrefactor.ts:67, :108; distributions/beta.ts:41; distributions/nbeta.ts:802",
     fns: "pbeta, dbeta, pf, qf (with ncp), and the other users of the binomial exponent",
     condition: "a deviance, or b log(1 - x), beyond the doubles; q m overflowing in the Chernoff bounds of the noncentral F",
     methods: "double-double sums | [Infinity, 0] (the log -Infinity, the value 0); (q m)/n | q (m/n)",
@@ -3686,7 +3686,7 @@ function tukeySwitch290(k: number): ExtrapCase {
 
 const TUKEY: Entry[] = [
   {
-    where: "distributions/tukey.ts:248, :279, :289, :458, :494",
+    where: "distributions/tukey.ts:249, :280, :290, :459, :495",
     fns: "ptukey, qtukey",
     condition:
       "per node of the inner integral: narrow window w max(1, |z|, |z - w|) < 0.5; z > 0 && z - w < 0; a < P/2; lt < -log 2",
@@ -3700,7 +3700,7 @@ const TUKEY: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:473, :681",
+    where: "distributions/tukey.ts:474, :682",
     fns: "ptukey, qtukey",
     condition: "w > 40 (integration range around w/2); log w <= log 40 (interpolant of 1 - W)",
     methods: "interpolant of (1 - W) e^(w²/4) | direct integral on [w/2 - 15, w/2 + 15]",
@@ -3708,7 +3708,7 @@ const TUKEY: Entry[] = [
     cases: () => pPairs("ptukey(q, 5, Inf)", ptk(5, Infinity), flipPoint((q) => Math.log(q) <= Math.log(40), 39.9, 40.1)),
   },
   {
-    where: "distributions/tukey.ts:478, :488",
+    where: "distributions/tukey.ts:479, :489",
     fns: "ptukey, qtukey (log)",
     condition: "w > 100",
     methods: "log integral | log(k (k - 1) Φc(w/sqrt(2))) (the correction is below e^-833)",
@@ -3716,7 +3716,7 @@ const TUKEY: Entry[] = [
     cases: () => [pair("ptukey(q, 5, Inf, upper log)", (q) => ptukey(q, 5, Infinity, { lowerTail: false, logP: true }), up(100))],
   },
   {
-    where: "distributions/tukey.ts:493",
+    where: "distributions/tukey.ts:494",
     fns: "ptukey, qtukey (deep upper tail, log)",
     condition: "lt = log(Φ(z - w)/Φ(z)) < -40 (SUSPECT: first order, relative error about k e^lt / 2 <= k 2e-18 whatever k)",
     methods: "log(-expm1((k - 1) log1p(-e^lt))) | log(k - 1) + lt",
@@ -3727,7 +3727,7 @@ const TUKEY: Entry[] = [
     cases: () => [tukeySwitch290(50)],
   },
   {
-    where: "distributions/tukey.ts:634",
+    where: "distributions/tukey.ts:635",
     fns: "ptukey, qtukey",
     condition: "W > 1e-290 (while building the interpolants)",
     methods: "log W integrated | log of W",
@@ -3738,7 +3738,7 @@ const TUKEY: Entry[] = [
     },
   },
   {
-    where: "distributions/tukey.ts:665, :673",
+    where: "distributions/tukey.ts:666, :674",
     fns: "ptukey, qtukey",
     condition: "log w >= log 20: W = 1 (SUSPECT: assumes nmeans <= 1000, unchecked)",
     methods: "interpolant of log W | 1",
@@ -3748,7 +3748,7 @@ const TUKEY: Entry[] = [
     cases: () => pPairs("ptukey(q, 5, Inf)", ptk(5, Infinity), flipPoint((q) => Math.log(q) >= Math.log(20), 19.9, 20.1)),
   },
   {
-    where: "distributions/tukey.ts:667, :668, :679",
+    where: "distributions/tukey.ts:668, :669, :680",
     fns: "ptukey, qtukey",
     condition: "log w >= log 0.01 (interpolant of log W; of 1 - W); log w >= log 1e-10 (small-w interpolant)",
     methods: "small-w interpolant + (k - 1) log w (constant below 1e-10) | interpolant of log W; 1 - W | interpolant of 1 - W",
@@ -3759,7 +3759,7 @@ const TUKEY: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:697",
+    where: "distributions/tukey.ts:698",
     fns: "ptukey, qtukey (nranges > 1)",
     condition: "1 - W <= 0.5",
     methods: "1 - W^r | -expm1(r log1p(-(1 - W)))",
@@ -3767,7 +3767,7 @@ const TUKEY: Entry[] = [
     cases: () => pPairs("ptukey(q, 3, Inf, nranges 2)", ptk(3, Infinity, 2), flipPoint((q) => ptukey(q, 3, Infinity, { lowerTail: false }) <= 0.5, 1, 3)),
   },
   {
-    where: "distributions/tukey.ts:750",
+    where: "distributions/tukey.ts:751",
     fns: "ptukey, qtukey (finite df)",
     condition: "per node of the outer integral: |v| < 0.5 (series for e^v - 1 - v)",
     methods: "expm1(v) - v | series",
@@ -3784,7 +3784,7 @@ const TUKEY: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:872, :874",
+    where: "distributions/tukey.ts:873, :875",
     fns: "ptukey, qtukey (finite df)",
     condition: "df = Inf value of the guessed side > 0.5; integrated side > 0.5 (then the other side)",
     methods: "integrate the guessed tail | the other tail",
@@ -3795,7 +3795,7 @@ const TUKEY: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:881",
+    where: "distributions/tukey.ts:882",
     fns: "ptukey, qtukey (finite df)",
     condition: "smaller tail < 1e-290",
     methods: "linear integral | log integral",
@@ -3803,7 +3803,7 @@ const TUKEY: Entry[] = [
     cases: () => [tukeySwitch290(5)],
   },
   {
-    where: "distributions/tukey.ts:908, :923",
+    where: "distributions/tukey.ts:909, :924",
     fns: "qtukey",
     condition: "linear target > 1e-290",
     methods: "residual from the log | log of the linear ratio",
@@ -3998,7 +3998,7 @@ const EXTREME: Entry[] = [
       "or -Infinity); test/extremeParameters.test.ts checks the values against the gamma limit",
   },
   {
-    where: "distributions/beta.ts:33",
+    where: "distributions/beta.ts:34",
     fns: "dbeta, qbeta",
     condition: "(a + b) min(x, 1 - x) < 2^-1022",
     methods: "Loader's form | (a - 1) log x + (b - 1) log(1 - x) - log B(a, b)",
@@ -4006,7 +4006,7 @@ const EXTREME: Entry[] = [
     cases: () => dPairs("dbeta(x, 2, 3)", (x, log) => dbeta(x, 2, 3, { log }), flipPoint((x) => 5 * x < DBL_MIN, 4e-309, 5e-309)),
   },
   {
-    where: "distributions/beta.ts:237",
+    where: "distributions/beta.ts:238",
     anchors: ["b > 1e10 && b > 1e10 * a"],
     fns: "qbeta",
     condition: "b > 1e10 && b > 1e10 a (left half)",
@@ -4015,7 +4015,7 @@ const EXTREME: Entry[] = [
     skip: "a starting value: the search ends at the same quantile",
   },
   {
-    where: "distributions/negbinomial.ts:225, :267, :268",
+    where: "distributions/negbinomial.ts:226, :268, :269",
     anchors: ["y0 === Infinity", "QUARTER_MIN_SIZE", "QUARTER_DEEP_LOG"],
     fns: "qnbinom",
     condition:
@@ -4058,7 +4058,7 @@ const EXTREME: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:726, :776",
+    where: "distributions/tukey.ts:727, :777",
     fns: "ptukey, qtukey",
     condition: "max((k-1) r, q^2, 1)^2 < 1e-17 df",
     methods: "outer integral over the χ density | the df = ∞ value",
@@ -4066,7 +4066,7 @@ const EXTREME: Entry[] = [
     cases: () => pPairs("ptukey(1, 5, df)", (df, t) => ptukey(1, 5, df, t), flipPoint((df) => 16 < 1e-17 * df, 1e18, 1e19)),
   },
   {
-    where: "distributions/tukey.ts:522",
+    where: "distributions/tukey.ts:523",
     anchors: ["EPS * Math.abs(M) > 1"],
     fns: "ptukey, qtukey",
     condition: "ε |M| > 1 (log outer integral)",
@@ -4077,7 +4077,7 @@ const EXTREME: Entry[] = [
       "q above about 1e8",
   },
   {
-    where: "distributions/tukey.ts:168, :176, :953; internal/discrete.ts:70, :97; internal/invert.ts:150",
+    where: "distributions/tukey.ts:169, :177, :954; internal/discrete.ts:70, :97; internal/invert.ts:150",
     anchors: ["p.error <= noise", "count >= MAX_PIECES", "i < 200", "Number.EPSILON", "good === Infinity", "Math.abs(r) > 1e-9"],
     fns: "ptukey, qtukey, qpois, qbinom, qnbinom, every continuous quantile",
     condition:
@@ -4100,7 +4100,7 @@ const tinyGammaLog = (shape: number): number => shape * (-1022 * Math.LN2) - lga
 
 const SUBNORMAL: Entry[] = [
   {
-    where: "distributions/exponential.ts:40",
+    where: "distributions/exponential.ts:41",
     fns: "dexp",
     condition: "exp(-rate x) < 2^-1022 and rate > 1",
     methods: "rate exp(-rate x) | exp(log rate - rate x) in double-double",
@@ -4110,7 +4110,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/gamma.ts:112, :156",
+    where: "distributions/gamma.ts:113, :157",
     fns: "dgamma, pgamma, dchisq, pchisq, dinvgamma, pinvgamma",
     condition: "y = x / scale < 2^-1022 (x > 0)",
     methods: "Loader's density, incomplete gamma | y^shape / Γ(shape + 1) and y^shape / (Γ(shape) x), log y = log x - log scale",
@@ -4128,7 +4128,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/gamma.ts:190",
+    where: "distributions/gamma.ts:191",
     fns: "qgamma, qchisq, qinvgamma, qbeta (its gamma start)",
     condition: "log P < shape log(2^-1022) - lgamma(shape + 1) (the standardized quantile below 2^-1022)",
     methods: "Newton | (P Γ(shape + 1))^(1/shape) in logs, scaled in logs",
@@ -4150,7 +4150,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/gamma.ts:97, :126",
+    where: "distributions/gamma.ts:98, :127",
     fns: "dgamma (log), qgamma (density in Newton steps)",
     condition: "shape / x normal and finite (shape < 1)",
     methods: "log shape - log x | log(shape / x)",
@@ -4160,7 +4160,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/gamma.ts:127, :135; invgamma.ts:63",
+    where: "distributions/gamma.ts:128, :136; invgamma.ts:63",
     fns: "dgamma, dchisq, dinvgamma (log)",
     condition: "the log density below half of the log of the Poisson (gamma) factor (the two logs cancelling)",
     methods: "sum of the logs | log of the linear value",
@@ -4179,7 +4179,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/invgamma.ts:41, :79",
+    where: "distributions/invgamma.ts:42, :80",
     fns: "dinvgamma, pinvgamma",
     condition: "z = beta / x < 2^-1022",
     methods: "gamma functions at z (double-double z) | in logs (pgamma with scale x, log beta - log x)",
@@ -4191,7 +4191,7 @@ const SUBNORMAL: Entry[] = [
       ]),
   },
   {
-    where: "distributions/invgamma.ts:58",
+    where: "distributions/invgamma.ts:59",
     fns: "dinvgamma",
     condition: "f_Gamma(z) and f_Gamma(z) z normal",
     methods: "exp of the log density | f_Gamma(z) z / x",
@@ -4201,7 +4201,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/invgamma.ts:52, :85",
+    where: "distributions/invgamma.ts:53, :86",
     fns: "dinvgamma, pinvgamma",
     condition: "alpha <= 1e15",
     methods: "the functions at the rounded z | corrected to first order for the low part of z",
@@ -4215,7 +4215,7 @@ const SUBNORMAL: Entry[] = [
       }),
   },
   {
-    where: "distributions/invgamma.ts:91",
+    where: "distributions/invgamma.ts:92",
     fns: "pinvgamma (log)",
     condition: "|log P| < 1e8",
     methods: "log P | log P + f / P zl",
@@ -4225,7 +4225,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/invgamma.ts:104",
+    where: "distributions/invgamma.ts:105",
     fns: "qinvgamma",
     condition: "the gamma quantile below 2^-1022 (gamma.ts:166 for 1 - p)",
     methods: "beta / qgamma | exp(log beta - log of the gamma quantile)",
@@ -4240,7 +4240,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:230",
+    where: "distributions/t.ts:231",
     anchors: ["lx0 > 709.79"],
     fns: "qt",
     condition: "log t0 > 709.79, or > 709.77 with the tail at the largest double above the target",
@@ -4268,7 +4268,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/t.ts:138, :159",
+    where: "distributions/t.ts:139, :160",
     fns: "pt, qt",
     condition: "n < 1e-15",
     methods: "incomplete beta | 1/2 - (n/2) asinh(t / sqrt(n))",
@@ -4276,7 +4276,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [1e-3, 3, 1e100].flatMap((v) => pPairs(`pt(${v}, n)`, (n, t) => pt(v, n, t), down(1e-15))),
   },
   {
-    where: "distributions/t.ts:112",
+    where: "distributions/t.ts:113",
     fns: "pt",
     condition: "t / sqrt(n) < 1e300 (n < 1e-15)",
     methods: "log(2 r) | asinh(r)",
@@ -4284,7 +4284,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => pPairs("pt(t, 1e-20)", (v, t) => pt(v, 1e-20, t), flipPoint((v) => v / 1e-10 < 1e300, 9e289, 1.1e290)),
   },
   {
-    where: "distributions/t.ts:123",
+    where: "distributions/t.ts:124",
     fns: "pt, qt",
     condition: "t > 1e150 || n > 1e290",
     methods: "x and 1 - x as double-double quotients | the same after scaling t^2 and n by a power of 2",
@@ -4295,7 +4295,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/arcsine.ts:58",
+    where: "distributions/arcsine.ts:59",
     fns: "parcsine",
     condition: "z < 1e-20 (z the distance to the nearer end over b - a)",
     methods: "pbeta(z, 1/2, 1/2) | (2/π) sqrt(d) / sqrt(w), its log from log d - log w",
@@ -4306,7 +4306,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/arcsine.ts:92",
+    where: "distributions/arcsine.ts:93",
     fns: "qarcsine",
     condition: "log of the lower or upper probability < -40",
     methods: "a + w qbeta(p, 1/2, 1/2) | w (π p / 2)^2 from logs",
@@ -4320,7 +4320,7 @@ const SUBNORMAL: Entry[] = [
       })),
   },
   {
-    where: "distributions/lognormal.ts:132",
+    where: "distributions/lognormal.ts:133",
     fns: "dlnorm",
     condition: "exp(-z^2/2) < 2^-1022",
     methods: "the product exp(-z^2/2) / (sqrt(2π) sdlog x) | exp of the whole exponent in double-double",
@@ -4328,7 +4328,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("dlnorm(x)", (x) => dlnorm(x), around(flipPoint((x) => Math.exp(-(Math.log(x) ** 2) / 2) >= DBL_MIN, 4e-17, 6e-17)[0]))],
   },
   {
-    where: "distributions/lognormal.ts:146",
+    where: "distributions/lognormal.ts:147",
     anchors: ["eh === 0"],
     fns: "dlnorm",
     condition: "exp(-z^2/2) underflows to 0",
@@ -4368,7 +4368,7 @@ const SUBNORMAL: Entry[] = [
   },
   // weibull.ts, pareto.ts, triangular.ts, kumaraswamy.ts: the switches for subnormal and overflowing intermediates
   {
-    where: "distributions/weibull.ts:44",
+    where: "distributions/weibull.ts:45",
     fns: "dweibull, pweibull, qweibull",
     condition: "x / scale normal and finite, x < 1e300",
     methods: "log x - log scale | log of the double-double quotient",
@@ -4384,7 +4384,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/weibull.ts:60",
+    where: "distributions/weibull.ts:61",
     anchors: ["s < 1e300 && Number.isFinite(p)"],
     fns: "dweibull, pweibull",
     condition: "shape < 1e300 and the product finite",
@@ -4395,7 +4395,7 @@ const SUBNORMAL: Entry[] = [
       "or beyond 1e284, and t is 1, 0 or Infinity on both sides",
   },
   {
-    where: "distributions/weibull.ts:107",
+    where: "distributions/weibull.ts:108",
     anchors: ["e[0] < -2500"],
     fns: "dweibull",
     condition: "E < -2500",
@@ -4404,7 +4404,7 @@ const SUBNORMAL: Entry[] = [
     skip: "both sides are 0: |log(shape / scale)| < 1455, so the density is below e^-1045",
   },
   {
-    where: "distributions/weibull.ts:91",
+    where: "distributions/weibull.ts:92",
     fns: "dweibull",
     condition: "shape / scale normal and finite, E > -708",
     methods: "exp(log(shape / scale) + E) | (shape / scale) exp(E)",
@@ -4415,7 +4415,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/weibull.ts:109",
+    where: "distributions/weibull.ts:110",
     fns: "pweibull (lower log)",
     condition: "shape log u < -700",
     methods: "log(1 - exp(-t)) | log t",
@@ -4423,7 +4423,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("pweibull(q, 1, lower log)", (q) => pweibull(q, 1, { logP: true }), around(flipPoint((q) => Math.log(q) < -700, 1e-305, 1e-303)[0]))],
   },
   {
-    where: "distributions/weibull.ts:140",
+    where: "distributions/weibull.ts:141",
     fns: "qweibull",
     condition: "(-log P[X > x])^(1/shape) normal and finite",
     methods: "exp(log scale + log(-lu) / shape) | scale times it",
@@ -4431,7 +4431,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("qweibull(p, 1, scale 1e100)", (p) => qweibull(p, 1, { scale: 1e100 }), down(DBL_MIN))],
   },
   {
-    where: "distributions/pareto.ts:36, :38",
+    where: "distributions/pareto.ts:37, :39",
     fns: "dpareto, ppareto",
     condition: "x < 1e308 and x / b finite",
     methods: "log x - log b | double-double x / b",
@@ -4443,7 +4443,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/pareto.ts:53, :56",
+    where: "distributions/pareto.ts:54, :57",
     fns: "ppareto",
     condition: "|a e| < 1e-8 (e the relative low part of x / b) and the powers normal",
     methods: "exp(-a log r) | pow corrected to first order",
@@ -4466,7 +4466,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/pareto.ts:80",
+    where: "distributions/pareto.ts:81",
     fns: "dpareto (log)",
     condition: "|log density| < |log(a / b)| / 2 (the logs cancelling)",
     methods: "log(a / b) - (a + 1) log r | log of the product",
@@ -4480,7 +4480,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/pareto.ts:101",
+    where: "distributions/pareto.ts:111",
     fns: "ppareto (lower log)",
     condition: "a log(x / b) < 2^-1022 (a subnormal log of the upper tail)",
     methods: "log1mExp(lu) | log a + log log(x / b)",
@@ -4490,7 +4490,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/pareto.ts:112",
+    where: "distributions/pareto.ts:122",
     fns: "qpareto",
     condition: "exp(-log P[X > x] / a) finite",
     methods: "exp(log b - lu / a) | b exp(-lu / a)",
@@ -4504,7 +4504,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/triangular.ts:36, :93, :108",
+    where: "distributions/triangular.ts:37, :94, :109",
     fns: "dtriang, ptriang, qtriang",
     condition: "b - a finite",
     methods: "everything halved (x, a, b, c) | direct",
@@ -4519,7 +4519,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/triangular.ts:101",
+    where: "distributions/triangular.ts:102",
     fns: "ptriang (log of the near tail)",
     condition: "the near tail below 2^-1022",
     methods: "log v | log s + log t",
@@ -4527,7 +4527,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("ptriang(q, lower log)", (q) => ptriang(q, { a: 0, b: 1, c: 0.5, logP: true }), flipPoint((q) => 2 * q * q < DBL_MIN, 1e-154, 2e-154))],
   },
   {
-    where: "distributions/triangular.ts:113",
+    where: "distributions/triangular.ts:114",
     fns: "qtriang (log)",
     condition: "exp(p) < 2^-1022",
     methods: "sqrt(exp(p)) | exp(p / 2)",
@@ -4535,7 +4535,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("qtriang(lp, log)", (lp) => qtriang(lp, { a: 0, b: 1, c: 0.5, logP: true }), flipPoint((lp) => Math.exp(lp) < DBL_MIN, -709, -707))],
   },
   {
-    where: "distributions/triangular.ts:128, :134",
+    where: "distributions/triangular.ts:129, :135",
     fns: "qtriang",
     condition: "t <= 1/2 (t the share of the probability on the quantile's side of the mode)",
     methods: "from the mode, (1 - t) / (1 + sqrt(t)) | from the end, sqrt(t)",
@@ -4550,7 +4550,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/kumaraswamy.ts:29",
+    where: "distributions/kumaraswamy.ts:30",
     fns: "dkumar, pkumar",
     condition: "a log x subnormal (x near 1, a tiny)",
     methods: "-expm1(a log x) | -a log x from the factors (log a + log(-log x), or the base scaled by 2^600)",
@@ -4566,7 +4566,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/kumaraswamy.ts:54",
+    where: "distributions/kumaraswamy.ts:55",
     fns: "dkumar, pkumar",
     condition: "|c| < 1e-8 (c = e lo / hi, the first-order correction for the rounding of 1 - x^a)",
     methods: "exp(e log1p(-x^a)) | pow(1 - x^a, e) (1 + c)",
@@ -4574,7 +4574,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [{ kind: "sweep", label: "pkumar(x, 1, 1e9, upper)", f: (x) => pkumar(x, 1, 1e9, { lowerTail: false }), xs: grid(1e-9, 2 ** -70, 61) }],
   },
   {
-    where: "distributions/kumaraswamy.ts:93, :119",
+    where: "distributions/kumaraswamy.ts:94, :120",
     fns: "dkumar, pkumar",
     condition: "x^a < 2^-1022",
     methods: "log1p(-x^a) | -x^a from logs",
@@ -4588,7 +4588,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/kumaraswamy.ts:103",
+    where: "distributions/kumaraswamy.ts:104",
     fns: "dkumar",
     condition: "x^(a-1) < 2^-1022",
     methods: "the product | exp(log density)",
@@ -4596,7 +4596,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("dkumar(x, 3, 1e300)", (x) => dkumar(x, 3, 1e300), flipPoint((x) => Math.pow(x, 2) < DBL_MIN, 1e-154, 2e-154))],
   },
   {
-    where: "distributions/kumaraswamy.ts:110",
+    where: "distributions/kumaraswamy.ts:111",
     fns: "dkumar",
     condition: "a b, a b x^(a-1) and (1 - x^a)^(b-1) normal (and the density normal and finite)",
     methods: "exp(log density) | the product",
@@ -4604,7 +4604,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("dkumar(1e-200, 1e-154, b)", (b) => dkumar(1e-200, 1e-154, b), flipPoint((b) => 1e-154 * b >= DBL_MIN, 2e-154, 3e-154))],
   },
   {
-    where: "distributions/kumaraswamy.ts:68, :78",
+    where: "distributions/kumaraswamy.ts:69, :79",
     fns: "dkumar",
     condition: "x = 0, or a or b beyond 1e300 (double); x^a > 1e-10 (log(1 - x^a) from x^a in double-double)",
     methods: "double | double-double sum; log1p(-x^a) | log of 1 - exp(a log x) in double-double",
@@ -4615,7 +4615,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/kumaraswamy.ts:129",
+    where: "distributions/kumaraswamy.ts:132",
     fns: "pkumar (lower log)",
     condition: "-b log(1 - x^a) < 2^-1022 (a subnormal log of the upper tail)",
     methods: "log1mExp(lu) | log b + log(-log(1 - x^a))",
@@ -4625,7 +4625,7 @@ const SUBNORMAL: Entry[] = [
     ],
   },
   {
-    where: "distributions/kumaraswamy.ts:130",
+    where: "distributions/kumaraswamy.ts:133",
     fns: "pkumar (lower log)",
     condition: "log P[X > q] < -log 2 (and x^a normal)",
     methods: "log1mExp(lu) | log1p(-(1 - x^a)^b)",
@@ -4633,7 +4633,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("pkumar(q, 1, 1, lower log)", (q) => pkumar(q, 1, 1, { logP: true }), up(0.5))],
   },
   {
-    where: "distributions/kumaraswamy.ts:146, :154, :159",
+    where: "distributions/kumaraswamy.ts:156, :166, :171",
     fns: "qkumar",
     condition: "lu / b <= -2^-1022; lu / b < -log 2; a < 1e300 and 1/a < 1e300",
     methods:
@@ -4687,7 +4687,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:61",
+    where: "distributions/f.ts:62",
     fns: "pf, df, qf",
     condition: "x > 1e290 or df1 > 1e290 (the factor scaled by 2^-600 and the other by 2^600 before twoProd)",
     methods: "twoProd(m, x) | the scaled factors",
@@ -4737,7 +4737,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/laplace.ts:36; logistic.ts:37",
+    where: "distributions/laplace.ts:37; logistic.ts:37",
     fns: "dlaplace, dlogis",
     condition: "exp(-|z|) >= 2^-1022",
     methods: "expNegOver (powers of two applied last) | exp(-|z|) / (2 sigma), and the logistic form",
@@ -4751,7 +4751,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/logistic.ts:43",
+    where: "distributions/logistic.ts:44",
     fns: "dlogis",
     condition: "scale >= 2^-1022",
     methods: "e / (1 + e)^2 / scale | e / (scale (1 + e)^2)",
@@ -4759,7 +4759,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     cases: () => [pair("dlogis(2^-1021, 0, scale)", (sc) => dlogis(2 * DBL_MIN, { scale: sc }), down(DBL_MIN))],
   },
   {
-    where: "distributions/normal.ts:148",
+    where: "distributions/normal.ts:149",
     fns: "dnorm (an sd whose reciprocal overflows)",
     condition: "hi²/2 > 1400 (hi = |z| floored to sixteenths)",
     methods: "exp(700 - hi²/2) | exp(1400 - hi²/2) and two factors of exp(-700)",
@@ -4771,7 +4771,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/cauchy.ts:72",
+    where: "distributions/cauchy.ts:73",
     fns: "dcauchy",
     condition: "scale < 2^-1022",
     methods: "1 / (π scale (1 + z²)) and the y = 1/|z| form | the powers of two of scale and x - location applied last",
@@ -4782,7 +4782,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "distributions/exponential.ts:73; weibull.ts:118, :128; kumaraswamy.ts:147",
+    where: "distributions/exponential.ts:74; weibull.ts:118, :128; kumaraswamy.ts:147",
     fns: "qexp, qweibull, qkumar (lower tail, log p)",
     condition: "log p < -1022 log 2 (then exp(p / shape) below 2^-1022 for qweibull)",
     methods: "-log1p(-exp(p)) | exp(p) without rounding it on the subnormal grid",
@@ -4799,7 +4799,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/negbinomial.ts:63",
+    where: "distributions/negbinomial.ts:64",
     fns: "dnbinom",
     condition: "size / (size + x) >= 2^-1022",
     methods: "log size - log(size + x), (b / (size + x)) size | the ratio",
@@ -4809,7 +4809,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "distributions/triangular.ts:48, :64, :100",
+    where: "distributions/triangular.ts:49, :65, :101",
     fns: "dtriang, ptriang (log)",
     condition: "the ratios s, t of lengths >= 2^-1022 (density, near tail); the tail >= 2^-1022 (far tail)",
     methods: "from the lengths themselves, the far tail as a sum of logs | from the ratios",
@@ -4836,7 +4836,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "distributions/tukey.ts:842",
+    where: "distributions/tukey.ts:843",
     fns: "ptukey, qtukey",
     condition: "q < 2^-1000",
     methods: "the integrals | the lower tail scaled from 2^-1000 by q^((k-1) r)",
@@ -4847,7 +4847,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "distributions/geometric.ts:31",
+    where: "distributions/geometric.ts:32",
     fns: "pgeom, dgeom (x from 1e290)",
     condition: "1 - prob rounds to 1",
     methods: "ddLog(1 - prob) | -prob - prob²/2",

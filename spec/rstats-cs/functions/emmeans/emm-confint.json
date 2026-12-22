@@ -44,6 +44,25 @@
             "description": "Summary options other than `infer`; see {@link EmmSummaryOptions}.",
             "options": [
               {
+                "id": "sigma",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "type == \"response\" and biasAdjust == true",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "df",
                 "type": "number",
                 "required": false,
@@ -148,25 +167,6 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "sigma",
-                "type": "numeric-scalar-or-vector",
-                "required": false,
-                "tsType": "number | readonly number[]",
-                "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
-                "constraints": [],
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "conditional": "type == \"response\" and biasAdjust == true",
-                "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",

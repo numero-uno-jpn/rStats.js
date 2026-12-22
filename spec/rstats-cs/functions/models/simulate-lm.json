@@ -1,0 +1,373 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.simulate-lm",
+    "name": "simulateLm",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmResult",
+            "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SimulateFitOptions",
+            "default": {},
+            "description": "See {@link SimulateFitOptions}.",
+            "options": [
+              {
+                "id": "nsim",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Number of simulated responses. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nsim must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "seed",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's\n`simulate(seed = )`. Default: the current stream.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmResult, options?: SimulateFitOptions): FitSimulations",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Simulated responses from a linear model fit: the fitted values plus normal errors with the residual variance (divided\nby the weights of a weighted fit). Equivalent to R's `simulate.lm()`.",
+    "details": [
+      "Responses simulated from an lm fit: its fitted values plus normal errors with the residual standard deviation (divided by the square root of the weights for a weighted fit), as R's simulate().",
+      "With a seed the generator's state before the call is restored afterwards."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Names of the replicates, `\"sim_1\"`, ...",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (prior weights ignored by the Poisson and negative binomial families).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "nsim is below 1",
+        "message": "nsim <- as.integer(nsim[1])) > 0 is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "nsim": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "human"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Linear model fit",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "線形モデルの当てはめ",
+            "help": "{@link lm} が返す結果。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.nsim",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of simulations",
+        "help": "Number of simulated responses. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "シミュレーション回数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.seed",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Seed",
+        "help": "A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's\n`simulate(seed = )`. Default: the current stream.",
+        "localized": {
+          "ja": {
+            "label": "乱数の種"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "simulateLm",
+      "source": "src/models/simulateFit.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst fit = lm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9] });\nsimulateLm(fit, { nsim: 2, seed: 1 }).names; // [\"sim_1\", \"sim_2\"]\n```"
+      ],
+      "returns": [
+        "An array of `nsim` responses (and their names `sim_1`, ...). A row of weight 0 is `NaN`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/simulateFit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/simulateFit.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simulateFit.test.ts",
+        "fixture": "test/fixtures/simulateFit.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

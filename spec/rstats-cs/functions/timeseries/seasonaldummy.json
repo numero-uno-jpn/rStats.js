@@ -182,7 +182,7 @@
     ]
   },
   "semantics": {
-    "summary": "Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position\n(1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. The frequency must be\nabove 1 (\"Non-seasonal time series\"), `n` at least 1 and `h` (when given) at least 1, as R's.\nEquivalent to `forecast::seasonaldummy()` in R.",
+    "summary": "Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position\n(1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. The frequency must be\nabove 1 (\"`x` must be a seasonal time series.\"), `n` at least 1 and `h` (when given) at least 1, as R's.\nEquivalent to `forecast::seasonaldummy()` in R.",
     "details": [
       "The result has frequency - 1 columns; the last period of the cycle is omitted, so it serves as the baseline.",
       "start gives the cycle position of the first row, counted from 1; 0 denotes the last period of the preceding cycle, as in R's start c(1, 0).",

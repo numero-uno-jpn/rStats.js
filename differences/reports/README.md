@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (48)
+## draft (49)
 
 a draft exists; not sent
 
@@ -56,14 +56,19 @@ a draft exists; not sent
 | [R076](R076.md) | MASS | lda (matrix method), predict.lda | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1449 |
 | [R077](R077.md) | R (stats) | smooth (kind "3", endrule "Tukey", three values) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1219 |
 | [R078](R078.md) | R (stats) | cpgram (the frequencies plotted and the band) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1472 |
+| [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 
-## candidate (1)
+## candidate (5)
 
 worth reporting; nothing drafted or decided yet
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
+| [R080](R080.md) | emmeans | emtrends with mode "latent" or "linear.predictor" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
+| [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
+| [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
+| [R083](R083.md) | emmeans | the help of emmeans()'s offset argument | https://github.com/rvlenth/emmeans/issues |  | D1549 |
 
 ## sent (10)
 

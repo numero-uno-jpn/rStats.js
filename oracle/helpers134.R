@@ -12,6 +12,8 @@
 #   SSasymp ... SSweibull   stats: the self-start models' values and "gradient" attributes (the parameters given as
 #                           names of objects, which is when R attaches the gradient)
 source("/oracle/_common.R")
+# (1.48.0 A1: forecast 9.1.0 gives the same easter() and ocsb.test() values, compared on x86_64 R, so the fixture
+# stays on arm64 R with forecast 9.0.2: experiments/w148/a1/log.md)
 suppressPackageStartupMessages({ library(metafor); library(meta); library(qcc); library(forecast); library(tseries); library(jsonlite) })
 
 s17 <- function(x) num2str(x)

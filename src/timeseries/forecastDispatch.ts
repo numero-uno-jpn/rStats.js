@@ -104,7 +104,8 @@ interface StlmOptions {
  * STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox
  * transformed with `lambda`), then `ets(adjusted, etsModel)` (default "ZZN") or, with `method: "arima"`,
  * `auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a
- * series of two periods or less, is an error (as R's).
+ * series of two periods or less, is an error (as R's). An `etsModel` whose third letter is not "N" is made non-seasonal
+ * with forecast's warning ("AAA" is fitted as "AAN").
  * Equivalent to `forecast::stlm()` in R.
  *
  * @param y Seasonal time-series observations to decompose and model.
@@ -116,15 +117,24 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
   // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
-  if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
+  if (!(m > 1)) throw new RangeError("`y` must be a seasonal time series.");
   if (y.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
   const x = lambda === null ? y.map(Number) : boxCox(y, lambda);
   const dec = unreported(() => mstlFit(x, { frequency: m, ...(options.sWindow !== undefined ? { sWindow: options.sWindow } : {}), ...(options.robust !== undefined ? { robust: options.robust } : {}) }));
   const seas = dec.seasonal ?? new Array<number>(x.length).fill(0);
   const adjusted = x.map((v, i) => v - seas[i]!);
+  // forecast 9.1.0: an etsModel with a seasonal third letter is made non-seasonal with a warning ("AAA" fits AAN, "ZZZ"
+  // ZZN; B10d, experiments/w148/a1/05-stlm-etsmodel.txt)
+  const stlmWarnings: string[] = [];
+  let etsModel = options.etsModel ?? "ZZN";
+  // (in upper case, as the model is read: "aan" is non-seasonal; 1.48.0's review F4)
+  if (options.method !== "arima" && etsModel.length >= 3 && etsModel[2]!.toUpperCase() !== "N") {
+    stlmWarnings.push("The ETS model must be non-seasonal, ignoring the specified seasonal component.");
+    etsModel = etsModel.slice(0, 2) + "N" + etsModel.slice(3);
+  }
   const model: EtsResult | ForecastArimaResult = options.method === "arima"
     ? unreported(() => autoArima(adjusted, { frequency: m, seasonal: false }))
-    : unreported(() => ets(adjusted, { model: options.etsModel ?? "ZZN" }));
+    : unreported(() => ets(adjusted, { model: etsModel }));
   const fitAdj = model.fitted;
   const fittedT = fitAdj.map((v, i) => v + seas[i]!);
   // R's residuals are the model's (on the Box-Cox scale; relative errors for an ets model with multiplicative errors),
@@ -137,7 +147,7 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   const fvar = obs.reduce((a, v) => a + (v - mu) ** 2, 0) / (obs.length - 1);
   const fitted = lambda === null ? fittedT : invBoxCox(fittedT, lambda, biasadj ? { biasadj: true, fvar } : {});
   return reported("stlm", { kind: "stlm", stl: dec, model, adjusted, fitted, residuals, frequency: m, lambda, biasadj,
-    warnings: [...new Set([...dec.warnings, ...model.warnings])] });
+    warnings: [...new Set([...stlmWarnings, ...dec.warnings, ...model.warnings])] });
 }
 
 

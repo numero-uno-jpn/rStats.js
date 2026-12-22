@@ -519,7 +519,7 @@ describe("lmerTest: behaviour", () => {
     expect(lme4.pValue).toBeUndefined();
     const s = lmerSummary(fit);
     s.stdError.forEach((v, i) => expect(v).toBeCloseTo(fit.coefTable.stdError[i]!, 12));
-    expect(() => lmerSummary(fit, { ddf: "Kenward-Roger" as "lme4" })).toThrow(RangeError);
+    expect(() => lmerSummary(fit, { ddf: "KR" as "lme4" })).toThrow(RangeError);
     expect(() => lmerSummary({ ...fit })).toThrow(TypeError);
     // NaN in L is an error (revision of review 27; lmerTest gives a row of NA)
     expect(() => lmerContest(fit, [NaN, 1], { joint: false })).toThrow(RangeError);

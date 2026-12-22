@@ -27,12 +27,13 @@ import { attachUsage, keptUsage } from "../internal/dataUsage.js";
 import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
 import { isOptionsObject } from "../internal/optionalArgs.js";
 const SURVREG_KEYS_2 = /* @__PURE__ */ new Set([
-  "weights", "contrasts", "naAction", "levels", "dist", "scale", "init", "df", "parms", "control", "confLevel",
+  "weights", "contrasts", "naAction", "levels", "dist", "scale", "init", "df", "parms", "control", "robust",
+  "confLevel",
 ]);
 const SURVREG_CONTROL_KEYS = ["maxiter", "relTolerance", "tolerChol"] as const;
 const SURVREG_KEYS_3 = /* @__PURE__ */ new Set([
   "type", "levels", "time2", "dist", "weights", "offset", "strata", "scale", "init", "df", "parms", "control",
-  "intercept", "confLevel",
+  "robust", "cluster", "intercept", "confLevel",
 ]);
 const SURVREG_PREDICT_KEYS = ["type", "p", "newX", "newStrata", "newOffset", "seFit", "newdata"] as const;
 const SURVREG_RESIDUALS_KEYS = ["type", "weighted"] as const;
@@ -102,6 +103,17 @@ export interface SurvregOptions {
   parms?: number;
   /** Iteration controls. */
   control?: SurvregControl;
+  /**
+   * The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)
+   * of the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's
+   * standard errors, z and p follow it. Default `false`, or `true` with a `cluster`.
+   */
+  robust?: boolean;
+  /**
+   * The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.
+   * In the formula form, a `cluster(id)` term.
+   */
+  cluster?: readonly (string | number | boolean | null)[];
   /** Whether to fit an intercept. Default `true`. */
   intercept?: boolean;
   /** A confidence level. Not used by the fit, whose table has no intervals. */
@@ -138,8 +150,14 @@ export interface SurvregResult extends NaActionResult {
   hasOffset: boolean;
   /** The intercept-only model's intercept and log scale. */
   icoef: number[];
-  /** Covariance of the coefficients and log scales. */
+  /** Covariance of the coefficients and log scales (the robust one when `usedRobust`). */
   var: number[][];
+  /** Whether `var` is the robust variance (a `cluster` or `robust: true`; R's `robust`). */
+  usedRobust?: boolean;
+  /** The model-based variance (R's `naive.var`), only when `usedRobust`. */
+  naiveVar?: number[][];
+  /** The number of clusters, only with a `cluster`. */
+  nCluster?: number;
   /** Log-likelihoods of the intercept-only model and of the model. */
   loglik: [number, number];
   /** Iterations. */
@@ -934,12 +952,14 @@ export function survreg(
     }
     options = rest;
   }
-  const fit = survregArrays(
+  const fit0 = survregArrays(
     time,
     ev as readonly (number | boolean)[] | undefined,
     x as readonly (readonly number[])[],
     options,
   );
+  if (options.cluster !== undefined && options.cluster.length !== time.length) throw new RangeError("'cluster' must have the same length as 'time'");
+  const fit = applyRobust(fit0, options.cluster === undefined ? undefined : fit0.rows.map((i) => options.cluster![i] ?? null), options.robust);
   // (dataUsage, 1.46.0: the rows left out by variable)
   const o = options as SurvregOptions;
   return attachUsage(fit, keptUsage(time.length, fit.rows, [
@@ -956,7 +976,7 @@ export function survreg(
  */
 export interface SurvregFormulaOptions extends Omit<
   SurvregOptions,
-  "type" | "time2" | "strata" | "weights" | "offset" | "intercept"
+  "type" | "time2" | "strata" | "weights" | "offset" | "intercept" | "cluster"
 >, NaActionOptions {
   /** Case weights: an array parallel to the rows of `data`, or the name of a column. */
   weights?: readonly (number | null)[] | Float64Array | string;
@@ -972,7 +992,6 @@ function survregFormula(formula: string, data: DataFrame, options: SurvregFormul
 function survregFormulaFit(formula: string, data: DataFrame, options: SurvregFormulaOptions): SurvregResult {
   const { weights, contrasts, levels, ...rest } = options;
   const f = survFrame(formula, data, {
-    allowCluster: false,
     ...(weights === undefined ? {} : { weights }),
     ...(contrasts === undefined ? {} : { contrasts }),
     ...(levels === undefined ? {} : { levels }),
@@ -984,7 +1003,8 @@ function survregFormulaFit(formula: string, data: DataFrame, options: SurvregFor
   if (f.design.offset !== undefined) o.offset = f.design.offset;
   // the strata as their numbers (R's order), named afterwards
   if (f.strata !== undefined) o.strata = f.strata.codes;
-  const fit = survregArrays(f.time, f.status, f.x, o);
+  const fit0 = survregArrays(f.time, f.status, f.x, o);
+  const fit = applyRobust(fit0, f.cluster, rest.robust);
   if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
   const names = [...(f.intercept ? ["(Intercept)"] : []), ...f.colNames];
   const p = fit.coefNames.length;
@@ -999,6 +1019,50 @@ function survregFormulaFit(formula: string, data: DataFrame, options: SurvregFor
     fit.strataLevels = fit.strataLevels.map(nameOf);
   }
   return attachSurvInfo(fit, f);
+}
+
+/**
+ * The robust variance of a survreg fit (R's `robust` and `cluster()`): var = sum over the clusters (each observation its
+ * own without one) of the cross-products of the sums of the weighted dfbeta residuals, the sandwich of the score
+ * residuals with the model-based variance; the table's standard errors, z and p are recomputed from it, the intercept-
+ * and scale-only values kept. R: experiments/w148/b4/06-survreg-cluster.txt.
+ */
+function applyRobust(fit: SurvregResult, cluster: readonly (string | number | boolean | null)[] | undefined, robust: boolean | undefined): SurvregResult {
+  if (robust !== undefined && typeof robust !== "boolean") throw new TypeError("'robust' must be true or false");
+  const use = robust ?? cluster !== undefined;
+  if (!use) return fit;
+  const n = fit.rows.length;
+  const dfbeta = survregResidualsRows(fit, { type: "dfbeta", weighted: true }) as number[][];
+  const q = fit.var.length;
+  const index = new Map<string, number>();
+  const sums: number[][] = [];
+  for (let i = 0; i < n; i++) {
+    const label = cluster === undefined ? String(i) : String(cluster[i]);
+    if (cluster !== undefined && (cluster[i] === null || cluster[i] === undefined)) throw new RangeError("'cluster' contains missing values");
+    let g = index.get(label);
+    if (g === undefined) {
+      g = sums.length;
+      index.set(label, g);
+      sums.push(new Array<number>(q).fill(0));
+    }
+    for (let j = 0; j < q; j++) sums[g]![j]! += dfbeta[i]![j]!;
+  }
+  const v = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+  for (const row of sums) for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) v[a]![b]! += row[a]! * row[b]!;
+  const se = fit.value.map((_, j) => Math.sqrt(v[j]![j]!));
+  const z = fit.value.map((val, j) => (Number.isNaN(fit.z[j]!) ? fit.z[j]! : val / se[j]!));
+  const p = z.map((zz, j) => (Number.isNaN(fit.z[j]!) ? fit.p[j]! : 2 * pnorm(-Math.abs(zz))));
+  return {
+    ...fit,
+    var: v,
+    naiveVar: fit.var,
+    usedRobust: true,
+    ...(cluster === undefined ? {} : { nCluster: sums.length }),
+    table: { value: fit.table.value, se, z, p },
+    se,
+    z,
+    p,
+  };
 }
 
 /**

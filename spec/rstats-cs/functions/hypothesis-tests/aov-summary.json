@@ -388,6 +388,7 @@
       "test/guide01.test.ts",
       "test/issue457.test.ts",
       "test/jstat-replacement.test.ts",
+      "test/reportStrata148.test.ts",
       "test/review34.test.ts",
       "test/review35.test.ts",
       "test/review36.test.ts",

@@ -1,0 +1,430 @@
+--- convergence
+[1] "convergence.clm"
+ nobs logLik niter max.grad cond.H  logLik.Error
+ 72   -86.49 6(0)  4.01e-12 2.7e+01 <1e-10      
+
+             Estimate    Std.Err      Gradient         Error Cor.Dec Sig.Dig
+1|2        -1.3443834 0.51710205  2.063766e-12  3.091147e-13      12      13
+2|3         1.2508088 0.43788020  2.120526e-12 -2.423346e-13      12      13
+3|4         3.4668869 0.59776042 -4.010348e-12 -9.321974e-13      11      12
+4|5         5.0064042 0.73090634 -7.793766e-14 -9.219011e-13      11      12
+tempwarm    2.5031020 0.52868010 -4.547612e-13 -6.330008e-13      11      12
+contactyes  1.5277977 0.47662263  5.484502e-14 -2.957944e-13      12      13
+
+Eigen values of Hessian:
+21.70904949 18.56145192 10.39144122  5.20931310  4.09545657  0.81630108 
+
+Convergence message from clm:
+(0) successful convergence 
+In addition: Absolute and relative convergence criteria were met 
+
+--- convergence info table (full precision)
+  nobs logLik niter max.grad  cond.H logLik.Error
+1   72 -86.49  6(0) 4.01e-12 2.7e+01       <1e-10
+[1] "info"         "coefficients" "original.fit" "eigen.values"
+NULL
+NULL
+--- slice
+[1] "slice.clm"
+List of 6
+ $ 1|2       :'data.frame':	5 obs. of  3 variables:
+  ..$ 1|2   : num [1:5] -2.281 -1.813 -1.344 -0.876 -0.408
+  ..$ logLik: num [1:5] -1.551 -0.439 0 -0.575 -2.678
+  ..$ quad  : num [1:5] -2 -0.5 0 -0.5 -2
+ $ 2|3       :'data.frame':	5 obs. of  3 variables:
+  ..$ 2|3   : num [1:5] 0.719 0.985 1.251 1.516 1.782
+  ..$ logLik: num [1:5] -1.951 -0.492 0 -0.511 -2.102
+  ..$ quad  : num [1:5] -2 -0.5 0 -0.5 -2
+ $ 3|4       :'data.frame':	5 obs. of  3 variables:
+  ..$ 3|4   : num [1:5] 2.93 3.2 3.47 3.73 4
+  ..$ logLik: num [1:5] -2.038 -0.501 0 -0.507 -2.098
+  ..$ quad  : num [1:5] -2 -0.5 0 -0.5 -2
+ $ 4|5       :'data.frame':	5 obs. of  3 variables:
+  ..$ 4|5   : num [1:5] 4.25 4.63 5.01 5.39 5.76
+  ..$ logLik: num [1:5] -2.862 -0.585 0 -0.438 -1.556
+  ..$ quad  : num [1:5] -2 -0.5 0 -0.5 -2
+ $ tempwarm  :'data.frame':	5 obs. of  3 variables:
+  ..$ tempwarm: num [1:5] 1.88 2.19 2.5 2.81 3.12
+  ..$ logLik  : num [1:5] -1.992 -0.5 0 -0.499 -1.988
+  ..$ quad    : num [1:5] -2 -0.5 0 -0.5 -2
+ $ contactyes:'data.frame':	5 obs. of  3 variables:
+  ..$ contactyes: num [1:5] 0.917 1.223 1.528 1.833 2.138
+  ..$ logLik    : num [1:5] -1.985 -0.499 0 -0.499 -1.988
+  ..$ quad      : num [1:5] -2 -0.5 0 -0.5 -2
+ - attr(*, "original.fit")=List of 34
+  ..$ aliased      :List of 2
+  .. ..$ alpha: Named logi [1:4] FALSE FALSE FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. ..$ beta : Named logi [1:2] FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ alpha        : Named num [1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ beta         : Named num [1:2] 2.5 1.53
+  .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ call         : language clm(formula = rating ~ temp + contact, data = wine)
+  ..$ coefficients : Named num [1:6] -1.34 1.25 3.47 5.01 2.5 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ cond.H       : num 26.6
+  ..$ contrasts    :List of 2
+  .. ..$ temp   : chr "contr.treatment"
+  .. ..$ contact: chr "contr.treatment"
+  ..$ control      :List of 11
+  .. ..$ method       : chr "Newton"
+  .. ..$ sign.location: chr "negative"
+  .. ..$ sign.nominal : chr "positive"
+  .. ..$ convergence  : chr "warn"
+  .. ..$ trace        : int 0
+  .. ..$ maxIter      : int 100
+  .. ..$ gradTol      : num 1e-06
+  .. ..$ relTol       : num 1e-06
+  .. ..$ tol          : num 1.49e-08
+  .. ..$ maxLineIter  : int 15
+  .. ..$ maxModIter   : int 5
+  ..$ convergence  :List of 3
+  .. ..$ code       : int 0
+  .. ..$ messages   : chr "successful convergence"
+  .. ..$ alg.message: chr "Absolute and relative convergence criteria were met"
+  ..$ df.residual  : num 66
+  ..$ edf          : int 6
+  ..$ fitted.values: num [1:72] 0.5706 0.1923 0.4431 0.0958 0.2005 ...
+  ..$ formula      :Class 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  ..$ formulas     :List of 2
+  .. ..$ formula :Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..$ fullForm:Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..- attr(*, "envir")=<environment: R_GlobalEnv> 
+  ..$ gradient     : Named num [1:6] 2.06e-12 2.12e-12 -4.01e-12 -7.79e-14 -4.55e-13 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ Hessian      : num [1:6, 1:6] 4.562 -1.917 0 0 -0.107 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ info         :'data.frame':	1 obs. of  8 variables:
+  .. ..$ link     : chr "logit"
+  .. ..$ threshold: chr "flexible"
+  .. ..$ nobs     : num 72
+  .. ..$ logLik   : chr "-86.49"
+  .. ..$ AIC      : chr "184.98"
+  .. ..$ niter    : chr "6(0)"
+  .. ..$ max.grad : chr "4.01e-12"
+  .. ..$ cond.H   : chr "2.7e+01"
+  ..$ link         : chr "logit"
+  ..$ logLik       : num -86.5
+  ..$ maxGradient  : num 4.01e-12
+  ..$ message      : chr "Absolute and relative convergence criteria were met"
+  ..$ model        :'data.frame':	72 obs. of  3 variables:
+  .. ..$ rating : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..$ temp   : Factor w/ 2 levels "cold","warm": 1 1 1 1 2 2 2 2 1 1 ...
+  .. ..$ contact: Factor w/ 2 levels "no","yes": 1 1 2 2 1 1 2 2 1 1 ...
+  .. ..- attr(*, "terms")=Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. .. ..- attr(*, "intercept")= int 1
+  .. .. .. ..- attr(*, "response")= int 1
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ n            : int 72
+  ..$ niter        : Named num [1:2] 6 0
+  .. ..- attr(*, "names")= chr [1:2] "outer" "inner"
+  ..$ nobs         : num 72
+  ..$ start        : NULL
+  ..$ terms        :Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. ..- attr(*, "intercept")= int 1
+  .. .. ..- attr(*, "response")= int 1
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ Theta        : num [1, 1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : NULL
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ threshold    : chr "flexible"
+  ..$ tJac         : num [1:4, 1:4] 1 0 0 0 0 1 0 0 0 0 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ vcov         : num [1:6, 1:6] 0.2674 0.095 0.1022 0.1131 0.0654 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ xlevels      :List of 2
+  .. ..$ temp   : chr [1:2] "cold" "warm"
+  .. ..$ contact: chr [1:2] "no" "yes"
+  ..$ y            : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..- attr(*, "names")= chr [1:72] "1" "2" "3" "4" ...
+  ..$ y.levels     : chr [1:5] "1" "2" "3" "4" ...
+  ..- attr(*, "class")= chr "clm"
+ - attr(*, "mle")= num [1:6] -1.34 1.25 3.47 5.01 2.5 ...
+ - attr(*, "class")= chr "slice.clm"
+--- slice parm
+List of 1
+ $ tempwarm:'data.frame':	7 obs. of  2 variables:
+  ..$ tempwarm: num [1:7] 1.57 1.88 2.19 2.5 2.81 ...
+  ..$ logLik  : num [1:7] -4.459 -1.992 -0.5 0 -0.499 ...
+ - attr(*, "original.fit")=List of 34
+  ..$ aliased      :List of 2
+  .. ..$ alpha: Named logi [1:4] FALSE FALSE FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. ..$ beta : Named logi [1:2] FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ alpha        : Named num [1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ beta         : Named num [1:2] 2.5 1.53
+  .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ call         : language clm(formula = rating ~ temp + contact, data = wine)
+  ..$ coefficients : Named num [1:6] -1.34 1.25 3.47 5.01 2.5 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ cond.H       : num 26.6
+  ..$ contrasts    :List of 2
+  .. ..$ temp   : chr "contr.treatment"
+  .. ..$ contact: chr "contr.treatment"
+  ..$ control      :List of 11
+  .. ..$ method       : chr "Newton"
+  .. ..$ sign.location: chr "negative"
+  .. ..$ sign.nominal : chr "positive"
+  .. ..$ convergence  : chr "warn"
+  .. ..$ trace        : int 0
+  .. ..$ maxIter      : int 100
+  .. ..$ gradTol      : num 1e-06
+  .. ..$ relTol       : num 1e-06
+  .. ..$ tol          : num 1.49e-08
+  .. ..$ maxLineIter  : int 15
+  .. ..$ maxModIter   : int 5
+  ..$ convergence  :List of 3
+  .. ..$ code       : int 0
+  .. ..$ messages   : chr "successful convergence"
+  .. ..$ alg.message: chr "Absolute and relative convergence criteria were met"
+  ..$ df.residual  : num 66
+  ..$ edf          : int 6
+  ..$ fitted.values: num [1:72] 0.5706 0.1923 0.4431 0.0958 0.2005 ...
+  ..$ formula      :Class 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  ..$ formulas     :List of 2
+  .. ..$ formula :Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..$ fullForm:Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..- attr(*, "envir")=<environment: R_GlobalEnv> 
+  ..$ gradient     : Named num [1:6] 2.06e-12 2.12e-12 -4.01e-12 -7.79e-14 -4.55e-13 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ Hessian      : num [1:6, 1:6] 4.562 -1.917 0 0 -0.107 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ info         :'data.frame':	1 obs. of  8 variables:
+  .. ..$ link     : chr "logit"
+  .. ..$ threshold: chr "flexible"
+  .. ..$ nobs     : num 72
+  .. ..$ logLik   : chr "-86.49"
+  .. ..$ AIC      : chr "184.98"
+  .. ..$ niter    : chr "6(0)"
+  .. ..$ max.grad : chr "4.01e-12"
+  .. ..$ cond.H   : chr "2.7e+01"
+  ..$ link         : chr "logit"
+  ..$ logLik       : num -86.5
+  ..$ maxGradient  : num 4.01e-12
+  ..$ message      : chr "Absolute and relative convergence criteria were met"
+  ..$ model        :'data.frame':	72 obs. of  3 variables:
+  .. ..$ rating : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..$ temp   : Factor w/ 2 levels "cold","warm": 1 1 1 1 2 2 2 2 1 1 ...
+  .. ..$ contact: Factor w/ 2 levels "no","yes": 1 1 2 2 1 1 2 2 1 1 ...
+  .. ..- attr(*, "terms")=Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. .. ..- attr(*, "intercept")= int 1
+  .. .. .. ..- attr(*, "response")= int 1
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ n            : int 72
+  ..$ niter        : Named num [1:2] 6 0
+  .. ..- attr(*, "names")= chr [1:2] "outer" "inner"
+  ..$ nobs         : num 72
+  ..$ start        : NULL
+  ..$ terms        :Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. ..- attr(*, "intercept")= int 1
+  .. .. ..- attr(*, "response")= int 1
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ Theta        : num [1, 1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : NULL
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ threshold    : chr "flexible"
+  ..$ tJac         : num [1:4, 1:4] 1 0 0 0 0 1 0 0 0 0 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ vcov         : num [1:6, 1:6] 0.2674 0.095 0.1022 0.1131 0.0654 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ xlevels      :List of 2
+  .. ..$ temp   : chr [1:2] "cold" "warm"
+  .. ..$ contact: chr [1:2] "no" "yes"
+  ..$ y            : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..- attr(*, "names")= chr [1:72] "1" "2" "3" "4" ...
+  ..$ y.levels     : chr [1:5] "1" "2" "3" "4" ...
+  ..- attr(*, "class")= chr "clm"
+ - attr(*, "mle")= num 2.5
+ - attr(*, "class")= chr "slice.clm"
+--- slice by number
+List of 1
+ $ tempwarm:'data.frame':	3 obs. of  3 variables:
+  ..$ tempwarm: num [1:3] 2.19 2.5 2.81
+  ..$ logLik  : num [1:3] -0.5 0 -0.499
+  ..$ quad    : num [1:3] -0.5 0 -0.5
+ - attr(*, "original.fit")=List of 34
+  ..$ aliased      :List of 2
+  .. ..$ alpha: Named logi [1:4] FALSE FALSE FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. ..$ beta : Named logi [1:2] FALSE FALSE
+  .. .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ alpha        : Named num [1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "names")= chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ beta         : Named num [1:2] 2.5 1.53
+  .. ..- attr(*, "names")= chr [1:2] "tempwarm" "contactyes"
+  ..$ call         : language clm(formula = rating ~ temp + contact, data = wine)
+  ..$ coefficients : Named num [1:6] -1.34 1.25 3.47 5.01 2.5 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ cond.H       : num 26.6
+  ..$ contrasts    :List of 2
+  .. ..$ temp   : chr "contr.treatment"
+  .. ..$ contact: chr "contr.treatment"
+  ..$ control      :List of 11
+  .. ..$ method       : chr "Newton"
+  .. ..$ sign.location: chr "negative"
+  .. ..$ sign.nominal : chr "positive"
+  .. ..$ convergence  : chr "warn"
+  .. ..$ trace        : int 0
+  .. ..$ maxIter      : int 100
+  .. ..$ gradTol      : num 1e-06
+  .. ..$ relTol       : num 1e-06
+  .. ..$ tol          : num 1.49e-08
+  .. ..$ maxLineIter  : int 15
+  .. ..$ maxModIter   : int 5
+  ..$ convergence  :List of 3
+  .. ..$ code       : int 0
+  .. ..$ messages   : chr "successful convergence"
+  .. ..$ alg.message: chr "Absolute and relative convergence criteria were met"
+  ..$ df.residual  : num 66
+  ..$ edf          : int 6
+  ..$ fitted.values: num [1:72] 0.5706 0.1923 0.4431 0.0958 0.2005 ...
+  ..$ formula      :Class 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  ..$ formulas     :List of 2
+  .. ..$ formula :Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..$ fullForm:Class 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. ..- attr(*, "envir")=<environment: R_GlobalEnv> 
+  ..$ gradient     : Named num [1:6] 2.06e-12 2.12e-12 -4.01e-12 -7.79e-14 -4.55e-13 ...
+  .. ..- attr(*, "names")= chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ Hessian      : num [1:6, 1:6] 4.562 -1.917 0 0 -0.107 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ info         :'data.frame':	1 obs. of  8 variables:
+  .. ..$ link     : chr "logit"
+  .. ..$ threshold: chr "flexible"
+  .. ..$ nobs     : num 72
+  .. ..$ logLik   : chr "-86.49"
+  .. ..$ AIC      : chr "184.98"
+  .. ..$ niter    : chr "6(0)"
+  .. ..$ max.grad : chr "4.01e-12"
+  .. ..$ cond.H   : chr "2.7e+01"
+  ..$ link         : chr "logit"
+  ..$ logLik       : num -86.5
+  ..$ maxGradient  : num 4.01e-12
+  ..$ message      : chr "Absolute and relative convergence criteria were met"
+  ..$ model        :'data.frame':	72 obs. of  3 variables:
+  .. ..$ rating : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..$ temp   : Factor w/ 2 levels "cold","warm": 1 1 1 1 2 2 2 2 1 1 ...
+  .. ..$ contact: Factor w/ 2 levels "no","yes": 1 1 2 2 1 1 2 2 1 1 ...
+  .. ..- attr(*, "terms")=Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. .. ..- attr(*, "intercept")= int 1
+  .. .. .. ..- attr(*, "response")= int 1
+  .. .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ n            : int 72
+  ..$ niter        : Named num [1:2] 6 0
+  .. ..- attr(*, "names")= chr [1:2] "outer" "inner"
+  ..$ nobs         : num 72
+  ..$ start        : NULL
+  ..$ terms        :Classes 'terms', 'formula'  language rating ~ temp + contact
+  .. .. ..- attr(*, "variables")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "factors")= int [1:3, 1:2] 0 1 0 0 0 1
+  .. .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. .. ..$ : chr [1:3] "rating" "temp" "contact"
+  .. .. .. .. ..$ : chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "term.labels")= chr [1:2] "temp" "contact"
+  .. .. ..- attr(*, "order")= int [1:2] 1 1
+  .. .. ..- attr(*, "intercept")= int 1
+  .. .. ..- attr(*, "response")= int 1
+  .. .. ..- attr(*, ".Environment")=<environment: R_GlobalEnv> 
+  .. .. ..- attr(*, "predvars")= language list(rating, temp, contact)
+  .. .. ..- attr(*, "dataClasses")= Named chr [1:3] "ordered" "factor" "factor"
+  .. .. .. ..- attr(*, "names")= chr [1:3] "rating" "temp" "contact"
+  ..$ Theta        : num [1, 1:4] -1.34 1.25 3.47 5.01
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : NULL
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ threshold    : chr "flexible"
+  ..$ tJac         : num [1:4, 1:4] 1 0 0 0 0 1 0 0 0 0 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  .. .. ..$ : chr [1:4] "1|2" "2|3" "3|4" "4|5"
+  ..$ vcov         : num [1:6, 1:6] 0.2674 0.095 0.1022 0.1131 0.0654 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  .. .. ..$ : chr [1:6] "1|2" "2|3" "3|4" "4|5" ...
+  ..$ xlevels      :List of 2
+  .. ..$ temp   : chr [1:2] "cold" "warm"
+  .. ..$ contact: chr [1:2] "no" "yes"
+  ..$ y            : Ord.factor w/ 5 levels "1"<"2"<"3"<"4"<..: 2 3 3 4 4 4 5 5 1 2 ...
+  .. ..- attr(*, "names")= chr [1:72] "1" "2" "3" "4" ...
+  ..$ y.levels     : chr [1:5] "1" "2" "3" "4" ...
+  ..- attr(*, "class")= chr "clm"
+ - attr(*, "mle")= num 2.5
+ - attr(*, "class")= chr "slice.clm"

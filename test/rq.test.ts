@@ -295,8 +295,7 @@ describe("quantile regression", () => {
     expect(summary.covariance![1]).toHaveLength(2);
     expect(summary.covariance![2]).toHaveLength(2);
     const singleFit = rq("y ~ x", data, { tau: 0.5 });
-    for (const se of ["iid", "ker", "boot"] as const)
-      expect(() => rqSummary(singleFit, { se: se as never })).toThrow(`se = "${se}" is not supported; use "rank" or "nid"`);
+    expect(() => rqSummary(singleFit, { se: "iid" as never })).toThrow('se = "iid" is not supported; use "rank", "nid", "ker" or "boot"');
     expect(() => rqSummary(singleFit, { se: "rank", iid: false } as never))
       .toThrow('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
   });

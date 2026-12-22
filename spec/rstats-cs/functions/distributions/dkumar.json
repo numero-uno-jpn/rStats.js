@@ -72,7 +72,7 @@
                 }
               }
             ],
-            "tsType": "DensityOptions",
+            "tsType": "DensityOptions | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -80,6 +80,109 @@
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true,
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "a",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- First shape parameter.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "b",
+            "position": 3,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Second shape parameter.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<DensityOptions> | undefined",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "description": "Distribution parameters and output-tail options.",
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, a: RecycledParam, b: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>",
+        "description": "Vectorized density evaluation; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

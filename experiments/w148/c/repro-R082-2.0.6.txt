@@ -1,0 +1,19 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+     c1|c2      c2|c3      c3|c4        Aa2          z 
+-0.5870969  1.0193121  2.2244800  1.1597118         NA 
+ A  emmean SE df asymp.LCL asymp.UCL
+ a1 nonEst NA NA        NA        NA
+ a2 nonEst NA NA        NA        NA
+
+Confidence level used: 0.95 
+ A  emmean SE df asymp.LCL asymp.UCL
+ a1 nonEst NA NA        NA        NA
+ a2 nonEst NA NA        NA        NA
+
+Results are averaged over the levels of: cut 
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+Error: Argument eta must be a nonempty numeric vector 
+Error: Argument eta must be a nonempty numeric vector 

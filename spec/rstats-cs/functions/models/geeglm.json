@@ -215,10 +215,13 @@
                 "id": "std.err",
                 "type": "string",
                 "required": false,
-                "tsType": "\"san.se\"",
+                "tsType": "GeeStdErr",
                 "description": "Standard-error estimator requested for the coefficient covariance.",
                 "acceptedValues": [
-                  "san.se"
+                  "san.se",
+                  "jack",
+                  "j1s",
+                  "fij"
                 ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -736,7 +739,7 @@
       {
         "id": "stdErr",
         "type": "string",
-        "tsType": "\"san.se\"",
+        "tsType": "GeeStdErr",
         "description": "Standard-error estimator used by the fit.",
         "required": true,
         "provenance": {
@@ -2170,7 +2173,8 @@
       "test/naaction143review.test.ts",
       "test/regression18-edge.test.ts",
       "test/regression18-oracle-all.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/w148b7gee.test.ts"
     ],
     "fixtures": [
       "test/fixtures/formula122.json",

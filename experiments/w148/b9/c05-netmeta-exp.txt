@@ -1,0 +1,73 @@
+summary measure     OR
+treatments          A, B, C
+A       1   1.236  1.402
+B  0.8092       1  1.135
+C  0.7132  0.8814      1
+A        0  0.08626  0.07395
+B  0.08626        0  0.09769
+C  0.07395  0.09769        0
+A       1   1.044   1.213
+B  0.6833       1  0.9369
+C   0.617  0.7278       1
+A       1  1.463  1.621
+B  0.9583      1  1.374
+C  0.8245  1.067      1
+effect (random effects)
+A       1   1.236  1.402
+B  0.8092       1  1.135
+C  0.7132  0.8814      1
+standard error (random effects)
+A        0  0.08626  0.07395
+B  0.08626        0  0.09769
+C  0.07395  0.09769        0
+lower (random effects)
+A       1   1.044   1.213
+B  0.6833       1  0.9369
+C   0.617  0.7278       1
+upper (random effects)
+A       1  1.463  1.621
+B  0.9583      1  1.374
+C  0.8245  1.067      1
+A       1  0.8526    1.02
+B  0.5583       1  0.7452
+C  0.5188  0.5789       1
+A       1  1.791  1.927
+B   1.173      1  1.727
+C  0.9804  1.342      1
+A     NaN   1.221  1.413
+B  0.8187     NaN  1.105
+C  0.7078  0.9048    NaN
+A      NaN   0.1  0.08109
+B      0.1   NaN     0.15
+C  0.08109  0.15      NaN
+effect (direct, random effects)
+A     NaN   1.221  1.413
+B  0.8187     NaN  1.105
+C  0.7078  0.9048    NaN
+standard error (direct, random effects)
+A      NaN   0.1  0.08109
+B      0.1   NaN     0.15
+C  0.08109  0.15      NaN
+=== never
+summary measure     lnOR
+treatments          A, B, C
+=== netsplit
+summary measure  OR
+prop.random      0.7441, 0.8317, 0.4242
+direct.random
+   comparison  estimate       SE   lower   upper       z   p-value
+1         B:A    0.8187      0.1   0.673   0.996      -2    0.0455
+2         C:A    0.7078  0.08109  0.6038  0.8297  -4.263  < 0.0001
+3         B:C     1.105     0.15  0.8237   1.483  0.6667     0.505
+indirect.random
+   comparison  estimate      SE   lower  upper       z  p-value
+1         B:A    0.7822  0.1705    0.56  1.093  -1.441   0.1497
+2         C:A    0.7408  0.1803  0.5203  1.055  -1.664  0.09609
+3         B:C     1.157  0.1287  0.8988  1.489   1.131   0.2579
+=== netleague auto
+[["A","1.22 (1.00 to 1.49)","1.41 (1.21 to 1.66)"],["1.24 (1.04 to 1.46)","B","1.11 (0.82 to 1.48)"],["1.40 (1.21 to 1.62)","1.13 (0.94 to 1.37)","C"]]
+[["A","1.2214 [1.0040; 1.4859]","1.4129 [1.2053; 1.6563]"],["1.2358 [1.0435; 1.4634]","B","1.1052 [0.8237; 1.4829]"],["1.4021 [1.2129; 1.6208]","1.1346 [0.9369; 1.3741]","C"]]
+=== netleague never
+[["A","0.20 ( 0.00 to  0.40)","0.35 ( 0.19 to  0.50)"],["0.21 ( 0.04 to  0.38)","B","0.10 (-0.19 to  0.39)"],["0.34 ( 0.19 to  0.48)","0.13 (-0.07 to  0.32)","C"]]
+[["A","0.2000 [ 0.0040;  0.3960]","0.3457 [ 0.1867;  0.5046]"],["0.2117 [ 0.0426;  0.3808]","B","0.1000 [-0.1940;  0.3940]"],["0.3380 [ 0.1930;  0.4829]","0.1263 [-0.0652;  0.3178]","C"]]
+format(netleague): 'exponentiate' ("always") applies to meta-analyses (meta's results, metacum, metainf, subgroups, trimfill, netmeta, netsplit) only; leave it out for this result

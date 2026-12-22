@@ -227,7 +227,7 @@
     ]
   },
   "semantics": {
-    "summary": "STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox\ntransformed with `lambda`), then `ets(adjusted, etsModel)` (default \"ZZN\") or, with `method: \"arima\"`,\n`auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a\nseries of two periods or less, is an error (as R's).\nEquivalent to `forecast::stlm()` in R.",
+    "summary": "STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox\ntransformed with `lambda`), then `ets(adjusted, etsModel)` (default \"ZZN\") or, with `method: \"arima\"`,\n`auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a\nseries of two periods or less, is an error (as R's). An `etsModel` whose third letter is not \"N\" is made non-seasonal\nwith forecast's warning (\"AAA\" is fitted as \"AAN\").\nEquivalent to `forecast::stlm()` in R.",
     "details": [
       "The series is optionally Box-Cox transformed with lambda, decomposed with mstl, and the seasonally adjusted component is modelled.",
       "When method is omitted, the adjusted series is modelled with ets using etsModel, whose default is \"ZZN\".",
@@ -799,7 +799,7 @@
       {
         "id": "timeseries.auto-arima.alpha-above-maximum",
         "when": "the alpha given for the unit-root test exceeds 0.1 and is capped",
-        "message": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+        "message": "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.",
         "evidence": [
           "static"
         ],
@@ -813,7 +813,7 @@
       {
         "id": "timeseries.auto-arima.alpha-below-minimum",
         "when": "the alpha given for the unit-root test is below 0.01 and is raised",
-        "message": "Specified alpha value is less than the minimum, setting alpha=0.01",
+        "message": "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.",
         "evidence": [
           "static"
         ],
@@ -827,7 +827,7 @@
       {
         "id": "timeseries.auto-arima.excessive-differences",
         "when": "the total of given differencing orders is three or more",
-        "message": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
+        "message": "Three or more differences are not recommended. Consider reducing the total number of differences.",
         "evidence": [
           "static"
         ],
@@ -841,7 +841,7 @@
       {
         "id": "timeseries.auto-arima.guerrero-positive",
         "when": "automatic lambda selection is requested for data with non-positive values",
-        "message": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+        "message": "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.",
         "evidence": [
           "static"
         ],
@@ -855,7 +855,7 @@
       {
         "id": "timeseries.auto-arima.multiple-seasonal-differences",
         "when": "the seasonal differencing order given is two or more",
-        "message": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
+        "message": "More than one seasonal difference is not recommended. Consider using only one seasonal difference.",
         "evidence": [
           "static"
         ],
@@ -869,7 +869,7 @@
       {
         "id": "timeseries.ets.frequency-too-high",
         "when": "seasonal selection is requested for a frequency above 24",
-        "message": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+        "message": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
         "evidence": [
           "static"
         ],
@@ -883,7 +883,7 @@
       {
         "id": "timeseries.ets.not-enough-data-for-damping",
         "when": "a damped trend is requested but the chosen simple fit drops the damping",
-        "message": "Not enough data to use damping",
+        "message": "Not enough data to use damping.",
         "evidence": [
           "static"
         ],
@@ -897,7 +897,35 @@
       {
         "id": "timeseries.nsdiffs.frequency-too-low",
         "when": "the frequency given is below 1",
-        "message": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+        "message": "Seasonality is not supported for data with frequency less than {count}, ignoring it.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.nsdiffs.test-failed",
+        "when": "the seasonal unit root test fails while differencing: a series too short for the test, an internal missing value for ocsb, fewer than two periods for seas",
+        "message": "The chosen seasonal unit root test encountered an error when testing for the {nth} difference.\nFrom {function}(): {message}\n{count} seasonal differences will be used. Consider using a different unit root test.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.stlm.ets-seasonal-ignored",
+        "when": "etsModel has a third letter other than N, so a seasonal component is specified",
+        "message": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
         "evidence": [
           "static"
         ],
@@ -1151,7 +1179,8 @@
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
       "test/forecastSimple.test.ts",
-      "test/options134.test.ts"
+      "test/options134.test.ts",
+      "test/stlmSeasonalModel148.test.ts"
     ],
     "fixtures": [
       "test/fixtures/forecastSimple.json",

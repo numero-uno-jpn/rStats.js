@@ -181,7 +181,7 @@ describe("CAR, the spatial structures and GEN (experiment 2)", () => {
     exact(fd, O.spDup, "duplicate");
     expect(fd["g.nlevels"]).toEqual([29, 1]);
     expect(() => rmaMv(sd.yi, sd.vi, { random: "~ x + y | const", struct: "SPEXP", data: sd, dist: "foo" as never })).toThrow("Argument 'dist' must be one of");
-    expect(() => rmaMv(sd.yi, sd.vi, { random: "~ x + y | const", struct: "SPEXP", data: sd, dist: "gcd" as never })).toThrow("great-circle");
+    expect(() => rmaMv(sd.yi, sd.vi, { random: "~ x + y | const", struct: "SPEXP", data: sd, dist: "gcd" as never })).not.toThrow(); // (1.48.0: great-circle distances are offered; test/w148b6.test.ts)
   });
   it("a distance matrix (dat.maire2019): the objective, the fit from R's start and ours (R's default stops at a lower local maximum)", () => {
     const m = O.maire, md = { ...m, const: m.s1.map(() => 1) };

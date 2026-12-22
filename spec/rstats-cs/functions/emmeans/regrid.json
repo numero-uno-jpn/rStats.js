@@ -51,8 +51,8 @@
                 "default": "response",
                 "description": "The new scale: \"response\" (default), \"log\", \"logit\", \"probit\", \"cloglog\", \"sqrt\" or \"identity\".",
                 "acceptedValues": [
-                  "identity",
                   "log",
+                  "identity",
                   "logit",
                   "probit",
                   "cloglog",
@@ -662,7 +662,7 @@
         "id": "sigma",
         "type": "number",
         "tsType": "number",
-        "description": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids).",
+        "description": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no\nbias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not\nadjust again (`biasAdjust` false; R's do: D1560).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1093,6 +1093,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
+      "test/emmRegridSigma.test.ts",
       "test/emmeans123.test.ts",
       "test/emmeans123edge.test.ts",
       "test/emmeans124edge.test.ts",

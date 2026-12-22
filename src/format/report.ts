@@ -49,7 +49,10 @@ export interface ReportOptions {
   pDigits?: 2 | 3;
   /** Required for MetaResult: choose the common- or random-effects estimate. */
   pooled?: "common" | "random";
-  /** An effect-size result explicitly associated by the caller with the primary result. */
+  /**
+   * An effect-size result explicitly associated by the caller with the primary result. For the summary of a fit with
+   * `Error()` strata, an effect-size table of the same fit is matched by its rows' strata (`groups`).
+   */
   effectSize?: ReportEffectSize;
   /** Exponentiation of meta-analysis TE and confidence limits. Default auto. */
   exponentiate?: "auto" | "always" | "never";
@@ -182,7 +185,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   return finish(sentence, d);
 }
 
-function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean, stratum?: string): string {
   if (!isStrings(x.colNames) || !isStrings(x.rowNames) || !Array.isArray(x.table)) throw new TypeError(d.unsupported);
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || !isStrings(o.effectSize.colNames) || !isStrings(o.effectSize.rowNames) || !Array.isArray(o.effectSize.table))) throw new TypeError("report(): an ANOVA result requires an AnovaEffectSizeTable as effectSize");
   const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
@@ -202,7 +205,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     const df2 = residualDf ?? (denominatorCol >= 0 ? row[denominatorCol] : undefined);
     const f = row[fCol], p = row[pCol];
     if (![df1, df2, f].every((v) => isNum(v) && Number.isFinite(v)) || !isPValue(p)) return;
-    let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2!) + ") = " + number(f!, digits);
+    let s = (stratum === undefined ? d.forTerm : d.forTermInStratum.replace("{stratum}", stratum)).replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2!) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
@@ -228,6 +231,34 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     }
     sentences.push(finish(s, d));
   });
+  if (!sentences.length) throw new TypeError(d.unsupported);
+  return sentences.join(" ");
+}
+
+/**
+ * The summary of a fit with Error() strata (aovSummary): the sentences of each stratum's table, its terms named with
+ * the stratum. An effect-size table of the same fit (etaSquared and the others give each row's stratum in `groups`)
+ * is matched within the stratum, so a term in two strata (an unbalanced design) gets each its own; without `groups`
+ * a term's effect is used only where its name is unique. Strata without F tests are left out (1.48.0, RB2 of 1.47.0's
+ * review).
+ */
+function strata(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  const effect = o.effectSize as unknown as { colNames: string[]; rowNames: string[]; table: number[][]; groups?: unknown } | undefined;
+  const byStratum = effect !== undefined && isStrings(effect.groups) && effect.groups.length === effect.rowNames.length;
+  const sentences: string[] = [];
+  for (const s of x.strata as Obj[]) {
+    if (typeof s.stratum !== "string") throw new TypeError(d.unsupported);
+    const name = s.stratum.replace(/^Error: /, "");
+    let sub = o.effectSize;
+    if (byStratum) {
+      const keep = (effect.groups as string[]).map((g, j) => (g === name ? j : -1)).filter((j) => j >= 0);
+      sub = { ...effect, rowNames: keep.map((j) => effect.rowNames[j]!), table: keep.map((j) => effect.table[j]!), groups: keep.map(() => name) } as unknown as ReportEffectSize;
+    }
+    // (a stratum without residuals has no F tests: anova() finds no sentence and stops)
+    try { sentences.push(anova(s, sub === undefined ? o : { ...o, effectSize: sub }, d, digits, pDigits, markdown, name)); } catch (e) {
+      if (!(e instanceof TypeError) || e.message !== d.unsupported) throw e;
+    }
+  }
   if (!sentences.length) throw new TypeError(d.unsupported);
   return sentences.join(" ");
 }
@@ -312,7 +343,8 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
 
 /**
  * Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never
- * infers an effect size from a test estimate or recomputes a statistic.
+ * infers an effect size from a test estimate or recomputes a statistic. The summary of a fit with `Error()` strata
+ * ({@link aovSummary}) gives the F tests of each stratum, the terms named with their stratum (1.48.0).
  * Not an R function.
  * How to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
@@ -332,6 +364,7 @@ export function report(result: unknown, options: ReportOptions = {}): string {
   const d = dictionaries[locale.tag.split("-")[0]!] ?? en;
   if (typeof result.method === "string" && isNum(result.statistic) && isNum(result.pValue)) return htest(result, options, d, digits, pDigits, markdown);
   if (isStrings(result.colNames) && isStrings(result.rowNames) && Array.isArray(result.table)) return anova(result, options, d, digits, pDigits, markdown);
+  if (Array.isArray(result.strata) && result.strata.length > 0 && result.strata.every((s) => isObj(s) && isStrings(s.colNames) && isStrings(s.rowNames) && Array.isArray(s.table))) return strata(result, options, d, digits, pDigits, markdown);
   if (isNum(result.chisq) && isNum(result.df) && (isNum(result.pValue) || isNum(result.pvalue))) return survival(result, d, digits, pDigits, markdown);
   if (isNum(result["TE.common"]) || isNum(result["TE.random"])) return meta(result, options, d, digits, pDigits, markdown);
   if (isNums(result.coefficients) && isNums(result.lower) && isNums(result.upper)) return cox(result, d, digits, pDigits, markdown);

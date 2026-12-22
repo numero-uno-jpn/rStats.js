@@ -665,10 +665,45 @@ const metaSubgroup: Family = {
 };
 
 function measureLabel(x: Obj, ctx: Ctx): string {
+  ctx.exponentiateUsed = true;
   return exponentiatedMeasureLabel(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
 }
 function backtransforms(x: Obj, ctx: Ctx): boolean {
+  ctx.exponentiateUsed = true;
   return shouldExponentiate(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
+}
+
+// Network meta-analysis (netmeta, netsplit; 1.48.0, rStats Studio's feedback on 1.47.0): their layout stays the generic
+// one, on a copy with the estimates and their limits exponentiated where `exponentiate` says so (the standard errors,
+// z and p as they are), as netmeta's print, summary and netsplit with backtransf (experiments/w148/b9/03-netmeta-
+// backtransf.txt: OR 0.8092 [0.6833; 0.9583] for exp(-0.2117)). The input contrasts TE stay on their scale, as
+// summary.netmeta's "Original data".
+const isTreatmentMatrix = (v: unknown): v is Obj & { values: number[][] } => isObj(v) && isStrArray(v.rows) && isStrArray(v.cols) && isMatrix(v.values);
+const NETMETA_EFFECTS = ["TE.common", "lower.common", "upper.common", "TE.random", "lower.random", "upper.random", "lower.predict", "upper.predict", "TE.direct.common", "TE.direct.random"];
+const NETSPLIT_PARTS = ["direct.random", "indirect.random", "compare.random", "direct.common", "indirect.common", "compare.common"];
+const isNetmeta = (x: Obj): boolean => isStrArray(x.trts) && num0(x.k) && NETMETA_EFFECTS.every((k) => isTreatmentMatrix(x[k]));
+const isNetsplit = (x: Obj): boolean => NETSPLIT_PARTS.every((k) => isObj(x[k]) && isStrArray((x[k] as Obj).comparison) && isNumArray((x[k] as Obj).TE));
+
+/** A netmeta or netsplit result on the scale `exponentiate` gives, labelled with its measure; undefined for any other value */
+export function networkOnScale(x: Obj, ctx: Ctx): Obj | undefined {
+  const net = isNetmeta(x);
+  if (!net && !isNetsplit(x)) return undefined;
+  const sm = typeof x.sm === "string" && x.sm !== "" ? x.sm : undefined;
+  const ratio = backtransforms({ sm }, ctx);
+  const label = measureLabel({ sm }, ctx);
+  // (the measure first, as netmeta prints it in its column heads: "OR", "lnOR" with never, "exp(TE)" for a fit without
+  // sm exponentiated; a fit without sm on its scale shows none)
+  const shown = sm !== undefined || ratio;
+  const { sm: _sm, ...rest } = x;
+  const out: Obj = shown ? { sm: label, ...rest } : rest;
+  if (!ratio) return out;
+  const exp = (v: ArrayLike<number>): number[] => Array.from(v, Math.exp);
+  if (net) for (const k of NETMETA_EFFECTS) { const m = x[k] as Obj & { values: number[][] }; out[k] = { ...m, values: m.values.map(exp) }; }
+  else for (const k of NETSPLIT_PARTS) {
+    const p = x[k] as Obj;
+    out[k] = { ...p, TE: exp(p.TE as ArrayLike<number>), lower: exp(p.lower as ArrayLike<number>), upper: exp(p.upper as ArrayLike<number>) };
+  }
+  return out;
 }
 
 function warningBlocks(x: Obj): Block[] {

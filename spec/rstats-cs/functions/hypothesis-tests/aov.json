@@ -1539,6 +1539,7 @@
       "test/jstat-replacement.test.ts",
       "test/levels146Same.test.ts",
       "test/options134.test.ts",
+      "test/reportStrata148.test.ts",
       "test/rest133aov.test.ts",
       "test/rest133strata.test.ts",
       "test/resultWarnings134b.test.ts",

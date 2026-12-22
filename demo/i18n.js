@@ -41,6 +41,7 @@ export const messages = {
     "status.loading": "Loading rStats.js {0} from {1}…",
     "status.failed": "Could not load rStats.js from {0}.",
     "status.previous": "({0} is not yet on npm: the previous release is running.)",
+    "status.slow": "({0} did not load within {1} s: the previous release is running.)",
     "status.loaded": "rStats.js {0} loaded from {1} ({2} functions):",
 
     "load.title": "Could not load rStats.js",
@@ -818,6 +819,7 @@ export const messages = {
     "status.loading": "rStats.js {0} を {1} から読み込んでいます…",
     "status.failed": "rStats.js を {0} から読み込めませんでした。",
     "status.previous": "({0} は npm で公開前のため、一つ前の版で動いています。)",
+    "status.slow": "({0} が {1} 秒以内に読み込めなかったため、一つ前の版で動いています。)",
     "status.loaded": "rStats.js {0} を {1} から読み込みました ({2} 個の関数):",
 
     "load.title": "rStats.js を読み込めませんでした",

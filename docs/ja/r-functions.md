@@ -176,6 +176,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint.polr()` | `polrConfint` | 順序回帰の傾きのプロファイル尤度または Wald の信頼区間 |
 | `confint()` | `betaregConfint` | ベータ回帰の係数の Wald 信頼区間 |
 | `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
+| `ordinal::convergence()` | `clmConvergence` | 累積リンクモデルの収束診断: 推定値、標準誤差、勾配、Newton の誤差、ヘッセ行列の固有値 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
 | `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
@@ -216,6 +217,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
 | `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
+| `simulate.lm()` | `simulateGlm` | 一般化線形モデルの当てはめからシミュレートした応答 (gaussian・poisson・binomial・負の二項) |
+| `simulate.lm()` | `simulateLm` | 線形モデルの当てはめからシミュレートした応答 |
+| `ordinal::slice.clm()` | `clmSlice` | 累積リンクモデルの対数尤度のスライス: 2 次近似つき |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
 | `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
 | `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |
@@ -527,6 +531,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `rlogis()` | `rlogis` | ロジスティック分布の乱数 |
 | `rmultinom()` | `rmultinom` | 多項分布の乱数ベクトル |
 | `rnbinom()` | `rnbinom` | 負の二項分布の乱数 |
+| `MASS::rnegbin()` | `rnegbin` | MASS と同じように作る負の二項分布の乱数 (Gamma 分布に従う平均をもつ Poisson 変量) |
 | `RNGkind()` | `RNGkind` | 乱数生成の種類の取得と変更 |
 | `rnorm()` | `rnorm` | 正規分布の乱数 |
 | `extraDistr::rpareto()` | `rpareto` | Pareto 分布の乱数 |
@@ -575,6 +580,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
 | `pROC::ci.auc()` | `ciAuc` | ROC 曲線の下の面積の信頼区間 (DeLong の方法またはブートストラップ) |
 | `pROC::ci.coords()` | `ciCoords` | ROC 曲線の座標 (閾値ごと、最良の閾値) のブートストラップ信頼区間 |
+| `pROC::ci.se()` | `ciSe` | ROC 曲線の、与えた特異度における感度のブートストラップ信頼区間 |
+| `pROC::ci.sp()` | `ciSp` | ROC 曲線の、与えた感度における特異度のブートストラップ信頼区間 |
+| `pROC::ci.thresholds()` | `ciThresholds` | ROC 曲線の、与えた閾値における特異度と感度のブートストラップ信頼区間 |
 | `survival::clogit()` | `clogit` | 条件付きロジスティック回帰 (マッチした組) |
 | `DescTools::CochranQTest()` | `cochranQTest` | 反復のない完全ブロック計画での 2 値応答に対する Cochran の Q 検定 |
 | `lmtest::coefci()` | `coefci` | 与えた共分散行列による `lm` または `glm` の当てはめの係数の信頼区間 |
@@ -582,6 +590,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwr::cohen.ES()` | `cohenES` | Cohen による効果量の慣用値 |
 | `effectsize::cohens_d()` | `cohensD` | Cohen の d: 2 標本、対応のある標本、または 1 標本と `mu` の平均の差を標準化した値と、非心 t 分布による信頼区間 |
 | `timeROC::compare()` | `timeROCCompare` | 同じ対象で測った 2 つのマーカーの時間依存 AUC の比較 (時点ごとの p 値と多重性を調整した p 値) |
+| `survival::concordance()` | `concordance` | 生存時間とスコアの一致度、または Cox の当てはめの線形予測子の一致度: 組の数、分散、標準誤差 |
 | `timeROC::confint.ipcwsurvivalROC()` | `timeROCConfint` | 時間依存 AUC の点ごとの信頼区間と時点にわたる同時信頼帯 (乗数ブートストラップ) |
 | `metafor::confint.rma.mv()` | `confintRmaMv` | 多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間 |
 | `metafor::confint.rma()` | `confintRma` | 異質性の信頼区間 |
@@ -602,6 +611,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
 | `cmprsk::cuminc()` | `cuminc` | 競合リスクの累積発生関数と Gray の検定 |
+| `metafor::cumul()` | `cumulRmaMh` | rma.mh または rma.peto の当てはめの累積メタアナリシス: 与えた順に研究を 1 つずつ加えたときの同じ統計量 |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises の正規性検定 |
 | `netmeta::decomp.design()` | `decompDesign` | デザイン別の Q 分解 |
 | `dfbeta()` | `glmDfbeta` | 各行を除いたときの各係数の近似的な変化 (重み付き最小二乗の 1 段)。 |
@@ -668,6 +678,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | 平均順位の、対照との Conover の多対一比較 |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | 対照群に対する平均順位の Dunn の多対一検定 |
 | `coin::lbl_test()` | `lblTest` | 2 つの順序のある分類の表に対する漸近的な線形と線形の連関 (linear-by-linear association) の検定 |
+| `metafor::leave1out()` | `leave1outRmaMh` | rma.mh または rma.peto の当てはめの 1 つ抜き分析: 研究を 1 つずつ除いたときの推定値、検定、区間、Q、I^2、H^2 |
 | `car::leveneTest()` | `leveneTest` | 群間の分散の均一性についての Levene 検定 |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors の正規性検定 |
 | `lm.influence()`, `influence()` | `glmInfluence` | 一般化線形モデルの影響診断の基本量 (最後の重み付き最小二乗の段から): てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き作業残差。 |
@@ -758,7 +769,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quade.test()` | `quadeTest` | 反復のない完全ブロック計画に対する Quade 検定 |
 | `metafor::ranktest()` | `ranktest` | ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar) |
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
-| `residuals.coxph()` | `coxphResiduals` | Cox モデルのスコア残差、dfbeta 残差、dfbetas 残差 (重み、クラスターごとの合計) |
+| `residuals.coxph()` | `coxphResiduals` | Cox の当てはめの、マルチンゲール残差・逸脱度残差・score 残差・dfbeta 残差・dfbetas 残差・Schoenfeld 残差・scaled Schoenfeld 残差・partial 残差 |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
 | `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |
@@ -1004,15 +1015,18 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `ordinal::clmm()` | `clmm` | 累積リンク混合モデルの当てはめ: 変量効果 `(lhs \| group)` つきの累積リンクモデルを、ラプラス近似または Gauss-Hermite 求積で |
 | `lme4::confint.merMod()` | `confintGlmer` | glmer の当てはめの信頼区間 (プロファイル尤度、Wald またはパラメトリック・ブートストラップ) |
 | `lme4::confint.merMod()` | `confintLmer` | lmer の当てはめの信頼区間 (プロファイル尤度、Wald またはパラメトリック・ブートストラップ) |
-| `lmerTest::contest()` | `lmerContest` | lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite の自由度による F 検定または t 検定) |
+| `lmerTest::contest()` | `lmerContest` | lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite または Kenward-Roger の自由度による F 検定または t 検定) |
 | `coxme::coxme()` | `coxme` | 変量効果つきの Cox モデルの当てはめ: 変量切片・相関のある変量傾き・入れ子と交差の項・縮小の項、積分部分尤度のラプラス近似を分散について最大化 (R の疎な近似が既定) |
 | `lme4::glmer()` | `glmer` | Laplace 近似 (nAGQ = 1)、適応的 Gauss-Hermite 求積 (nAGQ = 2〜100) または罰則付き IRLS の固定効果 (nAGQ = 0) による一般化線形混合モデルの当てはめ |
 | `lme4::lmer()` | `lmer` | REML または最尤法による線形混合モデルの当てはめ |
+| `lmerTest::ls_means()` | `lsMeans` | lmer の当てはめの固定効果の因子の項の最小二乗平均と、その t 検定と信頼区間: lmerTest の ls_means() |
 | `coxme::predict.coxme()` | `coxmePredict` | coxme の当てはめの予測: 使った行の線形予測子 Xβ + Zb (lp、中心化しない) またはその指数 (risk) |
 | `lme4::predict()` | `glmerPredict` | glmer の当てはめの予測 (当てはめの行または新しいデータ、選んだ変量効果の項、リンクまたは応答の尺度、標準誤差つきも可) |
 | `lme4::predict()` | `lmerPredict` | lmer の当てはめの予測 (当てはめの行または新しいデータ、選んだ変量効果の項、標準誤差つきも可) |
+| `lmerTest::ranova()` | `ranova` | lmer の当てはめの変量効果の項の尤度比検定 (項を 1 つずつ縮める、または除く): lmerTest の ranova() |
 | `lme4::simulate.merMod()` | `simulateGlmer` | glmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `lme4::simulate.merMod()` | `simulateLmer` | lmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
+| `lmerTest::step()` | `lmerStep` | lmer の当てはめの変量効果の項、次に固定効果の項の後ろ向きの消去: lmerTest の step() |
 | `ordinal::summary.clmm()` | `clmmSummary` | 累積リンク混合モデルの要約: 閾値と位置の係数の標準誤差・Wald の z・p 値と、分散成分 |
 | `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化された残差の分位点、情報量規準、分散成分、群の数) |
 | `lmerTest::summary()` | `lmerSummary` | lmer の当てはめの係数表 (Satterthwaite の自由度と t 検定の p 値つき) |

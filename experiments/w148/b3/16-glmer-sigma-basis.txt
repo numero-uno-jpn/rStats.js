@@ -1,0 +1,15 @@
+theta 0.404152627097 
+fixef 0.789955887717 0.0504583712413 
+sigma 0.458695196037 
+logLik -44.573645641 
+deviance 6.11833567136 
+sum dev resid^2 6.11833567136 
+sum pearson^2 5.80573106745 
+n, p 30 2 
+ERROR: can't (yet) profile GLMMs with non-fixed scale parameters 
+Computing profile confidence intervals ...
+ERROR: can't (yet) profile GLMMs with non-fixed scale parameters 
+sum dgamma phi 0.210401282867555 -41.5527172826 
+sum dgamma phi 0.2 -41.5224900589 
+sum dgamma phi 0.25 -41.9348549204 
+sum dgamma phi 0.3 -42.7543172545 

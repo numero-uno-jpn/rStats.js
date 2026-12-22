@@ -42,7 +42,14 @@ describe("Grubbs type 10", () => {
         close(actual.statistic[1], expected.statistic[1], `${key}.U`, mismatches);
         // R takes the p value as 1 - F, which loses digits when p is small (about 1e-16 absolute: relative 4e-9 at
         // p = 1.5e-7, grubbs_x1_*); rStats.js evaluates the tail directly. Hence an absolute allowance (P_ABSOLUTE)
-        close(actual.pValue, expected["p.value"], key + ".p", mismatches, P_ABSOLUTE);
+        if (!twoSided) close(actual.pValue, expected["p.value"], key + ".p", mismatches, P_ABSOLUTE);
+        else {
+          // two-sided (1.48.0, D1564): rStats.js takes min(1, 2p) of the one-sided p; R 2 min(p, 1 - p), which agrees
+          // where p <= 0.5 and reflects above (checked here on R's own two values)
+          const p1 = num(fixture[key.replace(/_two1$/, "_two0")].value["p.value"]);
+          close(num(expected["p.value"]), 2 * Math.min(p1, 1 - p1), `${key}.p (R's reflection)`, mismatches, P_ABSOLUTE);
+          close(actual.pValue, Math.min(1, 2 * p1), key + ".p", mismatches, 2 * P_ABSOLUTE);
+        }
       }
     }
     expect(mismatches).toEqual([]);
@@ -155,5 +162,37 @@ describe("Grubbs type 10", () => {
     expect(Number.isNaN(qgrubbs(0.5, 2))).toBe(true);
     expect(Number.isNaN(pgrubbs(1, 1e20))).toBe(true);
     expect(Number.isNaN(qgrubbs(0.5, 1e20))).toBe(true);
+  });
+});
+
+// 1.48.0 (D1564, rStats Studio's feedback on 1.47.0): the two-sided p-value is min(1, 2p) of the one-sided p, not
+// outliers' 2 min(p, 1 - p). experiments/w148/b9/01-grubbs-types-two-sided.txt (R's one-sided p1 and two-sided p2)
+describe("Grubbs type 10, two-sided (1.48.0)", () => {
+  const base = [18, 24, 16, 28, 21, 31, 19, 27, 14, 29, 22, 33, 17, 25, 20, 30, 15, 26, 23, 34, 18, 29, 21, 32];
+  const rel = (a: number, e: number): number => Math.abs(a / e - 1);
+  it("a sample without outliers: one-sided p 1, two-sided p 1 (R 0)", () => {
+    for (const opposite of [false, true]) {
+      const one = grubbsTest(base, { opposite });
+      const two = grubbsTest(base, { opposite, twoSided: true });
+      expect(one.pValue).toBe(1);
+      expect(two.pValue).toBe(1);
+      expect(two.statistic).toEqual(one.statistic);
+      expect(two.warnings).toEqual([]);
+    }
+  });
+  it("a one-sided p above 0.5 gives 1 (R 2 - 2p); at or below 0.5 twice it, as R", () => {
+    const small10 = [3.1, 2.4, 2.9, 3.3, 2.8, 3.0, 2.7, 3.2, 2.6, 3.4];
+    // R: opposite TRUE p1 0.685307835229, p2 0.629384329541 (the reflection)
+    expect(rel(grubbsTest(small10, { opposite: true }).pValue, 0.685307835229)).toBeLessThan(1e-11);
+    expect(grubbsTest(small10, { opposite: true, twoSided: true }).pValue).toBe(1);
+    // R: opposite FALSE p1 0.356427580435, p2 0.712855160869
+    expect(rel(grubbsTest(small10, { twoSided: true }).pValue, 0.712855160869)).toBeLessThan(1e-11);
+    // R: n 6, opposite TRUE p1 0.474204391217, p2 0.948408782434 (just below 1)
+    const small = [1.2, 2.3, 2.9, 3.1, 4.4, 5.0];
+    expect(rel(grubbsTest(small, { opposite: true, twoSided: true }).pValue, 0.948408782434)).toBeLessThan(1e-11);
+    // R: one high outlier, p1 6.99810643379e-05, p2 0.000139962128676
+    expect(rel(grubbsTest([...base, 60], { twoSided: true }).pValue, 0.000139962128676)).toBeLessThan(1e-9);
+    // ... and its opposite end (the lowest, p1 1): R 0
+    expect(grubbsTest([...base, 60], { opposite: true, twoSided: true }).pValue).toBe(1);
   });
 });

@@ -1,0 +1,98 @@
+n 9 AIC ERROR invalid time series parameters specified (1) 
+n 9 BIC ERROR invalid time series parameters specified (1) 
+n 9 AICc ERROR invalid time series parameters specified (1) 
+n 9 fixed 0 stat 0.000599299752417715 lag 0 
+n 9 fixed 1 ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 9 fixed 2 ERROR subscript out of bounds 
+n 9 fixed 3 ERROR invalid time series parameters specified (1) 
+n 10 AIC stat -0.212706207640288 lag 0 
+n 10 BIC stat -0.212706207640288 lag 0 
+n 10 AICc stat -0.212706207640288 lag 0 
+n 10 fixed 0 stat -0.212706207640288 lag 0 
+n 10 fixed 1 stat -1.20716795552015 lag 1 
+n 10 fixed 2 ERROR subscript out of bounds 
+n 10 fixed 3 ERROR subscript out of bounds 
+n 11 AIC stat -1.10228177151963 lag 1 
+n 11 BIC stat -1.10228177151963 lag 1 
+n 11 AICc stat -1.10228177151963 lag 1 
+n 11 fixed 0 stat -0.575623805784438 lag 0 
+n 11 fixed 1 stat -1.10228177151963 lag 1 
+n 11 fixed 2 ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 11 fixed 3 ERROR subscript out of bounds 
+n 12 AIC stat -0.0263157894736809 lag 2 
+n 12 BIC stat -0.0263157894736809 lag 2 
+n 12 AICc stat -0.0263157894736809 lag 2 
+n 12 fixed 0 stat -0.153117866820505 lag 0 
+n 12 fixed 1 stat -0.867897835355218 lag 1 
+n 12 fixed 2 stat -0.0263157894736809 lag 2 
+n 12 fixed 3 ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 13 AIC ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 13 BIC ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 13 AICc ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 13 fixed 0 stat -0.231620252128809 lag 0 
+n 13 fixed 1 stat -0.874989261672668 lag 1 
+n 13 fixed 2 stat 0.274832831132949 lag 2 
+n 13 fixed 3 ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 14 AIC stat 0.399341377640944 lag 2 
+n 14 BIC stat 0.399341377640944 lag 2 
+n 14 AICc stat 0.384138387052893 lag 3 
+n 14 fixed 0 stat 0.246867956586038 lag 0 
+n 14 fixed 1 stat -0.118698655475338 lag 1 
+n 14 fixed 2 stat 0.399341377640944 lag 2 
+n 14 fixed 3 stat 0.384138387052893 lag 3 
+n 15 AIC stat 0.671282946841363 lag 2 
+n 15 BIC stat 0.671282946841363 lag 2 
+n 15 AICc stat 0.365471526506721 lag 0 
+n 15 fixed 0 stat 0.365471526506721 lag 0 
+n 15 fixed 1 stat -0.133354800734636 lag 1 
+n 15 fixed 2 stat 0.671282946841363 lag 2 
+n 15 fixed 3 stat 0.739180215169801 lag 3 
+n 16 AIC stat -0.0315856663389638 lag 2 
+n 16 BIC stat -0.0315856663389638 lag 2 
+n 16 AICc stat -0.131808618033584 lag 0 
+n 16 fixed 0 stat -0.131808618033584 lag 0 
+n 16 fixed 1 stat -0.507904442205 lag 1 
+n 16 fixed 2 stat -0.0315856663389638 lag 2 
+n 16 fixed 3 stat -0.240098024322506 lag 3 
+n 17 AIC stat -0.288331012921175 lag 3 
+n 17 BIC stat -0.288331012921175 lag 3 
+n 17 AICc stat 0.0370014723735178 lag 0 
+n 17 fixed 0 stat 0.0370014723735178 lag 0 
+n 17 fixed 1 stat -0.551378939833747 lag 1 
+n 17 fixed 2 stat -0.287422439856153 lag 2 
+n 17 fixed 3 stat -0.288331012921175 lag 3 
+n 18 AIC stat -0.452665660840509 lag 3 
+n 18 BIC stat -0.452665660840509 lag 3 
+n 18 AICc stat -0.0814344172943687 lag 0 
+n 18 fixed 0 stat -0.0814344172943687 lag 0 
+n 18 fixed 1 stat -0.772006040897078 lag 1 
+n 18 fixed 2 stat -0.372675108179281 lag 2 
+n 18 fixed 3 stat -0.452665660840509 lag 3 
+n 19 AIC stat -0.543812693693315 lag 3 
+n 19 BIC stat -0.543812693693315 lag 3 
+n 19 AICc stat -0.433633148266185 lag 2 
+n 19 fixed 0 stat -0.335058654340812 lag 0 
+n 19 fixed 1 stat -0.784182937437026 lag 1 
+n 19 fixed 2 stat -0.433633148266185 lag 2 
+n 19 fixed 3 stat -0.543812693693315 lag 3 
+n 20 AIC stat -0.857257430401877 lag 3 
+n 20 BIC stat -0.586166892749691 lag 2 
+n 20 AICc stat -0.586166892749691 lag 2 
+n 20 fixed 0 stat -0.701187321866298 lag 0 
+n 20 fixed 1 stat -1.26417288816448 lag 1 
+n 20 fixed 2 stat -0.586166892749691 lag 2 
+n 20 fixed 3 stat -0.857257430401877 lag 3 
+n 21 AIC stat -0.773189142087249 lag 3 
+n 21 BIC stat -0.513528866002559 lag 2 
+n 21 AICc stat -0.513528866002559 lag 2 
+n 21 fixed 0 stat -0.781475936169675 lag 0 
+n 21 fixed 1 stat -1.29120917166854 lag 1 
+n 21 fixed 2 stat -0.513528866002559 lag 2 
+n 21 fixed 3 stat -0.773189142087249 lag 3 
+n 22 AIC stat -0.86870239133915 lag 3 
+n 22 BIC stat -0.565553667677152 lag 2 
+n 22 AICc stat -0.565553667677152 lag 2 
+n 22 fixed 0 stat -0.381041652549043 lag 0 
+n 22 fixed 1 stat -0.914247397955376 lag 1 
+n 22 fixed 2 stat -0.565553667677152 lag 2 
+n 22 fixed 3 stat -0.86870239133915 lag 3 

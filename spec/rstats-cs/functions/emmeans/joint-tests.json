@@ -108,7 +108,7 @@
                 "required": false,
                 "tsType": "CovReduce | Record<string, CovReduce>",
                 "default": "mean",
-                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\". A two-sided formula string such as `\"z ~ B\"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -285,8 +285,8 @@
                 "tsType": "RegridTransform",
                 "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
                 "acceptedValues": [
-                  "identity",
                   "log",
+                  "identity",
                   "logit",
                   "probit",
                   "cloglog",
@@ -690,6 +690,20 @@
     ],
     "warnings": [
       {
+        "id": "causal.mediate.rank-deficient-prediction",
+        "when": "a bootstrap refit leaves a model coefficient aliased or missing so predictions use zero",
+        "message": "prediction from rank-deficient fit; attr(*, \"non-estim\") has doubtful cases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "meta.nan-produced",
         "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
@@ -774,6 +788,34 @@
         }
       },
       {
+        "id": "models.glmer.observations-below-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has more random effects than observations",
+        "message": "number of observations (={n}) < number of random effects (={count}) for term ({term}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations are fewer than rank(Z)",
+        "message": "number of observations (={n}) < rank(Z) (={count}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.levels.unknown-key",
         "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
@@ -802,6 +844,104 @@
         }
       },
       {
+        "id": "models.lm.perfect-fit",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
+        "message": "essentially perfect fit: summary may be unreliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.weighted-prediction-variance",
+        "when": "prediction intervals are requested from a weighted fit",
+        "message": "Assuming constant prediction variance even though model fit is weighted\n",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalue",
+        "when": "the Hessian of the fitted criterion has one negative eigenvalue",
+        "message": "Model failed to converge with {count} negative eigenvalue: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalues",
+        "when": "the Hessian of the fitted criterion has several negative eigenvalues",
+        "message": "Model failed to converge with {count} negative eigenvalues: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
+        "message": "number of observations (={n}) <= number of random effects (={count}) for term ({term}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations do not exceed rank(Z)",
+        "message": "number of observations (={n}) <= rank(Z) (={count}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.reml-one-residual-df",
+        "when": "lmer under REML with one residual degree of freedom (n - p = 1) and at least one random-effect parameter",
+        "message": "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.mixed-predict.se-approximation",
         "when": "standard errors are requested for a generalised mixed model",
         "message": "se.fit computation uses an approximation to estimate the sampling distribution of the parameters",
@@ -816,9 +956,107 @@
         }
       },
       {
+        "id": "models.mixed.boundary-singular-fit",
+        "when": "check.conv.singular is \"warning\" and a random-effect parameter is at its boundary",
+        "message": "boundary (singular) fit: see help('isSingular')",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.few-grouping-levels",
+        "when": "check.nlev.gtreq.5 is \"warning\" and a grouping factor has fewer than 5 levels",
+        "message": "grouping factors with < 5 sampled levels may give unreliable estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.levels-not-below-observations",
+        "when": "check.nobs.vs.nlev is \"warning\" and a grouping factor has as many levels as there are observations",
+        "message": "number of levels of each grouping factor must be < number of observations (problems: {names})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-rescaled",
+        "when": "check.scaleX is \"warn+rescale\" and predictors have very different scales",
+        "message": "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.mixed.predictor-scale-warning",
         "when": "predictor variables differ greatly in scale",
         "message": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-columns",
+        "when": "check.rankX is \"warn+drop.cols\" and several columns of the fixed-effects matrix are aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping {count} columns / coefficients",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-one-column",
+        "when": "check.rankX is \"warn+drop.cols\" and one column of the fixed-effects matrix is aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping 1 column / coefficient",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.single-level-grouping",
+        "when": "check.nlev.gtr.1 is \"warning\" and a grouping factor has only one level",
+        "message": "grouping factors must have > 1 sampled level",
         "evidence": [
           "static"
         ],

@@ -446,8 +446,8 @@ The same options for the three functions.
 | `digits` | a whole number from 1 to 22 | `4` | significant digits of the numbers |
 | `full` | `true` or `false` | `false` | also the long vectors, the internal parts and all the rows of long tables |
 | `explain` | `true` or `false` | `false` | what each part of a test means |
-| `exponentiate` | `"auto"`, `"always"` or `"never"` | `"auto"` | a meta-analysis's estimates and limits on the exponential scale: `"auto"` for the ratio measures (OR, RR, HR, IRR, ROM) only (1.47.0) |
-| `backtransf` | `true` or `false` | | the former name: `true` is `"auto"`, `false` is `"never"`; not with `exponentiate` |
+| `exponentiate` | `"auto"`, `"always"` or `"never"` | `"auto"` | a meta-analysis's estimates and limits on the exponential scale: `"auto"` for the ratio measures (OR, RR, HR, IRR, ROM) only (1.47.0). It applies to meta's results, `metacum`, `metainf`, subgroups, `trimfill`, and `netmeta` and `netsplit` (1.48.0; their `sm`); `"always"` or `"never"` for any other result (`metareg`, `metabias`, a test, a model, `netleague`'s table, which has an `exponentiate` of its own) is a RangeError (1.48.0) |
+| `backtransf` | `true` or `false` | | the former name: `true` is `"auto"`, `false` is `"never"` (an error where `"never"` is); not with `exponentiate` |
 
 A `digits` outside 1 to 22 or not whole is a RangeError, and a `locale` given as a string (`"ja"`) is a TypeError: pass
 `localeJa()`.

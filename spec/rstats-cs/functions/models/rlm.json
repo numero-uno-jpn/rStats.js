@@ -1915,7 +1915,8 @@
       "test/rlm.test.ts",
       "test/sizeedge.test.ts",
       "test/unknownOptions.test.ts",
-      "test/unresolved147.test.ts"
+      "test/unresolved147.test.ts",
+      "test/w148b7misc.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

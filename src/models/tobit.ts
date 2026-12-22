@@ -164,14 +164,18 @@ function tobitFit(formula: string, data: DataFrame, options: TobitOptions = {}):
   const fit = scaled ? unscale(inner, sc, lo, hi) : inner;
   const names = d.colNames.slice();
   const rowNames = [...names, ...fit.tableRowNames.slice(names.length)];
-  // (not the inner fit's numericState: the predictions and residuals of a tobit fit use its covariance `var`, as they
-  // did before the state was a field)
-  const { numericState: _inner, ...fitFields } = fit;
+  // the inner fit's numericState (its covariance in scaled coordinates: coefficient j times 2^xExponent[j]) is kept, so
+  // that the predictions' standard errors and the dfbeta residuals of a covariate near 1e+-300 keep their accuracy (1.48.0
+  // A1: without it, se.fit was NaN with a covariate times 2^-900 and wrong times 2^900, experiments/w148/a1/
+  // c16-tobit-state.mts). With the response divided by sc = 2^e the coefficients are sc times the inner ones, so the
+  // same scaled coefficients have the exponents less e (the covariance itself does not change)
+  const { numericState: innerState, ...fitFields } = fit;
   const result: TobitResult = {
     ...fitFields, rows: d.frame.rows, coefNames: names, tableRowNames: rowNames, formula, left, right,
     counts: { total: y.length, left: nLeft, uncensored: y.length - nLeft - nRight, right: nRight },
     warnings: [...d.warnings, ...fit.warnings],
   };
+  if (innerState) result.numericState = { V: innerState.V, xExponent: innerState.xExponent.map((v) => v - (scaled ? e : 0)) };
   // the Wald statistic does not change with the scale of the response or of a covariate: tobitSummary computes it in
   // the inner fit's scaled coordinates (a covariate near 1e+-300 has a variance outside the doubles)
   const state = survregScaledState(inner);

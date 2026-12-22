@@ -9,11 +9,12 @@
 // drawing. rarcsine (not in extraDistr) inverts the distribution function at the uniform.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { qarcsine1 } from "../distributions/arcsine.js";
 import { qkumar1 } from "../distributions/kumaraswamy.js";
 import { qpareto1 } from "../distributions/pareto.js";
-import { generate } from "./common.js";
+import { defined, generate, recycleDraws } from "./common.js";
+import type { Vectorizable } from "../internal/vectorize.js";
 import { rgamma1 } from "./gamma.js";
 import { expRand, unifRand } from "./rng.js";
 import { midpoint } from "../internal/extremes.js";
@@ -30,6 +31,8 @@ const RARCSINE_KEYS = ["a", "b"] as const;
 /**
  * Random numbers from the inverse gamma distribution. Equivalent to `extraDistr::rinvgamma(n, alpha, beta = 1)` in R.
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of values to generate.
  * @param alpha Shape.
  * @param options.beta Scale. Default `1`.
@@ -43,12 +46,13 @@ const RARCSINE_KEYS = ["a", "b"] as const;
  *
  * @category Random numbers
  */
-export function rinvgamma(n: number, alpha: number, options: { /** Scale parameter. Default `1`. */ beta?: number } = {}): number[] {
+export function rinvgamma(n: number, alpha: Vectorizable, options: { /** Scale parameter. Default `1`. */ beta?: Vectorizable } = {}): number[] {
   checkOptions(options, RINVGAMMA_KEYS, "rinvgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  alpha = naNumber(alpha); // generated: na-normalize.mjs
-  options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
+  alpha = naNumbers(naNumber(alpha)); // generated: na-normalize.mjs
+  options = naOptions(options, ["beta"], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1 } = options;
+  if (typeof alpha !== "number" || typeof beta !== "number") return recycleDraws(n, [alpha, beta], (a, b) => rinvgamma(1, a!, { beta: b! })[0]!);
   return generate(n, () => {
     if (Number.isNaN(alpha) || Number.isNaN(beta) || !(alpha > 0) || !(beta > 0)) return NaN;
     const g = rgamma1(alpha, 1 / beta);
@@ -66,15 +70,18 @@ export function rinvgamma(n: number, alpha: number, options: { /** Scale paramet
  * rkumar(2, 2, 3); // [0.5977236, 0.5298335]
  * ```
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of random variates to generate.
  * @param a First positive shape parameter of the Kumaraswamy distribution.
  * @param b Second positive shape parameter of the Kumaraswamy distribution.
  * @category Random numbers
  */
-export function rkumar(n: number, a: number, b: number): number[] {
+export function rkumar(n: number, a: Vectorizable, b: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  a = naNumber(a); // generated: na-normalize.mjs
-  b = naNumber(b); // generated: na-normalize.mjs
+  a = naNumbers(naNumber(a)); // generated: na-normalize.mjs
+  b = naNumbers(naNumber(b)); // generated: na-normalize.mjs
+  if (typeof a !== "number" || typeof b !== "number") return recycleDraws(n, [a, b], (x, y) => rkumar(1, x!, y!)[0]!);
   return generate(n, () => {
     if (Number.isNaN(a) || Number.isNaN(b) || !(a > 0) || !(b > 0)) return NaN;
     return qkumar1(unifRand(), a, b, false, false);
@@ -90,15 +97,18 @@ export function rkumar(n: number, a: number, b: number): number[] {
  * rpareto(2, { a: 3, b: 1 }); // [1.555872, 1.390286]
  * ```
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of random values to generate.
  * @param options Positive scale `a` and shape `b`.
  * @category Random numbers
  */
-export function rpareto(n: number, options: { /** Positive scale parameter. Default `1`. */ a?: number; /** Positive shape parameter. Default `1`. */ b?: number } = {}): number[] {
+export function rpareto(n: number, options: { /** Positive scale parameter. Default `1`. */ a?: Vectorizable; /** Positive shape parameter. Default `1`. */ b?: Vectorizable } = {}): number[] {
   checkOptions(options, RPARETO_KEYS, "rpareto"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["a", "b"], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1 } = options;
+  if (typeof a !== "number" || typeof b !== "number") return recycleDraws(n, [a, b], (x, y) => rpareto(1, { a: x!, b: y! })[0]!);
   return generate(n, () => {
     if (Number.isNaN(a) || Number.isNaN(b) || !(a > 0) || !(b > 0)) return NaN;
     return qpareto1(unifRand(), a, b, false, false);
@@ -115,15 +125,20 @@ export function rpareto(n: number, options: { /** Positive scale parameter. Defa
  * rtriang(2, { a: 0, b: 2, c: 1 }); // [0.6376326, 1.481061]
  * ```
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of random values to generate.
  * @param options Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.
  * @category Random numbers
  */
-export function rtriang(n: number, options: { /** Lower endpoint of the support. Default `-1`. */ a?: number; /** Upper endpoint of the support. Default `1`. */ b?: number; /** Mode of the distribution. Default: the midpoint of `a` and `b`. */ c?: number } = {}): number[] {
+export function rtriang(n: number, options: { /** Lower endpoint of the support. Default `-1`. */ a?: Vectorizable; /** Upper endpoint of the support. Default `1`. */ b?: Vectorizable; /** Mode of the distribution. Default: the midpoint of `a` and `b`. */ c?: Vectorizable } = {}): number[] {
   checkOptions(options, RTRIANG_KEYS, "rtriang"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["a", "b", "c"], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1 } = options;
+  if (typeof a !== "number" || typeof b !== "number" || typeof options.c === "object") {
+    return recycleDraws(n, [a, b, options.c], (x, y, z) => rtriang(1, defined({ a: x, b: y, c: z }))[0]!);
+  }
   const c = options.c ?? midpoint(a, b);
   return generate(n, () => {
     // NaN, a >= b or c outside [a, b]: no distribution and no draw; an infinite end: NaN after the two uniforms
@@ -145,15 +160,18 @@ export function rtriang(n: number, options: { /** Lower endpoint of the support.
  * rlaplace(2, { mu: 0, sigma: 1 }); // [-0.7551818, 0.1457067]
  * ```
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of random values to generate.
  * @param options Location `mu` and positive scale `sigma`.
  * @category Random numbers
  */
-export function rlaplace(n: number, options: { /** Location parameter. Default `0`. */ mu?: number; /** Positive scale parameter. Default `1`. */ sigma?: number } = {}): number[] {
+export function rlaplace(n: number, options: { /** Location parameter. Default `0`. */ mu?: Vectorizable; /** Positive scale parameter. Default `1`. */ sigma?: Vectorizable } = {}): number[] {
   checkOptions(options, RLAPLACE_KEYS, "rlaplace"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["mu", "sigma"], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1 } = options;
+  if (typeof mu !== "number" || typeof sigma !== "number") return recycleDraws(n, [mu, sigma], (x, y) => rlaplace(1, { mu: x!, sigma: y! })[0]!);
   return generate(n, () => {
     if (Number.isNaN(mu) || Number.isNaN(sigma) || !(sigma > 0)) return NaN;
     const e = expRand();
@@ -174,15 +192,18 @@ export function rlaplace(n: number, options: { /** Location parameter. Default `
  * rarcsine(2, { a: 0, b: 1 }); // [0.1640851, 0.3044923]
  * ```
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param n Number of random values to generate.
  * @param options Support interval endpoints `a` and `b`.
  * @category Random numbers
  */
-export function rarcsine(n: number, options: { /** Lower endpoint of the support interval. */ a?: number; /** Upper endpoint of the support interval. */ b?: number } = {}): number[] {
+export function rarcsine(n: number, options: { /** Lower endpoint of the support interval. */ a?: Vectorizable; /** Upper endpoint of the support interval. */ b?: Vectorizable } = {}): number[] {
   checkOptions(options, RARCSINE_KEYS, "rarcsine"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
+  options = naOptions(options, ["a", "b"], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1 } = options;
+  if (typeof a !== "number" || typeof b !== "number") return recycleDraws(n, [a, b], (x, y) => rarcsine(1, { a: x!, b: y! })[0]!);
   return generate(n, () => {
     if (!(Number.isFinite(a) && Number.isFinite(b) && a < b)) return NaN;
     return qarcsine1(unifRand(), a, b, true, false);

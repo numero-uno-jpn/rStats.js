@@ -37,9 +37,9 @@
           {
             "id": "shape1",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "First shape parameter.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -56,9 +56,9 @@
           {
             "id": "shape2",
             "position": 3,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Second shape parameter.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -77,14 +77,14 @@
             "position": 4,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ ncp?: number; }",
+            "tsType": "{ ncp?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "ncp",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -113,7 +113,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, shape1: number, shape2: number, options?: { ncp?: number; }): number[]",
+        "tsSignature": "(n: number, shape1: Vectorizable, shape2: Vectorizable, options?: { ncp?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -123,7 +123,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the beta distribution. Equivalent to R's `rbeta()`.",
+    "summary": "Random numbers from the beta distribution. Equivalent to R's `rbeta()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The returned array has length n; a fractional n is truncated, as in R.",
       "Invalid shape parameters produce NaN values in the result rather than an exception.",
@@ -313,7 +313,8 @@
       "test/issue30.test.ts",
       "test/random.test.ts",
       "test/review20.test.ts",
-      "test/review50.test.ts"
+      "test/review50.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

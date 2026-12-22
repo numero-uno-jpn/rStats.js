@@ -1,0 +1,7 @@
+outliers 0.15 
+two.sided FALSE opposite FALSE: G 1.682966 U 0.871499 p 1 | highest value 34 is an outlier
+two.sided FALSE opposite TRUE: G 1.627787 U 0.879787 p 1 | lowest value 14 is an outlier
+two.sided TRUE opposite FALSE: G 1.682966 U 0.871499 p 0 | highest value 34 is an outlier
+two.sided TRUE opposite TRUE: G 1.627787 U 0.879787 p 0 | lowest value 14 is an outlier
+with 60, two.sided: G 3.716115 p 0.0001399621287
+with 60, one-sided: G 3.716115 p 6.998106434e-05

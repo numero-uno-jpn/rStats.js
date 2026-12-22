@@ -1,0 +1,8 @@
+suppressMessages(library(MASS))
+d <- data.frame(x = 1:10, pr = c(0.1, 0.2, 0.2, 0.4, 0.5, 0.5, 0.7, 0.6, 0.9, 0.9), n = rep(c(5, 10), 5), yc = c(1, 0, 3, 2, 5, 4, 9, 8, 14, 20))
+g <- suppressWarnings(glm(pr ~ x, data = d, weights = n, family = binomial))
+cat(sprintf("%.15g", fitted(g)), "\n")
+cat(sprintf("%.15g", g$prior.weights), "\n")
+s <- suppressWarnings(simulate(g, nsim = 1, seed = 1)); cat(as.matrix(s), "\n")
+nb <- suppressWarnings(glm.nb(yc ~ x, data = d)); cat("theta", nb$theta, "\n")
+yc2 <- c(1, 0, 6, 2, 12, 3, 20, 4, 30, 9); nb2 <- suppressWarnings(glm.nb(yc2 ~ d$x)); cat("theta2", nb2$theta, "\n")

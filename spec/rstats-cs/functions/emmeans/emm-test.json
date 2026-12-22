@@ -63,6 +63,25 @@
                 }
               },
               {
+                "id": "sigma",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+                "conditional": "biasAdjust == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "df",
                 "type": "number",
                 "required": false,
@@ -167,25 +186,6 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "sigma",
-                "type": "numeric-scalar-or-vector",
-                "required": false,
-                "tsType": "number | readonly number[]",
-                "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
-                "conditional": "biasAdjust == true",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",

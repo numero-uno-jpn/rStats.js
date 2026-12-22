@@ -1,0 +1,107 @@
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    95% family-wise confidence level
+
+$A
+      diff    lwr.ci   upr.ci   pval    
+b-a -0.490 -1.679448 0.699448 0.6696    
+c-a -0.015 -1.204448 1.174448 1.0000    
+c-b  0.475 -0.714448 1.664448 0.6904    
+
+$B
+      diff     lwr.ci  upr.ci   pval    
+v-u 0.3925 -0.5786802 1.36368 0.6825    
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    95% family-wise confidence level
+
+$B
+      diff     lwr.ci  upr.ci   pval    
+v-u 0.3925 -0.5786802 1.36368 0.6825    
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    90% family-wise confidence level
+
+$A
+      diff     lwr.ci    upr.ci   pval    
+b-a -0.490 -1.5324944 0.5524944 0.6696    
+c-a -0.015 -1.0574944 1.0274944 1.0000    
+c-b  0.475 -0.5674944 1.5174944 0.6904    
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    95% family-wise confidence level
+
+$A
+      diff    lwr.ci   upr.ci   pval    
+b-a -0.490 -1.679448 0.699448 0.6696    
+c-a -0.015 -1.204448 1.174448 1.0000    
+c-b  0.475 -0.714448 1.664448 0.6904    
+
+$B
+      diff     lwr.ci  upr.ci   pval    
+v-u 0.3925 -0.5786802 1.36368 0.6825    
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    95% family-wise confidence level
+
+$A
+      diff     lwr.ci    upr.ci   pval    
+b-a -0.490 -1.8115732 0.8315732 0.8551    
+c-a -0.015 -1.3365732 1.3065732 1.0000    
+c-b  0.475 -0.8465732 1.7965732 0.8702    
+
+$B
+      diff   lwr.ci  upr.ci   pval    
+v-u 0.3925 -0.68656 1.47156 0.8646    
+
+$`A:B`
+           diff     lwr.ci    upr.ci   pval    
+b:u-a:u  0.3025 -1.5664867 2.1714867 0.9956    
+c:u-a:u  0.7150 -1.1539867 2.5839867 0.8384    
+a:v-a:u  1.4075 -0.4614867 3.2764867 0.2181    
+b:v-a:u  0.1250 -1.7439867 1.9939867 0.9999    
+c:v-a:u  0.6625 -1.2064867 2.5314867 0.8766    
+c:u-b:u  0.4125 -1.4564867 2.2814867 0.9821    
+a:v-b:u  1.1050 -0.7639867 2.9739867 0.4625    
+b:v-b:u -0.1775 -2.0464867 1.6914867 0.9997    
+c:v-b:u  0.3600 -1.5089867 2.2289867 0.9903    
+a:v-c:u  0.6925 -1.1764867 2.5614867 0.8554    
+b:v-c:u -0.5900 -2.4589867 1.2789867 0.9201    
+c:v-c:u -0.0525 -1.9214867 1.8164867 1.0000    
+b:v-a:v -1.2825 -3.1514867 0.5864867 0.3054    
+c:v-a:v -0.7450 -2.6139867 1.1239867 0.8144    
+c:v-b:v  0.5375 -1.3314867 2.4064867 0.9448    
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+  Posthoc multiple comparisons of means: Scheffe Test 
+    95% family-wise confidence level
+
+$`A:B`
+           diff     lwr.ci    upr.ci   pval    
+b:u-a:u  0.3025 -1.5664867 2.1714867 0.9956    
+c:u-a:u  0.7150 -1.1539867 2.5839867 0.8384    
+a:v-a:u  1.4075 -0.4614867 3.2764867 0.2181    
+b:v-a:u  0.1250 -1.7439867 1.9939867 0.9999    
+c:v-a:u  0.6625 -1.2064867 2.5314867 0.8766    
+c:u-b:u  0.4125 -1.4564867 2.2814867 0.9821    
+a:v-b:u  1.1050 -0.7639867 2.9739867 0.4625    
+b:v-b:u -0.1775

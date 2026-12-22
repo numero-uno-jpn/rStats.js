@@ -459,15 +459,13 @@ function aggregateRows(
  * aggregate("y ~ g", { y: [1, 2, 3, 4], g: ["b", "a", "b", "a"] }, mean); // { g: ["a", "b"], y: [3, 2] }
  * ```
  *
- * @param options See {@link AggregateOptions} (the order of the groups).
- *
  * @category Data frames
  * @param formula Formula specifying the response columns and grouping variables.
  * @param data Data frame containing the variables named in `formula`.
  * @param fun Function applied to each grouped set of numeric values.
  * @param x Data frame whose columns are summarized by groups.
  * @param by Named grouping-label arrays, one per grouping variable.
- * @param options Group ordering and other aggregation settings.
+ * @param options See {@link AggregateOptions}; controls the ordering of group levels and other aggregation settings.
  */
 export function aggregate(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;
 export function aggregate(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;

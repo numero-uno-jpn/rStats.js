@@ -126,14 +126,14 @@ describe("the tests of tseries and forecast (experiments/fuzz1351-timeseries-urt
     return w;
   };
   it("dmTest: forecast's checks, the negative variance and the missing differences", () => {
-    expect(() => dmTest([1, 2, 3], [2, 1, 3], { h: 0 })).toThrow("h must be at least 1");
-    expect(() => dmTest([1, 2], [2, 1], { h: 3 })).toThrow("h cannot be longer than the number of forecast errors");
-    expect(() => dmTest([1, 2, 3], [2, 1, 3], { power: 0 })).toThrow("Variance of DM statistic is zero");
+    expect(() => dmTest([1, 2, 3], [2, 1, 3], { h: 0 })).toThrow("`h` must be a positive integer.");
+    expect(() => dmTest([1, 2], [2, 1], { h: 3 })).toThrow("`h` can't be longer than the number of forecast errors.");
+    expect(() => dmTest([1, 2, 3], [2, 1, 3], { power: 0 })).toThrow("Variance of DM statistic is zero.");
     expect(() => dmTest([NaN, NaN], [1, 2])).toThrow("all times contain an NA");
     expect(() => dmTest([-2, 4, 4, NaN, 0], [-1.128, 0.658, 0.554, -3.656, -2.653])).toThrow("time series contains internal NAs");
     // R: the warning, h = 1, the statistic 8750.653679652989 and p 7.2751110134387472e-05
     const r = dmTest([1.742, 1.742], [-0.046, 0.053], { h: 2 });
-    expect(r.warnings).toEqual(["Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1."]);
+    expect(r.warnings).toEqual(["Variance is negative, proceeding with horizon `h = 1`. Try `varestimator = \"bartlett\"`."]);
     expect(r.statistic).toBeCloseTo(8750.653679652989, 8);
     expect(r.pValue / 7.2751110134387472e-05).toBeCloseTo(1, 12);
   });
@@ -144,15 +144,15 @@ describe("the tests of tseries and forecast (experiments/fuzz1351-timeseries-urt
     expect(Number.isNaN(kpssTest(new Array<number>(12).fill(3.082e-300), { null: "Trend" }).statistic)).toBe(true);
   });
   it("ndiffs: alpha limited to [0.01, 0.1] with forecast's warnings", () => {
-    expect(collect(() => ndiffs(x, { alpha: 0.001 }))).toEqual(["Specified alpha value is less than the minimum, setting alpha=0.01"]);
-    expect(collect(() => ndiffs(x, { alpha: 0.5 }))).toEqual(["Specified alpha value is larger than the maximum, setting alpha=0.1"]);
+    expect(collect(() => ndiffs(x, { alpha: 0.001 }))).toEqual(["Specified `alpha` value is less than the minimum, setting `alpha = 0.01`."]);
+    expect(collect(() => ndiffs(x, { alpha: 0.5 }))).toEqual(["Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`."]);
     expect(ndiffs(x, { alpha: 0.5 })).toBe(ndiffs(x, { alpha: 0.1 }));
   });
   it("nsdiffs and ocsbTest at a frequency below 2", () => {
-    expect(() => nsdiffs(x, { frequency: 1 })).toThrow("Non seasonal data");
+    expect(() => nsdiffs(x, { frequency: 1 })).toThrow("`x` must be a seasonal time series.");
     expect(nsdiffs(new Array<number>(16).fill(2), { frequency: 1 })).toBe(0);
-    expect(collect(() => nsdiffs(x, { frequency: 0.5 }))).toEqual(["I can't handle data with frequency less than 1. Seasonality will be ignored."]);
-    expect(() => ocsbTest(x, { frequency: 1 })).toThrow("Data must be seasonal");
+    expect(collect(() => nsdiffs(x, { frequency: 0.5 }))).toEqual(["Seasonality is not supported for data with frequency less than 1, ignoring it."]);
+    expect(() => ocsbTest(x, { frequency: 1 })).toThrow("`x` must be a seasonal time series.");
   });
 });
 
@@ -203,7 +203,7 @@ describe("forecast's utilities (group fcutil: experiments/check1351-p2f-fcutil-p
     // where lambda z + 1 >= 0 as R's; below, the Taylor adjustment b (1 + fvar (1 - lambda) / (2 t^2)) (R divides by b^(2 lambda))
     close(invBoxCox(z.slice(2), 2, { biasadj: true, fvar: 0.5 }).slice(3), [0.75, 1.32582521472478, 1.68393828513641, 2.21370729772479, 2.63225257988569]);
     expect(invBoxCox([-3], 0.5, { biasadj: true, fvar: 0.5 })[0]).toBeCloseTo(-0.375, 14);
-    expect(() => invBoxCox(z, 0.5, { biasadj: true })).toThrow("fvar must be provided when biasadj=TRUE");
+    expect(() => invBoxCox(z, 0.5, { biasadj: true })).toThrow("`fvar` must be provided when `biasadj = TRUE`.");
   });
   it("boxCoxLambda: 1 for at most two periods with missing values counted; lower above upper is an error", () => {
     expect(boxCoxLambda([NaN, NaN])).toBe(1);
@@ -234,8 +234,8 @@ describe("forecast's utilities (group fcutil: experiments/check1351-p2f-fcutil-p
   it("seasonaldummy: a start of 0 is the last period of the cycle before; frequencies below 2, n and h below 1 are errors", () => {
     expect(seasonaldummy({ frequency: 4, n: 5, start: 0 }).flat()).toEqual([0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]);
     expect(seasonaldummy({ frequency: 4, n: 1, h: 2 }).flat()).toEqual([0, 0, 1, 0, 0, 1]);
-    expect(() => seasonaldummy({ frequency: 1, n: 5 })).toThrow("Non-seasonal time series");
-    expect(() => seasonaldummy({ frequency: 0.5, n: 5 })).toThrow("Non-seasonal time series");
+    expect(() => seasonaldummy({ frequency: 1, n: 5 })).toThrow("`x` must be a seasonal time series.");
+    expect(() => seasonaldummy({ frequency: 0.5, n: 5 })).toThrow("`x` must be a seasonal time series.");
     expect(() => seasonaldummy({ frequency: 4, n: 5, h: 0 })).toThrow("one or more observations");
   });
   it("fourier: K, n and h below 1 and frequencies of 0 or below are errors", () => {
@@ -301,9 +301,9 @@ describe("exponential smoothing (group expsmooth: experiments/check1351-p2f-exps
     expect(() => ets(x, { frequency: 4, model: "AAN", damped: true, phi: 0.5 })).toThrow("no model able to be fitted");
     expect(() => ets(x, { frequency: 4, model: "AAA", damped: false, alpha: 0.2, beta: 0.5 })).toThrow("no model able to be fitted");
     expect(ets(x, { frequency: 4, model: "ANN", alpha: 0.5 }).par.alpha).toBe(0.5);
-    for (const nmse of [-1, 0, 0.5, 31]) expect(() => ets(x, { frequency: 4, model: "ANN", nmse })).toThrow("nmse out of range");
+    for (const nmse of [-1, 0, 0.5, 31]) expect(() => ets(x, { frequency: 4, model: "ANN", nmse })).toThrow("`nmse` must be between 1 and 30.");
     const f = ets(x, { frequency: 4, model: "ANN" });
-    for (const h of [-1, 0, 0.5]) expect(() => forecastEts(f, { h })).toThrow("Forecast horizon out of bounds");
+    for (const h of [-1, 0, 0.5]) expect(() => forecastEts(f, { h })).toThrow("`h` must be positive.");
     expect(forecastEts(f, { h: 1.5 }).mean).toHaveLength(1);
     expect(() => ses(x, { h: 0 })).toThrow("'h' must be at least 1");
   });
@@ -312,7 +312,7 @@ describe("exponential smoothing (group expsmooth: experiments/check1351-p2f-exps
     expect(() => holtWinters(x, { frequency: 4, beta: 2 })).toThrow("must be within the unit interval");
     expect(() => holtWinters(x, { frequency: 4, alpha: 0 })).toThrow("cannot fit models without level");
     const y = x.map((v) => (v < 20 ? 0 : v));
-    for (const alpha of [-1, 2]) expect(() => croston(y, { alpha })).toThrow("alpha must be between 0 and 1");
+    for (const alpha of [-1, 2]) expect(() => croston(y, { alpha })).toThrow("`alpha` must be between 0 and 1.");
     expect(croston(y, { alpha: 0 }).mean[0]).toBeGreaterThan(0);
   });
 });
@@ -336,10 +336,10 @@ describe("exponential smoothing, continued (p2i: experiments/check1351-p2i-expsm
     expect(ets(x, { model: "ANN", beta: 0.1, gamma: 0.1, phi: 0.9 }).method).toBe("ETS(A,N,N)");
   });
   it("ets: R's forbidden combinations of the letters and seasonal letters on non-seasonal data", () => {
-    expect(() => ets(x, { model: "ANN", damped: true })).toThrow("Forbidden model combination");
-    expect(() => ets(x, { model: "AMN" })).toThrow("Forbidden model combination");
-    expect(() => ets(x, { frequency: 4, model: "MNM", additiveOnly: true })).toThrow("Forbidden model combination");
-    expect(() => ets(x, { model: "ANA" })).toThrow("Nonseasonal data");
+    expect(() => ets(x, { model: "ANN", damped: true })).toThrow("Forbidden model combination.");
+    expect(() => ets(x, { model: "AMN" })).toThrow("Forbidden model combination.");
+    expect(() => ets(x, { frequency: 4, model: "MNM", additiveOnly: true })).toThrow("Forbidden model combination.");
+    expect(() => ets(x, { model: "ANA" })).toThrow("Can't fit a seasonal model to non-seasonal data.");
     expect(ets(x, { model: "ANZ" }).method).toBe("ETS(A,N,N)");
     expect(() => ets(x, { model: "ZZN", damped: true })).not.toThrow();
     expect(() => ets(x, { frequency: 0 })).toThrow("'frequency' must be positive");
@@ -364,7 +364,7 @@ describe("exponential smoothing, continued (p2i: experiments/check1351-p2i-expsm
     expect(() => predictHoltWinters(holtWinters(x, { gamma: false }), { nAhead: 0.5 })).toThrow("'n.ahead' must be at least 1");
   });
   it("holt, hw and thetaf: R's checks; holt's warnings for a damped trend", () => {
-    expect(() => holt([21])).toThrow("I need at least two observations to estimate trend.");
+    expect(() => holt([21])).toThrow("At least two observations are required to estimate the trend.");
     expect(() => thetaf([21])).toThrow("at least two values are needed");
     expect(() => thetaf(x, { frequency: 0 })).toThrow("'frequency' must be positive");
     const w: string[] = [];
@@ -478,15 +478,22 @@ describe("forecast's ARIMA and STL (p2j: experiments/fuzz1351-timeseries-{fcarim
     expect(() => forecastFromArima(f, { h: 0.5 })).toThrow("'h' must be at least 1");
     expect(forecastFromArima(f, { h: 2.7 }).mean.length).toBe(2);
   });
-  it("autoArima: a constant series is ARIMA(0,0,0) with its mean whatever the options; stationary overrides d and D; one value an error", () => {
+  it("autoArima: a constant series is ARIMA(0,0,0) with its mean whatever the options; stationary overrides d and D; one value fitted (forecast 9.1.0)", () => {
     const k = new Array<number>(30).fill(17.357);
     const a = autoArima(k, { d: 2, frequency: 4, xreg: [k.map((_, i) => i)], lambda: 0.5 });
     expect([a.arma, a.coef, a.sigma2, a.loglik]).toEqual([[0, 0, 0, 0, 4, 0, 0], [17.357], 0, Infinity]);
     expect(autoArima(x, { d: 2, stationary: true }).arma[5]).toBe(0);
-    expect(() => autoArima([20.1, NaN])).toThrow("Not enough data to proceed");
+    // forecast 9.1.0 fits one observed value (9.0.2 stopped: "Not enough data to proceed."; B10d, experiments/w148/b10d/
+    // 04-autoarima-short.txt, 04b): its mean, or no mean with a missing value after it (sigma2 the value squared)
+    const one = autoArima([5]);
+    expect(one.coef).toEqual([5]); expect(one.sigma2).toBe(0);
+    expect(autoArima([NaN, 20.1]).coef).toEqual([20.1]);
+    const trailing = autoArima([20.1, NaN]);
+    expect(trailing.coef).toEqual([]); expect(trailing.sigma2).toBeCloseTo(404.01, 10);
+    expect(() => autoArima([NaN, NaN])).toThrow("at least 1 observation");
   });
   it("stlf and stlm: not seasonal, or two periods or fewer: R's errors", () => {
-    expect(() => stlf(x, { frequency: 1 })).toThrow("y is not a seasonal ts object");
+    expect(() => stlf(x, { frequency: 1 })).toThrow("`y` must be a seasonal time series.");
     expect(() => stlm(x, { frequency: 8 })).toThrow("series is not periodic or has less than two periods");
     expect(stlf(x.slice(0, 9), { frequency: 4, h: 2 }).mean.length).toBe(2);
   });
@@ -506,7 +513,7 @@ describe("forecast of a short series and tslm (p2k: experiments/fuzz1351-timeser
   });
   it("tslm: season asked of a series that is not seasonal, or of one season, is R's error; frequency > 0", () => {
     const y = [20.3, 21.1, 19.8, 20.6, 21.4, 20.2];
-    expect(() => tslm(y, { season: true })).toThrow("Non-seasonal data cannot be modelled using a seasonal factor");
+    expect(() => tslm(y, { season: true })).toThrow("Non-seasonal data can't be modelled using a seasonal factor.");
     expect(() => tslm(y, { frequency: 0 })).toThrow("'frequency' must be positive");
     expect(tslm(y).coefficientNames).toEqual(["(Intercept)", "trend"]);
     expect(() => tslm([9007], { frequency: 12 })).toThrow("contrasts can be applied only to factors with 2 or more levels");
@@ -539,16 +546,16 @@ describe("auto.arima's options, Box-Cox's lambda and stlm (p2k: experiments/chec
     expect(() => autoArima(z, { frequency: 4, D: -1 })).toThrow("'D' must not be negative");
     const f = autoArima(z, { frequency: 4, d: 1.5 });
     expect(f.arma.slice(5)).toEqual([1, 1]);
-    expect(f.warnings).toContain("Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.");
-    expect(autoArima(z, { frequency: 4, D: 2.5 }).warnings).toEqual(["Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference."]);
+    expect(f.warnings).toContain("Three or more differences are not recommended. Consider reducing the total number of differences.");
+    expect(autoArima(z, { frequency: 4, D: 2.5 }).warnings).toEqual(["More than one seasonal difference is not recommended. Consider using only one seasonal difference."]);
     expect(autoArima(z, { D: 0.5 }).arma).toEqual(autoArima(z).arma);
   });
   it("negative maximum orders are 0 (as R's), a negative nmodels R's error, alpha limited with ndiffs' warnings", () => {
     expect(autoArima(z, { frequency: 4, maxSeasonalP: -1 }).arma).toEqual([0, 1, 0, 0, 4, 0, 1]);
     expect(autoArima(z, { frequency: 4, maxQ: -1 }).arma).toEqual(autoArima(z, { frequency: 4, maxQ: 0 }).arma);
     expect(() => autoArima(z, { frequency: 4, nmodels: -1 })).toThrow("invalid 'nrow' value (< 0)");
-    expect(autoArima(z, { frequency: 4, alpha: 0 }).warnings).toEqual(["Specified alpha value is less than the minimum, setting alpha=0.01"]);
-    expect(autoArima(z, { frequency: 4, alpha: 2 }).warnings).toEqual(["Specified alpha value is larger than the maximum, setting alpha=0.1"]);
+    expect(autoArima(z, { frequency: 4, alpha: 0 }).warnings).toEqual(["Specified `alpha` value is less than the minimum, setting `alpha = 0.01`."]);
+    expect(autoArima(z, { frequency: 4, alpha: 2 }).warnings).toEqual(["Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`."]);
   });
   it("regressors whose differenced series has no complete observation: R's lm error", () => {
     expect(() => autoArima([20.1, NaN, 20.5, 21.2], { d: 2, xreg: [[0.25, 0.5, 0.75, 1]] })).toThrow("0 (non-NA) cases");
@@ -580,7 +587,7 @@ describe("auto.arima's options, Box-Cox's lambda and stlm (p2k: experiments/chec
     2.288818359375e-05, 0.0012474822998046874, 2.09808349609375e-05];
     expect(boxCoxLambda(y)).toBeCloseTo(4.102259e-5, 10);
     expect(boxCoxLambda(y, { lower: 0.5 })).toBeCloseTo(0.5000585, 6);
-    expect(autoArima(y, { lambda: "auto", stationary: true, maxP: 0, maxQ: 0 }).warnings).toContain("Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.");
+    expect(autoArima(y, { lambda: "auto", stationary: true, maxP: 0, maxQ: 0 }).warnings).toContain("Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.");
   });
   it("stlm: the residuals are the model's on the Box-Cox scale; biasadj adjusts the fitted values by their variance (R, probe stlm-lambda1)", () => {
     // R's ets fit of this series stops 2e-6 (relative) apart from rStats.js's, so the scales are checked exactly by

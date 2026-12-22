@@ -1,0 +1,59 @@
+#9 all: ERROR Argument eta must be a nonempty numeric vector 
+#9 without CIs: ERROR Argument eta must be a nonempty numeric vector 
+#9 without level: ERROR Argument eta must be a nonempty numeric vector 
+#9 without wt.nuis: ERROR Argument eta must be a nonempty numeric vector 
+#9 without offset: ERROR Argument eta must be a nonempty numeric vector 
+#9 without lmer.df: ERROR Argument eta must be a nonempty numeric vector 
+#9 without df: ERROR Argument eta must be a nonempty numeric vector 
+#9 without mode: ok 
+#9 without bias.adjust: ERROR Argument eta must be a nonempty numeric vector 
+#9 without weights: ERROR Argument eta must be a nonempty numeric vector 
+#9 without at: ok 
+#9 without cov.reduce: ERROR Argument eta must be a nonempty numeric vector 
+#9 without cov.keep: ERROR Argument eta must be a nonempty numeric vector 
+#9 without rescale: ERROR Argument eta must be a nonempty numeric vector 
+#9 without sigma: ERROR Argument eta must be a nonempty numeric vector 
+#10 all: ERROR Argument eta must be a nonempty numeric vector 
+#10 without offset: ERROR Argument eta must be a nonempty numeric vector 
+#10 without lmer.df: ERROR Argument eta must be a nonempty numeric vector 
+#10 without type: ERROR Argument eta must be a nonempty numeric vector 
+#10 without regrid: ERROR Argument eta must be a nonempty numeric vector 
+Invalid response predictions are flagged as non-estimable
+#10 without mode: ok 
+#10 without bias.adjust: ERROR Argument eta must be a nonempty numeric vector 
+#10 without weights: ERROR Argument eta must be a nonempty numeric vector 
+Suggestion: Add 'at = list(x = ...)' to call to see > 1 value per group.
+#10 without at: ok 
+#10 without cov.reduce: ERROR Argument eta must be a nonempty numeric vector 
+#10 without cov.keep: ERROR Argument eta must be a nonempty numeric vector 
+#10 without sigma: ERROR Argument eta must be a nonempty numeric vector 
+#46 all: ERROR Argument eta must be a nonempty numeric vector 
+#46 without CIs: ERROR Argument eta must be a nonempty numeric vector 
+#46 without level: ERROR Argument eta must be a nonempty numeric vector 
+#46 without wt.nuis: ERROR Argument eta must be a nonempty numeric vector 
+#46 without lmer.df: ERROR Argument eta must be a nonempty numeric vector 
+#46 without type: ERROR Argument eta must be a nonempty numeric vector 
+#46 without mode: ok 
+#46 without bias.adjust: ERROR Argument eta must be a nonempty numeric vector 
+#46 without cov.reduce: ERROR Argument eta must be a nonempty numeric vector 
+#46 without cov.keep: ERROR Argument eta must be a nonempty numeric vector 
+#46 without by: ERROR Argument eta must be a nonempty numeric vector 
+#46 without sigma: ERROR Argument eta must be a nonempty numeric vector 
+#68 all: ERROR Argument eta must be a nonempty numeric vector 
+#68 without CIs: ERROR Argument eta must be a nonempty numeric vector 
+#68 without level: ERROR Argument eta must be a nonempty numeric vector 
+#68 without offset: ERROR Argument eta must be a nonempty numeric vector 
+#68 without df: ERROR Argument eta must be a nonempty numeric vector 
+#68 without type: ERROR Argument eta must be a nonempty numeric vector 
+#68 without regrid: ERROR Argument eta must be a nonempty numeric vector 
+#68 without mode: ok 
+#68 without bias.adjust: ERROR Argument eta must be a nonempty numeric vector 
+#68 without weights: ERROR Argument eta must be a nonempty numeric vector 
+#68 without cov.reduce: ERROR Argument eta must be a nonempty numeric vector 
+#68 without cov.keep: ERROR Argument eta must be a nonempty numeric vector 
+#68 without nuisance: ERROR Argument eta must be a nonempty numeric vector 
+#68 without sigma: ERROR Argument eta must be a nonempty numeric vector 
+Error in eigen(H, symmetric = TRUE, only.values = TRUE) : 
+  infinite or missing values in 'x'
+Calls: clm -> clm.fit.default -> conv.check -> eigen
+Execution halted

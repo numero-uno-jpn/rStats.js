@@ -346,7 +346,7 @@ describe("results with R's warnings of the fit only (R gives none of its own: ex
     expect(spectrum(lh).warnings).toEqual([]);
     expect(spectrum(lh, { method: "ar" }).warnings).toEqual([]);
     expect(handler).not.toHaveBeenCalled();
-    const freq = "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.";
+    const freq = "Seasonal models are not supported for data with frequency greater than 24, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.";
     const y = Array.from({ length: 70 }, (_, i) => 10 + Math.sin(i / 3) + (i % 7) / 10);
     const e = ets(y, { frequency: 52 });
     expect(forecastEts(e, { h: 2 }).warnings).toEqual([freq]);

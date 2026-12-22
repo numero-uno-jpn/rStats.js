@@ -786,7 +786,10 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    throw new RangeError("MM estimation does not support case weights");
  }
  if (method === "MM" && options.init !== undefined) {
-   throw new RangeError("MM estimation always uses its deterministic S-estimator start");
+   // R's rlm ignores init for method "MM" (its own S-estimator start is used whatever init is: "ls", "lts" or a vector give
+   // the same fit; experiments/w148/b7/11-rlm-mm-init.txt). Before 1.48.0 an init was refused here
+   options = { ...options };
+   delete options.init;
  }
  const k = options.k ?? 1.345, a = options.a ?? 2, b = options.b ?? 4;
  // MM's bisquare step keeps the S start's breakdown point only for c above the S estimator's k0 = 1.548 (MASS's

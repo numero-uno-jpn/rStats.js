@@ -1,0 +1,13 @@
+MANN -> ERROR: `model` must be a three-character string or the output of a previous call to `ets()`. 
+AA -> ERROR: `model` must be a three-character string or the output of a previous call to `ets()`. 
+MAdN -> ERROR: `model` must be a three-character string or the output of a previous call to `ets()`. 
+XXN -> ERROR: Invalid error type in `model`. 
+AAX -> ERROR: Invalid season type in `model`. 
+  warning: The ETS model must be non-seasonal, ignoring the specified seasonal component. 
+stlm AAA -> ETS(A,A,N) 
+  warning: The ETS model must be non-seasonal, ignoring the specified seasonal component. 
+stlm ZZZ -> ETS(M,A,N) 
+  warning: The ETS model must be non-seasonal, ignoring the specified seasonal component. 
+stlm MAdN -> ERROR: `model` must be a three-character string or the output of a previous call to `ets()`. 
+  warning: The ETS model must be non-seasonal, ignoring the specified seasonal component. 
+stlm MNA -> ETS(M,N,N) 

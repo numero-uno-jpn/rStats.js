@@ -146,7 +146,7 @@ export const KNOWN: KnownFuzz[] = [
   })),
   ...FITS.map((fn) => ({
     fn,
-    when: (c: FuzzCase) => observed(c).length <= 5 && (rFitFails(c) || c.r.error === undefined || c.r.error === "No ARIMA model able to be estimated" || c.r.error === "No suitable ARIMA model found"),
+    when: (c: FuzzCase) => observed(c).length <= 5 && (rFitFails(c) || c.r.error === undefined || /^No ARIMA model (able to be|could be) estimated\.?$/.test(c.r.error ?? "") || /^No suitable ARIMA model found\.?$/.test(c.r.error ?? "")),
     reason: "D1234 (NEW-ts-40, both): ARIMA fits of at most five values: the likelihood is flat or unbounded, so R's CSS start or optimiser fails or stops elsewhere than rStats.js's",
   })),
   ...["Arima", "auto.arima"].map((fn) => ({ fn, when: notWorse, reason: "D1034: R's optim stops short of the maximum likelihood (rStats.js's log-likelihood at least R's and the warnings the same, checked here)" })),
@@ -197,7 +197,7 @@ export const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "auto.arima",
-    when: (c) => ["max.p", "max.q", "maxSeasonalP", "maxSeasonalQ"].some((k) => (opt(c, k) ?? 0) < 0) && c.r.error === "No suitable ARIMA model found",
+    when: (c) => ["max.p", "max.q", "maxSeasonalP", "maxSeasonalQ"].some((k) => (opt(c, k) ?? 0) < 0) && /^No suitable ARIMA model found\.?$/.test(c.r.error ?? ""),
     reason: "D1246 (NEW-ts-49, design): negative maximum orders are 0 in rStats.js, which is R's choice in every probe (experiments/check1351-p2k-autoarima-probe1.txt) but not with every combination of options: with max.p and max.q -1 and allowmean false R finds no model; rStats.js fits the orders 0",
   },
   {

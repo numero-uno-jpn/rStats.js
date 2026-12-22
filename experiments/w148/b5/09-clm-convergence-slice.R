@@ -1,0 +1,7 @@
+library(ordinal)
+fm <- clm(rating ~ temp + contact, data = wine)
+cat("--- convergence\n"); cv <- convergence(fm); print(class(cv)); print(cv, digits = 8)
+cat("--- convergence info table (full precision)\n"); print(cv$info, digits = 15); print(names(cv)); print(cv$code); print(cv$messages)
+cat("--- slice\n"); sl <- slice(fm, lambda = 2, grid = 5); print(class(sl)); str(sl)
+cat("--- slice parm\n"); sl2 <- slice(fm, parm = "tempwarm", lambda = 3, grid = 7, quad.approx = FALSE); str(sl2)
+cat("--- slice by number\n"); sl3 <- slice(fm, parm = 5, lambda = 1, grid = 3); str(sl3)

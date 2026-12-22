@@ -19,7 +19,7 @@
 //
 // V is n × n (as in pbkrtest): the cost is about n² (q + p) for n rows and q random effects.
 
-import { lmer, lmerInternals, type LmerResult } from "./lmer.js";
+import { lmer, lmerInternals, withoutZeroWeightRows, type LmerResult } from "./lmer.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -49,6 +49,12 @@ export interface KenwardRoger extends DataUsageResult {
   W: number[][];
   /** The denominator df for the rows of L (ℓ = rank of L); NaN when they cannot be computed */
   ddf: (L: readonly (readonly number[])[]) => number;
+  /**
+   * Kenward and Roger's scaling λ of the F statistic of the rows of L (pbkrtest's `F.scaling`, by which lmerTest's
+   * `ddf = "Kenward-Roger"` multiplies the Wald F of the adjusted covariance); 1 for one row, NaN when it cannot be
+   * computed
+   */
+  fScaling: (L: readonly (readonly number[])[]) => number;
   /**
    * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of its
    * REML refit (an ML fit). pbkrtest gives none of its own here (experiments/emmeans123-lmer.json).
@@ -93,7 +99,9 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   let reml = fit;
   if (!internals.reml) reml = unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: true }));
   const ri = lmerInternals(reml);
-  const kr = kenwardRogerAt(ri.structure, ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
+  // (a weighted fit: its whitened structure, whose V is σ² I + Z'GZ' (Var(y') = W^½ Var(y) W^½), without the rows of
+  // weight 0: as rows of zeros they would be observations of σ² in the information)
+  const kr = kenwardRogerAt(withoutZeroWeightRows(ri.structure, ri.weights), ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
   kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
   reported("kenwardRoger", kr, fit);
   attachState(fit, CACHE, kr);
@@ -243,16 +251,17 @@ export function kenwardRogerAt(
   const unscale = (a: Mat): number[][] => a.map((row, i) => row.map((v, j) => (sigma2 * v) / (sx[i]! * sx[j]!)));
   const Wreal = W.map((row, i) => row.map((v, j) => v * params[i]!.toReal * params[j]!.toReal));
 
-  const ddf = (L0: readonly (readonly number[])[]): number => {
+  /** A1, A2 and ℓ of the rows of L (undefined where L Φ L' is not invertible) */
+  const moments = (L0: readonly (readonly number[])[]): { ell: number; A1: number; A2: number } | undefined => {
     // (a row of L as wide as the fixed effects, as pbkrtest's error: it gave NaN; 1.44.3)
     if (L0.some((row) => row.length !== sx.length)) throw new RangeError("non-conformable arguments");
     const L = L0.map((row) => row.map((v, j) => v / sx[j]!));
     const phi = phiDf;
     const ell = L.length;
-    if (ell === 0) return NaN;
+    if (ell === 0) return undefined;
     const LPL = mul(mul(L, phi), transpose(L));
     const inv = symInverse(LPL);
-    if (inv === undefined) return NaN;
+    if (inv === undefined) return undefined;
     const theta = mul(mul(transpose(L), inv), L);
     const TP = mul(theta, phi);
     const ThPhiPPhi = P.map((pi) => mul(mul(TP, pi), phi));
@@ -266,10 +275,18 @@ export function kenwardRogerAt(
         A2 += w * traceProduct(ThPhiPPhi[i]!, ThPhiPPhi[j]!);
       }
     }
-    return krDf(ell, A1, A2);
+    return { ell, A1, A2 };
+  };
+  const ddf = (L0: readonly (readonly number[])[]): number => {
+    const m = moments(L0);
+    return m === undefined ? NaN : krDf(m.ell, m.A1, m.A2);
+  };
+  const fScaling = (L0: readonly (readonly number[])[]): number => {
+    const m = moments(L0);
+    return m === undefined ? NaN : krScaling(m.ell, m.A1, m.A2);
   };
 
-  return { vcovAdj: unscale(phiA), vcov: unscale(phi), W: Wreal, ddf, warnings: [] };
+  return { vcovAdj: unscale(phiA), vcov: unscale(phi), W: Wreal, ddf, fScaling, warnings: [] };
 }
 
 /** tr(a b) */
@@ -280,6 +297,18 @@ function traceProduct(a: Mat, b: Mat): number {
     for (let j = 0; j < ai.length; j++) s += ai[j]! * b[j]![i]!;
   }
   return s;
+}
+
+/**
+ * Kenward and Roger's scaling λ of the Wald F statistic from A1, A2 and the rank ℓ (pbkrtest's `F.scaling`): λ = m /
+ * (E* (m − 2)) with m the denominator df and E* = 1 / (1 − A2 / ℓ); 1 for one row (the F test is then the t-test of
+ * the adjusted covariance)
+ */
+export function krScaling(ell: number, A1: number, A2: number): number {
+  if (ell === 1) return 1;
+  const m = krDf(ell, A1, A2);
+  const Estar = 1 / (1 - A2 / ell);
+  return m / (Estar * (m - 2));
 }
 
 /** Kenward and Roger's denominator df from A1, A2 and the rank ℓ */

@@ -1,0 +1,7 @@
+/Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/b3b/case-anova-445.json terms [ 'x', 'A', 'x:A' ] js SumSq [ 3.059173824888264, 0.6276336960198003, 1.7110158255305423 ] F [ 2.854260561586271, 0.2917103865739192, 0.7950617595755001 ] sigma2 1.0717920662394296 R SumSq [ '3.0591738244078992', '0.62763369631198518', '1.7110158260084094' ]
+   x scaling 1
+   A scaling 0.9962909255901399
+   x:A scaling 0.9960642951027698
+/Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/b3b/case-anova-396.json terms [ 'A', 'x', 'x:A' ] js SumSq [ 0.1427163124929535, NaN, NaN ] F [ 0.15472445476417473, NaN, NaN ] sigma2 0.4262550079135008 R SumSq [ '0.14271631222232592', 'NA', 'NA' ]
+   x scaling NaN
+   A scaling 0.9242401592063538

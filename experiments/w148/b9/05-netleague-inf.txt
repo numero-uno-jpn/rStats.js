@@ -1,0 +1,8 @@
+digits 0 : <A> <Inf [Inf; Inf]> <.> <Inf [Inf; Inf]> <B> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <C> 
+digits 1 : <A> <Inf [Inf; Inf]> <.> <Inf [Inf; Inf]> <B> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <C> 
+digits 2 : <A> <Inf [Inf; Inf]> <.> <Inf [Inf; Inf]> <B> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <Inf [Inf; Inf]> <C> 
+digits 4 : <A> <  Inf [Inf; Inf]> <.> <  Inf [Inf; Inf]> <B> <  Inf [Inf; Inf]> <  Inf [Inf; Inf]> <  Inf [Inf; Inf]> <C> 
+digits 6 : <A> <    Inf [Inf; Inf]> <.> <    Inf [Inf; Inf]> <B> <    Inf [Inf; Inf]> <    Inf [Inf; Inf]> <    Inf [Inf; Inf]> <C> 
+mixed digits 2 : <A> <Inf [ Inf;  Inf]> <.> <Inf [ Inf;  Inf]> <B> <1.65 [0.98; 2.78]> <Inf [ Inf;  Inf]> <1.65 [0.98; 2.78]> <C> 
+mixed digits 4 : <A> <  Inf [   Inf;    Inf]> <.> <  Inf [   Inf;    Inf]> <B> <1.6487 [0.9789; 2.7769]> <  Inf [   Inf;    Inf]> <1.6487 [0.9789; 2.7769]> <C> 
+underflow digits 4 : <A> <0.0000 [0.0000; 0.0000]> <.> <0.0000 [0.0000; 0.0000]> <B> <1.6487 [0.9789; 2.7769]> <0.0000 [0.0000; 0.0000]> <1.6487 [0.9789; 2.7769]> <C> 

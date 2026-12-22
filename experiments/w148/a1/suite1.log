@@ -1,0 +1,80 @@
+
+ RUN  v5.0.5 /Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w148a
+
+ ❯ test/differences.test.ts (8 tests | 1 failed) 1328ms
+   ❯ the differences database (8)
+     × the status pages and the viewer are current 169ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/differences.test.ts > the differences database > the status pages and the viewer are current
+AssertionError: expected '# Differences from R: status\n\nGener…' to be '# Differences from R: status\n\nGener…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -431,11 +431,10 @@
+  | D1393 | confirmed | classInt |  | classInt's fisher with breaks outside the data (classIntervals, 1.38.0): on small values (near 1e-5, with … |
+  | D1400 | confirmed | classInt, e1071 | R070 | classInt's bclust near 1e300 and 1e-300 (classIntervals, 1.38.0): near 1e300 its hclust stops twice on … |
+  | D1233 | suspected |  |  | The cross-correlation of one observation (ccf, acf; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term … |
+  | D1211 | suspected | ca |  | ca with nd in [0, 1) and caCoord of one dimension (ca, caCoord; 1.35.1): R's ca keeps one dimension (its 1:nd … |
+  | D1558 | suspected | ca |  | mjca's indicator analysis of a subset of categories (mjca with lambda "indicator" and subsetcat; 1.48.0): the … |
+- | D1559 | suspected | ca |  | mjca's Burt analysis of a subset of categories: the rows (mjca with lambda "Burt" and subsetcat; 1.48.0): the … |
+  | D1529 | suspected | ca |  | mjca's supplementary variables before an active one (mjca with supcol and lambda "adjusted" or "Burt" … |
+  | D1406 | suspected | MASS | R071, R074 | theta.ml's Newton steps leave the maximum of the likelihood (thetaMl, glmNb, 1.42.0): MASS's theta.ml starts … |
+  | D1407 | suspected | MASS | R072 | theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1 (thetaMl, thetaMd, thetaMm, 1.42.0) … |
+  | D1408 | suspected | MASS | R073 | theta.md returns 0 where the deviance stays below dfr (thetaMd, 1.42.0): with no overdispersion (the deviance … |
+  | D1409 | suspected | MASS | R075 | The negative binomial deviance of responses between 0 and 1 (negativeBinomial, glmNb, 1.42.0): MASS's … |
+@@ -503,10 +502,11 @@
+  | D0938 | suspected | splines | R061 | backSpline of a decreasing spline: R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js … |
+  | D0943 | suspected | base-r | R062 | R's free1way and options(contrasts): with Helmert contrasts set globally, R's permutation statistic is half … |
+  | D1224 | confirmed |  | R069 | predict of a periodic spline with deriv = −1 (1.35.1): R ends with "segfault from C stack overflow" (reported … |
+  | D1386 | confirmed | haven |  | readDta (1.37.0): %tC (milliseconds since 1960 counting UTC's leap seconds) has the leap seconds inserted … |
+  | D1388 | confirmed | haven |  | readDta (1.37.0): files haven 2.5.5 refuses are read: formats 120 and 121 (Stata 18's alias variables; an … |
++ | D1559 | suspected | ca |  | mjca's Burt analysis of a subset of categories: the rows (mjca with lambda "Burt" and subsetcat; 1.48.0): the … |
+
+  ## Needs attention
+
+  - R001 sent 2026-11-27: check for an answer (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
+  - R002 sent 2026-11-27: check for an answer (R (stats): Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls)
+@@ -609,11 +609,10 @@
+  - D1391 r-bug (confirmed) without a report: - **naiveBayes with a character predictor and laplace** (`naiveBayes`, 1.38.0): 
+  - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
+  - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
+  - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+  - D1558 r-bug (suspected) without a report: - **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` 
+- - D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
+  - D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
+  - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
+  - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
+  - D1525 r-bug (suspected) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO
+  - D1518 r-bug (suspected) without a report: - **rma without intercept: Q_E and τ² as if yi were centred** (`rma` with `inter
+@@ -641,6 +640,7 @@
+  - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
+  - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
+  - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
+  - D1506 r-bug (suspected) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count
+  - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon
++ - D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
+
+
+ ❯ test/differences.test.ts:26:45
+     24|   it("the status pages and the viewer are current", () => {
+     25|     const st = renderStatus(db);
+     26|     expect(readFileSync(STATUS_EN, "utf8")).toBe(st.en);
+       |                                             ^
+     27|     expect(readFileSync(STATUS_JA, "utf8")).toBe(st.ja);
+     28|     expect(readFileSync(VIEWER, "utf8")).toBe(renderViewer(db));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1162 passed | 1 skipped (1164)
+      Tests  1 failed | 13645 passed | 36 skipped (13682)
+   Start at  20:23:11
+   Duration  641.39s (tests 85%, import 11%, transform 3%)
+
+    Isolate  1164 workers spawned · ~88ms startup each (spawn + environment, per file)
+             at least ~14.51s faster with isolate: false — reuses workers across files instead of one per file
+
+exit 1

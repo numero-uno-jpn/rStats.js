@@ -75,7 +75,7 @@
                 }
               }
             ],
-            "tsType": "TailOptions & UniformParams",
+            "tsType": "(TailOptions & UniformParams) | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -83,6 +83,128 @@
         ],
         "tsSignature": "<T extends Vectorizable>(p: T, options?: TailOptions & UniformParams): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<TailOptions & UniformParams> | undefined",
+            "description": "- `min` and `max` (see {@link UniformParams}), `lowerTail` and `logP` (see {@link TailOptions}).",
+            "options": [
+              {
+                "id": "min",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 0,
+                "description": "Lower limit. Default `0`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "max",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "default": 1,
+                "description": "Upper limit. Default `1`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(p: T, options?: Recycled<TailOptions & UniformParams>): RecycledOut<T>",
+        "description": "Evaluate the uniform quantile function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

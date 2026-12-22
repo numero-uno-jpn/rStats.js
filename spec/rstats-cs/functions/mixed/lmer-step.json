@@ -1,0 +1,958 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.lmer-step",
+    "name": "lmerStep",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmerResult",
+            "description": "A result of {@link lmer} (the object it returned, not a copy).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-sonnet-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmerStepOptions | undefined",
+            "description": "`alphaRandom`, `alphaFixed`, `reduceRandom`, `reduceFixed`, `keep` (see {@link LmerStepOptions}).",
+            "options": [
+              {
+                "id": "alphaRandom",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "The level above which a random-effects term is eliminated (default 0.1; R's `alpha.random`).",
+                "conditional": "reduceRandom == true",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alphaRandom must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alphaFixed",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level above which a fixed-effects term is eliminated (default 0.05; R's `alpha.fixed`).",
+                "conditional": "reduceFixed == true",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alphaFixed must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "reduceRandom",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Eliminate random-effects terms (default `true`; R's `reduce.random`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "reduceFixed",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Eliminate fixed-effects terms (default `true`; R's `reduce.fixed`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "keep",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Fixed-effects terms never eliminated, such as `[\"A\"]` (R's `keep`).",
+                "conditional": "reduceFixed == true",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmerResult, options?: LmerStepOptions): LmerStepResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Backward elimination of the random-effects terms and then of the fixed-effects terms of a linear mixed model fitted\nby {@link lmer}: lmerTest's `step()`. The random part first: repeatedly the reduction of {@link ranova} with the\nlargest p-value is made while that p-value is above `alphaRandom`; then the fixed part: repeatedly the term with the\nlargest p-value of its Type III F-test (Satterthwaite's df), among the terms not contained in another term (and not\nin `keep`, and with a test), is dropped while it is above `alphaFixed`. The last step's tests of the terms not contained\nin another (those of `keep` and the aliased ones, NaN, too) are the table's rows with step 0. When no random-effects\nterm is left, the fixed terms are tested by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.",
+    "details": [
+      "Backward elimination as lmerTest's step(): the random-effects terms are eliminated first (likelihood-ratio tests of ranova), then the fixed-effects terms (F tests, Type III with Satterthwaite's degrees of freedom), each at its level, until no term can be removed.",
+      "The result lists the tables of the steps and the final model; terms of `keep` stay."
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "random",
+        "type": "typescript-type",
+        "tsType": "LmerStepRandomTable",
+        "description": "The backward elimination of the random-effects terms.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fixed",
+        "type": "typescript-type",
+        "tsType": "LmerStepFixedTable",
+        "description": "The backward elimination of the fixed-effects terms.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula of the final model (R's `get_model()`; the fixed terms first, then the random-effects terms).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "model",
+        "type": "typescript-type",
+        "tsType": "LmerResult | undefined",
+        "description": "The final model refitted by lmer, or undefined when no random-effects term is left (fit `formula` with lm).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages (none so far).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (none so far).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "alphaRandom is outside [0, 1]",
+        "message": "must be a number from 0 to 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1,
+                    5.2,
+                    5.8,
+                    7.1,
+                    8.3,
+                    9,
+                    9.7,
+                    11.2,
+                    12.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c",
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "alphaRandom": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has more random effects than observations",
+        "message": "number of observations (={n}) < number of random effects (={count}) for term ({term}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glmer.observations-below-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations are fewer than rank(Z)",
+        "message": "number of observations (={n}) < rank(Z) (={count}); the random-effects parameters are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer-anova.generic-names",
+        "when": "the supplied model names are not distinct so generic names are used",
+        "message": "failed to find model names, assigning generic names",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer-anova.mixed-reml",
+        "when": "the compared models mix REML and ML fits without refitting",
+        "message": "some models fit with REML = TRUE, some not",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer-test.rank-deficient-contrast",
+        "when": "the contrast matrix is rank deficient and the right-hand side is nonzero",
+        "message": "Contrast is rank deficient and test may be affected",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalue",
+        "when": "the Hessian of the fitted criterion has one negative eigenvalue",
+        "message": "Model failed to converge with {count} negative eigenvalue: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.negative-eigenvalues",
+        "when": "the Hessian of the fitted criterion has several negative eigenvalues",
+        "message": "Model failed to converge with {count} negative eigenvalues: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-random-effects",
+        "when": "check.nobs.vs.nRE is \"warning\" and a term has at least as many random effects as observations",
+        "message": "number of observations (={n}) <= number of random effects (={count}) for term ({term}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.observations-not-above-rank-z",
+        "when": "check.nobs.vs.rankZ is \"warning\" or \"warningSmall\" and the observations do not exceed rank(Z)",
+        "message": "number of observations (={n}) <= rank(Z) (={count}); the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lmer.reml-one-residual-df",
+        "when": "lmer under REML with one residual degree of freedom (n - p = 1) and at least one random-effect parameter",
+        "message": "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.boundary-singular-fit",
+        "when": "check.conv.singular is \"warning\" and a random-effect parameter is at its boundary",
+        "message": "boundary (singular) fit: see help('isSingular')",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.few-grouping-levels",
+        "when": "check.nlev.gtreq.5 is \"warning\" and a grouping factor has fewer than 5 levels",
+        "message": "grouping factors with < 5 sampled levels may give unreliable estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.levels-not-below-observations",
+        "when": "check.nobs.vs.nlev is \"warning\" and a grouping factor has as many levels as there are observations",
+        "message": "number of levels of each grouping factor must be < number of observations (problems: {names})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-rescaled",
+        "when": "check.scaleX is \"warn+rescale\" and predictors have very different scales",
+        "message": "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.predictor-scale-warning",
+        "when": "predictor variables differ greatly in scale",
+        "message": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-columns",
+        "when": "check.rankX is \"warn+drop.cols\" and several columns of the fixed-effects matrix are aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping {count} columns / coefficients",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.rank-deficient-one-column",
+        "when": "check.rankX is \"warn+drop.cols\" and one column of the fixed-effects matrix is aliased",
+        "message": "fixed-effect model matrix is rank deficient so dropping 1 column / coefficient",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.mixed.single-level-grouping",
+        "when": "check.nlev.gtr.1 is \"warning\" and a grouping factor has only one level",
+        "message": "grouping factors must have > 1 sampled level",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Mixed model fit",
+        "help": "A result of {@link lmer} (the object it returned, not a copy).",
+        "localized": {
+          "ja": {
+            "label": "混合モデルの当てはめ",
+            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.alphaRandom",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Random-effects alpha",
+        "help": "The level above which a random-effects term is eliminated (default 0.1; R's `alpha.random`).",
+        "localized": {
+          "ja": {
+            "label": "変量効果の有意水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.alphaFixed",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Fixed-effects alpha",
+        "help": "The level above which a fixed-effects term is eliminated (default 0.05; R's `alpha.fixed`).",
+        "localized": {
+          "ja": {
+            "label": "固定効果の有意水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.reduceRandom",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Reduce random terms",
+        "help": "Eliminate random-effects terms (default `true`; R's `reduce.random`).",
+        "localized": {
+          "ja": {
+            "label": "変量効果の項を削減"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.reduceFixed",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Reduce fixed terms",
+        "help": "Eliminate fixed-effects terms (default `true`; R's `reduce.fixed`).",
+        "localized": {
+          "ja": {
+            "label": "固定効果の項を削減"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.keep",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Terms to keep",
+        "help": "Fixed-effects terms never eliminated, such as `[\"A\"]` (R's `keep`).",
+        "localized": {
+          "ja": {
+            "label": "残す項"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-sonnet-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lmerStep",
+      "source": "src/models/lmerStep.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst data = {\n  y: [3.1, 4.0, 5.2, 6.8, 7.1, 8.3, 2.2, 3.5, 3.9, 5.9, 6.1, 7.4],\n  x: [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],\n  g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"],\n};\nlmerStep(lmer(\"y ~ x + (1 | g)\", data)).formula; // \"y ~ x + (1 | g)\"\n```"
+      ],
+      "returns": [
+        "The two tables, the final formula and model."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/lmerStep148.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/lmerTestMore.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/lmerStep148.test.ts",
+        "fixture": "test/fixtures/lmerTestMore.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

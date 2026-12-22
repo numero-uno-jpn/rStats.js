@@ -17,6 +17,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { gammaInc, gammaIncBoth } from "../special/igam.js";
@@ -292,6 +293,8 @@ export function qgamma1(p: number, shape: number, scale: number, lowerTail: bool
  *
  * @throws RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
  * @param options - `rate` or `scale` (see {@link GammaParams}) and `log` (see {@link DensityOptions}).
@@ -305,12 +308,19 @@ export function qgamma1(p: number, shape: number, scale: number, lowerTail: bool
  *
  * @category Distributions
  */
-export function dgamma<T extends Vectorizable>(
+export function dgamma<T extends Vectorizable>(x: T, shape: number, options?: GammaParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dgamma<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<GammaParams & DensityOptions>): RecycledOut<T>;
+export function dgamma(x: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & DensityOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
+  return recycleDpq(dgammaScalar, x, [shape], options);
+}
+
+function dgammaScalar<T extends Vectorizable>(
   x: T,
   shape: number,
   options: GammaParams & DensityOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
@@ -323,6 +333,8 @@ export function dgamma<T extends Vectorizable>(
  * Distribution function of the gamma distribution. Equivalent to R's `pgamma(q, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, log.p = FALSE)`.
  *
  * @throws RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
@@ -338,12 +350,19 @@ export function dgamma<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pgamma<T extends Vectorizable>(
+export function pgamma<T extends Vectorizable>(q: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pgamma<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
+export function pgamma(q: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
+  return recycleDpq(pgammaScalar, q, [shape], options);
+}
+
+function pgammaScalar<T extends Vectorizable>(
   q: T,
   shape: number,
   options: GammaParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
@@ -356,6 +375,8 @@ export function pgamma<T extends Vectorizable>(
  * Quantile function of the gamma distribution. Equivalent to R's `qgamma(p, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, log.p = FALSE)`.
  *
  * @throws RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param shape - Shape parameter.
@@ -370,12 +391,19 @@ export function pgamma<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qgamma<T extends Vectorizable>(
+export function qgamma<T extends Vectorizable>(p: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qgamma<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
+export function qgamma(p: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
+  checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
+  return recycleDpq(qgammaScalar, p, [shape], options);
+}
+
+function qgammaScalar<T extends Vectorizable>(
   p: T,
   shape: number,
   options: GammaParams & TailOptions = {},
 ): VectorResult<T> {
-  checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs

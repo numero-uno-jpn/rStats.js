@@ -37,9 +37,9 @@
           {
             "id": "m",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Number of observations in the first sample.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "constraints": [],
@@ -56,9 +56,9 @@
           {
             "id": "n",
             "position": 3,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Number of observations in the second sample.",
             "constraints": [
               {
@@ -85,7 +85,7 @@
             }
           }
         ],
-        "tsSignature": "(nn: number, m: number, n: number): number[]",
+        "tsSignature": "(nn: number, m: Vectorizable, n: Vectorizable): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -95,7 +95,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the distribution of the Wilcoxon rank sum statistic.\nEquivalent to R's `rwilcox()`.",
+    "summary": "Random numbers from the distribution of the Wilcoxon rank sum statistic.\nEquivalent to R's `rwilcox()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The parameters nn, m and n are converted with naNumber before validation.",
       "Invalid parameters do not throw in every case; the function returns NaN values as documented in @returns.",
@@ -304,7 +304,8 @@
   "verification": {
     "tests": [
       "test/random.test.ts",
-      "test/rev12.test.ts"
+      "test/rev12.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

@@ -40,7 +40,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "LmerPredictOptions | undefined",
-            "description": "`newdata`, `reForm`, `allowNewLevels`, `randomOnly`, `type` and `seFit` (see {@link LmerPredictOptions}).",
+            "description": "`newdata`, `reForm`, `allowNewLevels`, `randomOnly`, `type`, `seFit` and `newoffset` (see {@link LmerPredictOptions}).",
             "options": [
               {
                 "id": "newdata",
@@ -162,6 +162,25 @@
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newoffset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+                "description": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to the fit as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`. (R's predict ignores the `offset` argument of\nthe fit for new data, and has no `newoffset`: D0565.)",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -772,6 +791,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newoffset",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Offset of the new rows",
+        "help": "The offset of the rows of `newdata` (one number per row; default all 0) when the fit's offset was given as an\narray (or not at all); an offset given to the fit as a column name is read from that column of `newdata` instead,\nand `newoffset` is then a RangeError, as it is without `newdata`. (R's predict ignores the `offset` argument of\nthe fit for new data, and has no `newoffset`: D0565.)",
+        "localized": {
+          "ja": {
+            "label": "新しい行のオフセット"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -815,6 +855,7 @@
       "test/formula122edge2.test.ts",
       "test/fuzz1351-gaps-mixed.test.ts",
       "test/glmerEdgeNumeric.test.ts",
+      "test/lmerWeights148.test.ts",
       "test/mixed1443.test.ts",
       "test/mixedPredict.test.ts"
     ],

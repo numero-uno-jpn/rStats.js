@@ -37,9 +37,9 @@
           {
             "id": "size",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Target number of successes (dispersion parameter; need not be an integer).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -58,13 +58,13 @@
             "position": 3,
             "type": "typescript-type",
             "required": true,
-            "tsType": "{ prob?: number; mu?: number; }",
+            "tsType": "{ prob?: Vectorizable; mu?: Vectorizable; }",
             "options": [
               {
                 "id": "prob",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -81,9 +81,9 @@
               },
               {
                 "id": "mu",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -111,7 +111,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, size: number, options: { prob?: number; mu?: number; }): number[]",
+        "tsSignature": "(n: number, size: Vectorizable, options: { prob?: Vectorizable; mu?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -121,7 +121,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the negative binomial distribution. Equivalent to R's `rnbinom()`.",
+    "summary": "Random numbers from the negative binomial distribution. Equivalent to R's `rnbinom()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "Exactly one of options.prob and options.mu must be given; the two options select the success-probability and mean parameterisations.",
       "A fractional n is truncated to an integer count, as in R.",
@@ -345,7 +345,8 @@
       "test/debug144-na-options.test.ts",
       "test/random.test.ts",
       "test/review21.test.ts",
-      "test/review50.test.ts"
+      "test/review50.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

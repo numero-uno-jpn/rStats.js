@@ -17,6 +17,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
 import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
@@ -424,6 +425,8 @@ function which(options: NegBinomialParams): { kind: "prob"; v: number } | { kind
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).
  * @param options - `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required) and `log` (see {@link DensityOptions}).
@@ -437,12 +440,19 @@ function which(options: NegBinomialParams): { kind: "prob"; v: number } | { kind
  *
  * @category Distributions
  */
-export function dnbinom<T extends Vectorizable>(
+export function dnbinom<T extends Vectorizable>(x: T, size: number, options: NegBinomialParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dnbinom<T extends Vectorizable>(x: T, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): RecycledOut<T>;
+export function dnbinom(x: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & DensityOptions>): number | number[] | Float64Array {
+  checkOptions(options, DNBINOM_KEYS, "dnbinom"); // generated: option-keys.mjs
+  return recycleDpq(dnbinomScalar, x, [size], options);
+}
+
+function dnbinomScalar<T extends Vectorizable>(
   x: T,
   size: number,
   options: NegBinomialParams & DensityOptions,
 ): VectorResult<T> {
-  checkOptions(options, DNBINOM_KEYS, "dnbinom"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
@@ -460,6 +470,8 @@ export function dnbinom<T extends Vectorizable>(
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).
  * @param options - `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -473,12 +485,19 @@ export function dnbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pnbinom<T extends Vectorizable>(
+export function pnbinom<T extends Vectorizable>(q: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function pnbinom<T extends Vectorizable>(q: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
+export function pnbinom(q: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  checkOptions(options, PNBINOM_KEYS, "pnbinom"); // generated: option-keys.mjs
+  return recycleDpq(pnbinomScalar, q, [size], options);
+}
+
+function pnbinomScalar<T extends Vectorizable>(
   q: T,
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  checkOptions(options, PNBINOM_KEYS, "pnbinom"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
@@ -496,6 +515,8 @@ export function pnbinom<T extends Vectorizable>(
  *
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param size - Target number of successes (need not be an integer).
  * @param options - `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).
@@ -509,12 +530,19 @@ export function pnbinom<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qnbinom<T extends Vectorizable>(
+export function qnbinom<T extends Vectorizable>(p: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qnbinom<T extends Vectorizable>(p: T, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): RecycledOut<T>;
+export function qnbinom(p: Vectorizable, size: RecycledParam, options: Recycled<NegBinomialParams & TailOptions>): number | number[] | Float64Array {
+  checkOptions(options, QNBINOM_KEYS, "qnbinom"); // generated: option-keys.mjs
+  return recycleDpq(qnbinomScalar, p, [size], options);
+}
+
+function qnbinomScalar<T extends Vectorizable>(
   p: T,
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  checkOptions(options, QNBINOM_KEYS, "qnbinom"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs

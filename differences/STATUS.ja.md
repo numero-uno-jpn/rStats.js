@@ -2,68 +2,68 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1554 件 (箇条書き 1112、表の行 442)、報告 79 件。
+項目 1592 件 (箇条書き 1150、表の行 442)、報告 84 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 234 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 406 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 134 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 648 | rStats.js の設計上の選択 |
-| `matched` | 62 | R に合わせたもの (R の癖も含む) |
+| `r-inaccurate` | 239 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 411 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 144 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 659 | rStats.js の設計上の選択 |
+| `matched` | 67 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
-| `note` | 35 | 背景の説明 |
+| `note` | 37 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1407 | 該当しない |
-| `suspected` | 86 | 疑い |
-| `confirmed` | 53 | 確定 |
+| `n/a` | 1431 | 該当しない |
+| `suspected` | 94 | 疑い |
+| `confirmed` | 60 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
-| `undecided` | 1 | 調査中 |
+| `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1554 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1592 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| R が不正確で、rStats.js のほうが真値に近い場合 | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
+| R が不正確で、rStats.js のほうが真値に近い場合 | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 309 | 13 | 28 | 16 | 236 | 5 | 1 | 10 |
+| 意図的な違い | 326 | 14 | 32 | 23 | 238 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
-| 未対応 | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
+| 未対応 | 31 |  |  | 1 | 17 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | パラメトリック生存時間回帰 | 11 |  |  |  | 10 |  |  | 1 |
 | 試験デザインの標本サイズと検出力 | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
-| 混合モデルの confint と simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
-| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 12 |  | 2 | 1 | 8 | 1 |  |  |
+| 混合モデルの confint と simulate | 21 | 4 | 7 | 3 | 7 |  |  |  |
+| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 13 |  | 2 | 2 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
-| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 30 |  | 3 | 3 | 20 | 1 | 1 | 2 |
+| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 33 |  | 4 | 5 | 20 | 1 | 1 | 2 |
 | 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | 逆確率重み付け (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
 | 多項ロジスティック回帰 (1.14.0) | 8 |  |  |  | 8 |  |  |  |
 | 変数選択 (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | 媒介分析と調整分析 (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
-| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
+| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 41 | 4 | 9 | 4 | 20 | 4 |  |  |
 | 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 59 | 3 | 8 | 12 | 28 | 1 | 1 | 6 |
+| 時系列とメタ分析 (1.20.0) | 65 | 5 | 8 | 12 | 30 | 3 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
-| モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
+| モデル式 (1.22.0) | 7 |  | 1 |  | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
-| 推定周辺平均の続き (1.24.0) | 14 |  | 4 | 2 | 7 |  | 1 |  |
+| 推定周辺平均の続き (1.24.0) | 16 |  | 4 | 2 | 8 |  | 1 | 1 |
 | 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
-| メタ分析の続き (1.27.0) | 50 | 10 | 10 | 2 | 21 | 3 | 2 | 2 |
+| メタ分析の続き (1.27.0) | 52 | 10 | 10 | 2 | 23 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 25 | 5 | 4 | 4 | 11 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 23 |  | 2 | 7 | 12 |  | 1 | 1 |
@@ -78,31 +78,31 @@
 
 | 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| 確率分布 (`distributions`) | 205 | 85 | 63 | 7 | 41 | 7 | 1 | 1 |
-| 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
-| 特殊関数 (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 66 | 8 | 21 | 3 | 28 | 5 |  | 1 |
-| データフレーム (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
+| 確率分布 (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
+| 乱数 (`random-numbers`) | 45 |  | 15 |  | 26 |  | 3 | 1 |
+| 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
+| 記述統計 (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
+| データフレーム (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | データファイル (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| 検定 (`hypothesis-tests`) | 187 | 40 | 47 | 21 | 66 | 10 | 1 | 2 |
+| 検定 (`hypothesis-tests`) | 191 | 41 | 47 | 22 | 67 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 30 | 4 | 7 | 1 | 16 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
-| 一般化線形モデル (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
+| 一般化線形モデル (`generalized-linear-models`) | 93 | 11 | 30 | 8 | 33 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| 回帰 (`regression`) | 141 | 15 | 31 | 4 | 77 | 6 | 2 | 6 |
-| 混合モデル (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
-| 生存時間解析 (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
-| メタ分析 (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
-| 推定周辺平均 (`estimated-marginal-means`) | 49 | 6 | 11 | 4 | 22 |  | 5 | 1 |
+| 回帰 (`regression`) | 143 | 16 | 31 | 4 | 77 | 7 | 1 | 7 |
+| 混合モデル (`mixed-models`) | 95 | 8 | 23 | 12 | 46 |  | 3 | 3 |
+| 生存時間解析 (`survival-analysis`) | 121 | 5 | 28 | 9 | 72 | 1 | 4 | 2 |
+| メタ分析 (`meta-analysis`) | 83 | 14 | 14 | 5 | 39 | 6 | 2 | 3 |
+| 推定周辺平均 (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
-| 多変量解析 (`multivariate-analysis`) | 65 | 4 | 12 | 11 | 29 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
-| 平滑化 (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
-| 描画用のデータ (`plot-data`) | 19 |  | 2 | 1 | 14 |  | 2 |  |
-| 線形代数 (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
+| 多変量解析 (`multivariate-analysis`) | 68 | 4 | 13 | 13 | 29 | 3 | 1 | 5 |
+| 時系列 (`time-series`) | 85 | 9 | 8 | 21 | 36 | 4 |  | 7 |
+| 平滑化 (`smoothing`) | 41 | 1 | 5 | 12 | 20 |  | 1 | 2 |
+| 描画用のデータ (`plot-data`) | 20 |  | 2 | 1 | 15 |  | 2 |  |
+| 線形代数 (`linear-algebra`) | 59 | 3 | 22 | 1 | 21 | 8 | 2 | 2 |
+| 数値計算 (`numerical-methods`) | 76 | 4 | 34 | 14 | 13 | 8 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -112,47 +112,47 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 459 | 59 | 112 | 40 | 221 | 13 | 6 | 8 |
-| `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
-| `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `emmeans` | 40 | 7 | 10 | 3 | 16 |  | 3 | 1 |
-| `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
-| `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
+| `base-r` | 462 | 62 | 112 | 39 | 220 | 13 | 8 | 8 |
+| `lme4` | 68 | 9 | 13 | 8 | 33 |  | 3 | 2 |
+| `emmeans` | 45 | 7 | 11 | 4 | 17 |  | 4 | 2 |
+| `metafor` | 43 | 11 | 9 | 2 | 15 | 6 |  |  |
+| `MASS` | 34 | 4 | 10 | 5 | 11 | 2 | 1 | 1 |
+| `survival` | 28 | 1 | 9 | 4 | 11 |  | 2 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
+| `forecast` | 24 | 2 | 1 | 7 | 9 | 3 |  | 2 |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
-| `pROC` | 18 | 3 | 2 | 3 | 9 |  | 1 |  |
+| `pROC` | 20 | 4 | 2 | 3 | 10 |  | 1 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
 | `PMCMRplus` | 16 | 1 | 5 | 2 | 6 | 1 | 1 |  |
-| `geepack` | 14 | 1 | 3 | 1 | 6 | 2 | 1 |  |
+| `lmerTest` | 15 |  | 5 | 3 | 6 |  | 1 |  |
+| `ordinal` | 15 | 1 | 4 | 3 | 5 |  | 1 | 1 |
+| `geepack` | 14 | 1 | 3 | 1 | 6 | 3 |  |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `forecast` | 12 |  |  | 4 | 5 | 1 |  | 2 |
-| `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
-| `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
-| `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
+| `ca` | 11 |  | 3 | 4 | 2 |  | 1 | 1 |
+| `sandwich` | 11 | 1 |  |  | 10 |  |  |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
-| `ca` | 9 |  | 3 | 2 | 2 |  | 1 | 1 |
+| `netmeta` | 10 |  | 1 |  | 9 |  |  |  |
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
-| `netmeta` | 9 |  | 1 |  | 8 |  |  |  |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
+| `numDeriv` | 8 |  | 3 |  | 4 |  | 1 |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
 | `clinfun` | 7 | 4 | 1 | 1 | 1 |  |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
 | `irr` | 7 | 2 | 1 |  | 4 |  |  |  |
-| `numDeriv` | 7 |  | 3 |  | 3 |  | 1 |  |
 | `timeROC` | 7 |  | 1 |  | 6 |  |  |  |
 | `betareg` | 6 |  | 2 |  | 3 |  | 1 |  |
 | `expm` | 6 | 1 | 3 | 1 | 1 |  |  |  |
@@ -167,12 +167,12 @@
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
+| `outliers` | 4 | 1 |  | 2 | 1 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
-| `quantreg` | 4 | 1 |  |  |  |  | 1 | 2 |
+| `quantreg` | 4 | 1 |  |  |  | 1 |  | 2 |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
-| `outliers` | 3 | 1 |  | 1 | 1 |  |  |  |
 | `powerSurvEpi` | 3 | 1 | 1 | 1 |  |  |  |  |
 | `WebPower` | 3 | 1 | 1 |  | 1 |  |  |  |
 | `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
@@ -182,7 +182,7 @@
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
-| `survey` | 2 |  |  |  | 1 |  | 1 |  |
+| `survey` | 2 |  |  |  | 1 | 1 |  |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
 | `tseries` | 2 |  |  |  | 1 | 1 |  |  |
 | `BradleyTerry2` | 1 |  | 1 |  |  |  |  |  |
@@ -199,27 +199,27 @@
 
 | 性質 | 件数 | 意味 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
-| `tail` | 105 | 遠い裾と非常に小さい確率 | 54 | 26 | 6 | 19 |  |  |  |
-| `cancellation` | 87 | 引き算や近い値による桁落ち | 39 | 16 | 3 | 20 | 3 |  | 6 |
-| `overflow` | 325 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 65 | 2 |  | 4 |
-| `scale` | 174 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 101 | 1 | 47 |  |  | 2 |
-| `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 246 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 63 | 21 | 118 | 10 | 2 | 13 |
-| `missing` | 160 | 欠測値 (データの NA・NaN) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
+| `tail` | 107 | 遠い裾と非常に小さい確率 | 55 | 26 | 6 | 19 |  | 1 |  |
+| `cancellation` | 88 | 引き算や近い値による桁落ち | 39 | 16 | 3 | 20 | 3 |  | 7 |
+| `overflow` | 327 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 67 | 2 |  | 4 |
+| `scale` | 176 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 102 | 2 | 47 |  |  | 2 |
+| `ties` | 72 | 同順位 | 5 | 12 | 9 | 34 | 6 | 3 | 3 |
+| `degenerate` | 257 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 21 | 64 | 24 | 119 | 13 | 1 | 15 |
+| `missing` | 167 | 欠測値 (データの NA・NaN) | 2 | 59 | 17 | 76 | 11 |  | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
-| `convergence` | 240 | 反復と最適化: 止まる所、最大点、初期値 | 48 | 51 | 17 | 96 | 11 | 3 | 14 |
-| `random` | 120 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
-| `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
-| `large` | 71 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  |  |
-| `interface` | 111 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 73 | 4 | 4 |  |
-| `output` | 218 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
-| `intervals` | 148 | 信頼区間と予測区間 | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
-| `p-values` | 100 | p 値と検定統計量 | 20 | 15 | 12 | 47 | 6 |  |  |
-| `r-version` | 70 | R やパッケージの版による | 26 | 11 | 15 | 12 | 4 |  | 2 |
+| `validation` | 221 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
+| `convergence` | 248 | 反復と最適化: 止まる所、最大点、初期値 | 50 | 52 | 17 | 99 | 11 | 4 | 15 |
+| `random` | 134 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 12 | 19 | 15 | 75 | 3 | 8 | 2 |
+| `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
+| `large` | 73 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 40 | 1 |  | 1 |
+| `interface` | 122 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 8 | 77 | 5 | 9 |  |
+| `output` | 230 | メッセージ、警告、表示、ラベル | 7 | 43 | 18 | 137 | 10 | 5 | 10 |
+| `intervals` | 154 | 信頼区間と予測区間 | 18 | 36 | 20 | 63 | 9 | 6 | 2 |
+| `p-values` | 101 | p 値と検定統計量 | 20 | 15 | 13 | 47 | 6 |  |  |
+| `r-version` | 73 | R やパッケージの版による | 26 | 11 | 17 | 13 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 155 | 重み (ケース・度数・抽出) | 11 | 39 | 11 | 77 | 9 | 5 | 3 |
+| `weights` | 167 | 重み (ケース・度数・抽出) | 11 | 40 | 16 | 79 | 11 | 7 | 3 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -238,9 +238,9 @@
 | 1.20.0 | 18 | 2 |  | 7 | 7 | 1 | 1 |  |
 | 1.21.0 | 13 | 1 |  |  | 11 |  | 1 |  |
 | 1.22.0 | 6 |  | 1 |  | 3 | 1 | 1 |  |
-| 1.23.0 | 9 |  | 1 |  | 7 |  | 1 |  |
+| 1.23.0 | 8 |  | 1 |  | 7 |  |  |  |
 | 1.24.0 | 7 |  | 1 | 1 | 5 |  |  |  |
-| 1.25.0 | 12 |  |  |  | 11 |  | 1 |  |
+| 1.25.0 | 11 |  |  |  | 11 |  |  |  |
 | 1.26.0 | 11 | 2 | 2 | 1 | 6 |  |  |  |
 | 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |  |
 | 1.28.0 | 7 | 1 | 1 |  | 4 |  | 1 |  |
@@ -249,8 +249,8 @@
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
 | 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
-| 1.34.0 | 52 | 6 | 9 | 3 | 26 | 1 | 1 | 6 |
-| 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
+| 1.34.0 | 52 | 6 | 9 | 3 | 26 | 2 |  | 6 |
+| 1.34.1 | 40 | 16 | 14 | 4 | 4 | 1 | 1 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
 | 1.35.1 | 300 | 43 | 90 | 35 | 107 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
@@ -258,7 +258,7 @@
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
 | 1.38.1 | 1 | 1 |  |  |  |  |  |  |
 | 1.41.1 | 1 |  |  |  |  |  |  | 1 |
-| 1.42.0 | 14 | 2 | 3 | 4 | 4 |  | 1 |  |
+| 1.42.0 | 14 | 2 | 3 | 4 | 4 | 1 |  |  |
 | 1.42.1 | 1 |  |  |  | 1 |  |  |  |
 | 1.43.0 | 3 |  |  | 1 |  | 2 |  |  |
 | 1.44.0 | 6 | 1 | 3 |  | 2 |  |  |  |
@@ -270,7 +270,8 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 68 | 9 | 13 | 14 | 18 | 8 | 2 | 4 |
+| 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
+| 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -282,14 +283,14 @@
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 送付済み | 2026-11-29 | 2026-12-15 | D0866 |
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 修正しない | 2026-11-30 | 2026-12-15 | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | 送付済み | 2026-11-27 | 2026-12-15 | D0804 |
-| R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 取り下げ |  | 2026-12-01 | D0804 |
+| R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 取り下げ |  | 2026-12-21 | D0804 |
 | [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | 修正済み | 2026-11-27 | 2026-12-21 | D0801 |
-| R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-01 | D0805 |
+| R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-21 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
 | [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | 送付済み | 2026-12-01 | 2026-12-15 | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | 送付済み | 2026-11-20 | 2026-12-15 |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 取り下げ |  | 2026-12-01 | D0803 |
-| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-01 | D0807 |
+| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-21 | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 文案あり |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 文案あり |  | 2026-11-30 | D0071 |
@@ -315,7 +316,7 @@
 | R037 | R (stats) | integrate over reversed infinite ranges: integrate | 文案あり |  | 2026-11-30 | D0374 |
 | R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 文案あり |  | 2026-11-30 | D0658, D0660, D0661 |
 | R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 文案あり |  | 2026-11-30 | D0663 |
-| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 取り下げ |  | 2026-12-01 | D0805 |
+| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 取り下げ |  | 2026-12-21 | D0805 |
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | 文案あり |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 文案あり |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 修正済み | 2026-11-09 | 2026-12-07 | D0061 |
@@ -355,6 +356,11 @@
 | R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | 文案あり |  |  | D1219 |
 | R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  |  | D1472 |
 | [R079](https://github.com/therneau/survival/issues/353) | survival | coxph: Wald test silently drops a covariate measured in large units, but still reports df = k | 受理・議論中 | 2026-11-15 | 2026-12-15 | D0274 |
+| R080 | emmeans | emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale | 候補 |  |  | D1548 |
+| R081 | emmeans | emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged | 候補 |  |  | D1548 |
+| R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | 候補 |  |  | D1554 |
+| R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | 候補 |  |  | D1549 |
+| R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | 文案あり |  |  | D1564 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -370,7 +376,7 @@
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
 | D0071 | 確定 | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
 | D0078 | 確定 | base-r |  | wilcox.test(x, conf.int = TRUE) (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) — 下端を P(V > v) <= alpha' … |
-| D0079 | 確定 | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) の正確法で、同順位がある場合 (R 4.6 の条件付き区間) — 最初や最後の差にある端の裾を 0 … |
+| D0079 | 確定 | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) および一標本の wilcox.test(x, conf.int = TRUE)、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) … |
 | D0086 | 確定 | dunn.test | R020 | 同順位の p 値がある dunn.test の段階的な調整 (holm、hs、hochberg、bh、by) — 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (holm で … |
 | D0087 | 確定 |  | R021 | IRLS のステップで deviance が増える glm (すべての重みが 1000 の binomial の y ~ x) — glm.fit はそのステップを受け入れる。deviance は … |
 | D0101 | 確定 |  | R022 | 重み 0 の行がある gaussian glm の AIC — Inf。family の aic がその行の重みの log(0) を取り、n にも数える — その行は尤度に入れない (すべての … |
@@ -378,7 +384,7 @@
 | D0106 | 確定 |  | R024 | optim(method = "CG") — cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 … |
 | D1025 | 確定 | base-r |  | rma(yi, vi, mods = x, intercept = FALSE) — QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769 … |
 | D0134 | 確定 | nortest | R025 | nortest の pearson.test で、pnorm が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 — その値は k + 1 番目の区間になり、tabulate … |
-| D0135 | 調査中 | psych | R026 | psych の omega (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) — fa は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 … |
+| D0135 | 確定 | psych | R026 | psych の omega (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) — fa は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 … |
 | D0136 | 確定 | psych | R026 | 項目の相関行列が特異な場合の psych の alpha (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) — G6 を smc から求める。擬似逆行列と [0, 1] … |
 | D0192 | 確定 |  | R027 | qbinom(-1e10, 1e5, 0.01, log.p = TRUE) — 37 (探索が途中で止まる) — 0 (F(0) ≈ e^-1005 は e^-1e10 を超える) |
 | D0220 | 確定 |  | R028 | qhyper(1 - 1e-15, 1e4, 1e5, 5000) — 5000 — 617 (定義どおり) |
@@ -406,6 +412,13 @@
 | D1263 | 疑い | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
 | D1274 | 疑い | glmnet |  | 係数の上下限が 0 の glmnet と、短い分割パスでの cv.glmnet (glmnet、cvGlmnet; 1.35.1): ある列の限界がちょうど 0 のとき、R はパスを fdev で終えず (fdev … |
 | D1296 | 疑い |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
+| D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
+| D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
+| D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
+| D1570 | 疑い | emmeans, lmerTest |  | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
+| D1573 | 確定 | lme4 |  | 重みつき lmer のセミパラメトリック・ブートストラップ (type: "semiparametric" の bootMerLmer; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r … |
+| D1576 | 疑い | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
+| D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 疑い | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
 | D1505 | 疑い | base-r |  | QUADPACK が早く止まる所の integrate のメッセージ (integrate; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = … |
@@ -416,9 +429,11 @@
 | D0661 | 確定 | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
 | D0663 | 確定 | exact2x2 | R039 | errbound = 0 の powerPaired2x2: exact2x2 の値は正確な検出力ではありません (pb = 0.5、pc = 0.3、 npairs = 40 で … |
 | D1076 | 疑い | powerSurvEpi |  | パイロットデータの powerCT と ssizeCT (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / … |
+| D1590 | 確定 | base-r, lme4 |  | 変量効果の sd の境界付近でのプロファイルの区間の端 (confintLmer、sig01、1.48.0): lme4 は粗い格子のプロファイル点を通るスプラインで補間します。オフセット付きの 4 群の当てはめ (y … |
 | D1051 | 疑い | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 疑い | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 疑い | lme4 |  | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
+| D1564 | 確定 | outliers | R084 | Grubbs の検定の両側の p 値 (grubbsTest、twoSided: true、1.48.0。rStats Studio の 1.47.0 への意見から): outliers の … |
 | D1328 | 疑い | PMCMRplus |  | 段階的減少の傾向検定での最初の用量の置換 p 値 (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js … |
 | D1208 | 疑い | base-r |  | オフセット 1e8 で群内で定数の応答の manova (manova, 1.35.1): R の残差のランクの判定は丸めの範囲にあり (1e8 では 35 回の判定のうち 3 … |
 | D1209 | 疑い |  |  | 空の宣言された水準があり、すべての水準に事前確率を与える lda (lda, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 … |
@@ -431,6 +446,8 @@
 | D1400 | 確定 | classInt, e1071 | R070 | 1e300 や 1e-300 付近での classInt の bclust (classIntervals、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、 R … |
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
+| D1558 | 疑い | ca |  | カテゴリの部分集合の mjca の indicator 分析 (lambda "indicator" と subsetcat の mjca; 1.48.0): ca パッケージは全体の分析の 特異値と慣性 … |
+| D1559 | 疑い | ca |  | カテゴリの部分集合の mjca の Burt 分析: 行 (lambda "Burt" と subsetcat の mjca; 1.48.0): ca パッケージの行の座標は、 部分集合のカテゴリについての sum_k … |
 | D1529 | 疑い | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
@@ -442,21 +459,24 @@
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 | forecast | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 forecast 9.1.0 … |
-| D0803 | 確定 |  | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
+| D0803 | 確定 | forecast | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 forecast 9.1.0 はそう探索します … |
+| D1556 | 疑い | forecast |  | 鞍点で止まる auto.arima の候補の当てはめ (autoArima; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索 (今は rStats.js … |
+| D1593 | 疑い | forecast |  | 最初の観測値の後に欠測値がある定数の系列の autoArima (autoArima、1.48.0、forecast 9.1.0): R は 5, NA, 5, 5 に平均なしの ARIMA(0,0,0) を当てはめ … |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
-| D0805 | 確定 |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
+| D1555 | 疑い | forecast |  | 短い系列での nsdiffs と ocsb.test の遅れの選択 (nsdiffs、ocsbTest、1.48.0、forecast 9.1.0): B10d で解消しました。forecast … |
+| D0805 | 確定 | forecast | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D1518 | 疑い | metafor |  | 切片のない rma: yi を中心化したかのような Q_E と τ² (rma の intercept: false; 1.47.0): metafor の rma … |
-| D0807 | 確定 | base-r | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
+| D0807 | 確定 | forecast | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 forecast 9.1.0 も同じです (R014): 1.48.0 から照合は一致します。 |
 | D1248 | 疑い | base-r |  | 1000 年より前の暦 (easter、bizdays; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous … |
 | D1249 | 疑い | base-r |  | 観測が 1 つ、または定数の応答での cvLm (cvLm, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR … |
 | D1251 | 疑い | base-r |  | h が 1 未満の fourier (fourier, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = … |
 | D1252 | 疑い |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D1538 | 疑い | emmeans |  | emmeans の offset 引数を付けた emtrends (emtrends; 1.47.0): emmeans は offset の値を傾きに足します (lm でも poisson の glm … |
-| D1548 | 疑い | emmeans, ordinal |  | 尺度のモデルのある clm の emtrends (emtrends; 1.47.0): emmeans の latent・linear.predictor・mean.class の モードの傾きは、自身の … |
+| D1548 | 疑い | emmeans, ordinal | R080, R081 | 尺度のモデルのある clm の emtrends (emtrends; 1.47.0): emmeans の latent・linear.predictor・mean.class の モードの傾きは、自身の … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 疑い | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
-| D1549 | 疑い | emmeans |  | 同じ呼び出しで regrid を伴う emmeans の offset (offset と regrid を与えた refGrid・emmeans・emmipData; 1.47.0): emmeans … |
+| D1560 | 疑い | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
 | D1096 | 疑い | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 疑い | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
@@ -569,6 +589,11 @@
 - R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
 - R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - R079 acknowledged: check whether it is fixed (survival: coxph: Wald test silently drops a covariate measured in large units, but still reports df = k)
+- R080 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale)
+- R081 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged)
+- R082 candidate: decide whether to send (emmeans: ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable)
+- R083 candidate: decide whether to send (emmeans: Documentation: the scale on which emmeans()'s offset is added when regrid is given)
+- R084 draft: decide whether to send (outliers: grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
@@ -588,6 +613,13 @@
 - D1263 r-bug (suspected) without a report: - **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE h
 - D1274 r-bug (suspected) without a report: - **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`g
 - D1296 r-bug (suspected) without a report: - **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the 
+- D1567 r-bug (confirmed) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
+- D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
+- D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
+- D1570 r-bug (suspected) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
+- D1573 r-bug (confirmed) without a report: - **The semiparametric bootstrap of a weighted lmer** (`bootMerLmer` with `type:
+- D1576 r-bug (suspected) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
+- D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
@@ -605,6 +637,8 @@
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+- D1558 r-bug (suspected) without a report: - **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` 
+- D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
 - D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
@@ -614,8 +648,7 @@
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
-- D1548 r-bug (suspected) without a report: - **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends
-- D1549 r-bug (suspected) without a report: - **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmip
+- D1560 r-bug (suspected) without a report: - **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea

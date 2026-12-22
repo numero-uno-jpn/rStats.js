@@ -144,7 +144,7 @@ describe("time series fits (experiments/check134-C-log.md, 3-4)", () => {
     expect(handler).not.toHaveBeenCalled();
   });
   it("ets: a seasonal letter Z at a frequency above 24, also through ses, holt and stlf", () => {
-    const freq = "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.";
+    const freq = "Seasonal models are not supported for data with frequency greater than 24, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.";
     const y = Array.from({ length: 70 }, (_, i) => 10 + Math.sin(i / 3) + (i % 7) / 10);
     expect(ets(y, { frequency: 52 }).warnings).toEqual([freq]);
     expect(ets(y, { frequency: 25 }).warnings).toEqual([freq]);

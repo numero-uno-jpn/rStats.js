@@ -21,13 +21,13 @@ import { createDatasetsTab } from "./datasets.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.47.0";
+const VERSION = "v1.48.0";
 /**
  * The release before VERSION. Pages rebuilds the demo from main as soon as a new VERSION is pushed, before that
  * version is approved on npm: until then jsDelivr has no files for it, and the demo loads this one instead (the
  * status line says so). Raised with VERSION at every release.
  */
-const PREVIOUS = "v1.46.0";
+const PREVIOUS = "v1.47.0";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
 const cdnDist = (version) => `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${version.slice(1)}/dist/`;
@@ -35,8 +35,23 @@ const LOCAL_DIST = "../dist/";
 
 const params = new URLSearchParams(location.search);
 const source = params.get("src") === "local" ? "local" : "cdn";
-/** The release whose files are loaded: VERSION, or PREVIOUS while VERSION is not on npm */
+/** The release whose files are loaded: VERSION, or PREVIOUS while VERSION is not on npm or too slow */
 let loaded = VERSION;
+/**
+ * How long VERSION's files may take before the demo runs PREVIOUS instead (1.48.0, the review table of 1.47.0): in
+ * 1.42.0 four chunks that jsDelivr never answered kept the demo at "loading" for good. An import cannot be
+ * cancelled; one that settles later is ignored (PREVIOUS's files have other URLs).
+ */
+const LOAD_TIMEOUT_MS = 30000;
+/** Why PREVIOUS runs: "missing" (VERSION not on npm) or "timeout" (VERSION's files too slow) */
+let fallbackReason = "missing";
+class LoadTimeout extends Error {}
+/** p, or a LoadTimeout rejection after ms */
+function withTimeout(p, ms) {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new LoadTimeout(`not loaded within ${ms / 1000} s`)), ms); });
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
+}
 let distUrl;
 let libUrl;
 /** The areas that are not in dist/rstats.js, in the order of start(): mixed (lmer), regression (polr, rlm, nls),
@@ -131,7 +146,7 @@ function renderStatus() {
       statusEl,
       h("span", { class: "status-dot", "aria-hidden": "true" }),
       h("span", {}, t("status.loaded", loaded, where, state.count)),
-      loaded !== VERSION ? [" ", h("span", { class: "status-previous", "data-testid": "status-previous", text: t("status.previous", VERSION) })] : null,
+      loaded !== VERSION ? [" ", h("span", { class: "status-previous", "data-testid": "status-previous", text: t(fallbackReason === "timeout" ? "status.slow" : "status.previous", VERSION, LOAD_TIMEOUT_MS / 1000) })] : null,
       " ",
       h("code", { class: "status-url", text: libUrl }),
       switchLink ? [" · ", switchLink] : null,
@@ -278,14 +293,17 @@ async function start() {
   initLang(storage.get("rstats-demo-lang"), navigator.language);
   applyLang();
   let modules;
+  const canFallBack = source === "cdn" && PREVIOUS !== VERSION;
   try {
-    modules = await loadRelease();
+    modules = await (canFallBack ? withTimeout(loadRelease(), LOAD_TIMEOUT_MS) : loadRelease());
   } catch (err) {
-    // the new release not yet on npm (main is pushed before its approval): the previous release from jsDelivr
-    if (source !== "cdn" || PREVIOUS === VERSION) {
+    // the new release not yet on npm (main is pushed before its approval), or its files too slow: the previous
+    // release from jsDelivr (without a time limit: there is nothing else to fall back to)
+    if (!canFallBack) {
       showLoadError(err);
       return;
     }
+    fallbackReason = err instanceof LoadTimeout ? "timeout" : "missing";
     try {
       useRelease(PREVIOUS);
       modules = await loadRelease();

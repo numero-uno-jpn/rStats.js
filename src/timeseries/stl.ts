@@ -561,8 +561,10 @@ function nearlyConstant(x: readonly number[]): boolean {
  * The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /
  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
  * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
- * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
- * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
+ * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("`x` must be a seasonal time series."), a frequency
+ * below 1 gives 0 with forecast's warning, and one of 0 or below is an error. A test that fails (a series too short
+ * for it, an internal missing value for "ocsb") ends the differencing with forecast's warning "The chosen seasonal unit
+ * root test encountered an error when testing for the first difference. ..." (1.48.0).
  *
  * @param x Numeric seasonal time series.
  * @param options See {@link NsdiffsOptions}.
@@ -585,13 +587,13 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
   // experiments/fuzz1351-timeseries-urtest.json); rStats.js compared exactly
   if (!input.some(Number.isNaN) && nearlyConstant(input)) return 0;
   if (!(m > 0)) throw new RangeError("nsdiffs: 'frequency' must be positive");
-  if (m === 1) throw new RangeError("Non seasonal data");
-  if (m < 1) { reportWarnings("nsdiffs", ["I can't handle data with frequency less than 1. Seasonality will be ignored."]); return 0; }
+  if (m === 1) throw new RangeError("`x` must be a seasonal time series.");
+  if (m < 1) { reportWarnings("nsdiffs", ["Seasonality is not supported for data with frequency less than 1, ignoring it."]); return 0; }
   if (y.every((v) => v === y[0])) return 0;
   let D = 0;
   const dodiff = (v: readonly number[]): boolean => {
-    if (v.length < 2 * m + 1) return false;
     if (test === "seas") {
+      if (v.length < 2 * m + 1) throw new TestFailure("stl", "series is not periodic or has less than two periods");
       const dec = mstlFit(v, { frequency: m });
       if (!dec.seasonal) return false;
       // (the remainder is NaN where the series is missing: those positions left out of both variances)
@@ -599,16 +601,40 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
       const sr = dec.seasonal.map((s, i) => s + dec.remainder[i]!).filter((r) => !Number.isNaN(r));
       return Math.max(0, 1 - variance(rem) / variance(sr)) > 0.64;
     }
+    // R's ocsb.test drops leading and trailing missing values and fails on internal ones (na.omit.ts)
+    let lo = 0; let hi = v.length;
+    while (lo < hi && Number.isNaN(v[lo]!)) lo++;
+    while (hi > lo && Number.isNaN(v[hi - 1]!)) hi--;
+    const w = v.slice(lo, hi);
+    if (w.some(Number.isNaN)) throw new TestFailure("na.omit.ts", "time series contains internal NAs");
     // R's nsdiffs calls ocsb.test with lag.method "AIC" and maxlag 3, which fails (and nsdiffs returns 0) when the
-    // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90)
-    if (v.length <= m + 5) return false;
-    const r = ocsbTest(v, { frequency: m, lagMethod: "AIC", maxlag: 3 });
+    // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90).
+    // R's warning names an error inside R that depends on the length ("invalid time series parameters specified (1)"
+    // at m + 5 values, "missing value where TRUE/FALSE needed" at 8 with m = 4, ...); rStats.js says what is wrong
+    // (D1563)
+    if (w.length <= m + 5) throw new TestFailure("ocsbTest", `${w.length} values are too few for the test with up to 3 lags (more than m + 5 = ${m + 5} are needed)`);
+    const r = ocsbTest(w, { frequency: m, lagMethod: "AIC", maxlag: 3 });
     return r.statistic > r.critical;
   };
-  // a test that fails (a degenerate regression) stops the differencing, as R's (which warns; log 107)
-  const tryDiff = (v: readonly number[]): boolean => { try { return dodiff(v); } catch { return false; } };
+  // a test that fails stops the differencing with forecast's warning, which names the difference being tested, R's
+  // function and message, and the differences kept (1.48.0; rStats.js was silent from log 107: experiments/w148/a0/
+  // 01-nsdiffs-ocsb-fail.R). R's function and message where they say what is wrong (an internal missing value for
+  // "ocsb", fewer than two periods for "seas"); otherwise rStats.js's.
+  const tryDiff = (v: readonly number[]): boolean => {
+    try { return dodiff(v); } catch (e) {
+      const [fn, message] = e instanceof TestFailure ? [e.fn, e.message] : [test === "seas" ? "mstl" : "ocsbTest", e instanceof Error ? e.message : String(e)];
+      const nth = ["first", "second", "third"][D] ?? `${D + 1}th`;
+      reportWarnings("nsdiffs", [`The chosen seasonal unit root test encountered an error when testing for the ${nth} difference.\nFrom ${fn}(): ${message}\n${D} seasonal differences will be used. Consider using a different unit root test.`]);
+      return false;
+    }
+  };
   while (D < maxD && tryDiff(y)) { D++; y = y.slice(m).map((v, i) => v - y[i]!); if (y.every((v) => v === y[0])) break; }
   return D;
+}
+
+/** A failure of nsdiffs' test, named in forecast's warning by a function and its message. */
+class TestFailure extends Error {
+  constructor(readonly fn: string, message: string) { super(message); }
 }
 
 /** The limit of the OCSB critical value for large m */
@@ -668,7 +694,7 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
  * sample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +
  * 2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares
  * L = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's
- * decision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.
+ * decision 2026-11-27 is not to imitate it). A candidate with as many coefficients as rows has the criterion -Inf and is chosen (the first of them), as forecast 9.1.0, and its fit then stops with "Model did not reach a solution" (an error here too); a candidate with more coefficients than rows is left out; any other perfect fit is skipped. With fewer than m + maxlag + 3 values no lag can be compared and an error is raised (R's, from inside ts(), at m + maxlag + 2).
  *
  * @param x Numeric seasonal time series tested for a seasonal unit root.
  * @param options See {@link OcsbTestOptions}.
@@ -692,24 +718,39 @@ export function ocsbTest(
   // missing values: an error, as R's (log 107)
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
   // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)
-  if (!(m > 1)) throw new RangeError("Data must be seasonal to use `ocsb.test`. Check your ts frequency.");
+  if (!(m > 1)) throw new RangeError("`x` must be a seasonal time series.");
   // 1.45.0 (LB16): a negative or fractional maxlag is an error, as forecast's ("argument must be coercible to
   // non-negative integer" for -1, an error for 0.5; experiments/cs145-lib/p4); -1 gave a statistic
   if (!(Number.isInteger(maxlag) && maxlag >= 0)) throw new RangeError("'maxlag' must be a non-negative integer");
   let L = maxlag;
   if (method !== "fixed" && maxlag > 0) {
     let best = Infinity; L = 0;
+    if (y.length - (m + 1 + maxlag) < 2) throw new RangeError(`${y.length} values are too few to choose among up to ${maxlag} lags`); // (R: an error from inside ts())
     for (let cand = 0; cand <= maxlag; cand++) {
+      // a candidate with more coefficients (lags + 2) than the common sample has rows is left out: an earlier one with
+      // as many coefficients as rows has a criterion of -Inf and wins (below)
+      if (cand + 2 > y.length - (m + 1 + maxlag)) continue;
       const f = ocsbRegression(y, m, cand, m + 1 + maxlag, maxlag);
       const nobs = f.residuals.length; const k = f.rank + 1;
-      if (method === "AICc" && nobs - k - 1 <= 0) continue;
+      // forecast 9.1.0: a candidate with no residual degrees of freedom (as many rows as coefficients, or fewer: the
+      // rank is then the rows) fits perfectly, its criterion is -Inf and it is chosen unless an earlier one is -Inf too
+      // (1.48.0, experiments/w148/b10d/01-ocsb-aic-short.txt: with m = 4 lag 0 on 10 values, 1 on 11, 2 on 12, and on
+      // 13 values lag 3, whose fit then stops with "Model did not reach a solution"). A perfect fit with residual
+      // degrees of freedom is still skipped, as before.
       const rss = f.residuals.reduce((s, e) => s + e * e, 0);
-      if (!(rss > 0)) continue;
-      const aic = nobs * (Math.log((2 * Math.PI * rss) / nobs) + 1) + 2 * k;
-      const crit = method === "AIC" ? aic : method === "BIC" ? aic - 2 * k + Math.log(nobs) * k : aic + (2 * k * (k + 1)) / (nobs - k - 1);
+      let crit: number;
+      if (f.rank >= nobs) crit = -Infinity;
+      else {
+        if (!(rss > 0)) continue;
+        const aic = nobs * (Math.log((2 * Math.PI * rss) / nobs) + 1) + 2 * k;
+        crit = method === "AIC" ? aic : method === "BIC" ? aic - 2 * k + Math.log(nobs) * k : aic + (2 * k * (k + 1)) / (nobs - k - 1);
+      }
       if (crit < best) { best = crit; L = cand; }
     }
   }
+  // a fit with no residual degrees of freedom has no t value: R's "Model did not reach a solution" (its other
+  // messages on too few rows, "subscript out of bounds", name R's internals)
+  if (y.length - (m + 1 + L) <= L + 2) throw new TestFailure("ocsb.test", "Model did not reach a solution. Consider using a longer series or a different test.");
   const f = ocsbRegression(y, m, L, m + 1 + L, L);
   // (R's ocsb.test gave no warning on the series of experiments/check134-C-log.md, 3)
   return reported("ocsbTest", { statistic: f.coefTable.tValue[L + 1]!, critical: ocsbCritical(m), lagOrder: L, warnings: [] });

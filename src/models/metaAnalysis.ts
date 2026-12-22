@@ -4,6 +4,7 @@
 // likelihood, and moment equations; no R or package implementation is used.
 
 // generated: na-normalize.mjs (import)
+import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
@@ -278,10 +279,11 @@ export interface RmaResult extends DataUsageResult {
 export interface ConfintRmaOptions {
   /**
    * The interval: "QP" (from the Q-profile), "GENQ" (the generalized Q-statistic interval of Jackson 2013 with the
-   * fit's weights; for fits by GENQ and GENQM) or "PL" (profile likelihood). Default: "GENQ" for the estimators GENQ and
-   * GENQM, otherwise "QP".
+   * fit's weights; for fits by GENQ and GENQM), "PL" (profile likelihood) or "HT" (the test-based method, method III of
+   * Higgins and Thompson 2002, for models without moderators; too narrow when the heterogeneity is large). Default:
+   * "GENQ" for the estimators GENQ and GENQM, otherwise "QP".
    */
-  type?: "QP" | "GENQ" | "PL";
+  type?: "QP" | "GENQ" | "PL" | "HT";
   /** Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
 }
@@ -312,7 +314,7 @@ export interface RegtestOptions {
   predictor?: "sei" | "vi" | "ni" | "ninv" | "sqrtni" | "sqrtninv";
   /** The sample sizes of the studies, for the predictors "ni", "ninv", "sqrtni" and "sqrtninv" (as metafor's `ni`). */
   ni?: readonly number[];
-  /** Return the fitted meta-regression (model "rma") in the result's `fit`. */
+  /** Return the fitted model in the result's `fit`: the meta-regression (model "rma") or, since 1.48.0, the weighted lm (model "lm", columns: the intercept, the fit's moderators, the predictor). */
   retFit?: boolean;
   /** Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
@@ -1566,7 +1568,13 @@ export function confintRma(
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
     level = metaforLevel(options.level ?? object.level),
     alpha = 1 - level / 100;
-  if (type !== "QP" && type !== "PL" && type !== "GENQ") throw new RangeError("type must be 'QP', 'GENQ' or 'PL'");
+  if (type !== "QP" && type !== "PL" && type !== "GENQ" && type !== "HT")
+    throw new RangeError("type must be 'QP', 'GENQ', 'PL' or 'HT'");
+  if (type === "HT") {
+    if (object.method === "EE" || object.method === "FE") throw new RangeError("Model does not contain a random-effects component.");
+    if (object.mods[0]!.length !== 1)
+      throw new RangeError("Method only applicable to models without moderators.");
+  }
   // (metafor's error; 1.35.0)
   if (type === "GENQ" && object.method !== "GENQ" && object.method !== "GENQM")
     throw new RangeError('Model must be fitted with method="GENQ" or method="GENQM" to use this option.');
@@ -1641,8 +1649,19 @@ export function confintRma(
   const base = weightedFit(object.yi, object.vi, object.mods, 0);
   const vtilde = df > 0 ? (df * base.minVariance) / base.tracePNorm : 0;
   const transform = (t: number) => [t, Math.sqrt(t), (100 * t) / (t + vtilde), (t + vtilde) / vtilde];
-  const est = transform(object.tau2),
-    low = transform(lo),
+  const est = transform(object.tau2);
+  if (type === "HT") {
+    // Higgins and Thompson (2002) method III: the standard error of log H from Q alone (not from the fit's estimate), the
+    // interval of H^2 = estimate * exp(-/+ 2 z se) with the lower limit at least 1; tau^2 and I^2 follow from H^2 as
+    // metafor (the estimate stays the fit's; experiments/w148/b6/01-ht.R)
+    const k = object.k, q = base.qe, z = qnorm(1 - alpha / 2);
+    const seLogH = q > k ? (0.5 * (Math.log(q) - Math.log(k - 1))) / (Math.sqrt(2 * q) - Math.sqrt(2 * k - 3))
+      : Math.sqrt((1 / (2 * (k - 2))) * (1 - 1 / (3 * (k - 2) ** 2)));
+    const h2lb = Math.max(1, est[3]! * Math.exp(-2 * z * seLogH)), h2ub = est[3]! * Math.exp(2 * z * seLogH);
+    const fromH2 = (h: number) => { const t = (h - 1) * vtilde; return [t, Math.sqrt(t), (100 * (h - 1)) / h, h]; };
+    lo = fromH2(h2lb)[0]!; hi = fromH2(h2ub)[0]!;
+  }
+  const low = transform(lo),
     up = transform(hi);
   const labels = ["tau^2", "tau", "I^2(%)", "H^2"];
   return inheritUsage({
@@ -1759,8 +1778,8 @@ export function regtest(
   "ci.ub": number;
   /** The warnings of the call. */
   warnings: string[];
-  /** The fitted meta-regression (model "rma" with retFit). */
-  fit?: RmaResult;
+  /** The fitted model with retFit: the meta-regression (model "rma") or the weighted linear regression (model "lm", 1.48.0). */
+  fit?: RmaResult | LmResult;
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
@@ -1809,6 +1828,7 @@ export function regtest(
   const noLimit = hasMods || predictor === "ni" || predictor === "sqrtni";
   let est: number, se: number, stat: number, df: number, pv: number;
   let fitted: RmaResult | undefined;
+  let lmFit: LmResult | undefined;
   if (model === "lm") {
     // the weighted regression of yi on the predictor (weights 1 / vi) as an ordinary one of yi / sei on predictor / sei
     // and 1 / sei: the test is on the first column, the limit estimate the second (for "sei" the first column is 1;
@@ -1823,6 +1843,10 @@ export function regtest(
     se = seLimit;
     df = y.length - xx[0]!.length;
     pv = 2 * pt(-Math.abs(stat), df);
+    // ret.fit: R's lm of yi on the predictor (the fit's moderators first) with the weights 1 / vi
+    if (options.retFit) {
+      lmFit = unreported(() => lm(z.map((a, i) => [...fitMods[i]!, a]), y, { weights: v.map((a) => 1 / a), intercept: fitIntercept }));
+    }
   } else {
     // a fit with user weights: the refit with them (metafor, experiments/feat135-metafor-est3.R; 1.35.0)
     const weights = isFit ? ((x as RmaResult).weights ?? undefined) : undefined;
@@ -1856,7 +1880,7 @@ export function regtest(
     warnings,
   };
   // (dataUsage, 1.46.0: a fit's counts; the studies of yi and vi, none left out: a missing value is an error above)
-  const result = reported("regtest", options.retFit && fitted !== undefined ? { ...out, fit: fitted } : out);
+  const result = reported("regtest", options.retFit && (fitted ?? lmFit) !== undefined ? { ...out, fit: (fitted ?? lmFit)! } : out);
   return isFit ? inheritUsage(result, [x]) : attachUsage(result, y.length, "study");
 }
 function linearRegression(X0: number[][], y: number[]) {

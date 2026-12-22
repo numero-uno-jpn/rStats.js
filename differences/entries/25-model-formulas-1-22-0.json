@@ -216,8 +216,8 @@
       },
       "version": "1.22.0",
       "text": {
-        "en": "- **Not supported:** `cluster()` in `survreg` (its robust variance), `survfit` on a Cox fit with strata, clusters or\n  counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an\n  error says so), calls in `aggregate()`, backquoted names, functions other than those listed in\n  [Model formulas](formulas.md).",
-        "ja": "- **対応しないもの:** `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。"
+        "en": "- **Not supported:** `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0; not newdata that names the strata variable, nor `id`-wise curves of one subject), `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in\n  [Model formulas](formulas.md). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.)",
+        "ja": "- **対応しないもの:** クラスターのある Cox の当てはめからの `survfit` (層と計数過程のデータは 1.48.0 から対応しています。層の変数を含む newdata と、1 人ごとの `id` の曲線には対応しません)、offset のない当てはめでの `offset()` (lmer、rlm、rq、multinom、betareg、tobit、manova: エラーでそう伝えます)、`aggregate()` の中の呼び出し、バッククォートで囲んだ名前、\n  [モデル式](formulas.md) に挙げた以外の関数。(`survreg` の `cluster()` は、ロバスト分散とともに 1.48.0 から対応しています。)"
       },
       "functions": [
         "aggregate",
@@ -259,56 +259,6 @@
         "area:formulas",
         "area:survival-analysis",
         "pkg:betareg"
-      ]
-    },
-    {
-      "id": "D1007",
-      "kind": "item",
-      "section": {
-        "en": [
-          "Model formulas (1.22.0)"
-        ],
-        "ja": [
-          "モデル式 (1.22.0)"
-        ]
-      },
-      "version": "1.34.1",
-      "text": {
-        "en": "- **`survfit` with `id`:** R's summary table has `n.id` (the number of subjects) in place of `n.max`; rStats.js's table keeps `n.max` (the largest number at risk) and has no `n.id` (1.34.1).",
-        "ja": "- **`id` つきの `survfit`:** R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。"
-      },
-      "functions": [
-        "survfit"
-      ],
-      "rFunctions": [
-        "survfit"
-      ],
-      "links": {
-        "paths": [],
-        "urls": []
-      },
-      "classification": "unsupported",
-      "classSource": "manual",
-      "bug": {
-        "verdict": "n/a",
-        "basis": ""
-      },
-      "reports": [],
-      "evidence": [
-        "experiments/check135-survival-log.md",
-        "test/fuzz135-survival.test.ts"
-      ],
-      "followUp": [],
-      "review": {
-        "status": "reviewed",
-        "by": "claude",
-        "date": "2026-12-03",
-        "file": "differences/review/2026-12-03-claude.txt"
-      },
-      "notes": "",
-      "tags": [
-        "area:survival-analysis",
-        "pkg:survival"
       ]
     },
     {

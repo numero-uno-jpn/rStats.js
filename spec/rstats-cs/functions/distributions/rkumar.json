@@ -37,9 +37,9 @@
           {
             "id": "a",
             "position": 2,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "First positive shape parameter of the Kumaraswamy distribution.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "constraints": [
@@ -68,9 +68,9 @@
           {
             "id": "b",
             "position": 3,
-            "type": "number",
+            "type": "numeric-scalar-or-vector",
             "required": true,
-            "tsType": "number",
+            "tsType": "Vectorizable",
             "description": "Second positive shape parameter of the Kumaraswamy distribution.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "constraints": [
@@ -97,7 +97,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, a: number, b: number): number[]",
+        "tsSignature": "(n: number, a: Vectorizable, b: Vectorizable): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -230,7 +230,7 @@
         "Random numbers"
       ],
       "examples": [
-        "```ts\nsetSeed(1);\nrkumar(2, 2, 3); // [0.5977236, 0.5298335]\n```"
+        "```ts\nsetSeed(1);\nrkumar(2, 2, 3); // [0.5977236, 0.5298335]\n```\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`."
       ]
     },
     "provenance": {
@@ -240,7 +240,8 @@
   "verification": {
     "tests": [
       "test/issue92.test.ts",
-      "test/random.test.ts"
+      "test/random.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

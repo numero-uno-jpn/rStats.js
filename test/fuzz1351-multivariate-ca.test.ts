@@ -330,10 +330,22 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1216 (NEW-mv-24, rounding): mjca keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J - Q of them, numerically zero ones too (2.2e-16, 5e-9: roots of eigenvalues at the rounding), with their arbitrary coordinates",
   },
+  // mjca with subsetcat (W3 mv-2 of 1.47.0, settled in 1.48.0 A1 but for the adjusted singular values: experiments/w148/a1/
+  // 09-mjca-subset.txt, 09b-mjca-adjusted-subset.txt, c10-mjca-subset.mts, c11-mjca-adjusted-subset.mts)
   {
     fn: "mjca",
-    when: (c) => given(c, "subsetcat") && c.r.error === undefined && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
-    reason: "UNRESOLVED-mv-2 (narrowed in 1.47.0; 1 R experiment, the help, experiments/w147/w3/45a-help-mjca.txt): mjca with subsetcat. Since 1.47.0 rStats.js keeps rows without a category of the subset and up to min(J_sub, J - Q) dimensions (the subset matrix is centred with the full masses): the Burt subset analysis (#566) then has the ca package's singular values (the squares of the subset matrix's), inertias and column results, but not its row coordinates (R puts a row without a subset category at 0; for the others neither the barycentre of the categories' standard or principal coordinates nor rStats.js's u / sqrt(r) gives R's; experiments/w147/w3/c66-mjca-subset.mts). With lambda indicator (#513) R's singular values are those of the full analysis (the subset not used; rStats.js 3 dimensions of the subset matrix); with adjusted (#577) R's subset inertias (0.14125, 0.04254) are not (Q / (Q - 1)) (lambda - 1 / Q) of the subset's or the full analysis's lambda (0.0932, 0.0423 of the subset's)",
+    when: (c) => given(c, "subsetcat") && c.r.error === undefined && c.opts.lambda === "indicator" && js(c) !== undefined,
+    reason: "D1558 (r-bug, suspected): the ca package's mjca with lambda indicator and subsetcat gives the full analysis's singular values and inertias beside the subset analysis's row coordinates; rStats.js gives the subset analysis (the subset matrix's singular values)",
+  },
+  {
+    fn: "mjca",
+    when: (c) => given(c, "subsetcat") && c.r.error === undefined && c.opts.lambda === "Burt" && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
+    reason: "D1559 (r-bug, suspected): the ca package's Burt subset analysis puts the rows at sum_k z_ik a_k / (Q sv) over the subset's categories (a row without one at 0), without the term of the subset's centring, so that they are the subset matrix's standard row coordinates moved by a constant in each dimension; rStats.js gives the subset matrix's (its singular values, inertias and column results are R's)",
+  },
+  {
+    fn: "mjca",
+    when: (c) => given(c, "subsetcat") && c.r.error === undefined && (c.opts.lambda ?? "adjusted") === "adjusted" && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
+    reason: "UNRESOLVED-mv-2 (3 R experiments: experiments/w147/w3/45a-help-mjca.txt, experiments/w148/a1/09-mjca-subset.txt, 09b-mjca-adjusted-subset.txt): the adjusted subset analysis's singular values. Its total inertia is R's from 1.48.0 (Q / (Q - 1) times the subset Burt matrix's inertia less that of its diagonal blocks); R's singular values (0.05292, 0.00817 on 09b's first subset) are neither (Q / (Q - 1)) (lambda^2 - 1 / Q) of the subset matrix's lambda (0.04135, rStats.js's), nor that less each dimension's part of the diagonal blocks, nor the eigenvalues of the Burt matrix less its diagonal blocks (c11-mjca-adjusted-subset.mts)",
   },
   {
     fn: "mjca",

@@ -225,7 +225,7 @@ export function varparDerivatives(structure: MixedModelStructure, theta: readonl
   let ussq = 0;
   for (const v of uv) ussq += v * v;
   const prss = rss + ussq;
-  const nu = reml ? n - p : n;
+  const nu = reml ? sys.nLik - p : sys.nLik;
   const sigma2 = prss / nu;
   const sigma = Math.sqrt(sigma2);
   let logDetL = 0;

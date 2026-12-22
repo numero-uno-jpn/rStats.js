@@ -12,6 +12,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddLog, ddNeg, type DD } from "../special/dd.js";
 import { add, ddLog1mExp, ddNum, div, expSc, mul, norm, num, scale, sub, type Sc } from "../internal/scaled.js";
@@ -108,6 +109,8 @@ function ddLog1mExpOf(p: number): DD {
 /**
  * Density of the Laplace distribution. Equivalent to `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` in R.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param options - `mu` and `sigma` (see {@link LaplaceParams}) and `log` (see {@link DensityOptions}).
  *
@@ -119,8 +122,15 @@ function ddLog1mExpOf(p: number): DD {
  *
  * @category Distributions
  */
-export function dlaplace<T extends Vectorizable>(x: T, options: LaplaceParams & DensityOptions = {}): VectorResult<T> {
+export function dlaplace<T extends Vectorizable>(x: T, options?: LaplaceParams & DensityOptions): VectorResult<T>;
+/** @hidden */
+export function dlaplace<T extends Vectorizable>(x: T, options?: Recycled<LaplaceParams & DensityOptions>): RecycledOut<T>;
+export function dlaplace(x: Vectorizable, options: Recycled<LaplaceParams & DensityOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, DLAPLACE_KEYS, "dlaplace"); // generated: option-keys.mjs
+  return recycleDpq(dlaplaceScalar, x, [], options);
+}
+
+function dlaplaceScalar<T extends Vectorizable>(x: T, options: LaplaceParams & DensityOptions = {}): VectorResult<T> {
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, log = false } = options;
@@ -136,12 +146,21 @@ export function dlaplace<T extends Vectorizable>(x: T, options: LaplaceParams & 
  * plaplace(-1, { mu: 1, sigma: 2 });   // 0.18393972058572117
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param q Quantiles at which to evaluate the Laplace distribution function.
  * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
  * @category Distributions
  */
-export function plaplace<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
+export function plaplace<T extends Vectorizable>(q: T, options?: LaplaceParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function plaplace<T extends Vectorizable>(q: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
+export function plaplace(q: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, PLAPLACE_KEYS, "plaplace"); // generated: option-keys.mjs
+  return recycleDpq(plaplaceScalar, q, [], options);
+}
+
+function plaplaceScalar<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, lowerTail = true, logP = false } = options;
@@ -157,12 +176,21 @@ export function plaplace<T extends Vectorizable>(q: T, options: LaplaceParams & 
  * qlaplace(0.9, { mu: 1, sigma: 2 });  // 4.218875824868201
  * ```
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param p Probabilities at which to evaluate the Laplace quantile function.
  * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
  * @category Distributions
  */
-export function qlaplace<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
+export function qlaplace<T extends Vectorizable>(p: T, options?: LaplaceParams & TailOptions): VectorResult<T>;
+/** @hidden */
+export function qlaplace<T extends Vectorizable>(p: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
+export function qlaplace(p: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
   checkOptions(options, QLAPLACE_KEYS, "qlaplace"); // generated: option-keys.mjs
+  return recycleDpq(qlaplaceScalar, p, [], options);
+}
+
+function qlaplaceScalar<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, lowerTail = true, logP = false } = options;

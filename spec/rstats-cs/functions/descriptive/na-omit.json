@@ -21,7 +21,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
-            "description": "Numeric or categorical vector from which missing values are omitted.\nNumeric, string, boolean, or nullable vector from which missing values are omitted.",
+            "description": "Numeric, string, boolean, or nullable vector from which missing values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -55,7 +55,7 @@
             "tsType": "readonly (T | null)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
-            "description": "Numeric or categorical vector from which missing values are omitted.\nNumeric, string, boolean, or nullable vector from which missing values are omitted.",
+            "description": "Numeric, string, boolean, or nullable vector from which missing values are omitted.",
             "provenance": {
               "constraints": "llm",
               "description": "tsdoc",
@@ -69,15 +69,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends boolean | number | string>(x: readonly (T | null)[]): T[]",
+        "description": "The values of an array of numbers, strings or booleans without its missing values (`null`).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",

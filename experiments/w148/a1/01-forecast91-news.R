@@ -1,0 +1,6 @@
+# A1 item 1: forecast's own list of changes for 9.1.0 (documentation only: utils::news, as help())
+options(width = 120)
+suppressPackageStartupMessages(library(forecast))
+cat("forecast", as.character(packageVersion("forecast")), "\n")
+n <- utils::news(Version >= "9.0.3", package = "forecast")
+print(n)

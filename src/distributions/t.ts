@@ -11,6 +11,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
+import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
 import { lbeta } from "../special/beta.js";
@@ -272,6 +273,8 @@ export function qt1(p: number, df: number, lowerTail: boolean, logP: boolean): n
  *
  * As in R, `ncp: 0` gives the same values as the central distribution.
  *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
+ *
  * @param x - Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
  * @param options - `ncp` (see {@link NoncentralOption}) and `log` (see {@link DensityOptions}).
@@ -285,12 +288,19 @@ export function qt1(p: number, df: number, lowerTail: boolean, logP: boolean): n
  *
  * @category Distributions
  */
-export function dt<T extends Vectorizable>(
+export function dt<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function dt<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
+export function dt(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, DT_KEYS, "dt"); // generated: option-keys.mjs
+  return recycleDpq(dtScalar, x, [df], options);
+}
+
+function dtScalar<T extends Vectorizable>(
   x: T,
   df: number,
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, DT_KEYS, "dt"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -303,6 +313,8 @@ export function dt<T extends Vectorizable>(
  * Distribution function of the t distribution. Equivalent to R's `pt(q, df, ncp, lower.tail = TRUE, log.p = FALSE)`.
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param q - Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
@@ -317,12 +329,19 @@ export function dt<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function pt<T extends Vectorizable>(
+export function pt<T extends Vectorizable>(q: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function pt<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function pt(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, PT_KEYS, "pt"); // generated: option-keys.mjs
+  return recycleDpq(ptScalar, q, [df], options);
+}
+
+function ptScalar<T extends Vectorizable>(
   q: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, PT_KEYS, "pt"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -335,6 +354,8 @@ export function pt<T extends Vectorizable>(
  * Quantile function of the t distribution. Equivalent to R's `qt(p, df, ncp, lower.tail = TRUE, log.p = FALSE)`.
  *
  * If `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.
+ *
+ * The distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).
  *
  * @param p - Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.
  * @param df - Degrees of freedom.
@@ -349,12 +370,19 @@ export function pt<T extends Vectorizable>(
  *
  * @category Distributions
  */
-export function qt<T extends Vectorizable>(
+export function qt<T extends Vectorizable>(p: T, df: number, options?: TailOptions & NoncentralOption): VectorResult<T>;
+/** @hidden */
+export function qt<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
+export function qt(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
+  checkOptions(options, QT_KEYS, "qt"); // generated: option-keys.mjs
+  return recycleDpq(qtScalar, p, [df], options);
+}
+
+function qtScalar<T extends Vectorizable>(
   p: T,
   df: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  checkOptions(options, QT_KEYS, "qt"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs

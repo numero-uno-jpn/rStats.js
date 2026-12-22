@@ -5,7 +5,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
-import { arimaFields, minRootModulus } from "./arima.js";
+import { arimaFields, minRootModulus, registerScaledArima, scaledArima } from "./arima.js";
 import { boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
 import { tsInput } from "./input.js";
@@ -126,7 +126,7 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
 /**
  * Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal
  * differences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with
- * `stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
+ * `stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
  * as R's.
  * Equivalent to `forecast::auto.arima()` in R.
  *
@@ -146,11 +146,19 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before
   // any option is used (the differencing orders, xreg and lambda ignored; experiments/fuzz1351-timeseries-fcarima.json)
   const obs = x.filter(Number.isFinite);
-  // R: "Not enough data to proceed" for one observed value (experiments/fuzz1351-timeseries-fcarima.json)
-  if (obs.length < 2) throw new RangeError("Not enough data to proceed");
+  // forecast 9.1.0 fits one observed value as a constant series, ARIMA(0,0,0) with the value as its mean (9.0.2 stopped
+  // with "Not enough data to proceed."; B10d: experiments/w148/b10d/04-autoarima-short.txt); none is an error
+  if (obs.length < 1) throw new RangeError("Not enough data to proceed.");
+  // one observed value with a missing value after it: forecast fits ARIMA(0,0,0) without a mean (sigma2 = the value
+  // squared, 9.1.0: experiments/w148/b10d/04b-autoarima-trailing-na.txt)
+  if (obs.length === 1 && x.findIndex(Number.isFinite) < x.length - 1) {
+    const fit = forecastArimaFixed(x, { frequency: m, includeConstant: false }, []);
+    return reported("autoArima", { ...arimaFields(fit), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: false, ic: fit.aicc }] });
+  }
   if (obs.every((v) => v === obs[0])) {
     const fit = forecastArimaFixed(x, { frequency: m, includeConstant: true }, [obs[0]!]);
-    return reported("autoArima", { ...arimaFields(fit), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
+    // (one observed value: the variance of its one residual is 0 in R, NaN from the degrees of freedom here)
+    return reported("autoArima", { ...arimaFields(fit), ...(obs.length === 1 ? { sigma2: 0 } : {}), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
   }
   // R's errors for a negative d or one between 0 and 1 (no model found; "bad value for 'lag' or 'differences'"), and a
   // fraction above 1 truncated by R's differences (experiments/check1351-p2k-autoarima-probe1.txt); D the same where
@@ -180,7 +188,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   const allowdrift = options.allowdrift ?? true, allowmean = options.allowmean ?? true;
   // "auto": Guerrero's lambda chosen once, with its warning for data not strictly positive passed on (R's auto.arima
   // gives it once; the fits of the search do not report)
-  if (options.lambda === "auto" && x.length > 2 * m && x.some((v) => v <= 0)) warnings.push("Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.");
+  if (options.lambda === "auto" && x.length > 2 * m && x.some((v) => v <= 0)) warnings.push("Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.");
   const lambda = options.lambda === undefined ? null : options.lambda === "auto" ? unreported(() => boxCoxLambda(x, { frequency: m, lower: -0.9 })) : options.lambda;
   const z0 = x;
   // differencing orders
@@ -190,15 +198,15 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // R's warnings of the orders given (probe 1: D 2.5 warns, 1.5 does not; d 1.5 with a D of 1 warns, the sum taken
   // before d is truncated)
   // (not for a model that is not seasonal, whose D is 0: fuzz1351-timeseries-fcarima)
-  if (!stationary && seasonalOn && options.D !== undefined && options.D >= 2) warnings.push("Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.");
-  if (!stationary && options.d !== undefined && options.d + (seasonalOn ? options.D ?? D : 0) > 2) warnings.push("Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.");
+  if (!stationary && seasonalOn && options.D !== undefined && options.D >= 2) warnings.push("More than one seasonal difference is not recommended. Consider using only one seasonal difference.");
+  if (!stationary && options.d !== undefined && options.d + (seasonalOn ? options.D ?? D : 0) > 2) warnings.push("Three or more differences are not recommended. Consider reducing the total number of differences.");
   let dx = z0.filter(Number.isFinite);
   for (let k = 0; k < D; k++) dx = dx.slice(m).map((v, i) => v - dx[i]!);
   // the unit-root test's alpha limited to [0.01, 0.1] with ndiffs' warnings, passed on as R's auto.arima does
   const alpha = options.alpha ?? 0.05;
   if (!stationary && dGiven === undefined) {
-    if (alpha < 0.01) warnings.push("Specified alpha value is less than the minimum, setting alpha=0.01");
-    else if (alpha > 0.1) warnings.push("Specified alpha value is larger than the maximum, setting alpha=0.1");
+    if (alpha < 0.01) warnings.push("Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.");
+    else if (alpha > 0.1) warnings.push("Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.");
   }
   const d = stationary ? 0 : dGiven ?? unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha, maxD: options.maxD ?? 2 }));
   // with regressors R first regresses the differenced series on the differenced regressors (lm): a differenced series
@@ -311,6 +319,11 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
     if (!chosen) throw new Error("auto.arima: no suitable ARIMA model found");
   } else chosen = fitted.get(key(best))!.fit!;
   // (the warnings of the chosen model's fit; R's auto.arima gave none on the series of experiments/check134-C-log.md, 3)
-  // (without the chosen fit's scaled fit: auto.arima's result forecasts from itself, as before the scaled fit was a field)
-  return reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
+  // (with the chosen fit's scaled fit: the result's fields are the chosen fit's, so that its forecasts come from the fit of
+  // the series divided by a power of two, as the chosen fit's; 1.48.0 A1: without it the intervals of a series times
+  // 2^1000 were infinite and times 2^-1000 wrong, experiments/w148/a1/c17-arima-scaled.mts)
+  const out = reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
+  const sc = scaledArima(chosen);
+  if (sc !== undefined) registerScaledArima(out, sc.fit, sc.c);
+  return out;
 }

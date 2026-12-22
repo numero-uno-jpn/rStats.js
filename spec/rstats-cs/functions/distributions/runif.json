@@ -39,14 +39,14 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ min?: number; max?: number; }",
+            "tsType": "{ min?: Vectorizable; max?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "min",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 0,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -65,9 +65,9 @@
               },
               {
                 "id": "max",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -98,7 +98,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { min?: number; max?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { min?: Vectorizable; max?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -108,7 +108,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the uniform distribution. Equivalent to R's `runif()`.",
+    "summary": "Random numbers from the uniform distribution. Equivalent to R's `runif()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "The default range is min 0 and max 1; options that are not given keep these defaults.",
       "A fractional n is truncated to a whole count, as in R.",
@@ -284,6 +284,7 @@
       "test/issue92.test.ts",
       "test/issue93.test.ts",
       "test/issue94.test.ts",
+      "test/kendallFast.test.ts",
       "test/kmeans.test.ts",
       "test/match.test.ts",
       "test/mcreg.test.ts",
@@ -297,8 +298,13 @@
       "test/review20.test.ts",
       "test/review21.test.ts",
       "test/review50.test.ts",
+      "test/rngKinds.test.ts",
+      "test/rocCi.test.ts",
       "test/rocTest.test.ts",
+      "test/rrecycle.test.ts",
       "test/sampleIntAlloc145.test.ts",
+      "test/simulateFit.test.ts",
+      "test/smirnovSim.test.ts",
       "test/smooth130spline.test.ts",
       "test/stepEdge.test.ts",
       "test/ts132arma.test.ts"

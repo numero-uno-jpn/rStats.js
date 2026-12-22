@@ -40,11 +40,11 @@ describe("translateWarning", () => {
 
   it("translates the auto-ARIMA warnings in every built-in locale", () => {
     const messages = [
-      "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
-      "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
-      "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
-      "Specified alpha value is less than the minimum, setting alpha=0.01",
-      "Specified alpha value is larger than the maximum, setting alpha=0.1",
+      "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.",
+      "More than one seasonal difference is not recommended. Consider using only one seasonal difference.",
+      "Three or more differences are not recommended. Consider reducing the total number of differences.",
+      "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.",
+      "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.",
     ];
     for (const message of messages) {
       expect(translateWarning(message)).toBe(message);
@@ -726,11 +726,13 @@ describe("translateWarning", () => {
   it("leaves GLMER messages and optimizer failure text outside warning translation", () => {
     const messages = [
       "glmer: the minimisation of the deviance did not converge",
-      "boundary (singular) fit: see help('isSingular')",
     ];
     for (const message of messages) {
       for (const locale of locales) expect(translateWarning(message, locale)).toBe(message);
     }
+    // (1.48.0: the singular-fit text is a message by default, which format() does not translate; with
+    // control check.conv.singular = "warning" it is a warning, and so catalogued)
+    for (const locale of locales) if (locale.tag !== "en") expect(translateWarning("boundary (singular) fit: see help('isSingular')", locale)).not.toBe("boundary (singular) fit: see help('isSingular')");
   });
 
 
@@ -904,8 +906,8 @@ describe("translateWarning", () => {
       "jittering in bclust",
       "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
       "NAs introduced by coercion",
-      "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
-      "Not enough data to use damping",
+      "Seasonal models are not supported for data with frequency greater than 24, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
+      "Not enough data to use damping.",
     ];
     for (const message of messages) {
       expect(translateWarning(message)).toBe(message);
@@ -975,7 +977,7 @@ describe("translateWarning", () => {
       "The error SSP matrix of W is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
       "The error SSP matrix of W:V is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
       "The error SSP matrix of cond is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
-      "Damped Holt's method requires optimal initialization",
+      "Damped Holt's method requires optimal initialization.",
     ];
     for (const message of messages) {
       expect(translateWarning(message)).toBe(message);
@@ -1116,7 +1118,7 @@ describe("translateWarning", () => {
   it("translates ARIMA and smoothing preprocessing warnings", () => {
     const messages = [
       "NAs present: setting 'delta' to -1",
-      "I can't handle data with frequency less than 1. Seasonality will be ignored.",
+      "Seasonality is not supported for data with frequency less than 1, ignoring it.",
       "1 observation with NA, NaN or Inf deleted",
     ];
     for (const message of messages) {
@@ -1180,7 +1182,7 @@ describe("translateWarning", () => {
       ["possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’", ["optim", "52", "ABNORMAL_TERMINATION_IN_LNSRCH"]],
       ["_NOT_ converged in 1 iteration", ["1"]],
       ["medpolish() did not converge in 1 iteration", ["1"]],
-      ["I can't handle data with frequency less than 1. Seasonality will be ignored.", ["1"]],
+      ["Seasonality is not supported for data with frequency less than 1, ignoring it.", ["1"]],
       ["spline: first and last y values differ - using y[1] for both", ["1"]],
       ["splinefun: first and last y values differ - using y[1L] for both", ["1L"]],
     ];

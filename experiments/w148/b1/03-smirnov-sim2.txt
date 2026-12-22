@@ -1,0 +1,29 @@
+max |st*mn - k| 3.55e-15 
+count of st at 7/35 3  at 14/35 19 
+k 7 delta* -1e-06 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* -1e-07 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* -5e-08 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* -1e-08 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* -1e-10 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 0 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 1e-10 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 1e-08 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 5e-08 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 1e-07 lower 0 upper 1  counts: < 0  <= 3 
+k 7 delta* 1e-06 lower 0.015 upper 0.985  counts: < 0  <= 3 
+k 14 delta* -1e-06 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* -1e-07 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* -5e-08 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* -1e-08 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* -1e-10 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 0 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 1e-10 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 1e-08 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 5e-08 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 1e-07 lower 0.34 upper 0.66  counts: < 68  <= 87 
+k 14 delta* 1e-06 lower 0.435 upper 0.565  counts: < 68  <= 87 
+q sim 0.2857142857 0.3142857143 0.4 0.5142857143 0.6 | manual 0.2857142857 0.3142857143 0.4 0.5142857143 0.6 
+q sim 0.2571428571 0.3714285714 0.4 0.7142857143 0.8571428571 | manual 0.2571428571 0.3714285714 0.4 0.7142857143 0.8571428571 
+q sim greater 0.02857142857 0.2285714286 0.3142857143 0.4285714286 0.5142857143 | manual (values > 0) 0.02857142857 0.2285714286 0.3142857143 0.4285714286 0.5142857143 | incl neg 0.02857142857 0.2285714286 0.3142857143 0.4285714286 0.5142857143 
+next runif after qsim 
+0.9183958 0.9183958 

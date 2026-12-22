@@ -375,8 +375,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too.",
-        "ja": "- **weightit のリンク** (1.35.1): 方法 cbps はリンク logit と probit、ipt は logit だけを受け付けます。WeightIt は cauchit と cloglog も受け付けます。"
+        "en": "- **weightit's links** (1.35.1): method cbps takes the links logit, probit, cauchit and cloglog (the last two since 1.48.0); ipt takes logit only, where WeightIt takes cauchit and cloglog too (its weights follow the link).",
+        "ja": "- **weightit のリンク** (1.35.1): method cbps はリンク logit・probit・cauchit・cloglog を受け付けます (後の 2 つは 1.48.0 から)。ipt は logit のみを受け付け、WeightIt は cauchit と cloglog も受け付けます (その重みはリンクに従います)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -403,7 +403,8 @@
       "notes": "",
       "tags": [
         "area:causal-inference",
-        "pkg:WeightIt"
+        "pkg:WeightIt",
+        "topic:weights"
       ]
     },
     {
@@ -660,8 +661,8 @@
       },
       "version": "1.13.0",
       "text": {
-        "en": "- Only the design `svydesign(ids = ~1, weights)` (no clusters, strata or finite population corrections). The covariates are given as a matrix (no formula). The quasi family is not available. AIC is not given (R gives NA).",
-        "ja": "- デザインは `svydesign(ids = ~1, weights)` だけです (クラスター、層、有限母集団修正はありません)。共変量は行列で与えます (式はありません)。quasi 族は使えません。AIC は返しません (R は NA を返します)。"
+        "en": "- Only the design `svydesign(ids = ~1, weights)` (no clusters, strata or finite population corrections). The covariates are given as a matrix (no formula). The quasi family is available since 1.48.0. AIC is not given (R gives NA).",
+        "ja": "- 計画は `svydesign(ids = ~1, weights)` のみです (クラスター、層、有限母集団補正はありません)。共変量は行列で与えます (式は使えません)。quasi 系の分布族は 1.48.0 から使えます。AIC は与えません (R では NA になります)。"
       },
       "functions": [],
       "rFunctions": [

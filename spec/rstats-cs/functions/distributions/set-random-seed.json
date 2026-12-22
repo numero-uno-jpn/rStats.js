@@ -291,7 +291,8 @@
       "test/mixedSimulate.test.ts",
       "test/random-kinds.test.ts",
       "test/random.test.ts",
-      "test/review19.test.ts"
+      "test/review19.test.ts",
+      "test/rngKinds.test.ts"
     ],
     "fixtures": [
       "test/fixtures/rngRounding.json"

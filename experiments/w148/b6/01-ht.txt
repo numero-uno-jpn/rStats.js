@@ -1,0 +1,55 @@
+Loading required package: Matrix
+Loading required package: metadat
+Loading required package: numDeriv
+
+Loading the 'metafor' package (version 5.2-1). For an
+introduction to the package please type: help(metafor)
+
+method DL 
+         estimate      ci.lb      ci.ub
+tau^2   0.3087603  0.1997175  0.4703827
+tau     0.5556620  0.4468977  0.6858445
+I^2(%) 92.1173469 88.3163795 94.6817666
+H^2    12.6860840  8.5589907 18.8032365
+[1] 0.3087603
+[1] 152.233
+[1] 13
+method REML 
+         estimate      ci.lb      ci.ub
+tau^2   0.3132433  0.2027422  0.4770275
+tau     0.5596815  0.4502690  0.6906718
+I^2(%) 92.2213861 88.4705858 94.7519593
+H^2    12.8557608  8.6734675 19.0547304
+[1] 0.3132433
+[1] 152.233
+[1] 13
+method HE 
+         estimate      ci.lb      ci.ub
+tau^2   0.3285639  0.2130785  0.4997355
+tau     0.5732049  0.4616043  0.7069197
+I^2(%) 92.5570974 88.9681751 94.9784556
+H^2    13.4356185  9.0646834 19.9141920
+[1] 0.3285639
+[1] 152.233
+[1] 13
+         estimate      ci.lb      ci.ub
+tau^2   0.3132433  0.2177094  0.4461619
+tau     0.5596815  0.4665934  0.6679535
+I^2(%) 92.2213861 89.1774342 94.4091969
+H^2    12.8557608  9.2399530 17.8865179
+[1] 1.040988
+       estimate ci.lb      ci.ub
+tau^2         0     0  0.8878392
+tau           0     0  0.9422522
+I^2(%)        0     0 84.6878361
+H^2           1     1  6.5307556
+[1] 0.04833866
+       estimate ci.lb      ci.ub
+tau^2         0     0  0.0402046
+tau           0     0  0.2005108
+I^2(%)        0     0 79.2035738
+H^2           1     1  4.8085185
+Error in h(simpleError(msg, call)) : 
+  error in evaluating the argument 'x' in selecting a method for function 'print': Model does not contain a random-effects component.
+Calls: print -> confint -> confint.rma.uni
+Execution halted

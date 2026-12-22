@@ -567,10 +567,10 @@
           "順序のあるモデル (1.25.0)"
         ]
       },
-      "version": "1.25.0",
+      "version": "1.48.0",
       "text": {
-        "en": "- **Left out**: the flexible links (Aranda-Ordaz, log-gamma), `convergence()`, `slice()`, `clm2`/`clmm2`, scale and\n  nominal effects in clmm (R's clmm has none either).",
-        "ja": "- **含めなかったもの**: 柔軟なリンク (Aranda-Ordaz、log-gamma)、`convergence()`、`slice()`、`clm2`/`clmm2`、clmm の尺度効果と\n  名義効果 (R の clmm にもありません)。"
+        "en": "- **Left out**: the flexible links (Aranda-Ordaz, log-gamma: the link would carry its parameter lambda through the fit, clmm, predict and emmeans), the columns `Cor.Dec` and `Sig.Dig` of `convergence()` (clmConvergence gives the estimates, standard errors, gradient, Newton error, eigenvalues of the Hessian and the fit's message; the two columns round the predicted error, of the order of 1e-13, and could not be derived from R's printed values), `clm2`/`clmm2`, scale and nominal effects in clmm (R's clmm has none either). `slice()` is offered since 1.48.0 as `clmSlice` (R's slice.clm: the log-likelihood on a grid of `lambda` conditional standard errors, 1 / sqrt of the Hessian diagonal, around each estimate, with its quadratic approximation) and `convergence()` as `clmConvergence`.",
+        "ja": "- **見送ったもの**: 柔軟なリンク (Aranda-Ordaz、log-gamma: リンクがパラメータ lambda を当てはめ、clmm、predict、emmeans に持ち込むことになるため)、`convergence()` の列 `Cor.Dec` と `Sig.Dig` (clmConvergence は推定値、標準誤差、勾配、Newton の誤差、Hessian の固有値、当てはめのメッセージを返します。2 つの列は 1e-13 程度の予測誤差を丸めたもので、R の出力された値からは導けませんでした)、`clm2`・`clmm2`、clmm の尺度効果と名義効果 (R の clmm にもありません)。`slice()` は 1.48.0 から `clmSlice` として提供します (R の slice.clm: 各推定値の周りで、ヘッセ行列の対角成分の平方根の逆数 (条件付き標準誤差) の `lambda` の格子上での対数尤度と、その 2 次近似)。`convergence()` は `clmConvergence` として提供します。"
       },
       "functions": [],
       "rFunctions": [
@@ -599,8 +599,10 @@
       "notes": "",
       "tags": [
         "area:regression",
-        "pkg:base-r",
-        "topic:convergence"
+        "pkg:emmeans",
+        "pkg:ordinal",
+        "topic:convergence",
+        "topic:output"
       ]
     },
     {

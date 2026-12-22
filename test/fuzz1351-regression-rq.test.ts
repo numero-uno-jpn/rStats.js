@@ -240,16 +240,8 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1552 (r-inaccurate): the rank intervals at level 0.5 with one residual degree of freedom, y near 95.367 with differences of 1e-6 and x1 near 1e-5 (#122): R's interval of x1 is the estimate alone (0.2585), on the same data shifted by 95.367431640625 and x1 times 2^17 (exact) R's is [0.2585, 0.4709], rStats.js's at both scales (experiments/w147/w3/43-rq-rank-onedf.R; on designed data with one residual df the two agree at every level). Checked: each interval R's, or where R's is the estimate alone rStats.js's with the estimate as one endpoint",
   },
-  {
-    fn: "summary.rq",
-    when: (c) => {
-      if (!/^rank inversion: no feasible restricted basis at the estimate$/.test(thrownBy(c)) || !has(c, "constant")) return false;
-      const r = nums(rv(c).values);
-      // R's intervals: the estimates alone
-      return r.length % 3 === 0 && r.every((v, i) => v === r[i - (i % 3)]);
-    },
-    reason: "D1553 (unsupported): the rank intervals of a constant response fitted exactly by every row, with one residual degree of freedom, at level 0.5 (#160): rStats.js stops (\"rank inversion: no feasible restricted basis at the estimate\": a degenerate vertex whose rows stay fitted exactly as the coefficient moves); R gives the estimates as both endpoints (checked; at higher levels both give unbounded intervals)",
-  },
+  // (D1553, the rank intervals of a constant response fitted exactly by every row with one residual degree of freedom,
+  // #160: from 1.48.0 the estimates as both endpoints, as quantreg's)
   {
     fn: "summary.rq",
     when: onlyFisCount,

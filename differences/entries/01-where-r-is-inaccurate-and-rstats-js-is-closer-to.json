@@ -1820,8 +1820,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).\n  forecast 9.1.0 (CRAN, 2026-12-10, #1342) uses the observed ones: its statistics are rStats.js's in all the cases\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json; the fixture is of 9.0.2).",
-        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。\n  forecast 9.1.0 (CRAN、2026-12-10、#1342) は観測された差を使い、統計量はすべての場合で rStats.js のものと一致します\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json。fixture は 9.0.2 のもの)。"
+        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).\n  forecast 9.1.0 (CRAN, 2026-12-10, #1342) uses the observed ones: its statistics are rStats.js's in all the cases\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json; the fixture is of 9.0.2).\n  From 1.48.0 the fixture is of 9.1.0 and the test compares these cases with it (no known difference left).",
+        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。\n  forecast 9.1.0 (CRAN、2026-12-10、#1342) は観測された差を使い、統計量はすべての場合で rStats.js のものと一致します\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json。fixture は 9.0.2 のもの)。\n  1.48.0 から fixture は 9.1.0 のもので、試験はこれらの例をそれと照合します (既知の違いは残っていません)。"
       },
       "functions": [
         "dmTest"
@@ -1842,7 +1842,8 @@
         "experiments/na143-chatgpt-answer.md",
         "experiments/na143-chatgpt-check.R",
         "experiments/na143-chatgpt-check.txt",
-        "experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json"
+        "experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [
         "Compared with forecast 9.1.0 on 2026-12-21: agrees (the 10 dm.test cases of fuzz1351-na-ts). The fixture (9.0.2) is not made again yet (a decision of the maintainer, W3 batch 4); 9.1.0 also changes forecast's message \"No model able to be fitted\" to \"No model could be fitted.\" (the D1242 KNOWN of test/fuzz1351-na-ts.test.ts matches the old text)"
@@ -4889,6 +4890,61 @@
       ]
     },
     {
+      "id": "D1562",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **R's gamma, lgamma, pgamma and qgamma at hard points** (`gamma`, `lgamma`, `pgamma`, `qgamma`; 1.48.0, the deep check\n  of special1b1): at 694 designed points rStats.js and R agree to 1e-13 relative but at 16, where mpmath's values (60\n  digits) are rStats.js's to about 1 ulp: R's gamma is 0 near the poles beyond -171 where the value is a normal double\n  (gamma(-171 + 1e-10) = 8.06e-300) and 548 to 658 ulps off at 171 and near -170; R's lgamma loses its relative digits\n  near 1 and 2 (lgamma(1 + 1e-10) 6e-7 relative off, lgamma(1 - 1e-15) 13%); pgamma's far upper tail of a shape of 1e10\n  (5.37e-198, 523 ulps) and qgamma of a shape of 1e-10 near p = 1 (600 ulps). experiments/w148/a1/11-special1b1-deep.txt,\n  c15-special1b1.mts, c15-judge.py and .txt; test/special1b1deep.test.ts.",
+        "ja": "- **難しい点での R の gamma・lgamma・pgamma・qgamma** (`gamma`、`lgamma`、`pgamma`、`qgamma`; 1.48.0、special1b1 の深い点検):\n  設計した 694 点で rStats.js と R は 1e-13 (相対) まで一致し、違う 16 点では mpmath の値 (60 桁) が rStats.js と約 1 ulp で一致します:\n  R の gamma は -171 より先の極の近くで値が正規の倍精度の数なのに 0 (gamma(-171 + 1e-10) = 8.06e-300)、171 と -170 の近くで\n  548〜658 ulp ずれます。R の lgamma は 1 と 2 の近くで相対の桁を失います (lgamma(1 + 1e-10) は相対 6e-7、lgamma(1 - 1e-15) は 13%)。\n  形 1e10 の pgamma の遠い上側 (5.37e-198、523 ulp)、形 1e-10 の qgamma の p = 1 の近く (600 ulp)。\n  experiments/w148/a1/11-special1b1-deep.txt、c15-special1b1.mts、c15-judge.py と .txt、test/special1b1deep.test.ts。"
+      },
+      "functions": [
+        "gamma",
+        "lgamma",
+        "pgamma",
+        "qgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/11-special1b1-deep.txt",
+        "experiments/w148/a1/c15-judge.txt",
+        "test/special1b1deep.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:special-functions",
+        "pkg:base-r",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D1146",
       "kind": "item",
       "section": {
@@ -6238,8 +6294,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, y, conf.int = TRUE)`, exact with ties (the conditional interval of R 4.6) | an end at the first or last difference is reported with tail 0, also where the null distribution of the original data's ties gives the tail beyond it a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1, where W = 16 and W = 0 each have probability 1/70 under the original scores (1, 3, 3, 3, 5, 6, 7.5, 7.5). Where the original distribution cannot reach the statistic beyond the end (`c(1, 2, 3)` vs `c(3, 4, 5)`, the first report), 1 is the maintainer's reading (PR#19404) | the same ends, with the tails rejected beyond them, as R takes them for ends inside: 0.9714 for the example, 0.95 for `c(1, 2, 3)` vs `c(3, 4, 5)` at 0.92 (the test compares the rules with exact counts; experiments/r018-144: 72 designed cases in which R's level is always this rule with 0 at the outer ends) |",
-        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | 最初や最後の差にある端の裾を 0 と報告する。元のデータの同順位の形の帰無分布でもその外の裾に正の確率がある場合も同じ: `x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` の 0.95 は水準 1 の [-4, 2]。元の得点 (1, 3, 3, 3, 5, 6, 7.5, 7.5) では W = 16 と W = 0 の確率がそれぞれ 1/70。元の分布が端の外の統計量に届かない場合 (最初の報告の `c(1, 2, 3)` と `c(3, 4, 5)`) は、1 が保守者の読み (PR#19404) | 端は同じで、その外で棄却した裾を、R が内側の端で使うのと同じ形で: この例は 0.9714、`c(1, 2, 3)` と `c(3, 4, 5)` の 0.92 は 0.95 (テストで規則を正確な数え上げと比べる。experiments/r018-144: 設計した 72 件で R の水準は常に、この規則の外側の端を 0 にしたもの) |"
+        "en": "| `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | the level is measured under the wrong distribution and an end at the first or last difference (Walsh average) is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf | the rule of R-devel (r91087, PR#19404; checked on r91121 in 126 designed cases of two and one samples, intervals and reported levels all equal): the tail probabilities are those of the null distribution of the scores of the data at `mu` (x - mu, and y; the zeros of x - mu keep their ranks and never flip; with `mu` other than 0 the scores of the data themselves gave other intervals: 1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt, 03-review-s2-zero-rdevel.txt) at the statistic of each shifted data set, the ends are scanned over the midpoints of the sorted differences or Walsh averages, an end at the first or last of them is reported with tail 0. R 4.6.2 reports other ends and levels in many of these cases |",
+        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` および一標本の `wilcox.test(x, conf.int = TRUE)`、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) | 水準が誤った分布のもとで測られ、端が最初または最後の差 (Walsh 平均) にあるとき、その先の裾に正の確率があっても裾 0 として報告されます。`x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` で 0.95 のとき、[-4, 2] が水準 1 で得られます。一標本の下端は Walsh 平均 1 つ分高すぎ、決して -Inf になりません | R-devel の規則 (r91087、PR#19404。r91121 で、2 標本と 1 標本の設計された 126 の場合で確認。区間と報告される水準はすべて一致): 裾の確率は、`mu` のデータ (x - mu と y) の得点の帰無分布 (x - mu のゼロは順位を保ち、決して符号を反転しません。`mu` が 0 以外のとき、データそのものの得点では別の区間になりました: 1.48.0 のレビュー、experiments/w148/p9/02-review-s2-rdevel.txt・03-review-s2-zero-rdevel.txt) から、各シフトしたデータの統計量のところで求めます。端は、ソートされた差または Walsh 平均の中点の上を走査し、その最初または最後の端は裾 0 として報告します。R 4.6.2 は、これらの場合の多くで別の端と水準を報告します |"
       },
       "functions": [],
       "rFunctions": [
@@ -6253,7 +6309,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018); 2026-12-12 (1.44.2): the maintainer's answer (the level is measured under the original data's null distribution) explains the first example but not x = c(1, 2, 2, 4), y = c(2, 3, 5, 5), where that distribution gives 2/70 beyond the ends and R reports 1 (experiments/r018-144)"
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018); 2026-12-12 (1.44.2): the maintainer's answer (the level is measured under the original data's null distribution) explains the first example but not x = c(1, 2, 2, 4), y = c(2, 3, 5, 5), where that distribution gives 2/70 beyond the ends and R reports 1 (experiments/r018-144); 2026-12-22 (1.48.0 B10a): R-devel r91121 (after the fix r91087) gives the rule above, found by brute force over the 126 designed cases of experiments/r018-144 (experiments/w148/b10a/c01-compare.mts, c02-check.mts)"
       },
       "reports": [
         "R018"
@@ -6263,17 +6319,20 @@
         "experiments/r018-144/compare-out.txt",
         "experiments/r018-144/reply-check.txt"
       ],
-      "followUp": [],
+      "followUp": [
+        "1.48.0 B10a (2026-12-22): rStats.js now follows R-devel r91121 (PR#19404 fix): its 126 cases are reproduced in intervals and reported levels (experiments/w148/b10a/c02-check.mts); R 4.6.2 differs until R releases the change (4.7.0)"
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
       "tags": [
         "area:hypothesis-tests",
         "pkg:base-r",
+        "topic:degenerate",
         "topic:intervals",
         "topic:r-version",
         "topic:tail",
@@ -9978,20 +10037,22 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): undecided (the minres gradient needs a mathematical check)"
+        "verdict": "confirmed",
+        "basis": "1.48.0 A1 (2026-12-21), checked on the objective rather than the gradient: on the Heywood case #44 of fuzz1351-tests-omega psych's fa (minres) stops with an off-diagonal residual sum of squares of 0.014745181 (from its own residual matrix), above the 0.014745083 that rStats.js's fit reaches within the same bound (experiments/w148/a1/13-omega-minres.txt, c20-omega-minres.mts; on the three other cases the two agree to 1e-9): psych's fit is not the minimum of the objective it documents. The outside reading of #579 (round 2) explains it by the gradient passed to L-BFGS-B"
       },
       "reports": [
         "R026"
       ],
       "evidence": [
-        "experiments/issue579-log.md"
+        "experiments/issue579-log.md",
+        "experiments/w148/a1/13-omega-minres.txt",
+        "experiments/w148/a1/c20-omega-minres.mts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",

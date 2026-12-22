@@ -751,6 +751,10 @@
   "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nconst s = lmerSummary(fit);\nconst c = lmerContest(fit, [0, 1], { rhs: 10, joint: false });\nconst a = lmerAnova(fit);\na;",
   "values": "[...s.df, ...s.tValue, ...s.pValue, ...c.df, ...c.tValue, ...c.pValue, ...c.lower, ...c.upper, ...a.F, ...a.denDF, ...a.pValue]"
  },
+ "lmer-ranova-step": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\", \"s8\"].flatMap((s) => [s, s, s, s]), grp: [\"c\", \"c\", \"c\", \"c\", \"t\", \"t\", \"t\", \"t\"].flatMap((g) => [g, g, g, g]), day: Array.from({ length: 32 }, (_, i) => i % 4), rt: [251,  262,  280,  293,  230,  251,  265,  282,  270,  275,  290,  318,  242,  263,  270,  296,  260,  284,  309,  330,  238,  245,  262,  268,  255,  270,  281,  300,  241,  249,  266,  279] };\nconst fit = lmer(\"rt ~ grp + day + (day | subj)\", d);\nconst r = ranova(fit);\nconst m = lsMeans(fit);\nconst s = lmerStep(fit);\ns;",
+  "values": "[...r.LRT.slice(1), ...r.pValue.slice(1), ...m.estimate, ...m.stdError, ...m.df, ...s.random.pValue.slice(1), ...s.fixed.F]"
+ },
  "lmer-compare": {
   "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst m1 = lmer(\"rt ~ day + (1 | subj)\", d);\nconst m2 = lmer(\"rt ~ day + (day | subj)\", d);\nconst t = lmerAnova([m1, m2], { names: [\"m1\", \"m2\"] });\nt;",
   "values": "[...t.AIC, ...t.logLik, t.Chisq[1], t.Df[1], t.pValue[1]]"
@@ -871,6 +875,10 @@
   "code": "const sbp = [152, 148, 155, 140, 137, 143, 160, 157, 163, 147, 143, 150, 150, 153, 147, 141, 143, 138, 151, 154, 149, 148, 150, 145, 158, 161, 156, 151, 149, 154, 147, 144, 150, 145, 146, 144];\nconst clinic = Array.from({ length: 36 }, (_, i) => Math.floor(i / 6) + 1);\nconst d = { sbp, treat: clinic.map((c) => (c <= 3 ? 1 : 0)), post: Array.from({ length: 36 }, (_, i) => Math.floor(i / 3) % 2) };\nconst f = lm(\"sbp ~ treat * post\", d);\nconst v = vcovCL(f, { cluster: clinic });\nconst ct = coeftest(f, { vcov: v });\nconst ci = coefci(f, { vcov: v, parm: \"treat:post\" });\nci;",
   "values": "[...ct.estimate, ...ct.stdError, ...ct.statistic, ...ct.pValue, ci.lower[0], ci.upper[0], ...coeftest(f, { vcov: (g) => vcovHC(g) }).stdError]"
  },
+ "concordance": {
+  "code": "const time = [12, 8, 20, 15, 7, 5, 30, 22, 18, 9, 25, 14, 10, 10, 28, 19, 16, 6, 21, 13, 9, 4, 26, 17];\nconst status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1];\nconst age = [61, 55, 48, 70, 66, 59, 45, 52, 63, 68, 50, 57, 64, 64, 47, 53, 58, 72, 49, 60, 67, 71, 46, 56];\nconst c1 = concordance(time, status, age);\nconst fit = coxph(time, status, age.map((v) => [v]));\nconst c2 = concordance(fit);\nc2;",
+  "values": "[c1.concordance, c1.count.concordant, c1.count.discordant, c1.count.tiedX, c1.count.tiedY, c1.count.tiedXY, c1.std, c2.concordance, c2.std]"
+ },
  "coxph-cluster": {
   "code": "const time = [12, 8, 20, 15, 7, 5, 30, 22, 18, 9, 25, 14, 10, 10, 28, 19, 16, 6, 21, 13, 9, 4, 26, 17];\nconst status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1];\nconst coated = time.map((_, i) => (i % 2 === 0 ? 1 : 0));\nconst patient = time.map((_, i) => Math.floor(i / 2) + 1);\nconst cox = coxph(time, status, coated.map((v) => [v]), { cluster: patient });\ncox;",
   "values": "[...cox.coefficients, ...cox.se, ...cox.robustSe, ...cox.z, ...cox.p, ...cox.lower, ...cox.upper]"
@@ -902,6 +910,10 @@
  "coxph-counting-zph": {
   "code": "const time = [2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11];\nconst start = [0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9];\nconst status = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];\nconst id = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];\nconst x = [[0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1]];\nconst group = x.map(r => r[0] === 0 ? \"A\" : \"B\");\nconst sf = survfit(time, status, { start, id, group, stype: 2, ctype: 2, robust: true, confType: \"logit\", rmean: \"common\" });\nconst fit = coxph(time, status, x, { start, id, robust: true });\nconst z = coxZph(fit);\nz;",
   "values": "[...sf.surv, ...sf.cumhaz, ...sf.lower, ...sf.upper, ...sf.rmean, ...fit.coefficients, ...fit.robustSe, ...z.chisq, ...z.p]"
+ },
+ "survfit-coxph-strata-counting": {
+  "code": "const f = coxph(\"Surv(t, s) ~ x + strata(g)\", { t: [5, 3, 8, 1, 9, 4, 7, 2, 6, 10, 3, 5], s: [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0], x: [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0], g: [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"] });\nconst sf = survfitCoxph(f, { newdata: { x: [0, 1] }, times: [2, 5, 8] });\nconst cp = { start: [0, 0, 3, 3, 5, 1, 2, 0, 4, 6], stop: [4, 6, 7, 9, 8, 2, 4, 3, 6, 10], s: [1, 0, 1, 1, 0, 1, 1, 0, 1, 1], x: [1, 0, 1, 0, 1, 0, 1, 0, 1, 1] };\nconst sc = survfitCoxph(coxph(\"Surv(start, stop, s) ~ x\", cp), { newdata: { x: [0, 1] } });\nsc;",
+  "values": "[...sf.surv[0], ...sf.surv[1], ...sf.stdErr[1], ...sc.surv[0], ...sc.surv[1], ...sc.stdErr[1]]"
  },
  "rmst2-contrast": {
   "code": "const time = [1, 2, 3, 4, 5, 6, 1.5, 2.5, 3.5, 4.5, 7, 8];\nconst status = [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0];\nconst arm = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0];\nconst r = rmst2(time, status, arm);\nr;",
@@ -1611,6 +1623,14 @@
   "code": "(t => { const o = rmaMh({ measure: \"OR\", ...t }); const r = rmaMh({ measure: \"RR\", ...t }); const p = rmaPeto(t); const e = escalc(\"OR\", t); const k = ranktest(e.yi, { vi: e.vi }); return [o.beta, o.se, o.QE, o.MH, o.TA, r.beta, r.se, p.beta, p.se, p.QE, k.tau, k.pval]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
   "values": null
  },
+ "meta-mh-leave1out": {
+  "code": "(t => { const l = leave1outRmaMh(rmaMh({ measure: \"OR\", ...t })); return [...l.estimate, ...l.se, ...l.Q, ...l.H2]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
+ "meta-mh-cumul": {
+  "code": "(t => { const c = cumulRmaMh(rmaPeto(t), { order: [1948, 1949, 1950, 1960, 1976, 1977] }); return [...c.estimate, ...c.se, ...c.Q]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
  "meta-mv-fixed": {
   "code": "(d => { const f = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01] }); const g = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01], method: \"ML\" }); const V = vcalc(d.v, { cluster: d.district, obs: d.obs, rho: 0.6 }).V; const h = rmaMv(d.y, V, { random: \"~ 1 | district\", data: d, sigma2: [0.03] }); const rb = robustRma(f, d.district); const pr = predictRmaMv(f); return [f.beta[0], f.se[0], f['fit.stats'].REML.ll, g['fit.stats'].ML.ll, f.QE, V[0][1], V[1][2], h.beta[0], h.se[0], rb.se[0], rb.pval[0], pr['pi.lb'][0], pr['pi.ub'][0]]; })({ y: [0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4, 0.35, 0.2], v: [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02, 0.03, 0.04], district: [1, 1, 1, 2, 2, 2, 3, 3, 4, 4], school: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2], obs: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2] });",
   "values": null
@@ -1923,6 +1943,10 @@
   "code": "const resp = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];\nconst a = roc(resp, [1.2, 2.3, 0.7, 3.1, 1.9, 2.8, 0.4, 2.2, 3.4, 2.9, 4.1, 2.5, 3.8, 5.0, 1.8, 4.4]);\nconst b = roc(resp, [0.9, 2.6, 1.1, 2.7, 2.2, 3.3, 0.8, 1.7, 3.1, 3.5, 3.9, 2.0, 4.2, 4.6, 2.4, 3.7]);\nsetSeed(1);\nconst v = rocTest(a, b, { method: \"venkatraman\", bootN: 200 });\nconst m = multiclassRoc([\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"], [1, 2, 3, 5, 6, 8, 4, 2.5, 7, 1.5, 4.5, 5.5]);\nconst s = smoothRoc(a);\nsetSeed(2);\nconst c = ciCoords(a, 2.6, { bootN: 200, ret: [\"specificity\", \"sensitivity\"] });\nc;",
   "values": "[v.statistic, v.pValue, m.auc, s.auc, ...c.ci.specificity[0], ...c.ci.sensitivity[0]]"
  },
+ "roc-ci-bootstrap": {
+  "code": "const r = roc({ controls: [1, 2, 2, 3, 5, 7, 4, 3], cases: [2, 4, 5, 5, 8, 9, 10, 6] });\nsetSeed(1);\nconst a = ciSe(r, [0.2, 0.5, 0.8], { bootN: 20 });\nsetSeed(1);\nconst b = ciSp(r, [0.2, 0.5, 0.8], { bootN: 20 });\nsetSeed(1);\nconst t = ciThresholds(r, [3.5, 4.5], { bootN: 20 });\nconst k = coords(r, [0.6], { input: \"specificity\" });\nk;",
+  "values": "[...a.ci[0], ...b.ci[1], ...t.specificity[0], ...t.sensitivity[1], k.sensitivity[0]]"
+ },
  "diagnostic-youden-nnd": {
   "code": "const r = diagnosticTests([[86, 9], [14, 391]]);\nr;",
   "values": "[r.youden.estimate, ...r.youden.confInt, r.nnd.estimate, ...r.nnd.confInt]"
@@ -2114,5 +2138,21 @@
   "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")).text()).data;\nconst s = stl(d[\"CO.GT.\"], { frequency: 24, sWindow: \"periodic\" });\ns;",
   "values": "[...s.seasonal.slice(0, 24), ...s.trend.slice(0, 24), ...s.remainder.slice(0, 24)]",
   "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")\n{ s <- stl(ts(d$CO.GT., frequency = 24), s.window = \"periodic\"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }"
+ },
+ "clm-slice-convergence": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst fit = clm(\"rating ~ temp + contact\", d, { levels: { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] } });\nfit;",
+  "values": "[...clmSlice(fit, { parm: \"tempwarm\", lambda: 2, grid: 5 }).slices[0].logLik, ...clmConvergence(fit).eigenValues]"
+ },
+ "rnegbin": {
+  "code": "setSeed(1);\nrnegbin(6, [2, 5], 3);",
+  "values": null
+ },
+ "simulate-lm": {
+  "code": "simulateLm(lm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9] }), { nsim: 2, seed: 1 }).flat();",
+  "values": null
+ },
+ "simulate-glm": {
+  "code": "simulateGlm(glm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1, 0, 3, 2, 5, 4, 9, 8, 14, 20] }, { family: \"poisson\" }), { nsim: 2, seed: 1 }).flat();",
+  "values": null
  }
 }

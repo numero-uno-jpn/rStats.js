@@ -8,14 +8,17 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { unifIndex, unifRand } from "./rng.js";
-import { generate } from "./common.js";
+import { defined, generate, recycleDraws } from "./common.js";
+import type { Vectorizable } from "../internal/vectorize.js";
 import { roundHalfEven } from "../internal/integer.js";
 
 /**
  * Random numbers from the distribution of the Wilcoxon signed rank statistic.
  * Equivalent to R's `rsignrank()`.
+ *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
  *
  * @param nn Number of values to generate.
  * @param n Number of observations in the sample.
@@ -29,9 +32,10 @@ import { roundHalfEven } from "../internal/integer.js";
  *
  * @category Random numbers
  */
-export function rsignrank(nn: number, n: number): number[] {
+export function rsignrank(nn: number, n: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  n = naNumber(n); // generated: na-normalize.mjs
+  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  if (typeof n !== "number") return recycleDraws(nn, [n], (a) => rsignrank(1, a!)[0]!);
   return generate(nn, () => {
     // an infinite n would never end the loop below (R's (int) cast of it is undefined)
     if (!Number.isFinite(n)) return NaN;
@@ -75,6 +79,8 @@ function sparseRankSum(k: number, n: number): number {
  * Random numbers from the distribution of the Wilcoxon rank sum statistic.
  * Equivalent to R's `rwilcox()`.
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param nn Number of values to generate.
  * @param m Number of observations in the first sample.
  * @param n Number of observations in the second sample.
@@ -90,10 +96,11 @@ function sparseRankSum(k: number, n: number): number {
  *
  * @category Random numbers
  */
-export function rwilcox(nn: number, m: number, n: number): number[] {
+export function rwilcox(nn: number, m: Vectorizable, n: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  m = naNumber(m); // generated: na-normalize.mjs
-  n = naNumber(n); // generated: na-normalize.mjs
+  m = naNumbers(naNumber(m)); // generated: na-normalize.mjs
+  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  if (typeof m !== "number" || typeof n !== "number") return recycleDraws(nn, [m, n], (a, b) => rwilcox(1, a!, b!)[0]!);
   return generate(nn, () => {
     if (Number.isNaN(m) || Number.isNaN(n)) return NaN;
     // as R's R_forceint (nearbyint): halves go to the even integer

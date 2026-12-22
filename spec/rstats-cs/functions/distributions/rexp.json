@@ -39,14 +39,14 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "{ rate?: number; }",
+            "tsType": "{ rate?: Vectorizable; }",
             "default": {},
             "options": [
               {
                 "id": "rate",
-                "type": "number",
+                "type": "numeric-scalar-or-vector",
                 "required": false,
-                "tsType": "number",
+                "tsType": "Vectorizable",
                 "default": 1,
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -77,7 +77,7 @@
             }
           }
         ],
-        "tsSignature": "(n: number, options?: { rate?: number; }): number[]",
+        "tsSignature": "(n: number, options?: { rate?: Vectorizable; }): number[]",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -87,7 +87,7 @@
     ]
   },
   "semantics": {
-    "summary": "Random numbers from the exponential distribution. Equivalent to R's `rexp()`.",
+    "summary": "Random numbers from the exponential distribution. Equivalent to R's `rexp()`.\n\nDistribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.",
     "details": [
       "n is passed through naNumber, and fractional values are truncated as in R.",
       "options.rate defaults to 1 when undefined.",
@@ -231,7 +231,8 @@
       "test/debug144-na-options.test.ts",
       "test/random-kinds.test.ts",
       "test/review48.test.ts",
-      "test/review50.test.ts"
+      "test/review50.test.ts",
+      "test/rrecycle.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

@@ -1,4 +1,6 @@
 # oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
 # R's values of the size-edge experiments (experiments/edgeall-log.md, 1) for test/fixtures/sizeedge.json, read by
 # test/sizeedge.test.ts. Each experiment is copied unchanged to oracle/_<name>.R
 # (checked with scripts/r-experiment-check.mjs as the experiments) and run here as it was run then (experiments/rx.sh:

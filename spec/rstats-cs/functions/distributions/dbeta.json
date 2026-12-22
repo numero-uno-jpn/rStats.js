@@ -74,7 +74,7 @@
                 }
               }
             ],
-            "tsType": "DensityOptions & NoncentralOption",
+            "tsType": "(DensityOptions & NoncentralOption) | undefined",
             "provenance": {
               "tsType": "typescript"
             }
@@ -82,6 +82,124 @@
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, shape1: number, shape2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "shape1",
+            "position": 2,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- First shape parameter (a).",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "shape2",
+            "position": 3,
+            "type": "numeric-scalar-or-vector",
+            "required": true,
+            "tsType": "RecycledParam",
+            "description": "- Second shape parameter (b).",
+            "constraints": [],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<DensityOptions & NoncentralOption> | undefined",
+            "description": "- `ncp` (see {@link NoncentralOption}) and `log` (see {@link DensityOptions}).",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ncp",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "import(\"./recycle.js\").RecycledParam",
+                "description": "Noncentrality parameter. If omitted, the central distribution is used.\nAs in R, an explicit `ncp: 0` describes the same distribution as the central one. R then uses\nthe noncentral algorithm, so its values can differ slightly from the central values;\nrStats.js returns values of the same accuracy in both cases.",
+                "constraints": [],
+                "conditional": "always",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>",
+        "description": "Evaluate the beta density function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

@@ -341,6 +341,7 @@ const labels: Record<string, string> = {
   records: "記録数",
   nStart: "開始時の n",
   nMax: "n の最大値",
+  nId: "id の数",
   cumhaz: "累積ハザード",
   cumulativeIncidence: "累積発生率",
   survProb: "生存確率",

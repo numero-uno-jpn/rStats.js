@@ -1,0 +1,102 @@
+==
+R-devel
+|
+Bug Fixes
+
+
+wilcox.test() gains new optional argument digits.zap, _and_ the default for argument digits.rank is
+changed from Inf to 7, addressing bugs PR#18035 and PR#19071, in order to deal with both ties of almost
+equal numbers and almost zeros of differences.
+==
+4.6.2 patched
+|
+Bug Fixes
+
+
+[dpq]wilcox(*, m, n) no longer re-use hashed values when (vector) m or n is decreasing, fixing PR#19375
+reported with patch by Tasuku Kobayashi.
+==
+4.6.2
+|
+Bug Fixes
+
+
+If wilcox.test(..., exact=TRUE)'s p-value is close to the 0 or 1 boundaries, the calculation no longer
+suffers severely from cancellation, thanks to Tasuku Kobayashi's reports and Ahmed Sattar Jabbar's
+suggestion in PR#19144.
+==
+4.6.1
+|
+Bug Fixes
+
+
+wilcox.test(x, exact=FALSE, correct = k)'s p-value computation got a missing dnorm(z) factor, and so did
+the 2-sample case, in addition to more fixes.
+==
+4.6.0
+|
+New Features
+
+
+wilcox.test() can now perform exact (conditional) inference in case of ties.  Based on contributions by
+Torsten Hothorn.
+==
+4.6.0
+|
+New Features
+
+
+wilcox.test() can now optionally compute improved asymptotic p-values by including up to 3 correction
+terms of the Edgeworth series for the normal approximation.
+==
+4.6.0
+|
+Bug Fixes
+
+
+The internal cwilcox function used in computations for the Wilcoxon distribution is now based on an
+implementation of a formula by Andreas L<c3><b6>ffler provided by Andreas L<c3><b6>ffler, Aidan
+Lakshman, and Ivan Krylov, substantially reducing the memory complexity of the original implementation
+(PR#18655).
+==
+4.5.0
+|
+Bug Fixes
+
+
+pwilcox() and qwilcox() now check for user interrupt less frequently.
+==
+4.4.0
+|
+Bug Fixes
+
+
+The formula methods for t.test() and wilcox.test() now catch when paired is passed, addressing PR#14359;
+use Pair(x1, x2) ~ 1 for a paired test.
+==
+4.0.0
+|
+New Features
+
+
+The formula interface to t.test() and wilcox.test() has been extended to handle one-sample and paired
+tests.
+==
+4.0.0
+|
+New Features
+
+
+wilcox.test() enhancements: In the (non-paired) two-sample case, Inf values are treated as very large
+for robustness consistency.  If exact computations are used, the result now has "exact" in the method
+element of its return value.  New arguments tol.root and digits.rank where the latter may be used for
+stability to treat very close numbers as ties.
+==
+4.0.0
+|
+New Features
+
+
+Functions rbinom(), rgeom(), rhyper(), rpois(), rnbinom(), rsignrank() and rwilcox() which have returned
+integer since R 3.0.0 and hence NA when the numbers would have been outside the integer range, now
+return double vectors (without NAs, typically) in these cases.

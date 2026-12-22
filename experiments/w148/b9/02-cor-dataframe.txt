@@ -1,0 +1,289 @@
+== cor(d) 
+          a         b         c
+a 1.0000000 0.8219949 0.8387421
+b 0.8219949 1.0000000 0.4136651
+c 0.8387421 0.4136651 1.0000000
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cov(d) 
+     a    b    c
+a 2.50 2.50 2.75
+b 2.50 3.70 1.65
+c 2.75 1.65 4.30
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(d, d2) 
+           u         v
+a -0.8000000 0.9449112
+b -0.3287980 0.9009862
+c -0.9912407 0.7348978
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:2] "u" "v"
+== cov(d, d2) 
+      u    v
+a -2.00 2.50
+b -1.00 2.90
+c -3.25 2.55
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:2] "u" "v"
+== cor(d2, d) 
+           a          b          c
+u -0.8000000 -0.3287980 -0.9912407
+v  0.9449112  0.9009862  0.7348978
+dimnames: List of 2
+ $ : chr [1:2] "u" "v"
+ $ : chr [1:3] "a" "b" "c"
+== cor(d, spearman) 
+    a   b   c
+a 1.0 0.8 0.8
+b 0.8 1.0 0.3
+c 0.8 0.3 1.0
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(d, kendall) 
+    a   b   c
+a 1.0 0.6 0.6
+b 0.6 1.0 0.2
+c 0.6 0.2 1.0
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cov(d, kendall) 
+   a  b  c
+a 20 12 12
+b 12 20  4
+c 12  4 20
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(d, d$a) 
+       [,1]
+a 1.0000000
+b 0.8219949
+c 0.8387421
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : NULL
+== cor(d$a, d) 
+     a         b         c
+[1,] 1 0.8219949 0.8387421
+dimnames: List of 2
+ $ : NULL
+ $ : chr [1:3] "a" "b" "c"
+== cor(d, as.matrix(d2)) 
+           u         v
+a -0.8000000 0.9449112
+b -0.3287980 0.9009862
+c -0.9912407 0.7348978
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:2] "u" "v"
+== cor(as.matrix(d2), d) 
+           a          b          c
+u -0.8000000 -0.3287980 -0.9912407
+v  0.9449112  0.9009862  0.7348978
+dimnames: List of 2
+ $ : chr [1:2] "u" "v"
+ $ : chr [1:3] "a" "b" "c"
+== cor(unname matrix, d) 
+              a          b          c
+[1,] -0.8000000 -0.3287980 -0.9912407
+[2,]  0.9449112  0.9009862  0.7348978
+dimnames: List of 2
+ $ : NULL
+ $ : chr [1:3] "a" "b" "c"
+== cor(d['a']) 
+  a
+a 1
+dimnames: List of 2
+ $ : chr "a"
+ $ : chr "a"
+== cor(d0 no rows) 
+   a  b
+a NA NA
+b NA NA
+dimnames: List of 2
+ $ : chr [1:2] "a" "b"
+ $ : chr [1:2] "a" "b"
+== cor(no columns) 
+<0 x 0 matrix>
+dimnames:  NULL
+== cov(no columns) 
+<0 x 0 matrix>
+dimnames:  NULL
+== cor(character col) 
+Error: 'x' must be numeric 
+== cov(character col) 
+Error: is.numeric(x) || is.logical(x) is not TRUE 
+== cor(factor col) 
+Error: 'x' must be numeric 
+== cov(factor col) 
+Error: is.numeric(x) || is.logical(x) is not TRUE 
+== cor(logical col) 
+          a         l
+a 1.0000000 0.2581989
+l 0.2581989 1.0000000
+dimnames: List of 2
+ $ : chr [1:2] "a" "l"
+ $ : chr [1:2] "a" "l"
+== cov(logical col) 
+          a         l
+a 1.6666667 0.1666667
+l 0.1666667 0.2500000
+dimnames: List of 2
+ $ : chr [1:2] "a" "l"
+ $ : chr [1:2] "a" "l"
+== cor(d, character y) 
+Error: 'y' must be numeric 
+== cor(character x, d) 
+Error: 'x' must be numeric 
+== cov.wt(character col) 
+Error: 'x' must contain finite values only 
+== cov.wt(factor col) 
+Error: 'x' must contain finite values only 
+== cov.wt(logical col) 
+$cov
+          a         l
+a 1.6666667 0.1666667
+l 0.1666667 0.2500000
+
+$center
+   a    l 
+2.50 0.75 
+
+$n.obs
+[1] 4
+
+== cov2cor(cov(d)) 
+          a         b         c
+a 1.0000000 0.8219949 0.8387421
+b 0.8219949 1.0000000 0.4136651
+c 0.8387421 0.4136651 1.0000000
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cov.wt(d) 
+$cov
+     a    b    c
+a 2.50 2.50 2.75
+b 2.50 3.70 1.65
+c 2.75 1.65 4.30
+
+$center
+  a   b   c 
+3.0 3.2 5.4 
+
+$n.obs
+[1] 5
+
+== cov.wt(d, wt, cor) 
+$cov
+         a        b        c
+a 2.756757 3.405405 2.621622
+b 3.405405 5.351351 2.189189
+c 2.621622 2.189189 3.635135
+
+$center
+  a   b   c 
+3.6 3.8 6.1 
+
+$n.obs
+[1] 5
+
+$wt
+[1] 0.1 0.2 0.1 0.2 0.4
+
+$cor
+          a         b         c
+a 1.0000000 0.8866207 0.8281529
+b 0.8866207 1.0000000 0.4963537
+c 0.8281529 0.4963537 1.0000000
+
+== cov.wt(d, center FALSE) 
+$cov
+      a     b     c
+a 13.75 14.50 23.00
+b 14.50 16.50 23.25
+c 23.00 23.25 40.75
+
+$center
+[1] 0
+
+$n.obs
+[1] 5
+
+== cov.wt(d, center vector) 
+$cov
+     a    b     c
+a 7.50 5.50  8.75
+b 5.50 5.50  5.25
+c 8.75 5.25 11.50
+
+$center
+[1] 1 2 3
+
+$n.obs
+[1] 5
+
+== cov.wt(d, ML) 
+$cov
+    a    b    c
+a 2.0 2.00 2.20
+b 2.0 2.96 1.32
+c 2.2 1.32 3.44
+
+$center
+  a   b   c 
+3.0 3.2 5.4 
+
+$n.obs
+[1] 5
+
+== cor(dn) 
+   a  b  c
+a  1 NA NA
+b NA  1 NA
+c NA NA  1
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(dn, pairwise) 
+          a         b         c
+a 1.0000000 0.8823529 0.9057257
+b 0.8823529 1.0000000 0.6381723
+c 0.9057257 0.6381723 1.0000000
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(dn, complete) 
+          a         b         c
+a 1.0000000 0.9078413 0.9607689
+b 0.9078413 1.0000000 0.7559289
+c 0.9607689 0.7559289 1.0000000
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(dn, na.or.complete) 
+          a         b         c
+a 1.0000000 0.9078413 0.9607689
+b 0.9078413 1.0000000 0.7559289
+c 0.9607689 0.7559289 1.0000000
+dimnames: List of 2
+ $ : chr [1:3] "a" "b" "c"
+ $ : chr [1:3] "a" "b" "c"
+== cor(dn, all.obs) 
+Error: missing observations in cov/cor 
+== cov.wt(dn) 
+Error: 'x' must contain finite values only 
+== cor(dk) 
+           x 1         2y
+x 1  1.0000000 -0.9233805
+2y  -0.9233805  1.0000000
+dimnames: List of 2
+ $ : chr [1:2] "x 1" "2y"
+ $ : chr [1:2] "x 1" "2y"

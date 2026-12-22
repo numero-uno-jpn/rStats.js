@@ -7,10 +7,82 @@
     "  functions  [{ \"fn\": export, \"reason\": ... }]",
     "  options    [{ \"fn\": export, \"key\": key (nested keys as \"control.maxiter\"), \"reason\": ... }]",
     "  values     [{ \"fn\": export, \"key\": key, \"value\": value, \"reason\": ... }]",
-    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]"
+    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]",
+    "  options with \"combinations\": true leave out every pair and triple of the option's factor too (1.48.0 B3b)",
+    "  combos     [{ \"fn\": export, \"levels\": { factor: level or \"*\" (any level), ... two or more }, \"reason\": ... }]"
   ],
-  "functions": [],
+  "functions": [
+    {
+      "fn": "concordance",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "clmSlice",
+      "reason": "compared with R in the fixture w148b5clm (experiments/w148/b5/10-clm-slice-values.R, test/clmSliceConvergence.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function compared at least once (the user's decision 2026-12-22, B5)"
+    },
+    {
+      "fn": "clmConvergence",
+      "reason": "compared with R in the fixture w148b5clm (experiments/w148/b5/10-clm-slice-values.R, test/clmSliceConvergence.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function compared at least once (the user's decision 2026-12-22, B5)"
+    },
+    {
+      "fn": "ciSe",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); pROC's ci.se, ci.sp, ci.thresholds"
+    },
+    {
+      "fn": "ciSp",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); pROC's ci.se, ci.sp, ci.thresholds"
+    },
+    {
+      "fn": "ciThresholds",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); pROC's ci.se, ci.sp, ci.thresholds"
+    },
+    {
+      "fn": "leave1outRmaMh",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); metafor's leave1out() of rma.mh and rma.peto fits"
+    },
+    {
+      "fn": "cumulRmaMh",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); metafor's cumul() of rma.mh and rma.peto fits"
+    },
+    {
+      "fn": "rnegbin",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1); MASS::rnegbin"
+    },
+    {
+      "fn": "simulateLm",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "simulateGlm",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    }
+  ],
   "options": [
+    {
+      "fn": "contrast",
+      "key": "combine",
+      "reason": "compared with R in the fixture-like experiment outputs experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: simple as a list or each, combined into one family (bonferroni over all the rows)"
+    },
+    {
+      "fn": "pairs",
+      "key": "combine",
+      "reason": "compared with R in experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: the same option as contrast's combine"
+    },
+    {
+      "fn": "manova",
+      "key": "singularResiduals",
+      "reason": "compared with R in experiments/w148/b5/13-mlm-rank.txt (test/emmeansMlmRank.test.ts), not in a covering array: the fit of R's lm(cbind()) with fewer residual degrees of freedom than responses, its emmeans"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "R",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the number of bootstrap replicates of se boot"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "bsmethod",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the bootstrap method (xy only)"
+    },
     {
       "fn": "naiveBayes",
       "key": "names",
@@ -580,9 +652,398 @@
       "fn": "survreg",
       "key": "confLevel",
       "reason": "rStats.js's own option, not used by the fit (its TSDoc: the table has no intervals); R's survreg has none (1.47.0 W4)"
+    },
+    {
+      "fn": "netmeta",
+      "key": "sm",
+      "reason": "a label of the fit (netmeta's sm names the measure; the fit does not change: test/netmetaExponentiate.test.ts). What it does, the back transformation of netleague, is compared with netmeta's backtransf on the 70 netleague cases of fuzz1351-tests-Cnet with sm \"OR\" (test/netleagueBacktransfFuzz.test.ts, oracle/netleagueBacktransf.R; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "key": "exponentiate",
+      "reason": "compared outside the covering arrays' fixtures (1.48.0 B9): \"auto\" with sm \"OR\" against netmeta's backtransf = TRUE on the 70 netleague cases of fuzz1351-tests-Cnet, all their levels (test/netleagueBacktransfFuzz.test.ts, oracle/netleagueBacktransf.R); \"never\" is the scale of TE, the array's own cases (and \"auto\" without sm); \"always\" has no counterpart in netmeta (its backtransf exponentiates the ratio measures only)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.optimizer",
+      "combinations": true,
+      "reason": "lme4's choice of optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.restart_edge",
+      "combinations": true,
+      "reason": "whether lme4's optimiser restarts from a boundary: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.boundary.tol",
+      "combinations": true,
+      "reason": "lme4's tolerance for a boundary fit: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.calc.derivs",
+      "combinations": true,
+      "reason": "whether lme4 computes the finite-difference derivatives of its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.use.last.params",
+      "combinations": true,
+      "reason": "whether lme4 keeps its optimiser's last parameters: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.sparseX",
+      "combinations": true,
+      "reason": "lme4's sparse X (not used by lme4's lmer and glmer): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.standardize.X",
+      "combinations": true,
+      "reason": "lme4's scaling of X (not yet implemented in lme4): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.autoscale",
+      "combinations": true,
+      "reason": "lme4's scaling of the parameters for its optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.grad",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's gradient: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.hess",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's Hessian: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.nobsmax",
+      "combinations": true,
+      "reason": "the size up to which lme4 runs its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.check.conv.nparmax",
+      "combinations": true,
+      "reason": "the number of parameters up to which lme4 runs its convergence checks: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.optCtrl",
+      "combinations": true,
+      "reason": "the control list of lme4's optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "lmer",
+      "key": "control.mod.type",
+      "combinations": true,
+      "reason": "lme4's model type (for internal use): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.optimizer",
+      "combinations": true,
+      "reason": "lme4's choice of optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.restart_edge",
+      "combinations": true,
+      "reason": "whether lme4's optimiser restarts from a boundary: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.boundary.tol",
+      "combinations": true,
+      "reason": "lme4's tolerance for a boundary fit: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.use.last.params",
+      "combinations": true,
+      "reason": "whether lme4 keeps its optimiser's last parameters: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.sparseX",
+      "combinations": true,
+      "reason": "lme4's sparse X (not used by lme4's lmer and glmer): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.standardize.X",
+      "combinations": true,
+      "reason": "lme4's scaling of X (not yet implemented in lme4): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.autoscale",
+      "combinations": true,
+      "reason": "lme4's scaling of the parameters for its optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.check.conv.grad",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's gradient: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.check.conv.hess",
+      "combinations": true,
+      "reason": "lme4's check of its optimiser's Hessian: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.optCtrl",
+      "combinations": true,
+      "reason": "the control list of lme4's optimiser: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.mod.type",
+      "combinations": true,
+      "reason": "lme4's model type (for internal use): accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.tolPwrss",
+      "combinations": true,
+      "reason": "lme4's tolerance of its penalised IRLS: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.compDev",
+      "combinations": true,
+      "reason": "whether lme4 computes the deviance in compiled code: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "glmer",
+      "key": "control.nAGQ0initStep",
+      "combinations": true,
+      "reason": "whether lme4 starts with an nAGQ = 0 optimisation: accepted and without effect (the owner's decision of 2026-12-22; src/models/mixedControl.ts): rStats.js computes the exact optimum whichever optimiser and stopping rules are named, and gives none of lme4's convergence warnings (D0542), so there is nothing of R to compare with; an unknown optimiser's name and null are errors (test/mixedControl148.test.ts). Its pairs and triples are left out with it (1.48.0 B3b)"
+    },
+    {
+      "fn": "concordance",
+      "key": "reverse",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "concordance",
+      "key": "strata",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "concordance",
+      "key": "weights",
+      "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survreg",
+      "key": "cluster",
+      "reason": "compared with R in the fixture survregCluster (oracle/survregcluster.R, test/survregCluster.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survreg",
+      "key": "robust",
+      "reason": "compared with R in the fixture survregCluster (oracle/survregcluster.R, test/survregCluster.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "scale",
+      "reason": "a change of the time unit (time, median and the times of `at` divided by scale, as R's summary.survfit's scale): checked against the unscaled fit in test/coxphExact.test.ts (1.48.0 B4)"
+    },
+    {
+      "fn": "ciCoords",
+      "key": "input",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSe",
+      "key": "confLevel",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSe",
+      "key": "bootN",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSe",
+      "key": "bootStratified",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSp",
+      "key": "confLevel",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSp",
+      "key": "bootN",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciSp",
+      "key": "bootStratified",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bestMethod",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bestWeights",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "confLevel",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bootN",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bootStratified",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "coords",
+      "key": "input",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "smoothRoc",
+      "key": "density",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "smoothRoc",
+      "key": "densityControls",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "smoothRoc",
+      "key": "densityCases",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); the option's values as in the fixture's cases"
+    },
+    {
+      "fn": "kappa",
+      "key": "invZ",
+      "reason": "compared with R in the experiment experiments/w148/b2/07-kappa-invz.txt (test/kappaInvZ.test.ts), not in a covering array: norm(z) * norm(inv_z) with the identity, an all-ones matrix, ginv(z) and a singular z"
+    },
+    {
+      "fn": "wilcoxTest",
+      "key": "digitsRank",
+      "reason": "compared with R in the experiment experiments/w148/b2/08-digits-rank.txt (test/wilcoxDigitsRank.test.ts), not in a covering array: p-values and the asymptotic interval for digits.rank 0 to 4; the exact interval of rounded ranks is an error"
+    },
+    {
+      "fn": "pairwiseWilcoxTest",
+      "key": "digitsRank",
+      "reason": "passed to wilcoxTest unchanged (R passes digits.rank to wilcox.test): compared in test/wilcoxDigitsRank.test.ts against wilcoxTest"
+    },
+    {
+      "fn": "cumulRmaMh",
+      "key": "order",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); the sort keys of cumul(order =)"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "cvvc",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = TRUE, the variance-covariance matrix vvc of the components"
+    },
+    {
+      "fn": "psmirnov",
+      "key": "simulate",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "psmirnov",
+      "key": "B",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "exact",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "simulate",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "qsmirnov",
+      "key": "B",
+      "reason": "compared with R in the fixture smirnovSim (oracle/smirnovSim.R, test/smirnovSim.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "start",
+      "reason": "compared with R in the fixture survfitCoxStrata (oracle/survfitcoxstrata.R, test/survfitCoxStrata.test.ts), not in a covering array: strata() fits and (start, stop] data through the formula form (R's survfit(coxph(...), newdata))"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "strata",
+      "reason": "compared with R in the fixture survfitCoxStrata (oracle/survfitcoxstrata.R, test/survfitCoxStrata.test.ts), not in a covering array: strata() fits and (start, stop] data through the formula form (R's survfit(coxph(...), newdata))"
     }
   ],
   "values": [
+    {
+      "fn": "rqSummary",
+      "key": "se",
+      "value": "ker",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "se",
+      "value": "boot",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "bsmethod",
+      "value": "xy",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "jack",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "j1s",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "fij",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
     {
       "fn": "rlm",
       "key": "init",
@@ -882,6 +1343,174 @@
       "key": "family.family",
       "value": "negative.binomial",
       "reason": "rStats.js's geeglm refuses the negative.binomial family (\"the negative.binomial family is not available in geeglm\"): 1.42.0 added the family for glm and glmNb only; the family under glm is compared (experiments/fuzz1351-regression-glmnb.R)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "deviance",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "martingale",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "partial",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "scaledsch",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "coxphResiduals",
+      "key": "type",
+      "value": "schoenfeld",
+      "reason": "compared with R in the fixture coxphResid2 (oracle/coxphresid2.R, test/coxphResid2.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "ties",
+      "value": "exact",
+      "reason": "compared with R in the fixture coxphExact (oracle/coxphexact.R, test/coxphExact.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "ciCoords",
+      "key": "input",
+      "value": "sensitivity",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "ciCoords",
+      "key": "input",
+      "value": "specificity",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "ciCoords",
+      "key": "input",
+      "value": "threshold",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bestMethod",
+      "value": "closest.topleft",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bestMethod",
+      "value": "topleft",
+      "reason": "the same rule as closest.topleft (an alias, as coords), compared in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts) through closest.topleft"
+    },
+    {
+      "fn": "ciThresholds",
+      "key": "bestMethod",
+      "value": "youden",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "coords",
+      "key": "input",
+      "value": "sensitivity",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "coords",
+      "key": "input",
+      "value": "specificity",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "coords",
+      "key": "input",
+      "value": "threshold",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "smoothRoc",
+      "key": "method",
+      "value": "fitdistr",
+      "reason": "compared with R in the fixture rocCi (oracle/rocci.R, test/rocCi.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B2); as the fixture's cases"
+    },
+    {
+      "fn": "confintRma",
+      "key": "type",
+      "value": "HT",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); type HT, the test-based interval of Higgins and Thompson"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "dist",
+      "value": "gcd",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); great-circle distances (metafor's differ from the geodesic by up to 3e-5, D1586: fits compared to 1e-3)"
+    },
+    {
+      "fn": "rmaMv",
+      "key": "cvvc",
+      "value": "varcor",
+      "reason": "compared with R in the fixture w148b6 (oracle/w148b6.R, test/w148b6.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B6); cvvc = \"varcor\", the same as TRUE"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Knuth-TAOCP",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Knuth-TAOCP-2002",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Marsaglia-Multicarry",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Super-Duper",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "kind",
+      "value": "Wichmann-Hill",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Box-Muller",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Inversion",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "Kinderman-Ramage",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "RNGkind",
+      "key": "normalKind",
+      "value": "default",
+      "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
     }
   ],
   "axes": [
@@ -4790,6 +5419,238 @@
         "nMax": "*"
       },
       "reason": "dates is rStats.js's own (exempt above): its pairs have nothing in R to compare with"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "random": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "digits": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "bracket": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "separator": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@constant": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@na": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@offset": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@optionsCombined": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@outlier": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@pow2": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@scaleHuge": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@scaleTiny": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@smallN": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@ties": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "referenceGroup": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "level": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "levelMa": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "levelPredict": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "tau2": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@constant": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@na": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@offset": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@optionsCombined": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@outlier": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@pow2": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@scaleHuge": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@scaleTiny": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@smallN": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@ties": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
     }
   ]
 }

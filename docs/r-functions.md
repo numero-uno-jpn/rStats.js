@@ -176,6 +176,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `confint.polr()` | `polrConfint` | Equivalent to R's `confint.polr()`. |
 | `confint()` | `betaregConfint` | Wald confidence intervals of all coefficients of a `betareg` fit. |
 | `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
+| `ordinal::convergence()` | `clmConvergence` | The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the optimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the fit's convergence message. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
 | `dummy.coef()` | `dummyCoef` | The coefficients of a linear model expanded to all levels of each term: for a factor term the value of each cell, for a covariate its coefficient, for a term of several numeric columns all its coefficients. |
@@ -216,6 +217,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
 | `se.contrast()` | `seContrast` | The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of rows, or as columns of weights on the rows. |
+| `simulate.lm()` | `simulateGlm` | Simulated responses from a generalized linear model fit, also of `glmNb`'s. |
+| `simulate.lm()` | `simulateLm` | Simulated responses from a linear model fit: the fitted values plus normal errors with the residual variance. |
+| `ordinal::slice.clm()` | `clmSlice` | Slices of the log-likelihood of a cumulative link model: for each coefficient, the log-likelihood on a grid within `lambda` conditional standard errors of the estimate, the others held at their estimates, with the quadratic approximation. |
 | `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
 | `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
 | `SSasympOrig()` | `SSasympOrig` | The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. |
@@ -527,6 +531,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `rlogis()` | `rlogis` | Random numbers from the logistic distribution. |
 | `rmultinom()` | `rmultinom` | Random vectors from the multinomial distribution. |
 | `rnbinom()` | `rnbinom` | Random numbers from the negative binomial distribution. |
+| `MASS::rnegbin()` | `rnegbin` | Random numbers from the negative binomial distribution with mean `mu` and variance `mu + mu^2 / theta`, made as in MASS: a Poisson variate with mean `mu G / theta`, `G` a gamma variate of shape `theta`. |
 | `RNGkind()` | `RNGkind` | Reads or changes the kinds of random number generation. |
 | `rnorm()` | `rnorm` | Random numbers from the normal distribution. |
 | `extraDistr::rpareto()` | `rpareto` | Random numbers from the Pareto distribution. |
@@ -575,6 +580,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `chisq.test()` | `chisqTest` | Pearson's chi-squared test. |
 | `pROC::ci.auc()` | `ciAuc` | Confidence interval of the area under a ROC curve, by DeLong's method or the bootstrap. |
 | `pROC::ci.coords()` | `ciCoords` | Bootstrap confidence intervals of the coordinates of a ROC curve at given thresholds, or at the best threshold of each replicate. |
+| `pROC::ci.se()` | `ciSe` | Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities. |
+| `pROC::ci.sp()` | `ciSp` | Bootstrap confidence intervals of the specificity of a ROC curve at given sensitivities. |
+| `pROC::ci.thresholds()` | `ciThresholds` | Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds. |
 | `survival::clogit()` | `clogit` | Conditional logistic regression for matched sets. |
 | `DescTools::CochranQTest()` | `cochranQTest` | Cochran's Q test for binary responses in an unreplicated complete block design. |
 | `lmtest::coefci()` | `coefci` | Confidence intervals of the coefficients of an `lm` or `glm` fit with a given covariance matrix. |
@@ -582,6 +590,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pwr::cohen.ES()` | `cohenES` | Cohen's conventional effect sizes. |
 | `effectsize::cohens_d()` | `cohensD` | Cohen's d: the standardized difference of means of two samples, of paired samples, or of one sample against `mu`, with a confidence interval from the noncentral t distribution. |
 | `timeROC::compare()` | `timeROCCompare` | Compares the time-dependent AUCs of two markers measured on the same subjects at each time, by the z statistic of the difference with the standard error from the difference of the iid representations; with `adjusted`, also the p-values adjusted for the several times, P(max_t \|Z_t\| >= \|z_t\|) for Z normal with the correlation of the statistics. |
+| `survival::concordance()` | `concordance` | The concordance of a survival time and a score, and of a Cox fit with its linear predictor. |
 | `timeROC::confint.ipcwsurvivalROC()` | `timeROCConfint` | Pointwise confidence intervals of the time-dependent AUC and a simultaneous confidence band over the times, from the iid representation: the band's multiplier is the `level` quantile of the maximum over the times of the standardized multiplier-bootstrap process. |
 | `metafor::confint.rma.mv()` | `confintRmaMv` | Profile-likelihood confidence intervals of the variance and correlation components of an `rmaMv` fit: the values where the profiled log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the parameter space. |
 | `metafor::confint.rma()` | `confintRma` | Computes heterogeneity confidence intervals. |
@@ -602,6 +611,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `survival::coxph()` | `coxph` | Cox proportional hazards regression. |
 | `cmprsk::crr()` | `crr` | Fine-Gray proportional subdistribution hazards regression. |
 | `cmprsk::cuminc()` | `cuminc` | Cumulative incidence functions and Gray's tests for competing risks. |
+| `metafor::cumul()` | `cumulRmaMh` | Cumulative meta-analysis of an rma.mh or rma.peto fit. |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises test for normality. |
 | `netmeta::decomp.design()` | `decompDesign` | Q decomposed by design (netmeta's `decomp.design()`): the Q of each design = that of the network fitted to its studies alone, df(arms - 1); within = their sum, between = total - within. |
 | `dfbeta()` | `glmDfbeta` | The approximate change of each coefficient when each row is left out, for a `glm` fit. |
@@ -668,6 +678,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | Conover's many-to-one comparison of mean ranks against the control. |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | Dunn's many-to-one test of mean ranks against the control. |
 | `coin::lbl_test()` | `lblTest` | Asymptotic linear-by-linear association test of a table of two ordered classifications. |
+| `metafor::leave1out()` | `leave1outRmaMh` | Leave-one-out analysis of an rma.mh or rma.peto fit. |
 | `car::leveneTest()` | `leveneTest` | Levene's test for homogeneity of variance across groups. |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors test for normality. |
 | `lm.influence()`, `influence()` | `glmInfluence` | The basic quantities of the influence diagnostics of a generalized linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted working residuals, one entry per row of non-zero prior weight. |
@@ -1004,15 +1015,18 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `ordinal::clmm()` | `clmm` | Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs \| group)`, by the Laplace approximation or Gauss-Hermite quadrature. |
 | `lme4::confint.merMod()` | `confintGlmer` | Confidence intervals for a generalized linear mixed-model fit. |
 | `lme4::confint.merMod()` | `confintLmer` | Confidence intervals for a linear mixed-model fit. |
-| `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom. |
+| `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom, or with `ddf: "Kenward-Roger"` Kenward and Roger's. |
 | `coxme::coxme()` | `coxme` | Fit a Cox model with Gaussian random effects. |
 | `lme4::glmer()` | `glmer` | Fit a generalized linear mixed model by the Laplace approximation, by adaptive Gauss-Hermite quadrature or with the fixed effects from the penalised IRLS. |
 | `lme4::lmer()` | `lmer` | Fit a linear mixed model by REML or maximum likelihood. |
+| `lmerTest::ls_means()` | `lsMeans` | The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by `lmer`, with their t-tests and confidence intervals: lmerTest's `ls_means()`. |
 | `coxme::predict.coxme()` | `coxmePredict` | Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used or their exponentials. |
 | `lme4::predict()` | `glmerPredict` | Predictions of a generalized linear mixed model fitted by `glmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, on the link or the response scale, optionally with their standard errors. |
 | `lme4::predict()` | `lmerPredict` | Predictions of a linear mixed model fitted by `lmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, optionally with their standard errors. |
+| `lmerTest::ranova()` | `ranova` | The likelihood-ratio tests of the random-effects terms of a linear mixed model fitted by `lmer`: lmerTest's `ranova()`. |
 | `lme4::simulate.merMod()` | `simulateGlmer` | Simulations from a generalized linear mixed-model fit. |
 | `lme4::simulate.merMod()` | `simulateLmer` | Simulations from a linear mixed-model fit. |
+| `lmerTest::step()` | `lmerStep` | Backward elimination of the random-effects terms and then of the fixed-effects terms of a linear mixed model fitted by `lmer`: lmerTest's `step()`. |
 | `ordinal::summary.clmm()` | `clmmSummary` | Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and p-values, and the variance components. |
 | `lme4::summary()` | `glmerSummary` | The summary of a generalized linear mixed model fitted by `glmer`: the coefficient table with p-values, the correlation of the fixed effects, the quantiles of the scaled residuals, the information criteria, the variance components and the numbers of groups. |
 | `lmerTest::summary()` | `lmerSummary` | The coefficient table of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom and the p-values of the t-tests: the `summary()` of a fit by lmerTest. |

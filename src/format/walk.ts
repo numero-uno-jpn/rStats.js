@@ -5,7 +5,7 @@
 import { withoutStateFields } from "../internal/fitState.js";
 import { isMarkedData, markData } from "../internal/dataMark.js";
 import type { Block } from "./ir.js";
-import { FAMILIES, htestExplanations } from "./families.js";
+import { FAMILIES, htestExplanations, networkOnScale } from "./families.js";
 import { dataUsageOf, generic, LIST_KEYS, matrixBlock, objectTable, rowsBlock, usageLine } from "./generic.js";
 import { type Ctx, type Obj, type WalkOptions, isMatrix, isNumArray, isObj, isScalar, makeCtx, scalarText } from "./shape.js";
 
@@ -18,6 +18,8 @@ export function walk(x0: unknown, o: WalkOptions): Block[] {
   const ctx = makeCtx(o);
   // (a Map's keys are data, as split()'s groups: shown as they are)
   const x = x0 instanceof Map ? markData(Object.fromEntries(x0)) : x0 instanceof Set ? Array.from(x0) : x0;
+  // (a matrix, a vector, an array or a scalar: no layout uses exponentiate)
+  if (isMatrix(x) || Array.isArray(x) || isNumArray(x) || !isObj(x)) checkExponentiate(o, ctx);
   if (isMatrix(x)) return [matrixBlock(x, undefined, undefined, ctx)];
   if (isNumArray(x)) return [{ type: "line", text: Array.from(x, ctx.num).join("  ") }];
   if (Array.isArray(x)) {
@@ -28,7 +30,22 @@ export function walk(x0: unknown, o: WalkOptions): Block[] {
   ctx.seen.add(x);
   // the layouts and tables see the result without its fields of state (src/internal/fitState.ts), as before they were
   // fields
-  return walkObject(stateless(x), o, ctx);
+  const y = stateless(x);
+  const blocks = walkObject(networkOnScale(y, ctx) ?? y, o, ctx);
+  checkExponentiate(o, ctx);
+  return blocks;
+}
+
+/**
+ * `exponentiate` given as "always" or "never" to a value none of whose layouts uses it: an error (1.48.0, rStats
+ * Studio's feedback on 1.47.0), not a text that looks the same either way. The meta-analyses (meta's, metacum, metainf,
+ * subgroups, trimfill) and the network ones (netmeta, netsplit) use it; metareg and metabias have no estimate on a
+ * ratio scale (meta's help of metareg: "results are not back-transformed"), nor have tests, models or tables
+ */
+function checkExponentiate(o: WalkOptions, ctx: Ctx): void {
+  if (o.exponentiateExplicit === true && ctx.exponentiateUsed !== true) {
+    throw new RangeError(`'exponentiate' ("${o.exponentiate}") applies to meta-analyses (meta's results, metacum, metainf, subgroups, trimfill, netmeta, netsplit) only; leave it out for this result`);
+  }
 }
 
 /** The result without its fields of state; the user's data as it is (a column may have a state field's name) */

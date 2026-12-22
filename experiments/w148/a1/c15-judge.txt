@@ -1,0 +1,18 @@
+gamma   {"x": "-170.00000000009999"}                                             truth -1.3780722094211932e-297 rStats.js     0.121 ulp  R       658 ulp  rStats.js closer
+gamma   {"x": "-170.99999999990001"}                                             truth -8.0589018177668597e-300 rStats.js     0.144 ulp  R   4.5e+15 ulp  rStats.js closer
+gamma   {"x": "-171.00000000009999"}                                             truth 8.0589018094759496e-300  rStats.js     0.307 ulp  R   4.5e+15 ulp  rStats.js closer
+gamma   {"x": "-170.99999"}                                                      truth -8.0583149513816971e-305 rStats.js     0.522 ulp  R   4.5e+15 ulp  rStats.js closer
+gamma   {"x": "-171.00001"}                                                      truth 8.0574858603620228e-305  rStats.js     0.127 ulp  R   4.5e+15 ulp  rStats.js closer
+gamma   {"x": "-171.5"}                                                          truth 1.9316265431711996e-310  rStats.js   0.00809 ulp  R  3.91e+13 ulp  rStats.js closer
+gamma   {"x": "171"}                                                             truth 7.257415615307999e+306   rStats.js    0.0202 ulp  R       548 ulp  rStats.js closer
+gamma   {"x": "-171.5"}                                                          truth 1.9316265431711996e-310  rStats.js   0.00809 ulp  R  3.91e+13 ulp  rStats.js closer
+lgamma  {"x": "1.0000000001"}                                                    truth -5.772157125783244e-11   rStats.js     0.032 ulp  R  2.65e+09 ulp  rStats.js closer
+lgamma  {"x": "1.9999999999"}                                                    truth -4.2278437004755317e-11  rStats.js   0.00676 ulp  R   8.2e+09 ulp  rStats.js closer
+lgamma  {"x": "0.99999998999999995"}                                             truth 5.7721567602657308e-9    rStats.js     0.128 ulp  R   1.9e+07 ulp  rStats.js closer
+lgamma  {"x": "2.0000000099999999"}                                              truth 4.227843357536779e-9     rStats.js      1.02 ulp  R   4.5e+07 ulp  rStats.js closer
+lgamma  {"x": "0.999999999999999"}                                               truth 5.7675430921320138e-16   rStats.js     0.638 ulp  R  6.98e+14 ulp  rStats.js closer
+lgamma  {"x": "2.0000000000000009"}                                              truth 3.7550792262172499e-16   rStats.js     0.499 ulp  R  1.84e+15 ulp  rStats.js closer
+pgamma  {"a": "10000000000", "x": "10003000000", "lower": true, "log": true}     truth 0.0                      rStats.js 1.09e+126 ulp  R 1.09e+126 ulp  rStats.js closer
+pgamma  {"a": "10000000000", "x": "10003000000", "lower": false, "log": false}   truth 5.3686897238508392e-198  rStats.js     0.173 ulp  R       523 ulp  rStats.js closer
+qgamma  {"a": "1e-10", "p": "0.99999999989999999", "lower": true, "log": false   truth 0.26473698191147402      rStats.js     0.416 ulp  R       603 ulp  rStats.js closer
+qgamma  {"a": "1e-10", "p": "-1e-10", "lower": true, "log": true}                truth 0.26473701047213684      rStats.js     0.742 ulp  R       634 ulp  rStats.js closer

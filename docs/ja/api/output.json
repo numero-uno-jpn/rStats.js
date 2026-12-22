@@ -45,9 +45,9 @@
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
   "FormatOptions.backtransf#@deprecated": {
-    "hash": "713d9ec6b422",
-    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"`. Cannot be combined with `exponentiate`.",
-    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
+    "hash": "bb140b5deb5e",
+    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"` (an error for a result that does not use it, as `\"never\"`). Cannot be combined with `exponentiate`.",
+    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します (これを使わない結果に対しては、`\"never\"` と同じくエラーです)。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -60,9 +60,9 @@
     "ja": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
   },
   "FormatOptions.exponentiate#summary": {
-    "hash": "67541a4f464a",
-    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
-    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
+    "hash": "1ad0501ccc5b",
+    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never\nkeeps the original scale. Default auto. It applies to meta's results, metacum, metainf, subgroups, trimfill and (from\n1.48.0) netmeta and netsplit (whose estimates and limits it exponentiates; see `netleague`'s own `exponentiate` for\nthe league table); \"always\" or \"never\" for any other result (metareg, metabias, a test, a model) is a RangeError\n(1.48.0; before, it was ignored).",
+    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。meta の結果、metacum、metainf、subgroups、trimfill、および (1.48.0 から) netmeta と netsplit (推定値と限界を指数変換します。リーグ表については `netleague` 自身の `exponentiate` を参照) に適用されます。それ以外の結果 (metareg、metabias、検定、モデル) に \"always\" または \"never\" を指定すると RangeError です (1.48.0 から。以前は無視されていました)。"
   },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",
@@ -95,9 +95,9 @@
     "ja": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
   },
   "ReportOptions.effectSize#summary": {
-    "hash": "6c29b386a0ec",
-    "en": "An effect-size result explicitly associated by the caller with the primary result.",
-    "ja": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
+    "hash": "21e4a53d1734",
+    "en": "An effect-size result explicitly associated by the caller with the primary result. For the summary of a fit with\n`Error()` strata, an effect-size table of the same fit is matched by its rows' strata (`groups`).",
+    "ja": "呼び出し側が主な結果に明示的に関連付けた効果量の結果です。\n`Error()` の層を持つ当てはめの要約では、同じ当てはめの効果量の表が、その行の層 (`groups`) によって対応付けられます。"
   },
   "ReportOptions.exponentiate#summary": {
     "hash": "af051f17358c",
@@ -270,9 +270,9 @@
     "ja": "結果の形式がサポートされていない場合、または正確なレポートに必要なフィールドが不足している場合に TypeError を投げます。"
   },
   "report#summary": {
-    "hash": "dbd1c7baae97",
-    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "ja": "対応する統計の結果を、APA の書式の 1 文にします。結果が持つ値を整えるだけで、検定の推定値から効果量を推し量ったり、統計量を計算し直したりはしません。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+    "hash": "d55c87eb4f8a",
+    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic. The summary of a fit with `Error()` strata\n({@link aovSummary}) gives the F tests of each stratum, the terms named with their stratum (1.48.0).\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "対応している統計結果を APA 形式の文に変換します。この関数は保存された結果を整形するだけで、検定の推定値から効果量を推定したり、統計量を再計算したりすることは\nありません。`Error()` の層を持つ当てはめの要約 ({@link aovSummary}) は、各層の F 検定を、層の名前を付けた項として示します (1.48.0)。\nR の関数ではありません。\n使い方は、分析ガイドの第 12 章 (docs/guide/12-printing-results.md) を参照してください。"
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",

@@ -6,9 +6,10 @@
 // The order in which uniforms are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
-import { generate } from "./common.js";
+import { defined, generate, recycleDraws } from "./common.js";
+import type { Vectorizable } from "../internal/vectorize.js";
 import { roundHalfEven } from "../internal/integer.js";
 import { rbinom1 } from "./binomial.js";
 import { qhyper1, whiteFraction } from "../distributions/hypergeometric.js";
@@ -222,6 +223,8 @@ function accept(ix: number, v: number): boolean {
 /**
  * Random numbers from the hypergeometric distribution. Equivalent to R's `rhyper()`.
  *
+ * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
+ *
  * @param nn Number of values to generate.
  * @param m Number of white balls in the urn.
  * @param n Number of black balls in the urn.
@@ -236,10 +239,11 @@ function accept(ix: number, v: number): boolean {
  *
  * @category Random numbers
  */
-export function rhyper(nn: number, m: number, n: number, k: number): number[] {
+export function rhyper(nn: number, m: Vectorizable, n: Vectorizable, k: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  m = naNumber(m); // generated: na-normalize.mjs
-  n = naNumber(n); // generated: na-normalize.mjs
-  k = naNumber(k); // generated: na-normalize.mjs
+  m = naNumbers(naNumber(m)); // generated: na-normalize.mjs
+  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  k = naNumbers(naNumber(k)); // generated: na-normalize.mjs
+  if (typeof m !== "number" || typeof n !== "number" || typeof k !== "number") return recycleDraws(nn, [m, n, k], (a, b, c) => rhyper(1, a!, b!, c!)[0]!);
   return generate(nn, () => rhyper1(m, n, k));
 }

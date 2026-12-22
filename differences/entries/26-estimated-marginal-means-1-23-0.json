@@ -596,10 +596,10 @@
           "推定周辺平均 (1.23.0)"
         ]
       },
-      "version": "1.23.0",
+      "version": "1.48.0",
       "text": {
-        "en": "- **Not offered:** `fac.reduce`, `weights = \"show.levels\"`, a formula or function name in `cov.reduce` (functions are accepted) and `contr` (use a two-sided formula or `contrast`). (Equivalence tests, nesting and `exclude`/`include` were added in 1.24.0; `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)` (`emmPlotData`'s `comparisons`) in 1.35.0: D1044 to D1049.) Multivariate responses are manova fits (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R.",
-        "ja": "- **用意していないもの:** `fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名 (関数は受け付けます)、`contr` (両辺の式か `contrast` を使う)。(同等性の検定・nesting・`exclude`/`include` は 1.24.0、`bias.adjust`・counterfactuals・両辺の specs・`mult.levs`・joint tests の `(confounded)` の行・`plot(emm, comparisons = TRUE)` の比較の矢印 (`emmPlotData` の `comparisons`) は 1.35.0 で足しました: D1044〜D1049。) 多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じです。"
+        "en": "- **Not offered:** `fac.reduce` (R's function reducing the rows of the averaged factors' linear functions), `weights = \"show.levels\"` (R prints the table of the averaged combinations and returns a data frame, not a grid) and `contr` (R returns a list of the grid and its contrasts; use `contrast`). A formula in `cov.reduce` is offered since 1.48.0 (`covReduce: { z: \"z ~ B\" }`: the covariate is predicted by its regression at each row of the grid; R's one-sided formulas and names of functions such as \"median\" are errors in R too; experiments/w148/b5/05-d0843.txt, 06-covreduce-values.txt). (Equivalence tests, nesting and `exclude`/`include` were added in 1.24.0; `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)` (`emmPlotData`'s `comparisons`) in 1.35.0: D1044 to D1049.) Multivariate responses are manova fits (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R.",
+        "ja": "- **未提供:** `fac.reduce` (R の、平均化した因子の線形関数の行を減らす関数)、`weights = \"show.levels\"` (R は平均化した組み合わせの表を出力し、グリッドではなくデータフレームを返す)、`contr` (R はグリッドと対比の list を返す。`contrast` を使ってください)。`cov.reduce` の式は 1.48.0 から提供します (`covReduce: { z: \"z ~ B\" }`: 共変量は、グリッドの各行での回帰により予測されます。R の片側式や \"median\" のような関数名の指定は、R でもエラーです。experiments/w148/b5/05-d0843.txt、06-covreduce-values.txt)。(同等性検定、ネスト、`exclude`/`include` は 1.24.0 で追加しました。`bias.adjust`、反事実、両側の指定、`mult.levs`、同時検定の `(confounded)` の行、`plot(emm, comparisons = TRUE)` の比較の矢印 (`emmPlotData` の `comparisons`) は 1.35.0 で追加しました: D1044 から D1049。) 多変量の応答は manova の当てはめです (rStats.js の lm には行列の応答がありません)。1.34.1 から、推定できない部分を含む項は、推定できる部分で検定します (注 `e`、R と同じ)。"
       },
       "functions": [
         "contrast",
@@ -631,6 +631,9 @@
       "tags": [
         "area:estimated-marginal-means",
         "area:plot-data",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:validation",
         "topic:weights"
       ]
     },
@@ -798,10 +801,10 @@
           "推定周辺平均 (1.23.0)"
         ]
       },
-      "version": "1.47.0",
+      "version": "1.48.0",
       "text": {
-        "en": "- **Not supported in the contrasts** (1.47.0; an error, not a result): `exclude` and `include` with interaction\n  contrasts (emmeans applies them to each variable's contrasts; see also the checks of exclude/include), and `simple`\n  as a list of sets of variables and `combine` (emmeans' list of grids, and their rbind as one family). `simple =\n  \"each\"` gives one grid binding the simple contrasts of each variable, as emmeans' data frame of the list of grids it\n  returns: the `by` columns of all of them with \".\" where a part has none, each part's families and adjustment; the\n  notes of only some parts follow \"The following messages apply only to some rows:\", as R prints that data frame (its\n  summary keeps no notes). `simple = \"all\"`, which emmeans does not document, is an error as any name that is not a\n  variable of the grid (R: by all the variables, a table of \"(nothing)\" rows). experiments/fuzz1351-gaps-emm.R,\n  experiments/w147/w4/12-contrast-simple-each.txt.",
-        "ja": "- **対比で使えないもの** (1.47.0; 結果ではなくエラー): 交互作用の対比での `exclude`・`include` (emmeans は各変数の対比に\n  当てます。exclude/include の値の確かめも参照)、変数の組のリストとしての `simple` と `combine` (emmeans のグリッドの\n  リストと、それを 1 つの族にまとめる rbind)。`simple = \"each\"` は各変数の単純対比を 1 つのグリッドにまとめて返し、\n  emmeans が返すグリッドのリストのデータフレームと同じ形です: すべての部分の `by` の列 (その列のない部分は \".\")、\n  各部分の族と調整。一部の部分だけの注記は \"The following messages apply only to some rows:\" の後に並べます (R が\n  そのデータフレームを表示するときと同じ。R の要約は注記を持ちません)。emmeans の文書にない `simple = \"all\"` は、\n  グリッドの変数でない名前と同じくエラーです (R: すべての変数で by にし、\"(nothing)\" の行の表)。\n  experiments/fuzz1351-gaps-emm.R、experiments/w147/w4/12-contrast-simple-each.txt。"
+        "en": "- **Interaction contrasts, `simple` and `combine`** (1.48.0): `exclude` and `include` with `interaction` apply to each variable's own levels as emmeans does (a position beyond a variable's levels, or a label that is not one of its levels, leaves that variable as it is; a position or label that is nowhere is an error). `simple` as a list of sets of variables (`[[\"A\", \"B\"], \"C\"]`, R's `list(c(\"A\", \"B\"), \"C\")`) returns the grid of all the parts, as `simple = \"each\"` (R: a list of grids), and `combine: true` makes it one family (R's rbind: `adjust`, default bonferroni, over all the rows, no `by` groups). `simple = \"each\"` gives one grid binding the simple contrasts of each variable, as emmeans' data frame of the list of grids it returns: the `by` columns of all of them with \".\" where a part has none, each part's families and adjustment; the notes of only some parts follow \"The following messages apply only to some rows:\", as R prints that data frame (its summary keeps no notes). `simple = \"all\"`, which emmeans does not document, is an error as any name that is not a variable of the grid (R: by all the variables, a table of \"(nothing)\" rows). Where exclude/include leave a variable with fewer than two levels it is an error (R returns no rows). experiments/w148/b5/01-interaction-exclude.txt, 03-simple-list.txt, 04-simple-list-values.txt.",
+        "ja": "- **交互作用の対比、`simple` と `combine`** (1.48.0): `interaction` と合わせた `exclude` と `include` は、emmeans と同じく各変数自身の水準に適用されます (変数の水準を超える位置、または水準のどれでもないラベルは、その変数をそのままにします。どこにもない位置やラベルはエラーです)。変数の集合のリストとしての `simple` (`[[\"A\", \"B\"], \"C\"]`、R の `list(c(\"A\", \"B\"), \"C\")`) は、すべての部分のグリッドを返します。これは `simple = \"each\"` と同じです (R ではグリッドのリスト)。`combine: true` は 1 つの族にします (R の rbind: すべての行にわたる `adjust` (既定は bonferroni)。`by` の群はありません)。`simple = \"each\"` は、各変数の単純対比をまとめた 1 つのグリッドを与えます。これは emmeans が返すグリッドのリストを data frame にしたものに当たります。すべての部分の `by` の列があり、部分が持たない列には \".\" が入ります。各部分の族と調整も含みます。一部の部分だけの注記は \"The following messages apply only to some rows:\" の後に続きます。R がこの data frame を表示するのと同じです (その要約には注記が残りません)。`simple = \"all\"` は emmeans が文書化していませんが、グリッドの変数ではない名前と同じくエラーです (R ではすべての変数で分け、\"(nothing)\" の行の表になります)。exclude・include により変数の水準が 2 つ未満になる場合はエラーです (R は行を返しません)。experiments/w148/b5/01-interaction-exclude.txt、03-simple-list.txt、04-simple-list-values.txt。"
       },
       "functions": [
         "contrast",
@@ -1063,7 +1066,10 @@
         "verdict": "suspected",
         "basis": "emmeans emtrends disagrees with the difference quotients of its own emmeans at x0 and x0 + h (two data sets, probe 13)"
       },
-      "reports": [],
+      "reports": [
+        "R080",
+        "R081"
+      ],
       "evidence": [
         "test/fuzz1351-gaps-emm.test.ts",
         "test/emtrendsOrdinalModes.test.ts",
@@ -1686,8 +1692,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops (\"'by' is not supported with nested factors\"); R gives the table.",
-        "ja": "- **空のセルによって by 変数の中に因子が入れ子になる場合の by つきの同時検定** (`jointTests`, 1.35.1): rStats.js は停止します (\"'by' is not supported with nested factors\")。R は表を返します。"
+        "en": "- **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops (\"'by' is not supported with nested factors\"); R gives the table. For `by` the grouping factor of the nested one (y ~ B + B:A, by B) R gives the other terms and a (confounded) row per group whose F (0.583 and 1.801 against rStats.js's B:A, 0.582 and 1.801; p 0.4550 against 0.4554 in the first group) is not the nested term's own, and by the nested factor itself an error; not resolved (1 experiment, experiments/w148/b5/08-joint-by-nested.txt), left for the basis of R's null space (see D1048).",
+        "ja": "- **空のセルが by の変数の中に因子を入れ子にする場合の by つきの同時検定** (`jointTests`、1.35.1): rStats.js は止まります (\"'by' is not supported with nested factors\")。R は表を返します。入れ子の因子のグループ化の因子で by を取ると (y ~ B + B:A、by B)、R はほかの項と、グループごとの (confounded) の行を返します。その F (0.583 と 1.801。rStats.js の B:A は 0.582 と 1.801、最初のグループの p は 0.4550 に対して 0.4554) は入れ子の項そのものの値ではありません。入れ子の因子そのもので by を取ると R はエラーです。未解明です (実験 1 回、experiments/w148/b5/08-joint-by-nested.txt)。R の零空間の基底の問題として残しています (D1048 を参照)。"
       },
       "functions": [
         "jointTests"

@@ -150,8 +150,8 @@ const ITERATIVE = "D0806, D0666, D0829: the iterative tau2 estimators at metafor
 
 const KNOWN: KnownFuzz[] = [
   ...["metainf.w4", "metacum.w4", "metaprop.null", "metamean.null", "metarate.null", "predict.rma.w4", "regtest.w4"].map((fn) => ({ fn, when: iterative, reason: ITERATIVE })),
-  { fn: "trimfill.w4", when: (c) => c.opts["n.iter.max"] !== 1 && iterative(c), reason: ITERATIVE },
-  { fn: "trimfill.w4", when: (c) => c.opts["n.iter.max"] === 1, reason: "UNRESOLVED-W4-7 (1 experiment): trimfill stopped by n.iter.max = 1 (maxiter 1) before the number of missing studies settles: the filled studies (2 theta - TE) differ, R's theta and rStats.js's not those of one iteration in the same way (the converged results agree)" },
+  // (UNRESOLVED-W4-7 until 1.48.0: trimfill stopped by n.iter.max = 1 mirrors the last iteration's theta, as meta's)
+  { fn: "trimfill.w4", when: (c) => iterative(c), reason: ITERATIVE },
   { fn: "rma.control", when: (c) => rError(/Value of 'tau2.max' too low/)(c), reason: "D1029: PM whose root lies beyond tau2.max: R's error, rStats.js widens the interval" },
   { fn: "rma.control", when: iterativeRma, reason: ITERATIVE },
   { fn: "netmeta.ref", when: (c) => c.opts["reference.group"] === undefined, reason: "D1546: without reference.group netmeta stores the first treatment as reference.group; rStats.js's referenceGroup stays null (none given)" },

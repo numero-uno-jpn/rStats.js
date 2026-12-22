@@ -73,6 +73,8 @@ export {
   clmPredict,
   clmAnova,
   clmConfint,
+  clmConvergence,
+  clmSlice,
   clmNominalTest,
   clmScaleTest,
   type ClmLink,
@@ -87,6 +89,9 @@ export {
   type ClmAnovaResult,
   type ClmConfintOptions,
   type ClmConfintResult,
+  type ClmConvergenceResult,
+  type ClmSliceOptions,
+  type ClmSliceResult,
   type ClmTestOptions,
   type ClmTestResult,
   type OrdinalLikelihoodFit,
@@ -273,4 +278,5 @@ export {
   type GlmNbAnovaRow,
   type GlmNbAnovaResult,
 } from "../models/glmNb.js";
+export { simulateLm, simulateGlm, type SimulateFitOptions, type FitSimulations } from "../models/simulateFit.js";
 export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";

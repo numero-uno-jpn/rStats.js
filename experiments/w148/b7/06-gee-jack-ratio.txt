@@ -1,0 +1,6 @@
+K 12 m 4 independence y  jack/S: 0.75000030 0.75010854  offdiag: 0.74998962  fij/S: 0.75000030 0.75010854 
+K 20 m 4 independence y  jack/S: 0.85001184 0.85006962  offdiag: 0.85011929  fij/S: 0.85001184 0.85006962 
+K 12 m 2 independence y  jack/S: 0.75007351 0.75009164  offdiag: 0.75009633  fij/S: 0.75007351 0.75009164 
+K 12 m 4 exchangeable y  jack/S: 0.66628302 0.66030650  offdiag: 0.6483008  fij/S: 0.66666703 0.66668215 
+K 20 m 4 exchangeable y  jack/S: 0.80217786 0.73067111  offdiag: 0.7918807  fij/S: 0.80000277 0.80009204 
+K 12 m 4 independence b  jack/S: 0.74861661 0.72615533  offdiag: 0.74781989  fij/S: 0.75014708 0.75067739 

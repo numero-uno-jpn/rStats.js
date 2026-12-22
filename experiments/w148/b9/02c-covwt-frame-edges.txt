@@ -1,0 +1,74 @@
+== cov.wt(frame, 0 rows) 
+$cov
+  a b
+a 0 0
+b 0 0
+
+$center
+a b 
+0 0 
+
+$n.obs
+[1] 0
+
+== cov.wt(matrix, 0 rows) 
+$cov
+     [,1] [,2]
+[1,]    0    0
+[2,]    0    0
+
+$center
+[1] 0 0
+
+$n.obs
+[1] 0
+
+== cov.wt(frame, 1 row) 
+$cov
+    a   b
+a NaN NaN
+b NaN NaN
+
+$center
+a b 
+1 2 
+
+$n.obs
+[1] 1
+
+== cov.wt(frame, 1 row, cor) 
+$cov
+    a   b
+a NaN NaN
+b NaN NaN
+
+$center
+a b 
+1 2 
+
+$n.obs
+[1] 1
+
+$cor
+    a   b
+a NaN NaN
+b NaN NaN
+
+== cor(frame, 1 row) 
+   a  b
+a NA NA
+b NA NA
+== cov(frame, 1 row) 
+   a  b
+a NA NA
+b NA NA
+== cov.wt(no columns) 
+$cov
+<0 x 0 matrix>
+
+$center
+numeric(0)
+
+$n.obs
+[1] 3
+

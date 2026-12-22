@@ -1,0 +1,37 @@
+outliers 0.15 
+none     n 24 type 10 opposite FALSE: stat 1.682966 0.871499 | p1 1 p2 0 | 2p1 2 2-2p1 0 | highest value 34 is an outlier
+none     n 24 type 10 opposite TRUE : stat 1.627787 0.879787 | p1 1 p2 0 | 2p1 2 2-2p1 0 | lowest value 14 is an outlier
+none     n 24 type 11 opposite FALSE: stat 3.310752 0.761643 | p1 1 p2 0 | 2p1 2 2-2p1 0 | 14 and 34 are outliers
+none     n 24 type 11 opposite TRUE : stat 3.310752 0.761643 | p1 1 p2 0 | 2p1 2 2-2p1 0 | 14 and 34 are outliers
+none     n 24 type 20 opposite FALSE: stat 0.756499 | p1 0.724261379659 p2 0.551477240682 | 2p1 1.44852275932 2-2p1 0.551477240682 | highest values 33 , 34 are outliers
+none     n 24 type 20 opposite TRUE : stat 0.772962 | p1 0.79573495538 p2 0.40853008924 | 2p1 1.59146991076 2-2p1 0.40853008924 | lowest values 14 , 15 are outliers
+oneHigh  n 25 type 10 opposite FALSE: stat 3.716115 0.400629 | p1 6.99810643379e-05 p2 0.000139962128676 | 2p1 0.000139962128676 2-2p1 1.99986003787 | highest value 60 is an outlier
+oneHigh  n 25 type 10 opposite TRUE : stat 1.207309 0.936736 | p1 1 p2 0 | 2p1 2 2-2p1 0 | lowest value 14 is an outlier
+oneHigh  n 25 type 11 opposite FALSE: stat 4.923425 0.352468 | p1 0.0206318395378 p2 0.0412636790756 | 2p1 0.0412636790756 2-2p1 1.95873632092 | 14 and 60 are outliers
+oneHigh  n 25 type 11 opposite TRUE : stat 4.923425 0.352468 | p1 0.0206318395378 p2 0.0412636790756 | 2p1 0.0412636790756 2-2p1 1.95873632092 | 14 and 60 are outliers
+oneHigh  n 25 type 20 opposite FALSE: stat 0.349148 | p1 0 p2 0 | 2p1 0 2-2p1 2 | highest values 34 , 60 are outliers
+oneHigh  n 25 type 20 opposite TRUE : stat 0.879178 | p1 1 p2 0 | 2p1 2 2-2p1 0 | lowest values 14 , 15 are outliers
+twoHigh  n 26 type 10 opposite FALSE: stat 2.993149 0.627308 | p1 0.0120380627748 p2 0.0240761255496 | 2p1 0.0240761255496 2-2p1 1.97592387445 | highest value 60 is an outlier
+twoHigh  n 26 type 10 opposite TRUE : stat 1.121571 0.947670 | p1 1 p2 0 | 2p1 2 2-2p1 0 | lowest value 14 is an outlier
+twoHigh  n 26 type 11 opposite FALSE: stat 4.114720 0.585488 | p1 0.5908511031 p2 0.8182977938 | 2p1 1.1817022062 2-2p1 0.8182977938 | 14 and 60 are outliers
+twoHigh  n 26 type 11 opposite TRUE : stat 4.114720 0.585488 | p1 0.5908511031 p2 0.8182977938 | 2p1 1.1817022062 2-2p1 0.8182977938 | 14 and 60 are outliers
+twoHigh  n 26 type 20 opposite FALSE: stat 0.268633 | p1 0 p2 0 | 2p1 0 2-2p1 2 | highest values 58 , 60 are outliers
+twoHigh  n 26 type 20 opposite TRUE : stat 0.899342 | p1 1 p2 0 | 2p1 2 2-2p1 0 | lowest values 14 , 15 are outliers
+bothEnds n 26 type 10 opposite FALSE: stat 3.143980 0.588800 | p1 0.00540009157351 p2 0.010800183147 | 2p1 0.010800183147 2-2p1 1.98919981685 | highest value 60 is an outlier
+bothEnds n 26 type 10 opposite TRUE : stat 2.956279 0.636433 | p1 0.0144650976748 p2 0.0289301953496 | 2p1 0.0289301953496 2-2p1 1.97106980465 | lowest value -10 is an outlier
+bothEnds n 26 type 11 opposite FALSE: stat 6.100259 0.254973 | p1 0 p2 0 | 2p1 0 2-2p1 2 | -10 and 60 are outliers
+bothEnds n 26 type 11 opposite TRUE : stat 6.100259 0.254973 | p1 0 p2 0 | 2p1 0 2-2p1 2 | -10 and 60 are outliers
+bothEnds n 26 type 20 opposite FALSE: stat 0.546806 | p1 0.0382939812153 p2 0.0765879624306 | 2p1 0.0765879624306 2-2p1 1.92341203757 | highest values 34 , 60 are outliers
+bothEnds n 26 type 20 opposite TRUE : stat 0.596170 | p1 0.0923728900931 p2 0.184745780186 | 2p1 0.184745780186 2-2p1 1.81525421981 | lowest values -10 , 14 are outliers
+small    n  6 type 10 opposite FALSE: stat 1.409127 0.523446 | p1 0.386989231701 p2 0.773978463403 | 2p1 0.773978463403 2-2p1 1.2260215366 | lowest value 1.2 is an outlier
+small    n  6 type 10 opposite TRUE : stat 1.336864 0.571070 | p1 0.474204391217 p2 0.948408782434 | 2p1 0.948408782434 2-2p1 1.05159121757 | highest value 5 is an outlier
+small    n  6 type 11 opposite FALSE: stat 2.745992 0.245170 | p1 0.372802189089 p2 0.745604378178 | 2p1 0.745604378178 2-2p1 1.25439562182 | 1.2 and 5 are outliers
+small    n  6 type 11 opposite TRUE : stat 2.745992 0.245170 | p1 0.372802189089 p2 0.745604378178 | 2p1 0.745604378178 2-2p1 1.25439562182 | 1.2 and 5 are outliers
+small    n  6 type 20 opposite FALSE: stat 0.322715 | p1 0.527646033592 p2 0.944707932815 | 2p1 1.05529206718 2-2p1 0.944707932815 | lowest values 1.2 , 2.3 are outliers
+small    n  6 type 20 opposite TRUE : stat 0.228460 | p1 0.3433129419 p2 0.6866258838 | 2p1 0.6866258838 2-2p1 1.3133741162 | highest values 4.4 , 5 are outliers
+small10  n 10 type 10 opposite FALSE: stat 1.685307 0.649351 | p1 0.356427580435 p2 0.712855160869 | 2p1 0.712855160869 2-2p1 1.28714483913 | lowest value 2.4 is an outlier
+small10  n 10 type 10 opposite TRUE : stat 1.435632 0.745551 | p1 0.685307835229 p2 0.629384329541 | 2p1 1.37061567046 2-2p1 0.629384329541 | highest value 3.4 is an outlier
+small10  n 10 type 11 opposite FALSE: stat 3.120939 0.454545 | p1 0.689113271558 p2 0.621773456883 | 2p1 1.37822654312 2-2p1 0.621773456883 | 2.4 and 3.4 are outliers
+small10  n 10 type 11 opposite TRUE : stat 3.120939 0.454545 | p1 0.689113271558 p2 0.621773456883 | 2p1 1.37822654312 2-2p1 0.621773456883 | 2.4 and 3.4 are outliers
+small10  n 10 type 20 opposite FALSE: stat 0.454545 | p1 0.3989343793 p2 0.797868758601 | 2p1 0.797868758601 2-2p1 1.2021312414 | lowest values 2.4 , 2.6 are outliers
+small10  n 10 type 20 opposite TRUE : stat 0.539773 | p1 0.6069455795 p2 0.786108840999 | 2p1 1.213891159 2-2p1 0.786108840999 | highest values 3.3 , 3.4 are outliers

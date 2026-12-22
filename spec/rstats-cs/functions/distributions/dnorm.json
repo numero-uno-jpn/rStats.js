@@ -101,7 +101,7 @@
                 }
               }
             ],
-            "tsType": "{ mean?: number; sd?: number; log?: boolean; }",
+            "tsType": "undefined | { mean?: number; sd?: number; log?: boolean; }",
             "provenance": {
               "tsType": "typescript"
             }
@@ -109,6 +109,112 @@
         ],
         "tsSignature": "<T extends Vectorizable>(x: T, options?: { mean?: number; sd?: number; log?: boolean; }): VectorResult<T>",
         "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true,
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Recycled<{ mean?: number; sd?: number; log?: boolean; }> | undefined",
+            "description": "- Distribution parameters and output scale.",
+            "options": [
+              {
+                "id": "mean",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "constraints": [],
+                "conditional": "always",
+                "description": "Population mean.",
+                "allowNaN": true,
+                "allowInfinity": true,
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sd",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "RecycledParam",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "Standard deviation must be non-negative; negative values produce NaN.",
+                    "severity": "info"
+                  }
+                ],
+                "conditional": "always",
+                "description": "Population standard deviation.",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "constraints": [],
+                "conditional": "always",
+                "description": "Return the log density.",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: Recycled<{ mean?: number; sd?: number; log?: boolean; }>): RecycledOut<T>",
+        "description": "Evaluate the normal probability density for a scalar or vector of evaluation points; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
           "tsSignature": "typescript"
         }
       }

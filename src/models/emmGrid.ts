@@ -19,7 +19,7 @@ import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { rowValues } from "./glmerStructure.js";
 import { fixedPartDesign } from "./mixedStructure.js";
 import { kenwardRoger } from "./kenwardRoger.js";
-import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
+import { lm, predict as lmPredict, qrWeightExponent, type LmFormulaResult } from "./lm.js";
 import { lmerInternals, type LmerResult } from "./lmer.js";
 import { lmerSatterthwaite, tTestOf } from "./lmerTest.js";
 import { mixedFixedRows } from "./mixedPredict.js";
@@ -705,9 +705,10 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     const fv = fd.frame.variables[i];
     if (i !== fd.terms.response && fv?.kind === "factor") xlevels[v] = fv.levels;
   });
-  // glmer's offset argument: an array enters the grid as its mean, as glm's; a column name is read from the grid's rows,
-  // filled with the column's mean when the grid does not have it (experiments/debug144-log.md E2, E3)
-  const givenOffset = generalised ? (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset : undefined;
+  // glmer's and lmer's offset argument: an array enters the grid as its mean, as glm's; a column name is read from the
+  // grid's rows, filled with the column's mean when the grid does not have it (experiments/debug144-log.md E2, E3; lmer
+  // 1.48.0, as emmeans: experiments/w148/b3/02-lmer-weights-downstream.txt)
+  const givenOffset = (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset;
   let staticOffset = 0;
   let offsetColumn: string | undefined;
   let offsetMean = 0;
@@ -910,7 +911,9 @@ export interface EmmGrid extends DataUsageResult {
   /**
    * The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,
    * lmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded
-   * grids).
+   * grids). A grid regridded by the `regrid` option of the call that made it keeps its sigma where that regrid made no
+   * bias adjustment (no transformation to undo, or no valid sigma), as R's; where it made one, its summaries do not
+   * adjust again (`biasAdjust` false; R's do: D1560).
    */
   sigma: number;
   /** Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given). */
@@ -942,7 +945,7 @@ export interface EmmGrid extends DataUsageResult {
  *
  * @category Estimated marginal means
  */
-export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number | number[]);
+export type CovReduce = "mean" | "median" | "range" | (string & {}) | ((x: number[]) => number | number[]);
 
 /**
  * Options of {@link refGrid}.
@@ -952,7 +955,7 @@ export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number |
 export interface RefGridOptions {
   /** Values of variables: factor levels or covariate values (R's `at`). */
   at?: Record<string, readonly GridValue[]>;
-  /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". */
+  /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid. */
   covReduce?: CovReduce | Record<string, CovReduce>;
   /**
    * Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept
@@ -1172,7 +1175,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   const keepNumbers = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is number => typeof v === "number") : [];
   const keepThreshold = Array.isArray(options.covKeep) ? (keepNumbers.length > 0 ? maxOf(keepNumbers) : 0) : keepN;
   const nuisance = options.nuisance ?? [];
-  const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean }[] = [];
+  const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean; regressOn?: string }[] = [];
   for (const v of vars) {
     const col = data[v.name];
     if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
@@ -1201,6 +1204,14 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
       continue;
     }
     const how = options.covReduce === undefined ? "mean" : typeof options.covReduce === "object" ? (options.covReduce[v.name] ?? "mean") : options.covReduce;
+    // a two-sided formula "z ~ B": the covariate takes the value the regression of it on B predicts at each row of the
+    // grid (R's cov.reduce = z ~ B; one-sided is an error, names of functions are not accepted by R either)
+    if (typeof how === "string" && how.includes("~")) {
+      const parts = how.split("~");
+      if (parts.length !== 2 || parts[0]!.trim() === "" || parts[1]!.trim() === "") throw new RangeError(`${fn}: formulas in 'covReduce' must be two-sided, as "z ~ B"`);
+      gvars.push({ name: v.name, levels: [accurateMean(values)], counted: false, numeric: true, regressOn: how });
+      continue;
+    }
     gvars.push({ name: v.name, levels: reduce(v.name, values, how), counted: false, numeric: true });
   }
   // the factor(s) of a multivariate response: one (multName), or the dimensions of multLevs (1.35.0, log135 2.3)
@@ -1328,6 +1339,16 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const isBool = !(orig instanceof Float64Array) && orig.some((x) => typeof x === "boolean");
     return [v.name, isBool ? col.map((x) => x === "TRUE") : col.map(String)];
   }));
+  // covariates reduced by a formula: the regression of each on its right side, predicted at the rows of the grid (in
+  // the order of the variables, a later one may use an earlier one; experiments/w148/b5/05-d0843.txt)
+  for (const v of gvars) {
+    if (v.regressOn === undefined) continue;
+    const rhs = v.regressOn.split("~")[1]!.trim();
+    const used = [...rhs.matchAll(/[A-Za-z_.][\w.]*/g)].map((m) => m[0]);
+    for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
+    const fit = lm(`${v.name} ~ ${rhs}`, data);
+    newdata[v.name] = lmPredict(fit as never, newdata).fit;
+  }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
   if (multVars !== undefined) {
     // the row of response j: the model-matrix row in the j-th block of the stacked coefficients (j the combination of
@@ -1408,7 +1429,16 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   // accepted and ignored)
   if (options.regrid !== undefined) {
     if (gridHooks.regrid === undefined) throw new Error(`${fn}: 'regrid' needs src/models/emmeans.ts`);
+    const before = g;
     g = gridHooks.regrid(g, options.regrid, options.biasAdjust);
+    // the bias adjustment of `biasAdjust` with `regrid` in the same call (1.48.0 A1, W3 plot-2;
+    // experiments/w148/a1/10-emm-regrid-sigma.txt): where the regrid made it (a transformation and a valid sigma), the
+    // regridded grid's summaries do not make it again (emmeans does: e.g. a poisson rate times (1 + sigma^2/2) twice,
+    // D1560; its own regrid() afterwards does not); where it did not (no transformation to undo, as an ordinal grid's
+    // latent mode, or no valid sigma), the grid keeps the sigma for its summaries, as emmeans (which then adjusts the
+    // back-transformation of the new scale, or warns once more without a valid sigma)
+    const adjusted = before.tran !== undefined && options.biasAdjust === true && Number.isFinite(before.sigma) && before.sigma >= 0;
+    g = adjusted ? { ...g, biasAdjust: false } : { ...g, sigma: before.sigma };
   }
   return g;
 }

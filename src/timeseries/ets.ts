@@ -105,7 +105,8 @@ export function etsFilter(y: readonly number[], spec: EtsSpec, par: EtsParameter
   for (let t = 0; t < n; t++) {
     const T = trend === "N" ? l : trend === "A" ? l + ph * b : l * b ** ph;
     const sm = season === "N" ? 0 : s[m - 1]!;
-    // a missing value: the states move on without a correction (the error 0), and it is left out of the likelihood (log 108)
+    // a missing value: the states move on without a correction (the error 0), and its error is left out of the sum of
+    // squares (log 108); for multiplicative errors log|mu| is counted there too, as R's (1.48.0 A1, D1557)
     const miss = Number.isNaN(y[t]!);
     const mt = season === "N" ? T : season === "A" ? T + sm : T * sm;
     mu[t] = mt;
@@ -135,13 +136,18 @@ export function etsFilter(y: readonly number[], spec: EtsSpec, par: EtsParameter
       }
     }
     e[t] = miss ? NaN : ee;
-    if (!miss) { nObs++; sse += ee * ee; if (error === "M") sumLogMu += Math.log(Math.abs(mt)); }
+    if (!miss) { nObs++; sse += ee * ee; }
+    if (error === "M") sumLogMu += Math.log(Math.abs(mt));
     l = ln; b = bn;
     if (season !== "N") s = [sn, ...s.slice(0, m - 1)];
     states.push(row());
   }
   // n the length including missing values, as R's (log 108: R's log-likelihood with an NA is -0.5 n log(sse) with n
-  // = 72 for 71 observations, equal to 1e-15)
+  // = 72 for 71 observations, equal to 1e-15), and the sum of log|mu| over every time, the missing ones too, as R's
+  // (experiments/w148/a1/03-ets-na-91.txt: R's value minus that over the observed times is -log|mu| at the missing
+  // time). Both count the missing times, so that the criteria of every model move by the same 2 n log c when the
+  // series is divided by c (unscaleFit) and the comparison of additive and multiplicative models does not depend on
+  // the scale; 1.47.0 left the missing times out of the sum of log|mu| only (D1557)
   void nObs;
   const lik = n * Math.log(sse) + (error === "M" ? 2 * sumLogMu : 0);
   return { e, mu, states, lik, sse };
@@ -172,7 +178,8 @@ function etsLik(y: readonly number[], spec: EtsSpec, par: EtsParameters, sbuf: F
       ee = miss ? 0 : (y[t]! - mt) / mt;
       if (season === "A") { ln = T + al * mt * ee; bn = trend === "N" ? b : trend === "A" ? ph * b + be * mt * ee : b ** ph + (be * mt * ee) / l; sn = sm + ga * mt * ee; }
       else { ln = T * (1 + al * ee); bn = trend === "N" ? b : trend === "A" ? ph * b + be * T * ee : b ** ph * (1 + be * ee); sn = season === "M" ? sm * (1 + ga * ee) : sm; }
-      if (!miss) sumLogMu += Math.log(mt);
+      // (the missing times too, as etsFilter)
+      sumLogMu += Math.log(mt);
     }
     if (!miss) { nObs++; sse += ee * ee; }
     l = ln; b = bn;
@@ -211,7 +218,8 @@ const UPPER = { alpha: 0.9999, beta: 0.9999, gamma: 0.9999, phi: 0.98 };
 /**
  * Fixed smoothing parameters within the usual bounds, beta at most alpha and gamma at most 1 - alpha: whether the model
  * has the component or not, as R's (ets(model = "ANN", phi = 0.5) and ets(beta = -1) of a non-seasonal series are
- * "No model able to be fitted": experiments/check1351-p2i-expsmooth-probe1.txt)
+ * "No model able to be fitted" in forecast 9.0.2, "No model could be fitted." in 9.1.0:
+ * experiments/check1351-p2i-expsmooth-probe1.txt)
  */
 function fixedFeasible(fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>): boolean {
   const inside = (k: "alpha" | "beta" | "gamma" | "phi"): boolean => fixed[k] === undefined || (fixed[k]! >= LOWER[k] && fixed[k]! <= UPPER[k]);
@@ -375,7 +383,23 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
   if (u0.length === 0) { const p = decode([]); const f = etsFilter(y, spec, p); return { spec, par: p, filter: f, nParams: 0 }; }
   // several starting values for the smoothing parameters, Nelder-Mead restarted until it stops improving
   const starts: number[][] = [u0];
-  if (nSmooth > 0) for (const a of [0.1, 0.9]) { const u = u0.slice(); u[0] = a; if (names[1] === "beta") u[1] = Math.min(u[1]!, a / 2); if (names.includes("gamma")) u[names.indexOf("gamma")] = Math.min(0.05, (1 - a) / 2); starts.push(u); }
+  // With alpha fixed the first free parameter is beta, gamma or phi, not alpha: the starts are then beta or gamma at
+  // 1e-3 (near the lower bound where forecast 9.1.0's fit of AAN with alpha 0.3 sits, B10d), 0.1 and 0.5, phi as given
+  if (nSmooth > 0 && names[0] !== "alpha") {
+    if (names[0] !== "phi") for (const a of [1e-3, 0.1, 0.5]) { const u = u0.slice(); u[0] = a; starts.push(u); }
+    // and the fit with that parameter at its lower bound, whose states start the full one (a flat optimum at the bound
+    // that the states of the default start do not reach: AAN with alpha 0.3, forecast 9.1.0's -52.40 against -53.26)
+    if (names[0] === "beta" && !fixedInit && bounds === "usual") {
+      const lowFit = fitModel(y, spec, { ...fixed, beta: LOWER.beta }, undefined, optCrit, bounds, start);
+      if (lowFit) {
+        const q = lowFit.par; const u = u0.slice(); u[0] = LOWER.beta; let j = nSmooth;
+        u[j++] = q.l / scale; if (trend !== "N") u[j++] = trend === "M" ? q.b ?? 1 : (q.b ?? 0) / scale;
+        if (season !== "N") for (let i = 0; i < m - 1; i++) u[j++] = season === "A" ? q.s![i]! / scale : q.s![i]!;
+        starts.push(u);
+      }
+    }
+  }
+  else if (nSmooth > 0) for (const a of [0.1, 0.9]) { const u = u0.slice(); u[0] = a; if (names[1] === "beta") u[1] = Math.min(u[1]!, a / 2); if (names.includes("gamma")) u[names.indexOf("gamma")] = Math.min(0.05, (1 - a) / 2); starts.push(u); }
   // Nelder-Mead from each start (2000 iterations, as R's default), then refined from each: in the usual bounds,
   // L-BFGS-B within the box of the bounds alternated with restarted Nelder-Mead until neither improves (log 105).
   // Nelder-Mead alone stopped at different points of a flat optimum whose smoothing parameters sit at a bound
@@ -573,7 +597,9 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
  * likelihood within the usual bounds and the admissible region (R's optimiser can stop earlier). As R's, a constant
  * series without missing values and with no model given is simple exponential smoothing (method "Simple exponential
  * smoothing", alpha 0.99999, the criteria NaN), and fixed smoothing parameters outside the usual bounds are an error
- * whether the model has the component or not.
+ * whether the model has the component or not. Missing values are skipped by the filter (the states move on without a
+ * correction); the log-likelihood counts them as R's: n is the length of the series, and for multiplicative errors
+ * log|mu| at the missing times is included.
  * Equivalent to `forecast::ets()` in R.
  *
  * @category Time series
@@ -587,6 +613,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const m0 = options.frequency ?? 1; const x = tsInput(y, "ets", { missing: "allow", minLength: 1 });
   const lambda = options.lambda ?? null; const z = lambda === null ? x.slice() : boxCox(x, lambda);
   const model = (options.model ?? "ZZZ").toUpperCase();
+  if (model.length !== 3) throw new RangeError("`model` must be a three-character string or the output of a previous call to `ets()`."); // forecast 9.1.0's message (B10d)
   if (!/^[AMZ][ANMZ][ANMZ]$/.test(model)) throw new RangeError(`ets: invalid model '${options.model}'`);
   const positive = z.every((v) => Number.isNaN(v) || v > 0);
   const restrict = options.restrict ?? true; const additiveOnly = options.additiveOnly ?? false;
@@ -595,7 +622,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const seasonal = m0 > 1 && m0 <= 24;
   // forecast's warning when the seasonal component is to be chosen (Z) at a period above 24 (experiments/
   // check134-C-log.md, 4: not for N; a seasonal letter A or M is an error in R)
-  const warnings = m0 > 24 && model[2] === "Z" ? ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."] : [];
+  const warnings = m0 > 24 && model[2] === "Z" ? ["Seasonal models are not supported for data with frequency greater than 24, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts."] : [];
   const seasons: EtsSeason[] = model[2] === "Z" ? (!seasonal ? ["N"] : additiveOnly || !positive ? ["N", "A"] : ["N", "A", "M"]) : [model[2] as EtsSeason];
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
@@ -609,15 +636,15 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const constantSes = options.model === undefined && x.every((v) => !Number.isNaN(v)) && etsConstant(x);
   // (R's checks: experiments/check1351-p2f-expsmooth-probe1.txt, check1351-p2i-expsmooth-probe1.txt)
   if (!(m0 > 0)) throw new RangeError("'frequency' must be positive");
-  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("nmse out of range");
+  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("`nmse` must be between 1 and 30.");
   if (!fixedFeasible(fixed)) throw new Error("ets: no model able to be fitted");
   if (!constantSes) {
     // the letters given: a damped trend without a trend, M with additive only, the restricted combinations and a
     // seasonal letter on non-seasonal data are R's errors
     const given = (i: number, k: string): boolean => model[i] === k;
     if ((options.damped === true && given(1, "N")) || (additiveOnly && /M/.test(model))
-      || (restrict && ((given(0, "A") && (given(1, "M") || given(2, "M"))) || (given(0, "M") && given(1, "M") && given(2, "A"))))) throw new RangeError("Forbidden model combination");
-    if ((given(2, "A") || given(2, "M")) && m0 <= 1) throw new RangeError("Nonseasonal data");
+      || (restrict && ((given(0, "A") && (given(1, "M") || given(2, "M"))) || (given(0, "M") && given(1, "M") && given(2, "A"))))) throw new RangeError("Forbidden model combination.");
+    if ((given(2, "A") || given(2, "M")) && m0 <= 1) throw new RangeError("Can't fit a seasonal model to non-seasonal data.");
   } else {
     const spec: EtsSpec = { error: "A", trend: "N", damped: false, season: "N", m: 1 };
     const f = etsAt(x, spec, { alpha: 0.99999, l: x[0]! }, 2);
@@ -714,7 +741,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   if (!best) throw new Error("ets: no model able to be fitted");
   // a damped trend asked for where the simple fits drop it: forecast's warning (holt(damped = TRUE) of 2 to 5 values:
   // experiments/fuzz1351-timeseries-expsmooth.json)
-  if (options.damped === true && fits.some((f) => f.r === best && f.simple)) warnings.unshift("Not enough data to use damping");
+  if (options.damped === true && fits.some((f) => f.r === best && f.simple)) warnings.unshift("Not enough data to use damping.");
   return withEtsWarnings(unscaleFit(best, c, lambda, biasadj, x, sh), warnings);
 }
 
@@ -818,8 +845,8 @@ export function forecastEts(fit: EtsResult, options: ForecastEtsOptions = {}): E
 /** forecastEts on the fit's own scale, before the inverse Box-Cox transformation. */
 function forecastEtsScaled(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number }): { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; variance: number[] | null } {
   const spec = fit.spec; const m = spec.m; const h0 = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
-  // (R's errors: "Forecast horizon out of bounds" at 0 and below, "cannot assign 'tsp'" below 1; a fraction truncated)
-  if (!(h0 >= 1)) throw new RangeError("Forecast horizon out of bounds");
+  // (R's errors: "`h` must be positive." at 0 and below (forecast 9.1.0; 9.0.2 "Forecast horizon out of bounds"), "cannot assign 'tsp'" below 1; a fraction truncated)
+  if (!(h0 >= 1)) throw new RangeError("`h` must be positive.");
   const h = Math.floor(h0);
   const par = fit.par; const last = fit.states[fit.states.length - 1]!; const s2 = fit.sigma2;
   const al = par.alpha, be = par.beta ?? 0, ga = par.gamma ?? 0, ph = spec.damped ? par.phi ?? 1 : 1;

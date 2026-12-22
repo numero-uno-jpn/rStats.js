@@ -1,0 +1,12 @@
+tau 0.5 implied s 4.80129883083 ratio cov to XtXi consistent: 23.0524704629 s^2 23.0524704629 
+ alpha 0.05 h 0.2840855826 xbar-s 4.90889893683 
+   resid-quantile type 1 5.21129066487 
+   resid-quantile type 7 5.0416519715 
+   y-quantile type 7 5.39622477488 
+ alpha 0.1 h 0.2527562894 xbar-s 4.29751731408 
+   resid-quantile type 1 5.40398246708 
+   resid-quantile type 7 5.08801782809 
+   y-quantile type 7 4.55047548206 
+Error in sparsity(r, tau) : could not find function "sparsity"
+Calls: cat -> format
+Execution halted

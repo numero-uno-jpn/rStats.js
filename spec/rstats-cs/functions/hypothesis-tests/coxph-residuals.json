@@ -47,11 +47,16 @@
                 "type": "string",
                 "required": true,
                 "tsType": "CoxphResidualType",
-                "description": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
+                "description": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"`, `\"dfbetas\"`, `\"martingale\"`, `\"deviance\"`,\n`\"schoenfeld\"`, `\"scaledsch\"` or `\"partial\"`. Required.",
                 "acceptedValues": [
                   "score",
+                  "deviance",
                   "dfbeta",
-                  "dfbetas"
+                  "dfbetas",
+                  "martingale",
+                  "schoenfeld",
+                  "scaledsch",
+                  "partial"
                 ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -72,8 +77,8 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "default": false,
-                "description": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
+                "default": true,
+                "description": "Multiply by the case weights (R's `weighted`). Default `true` for `\"dfbeta\"` and `\"dfbetas\"` and `false` for the\nothers, as R.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -138,7 +143,7 @@
     ]
   },
   "semantics": {
-    "summary": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).",
+    "summary": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).\n\nThe martingale residual of a row is its event indicator minus its cumulative hazard over its interval times\nexp(linear predictor) (Efron's or Breslow's ties); `\"deviance\"` is the deviance residual of that (1990); one column.\n`\"schoenfeld\"` has one row per event (in the order of the strata and the event times; the rows of tied counting-process\nevents in reverse order), x minus the risk-set mean at the event time (Efron's mean over the steps for tied events);\n`\"scaledsch\"` is the Schoenfeld residual times the model-based variance times the number of events plus the\ncoefficients (Grambsch and Therneau 1994); `\"partial\"` is the martingale residual plus the centred part of the\nlinear predictor of each term, one column per term (per coefficient for a fit from arrays). `weighted` multiplies by\nthe case weights. These five are not collapsed.",
     "details": [
       "The default for 'weighted' is false for \"score\" and true for \"dfbeta\" and \"dfbetas\", so the case weights are applied to dfbeta and dfbetas residuals unless set otherwise.",
       "Rows correspond to the observations used in the fit (in data order), or to the 'rows' of a formula fit; an aliased (NaN) coefficient gives a dfbeta of 0 and a dfbetas of NaN.",
@@ -782,13 +787,16 @@
   },
   "verification": {
     "tests": [
+      "test/coxphExact.test.ts",
       "test/coxphResid.test.ts",
+      "test/coxphResid2.test.ts",
       "test/diag135SurvivalEdge.test.ts",
       "test/fitState.test.ts",
       "test/fuzz1351-tests-surv.test.ts"
     ],
     "fixtures": [
       "test/fixtures/coxphResid.json",
+      "test/fixtures/coxphResid2.json",
       "test/fixtures/fuzz1351/tests.json"
     ],
     "oracle": [],
@@ -796,6 +804,10 @@
       {
         "test": "test/coxphResid.test.ts",
         "fixture": "test/fixtures/coxphResid.json"
+      },
+      {
+        "test": "test/coxphResid2.test.ts",
+        "fixture": "test/fixtures/coxphResid2.json"
       }
     ],
     "fuzz": [

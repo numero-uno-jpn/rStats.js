@@ -294,6 +294,11 @@
     "en": "Options for {@link psmirnov}.",
     "ja": "{@link psmirnov} のオプションです。"
   },
+  "PsmirnovOptions.B#summary": {
+    "hash": "081d81cc2e18",
+    "en": "The number of simulated statistics with `simulate`. Default `2000`.",
+    "ja": "`simulate` を指定したときの、シミュレートする統計量の数です。既定は `2000` です。"
+  },
   "PsmirnovOptions.alternative#summary": {
     "hash": "5d58a8310a69",
     "en": "`\"two.sided\"` (default): max |F_x - F_y|; `\"greater\"`: max (F_x - F_y); `\"less\"`: max (F_y - F_x).",
@@ -313,6 +318,11 @@
     "hash": "e6309670e575",
     "en": "`true` (default): P(D < q); `false`: P(D >= q).",
     "ja": "`true` (既定): P(D < q)、`false`: P(D >= q) です。"
+  },
+  "PsmirnovOptions.simulate#summary": {
+    "hash": "a64b5b411337",
+    "en": "Compute the probabilities by Monte Carlo simulation (R's `simulate`): the share of `B` random statistics (as\n{@link rsmirnov} draws them, from the current seed) below `q`. Default `false`. It takes precedence over `exact`.",
+    "ja": "確率をモンテカルロ・シミュレーションで計算します (R の `simulate`): `q` を下回るランダムな統計量 (現在の種から {@link rsmirnov} が引くもの) `B` 個の割合です。既定は `false` です。`exact` より優先されます。"
   },
   "PsmirnovOptions.z#summary": {
     "hash": "0ffb8cfa5a31",
@@ -334,15 +344,45 @@
     "en": "Options for {@link qsmirnov}.",
     "ja": "{@link qsmirnov} のオプションです。"
   },
+  "QsmirnovOptions.B#summary": {
+    "hash": "081d81cc2e18",
+    "en": "The number of simulated statistics with `simulate`. Default `2000`.",
+    "ja": "`simulate` を指定したときの、シミュレートする統計量の数です。既定は `2000` です。"
+  },
   "QsmirnovOptions.alternative#summary": {
     "hash": "bcbe55b05613",
     "en": "The statistic, as in {@link psmirnov}.",
     "ja": "統計量の種類です。{@link psmirnov} と同じです。"
   },
+  "QsmirnovOptions.exact#summary": {
+    "hash": "2dd1e392bccf",
+    "en": "The exact distribution (default `true`) or the limiting one (`false`), as in {@link psmirnov}.",
+    "ja": "{@link psmirnov} と同じく、正確な分布 (既定は `true`) か、極限の分布 (`false`) かを指定します。"
+  },
+  "QsmirnovOptions.simulate#summary": {
+    "hash": "f40e17db5be3",
+    "en": "Use the Monte Carlo simulated distribution of {@link psmirnov} (one simulation for all `p`). Default `false`.",
+    "ja": "{@link psmirnov} のモンテカルロ・シミュレーションによる分布を使います (すべての `p` に対して 1 回のシミュレーション)。既定は `false` です。"
+  },
   "QsmirnovOptions.z#summary": {
     "hash": "ae35907833ef",
     "en": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
     "ja": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
+  },
+  "Recycled#summary": {
+    "hash": "b11cd8f12cfc",
+    "en": "The options of a d, p or q function with every numeric entry also accepted as a vector (see {@link RecycledParam}).",
+    "ja": "d、p、q 関数のオプションで、数値の項目がすべてベクトルでも受け付けられるものです ({@link RecycledParam} を参照)。"
+  },
+  "RecycledOut#summary": {
+    "hash": "746eda09d394",
+    "en": "The result of a recycled call (see {@link RecycledParam}): a `Float64Array` if `x` is one, else a `number[]`.",
+    "ja": "使い回した呼び出しの結果です ({@link RecycledParam} を参照): `Float64Array` (`x` がそうである場合)、そうでなければ `number[]` です。"
+  },
+  "RecycledParam#summary": {
+    "hash": "cde14e8c1456",
+    "en": "A distribution parameter of a d, p or q function that R recycles: a number or a vector.\n\nRecycling rule (R's, for every `d*`, `p*` and `q*` function whose parameters are given as vectors): the result has the\nlength of the longest of `x` and the vector parameters; a shorter one is repeated from its start; if any of them has\nlength 0 the result is empty. The result is a `number[]` (a `Float64Array` if `x` is one). `log`, `lowerTail` and\n`logP` are never recycled. A call with only numbers for the parameters is unchanged and gives the shape of `x`.",
+    "ja": "R が使い回す d、p、q 関数の分布のパラメータです: 数値またはベクトルです。\n\n使い回しの規則 (R の規則で、パラメータをベクトルで与えるすべての `d*`、`p*`、`q*` 関数に共通): 結果の長さは `x` とベクトルのパラメータのうち最も長いものの長さです。短いものは先頭から繰り返します。どれかの長さが 0 なら結果は空です。結果は `number[]` です (`x` がそうなら `Float64Array`)。`log`、`lowerTail`、`logP` は使い回しません。パラメータが数値だけの呼び出しは従来どおりで、`x` の形を返します。"
   },
   "SmirnovAlternative#summary": {
     "hash": "54cf9cc4aea8",
@@ -445,9 +485,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "darcsine#summary": {
-    "hash": "c54393fe60f8",
-    "en": "Density of the arcsine distribution on (a, b), f(x) = 1 / (pi sqrt((x - a)(b - x))).\nNot an R function. Neither base R nor extraDistr has the arcsine distribution; this equals\n`dbeta((x - a) / (b - a), 0.5, 0.5) / (b - a)`.",
-    "ja": "区間 (a, b) 上の逆正弦分布の密度。f(x) = 1 / (pi sqrt((x - a)(b - x)))。\nR の関数ではありません。base R にも extraDistr にも逆正弦分布はありません。これは\n`dbeta((x - a) / (b - a), 0.5, 0.5) / (b - a)` と等しくなります。"
+    "hash": "2fd8ace47155",
+    "en": "Density of the arcsine distribution on (a, b), f(x) = 1 / (pi sqrt((x - a)(b - x))).\nNot an R function. Neither base R nor extraDistr has the arcsine distribution; this equals\n`dbeta((x - a) / (b - a), 0.5, 0.5) / (b - a)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "区間 (a, b) 上の逆正弦分布の密度。f(x) = 1 / (pi sqrt((x - a)(b - x)))。\nR の関数ではありません。base R にも extraDistr にも逆正弦分布はありません。これは\n`dbeta((x - a) / (b - a), 0.5, 0.5) / (b - a)` と等しくなります。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dbeta#@example": {
     "hash": "f2167be5edf2",
@@ -480,9 +520,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dbeta#summary": {
-    "hash": "adf07b61b3a7",
-    "en": "Density of the beta distribution. Equivalent to R's `dbeta(x, shape1, shape2, ncp = 0, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.",
-    "ja": "ベータ分布の密度。R の `dbeta(x, shape1, shape2, ncp = 0, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。"
+    "hash": "c9ce85065f6b",
+    "en": "Density of the beta distribution. Equivalent to R's `dbeta(x, shape1, shape2, ncp = 0, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ベータ分布の密度。R の `dbeta(x, shape1, shape2, ncp = 0, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dbinom#@example": {
     "hash": "f2167be5edf2",
@@ -515,9 +555,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dbinom#summary": {
-    "hash": "45911e0eb179",
-    "en": "Probability mass function of the binomial distribution. Equivalent to R's `dbinom(x, size, prob, log = FALSE)`.",
-    "ja": "二項分布の確率質量関数。R の `dbinom(x, size, prob, log = FALSE)` と同等です。"
+    "hash": "e76c24c1e6b6",
+    "en": "Probability mass function of the binomial distribution. Equivalent to R's `dbinom(x, size, prob, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "二項分布の確率質量関数。R の `dbinom(x, size, prob, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dcauchy#@example": {
     "hash": "f2167be5edf2",
@@ -540,9 +580,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dcauchy#summary": {
-    "hash": "7dae174ad1f1",
-    "en": "Density of the Cauchy distribution. Equivalent to R's `dcauchy(x, location = 0, scale = 1, log = FALSE)`.",
-    "ja": "コーシー分布の密度。R の `dcauchy(x, location = 0, scale = 1, log = FALSE)` と同等です。"
+    "hash": "64efc5894d9a",
+    "en": "Density of the Cauchy distribution. Equivalent to R's `dcauchy(x, location = 0, scale = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "コーシー分布の密度。R の `dcauchy(x, location = 0, scale = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dchisq#@example": {
     "hash": "f2167be5edf2",
@@ -570,9 +610,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dchisq#summary": {
-    "hash": "6ab7b68941fd",
-    "en": "Density of the chi-squared distribution. Equivalent to R's `dchisq(x, df, ncp = 0, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.",
-    "ja": "カイ二乗分布の密度。R の `dchisq(x, df, ncp = 0, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。"
+    "hash": "2a2eb7bcfe2e",
+    "en": "Density of the chi-squared distribution. Equivalent to R's `dchisq(x, df, ncp = 0, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "カイ二乗分布の密度。R の `dchisq(x, df, ncp = 0, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dexp#@example": {
     "hash": "f2167be5edf2",
@@ -595,9 +635,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dexp#summary": {
-    "hash": "9982acc3d150",
-    "en": "Density of the exponential distribution. Equivalent to R's `dexp(x, rate = 1, log = FALSE)`.",
-    "ja": "指数分布の密度。R の `dexp(x, rate = 1, log = FALSE)` と同等です。"
+    "hash": "c6df002f1028",
+    "en": "Density of the exponential distribution. Equivalent to R's `dexp(x, rate = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "指数分布の密度。R の `dexp(x, rate = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "df#@example": {
     "hash": "f2167be5edf2",
@@ -630,9 +670,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "df#summary": {
-    "hash": "78edb4624c23",
-    "en": "Density of the F distribution. Equivalent to R's `df(x, df1, df2, ncp, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.",
-    "ja": "F 分布の密度。R の `df(x, df1, df2, ncp, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。"
+    "hash": "53c9c65183f1",
+    "en": "Density of the F distribution. Equivalent to R's `df(x, df1, df2, ncp, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "F 分布の密度。R の `df(x, df1, df2, ncp, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dgamma#@example": {
     "hash": "f2167be5edf2",
@@ -660,9 +700,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dgamma#@throws": {
-    "hash": "eb3f6cf0512f",
-    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.",
-    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。"
+    "hash": "1603aa0639cd",
+    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dgamma#summary": {
     "hash": "547165450e45",
@@ -695,9 +735,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dgeom#summary": {
-    "hash": "742c2d68cc81",
-    "en": "Probability mass function of the geometric distribution (number of failures before the first success). Equivalent to R's `dgeom(x, prob, log = FALSE)`.",
-    "ja": "幾何分布の確率質量関数 (最初の成功までの失敗回数)。R の `dgeom(x, prob, log = FALSE)` と同等です。"
+    "hash": "8b3ae25edad4",
+    "en": "Probability mass function of the geometric distribution (number of failures before the first success). Equivalent to R's `dgeom(x, prob, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "幾何分布の確率質量関数 (最初の成功までの失敗回数)。R の `dgeom(x, prob, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dhyper#@example": {
     "hash": "f2167be5edf2",
@@ -735,9 +775,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dhyper#summary": {
-    "hash": "706f4c27aa52",
-    "en": "Probability mass function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `dhyper(x, m, n, k, log = FALSE)`.",
-    "ja": "超幾何分布の確率質量関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `dhyper(x, m, n, k, log = FALSE)` と同等です。"
+    "hash": "98470af891cf",
+    "en": "Probability mass function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `dhyper(x, m, n, k, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "超幾何分布の確率質量関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `dhyper(x, m, n, k, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dinvgamma#@example": {
     "hash": "f2167be5edf2",
@@ -760,9 +800,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "dinvgamma#summary": {
-    "hash": "1c67a64a4ff5",
-    "en": "Density of the inverse gamma distribution. Equivalent to `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` in R.\nf(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha).",
-    "ja": "逆ガンマ分布の密度。R の `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` と同等です。\nf(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha)。"
+    "hash": "c3a22191f3ff",
+    "en": "Density of the inverse gamma distribution. Equivalent to `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` in R.\nf(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha).\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "逆ガンマ分布の密度。R の `extraDistr::dinvgamma(x, alpha, beta = 1, log = FALSE)` と同等です。\nf(x) = beta^alpha x^(-alpha-1) exp(-beta/x) / Gamma(alpha)。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "distSummary#@example": {
     "hash": "f2167be5edf2",
@@ -805,9 +845,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "dkumar#summary": {
-    "hash": "32dc4dbe9cb2",
-    "en": "Density of the Kumaraswamy distribution. Equivalent to `extraDistr::dkumar(x, a, b, log = FALSE)` in R.",
-    "ja": "クマラスワミ分布の密度。R の `extraDistr::dkumar(x, a, b, log = FALSE)` と同等です。"
+    "hash": "08a85662a65b",
+    "en": "Density of the Kumaraswamy distribution. Equivalent to `extraDistr::dkumar(x, a, b, log = FALSE)` in R.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "クマラスワミ分布の密度。R の `extraDistr::dkumar(x, a, b, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dlaplace#@example": {
     "hash": "f2167be5edf2",
@@ -825,9 +865,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "dlaplace#summary": {
-    "hash": "08ccdf47a4b6",
-    "en": "Density of the Laplace distribution. Equivalent to `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` in R.",
-    "ja": "ラプラス分布の密度。R の `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` と同等です。"
+    "hash": "6ae54906325c",
+    "en": "Density of the Laplace distribution. Equivalent to `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` in R.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ラプラス分布の密度。R の `extraDistr::dlaplace(x, mu = 0, sigma = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dlnorm#@example": {
     "hash": "f2167be5edf2",
@@ -850,9 +890,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dlnorm#summary": {
-    "hash": "a31f572b3b0a",
-    "en": "Density of the log-normal distribution. Equivalent to R's `dlnorm(x, meanlog = 0, sdlog = 1, log = FALSE)`.",
-    "ja": "対数正規分布の密度。R の `dlnorm(x, meanlog = 0, sdlog = 1, log = FALSE)` と同等です。"
+    "hash": "6ea2fc363f19",
+    "en": "Density of the log-normal distribution. Equivalent to R's `dlnorm(x, meanlog = 0, sdlog = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "対数正規分布の密度。R の `dlnorm(x, meanlog = 0, sdlog = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dlogis#@example": {
     "hash": "f2167be5edf2",
@@ -875,9 +915,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dlogis#summary": {
-    "hash": "ebc126e15cac",
-    "en": "Density of the logistic distribution. Equivalent to R's `dlogis(x, location = 0, scale = 1, log = FALSE)`.",
-    "ja": "ロジスティック分布の密度。R の `dlogis(x, location = 0, scale = 1, log = FALSE)` と同等です。"
+    "hash": "00b05b75a6d1",
+    "en": "Density of the logistic distribution. Equivalent to R's `dlogis(x, location = 0, scale = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ロジスティック分布の密度。R の `dlogis(x, location = 0, scale = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dmultinom#@example": {
     "hash": "f2167be5edf2",
@@ -940,9 +980,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dnbinom#@throws": {
-    "hash": "b22045ca93d1",
-    "en": "TypeError unless exactly one of `prob` and `mu` is given.",
-    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。"
+    "hash": "8c57aac9855d",
+    "en": "TypeError unless exactly one of `prob` and `mu` is given.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dnbinom#summary": {
     "hash": "d6e8106736bf",
@@ -970,9 +1010,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dnorm#summary": {
-    "hash": "92a07558782f",
-    "en": "Density of the normal distribution. Equivalent to R's `dnorm(x, mean = 0, sd = 1, log = FALSE)`.",
-    "ja": "正規分布の密度。R の `dnorm(x, mean = 0, sd = 1, log = FALSE)` と同等です。"
+    "hash": "ac08ebaac6d6",
+    "en": "Density of the normal distribution. Equivalent to R's `dnorm(x, mean = 0, sd = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "正規分布の密度。R の `dnorm(x, mean = 0, sd = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dnorm.options.log#summary": {
     "hash": "99248facf9dc",
@@ -1005,9 +1045,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "dpareto#summary": {
-    "hash": "793044655b34",
-    "en": "Density of the Pareto distribution. Equivalent to `extraDistr::dpareto(x, a = 1, b = 1, log = FALSE)` in R.",
-    "ja": "パレート分布の密度。R の `extraDistr::dpareto(x, a = 1, b = 1, log = FALSE)` と同等です。"
+    "hash": "bd0537a2e089",
+    "en": "Density of the Pareto distribution. Equivalent to `extraDistr::dpareto(x, a = 1, b = 1, log = FALSE)` in R.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "パレート分布の密度。R の `extraDistr::dpareto(x, a = 1, b = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dpois#@example": {
     "hash": "f2167be5edf2",
@@ -1035,9 +1075,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dpois#summary": {
-    "hash": "94382373e4f0",
-    "en": "Probability mass function of the Poisson distribution. Equivalent to R's `dpois(x, lambda, log = FALSE)`.",
-    "ja": "ポアソン分布の確率質量関数。R の `dpois(x, lambda, log = FALSE)` と同等です。"
+    "hash": "549c185ad5c3",
+    "en": "Probability mass function of the Poisson distribution. Equivalent to R's `dpois(x, lambda, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ポアソン分布の確率質量関数。R の `dpois(x, lambda, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dsignrank#@example": {
     "hash": "f2167be5edf2",
@@ -1065,9 +1105,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dsignrank#@throws": {
-    "hash": "c8baf067e79a",
-    "en": "RangeError if `n` is so large that the required table cannot be allocated.",
-    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。"
+    "hash": "5e2864e654fb",
+    "en": "RangeError if `n` is so large that the required table cannot be allocated.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dsignrank#summary": {
     "hash": "64186773b1c3",
@@ -1100,9 +1140,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dt#summary": {
-    "hash": "d985da5cc28f",
-    "en": "Density of the t distribution. Equivalent to R's `dt(x, df, ncp, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.\n\nAs in R, `ncp: 0` gives the same values as the central distribution.",
-    "ja": "t 分布の密度。R の `dt(x, df, ncp, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。\n\nR と同じく、`ncp: 0` は中心分布と同じ値を返します。"
+    "hash": "246a4b004690",
+    "en": "Density of the t distribution. Equivalent to R's `dt(x, df, ncp, log = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.\n\nAs in R, `ncp: 0` gives the same values as the central distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "t 分布の密度。R の `dt(x, df, ncp, log = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。\n\nR と同じく、`ncp: 0` は中心分布と同じ値を返します。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dtriang#@example": {
     "hash": "f2167be5edf2",
@@ -1120,9 +1160,9 @@
     "ja": "評価する値 (複数可): 数値、`number[]`、または `Float64Array`。結果は同じ形状になります。"
   },
   "dtriang#summary": {
-    "hash": "2419d58be665",
-    "en": "Density of the triangular distribution. Equivalent to `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` in R.",
-    "ja": "三角分布の密度。R の `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` と同等です。"
+    "hash": "8ca3bcd5b231",
+    "en": "Density of the triangular distribution. Equivalent to `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` in R.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "三角分布の密度。R の `extraDistr::dtriang(x, a = -1, b = 1, c = (a + b)/2, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dunif#@example": {
     "hash": "f2167be5edf2",
@@ -1145,9 +1185,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dunif#summary": {
-    "hash": "7602801371fb",
-    "en": "Density of the uniform distribution. Equivalent to R's `dunif(x, min = 0, max = 1, log = FALSE)`.",
-    "ja": "一様分布の密度。R の `dunif(x, min = 0, max = 1, log = FALSE)` と同等です。"
+    "hash": "3da30860b1f5",
+    "en": "Density of the uniform distribution. Equivalent to R's `dunif(x, min = 0, max = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "一様分布の密度。R の `dunif(x, min = 0, max = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dweibull#@example": {
     "hash": "f2167be5edf2",
@@ -1175,9 +1215,9 @@
     "ja": "密度 (または対数密度)。"
   },
   "dweibull#summary": {
-    "hash": "fdbe80fab571",
-    "en": "Density of the Weibull distribution. Equivalent to R's `dweibull(x, shape, scale = 1, log = FALSE)`.",
-    "ja": "ワイブル分布の密度。R の `dweibull(x, shape, scale = 1, log = FALSE)` と同等です。"
+    "hash": "b61db7c15f63",
+    "en": "Density of the Weibull distribution. Equivalent to R's `dweibull(x, shape, scale = 1, log = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ワイブル分布の密度。R の `dweibull(x, shape, scale = 1, log = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dwilcox#@example": {
     "hash": "f2167be5edf2",
@@ -1210,9 +1250,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "dwilcox#@throws": {
-    "hash": "fe5ff47a3139",
-    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).",
-    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。\n約 6 〜 8 秒)、または表の精度が失われる場合 (\nm = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError。"
+    "hash": "b77664f5e0fe",
+    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。約 6 〜 8 秒)、または表の精度が失われる場合 (m = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "dwilcox#summary": {
     "hash": "e6dae6f11a72",
@@ -1220,9 +1260,9 @@
     "ja": "Wilcoxon の順位和統計量 (Mann-Whitney U) の分布の確率質量関数。R の `dwilcox(x, m, n, log = FALSE)` と同等です。\n\nR と異なり、メモリ使用量は統計量の範囲 (最大で `m * n / 2`) に応じてのみ増えるため、`m = n = 500` のような大きな標本でも動作します。"
   },
   "parcsine#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "parcsine#@param options": {
     "hash": "5fe9c290535d",
@@ -1270,9 +1310,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pbeta#summary": {
-    "hash": "ed2f6b673f57",
-    "en": "Distribution function of the beta distribution. Equivalent to R's `pbeta(q, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.",
-    "ja": "ベータ分布の分布関数。R の `pbeta(q, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。"
+    "hash": "f2a0ca20b8db",
+    "en": "Distribution function of the beta distribution. Equivalent to R's `pbeta(q, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ベータ分布の分布関数。R の `pbeta(q, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pbinom#@example": {
     "hash": "f2167be5edf2",
@@ -1305,9 +1345,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pbinom#summary": {
-    "hash": "9748ca72c45b",
-    "en": "Distribution function of the binomial distribution. Equivalent to R's `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "二項分布の分布関数。R の `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "a501f1a1dbd1",
+    "en": "Distribution function of the binomial distribution. Equivalent to R's `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "二項分布の分布関数。R の `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pbirthday#@example": {
     "hash": "f2167be5edf2",
@@ -1375,9 +1415,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pcauchy#summary": {
-    "hash": "22c274222154",
-    "en": "Distribution function of the Cauchy distribution. Equivalent to R's `pcauchy(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "コーシー分布の分布関数。R の `pcauchy(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "2f0ce0edc983",
+    "en": "Distribution function of the Cauchy distribution. Equivalent to R's `pcauchy(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "コーシー分布の分布関数。R の `pcauchy(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pchisq#@example": {
     "hash": "f2167be5edf2",
@@ -1405,9 +1445,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pchisq#summary": {
-    "hash": "1bf6b3003b44",
-    "en": "Distribution function of the chi-squared distribution. Equivalent to R's `pchisq(q, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.",
-    "ja": "カイ二乗分布の分布関数。R の `pchisq(q, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。"
+    "hash": "853ca8f26e03",
+    "en": "Distribution function of the chi-squared distribution. Equivalent to R's `pchisq(q, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "カイ二乗分布の分布関数。R の `pchisq(q, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pexp#@example": {
     "hash": "f2167be5edf2",
@@ -1430,9 +1470,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pexp#summary": {
-    "hash": "2068eb546448",
-    "en": "Distribution function of the exponential distribution. Equivalent to R's `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "指数分布の分布関数。R の `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "ce4900b155b6",
+    "en": "Distribution function of the exponential distribution. Equivalent to R's `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "指数分布の分布関数。R の `pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pf#@example": {
     "hash": "f2167be5edf2",
@@ -1465,9 +1505,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pf#summary": {
-    "hash": "0f34b9777085",
-    "en": "Distribution function of the F distribution. Equivalent to R's `pf(q, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.",
-    "ja": "F 分布の分布関数。R の `pf(q, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。"
+    "hash": "d725200538e8",
+    "en": "Distribution function of the F distribution. Equivalent to R's `pf(q, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "F 分布の分布関数。R の `pf(q, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pgamma#@example": {
     "hash": "f2167be5edf2",
@@ -1495,9 +1535,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pgamma#@throws": {
-    "hash": "eb3f6cf0512f",
-    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.",
-    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。"
+    "hash": "1603aa0639cd",
+    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pgamma#summary": {
     "hash": "d3e9b87fda0d",
@@ -1530,9 +1570,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pgeom#summary": {
-    "hash": "bc3148e6890c",
-    "en": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "幾何分布の分布関数 (最初の成功までの失敗回数)。R の `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "c2dc81301e38",
+    "en": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "幾何分布の分布関数 (最初の成功までの失敗回数)。R の `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pgrubbs#@param n": {
     "hash": "5b92d87b81a3",
@@ -1590,14 +1630,14 @@
     "ja": "確率 (または対数確率)。"
   },
   "phyper#summary": {
-    "hash": "a608df2fd5be",
-    "en": "Distribution function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "超幾何分布の分布関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "465f4e25336d",
+    "en": "Distribution function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "超幾何分布の分布関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `phyper(q, m, n, k, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pinvgamma#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pinvgamma#@param alpha": {
     "hash": "a5d2f784dabf",
@@ -1620,9 +1660,9 @@
     "ja": "逆ガンマ分布の分布関数。R の\n`extraDistr::pinvgamma(q, alpha, beta = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
   "pkumar#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pkumar#@param a": {
     "hash": "2172aa2d0053",
@@ -1650,9 +1690,9 @@
     "ja": "クマラスワミ分布の分布関数。R の `extraDistr::pkumar(q, a, b, lower.tail, log.p)` と同等です。"
   },
   "plaplace#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "plaplace#@param options": {
     "hash": "713340c9acb4",
@@ -1690,9 +1730,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "plnorm#summary": {
-    "hash": "c79e2e1660be",
-    "en": "Distribution function of the log-normal distribution. Equivalent to R's `plnorm(q, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "対数正規分布の分布関数。R の `plnorm(q, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "395faca89f9c",
+    "en": "Distribution function of the log-normal distribution. Equivalent to R's `plnorm(q, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "対数正規分布の分布関数。R の `plnorm(q, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "plogis#@example": {
     "hash": "f2167be5edf2",
@@ -1715,9 +1755,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "plogis#summary": {
-    "hash": "563b8035cede",
-    "en": "Distribution function of the logistic distribution. Equivalent to R's `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ロジスティック分布の分布関数。R の `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "2d0a93748d95",
+    "en": "Distribution function of the logistic distribution. Equivalent to R's `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ロジスティック分布の分布関数。R の `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pmvnorm#@example": {
     "hash": "f2167be5edf2",
@@ -1805,9 +1845,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pnbinom#@throws": {
-    "hash": "b22045ca93d1",
-    "en": "TypeError unless exactly one of `prob` and `mu` is given.",
-    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。"
+    "hash": "8c57aac9855d",
+    "en": "TypeError unless exactly one of `prob` and `mu` is given.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pnbinom#summary": {
     "hash": "c1e221e70bb5",
@@ -1835,14 +1875,14 @@
     "ja": "確率 (または対数確率)。"
   },
   "pnorm#summary": {
-    "hash": "9bf7118157d3",
-    "en": "Distribution function of the normal distribution.\nEquivalent to R's `pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "正規分布の分布関数。\nR の `pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "232172b7413d",
+    "en": "Distribution function of the normal distribution.\nEquivalent to R's `pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "正規分布の分布関数。\nR の `pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "ppareto#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "ppareto#@param options": {
     "hash": "b2594006ae26",
@@ -1885,9 +1925,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "ppois#summary": {
-    "hash": "252c594573e4",
-    "en": "Distribution function of the Poisson distribution. Equivalent to R's `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ポアソン分布の分布関数。R の `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "e377c3f4487b",
+    "en": "Distribution function of the Poisson distribution. Equivalent to R's `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ポアソン分布の分布関数。R の `ppois(q, lambda, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "psignrank#@example": {
     "hash": "f2167be5edf2",
@@ -1915,9 +1955,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "psignrank#@throws": {
-    "hash": "c8baf067e79a",
-    "en": "RangeError if `n` is so large that the required table cannot be allocated.",
-    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。"
+    "hash": "5e2864e654fb",
+    "en": "RangeError if `n` is so large that the required table cannot be allocated.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "psignrank#summary": {
     "hash": "26827f583a5e",
@@ -1995,14 +2035,14 @@
     "ja": "確率 (または対数確率)。"
   },
   "pt#summary": {
-    "hash": "5b108acd8713",
-    "en": "Distribution function of the t distribution. Equivalent to R's `pt(q, df, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.",
-    "ja": "t 分布の分布関数。R の `pt(q, df, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。"
+    "hash": "8933c9ae314b",
+    "en": "Distribution function of the t distribution. Equivalent to R's `pt(q, df, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "t 分布の分布関数。R の `pt(q, df, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "ptriang#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "ptriang#@param options": {
     "hash": "66bca66732d8",
@@ -2050,9 +2090,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "ptukey#summary": {
-    "hash": "a22de4de97eb",
-    "en": "Distribution function of the studentized range distribution (used by Tukey's HSD). Equivalent to R's `ptukey(q, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nResults aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.",
-    "ja": "スチューデント化された範囲の分布の分布関数 (Tukey の HSD で使われます)。R の `ptukey(q, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n結果は約 1e-15 の相対精度を目指しています。R の `ptukey` は約 8 桁の精度しかないため、その桁より先では R と値が異なることがあります。"
+    "hash": "e6bc46f50f73",
+    "en": "Distribution function of the studentized range distribution (used by Tukey's HSD). Equivalent to R's `ptukey(q, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nResults aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "スチューデント化された範囲の分布の分布関数 (Tukey の HSD で使われます)。R の `ptukey(q, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n結果は約 1e-15 の相対精度を目指しています。R の `ptukey` は約 8 桁の精度しかないため、その桁より先では R と値が異なることがあります。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "punif#@example": {
     "hash": "f2167be5edf2",
@@ -2075,9 +2115,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "punif#summary": {
-    "hash": "ef98f3822c6f",
-    "en": "Distribution function of the uniform distribution. Equivalent to R's `punif(q, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "一様分布の分布関数。R の `punif(q, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "86dd44f15c78",
+    "en": "Distribution function of the uniform distribution. Equivalent to R's `punif(q, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "一様分布の分布関数。R の `punif(q, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pweibull#@example": {
     "hash": "f2167be5edf2",
@@ -2105,9 +2145,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pweibull#summary": {
-    "hash": "159af33c2fe4",
-    "en": "Distribution function of the Weibull distribution. Equivalent to R's `pweibull(q, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ワイブル分布の分布関数。R の `pweibull(q, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "6dad3ba3154d",
+    "en": "Distribution function of the Weibull distribution. Equivalent to R's `pweibull(q, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ワイブル分布の分布関数。R の `pweibull(q, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pwilcox#@example": {
     "hash": "f2167be5edf2",
@@ -2140,9 +2180,9 @@
     "ja": "確率 (または対数確率)。"
   },
   "pwilcox#@throws": {
-    "hash": "fe5ff47a3139",
-    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).",
-    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。\n約 6 〜 8 秒)、または表の精度が失われる場合 (\nm = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError。"
+    "hash": "b77664f5e0fe",
+    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。約 6 〜 8 秒)、または表の精度が失われる場合 (m = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "pwilcox#summary": {
     "hash": "a04765a5c9a5",
@@ -2150,9 +2190,9 @@
     "ja": "Wilcoxon の順位和統計量 (Mann-Whitney U) の分布の分布関数。R の `pwilcox(q, m, n, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\nR と異なり、メモリ使用量は統計量の範囲 (最大で `m * n / 2`) に応じてのみ増えるため、`m = n = 500` のような大きな標本でも動作します。"
   },
   "qarcsine#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qarcsine#@param options": {
     "hash": "5fe9c290535d",
@@ -2200,9 +2240,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qbeta#summary": {
-    "hash": "cc42788be169",
-    "en": "Quantile function of the beta distribution. Equivalent to R's `qbeta(p, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.",
-    "ja": "ベータ分布の分位点関数。R の `qbeta(p, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。"
+    "hash": "9216bba11e8f",
+    "en": "Quantile function of the beta distribution. Equivalent to R's `qbeta(p, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral beta distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ベータ分布の分位点関数。R の `qbeta(p, shape1, shape2, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心ベータ分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qbinom#@example": {
     "hash": "f2167be5edf2",
@@ -2235,9 +2275,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qbinom#summary": {
-    "hash": "422fa3b9da03",
-    "en": "Quantile function of the binomial distribution. Equivalent to R's `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "二項分布の分位点関数。R の `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "605f14c5095e",
+    "en": "Quantile function of the binomial distribution. Equivalent to R's `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "二項分布の分位点関数。R の `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qbirthday#@example": {
     "hash": "f2167be5edf2",
@@ -2285,9 +2325,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qcauchy#summary": {
-    "hash": "839193fb5e02",
-    "en": "Quantile function of the Cauchy distribution. Equivalent to R's `qcauchy(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "コーシー分布の分位点関数。R の `qcauchy(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "e6f1cc6b00be",
+    "en": "Quantile function of the Cauchy distribution. Equivalent to R's `qcauchy(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "コーシー分布の分位点関数。R の `qcauchy(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qchisq#@example": {
     "hash": "f2167be5edf2",
@@ -2315,9 +2355,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qchisq#summary": {
-    "hash": "0bd49f41053d",
-    "en": "Quantile function of the chi-squared distribution. Equivalent to R's `qchisq(p, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.",
-    "ja": "カイ二乗分布の分位点関数。R の `qchisq(p, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。"
+    "hash": "8e471e2b2c62",
+    "en": "Quantile function of the chi-squared distribution. Equivalent to R's `qchisq(p, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral chi-squared distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "カイ二乗分布の分位点関数。R の `qchisq(p, df, ncp = 0, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心カイ二乗分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qexp#@example": {
     "hash": "f2167be5edf2",
@@ -2340,9 +2380,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qexp#summary": {
-    "hash": "1f72894ebae8",
-    "en": "Quantile function of the exponential distribution. Equivalent to R's `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "指数分布の分位点関数。R の `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "c43fee3da0c0",
+    "en": "Quantile function of the exponential distribution. Equivalent to R's `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "指数分布の分位点関数。R の `qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qf#@example": {
     "hash": "f2167be5edf2",
@@ -2375,9 +2415,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qf#summary": {
-    "hash": "ce924f435bcf",
-    "en": "Quantile function of the F distribution. Equivalent to R's `qf(p, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.",
-    "ja": "F 分布の分位点関数。R の `qf(p, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。"
+    "hash": "33148ba5bdb9",
+    "en": "Quantile function of the F distribution. Equivalent to R's `qf(p, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral F distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "F 分布の分位点関数。R の `qf(p, df1, df2, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 F 分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qgamma#@example": {
     "hash": "f2167be5edf2",
@@ -2405,9 +2445,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qgamma#@throws": {
-    "hash": "eb3f6cf0512f",
-    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.",
-    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。"
+    "hash": "1603aa0639cd",
+    "en": "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`rate` と `scale` の両方が指定され、`scale` が `1 / rate` でない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qgamma#summary": {
     "hash": "6b24f785b890",
@@ -2440,9 +2480,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qgeom#summary": {
-    "hash": "f8542800dd1b",
-    "en": "Quantile function of the geometric distribution (number of failures before the first success). Equivalent to R's `qgeom(p, prob, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "幾何分布の分位点関数 (最初の成功までの失敗回数)。R の `qgeom(p, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "a197e463b72a",
+    "en": "Quantile function of the geometric distribution (number of failures before the first success). Equivalent to R's `qgeom(p, prob, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "幾何分布の分位点関数 (最初の成功までの失敗回数)。R の `qgeom(p, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qgrubbs#@param n": {
     "hash": "5b92d87b81a3",
@@ -2500,14 +2540,14 @@
     "ja": "分位点 (複数可)。"
   },
   "qhyper#summary": {
-    "hash": "515d387d5568",
-    "en": "Quantile function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "超幾何分布の分位点関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "625df9aa16ab",
+    "en": "Quantile function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "超幾何分布の分位点関数 (白玉 `m` 個と黒玉 `n` 個のつぼから、戻さずに `k` 個引いたときの白玉の数)。R の `qhyper(p, m, n, k, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qinvgamma#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qinvgamma#@param alpha": {
     "hash": "a5d2f784dabf",
@@ -2530,9 +2570,9 @@
     "ja": "逆ガンマ分布の分位点関数。R の\n`extraDistr::qinvgamma(p, alpha, beta = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
   "qkumar#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qkumar#@param a": {
     "hash": "2172aa2d0053",
@@ -2560,9 +2600,9 @@
     "ja": "クマラスワミ分布の分位点関数。R の `extraDistr::qkumar(p, a, b, lower.tail, log.p)` と同等です。"
   },
   "qlaplace#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qlaplace#@param options": {
     "hash": "713340c9acb4",
@@ -2600,9 +2640,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qlnorm#summary": {
-    "hash": "35964e509b53",
-    "en": "Quantile function of the log-normal distribution. Equivalent to R's `qlnorm(p, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "対数正規分布の分位点関数。R の `qlnorm(p, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "f7f4288e535a",
+    "en": "Quantile function of the log-normal distribution. Equivalent to R's `qlnorm(p, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "対数正規分布の分位点関数。R の `qlnorm(p, meanlog = 0, sdlog = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qlogis#@example": {
     "hash": "f2167be5edf2",
@@ -2625,9 +2665,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qlogis#summary": {
-    "hash": "ddb0eea03794",
-    "en": "Quantile function of the logistic distribution. Equivalent to R's `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ロジスティック分布の分位点関数。R の `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "49ac8e2fbbb4",
+    "en": "Quantile function of the logistic distribution. Equivalent to R's `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ロジスティック分布の分位点関数。R の `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qmvnorm#@example": {
     "hash": "f2167be5edf2",
@@ -2700,9 +2740,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qnbinom#@throws": {
-    "hash": "b22045ca93d1",
-    "en": "TypeError unless exactly one of `prob` and `mu` is given.",
-    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。"
+    "hash": "8c57aac9855d",
+    "en": "TypeError unless exactly one of `prob` and `mu` is given.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`prob` と `mu` のどちらか一方のみが指定されていない場合に TypeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qnbinom#summary": {
     "hash": "503f02d40087",
@@ -2730,14 +2770,14 @@
     "ja": "分位点 (複数可)。"
   },
   "qnorm#summary": {
-    "hash": "d6412a5b0327",
-    "en": "Quantile function of the normal distribution.\nEquivalent to R's `qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "正規分布の分位点関数。\nR の `qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "7bbe5957c490",
+    "en": "Quantile function of the normal distribution.\nEquivalent to R's `qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "正規分布の分位点関数。\nR の `qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qpareto#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qpareto#@param options": {
     "hash": "b2594006ae26",
@@ -2780,9 +2820,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qpois#summary": {
-    "hash": "7215613e9409",
-    "en": "Quantile function of the Poisson distribution. Equivalent to R's `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ポアソン分布の分位点関数。R の `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "abf9e0f13f3b",
+    "en": "Quantile function of the Poisson distribution. Equivalent to R's `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ポアソン分布の分位点関数。R の `qpois(p, lambda, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qsignrank#@example": {
     "hash": "f2167be5edf2",
@@ -2810,9 +2850,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qsignrank#@throws": {
-    "hash": "c8baf067e79a",
-    "en": "RangeError if `n` is so large that the required table cannot be allocated.",
-    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。"
+    "hash": "5e2864e654fb",
+    "en": "RangeError if `n` is so large that the required table cannot be allocated.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`n` が大きすぎて必要な表を確保できない場合に RangeError。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qsignrank#summary": {
     "hash": "e0b69d69feb9",
@@ -2890,14 +2930,14 @@
     "ja": "分位点 (複数可)。"
   },
   "qt#summary": {
-    "hash": "9f5174b22c5f",
-    "en": "Quantile function of the t distribution. Equivalent to R's `qt(p, df, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.",
-    "ja": "t 分布の分位点関数。R の `qt(p, df, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。"
+    "hash": "02606099f371",
+    "en": "Quantile function of the t distribution. Equivalent to R's `qt(p, df, ncp, lower.tail = TRUE, log.p = FALSE)`.\n\nIf `ncp` is omitted the central distribution is used; otherwise the noncentral t distribution.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "t 分布の分位点関数。R の `qt(p, df, ncp, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n`ncp` を省略した場合は中心分布、それ以外の場合は非心 t 分布を使います。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qtriang#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "3257cb062bd0",
+    "en": "⟦code1⟧\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "⟦code1⟧\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qtriang#@param options": {
     "hash": "66bca66732d8",
@@ -2945,9 +2985,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qtukey#summary": {
-    "hash": "a3c0e82bcabd",
-    "en": "Quantile function of the studentized range distribution (used by Tukey's HSD). Equivalent to R's `qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nResults aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.",
-    "ja": "スチューデント化された範囲の分布の分位点関数 (Tukey の HSD で使われます)。R の `qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n結果は約 1e-15 の相対精度を目指しています。R の `ptukey` は約 8 桁の精度しかないため、その桁より先では R と値が異なることがあります。"
+    "hash": "6985b335fcea",
+    "en": "Quantile function of the studentized range distribution (used by Tukey's HSD). Equivalent to R's `qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nResults aim at a relative accuracy of about 1e-15. R's `ptukey` is accurate to only about 8 digits, so values can differ from R's beyond that.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "スチューデント化された範囲の分布の分位点関数 (Tukey の HSD で使われます)。R の `qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n結果は約 1e-15 の相対精度を目指しています。R の `ptukey` は約 8 桁の精度しかないため、その桁より先では R と値が異なることがあります。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qunif#@example": {
     "hash": "f2167be5edf2",
@@ -2970,9 +3010,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qunif#summary": {
-    "hash": "d7eb15518a8c",
-    "en": "Quantile function of the uniform distribution. Equivalent to R's `qunif(p, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "一様分布の分位点関数。R の `qunif(p, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "6a60625a1592",
+    "en": "Quantile function of the uniform distribution. Equivalent to R's `qunif(p, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "一様分布の分位点関数。R の `qunif(p, min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qweibull#@example": {
     "hash": "f2167be5edf2",
@@ -3000,9 +3040,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qweibull#summary": {
-    "hash": "f26cb24389e3",
-    "en": "Quantile function of the Weibull distribution. Equivalent to R's `qweibull(p, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
-    "ja": "ワイブル分布の分位点関数。R の `qweibull(p, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+    "hash": "ec0103c32147",
+    "en": "Quantile function of the Weibull distribution. Equivalent to R's `qweibull(p, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "ワイブル分布の分位点関数。R の `qweibull(p, shape, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qwilcox#@example": {
     "hash": "f2167be5edf2",
@@ -3035,9 +3075,9 @@
     "ja": "分位点 (複数可)。"
   },
   "qwilcox#@throws": {
-    "hash": "fe5ff47a3139",
-    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).",
-    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。\n約 6 〜 8 秒)、または表の精度が失われる場合 (\nm = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError。"
+    "hash": "b77664f5e0fe",
+    "en": "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available).\n\nThe distribution parameters can also be vectors: they are recycled as in R (see {@link RecycledParam}).",
+    "ja": "`m` と `n` が大きすぎて、必要な表を確保できない場合、または表の構築に 2^29 ステップ以上かかる場合 (min(m, n) に表の長さを掛けたもの。約 6 〜 8 秒)、または表の精度が失われる場合 (m = n >= 550 程度の中央付近。裾は引き続き利用できます) に RangeError です。\n\n分布のパラメータはベクトルでもかまいません。R と同じく使い回されます ({@link RecycledParam} を参照)。"
   },
   "qwilcox#summary": {
     "hash": "06c09b595914",

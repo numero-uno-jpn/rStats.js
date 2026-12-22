@@ -18,42 +18,42 @@
 "line": 183,
 "function": "autoArima",
 "kind": "literal",
-"text": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data."
+"text": "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data."
 },
 {
 "file": "src/timeseries/autoArima.ts",
 "line": 193,
 "function": "autoArima",
 "kind": "literal",
-"text": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference."
+"text": "More than one seasonal difference is not recommended. Consider using only one seasonal difference."
 },
 {
 "file": "src/timeseries/autoArima.ts",
 "line": 194,
 "function": "autoArima",
 "kind": "literal",
-"text": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences."
+"text": "Three or more differences are not recommended. Consider reducing the total number of differences."
 },
 {
 "file": "src/timeseries/autoArima.ts",
 "line": 200,
 "function": "autoArima",
 "kind": "literal",
-"text": "Specified alpha value is less than the minimum, setting alpha=0.01"
+"text": "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`."
 },
 {
 "file": "src/timeseries/autoArima.ts",
 "line": 201,
 "function": "autoArima",
 "kind": "literal",
-"text": "Specified alpha value is larger than the maximum, setting alpha=0.1"
+"text": "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`."
 },
 {
 "file": "src/timeseries/forecastUtils.ts",
 "line": 496,
 "function": "dmTest",
 "kind": "literal",
-"text": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1."
+"text": "Variance is negative, proceeding with horizon `h = 1`. Try `varestimator = \"bartlett\"`."
 },
 {
 "file": "src/plot/emmeans.ts",
