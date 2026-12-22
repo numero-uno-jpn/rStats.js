@@ -1044,7 +1044,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": "R-devel svn r91087 (2026-12-14); not yet in a release",
     "followUp": [
-      "rStats.js (D0079): its rule gives 0.9714 for the counterexample, as the fix does under the original scores; but for c(1, 2, 3) vs c(3, 4, 5) at 0.92 it gives 0.95 where the fixed R gives 1 by the maintainer's reading (the original distribution cannot reach beyond the end); and the one-sample test was fixed too. When an R-devel image with r91087 or a release has it: compare both, then decide with the user whether rStats.js follows the fixed R"
+      "1.48.0 B10a (2026-12-22): rStats.js follows the fixed R-devel (r91121) in all 126 designed cases (experiments/w148/b10a/c02-check.mts); D0079 records it. Nothing to send"
     ],
     "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no duplicate (PR#19144 and PR#19268 are other matters); the two-sample exact interval came with r89544 (2026-03-05); tail beyond -4 is 1/20. Checked on R 4.6.2 before sending: p 0.05 at mu -4.001 and 0.10 at -4; the upper end (less) and the two-sided interval report 1 too; without ties (3.5) the level is 0.95. The draft line that the one-sample case was corrected in R-devel was not confirmed and left out.",
     "bugReport": {

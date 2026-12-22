@@ -204,7 +204,7 @@
 | `overflow` | 327 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 67 | 2 |  | 4 |
 | `scale` | 176 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 102 | 2 | 47 |  |  | 2 |
 | `ties` | 72 | 同順位 | 5 | 12 | 9 | 34 | 6 | 3 | 3 |
-| `degenerate` | 254 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 20 | 64 | 23 | 119 | 12 | 1 | 15 |
+| `degenerate` | 255 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 20 | 64 | 24 | 119 | 12 | 1 | 15 |
 | `missing` | 166 | 欠測値 (データの NA・NaN) | 1 | 59 | 17 | 76 | 11 |  | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 221 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
@@ -376,7 +376,7 @@
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
 | D0071 | 確定 | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
 | D0078 | 確定 | base-r |  | wilcox.test(x, conf.int = TRUE) (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) — 下端を P(V > v) <= alpha' … |
-| D0079 | 確定 | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) の正確法で、同順位がある場合 (R 4.6 の条件付き区間) — 最初や最後の差にある端の裾を 0 … |
+| D0079 | 確定 | base-r | R018 | [ja-todo] wilcox.test(x, y, conf.int = TRUE) and the one-sample wilcox.test(x, conf.int = TRUE), exact with … |
 | D0086 | 確定 | dunn.test | R020 | 同順位の p 値がある dunn.test の段階的な調整 (holm、hs、hochberg、bh、by) — 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (holm で … |
 | D0087 | 確定 |  | R021 | IRLS のステップで deviance が増える glm (すべての重みが 1000 の binomial の y ~ x) — glm.fit はそのステップを受け入れる。deviance は … |
 | D0101 | 確定 |  | R022 | 重み 0 の行がある gaussian glm の AIC — Inf。family の aic がその行の重みの log(0) を取り、n にも数える — その行は尤度に入れない (すべての … |

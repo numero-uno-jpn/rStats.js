@@ -119,13 +119,17 @@ function conditionalReference(a: HTestCase["args"]): Reference | undefined {
       if (!(arg.bool(a.exact) ?? (m < 50 && y.length < 50)) || N > 54 || [...x, ...y].some((v) => !Number.isFinite(v))) return undefined;
       if (new Set(midRanks([...x.map((v) => v - mu), ...y])).size === N) return undefined;
       const diffs = x.flatMap((xi) => y.map((yj) => xi - yj)).sort((p, q) => p - q);
-      // P(W >= w) and P(W <= w) at the shift t
-      const tails = (t: number): [number, number] => {
+      // P(W >= w) and P(W <= w) at the shift t; the null distribution is that of the shifted data's own scores (R 4.6.2)
+      // or of the original data's (R-devel r91087, rStats.js): the counts over the original scores, doubled to integers
+      const orig = midRanks([...x, ...y]);
+      const origCounts = subsetCounts(orig.map((v) => v * 2), m);
+      const tails = (own: boolean) => (t: number): [number, number] => {
         const r = midRanks([...x.map((v) => v - t), ...y]);
         const f = r.every(Number.isInteger) ? 1 : 2;
-        const c = subsetCounts(r.map((v) => v * f), m);
+        const c = own ? subsetCounts(r.map((v) => v * f), m) : origCounts;
+        const g = own ? f : 2;
         let w = 0;
-        for (let i = 0; i < m; i++) w += r[i]! * f;
+        for (let i = 0; i < m; i++) w += r[i]! * g;
         let up = 0;
         let lo = 0;
         let all = 0;
@@ -136,7 +140,7 @@ function conditionalReference(a: HTestCase["args"]): Reference | undefined {
         });
         return [up / all, lo / all];
       };
-      return { r: invert(diffs, tails, alternative, alpha, true), correct: invert(diffs, tails, alternative, alpha, false), twoSample: true };
+      return { r: invert(diffs, tails(true), alternative, alpha, true), correct: invert(diffs, tails(false), alternative, alpha, true), twoSample: true };
     }
     const x = (y0 === undefined ? x0 : x0.map((v, i) => v - y0[i]!)).filter((v) => !Number.isNaN(v));
     const n = x.length;
@@ -147,23 +151,28 @@ function conditionalReference(a: HTestCase["args"]): Reference | undefined {
     const walsh: number[] = [];
     for (let i = 0; i < n; i++) for (let j = i; j < n; j++) walsh.push((x[i]! + x[j]!) / 2);
     walsh.sort((p, q) => p - q);
-    // P(V >= v) (strict, R 4.6.2: P(V > v)) and P(V <= v) at the shift t
-    const tails = (strict: boolean) => (t: number): [number, number] => {
+    // R 4.6.2: P(V > v) and P(V <= v) under the shifted data's own scores at the shift t. R-devel r91087 (rStats.js):
+    // P(V >= v) and P(V <= v) under the original data's scores (the zeros keep their ranks and never flip)
+    const r00 = midRanks(x.map(Math.abs));
+    const origCounts = signCounts(r00.filter((_, i) => x[i] !== 0).map((v) => v * 2));
+    const nFlip = x.filter((v) => v !== 0).length;
+    const tails = (own: boolean) => (t: number): [number, number] => {
       const e = x.map((v) => v - t);
       const r = midRanks(e.map(Math.abs));
       const f = r.every(Number.isInteger) ? 1 : 2;
-      const c = signCounts(r.map((v) => v * f));
+      const c = own ? signCounts(r.map((v) => v * f)) : origCounts;
+      const g = own ? f : 2;
       let v = 0;
-      e.forEach((ei, i) => (v += ei > 0 ? r[i]! * f : 0));
+      e.forEach((ei, i) => (v += ei > 0 ? r[i]! * g : 0));
       let up = 0;
       let lo = 0;
       c.forEach((k, s) => {
-        if (strict ? s > v : s >= v) up += k;
+        if (own ? s > v : s >= v) up += k;
         if (s <= v) lo += k;
       });
-      return [up / 2 ** n, lo / 2 ** n];
+      return [up / 2 ** (own ? n : nFlip), lo / 2 ** (own ? n : nFlip)];
     };
-    return { r: invert(walsh, tails(true), alternative, alpha, true), correct: invert(walsh, tails(false), alternative, alpha, false), twoSample: false };
+    return { r: invert(walsh, tails(true), alternative, alpha, true), correct: invert(walsh, tails(false), alternative, alpha, true), twoSample: false };
   };
   const ref = compute();
   conditionalRefs.set(key, ref);
@@ -205,14 +214,14 @@ htestSuite({
     }
     // R 4.6.2's conditional intervals (ties, or zeros for one sample) report an end at the first or last Walsh average
     // (difference) with the tail 0, and the one-sample one rejects its lower end where P(V > v) <= a' (a strict tail;
-    // the two-sample one uses P(W >= w)); rStats.js uses P(V >= v) and the tail rejected there. Both rules are
-    // recomputed here with exact counts: R's value must be that of R's rule, rStats.js's that of the correct one
+    // the two-sample one uses P(W >= w)); rStats.js follows R-devel r91087 (the null distribution of the original data's scores, P(V >= v)). Both rules are
+    // recomputed here with exact counts: R's value must be that of R 4.6.2's rule, rStats.js's that of R-devel's
     if (field === "confInt" || field === "confLevel") {
       const ref = conditionalReference(a);
       const near = (u: number, v: number): boolean => u === v || Math.abs(u - v) <= 1e-12 * Math.max(Math.abs(v), 1);
       if (ref !== undefined && ref.r[field].some((v) => near(expected, v)) && ref.correct[field].some((v) => near(actual, v))) {
-        if (ref.twoSample) return "two-sample conditional exact interval: R 4.6.2 reports the tail 0 for an end at the first or last difference (both rules checked by exact counts)";
-        return "one-sample conditional exact interval: R 4.6.2's lower end from P(V > v), here P(V >= v) (both checked by exact counts)";
+        if (ref.twoSample) return "two-sample conditional exact interval: R-devel's rule (the original data's null distribution; D0079), R 4.6.2's own-scores rule (both checked by exact counts)";
+        return "one-sample conditional exact interval: R-devel's rule (the original data's null distribution, P(V >= v); D0079), R 4.6.2's own-scores rule with P(V > v) (both checked by exact counts)";
       }
     }
     // R 4.6.2's two-sided normal p-value 2 (1 - F) loses the digits of a small upper tail; here the tail itself. R's

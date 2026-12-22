@@ -17,7 +17,8 @@
 //   the signed rank test then ranks the zeros with the data and leaves them out of the scores (Pratt 1959), while the
 //   normal approximation drops them first (Wilcoxon)
 // - Exact intervals report the achieved confidence level. With ties or zeros they come from inverting the conditional
-//   test at the midpoints between consecutive Walsh averages (differences)
+//   test at the midpoints between consecutive Walsh averages (differences), with the tail probabilities of the null
+//   distribution of the original data's scores as R-devel (r91087, PR#19404; D0079)
 // - correct: 0..3 (0 as true) adds that many Edgeworth terms to the continuity-corrected normal approximation of the
 //   p-value, without ties and zeros only (Fellingham and Stoker 1964 for the signed rank, Fix and Hodges 1955 for the
 //   rank sum statistic)
@@ -138,8 +139,9 @@ export interface WilcoxTestResult extends HTest {
  * Hodges-Lehmann estimates and the confidence intervals follow R 4.6: with ties or zeros the
  * exact test is the conditional test given the mid-ranks, and an exact interval reports the
  * confidence level it achieves. Only `NaN` is dropped; infinite values are kept and ranked (as
- * R actually does). Where R 4.6.2 is wrong, the one-sample conditional interval and small
- * two-sided normal p-values, see docs/differences-from-r.md.
+ * R actually does). The conditional interval follows R-devel (r91087, PR#19404: the tails are those of the
+ * original data's null distribution; R 4.6.2 differs). Where R 4.6.2 is wrong, see also small
+ * two-sided normal p-values, docs/differences-from-r.md.
  *
  * @param x Sample.
  * @param y Second sample for a two-sample or paired test. May be omitted, and the options
@@ -617,18 +619,17 @@ function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string } {
 
 /**
  * Exact conditional interval (ties or zeros): the conditional test inverted at the midpoints between consecutive
- * sorted Walsh averages (differences) A_1 <= ... <= A_K, as R 4.6. The lower end is the first A_k whose following
- * midpoint has upperP > a' + 10 eps (-Inf where already A_1 - 1 has), with the tail of the last rejected point; the
- * upper end likewise from the top with lowerP. The distribution is rebuilt for each multiset of scores (cached).
- *
- * An end at A_1 (A_K) is reported with the tail rejected there, at A_1 - 1 (A_K + 1), as the ends inside. R 4.6.2 takes
- * 0 there. Its maintainer measures the level under the null distribution of the original data's ties (PR#19404), which
- * gives 0 for c(1, 2, 3) vs c(3, 4, 5) but 1/70 on each side for x = c(1, 2, 2, 4), y = c(2, 3, 5, 5), where R still
- * reports 1 at conf.level 0.95; here 0.9714 (experiments/r018-144, docs/differences-from-r.md)
+ * sorted Walsh averages (differences) A_1 <= ... <= A_K. The lower end is the first A_k whose following midpoint has
+ * upperP > a' + 10 eps (-Inf where already A_1 - 1 has), with the tail of the last accepted point; the upper end
+ * likewise from the top with lowerP. The statistic is that of the shifted data and the tails come from the null
+ * distribution of the original data's scores (built once), as R-devel r91087 (PR#19404; 126 designed cases of two and
+ * one samples agree in ends and level, experiments/w148/b10a). An end at A_1 (A_K) is reported with tail 0 there.
+ * R 4.6.2 uses the shifted data's own scores and, for one sample, a strict lower tail (D0078, D0079)
  */
 function conditionalCI(
   A: readonly number[],
   at: (t: number) => Shifted,
+  nullScores: number[],
   distribution: (scores: number[]) => ScoreDistribution,
   cost: (scores: number[]) => number,
   upperP: (d: ScoreDistribution, stat: number) => number,
@@ -647,66 +648,33 @@ function conditionalCI(
   const mid = (k: number): number => midpoint(A[k - 1]!, A[k]!);
 
   // The shifts the scan will try, as far as it is likely to go (the scan stops near the a'-quantile of the
-  // statistic; a normal estimate plus a margin), evaluated first to check the time limit before starting: a
-  // distribution is built for each change of the multiset of scores, a few kept at once. Their statistics and keys
-  // are kept for the scan
+  // statistic; a normal estimate plus a margin), counted first to check the time limit before starting. The one
+  // null distribution (of the original data's scores) is built once
   const reach = Math.min(K - 1, Math.max(1, Math.ceil(scale.mean + qnorm(Math.min(a2, 1)) * scale.sd + 0.1 * scale.sd + 3)));
-  const CACHE = 8;
   // shifts: the outer point, then the midpoints from that end (index 0 .. reach)
   const lowerShift = (i: number): number => (i === 0 ? A[0]! - 1 : mid(i));
   const upperShift = (i: number): number => (i === 0 ? A[K - 1]! + 1 : mid(K - i));
-  const planned: [Map<number, [number, string]>, Map<number, [number, string]>] = [new Map(), new Map()];
-  {
-    const seen = new Map<string, true>();
-    let steps = 0;
-    const evalSteps = EVAL_STEPS * nScores;
-    for (const [side, shift] of [[0, lowerShift], [1, upperShift]] as const) {
-      if (side === 0 ? !doLower : !doUpper) continue;
-      for (let i = 0; i <= reach; i++) {
-        steps += evalSteps;
-        if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
-        let s: Shifted;
-        try {
-          s = at(shift(i));
-        } catch {
-          // an undefined shift (infinite data): the scan may stop before it, as R's (which stops at it otherwise)
-          break;
-        }
-        planned[side].set(i, [s.stat, s.key]);
-        if (seen.has(s.key)) {
-          seen.delete(s.key);
-          seen.set(s.key, true);
-          continue;
-        }
-        steps += cost(s.scores);
-        if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
-        seen.set(s.key, true);
-        if (seen.size > CACHE) seen.delete(seen.keys().next().value!);
+  let steps = cost(nullScores);
+  if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
+  const evalSteps = EVAL_STEPS * nScores;
+  for (const [side, shift] of [[0, lowerShift], [1, upperShift]] as const) {
+    if (side === 0 ? !doLower : !doUpper) continue;
+    for (let i = 0; i <= reach; i++) {
+      steps += evalSteps;
+      if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
+      try {
+        at(shift(i));
+      } catch {
+        // an undefined shift (infinite data): the scan may stop before it, as R's (which stops at it otherwise)
+        break;
       }
     }
   }
 
-  const cache = new Map<string, ScoreDistribution>();
-  /** The statistic and its distribution at the i-th shift from one end */
-  const evaluate = (side: 0 | 1, i: number): [number, ScoreDistribution] => {
-    const t = side === 0 ? lowerShift(i) : upperShift(i);
-    let p = planned[side].get(i);
-    let scores: number[] | undefined;
-    if (p === undefined) {
-      const s = at(t);
-      p = [s.stat, s.key];
-      scores = s.scores;
-    }
-    const [stat, key] = p;
-    let d = cache.get(key);
-    if (d !== undefined) cache.delete(key);
-    else {
-      d = distribution(scores ?? at(t).scores);
-      if (cache.size >= CACHE) cache.delete(cache.keys().next().value!);
-    }
-    cache.set(key, d);
-    return [stat, d];
-  };
+  // The tail probabilities are those of the null distribution of the original data's scores (R-devel r91087,
+  // PR#19404), the statistic that of the shifted data
+  const nullDist = distribution(nullScores);
+  const evaluate = (side: 0 | 1, i: number): [number, ScoreDistribution] => [at(side === 0 ? lowerShift(i) : upperShift(i)).stat, nullDist];
   const upperAt = (i: number): number => {
     const [stat, d] = evaluate(0, i);
     return upperP(d, stat);
@@ -729,7 +697,8 @@ function conditionalCI(
         prev = p;
       }
       lower = A[k - 1]!;
-      lowerTailP = prev;
+      // an end at A_1 (no midpoint accepted) is reported with tail 0 there, as R-devel
+      lowerTailP = k === 1 ? 0 : prev;
     }
   }
   let upper = Infinity;
@@ -745,7 +714,7 @@ function conditionalCI(
         prev = p;
       }
       upper = A[k]!;
-      upperTailP = prev;
+      upperTailP = k === K - 1 ? 0 : prev;
     }
   }
   return {
@@ -774,11 +743,9 @@ function shiftedValues(x: readonly number[], t: number): number[] {
  * included). At a shift t the ranks of |x - t| over all n values are the scores (a value equal to t keeps its score
  * and has a random sign), and v(t) is the sum over x - t > 0.
  *
- * R 4.6.2 rejects at the lower end where P(V > v) <= a' (a strict tail, where its two-sample interval uses
- * P(W >= w)), which puts the lower end one Walsh average too high (for data without ties above the classical
- * interval, at the same reported level) and never at -Inf. Here the lower end uses P(V >= v), and the tails reported
- * for ends at A_1 or A_K are those rejected there (as for two samples, conditionalCI): the classical interval for data without ties, at the level it
- * achieves (docs/differences-from-r.md)
+ * R 4.6.2 rejects at the lower end where P(V > v) <= a' (a strict tail), which puts the lower end one Walsh average too
+ * high and never at -Inf; here P(V >= v) is used, with the tails of the original data's null distribution (the zeros
+ * keep their ranks and never flip) as R-devel r91087 (D0078, D0079; docs/differences-from-r.md)
  */
 function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
   const n = x.length;
@@ -793,6 +760,11 @@ function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
   return conditionalCI(
     walshAverages(x),
     at,
+    (() => {
+      // the original data's scores: the ranks of |x| over all n values, the zeros keeping theirs but never flipping
+      const { ranks } = ranksAndKey(x.map(Math.abs));
+      return ranks.filter((_, i) => x[i] !== 0);
+    })(),
     signedScoreDistribution,
     (s) => checkedCost(signedScoreCost(s), "interval"),
     (d, v) => upperTail(d, v - 0.25),
@@ -1050,9 +1022,9 @@ function rankSumExactCI(x: readonly number[], y: readonly number[], ctx: Context
 }
 
 /**
- * Exact conditional interval of the rank sum test (ties), as R 4.6: at a shift t the pooled mid-ranks of (x - t, y)
- * are the scores and w(t) the statistic; the lower end from P(W >= w), the upper from P(W <= w). An end at the first
- * or last difference with the tail rejected there, where R 4.6.2 reports 0 (see conditionalCI)
+ * Exact conditional interval of the rank sum test (ties): at a shift t the pooled mid-ranks of (x - t, y) give the
+ * statistic w(t); the lower end from P(W >= w), the upper from P(W <= w), under the null distribution of the original
+ * data's pooled mid-ranks as R-devel r91087 (R 4.6.2 uses the shifted data's own; see conditionalCI)
  */
 function rankSumConditionalCI(x: readonly number[], y: readonly number[], ctx: Context): CIPart {
   const nx = x.length;
@@ -1066,6 +1038,7 @@ function rankSumConditionalCI(x: readonly number[], y: readonly number[], ctx: C
   return conditionalCI(
     differences(x, y, true),
     at,
+    pooledRanksAndKey(x, y, 0).ranks,
     (s) => rankSumScoreDistribution(s, nx),
     (s) => checkedCost(rankSumScoreCost(s, nx), "interval"),
     (d, w) => upperTail(d, w - 0.25),

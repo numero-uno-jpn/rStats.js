@@ -204,7 +204,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 327 | overflow and underflow beyond the double range | 52 | 196 | 6 | 67 | 2 |  | 4 |
 | `scale` | 176 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 102 | 2 | 47 |  |  | 2 |
 | `ties` | 72 | ties and tied ranks | 5 | 12 | 9 | 34 | 6 | 3 | 3 |
-| `degenerate` | 254 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 20 | 64 | 23 | 119 | 12 | 1 | 15 |
+| `degenerate` | 255 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 20 | 64 | 24 | 119 | 12 | 1 | 15 |
 | `missing` | 166 | missing values (NA, NaN in data) | 1 | 59 | 17 | 76 | 11 |  | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 221 | checking of the input: what is an error in one and accepted in the other | 6 | 28 | 12 | 160 | 10 | 4 | 1 |
@@ -376,7 +376,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0068 | confirmed | epiR | R016 | epiR's score interval of the odds ratio (OR.strata.score of epi.2by2) — steps of 0.1% from 1.1 times (or … |
 | D0071 | confirmed | Exact | R017 | Exact's two-sided "square" Boschloo test — the region is completed by Barnard's convexity, which the … |
 | D0078 | confirmed | base-r |  | wilcox.test(x, conf.int = TRUE) (one sample or paired), exact with ties or zeros (the conditional interval of … |
-| D0079 | confirmed | base-r | R018 | wilcox.test(x, y, conf.int = TRUE), exact with ties (the conditional interval of R 4.6) — an end at the first … |
+| D0079 | confirmed | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) and the one-sample wilcox.test(x, conf.int = TRUE), exact with ties or … |
 | D0086 | confirmed | dunn.test | R020 | dunn.test's step-wise adjustments (holm, hs, hochberg, bh, by) with tied p-values — ties ranked in the order … |
 | D0087 | confirmed |  | R021 | glm where an IRLS step increases the deviance (binomial y ~ x with all weights 1000) — glm.fit accepts the … |
 | D0101 | confirmed |  | R022 | AIC of a gaussian glm with rows of weight 0 — Inf: the family's aic takes log(0) of their weights and counts … |
