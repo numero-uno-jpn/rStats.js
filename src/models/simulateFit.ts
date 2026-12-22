@@ -22,7 +22,7 @@ const SIMULATE_GLM_KEYS = ["nsim", "seed"] as const;
 /**
  * Options for {@link simulateLm} and {@link simulateGlm}.
  *
- * @category Linear models
+ * @category Linear models and ANOVA
  */
 export interface SimulateFitOptions {
   /** Number of simulated responses. Default `1`. */
@@ -37,7 +37,7 @@ export interface SimulateFitOptions {
 /**
  * Simulated responses of a fit, one array per replicate (R's data frame `sim_1`, `sim_2`, ...).
  *
- * @category Linear models
+ * @category Linear models and ANOVA
  */
 export interface FitSimulations extends Array<number[]> {
   /** Names of the replicates, `"sim_1"`, ... */
@@ -98,7 +98,7 @@ function gaussian(fitted: readonly number[], deviance: number, df: number, weigh
  * simulateLm(fit, { nsim: 2, seed: 1 }).names; // ["sim_1", "sim_2"]
  * ```
  *
- * @category Linear models
+ * @category Linear models and ANOVA
  */
 export function simulateLm(fit: LmResult, options: SimulateFitOptions = {}): FitSimulations {
   checkOptions(options, SIMULATE_LM_KEYS, "simulateLm"); // generated: option-keys.mjs

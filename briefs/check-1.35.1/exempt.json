@@ -47,6 +47,14 @@
     {
       "fn": "rnegbin",
       "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1); MASS::rnegbin"
+    },
+    {
+      "fn": "simulateLm",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "simulateGlm",
+      "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
     }
   ],
   "options": [
