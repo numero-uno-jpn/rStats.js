@@ -85,3 +85,5 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   失敗 2 種が残っていた (format の 8 辞書に nId のラベル、concordance のデモの例を作り R の値と一致を確かめた。CHANGELOG の Unreleased と NOT_IN_DEMO_YET は戻した)。
   [ja-todo] 6 件を haiku で訳した ($0.0073、「あてはめ」を「当てはめ」に、formulas.md のリンクを直した。道具に docs/ja のファイルの一覧と「当てはめ」を足した)。
   雛形にこの教訓を足した (exempt の書き方、--write-factors の注意、デモの例、8 辞書のラベル、全体の試験の失敗を残さない、最後の SHA)。
+- B4 の取り込みの後の全体の試験 (Node 24、a487ff626): 13937 件で失敗 0。
+- **B7 (回帰) のエージェントを起動** (dev/w148-b7、土台 a487ff626、差異は D1583 から、Sonnet 5.5。依頼文は雛形 + request-agent-b7.ja.md を組んだファイルを読ませた)。
