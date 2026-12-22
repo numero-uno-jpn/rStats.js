@@ -126,7 +126,7 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
 /**
  * Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal
  * differences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with
- * `stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
+ * `stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
  * as R's.
  * Equivalent to `forecast::auto.arima()` in R.
  *

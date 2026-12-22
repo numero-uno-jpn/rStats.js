@@ -20,8 +20,8 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (144)
-- [Where R fails and rStats.js returns a value](#r-fails) (410)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (238)
+- [Where R fails and rStats.js returns a value](#r-fails) (411)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (239)
 - [Deliberate differences](#design-choice) (659)
 - [Behaviour matched to R](#matched) (67)
 - [Not supported](#unsupported) (35)
@@ -797,6 +797,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1397 | 1.38.0 | classInt's jenks beyond 1e154 | (`classIntervals`, 1.38.0): its sums of squares overflow and it stops with "missing value where TRUE/FALSE needed". rStats.js returns the breaks. | R: classInt |
 | D1399 | 1.38.0 | classInt's dpih near 1e-300 and 1e300 | (`classIntervals`, 1.38.0): near 1e-300 KernSmooth's scale estimate underflows to 0 and it stops ("scale estimate is zero for input data"); near 1e300 the bandwidth differs (106 breaks for 143). rStats.js's breaks are those of the unscaled data, scaled. | R: classInt |
 | D1484 | 1.45.1 | lda with `groupLevels` that leave out an observed class | (`lda`, 1.45.1): an observation whose class is not among `groupLevels` is missing, its row dropped (with `naAction: "fail"` an error), as R's `lda(g ~ ., data)` with `g = factor(g, levels =)` drops it. R's `lda(x, grouping)` on a matrix with such a factor stops ("missing value where TRUE/FALSE needed"). Before 1.45.1 rStats.js left those rows out of the class means but counted them in n (experiments/levels/06-order.txt, 07-order-more.txt). | R: MASS |
+| D1592 | 1.48.0 | mjca with `lambda` "adjusted" on a 3-variable table | (`mjca`; 1.48.0): on the 12 rows of 3 variables of 2, 3 and 2 categories of experiments/w148/a1/09-mjca-subset.R every adjusted analysis, also the full one and those of the subsets, stops in R with "non-conformable arguments", where rStats.js returns the adjusted analysis (singular values 0.2887 and 0 for the full table). The cause in R was not examined; the 4-variable table of 09b gives two adjusted dimensions in both and they agree. Not imitated. |  |
 
 <a id="r-fails-time-series"></a>
 
@@ -1262,6 +1263,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1243 | 1.35.1 | nsdiffs of a series near 1e-305 | (`nsdiffs`, 1.35.1): R takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there), so it gives 0 for any such series; rStats.js compares relatively (the decision does not depend on the scale). |  |
 | D1255 | 1.35.1 | The smoothed periodogram of a series near 1e8 neither demeaned nor detrended | (`specPgram`, 1.35.1): R's kernel smoothing goes through fft, so the values far below the largest (1e16) are its rounding (−0.133 where the value is 4.6e-17); rStats.js sums directly. | R: base R |
 | D1556 | 1.48.0 | auto.arima's candidate fits that stop at a saddle point | (`autoArima`; 1.48.0, forecast 9.1.0): on LakeHuron forecast 9.1.0's search (now rStats.js's path, D0803) prints ARIMA(1,1,1) as Inf, also outside the stepwise path: its CSS-ML fit stops at a point whose coefficient covariance has a negative variance (eigenvalues 0.0031 and -0.133), which auto.arima rejects. R's ML fit of the same model and rStats.js's reach the maximum, AICc 221.057 (CSS-ML's point: 221.396). The chosen model, ARIMA(2,1,1), is the same. experiments/w148/a1/07-lakehuron-111.txt, 07b-lakehuron-111-search.txt, 07c-lakehuron-111-varcoef.txt. | R: forecast; error of R: suspected |
+| D1593 | 1.48.0 | autoArima on a constant series with a missing value after its first observed value | (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt. | R: forecast; error of R: suspected |
 
 <a id="r-inaccurate-linear-algebra"></a>
 

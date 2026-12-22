@@ -21,8 +21,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (144)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (410)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (238)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (239)
 - [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (67)
 - [対応していないもの](#unsupported) (35)
@@ -798,6 +798,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1397 | 1.38.0 | 1e154 を超える値での classInt の jenks | (`classIntervals`、1.38.0): 平方和が溢れ、"missing value where TRUE/FALSE needed" で止まります。rStats.js は区切りを返します。 | R: classInt |
 | D1399 | 1.38.0 | 1e-300 や 1e300 付近での classInt の dpih | (`classIntervals`、1.38.0): 1e-300 付近では KernSmooth の尺度の推定が 0 になって止まり("scale estimate is zero for input data")、1e300 付近では帯域幅が変わります (143 個の区切りに対して 106 個)。rStats.js の区切りは、尺度をかける前のデータの区切りに尺度をかけたものです。 | R: classInt |
 | D1484 | 1.45.1 | 観測されたクラスを除いた `groupLevels` での lda | (`lda`、1.45.1): クラスが `groupLevels` にない観測は欠測とし、その行を落とします (`naAction: "fail"` ではエラー)。R の `lda(g ~ ., data)` で `g = factor(g, levels =)` とした場合と同じです。R の行列の `lda(x, grouping)` にそのような因子を渡すと止まります ("missing value where TRUE/FALSE needed")。1.45.1 より前の rStats.js は、その行をクラスの平均から除きながら n には数えていました (experiments/levels/06-order.txt・07-order-more.txt)。 | R: MASS |
+| D1592 | 1.48.0 | `mjca` | [ja-todo] **mjca with `lambda` "adjusted" on a 3-variable table** (`mjca`; 1.48.0): on the 12 rows of 3 variables of 2, 3 and 2 categories of experiments/w148/a1/09-mjca-subset.R every adjusted analysis, also the full one and those of the subsets, stops in R with "non-conformable arguments", where rStats.js returns the adjusted analysis (singular values 0.2887 and 0 for the full table). The cause in R was not examined; the 4-variable table of 09b gives two adjusted dimensions in both and they agree. Not imitated. |  |
 
 <a id="r-fails-time-series"></a>
 
@@ -1263,6 +1264,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1243 | 1.35.1 | 1e-305 付近の系列の nsdiffs | (`nsdiffs`, 1.35.1): R は、最初の値の大きさが 1.5e-8 未満の系列を、その値からの平均絶対差が 1.5e-8 未満のとき定数とみなす (all.equal はそこでは絶対的に比較する) ので、そのような系列ではすべて 0 を返します。rStats.js は相対的に比較します (判定は尺度に依存しません)。 |  |
 | D1255 | 1.35.1 | 平均を引かず、トレンドも除かない 1e8 付近の系列の平滑化ピリオドグラム | (`specPgram`, 1.35.1): R のカーネル平滑化は fft を通るので、最大値 (1e16) よりずっと小さい値はその丸めです (値が 4.6e-17 のところ −0.133)。rStats.js は直接和をとります。 | R: R 本体 |
 | D1556 | 1.48.0 | 鞍点で止まる auto.arima の候補の当てはめ | (`autoArima`; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索(今は rStats.js と同じ道筋、D0803) は ARIMA(1,1,1) を Inf と表示します (段階的でない探索でも同じ)。その CSS-ML の当てはめは係数の共分散に負の分散がある点 (固有値 0.0031 と -0.133) で止まり、auto.arima はそれを捨てます。同じ模型の R の ML の当てはめとrStats.js は最大に達します (AICc 221.057。CSS-ML の点は 221.396)。選ばれる模型 ARIMA(2,1,1) は同じです。experiments/w148/a1/07-lakehuron-111.txt、07b-lakehuron-111-search.txt、07c-lakehuron-111-varcoef.txt。 | R: forecast; R の誤り: 疑い |
+| D1593 | 1.48.0 | `autoArima` | [ja-todo] **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt. | R: forecast; R の誤り: 疑い |
 
 <a id="r-inaccurate-linear-algebra"></a>
 

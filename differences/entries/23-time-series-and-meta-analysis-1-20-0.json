@@ -315,6 +315,55 @@
       ]
     },
     {
+      "id": "D1593",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt.",
+        "ja": "- [ja-todo] **autoArima on a constant series with a missing value after its first observed value** (`autoArima`; 1.48.0, forecast 9.1.0): R fits ARIMA(0,0,0) without a mean to 5, NA, 5, 5 (sigma2 25, log-likelihood -9.085) and to 20.1, 20.1, NA (sigma2 404.01), and one observed value with an NA after it the same (20.1, NA: sigma2 404.01, which rStats.js does as R); a missing value only before the first observed one gives the constant model (NA, 5, 5, 5: mean 5, sigma2 0). rStats.js fits ARIMA(0,0,0) with the constant as the mean (sigma2 0, log-likelihood Inf) whenever the observed values are all equal and there are two or more of them, as for a series without missing values. The no-mean model is not the better one on its own criterion, so it is not imitated. experiments/w148/b10d/04b-autoarima-trailing-na.txt, 04c-autoarima-const-trailing-na.txt."
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b10d/04b-autoarima-trailing-na.txt",
+        "experiments/w148/b10d/04c-autoarima-const-trailing-na.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0804",
       "kind": "item",
       "section": {
