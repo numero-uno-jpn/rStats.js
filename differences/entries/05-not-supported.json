@@ -18,7 +18,7 @@
       "version": "1.48.0",
       "text": {
         "en": "- Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws).",
-        "ja": "- [ja-todo] Recycling of distribution parameters in the `d`, `p` and `q` functions (`dnorm(x, mean = c(0, 10))`: only `x` is a vector there; the `r` functions recycle their parameters since 1.48.0), and a vector `n` of the `r` functions (R takes its length as the number of draws)."
+        "ja": "- `d`、`p`、`q` の関数での分布パラメータのリサイクル (`dnorm(x, mean = c(0, 10))` では `x` だけがベクトルです。`r` の関数はパラメータを 1.48.0 からリサイクルします)、および `r` の関数のベクトルの `n` (R はその長さを乱数の個数とします)。"
       },
       "functions": [
         "rnorm"
@@ -62,7 +62,7 @@
       "version": "1.48.0",
       "text": {
         "en": "- The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage).",
-        "ja": "- [ja-todo] The `Ahrens-Dieter` normal kind and the `user-supplied` uniform and normal kinds (the other kinds of `RNGkind()` are offered since 1.48.0: Wichmann-Hill, Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP, Knuth-TAOCP-2002, Box-Muller and Kinderman-Ramage)."
+        "ja": "- 正規乱数の `Ahrens-Dieter` の種類と、一様乱数・正規乱数の `user-supplied` の種類 (`RNGkind()` のほかの種類は 1.48.0 から提供しています: Wichmann-Hill、Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP、Knuth-TAOCP-2002、Box-Muller、Kinderman-Ramage)。"
       },
       "functions": [
         "RNGkind"
@@ -115,7 +115,7 @@
       "version": "1.48.0",
       "text": {
         "en": "- `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R.",
-        "ja": "- [ja-todo] `simulateGlm` does not offer the Gamma and inverse Gaussian families (R draws their responses with `MASS::gamma.shape` or another package) or the quasi families, and a binomial fit with a two-column response gives the proportion of successes where R gives the two columns (successes and failures). Prior weights of the Poisson and negative binomial families are ignored with a warning in the result, as in R."
+        "ja": "- `simulateGlm` は Gamma と逆ガウスの分布族 (R はその応答を `MASS::gamma.shape` などのパッケージで生成します) と quasi 系の分布族を提供しません。2 列の応答の二項の当てはめは、R が 2 列 (成功数と失敗数) を返すところで成功の比率を返します。Poisson と負の二項の分布族の事前の重みは、R と同じく結果に警告を出したうえで無視されます。"
       },
       "functions": [
         "simulateGlm",
@@ -165,7 +165,7 @@
       "version": "1.48.0",
       "text": {
         "en": "- `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does.",
-        "ja": "- [ja-todo] `rnegbin(n, mu, theta)` has no defaults: R's `mu = n` and `theta = runif(n)` (random shapes drawn first) are not offered, both arguments are required. It draws all the gamma variates, then all the Poisson variates, as R does."
+        "ja": "- `rnegbin(n, mu, theta)` には既定値がありません。R の `mu = n` と `theta = runif(n)` (形状を先に乱数で作る) は提供せず、両方の引数が必要です。R と同じく、すべてのガンマ変量を作ってから、すべての Poisson 変量を作ります。"
       },
       "functions": [
         "rnegbin",

@@ -25,7 +25,7 @@ describe("wilcoxTest digitsRank", () => {
     const a = wilcoxTest(x, y, { digitsRank: 3, confInt: true, exact: false });
     close(a.confInt![0], -2.79465440548, 1e-8);
     close(a.confInt![1], 2.06005825360, 1e-8);
-    close(a.estimate!, -0.44927674424, 1e-8);
+    close(a.estimate as number, -0.44927674424, 1e-8);
     // (R's exact interval of rounded ranks, one-sample 1.7903 .. 4.83945, paired -1.6 .. 1.9778, is not reproduced)
     expect(() => wilcoxTest(x, y, { digitsRank: 3, confInt: true, exact: true })).toThrow(/exact: false/);
     expect(() => wilcoxTest(x, { mu: 2.3, digitsRank: 3, confInt: true })).toThrow(/exact: false/);

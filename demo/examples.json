@@ -2206,7 +2206,7 @@
       "tab": "random",
       "title": {
         "en": "Negative binomial random numbers as MASS makes them (mean and shape recycled)",
-        "ja": "[ja-todo] Negative binomial random numbers as MASS makes them (mean and shape recycled)"
+        "ja": "MASS と同じ負の二項乱数 (平均と形状のリサイクル)"
       },
       "js": "(setSeed(1), rnegbin(6, [2, 5], 3))",
       "r": "{ set.seed(1); MASS::rnegbin(6, mu = c(2, 5), theta = 3) }"
@@ -2216,7 +2216,7 @@
       "tab": "models",
       "title": {
         "en": "Responses simulated from a linear model (two replicates, seed 1)",
-        "ja": "[ja-todo] Responses simulated from a linear model (two replicates, seed 1)"
+        "ja": "線形モデルからシミュレートした応答 (2 反復、seed 1)"
       },
       "js": "simulateLm(lm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9] }), { nsim: 2, seed: 1 }).flat()",
       "r": "{ d <- data.frame(x = 1:10, y = c(1.1, 2.3, 2.8, 4.5, 4.9, 6.2, 7.1, 7.8, 9.4, 9.9)); as.vector(as.matrix(simulate(lm(y ~ x, d), nsim = 2, seed = 1))) }",
@@ -2227,7 +2227,7 @@
       "tab": "models",
       "title": {
         "en": "Counts simulated from a Poisson regression (two replicates, seed 1)",
-        "ja": "[ja-todo] Counts simulated from a Poisson regression (two replicates, seed 1)"
+        "ja": "Poisson 回帰からシミュレートした計数 (2 反復、seed 1)"
       },
       "js": "simulateGlm(glm(\"y ~ x\", { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y: [1, 0, 3, 2, 5, 4, 9, 8, 14, 20] }, { family: \"poisson\" }), { nsim: 2, seed: 1 }).flat()",
       "r": "{ d <- data.frame(x = 1:10, y = c(1, 0, 3, 2, 5, 4, 9, 8, 14, 20)); as.vector(as.matrix(simulate(glm(y ~ x, family = poisson, data = d), nsim = 2, seed = 1))) }"
