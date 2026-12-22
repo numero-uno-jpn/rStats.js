@@ -1,0 +1,127 @@
+two1 two.sided 0.8  R=[-3,-1] 0.800000  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two1 two.sided 0.9  R=[-4,0] 1.000000  two.shift.CI two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two1 two.sided 0.95  R=[-4,0] 1.000000  two.shift=[-Infinity,Infinity] two.orig.CI two.orig.lv two.orig.e0
+two1 less 0.8  R=[-Infinity,-1] 0.800000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two1 less 0.9  R=[-Infinity,-1] 0.900000  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two1 less 0.95  R=[-Infinity,0] 1.000000  two.shift.CI two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two1 greater 0.8  R=[-3,Infinity] 0.800000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two1 greater 0.9  R=[-3,Infinity] 0.900000  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two1 greater 0.95  R=[-4,Infinity] 1.000000  two.shift.CI two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two2 two.sided 0.8  R=[-3,0] 0.842857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two2 two.sided 0.9  R=[-4,1] 0.971429  two.shift=[-3,0] two.orig.CI two.orig.lv two.orig.e0
+two2 two.sided 0.95  R=[-4,1] 0.971429  two.shift=[-4,2] two.orig.CI two.orig.lv two.orig.e0
+two2 less 0.8  R=[-Infinity,-1] 0.885714  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two2 less 0.9  R=[-Infinity,0] 0.900000  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two2 less 0.95  R=[-Infinity,1] 0.985714  two.shift=[-Infinity,0] two.orig.CI two.orig.lv two.orig.e0
+two2 greater 0.8  R=[-3,Infinity] 0.885714  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two2 greater 0.9  R=[-3,Infinity] 0.942857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two2 greater 0.95  R=[-4,Infinity] 0.985714  two.shift=[-3,Infinity] two.orig.CI two.orig.lv two.orig.e0
+two3 two.sided 0.8  R=[-4,-1] 0.829365  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 two.sided 0.9  R=[-5,0] 0.932540  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 two.sided 0.95  R=[-5,1] 0.976190  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two3 less 0.8  R=[-Infinity,-1] 0.845238  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 less 0.9  R=[-Infinity,-1] 0.928571  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 less 0.95  R=[-Infinity,0] 0.964286  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 greater 0.8  R=[-3,Infinity] 0.861111  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 greater 0.9  R=[-4,Infinity] 0.900794  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two3 greater 0.95  R=[-5,Infinity] 0.968254  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 two.sided 0.8  R=[1,5] 0.835498  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 two.sided 0.9  R=[1,5] 0.917749  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 two.sided 0.95  R=[0,6] 0.961039  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 less 0.8  R=[-Infinity,4] 0.818182  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 less 0.9  R=[-Infinity,5] 0.930736  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 less 0.95  R=[-Infinity,5] 0.958874  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 greater 0.8  R=[2,Infinity] 0.818182  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 greater 0.9  R=[1,Infinity] 0.904762  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two4 greater 0.95  R=[1,Infinity] 0.958874  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 two.sided 0.8  R=[-4,-2] 0.828571  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 two.sided 0.9  R=[-5,-1] 0.942857  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two5 two.sided 0.95  R=[-6,0] 1.000000  two.shift.CI two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two5 less 0.8  R=[-Infinity,-2] 0.800000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 less 0.9  R=[-Infinity,-2] 0.914286  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 less 0.95  R=[-Infinity,-1] 0.971429  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two5 greater 0.8  R=[-4,Infinity] 0.800000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 greater 0.9  R=[-4,Infinity] 0.914286  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two5 greater 0.95  R=[-5,Infinity] 0.971429  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two6 two.sided 0.8  R=[-1,1] 0.885714  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 two.sided 0.9  R=[-1,1] 1.000000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 two.sided 0.95  R=[-1,1] 1.000000  two.shift=[-1,2] two.orig.CI two.orig.lv two.orig.e0
+two6 less 0.8  R=[-Infinity,1] 0.942857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 less 0.9  R=[-Infinity,1] 0.942857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 less 0.95  R=[-Infinity,1] 1.000000  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 greater 0.8  R=[-1,Infinity] 0.942857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 greater 0.9  R=[-1,Infinity] 0.942857  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two6 greater 0.95  R=[-1,Infinity] 1.000000  two.shift.CI two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two7 two.sided 0.8  R=[-1,6] 0.856643  two.shift=[0,6] two.orig.CI two.orig.lv two.orig.e0
+two7 two.sided 0.9  R=[-1,6] 0.906177  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two7 two.sided 0.95  R=[-3,7] 0.964744  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two7 less 0.8  R=[-Infinity,5] 0.808858  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two7 less 0.9  R=[-Infinity,6] 0.919289  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two7 less 0.95  R=[-Infinity,6] 0.953089  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two7 greater 0.8  R=[0,Infinity] 0.844697  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two7 greater 0.9  R=[-1,Infinity] 0.937354  two.shift=[0,Infinity] two.orig.CI two.orig.lv two.orig.e0
+two7 greater 0.95  R=[-1,Infinity] 0.953089  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two8 two.sided 0.8  R=[-6,0] 0.857143  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two8 two.sided 0.9  R=[-7,1] 0.944444  two.shift=[-6,1] two.orig.CI two.orig.lv two.orig.e0
+two8 two.sided 0.95  R=[-8,1] 0.968254  two.shift=[-7,1] two.orig.CI two.orig.lv two.orig.e0
+two8 less 0.8  R=[-Infinity,0] 0.888889  two.shift=[-Infinity,-1] two.orig.CI two.orig.lv two.orig.e0
+two8 less 0.9  R=[-Infinity,0] 0.912698  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two8 less 0.95  R=[-Infinity,1] 0.976190  two.shift.CI two.shift.lv two.shift.e0 two.orig.CI two.orig.lv two.orig.e0
+two8 greater 0.8  R=[-6,Infinity] 0.849206  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two8 greater 0.9  R=[-6,Infinity] 0.944444  two.shift.CI two.orig.CI two.orig.lv two.orig.e0
+two8 greater 0.95  R=[-7,Infinity] 0.968254  two.shift=[-6,Infinity] two.orig.CI two.orig.lv two.orig.e0
+one1 two.sided 0.8  R=[0.5,2.5] 0.812500  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 two.sided 0.9  R=[0,2.5] 0.937500  one0.shift=[-1,3] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-1,3] oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 two.sided 0.95  R=[-Infinity,Infinity] 1.000000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 less 0.8  R=[-Infinity,2] 0.812500  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 less 0.9  R=[-Infinity,2.5] 0.906250  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 less 0.95  R=[-Infinity,2.5] 0.968750  one0.shift=[-Infinity,3] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-Infinity,3] oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 greater 0.8  R=[1,Infinity] 0.812500  one0.shift=[0.5,Infinity] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[0.5,Infinity] oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 greater 0.9  R=[0.5,Infinity] 0.906250  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one1 greater 0.95  R=[0,Infinity] 0.968750  one0.shift=[-1,Infinity] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-1,Infinity] oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one2 two.sided 0.8  R=[1,3] 0.875000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig=[2,3]
+one2 two.sided 0.9  R=[1,3.5] 0.937500  one0.shift=[1,3] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[1,3] oneDrop.orig=[1.5,4]
+one2 two.sided 0.95  R=[0,Infinity] 1.000000  one0.shift=[0,4] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[0,4] oneDrop.orig=[1.5,Infinity]
+one2 less 0.8  R=[-Infinity,2.5] 0.843750  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig=[-Infinity,3]
+one2 less 0.9  R=[-Infinity,3] 0.937500  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one2 less 0.95  R=[-Infinity,3.5] 0.968750  one0.shift=[-Infinity,3] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-Infinity,3] oneDrop.orig=[-Infinity,4]
+one2 greater 0.8  R=[1.5,Infinity] 0.875000  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[2,Infinity]
+one2 greater 0.9  R=[1,Infinity] 0.937500  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[2,Infinity]
+one2 greater 0.95  R=[1,Infinity] 0.968750  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[1.5,Infinity]
+one3 two.sided 0.8  R=[1,4] 0.859375  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 two.sided 0.9  R=[0.5,4.5] 0.921875  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 two.sided 0.95  R=[-0.5,5] 0.953125  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 less 0.8  R=[-Infinity,3.5] 0.828125  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 less 0.9  R=[-Infinity,4] 0.929688  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 less 0.95  R=[-Infinity,4.5] 0.960938  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 greater 0.8  R=[1.5,Infinity] 0.828125  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 greater 0.9  R=[1,Infinity] 0.929688  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one3 greater 0.95  R=[0.5,Infinity] 0.960938  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 two.sided 0.8  R=[1,3] 0.937500  one0.shift.CI one0.shift.e0 one0.orig.CI one0.orig.e0 oneDrop.shift.CI oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.e0
+one4 two.sided 0.9  R=[-Infinity,Infinity] 1.000000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 two.sided 0.95  R=[-Infinity,Infinity] 1.000000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 less 0.8  R=[-Infinity,3] 0.937500  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 less 0.9  R=[-Infinity,3] 0.937500  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 less 0.95  R=[-Infinity,Infinity] 1.000000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 greater 0.8  R=[2,Infinity] 0.812500  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one4 greater 0.9  R=[1,Infinity] 1.000000  one0.shift.CI one0.shift.e0 one0.orig.CI one0.orig.e0 oneDrop.shift.CI oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.e0
+one4 greater 0.95  R=[-Infinity,Infinity] 1.000000  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 two.sided 0.8  R=[0.5,3.5] 0.890625  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 two.sided 0.9  R=[0.5,4] 0.937500  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 two.sided 0.95  R=[-1,5] 1.000000  one0.shift.CI one0.shift.e0 one0.orig.CI one0.orig.e0 oneDrop.shift.CI oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.e0
+one5 less 0.8  R=[-Infinity,3.5] 0.875000  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 less 0.9  R=[-Infinity,3.5] 0.921875  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 less 0.95  R=[-Infinity,4] 0.968750  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 greater 0.8  R=[2,Infinity] 0.859375  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 greater 0.9  R=[0.5,Infinity] 0.968750  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one5 greater 0.95  R=[0.5,Infinity] 0.968750  one0.shift.CI one0.shift.lv one0.shift.e0 one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.shift.lv oneDrop.shift.e0 oneDrop.orig.CI oneDrop.orig.lv oneDrop.orig.e0
+one6 two.sided 0.8  R=[0.5,3] 0.890625  one0.shift=[0.5,2.5] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[0.5,2.5] oneDrop.orig=[1.5,3]
+one6 two.sided 0.9  R=[0.5,3] 0.906250  one0.shift=[0,3] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[0,3] oneDrop.orig=[1.5,3.5]
+one6 two.sided 0.95  R=[0,3] 0.968750  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[1.5,3.5]
+one6 less 0.8  R=[-Infinity,2.5] 0.843750  one0.shift=[-Infinity,2] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-Infinity,2] oneDrop.orig=[-Infinity,3]
+one6 less 0.9  R=[-Infinity,3] 0.953125  one0.shift=[-Infinity,2.5] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[-Infinity,2.5] oneDrop.orig.CI
+one6 less 0.95  R=[-Infinity,3] 0.953125  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[-Infinity,3.5]
+one6 greater 0.8  R=[1,Infinity] 0.890625  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[1.5,Infinity]
+one6 greater 0.9  R=[0.5,Infinity] 0.937500  one0.shift.CI one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift.CI oneDrop.orig=[1.5,Infinity]
+one6 greater 0.95  R=[0.5,Infinity] 0.953125  one0.shift=[0,Infinity] one0.orig.CI one0.orig.lv one0.orig.e0 oneDrop.shift=[0,Infinity] oneDrop.orig=[1.5,Infinity]
+tally of 126: {"two.shift.CI":60,"two.shift.lv":11,"two.shift.e0":16,"two.orig.CI":72,"two.orig.lv":72,"two.orig.e0":72,"one0.shift.CI":42,"one0.orig.CI":54,"one0.orig.lv":51,"one0.orig.e0":54,"oneDrop.shift.CI":42,"oneDrop.orig.CI":38,"oneDrop.orig.lv":34,"oneDrop.orig.e0":37,"one0.shift.lv":16,"one0.shift.e0":19,"oneDrop.shift.lv":16,"oneDrop.shift.e0":19}

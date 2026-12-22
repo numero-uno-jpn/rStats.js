@@ -22,10 +22,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (237)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (238)
 - [意図的な違い](#design-choice) (659)
 - [R に合わせた挙動](#matched) (66)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -85,7 +85,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0068 |  | epiR のオッズ比のスコア区間 (`epi.2by2` の `OR.strata.score`) | **R:** 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど [est/1.1, 1.1 est] になる ([[1000, 2000], [3000, 4000]] で [0.60606, 0.73333]、真値は [0.60962, 0.72905])<br>**rStats.js:** `oddsRatio(method = "score")`: 統計量の根 | R: epiR; R の誤り: 確定; 報告: R016 |
 | D0071 |  | Exact の両側 `"square"` の Boschloo 検定 | **R:** 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 (6, 2) と (54, 23) が棄却域に入り、p 値が 0.785614 でなく 0.785623<br>**rStats.js:** 棄却域を表ごとに判定する | R: Exact; R の誤り: 確定; 報告: R017 |
 | D0078 |  | `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | **R:** 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf]<br>**rStats.js:** 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) | R: R 本体; R の誤り: 確定 |
-| D0079 |  | `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | **R:** 最初や最後の差にある端の裾を 0 と報告する。元のデータの同順位の形の帰無分布でもその外の裾に正の確率がある場合も同じ: `x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` の 0.95 は水準 1 の [-4, 2]。元の得点 (1, 3, 3, 3, 5, 6, 7.5, 7.5) では W = 16 と W = 0 の確率がそれぞれ 1/70。元の分布が端の外の統計量に届かない場合 (最初の報告の `c(1, 2, 3)` と `c(3, 4, 5)`) は、1 が保守者の読み (PR#19404)<br>**rStats.js:** 端は同じで、その外で棄却した裾を、R が内側の端で使うのと同じ形で: この例は 0.9714、`c(1, 2, 3)` と `c(3, 4, 5)` の 0.92 は 0.95 (テストで規則を正確な数え上げと比べる。experiments/r018-144: 設計した 72 件で R の水準は常に、この規則の外側の端を 0 にしたもの) | R: R 本体; R の誤り: 確定; 報告: R018 |
+| D0079 |  | [ja-todo] `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | **R:** the level is measured under the wrong distribution and an end at the first or last difference (Walsh average) is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf<br>**rStats.js:** the rule of R-devel (r91087, PR#19404; checked on r91121 in 126 designed cases of two and one samples, intervals and reported levels all equal): the tail probabilities are those of the null distribution of the original data's scores (the zeros keep their ranks and never flip) at the statistic of each shifted data set, the ends are scanned over the midpoints of the sorted differences or Walsh averages, an end at the first or last of them is reported with tail 0. R 4.6.2 reports other ends and levels in many of these cases | R: R 本体; R の誤り: 確定; 報告: R018 |
 | D0086 |  | 同順位の p 値がある dunn.test の段階的な調整 (`holm`、`hs`、`hochberg`、`bh`、`by`) | **R:** 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (`holm` で 1、0.828、0.414)。群のラベルを付け替えると変わる<br>**rStats.js:** 同順位の組には、停止規則が判定に使う組の最初の順位を付ける。並び順によらず同じ値で、判定は同じ。同順位がなければ dunn.test と同じ | R: dunn.test; R の誤り: 確定; 報告: R020 |
 | D0134 |  | nortest の `pearson.test` で、`pnorm` が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 | **R:** その値は k + 1 番目の区間になり、`tabulate` が捨てる。計数の合計が n より小さくなる (0 が 99 個と 1e6 で 1176.13)<br>**rStats.js:** 最後の区間に数える: 1174.26 | R: nortest; R の誤り: 確定; 報告: R025 |
 | D0242 |  | タイがあり `exact` を指定しない (または `TRUE`) `ansari.test(conf.int = TRUE)` | **R:** エラー "object 'cint' not found" (両方の標本が 50 未満だと R は正確な方法の分岐に入り、タイがあると区間を飛ばす)<br>**rStats.js:** 正規近似の区間と推定値 (`exact: false` と同じ)。警告は R が止まる前の 2 つ ("cannot compute exact p-value with ties"、"cannot compute exact confidence interval with ties"。R 4.6 より前は "intervals") | R: R 本体; R の誤り: 確定; 報告: R010 |
@@ -1177,6 +1177,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1590 |  | `confintLmer` | [ja-todo] **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (<code>y ~ x * A + (1 &#124; g)</code> with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153. | 回帰; R: R 本体, lme4; R の誤り: 確定 |
 | D1404 | 1.26.0 | 最大点の手前で止まる coxme の疎な近似 | (`coxme`、1.40.2): 群が 50 以上 (各群が行の 2% 以下) のとき、R の内側の Newton 法は疎な近似の情報行列を使い、相対変化 1e-8 で止まります。これはペナルティ付き部分尤度の最大点の手前です。分散を固定すると、R の係数は最大点 (rStats.js の値、密な計算と同じ) から相対 1e-5 ずれ、`coxme.control(eps = 1e-14)` で当て直すとそこへ近づきます(0.580903789 から 0.580902990。rStats.js は 0.5809029864)。R を内側・外側とも厳しく当て直しても、rStats.js の IPL は同じか高く、IPL が分散についてとても平らなので、分散は相対 3e-4 ほど違うことがあります。D0866 の一致は、R がすぐ収束するデータ (ラットの腹) の場合です。 | R: coxme |
 | D1000 | 1.34.0 | `lmer` | 変量効果でほぼ当てはまる応答 (群内の差が 0.001、θ ≈ 1826 に有限の最大点) の `lmer`: lme4 の最適化は θ = 1825.66787 で "unable to evaluate scaled gradient" と退化した Hessian の警告を出して止まります。rStats.js は (1.35.1 から。以前は最小化が失敗 ("did not converge")) 警告なしで 1825.66349 に収束し、その REML 基準は lme4 の値より 2e-11 小さくなります (experiments/w147/w1num/c5-near.mts)。 | R: lme4 |
 | D1050 | 1.35.0 | glmer の当てはめのプロファイル区間 | : R の端はプロファイル表の補間で、相対で最大 1.7e-4 ずれます (cbpp の nAGQ 1・5・25、nAGQ 7 の Poisson、nAGQ 3 の Bernoulli)。R の端での offset による当てはめ直しの ζ は 1.96019 (cbpp の period2、nAGQ 1)、−1.960003 / 1.959937 (Bernoulli の x) で、±1.959964 ではありません。rStats.js は ζ の根を 2e-10 まで求めます (自身の offset による当てはめ直しで ζ = ±z を 1e-8 で確認)。1.35.0 から nAGQ > 1 の当てはめのプロファイルも (AGQ の逸脱度で) 計算します。 | R: lme4 |
@@ -2383,6 +2384,14 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0862 | 1.48.0 | 見送ったもの | 柔軟なリンク (Aranda-Ordaz、log-gamma: リンクがパラメータ lambda を当てはめ、clmm、predict、emmeans に持ち込むことになるため)、`convergence()` の列 `Cor.Dec` と `Sig.Dig` (clmConvergence は推定値、標準誤差、勾配、Newton の誤差、Hessian の固有値、当てはめのメッセージを返します。2 つの列は 1e-13 程度の予測誤差を丸めたもので、R の出力された値からは導けませんでした)、`clm2`・`clmm2`、clmm の尺度効果と名義効果 (R の clmm にもありません)。`slice()` は 1.48.0 から `clmSlice` として提供します (R の slice.clm: 各推定値の周りで、ヘッセ行列の対角成分の平方根の逆数 (条件付き標準誤差) の `lambda` の格子上での対数尤度と、その 2 次近似)。`convergence()` は `clmConvergence` として提供します。 | R: emmeans, ordinal |
+
+<a id="unsupported-mixed-models"></a>
+
+### 混合モデル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1591 | 1.47.0 | `glmer` | [ja-todo] **`glmer` with an extreme response or prior weight** (`glmer`, 1.48.0): with a response 100 times the median (inverse.gaussian with the sqrt or log link), a prior weight of 1e8 (gaussian with the sqrt or logit link, Gamma with cloglog or logit) or 5 rows with separated data, the iteration to the mode of the random effects (or the minimisation over theta) does not end in 500 steps (or ends at a boundary), and rStats.js stops with an error ("pwrssUpdate did not converge in (maxit) iterations ...", "the minimisation of the deviance did not converge"). lme4 returns values there: for most of these cases unusable ones (fixed effects near 1e16, a criterion of -1.7e9 or the start values of theta), for a few a sensible fit (inverse.gaussian with the sqrt link and a response of 123.6 among values near 1: criterion 237.9). rStats.js does not fit those few (a Newton step with the observed information would be needed; the Fisher steps oscillate with a decrease of 1e-3 per step). Removing the extreme row, or a weight of 5, gives a fit. | R: lme4 |
 
 <a id="unsupported-survival-analysis"></a>
 

@@ -93,6 +93,59 @@
       ]
     },
     {
+      "id": "D1590",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (`y ~ x * A + (1 | g)` with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153.",
+        "ja": "- [ja-todo] **A profile endpoint of a random-effect sd near the boundary** (`confintLmer`, `sig01`, 1.48.0): lme4 interpolates a spline through a coarse grid of profile points, which for a fit of 4 groups (`y ~ x * A + (1 | g)` with an offset, 16 rows) gives a lower end 0.1387 where the signed root of the profiled ML deviance crosses -1.96 at 0.11532 (the deviance at a fixed sig01 with sigma free, computed by hand: 3.8415 above its minimum at 0.1153, 3.788 at 0.1387; experiments/w148/b10a/11-sig01-ml.R). rStats.js finds the root, 0.1153."
+      },
+      "functions": [
+        "confintLmer"
+      ],
+      "rFunctions": [
+        "confint"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the profiled ML deviance of lme4 profile (centre sd 1.0602, sigma 1.0961 = the ML fit) computed by hand: the 95% cutoff qchisq(.95, 1) is reached at sig01 0.115320, not 0.1387 (R spline between profile points 0.0631 and 0.3166)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b10a/10-sig01-profile.txt",
+        "experiments/w148/b10a/11-sig01-ml.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "area:regression",
+        "pkg:base-r",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D0673",
       "kind": "item",
       "section": {

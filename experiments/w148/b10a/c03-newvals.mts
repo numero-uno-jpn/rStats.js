@@ -1,0 +1,17 @@
+import { wilcoxTest as w } from "../../../src/index.js";
+const x9 = [1.83, 0.5, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.3];
+const p = (n: string, r: any) => console.log(n, JSON.stringify([...r.confInt, r.estimate, r.confLevel]));
+const x = [1, 2, 2, 4, 5, 7], y = [3, 3, 4, 6, 8, 9, 9];
+p("t1", w(x, y, { confInt: true }));
+p("t2", w(x, y, { confInt: true, alternative: "less", confLevel: 0.9 }));
+p("t3", w(x, y, { confInt: true, alternative: "greater", confLevel: 0.9 }));
+p("t4", w([1,2,3,4,5,6,7,8,9,10], [2.5, 4.5, 6.5], { confInt: true }));
+p("g", w([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "greater", confLevel: 0.92 }));
+p("l", w([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "less", confLevel: 0.92 }));
+p("l0", w([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "less" }));
+p("g0", w([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "greater" }));
+p("z", w(x9, { mu: 0.5, confInt: true }));
+p("zg", w(x9, { mu: 0.5, confInt: true, alternative: "greater" }));
+p("zg0", w(x9, { confInt: true, alternative: "greater" }));
+p("t", w([1, 2, 2, 3], { confInt: true }));
+p("l", w([1, 2, 2, 3, 4, 5], { mu: 2, confInt: true, alternative: "less" }));

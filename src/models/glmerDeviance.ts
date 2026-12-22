@@ -293,7 +293,11 @@ export function glmerDeviance(
       let l: Float64Array | undefined;
       let iterations = 0;
       for (;;) {
-        if (iterations >= MAX_ITERATIONS) throw new Error("pwrssUpdate did not converge in (maxit) iterations");
+        if (iterations >= MAX_ITERATIONS) throw new Error(
+            `pwrssUpdate did not converge in (maxit) iterations (${MAX_ITERATIONS}: the iteration to the mode of the random effects keeps ` +
+              "moving slowly, as with a response far beyond the others or an extreme prior weight under a non-canonical link, or separated data; " +
+              "lme4 returns a fit there that is often unusable. Check the extreme rows, rescale the response or use another link)",
+          );
         const { ww, score } = weightsAt(cur.eta, cur.mu);
         const system = systemAt(ww);
         l = system.l;

@@ -101,13 +101,13 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     const y = [3, 3, 4, 6, 8, 9, 9];
     const r = wilcoxTest(x, y, { confInt: true });
     expect([...r.confInt!, r.estimate]).toEqual([-6, 1, -2]);
-    close(r.confLevel!, 0.9533799533799534);
+    close(r.confLevel!, 0.9533799533799535);
     const l = wilcoxTest(x, y, { confInt: true, alternative: "less", confLevel: 0.9 });
     expect(l.confInt).toEqual([-Infinity, -1]);
-    close(l.confLevel!, 0.93473193473193472);
+    close(l.confLevel!, 0.9411421911421911);
     const g = wilcoxTest(x, y, { confInt: true, alternative: "greater", confLevel: 0.9 });
     expect(g.confInt).toEqual([-5, Infinity]);
-    close(g.confLevel!, 0.92540792540792538);
+    close(g.confLevel!, 0.9259906759906761);
     const s = wilcoxTest(seq(1, 10), [2.5, 4.5, 6.5], { confInt: true });
     expect(s.confInt).toEqual([-3.5, 5.5]);
     close(s.confLevel!, 0.95104895104895104);
@@ -116,17 +116,17 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     expect(wilcoxTest([1, Infinity, Infinity], [2, 3], { confInt: true }).confInt).toEqual([-Infinity, Infinity]);
   });
 
-  it("two samples: an end at the first or last difference has the tail rejected there (R 4.6.2: 0)", () => {
-    // P(W >= 9) = 1 / C(6, 3) is rejected below -4: level 0.95 (R 4.6.2 reports 1)
+  it("two samples: an end at the first or last difference reports level 1 here (as R-devel r91087 and R 4.6.2)", () => {
+    // the tails are those of the original data's null distribution; at an end A_1 or A_K the tail is 0 (R-devel r91121, 126 cases in experiments/w148/b10a/c02-check.mts)
     const g = wilcoxTest([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "greater", confLevel: 0.92 });
     expect(g.confInt).toEqual([-4, Infinity]);
-    close(g.confLevel!, 0.95);
+    expect(g.confLevel).toBe(1);
     const l = wilcoxTest([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "less", confLevel: 0.92 });
     expect(l.confInt).toEqual([-Infinity, 0]);
-    close(l.confLevel!, 0.95);
+    expect(l.confLevel).toBe(1);
   });
 
-  it("one sample with ties or zeros: the correct conditional interval (R 4.6.2's lower end is one Walsh average higher)", () => {
+  it("one sample with ties or zeros: the conditional interval of R-devel (the original data's null distribution)", () => {
     // without ties, a zero (x9 - 0.5) takes the conditional path; the interval is the classical one of the same data
     // (R 4.6.2: [1.19, 2.37])
     const z = wilcoxTest(x9, { mu: 0.5, confInt: true });
@@ -139,7 +139,7 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     expect([...t.confInt!, t.confLevel]).toEqual([-Infinity, Infinity, 1]);
     // the upper end as R's (the tails are symmetric; R 4.6.2: (-Inf, 4] at 0.953125)
     const l = wilcoxTest([1, 2, 2, 3, 4, 5], { mu: 2, confInt: true, alternative: "less" });
-    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, 4, 0.953125, 3]);
+    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, 4, 0.96875, 3]);
   });
 
   it("infinite observations: an error where the shifted data are undefined (R stops too)", () => {
@@ -212,7 +212,7 @@ describe("wilcoxTest, limits of the exact conditional test", () => {
     expectWithin(20000, () => {
       expect(() => wilcoxTest(rounded(3000, 1), { exact: true })).toThrow(/use exact: false/);
       expect(() => wilcoxTest(rounded(400, 1), rounded(400, 0), { exact: true })).toThrow(/use exact: false/);
-      expect(() => wilcoxTest(rounded(150, 1), rounded(150, 0), { exact: true, confInt: true })).toThrow(RangeError);
+      expect(() => wilcoxTest(rounded(1000, 1), rounded(1000, 0), { exact: true, confInt: true })).toThrow(RangeError);
     }, "rejections");
   });
 

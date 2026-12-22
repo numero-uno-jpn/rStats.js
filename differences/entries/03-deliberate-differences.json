@@ -14411,6 +14411,57 @@
       ]
     },
     {
+      "id": "D1591",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmer` with an extreme response or prior weight** (`glmer`, 1.48.0): with a response 100 times the median (inverse.gaussian with the sqrt or log link), a prior weight of 1e8 (gaussian with the sqrt or logit link, Gamma with cloglog or logit) or 5 rows with separated data, the iteration to the mode of the random effects (or the minimisation over theta) does not end in 500 steps (or ends at a boundary), and rStats.js stops with an error (\"pwrssUpdate did not converge in (maxit) iterations ...\", \"the minimisation of the deviance did not converge\"). lme4 returns values there: for most of these cases unusable ones (fixed effects near 1e16, a criterion of -1.7e9 or the start values of theta), for a few a sensible fit (inverse.gaussian with the sqrt link and a response of 123.6 among values near 1: criterion 237.9). rStats.js does not fit those few (a Newton step with the observed information would be needed; the Fisher steps oscillate with a decrease of 1e-3 per step). Removing the extreme row, or a weight of 5, gives a fit.",
+        "ja": "- [ja-todo] **`glmer` with an extreme response or prior weight** (`glmer`, 1.48.0): with a response 100 times the median (inverse.gaussian with the sqrt or log link), a prior weight of 1e8 (gaussian with the sqrt or logit link, Gamma with cloglog or logit) or 5 rows with separated data, the iteration to the mode of the random effects (or the minimisation over theta) does not end in 500 steps (or ends at a boundary), and rStats.js stops with an error (\"pwrssUpdate did not converge in (maxit) iterations ...\", \"the minimisation of the deviance did not converge\"). lme4 returns values there: for most of these cases unusable ones (fixed effects near 1e16, a criterion of -1.7e9 or the start values of theta), for a few a sensible fit (inverse.gaussian with the sqrt link and a response of 123.6 among values near 1: criterion 237.9). rStats.js does not fit those few (a Newton step with the observed information would be needed; the Fisher steps oscillate with a decrease of 1e-3 per step). Removing the extreme row, or a weight of 5, gives a fit."
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "glmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1576",
       "kind": "item",
       "section": {
