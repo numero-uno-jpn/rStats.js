@@ -39,3 +39,12 @@ describe("wilcoxTest digitsRank", () => {
     close(wilcoxTest(x, y, { digitsRank: Infinity }).pValue, 0.754097295892961);
   });
 });
+
+describe("pairwiseWilcoxTest passes digitsRank on", () => {
+  it("equals wilcoxTest", async () => {
+    const { pairwiseWilcoxTest } = await import("../src/index.js");
+    const g = [...x.map(() => "a"), ...y.map(() => "b")];
+    const r = pairwiseWilcoxTest([...x, ...y], g, { digitsRank: 3, pAdjustMethod: "none" });
+    expect(r.pValue[0]![0]).toBe(wilcoxTest(y, x, { digitsRank: 3 }).pValue);
+  });
+});
