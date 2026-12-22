@@ -2472,7 +2472,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0834 | 1.22.0 | サポートしていないもの | 層・クラスター・計数過程データを持つ Cox 当てはめの `survfit`、offset のない当てはめ (lmer、rlm、rq、multinom、betareg、tobit、manova) の `offset()` (エラーになり、その旨を伝えます)、`aggregate()` の呼び出し、バッククォートで囲んだ名前、[モデル式](formulas.md) に挙げた以外の関数。(`survreg` の `cluster()` は頑健な分散とともに 1.48.0 からサポートされています。) | 生存時間解析; R: betareg |
+| D0834 | 1.22.0 | `survfit` | [ja-todo] **Not supported:** `survfit` on a Cox fit with clusters (strata and counting-process data are supported since 1.48.0; not newdata that names the strata variable, nor `id`-wise curves of one subject), `offset()`, backquoted names, `aggregate()` calls and functions other than those listed in [Model formulas](formulas.md); `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so). (`cluster()` in `survreg`, with its robust variance, is supported since 1.48.0.) | 生存時間解析; R: betareg |
 
 <a id="unsupported-general"></a>
 
