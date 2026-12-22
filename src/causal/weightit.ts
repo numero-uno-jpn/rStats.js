@@ -49,7 +49,7 @@ export interface WeightitOptions {
    */
   levels?: LevelsOption;
   /** The link of the propensity score model: `"logit"` (default), `"probit"`, `"cauchit"` or `"cloglog"` for glm,
-   * `"logit"` or `"probit"` for cbps, `"logit"` for ipt; ebal has none. */
+   * `"logit"`, `"probit"`, `"cauchit"` or `"cloglog"` for cbps, `"logit"` for ipt; ebal has none. */
   link?: "logit" | "probit" | "cauchit" | "cloglog";
   /** The estimand (default `"ATE"`). ipt and ebal do not allow `"ATO"`. */
   estimand?: WeightitEstimand;
@@ -230,9 +230,13 @@ function tilt(X: number[][], rows: readonly number[], target: number[]): { eta: 
 }
 
 interface LinkFns { p: (eta: number) => number; q: (eta: number) => number; d: (eta: number) => number }
-const LINKS: Record<"logit" | "probit", LinkFns> = {
+const LINKS: Record<"logit" | "probit" | "cauchit" | "cloglog", LinkFns> = {
   logit: { p: (e) => plogis(e), q: (e) => plogis(-e), d: (e) => plogis(e) * plogis(-e) },
   probit: { p: (e) => pnorm(e), q: (e) => pnorm(-e), d: (e) => dnorm(e) },
+  // (1.48.0) the Cauchy distribution, its tail by atan(1 / e) where e is large; the complementary log-log's 1 - exp(-exp(e))
+  cauchit: { p: (e) => (e >= 0 ? 1 - Math.atan(1 / e) / Math.PI : Math.atan(-1 / e) / Math.PI),
+    q: (e) => (e >= 0 ? Math.atan(1 / e) / Math.PI : 1 - Math.atan(-1 / e) / Math.PI), d: (e) => 1 / (Math.PI * (1 + e * e)) },
+  cloglog: { p: (e) => -Math.expm1(-Math.exp(e)), q: (e) => Math.exp(-Math.exp(e)), d: (e) => Math.exp(e - Math.exp(e)) },
 };
 
 /** The just-identified CBPS: beta with sum c_i x_i = 0, c_i the treated weight or minus the control weight */
@@ -332,7 +336,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
   if (!["ATE", "ATT", "ATC", "ATO"].includes(estimand)) throw new RangeError(`unknown estimand '${String(estimand)}'`);
   const link = method === "ebal" ? null : options.link ?? "logit";
   const allowed: Record<string, readonly string[]> = { glm: ["logit", "probit", "cauchit", "cloglog"],
-    cbps: ["logit", "probit"], ipt: ["logit"] };
+    cbps: ["logit", "probit", "cauchit", "cloglog"], ipt: ["logit"] };
   if (link !== null && !allowed[method]!.includes(link)) throw new RangeError(`link '${link}' is not available for method '${method}'`);
   if ((method === "ipt" || method === "ebal") && estimand === "ATO") {
     throw new RangeError(`"ATO" is not an allowable estimand for ${METHOD_NAME[method]} with a binary treatment. ` +
@@ -376,7 +380,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
     // start: the glm of the same link on the standardised columns
     const start = unreported(() => glm(X.map((r) => r.slice(1)), t, { family: "binomial", link: link! })).coefficients
       .map((b) => (Number.isFinite(b) ? b : 0));
-    const fn = LINKS[link as "logit" | "probit"];
+    const fn = LINKS[link as "logit" | "probit" | "cauchit" | "cloglog"];
     const r = cbps(X, t, estimand, fn, start);
     converged = r.converged;
     // R keeps the scores within [eps, 1 - eps] (a score of 1e-19 is reported as 2.2e-16) and weighs by them

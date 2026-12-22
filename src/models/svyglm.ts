@@ -3,6 +3,7 @@
 // behaviour is in oracle/weightit-behaviour.md, from survey's documentation and published output; Lumley (2010),
 // "Complex Surveys: A Guide to Analysis Using R", chapter 5. Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
+import { makeFamily } from "./glmFamily.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { binomialLevels, glm, type GlmOptions, type GlmResult } from "./glm.js";
 import { vcovHC } from "./sandwich.js";
@@ -122,16 +123,10 @@ export function svyglm(x: MatrixInput | Sample, y: Sample | readonly (number | s
   const yv = coded.y;
   options = coded.options;
   const { weights, family, link, epsilon, maxit } = options;
-  if (family === "negative.binomial" || (typeof family === "object" && family !== null && family.family === "negative.binomial")) {
-    throw new RangeError("the negative.binomial family is not available in svyglm");
-  }
   if (weights === undefined) throw new RangeError("'weights' must be given");
   const w = Array.from(weights);
   if (w.length !== yv.length) throw new RangeError("'weights' must have the length of 'y'");
   if (w.some((v) => !(v > 0) || !Number.isFinite(v))) throw new RangeError("'weights' must be positive and finite");
-  if (family === "quasi" || (typeof family === "object" && family !== null && family.family === "quasi")) {
-    throw new RangeError("the quasi family is not available in svyglm (its variance function is not known here)");
-  }
   const n = w.length;
   const mean = w.reduce((a, v) => a + v, 0) / n;
   // survey rescales the weights to mean 1: the deviance and glm's convergence test (|change| / (|dev| + 0.1)) are then R's
@@ -173,7 +168,9 @@ export function svyglm(x: MatrixInput | Sample, y: Sample | readonly (number | s
   const mu = scaledFit.fittedValues, yy = scaledFit.y;
   const variance = fit.family === "binomial" || fit.family === "quasibinomial" ? (m: number) => m * (1 - m)
     : fit.family === "poisson" || fit.family === "quasipoisson" ? (m: number) => m
-      : fit.family === "Gamma" ? (m: number) => m * m : fit.family === "inverse.gaussian" ? (m: number) => m * m * m : () => 1;
+      : fit.family === "Gamma" ? (m: number) => m * m : fit.family === "inverse.gaussian" ? (m: number) => m * m * m
+        // (1.48.0: the negative binomial's variance mu + mu^2 / theta and the quasi family's own variance function)
+        : fit.family === "negative.binomial" || fit.family === "quasi" ? makeFamily(fit.model.familySpec, undefined).variance : () => 1;
   const pearson = mu.map((m, i) => (yy[i]! - m) / Math.sqrt(variance(m)));
   const rbar = pearson.reduce((a, r, i) => a + scaled[i]! * r, 0) / n;
   let swr = 0;
