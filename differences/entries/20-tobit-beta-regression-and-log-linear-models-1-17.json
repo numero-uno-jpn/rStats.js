@@ -1826,6 +1826,53 @@
       }
     },
     {
+      "id": "D1583",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **No `epsilon` in glmNb** (`glmNb`, 1.48.0): R's `glm.nb(control = glm.control(epsilon = ...))` sets both the stopping rule of the\n  alternation and the convergence of every inner glm; with a loose epsilon (1e-3 and above) R stops after one to three passes\n  at values that depend on its path (e.g. theta 1.94906934 where the passes give 1.94904164 and 1.94993351; epsilon 0.1 stops\n  at the first negative binomial fit with the Poisson fit's theta.ml). The path was not reproduced from public output (three\n  experiments, experiments/w148/b7/08-10), so glmNb always iterates to its own tight convergence (1e-13 in theta), which is\n  R's result at its default epsilon to about 1e-8.",
+        "ja": "- [ja-todo] **No `epsilon` in glmNb** (`glmNb`, 1.48.0): R's `glm.nb(control = glm.control(epsilon = ...))` sets both the stopping rule of the\n  alternation and the convergence of every inner glm; with a loose epsilon (1e-3 and above) R stops after one to three passes\n  at values that depend on its path (e.g. theta 1.94906934 where the passes give 1.94904164 and 1.94993351; epsilon 0.1 stops\n  at the first negative binomial fit with the Poisson fit's theta.ml). The path was not reproduced from public output (three\n  experiments, experiments/w148/b7/08-10), so glmNb always iterates to its own tight convergence (1e-13 in theta), which is\n  R's result at its default epsilon to about 1e-8."
+      },
+      "functions": [
+        "glmNb"
+      ],
+      "rFunctions": [
+        "glm.nb"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:MASS",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D1416",
       "kind": "item",
       "section": {
@@ -1966,8 +2013,8 @@
       },
       "version": "1.42.0",
       "text": {
-        "en": "- **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors); rStats.js's svyglm refuses the family (\"the\n  negative.binomial family is not available in svyglm\"). geeglm refuses it as geepack does (\"variance invalid.\").",
-        "ja": "- **negative.binomial の family の svyglm** (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受けます (重みつきの\n  glm の係数とデザインの標準誤差)。rStats.js の svyglm はこの family を断ります (\"the negative.binomial family is not available in\n  svyglm\")。geeglm は geepack と同じく断ります (\"variance invalid.\")。"
+        "en": "- **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors). rStats.js's svyglm takes it since 1.48.0, with the\n  quasi family (`quasi(link, variance)`), as R's. geeglm refuses it as geepack does (\"variance invalid.\").",
+        "ja": "- [ja-todo] **svyglm with the negative binomial family** (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)`\n  (the weighted glm's coefficients, with the design's standard errors). rStats.js's svyglm takes it since 1.48.0, with the\n  quasi family (`quasi(link, variance)`), as R's. geeglm refuses it as geepack does (\"variance invalid.\")."
       },
       "functions": [
         "svyglm"
@@ -1979,7 +2026,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
