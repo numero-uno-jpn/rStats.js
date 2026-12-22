@@ -43,7 +43,9 @@
 - 許容を緩めて通さない。許容を変えるときは理由を記録する
 - **fixture で R と照合した選択肢・値・関数** (網羅の配列に入れなかったもの) は、`--write-todo` で todo に入れず、briefs/check-1.35.1/exempt.json に
   理由 `compared with R in the fixture <name> (oracle/<name>.R, test/<file>.test.ts), not in a covering array: ...` で入れる (todo の functions・options・values は 0 のまま)
-- **道具の注意:** `node scripts/fuzz-coverage.mjs --write-factors` はほかの分野の factors も書き換える。この塊の関数の項目だけを残し、ほかは土台のコミットに戻す。
+- **道具の注意:** `node scripts/fuzz-coverage.mjs --write-factors` はほかの分野の factors も書き換える。この塊の関数の項目だけを残し、ほかは土台のコミットに戻す
+  (`python3 scripts/fuzz-factors-keep.py <土台の分野のファイルの写し> briefs/check-1.35.1/factors/<分野>.json <関数...>`)。test/comparisons.json に新しい関数を足したら、
+  その後でもう一度 `node scripts/fuzz-coverage.mjs` を流す (足した関数が未照合になる。B3・B5 で漏れた)。
   `node scripts/na-normalize.mjs` を引数なしで流さない
 - **新しい export には デモの例**を demo/examples.json に足し (同じ分野の例の書式のまま)、R の値は `DEMO_ONLY=<id> npm run demo:r` で作る。
   NOT_IN_DEMO_YET や CHANGELOG の Unreleased で試験を通さない
