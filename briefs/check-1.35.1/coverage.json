@@ -507,18 +507,18 @@
   }
  ],
  "totals": {
-  "functions": 850,
-  "uncoveredFunctions": 2,
-  "keys": 3165,
-  "uncoveredKeys": 16,
-  "values": 2173,
-  "uncoveredValues": 10,
-  "pairs": 512037,
-  "uncoveredPairs": 89661,
+  "functions": 848,
+  "uncoveredFunctions": 0,
+  "keys": 3149,
+  "uncoveredKeys": 0,
+  "values": 2163,
+  "uncoveredValues": 0,
+  "pairs": 510577,
+  "uncoveredPairs": 88201,
   "triples": 194137,
   "uncoveredTriples": 57940,
-  "axisGaps": 3458,
-  "functionsWithAxisGaps": 608
+  "axisGaps": 3434,
+  "functionsWithAxisGaps": 606
  },
  "areas": {
   "causal": {
@@ -594,8 +594,8 @@
   "linalg": {
    "functions": 42,
    "uncoveredFunctions": 0,
-   "keys": 49,
-   "uncoveredKeys": 1,
+   "keys": 48,
+   "uncoveredKeys": 0,
    "values": 44,
    "uncoveredValues": 0,
    "pairs": 10199,
@@ -704,18 +704,18 @@
    "functionsWithAxisGaps": 18
   },
   "tests": {
-   "functions": 279,
-   "uncoveredFunctions": 2,
-   "keys": 1169,
-   "uncoveredKeys": 15,
-   "values": 1053,
-   "uncoveredValues": 10,
-   "pairs": 183492,
-   "uncoveredPairs": 50444,
+   "functions": 277,
+   "uncoveredFunctions": 0,
+   "keys": 1154,
+   "uncoveredKeys": 0,
+   "values": 1043,
+   "uncoveredValues": 0,
+   "pairs": 182032,
+   "uncoveredPairs": 48984,
    "triples": 55878,
    "uncoveredTriples": 20434,
-   "axisGaps": 1507,
-   "functionsWithAxisGaps": 236
+   "axisGaps": 1483,
+   "functionsWithAxisGaps": 234
   },
   "timeseries": {
    "functions": 94,
@@ -1073,128 +1073,9 @@
  "factorFiles": [],
  "problems": [],
  "uncovered": {
-  "functions": [
-   "ciSe",
-   "ciThresholds"
-  ],
-  "options": [
-   [
-    "kappa",
-    "invZ"
-   ],
-   [
-    "ciCoords",
-    "input"
-   ],
-   [
-    "ciSe",
-    "confLevel"
-   ],
-   [
-    "ciSe",
-    "bootN"
-   ],
-   [
-    "ciSe",
-    "bootStratified"
-   ],
-   [
-    "ciThresholds",
-    "bestMethod"
-   ],
-   [
-    "ciThresholds",
-    "bestWeights"
-   ],
-   [
-    "ciThresholds",
-    "confLevel"
-   ],
-   [
-    "ciThresholds",
-    "bootN"
-   ],
-   [
-    "ciThresholds",
-    "bootStratified"
-   ],
-   [
-    "coords",
-    "input"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "digitsRank"
-   ],
-   [
-    "smoothRoc",
-    "density"
-   ],
-   [
-    "smoothRoc",
-    "densityControls"
-   ],
-   [
-    "smoothRoc",
-    "densityCases"
-   ],
-   [
-    "wilcoxTest",
-    "digitsRank"
-   ]
-  ],
-  "values": [
-   [
-    "ciCoords",
-    "input",
-    "sensitivity"
-   ],
-   [
-    "ciCoords",
-    "input",
-    "specificity"
-   ],
-   [
-    "ciCoords",
-    "input",
-    "threshold"
-   ],
-   [
-    "ciThresholds",
-    "bestMethod",
-    "closest.topleft"
-   ],
-   [
-    "ciThresholds",
-    "bestMethod",
-    "topleft"
-   ],
-   [
-    "ciThresholds",
-    "bestMethod",
-    "youden"
-   ],
-   [
-    "coords",
-    "input",
-    "sensitivity"
-   ],
-   [
-    "coords",
-    "input",
-    "specificity"
-   ],
-   [
-    "coords",
-    "input",
-    "threshold"
-   ],
-   [
-    "smoothRoc",
-    "method",
-    "fitdistr"
-   ]
-  ]
+  "functions": [],
+  "options": [],
+  "values": []
  },
  "combos": {
   "pairs": {
@@ -2005,14 +1886,6 @@
    "ciCoords": [
     183,
     "0bcc8dd32054"
-   ],
-   "ciSe": [
-    599,
-    "517c496c029f"
-   ],
-   "ciThresholds": [
-    861,
-    "f4460317d7ad"
    ],
    "clogit": [
     34,
@@ -14215,8 +14088,7 @@
     "norm": 324,
     "method": 234,
     "triangular": 234,
-    "uplo": 230,
-    "invZ": 0
+    "uplo": 230
    },
    "values": {
     "norm=1": 27,
@@ -25718,8 +25590,7 @@
     "bestPolicy": 54,
     "confLevel": 50,
     "bootN": 54,
-    "bootStratified": 48,
-    "input": 0
+    "bootStratified": 48
    },
    "values": {
     "bestMethod=closest.topleft": 16,
@@ -25727,10 +25598,7 @@
     "bestMethod=youden": 17,
     "bestPolicy=omit": 16,
     "bestPolicy=random": 17,
-    "bestPolicy=stop": 18,
-    "input=sensitivity": 0,
-    "input=specificity": 0,
-    "input=threshold": 0
+    "bestPolicy=stop": 18
    },
    "axes": {
     "na": 36,
@@ -25754,116 +25622,6 @@
    "pairs": {
     "total": 943,
     "uncovered": 183
-   },
-   "triples": {
-    "total": 0,
-    "uncovered": 0
-   }
-  },
-  "ciSe": {
-   "area": "tests",
-   "r": [
-    "pROC::ci.se"
-   ],
-   "direct": 0,
-   "via": 0,
-   "keys": {
-    "confLevel": 0,
-    "bootN": 0,
-    "bootStratified": 0
-   },
-   "values": {},
-   "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
-    "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
-   },
-   "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
-   ],
-   "factors": 15,
-   "groups": 0,
-   "pairs": {
-    "total": 599,
-    "uncovered": 599
-   },
-   "triples": {
-    "total": 0,
-    "uncovered": 0
-   }
-  },
-  "ciThresholds": {
-   "area": "tests",
-   "r": [
-    "pROC::ci.thresholds"
-   ],
-   "direct": 0,
-   "via": 0,
-   "keys": {
-    "bestMethod": 0,
-    "bestWeights": 0,
-    "confLevel": 0,
-    "bootN": 0,
-    "bootStratified": 0
-   },
-   "values": {
-    "bestMethod=closest.topleft": 0,
-    "bestMethod=topleft": 0,
-    "bestMethod=youden": 0
-   },
-   "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
-    "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
-   },
-   "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
-   ],
-   "factors": 17,
-   "groups": 0,
-   "pairs": {
-    "total": 861,
-    "uncovered": 861
    },
    "triples": {
     "total": 0,
@@ -26281,16 +26039,12 @@
    "via": 0,
    "keys": {
     "bestMethod": 42,
-    "bestWeights": 26,
-    "input": 0
+    "bestWeights": 26
    },
    "values": {
     "bestMethod=closest.topleft": 13,
     "bestMethod=topleft": 12,
-    "bestMethod=youden": 13,
-    "input=sensitivity": 0,
-    "input=specificity": 0,
-    "input=threshold": 0
+    "bestMethod=youden": 13
    },
    "axes": {
     "na": 23,
@@ -33112,7 +32866,6 @@
     "correct": 132,
     "confLevel": 84,
     "tolRoot": 75,
-    "digitsRank": 0,
     "pAdjustMethod": 55,
     "alternative": 38
    },
@@ -36118,15 +35871,11 @@
     "n": 42,
     "bw": 53,
     "adjust": 48,
-    "kernel": 46,
-    "density": 0,
-    "densityControls": 0,
-    "densityCases": 0
+    "kernel": 46
    },
    "values": {
     "method=binormal": 22,
     "method=density": 20,
-    "method=fitdistr": 0,
     "bw=nrd": 11,
     "bw=nrd0": 12
    },
@@ -38444,7 +38193,6 @@
     "confInt": 201,
     "confLevel": 132,
     "tolRoot": 87,
-    "digitsRank": 0,
     "naAction": 12
    },
    "values": {
