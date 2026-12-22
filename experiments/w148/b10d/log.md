@@ -4,3 +4,8 @@
 - R 9.1.0: 共通の標本 (maxlag の行数) で候補を比べ、残差の自由度が 0 の候補 (係数 = 行) は基準 -Inf で最初のものが選ばれ、そのあとの当てはめが "Model did not reach a solution" で止まる (n=13)。AICc は n-k-1 <= 0 の候補も除かない (n=14 で R は lag 3)。
 - 実装: src/timeseries/stl.ts ocsbTest。R の 01-ocsb-aic-short (n 9..22 × AIC/BIC/AICc) と全一致 (n=9 だけ R は ts() の内部エラー、こちらは "too few" のエラー)。
 - test/nsdiffsOcsbWarning148.test.ts の it.fails 4 件を it に、test/stl.test.ts の case 40 を [] に、test/ocsbShortLag148.test.ts を追加。D1555 を matched に。
+
+## 2. ets AAN で alpha 固定 (済)
+- 原因: alpha 固定のとき最初の自由な母数は beta で、開始点 (0.1, 0.9) が beta <= alpha で無効か同じ盆地。beta が下限 1e-4 にある R の最適に届かなかった。
+- 直し: src/timeseries/ets.ts fitModel。alpha 固定のとき beta/gamma の開始点を 1e-3・0.1・0.5 にし、beta を下限に固定した当てはめの状態から全体の最適化を始める開始点を足した。
+- 結果 (c02-ets-aan-alpha.mts): NA なし・@2・@3・@12 で R 以上の loglik (R の -52.812/-52.876/-52.399/-52.649 に対し -52.812/-52.697/-52.399/-52.649)。test/etsMissing.test.ts の AAN の除外を外した。

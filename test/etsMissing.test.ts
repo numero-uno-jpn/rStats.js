@@ -33,11 +33,10 @@ describe("ets with one missing value (forecast 9.1.0)", () => {
       // R's fitted values at its estimates (the missing time included)
       at.fitted.forEach((f, i) => expect(Math.abs(f - Number(r.fitted[i])), `fitted[${i}]`).toBeLessThan(1e-9 * Math.abs(Number(r.fitted[i]))));
       expect(Math.abs(at.loglik - Number(r.loglik))).toBeLessThan(1e-9 * Math.abs(Number(r.loglik)));
-      // rStats.js's own fit is at least as good as R's on rStats.js's criterion (not AAN with alpha fixed at 0.3, where
-      // rStats.js's optimiser stops at a worse point, -53.74 against -52.81 at R's estimates, with or without a missing
-      // value: left for later, experiments/w148/a1/log.md "残り")
+      // rStats.js's own fit is at least as good as R's on rStats.js's criterion (AAN with alpha fixed at 0.3 too since
+      // B10d: the fit with beta at its lower bound starts the full one)
       const own = ets(y, { model: m, damped: false, ...(typeof r.alpha === "number" ? { alpha: r.alpha } : {}) });
-      if (m !== "AAN" || typeof r.alpha !== "number") expect(own.loglik).toBeGreaterThanOrEqual(at.loglik - 1e-6);
+      expect(own.loglik).toBeGreaterThanOrEqual(at.loglik - 1e-6);
     });
   }
 });

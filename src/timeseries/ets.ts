@@ -383,7 +383,23 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
   if (u0.length === 0) { const p = decode([]); const f = etsFilter(y, spec, p); return { spec, par: p, filter: f, nParams: 0 }; }
   // several starting values for the smoothing parameters, Nelder-Mead restarted until it stops improving
   const starts: number[][] = [u0];
-  if (nSmooth > 0) for (const a of [0.1, 0.9]) { const u = u0.slice(); u[0] = a; if (names[1] === "beta") u[1] = Math.min(u[1]!, a / 2); if (names.includes("gamma")) u[names.indexOf("gamma")] = Math.min(0.05, (1 - a) / 2); starts.push(u); }
+  // With alpha fixed the first free parameter is beta, gamma or phi, not alpha: the starts are then beta or gamma at
+  // 1e-3 (near the lower bound where forecast 9.1.0's fit of AAN with alpha 0.3 sits, B10d), 0.1 and 0.5, phi as given
+  if (nSmooth > 0 && names[0] !== "alpha") {
+    if (names[0] !== "phi") for (const a of [1e-3, 0.1, 0.5]) { const u = u0.slice(); u[0] = a; starts.push(u); }
+    // and the fit with that parameter at its lower bound, whose states start the full one (a flat optimum at the bound
+    // that the states of the default start do not reach: AAN with alpha 0.3, forecast 9.1.0's -52.40 against -53.26)
+    if (names[0] === "beta" && !fixedInit && bounds === "usual") {
+      const lowFit = fitModel(y, spec, { ...fixed, beta: LOWER.beta }, undefined, optCrit, bounds, start);
+      if (lowFit) {
+        const q = lowFit.par; const u = u0.slice(); u[0] = LOWER.beta; let j = nSmooth;
+        u[j++] = q.l / scale; if (trend !== "N") u[j++] = trend === "M" ? q.b ?? 1 : (q.b ?? 0) / scale;
+        if (season !== "N") for (let i = 0; i < m - 1; i++) u[j++] = season === "A" ? q.s![i]! / scale : q.s![i]!;
+        starts.push(u);
+      }
+    }
+  }
+  else if (nSmooth > 0) for (const a of [0.1, 0.9]) { const u = u0.slice(); u[0] = a; if (names[1] === "beta") u[1] = Math.min(u[1]!, a / 2); if (names.includes("gamma")) u[names.indexOf("gamma")] = Math.min(0.05, (1 - a) / 2); starts.push(u); }
   // Nelder-Mead from each start (2000 iterations, as R's default), then refined from each: in the usual bounds,
   // L-BFGS-B within the box of the bounds alternated with restarted Nelder-Mead until neither improves (log 105).
   // Nelder-Mead alone stopped at different points of a flat optimum whose smoothing parameters sit at a bound
