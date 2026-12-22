@@ -114,6 +114,9 @@
             "required": true,
             "tsType": "T",
             "description": "Quantiles at which to evaluate the triangular distribution function.",
+            "constraints": [],
+            "allowNaN": true,
+            "allowInfinity": true,
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -121,10 +124,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": [],
-            "allowNaN": true,
-            "allowInfinity": true
+            }
           },
           {
             "id": "options",
@@ -141,6 +141,8 @@
                 "tsType": "RecycledParam",
                 "default": -1,
                 "description": "Minimum. Default `-1`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -148,9 +150,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "b",
@@ -159,6 +159,8 @@
                 "tsType": "RecycledParam",
                 "default": 1,
                 "description": "Maximum. Default `1`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -166,9 +168,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "c",
@@ -177,6 +177,8 @@
                 "tsType": "RecycledParam",
                 "defaultExpression": "(a + b) / 2",
                 "description": "Mode. Default `(a + b) / 2`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -184,9 +186,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "lowerTail",
@@ -195,6 +195,8 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -202,9 +204,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "logP",
@@ -213,6 +213,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -220,9 +222,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -238,13 +238,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(q: T, options?: Recycled<TailOptions & TriangParams>): RecycledOut<T>",
+        "description": "Vectorized distribution evaluation; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Vectorized distribution evaluation; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

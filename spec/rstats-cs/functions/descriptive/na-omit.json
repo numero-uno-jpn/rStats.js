@@ -69,15 +69,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends boolean | number | string>(x: readonly (T | null)[]): T[]",
+        "description": "The values of an array of numbers, strings or booleans without its missing values (`null`).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",

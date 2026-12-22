@@ -153,6 +153,7 @@
             "required": true,
             "tsType": "T",
             "description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -160,8 +161,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "m",
@@ -170,6 +170,7 @@
             "required": true,
             "tsType": "RecycledParam",
             "description": "- Size of the first sample.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -177,8 +178,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "n",
@@ -187,6 +187,7 @@
             "required": true,
             "tsType": "RecycledParam",
             "description": "- Size of the second sample.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -194,8 +195,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "options",
@@ -212,6 +212,8 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -219,9 +221,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "logP",
@@ -230,6 +230,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -237,9 +239,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -255,13 +255,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>",
+        "description": "Quantile function of the distribution of the Wilcoxon rank sum statistic (Mann-Whitney U). Equivalent to R's `qwilcox(p, m, n, lower.tail = TRUE, log.p = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Quantile function of the distribution of the Wilcoxon rank sum statistic (Mann-Whitney U). Equivalent to R's `qwilcox(p, m, n, lower.tail = TRUE, log.p = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

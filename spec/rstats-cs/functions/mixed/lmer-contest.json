@@ -180,19 +180,20 @@
                   "Satterthwaite",
                   "Kenward-Roger"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -381,19 +382,20 @@
                   "Satterthwaite",
                   "Kenward-Roger"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -584,19 +586,20 @@
                   "Satterthwaite",
                   "Kenward-Roger"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -1646,6 +1649,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ddf",
+        "widget": "select",
+        "order": 7,
+        "label": "Degrees of freedom method",
+        "help": "The denominator degrees of freedom: `\"Satterthwaite\"` (default) or `\"Kenward-Roger\"` (Kenward and Roger's adjusted\ncovariance, their df and, for a joint test, their scaling of the F statistic, as pbkrtest's; REML fits only).",
+        "localized": {
+          "ja": {
+            "label": "自由度の方法"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

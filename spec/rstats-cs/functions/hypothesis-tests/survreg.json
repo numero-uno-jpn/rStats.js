@@ -542,17 +542,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "cluster",
@@ -560,17 +561,18 @@
                 "required": false,
                 "tsType": "readonly (boolean | null | number | string)[]",
                 "description": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -991,17 +993,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -3265,6 +3268,48 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robust",
+        "widget": "checkbox",
+        "order": 25,
+        "label": "Robust variance",
+        "help": "The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)\nof the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's\nstandard errors, z and p follow it. Default `false`, or `true` with a `cluster`.",
+        "localized": {
+          "ja": {
+            "label": "ロバスト分散"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.cluster",
+        "widget": "array-input",
+        "order": 26,
+        "label": "Cluster",
+        "help": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
+        "localized": {
+          "ja": {
+            "label": "クラスター"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

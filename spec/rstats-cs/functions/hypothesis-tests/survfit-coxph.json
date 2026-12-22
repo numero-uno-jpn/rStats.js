@@ -217,18 +217,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -327,17 +340,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Start times for counting-process data; when present, time is the stop time.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ties",
@@ -382,17 +396,18 @@
                 "required": false,
                 "tsType": "readonly (GroupLabel | null)[]",
                 "description": "Stratum labels, one per observation: a separate baseline hazard per stratum.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "init",
@@ -749,18 +764,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-sonnet-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -2220,6 +2248,71 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "order": 22,
+        "label": "Time scale divisor",
+        "help": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "時間の除数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "array-input",
+        "order": 23,
+        "label": "Start times",
+        "help": "Start times for counting-process data; when present, time is the stop time.",
+        "localized": {
+          "ja": {
+            "label": "開始時刻",
+            "help": "計数過程データの開始時刻です。指定した場合、time は終了時刻になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.strata",
+        "widget": "array-input",
+        "order": 24,
+        "label": "Strata",
+        "help": "Stratum labels, one per observation: a separate baseline hazard per stratum.",
+        "localized": {
+          "ja": {
+            "label": "層",
+            "help": "観測値ごとの層のラベル。層ごとに別々のベースラインハザードを持ちます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

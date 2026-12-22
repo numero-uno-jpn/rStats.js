@@ -85,6 +85,7 @@
             "required": true,
             "tsType": "T",
             "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -92,8 +93,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "options",
@@ -110,6 +110,8 @@
                 "tsType": "RecycledParam",
                 "default": 0,
                 "description": "Lower limit. Default `0`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -117,9 +119,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "max",
@@ -128,6 +128,8 @@
                 "tsType": "RecycledParam",
                 "default": 1,
                 "description": "Upper limit. Default `1`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -135,9 +137,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "log",
@@ -146,6 +146,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -153,9 +155,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -171,13 +171,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(x: T, options?: Recycled<DensityOptions & UniformParams>): RecycledOut<T>",
+        "description": "Evaluate the uniform density function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Evaluate the uniform density function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

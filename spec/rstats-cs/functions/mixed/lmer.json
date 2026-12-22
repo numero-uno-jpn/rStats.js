@@ -153,17 +153,18 @@
                 "required": false,
                 "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
                 "description": "Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`\n(`null` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at\nleast 0; a row of weight 0 carries no information and is left out of the likelihood (its fitted value and\nresidual are still given; lme4 counts it, so that its log-likelihood is -Infinity: D1567).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -171,17 +172,18 @@
                 "required": false,
                 "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
                 "description": "An offset added to the linear predictor, as lme4's `offset`: one number per row of `data` (`null` or NaN is\nmissing), or the name of a numeric column. `offset()` terms of the formula add to it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "subset",
@@ -189,17 +191,18 @@
                 "required": false,
                 "tsType": "MixedSubset",
                 "description": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -213,136 +216,144 @@
                     "type": "typescript-type",
                     "required": false,
                     "tsType": "null | readonly string[] | string",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's optimiser by name (\"nloptwrap\", \"bobyqa\", \"Nelder_Mead\", \"nlminbwrap\", \"optimx\"; glmer takes one or two). Accepted and without effect: the estimate is the exact optimum. null is an error.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "restart_edge",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's restart_edge. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "boundary.tol",
                     "type": "number",
                     "required": false,
                     "tsType": "number",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's boundary.tol. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "calc.derivs",
                     "type": "boolean-or-null",
                     "required": false,
                     "tsType": "boolean | null",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's calc.derivs: whether the gradient and Hessian are computed for the convergence checks (glmer: whether the variance-covariance matrix of the fixed effects comes from the finite-difference Hessian). Accepted; rStats.js gives no convergence warnings.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "use.last.params",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's use.last.params. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "sparseX",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's sparseX. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "standardize.X",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's standardize.X. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "autoscale",
                     "type": "boolean-or-null",
                     "required": false,
                     "tsType": "boolean | null",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's autoscale. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.nobs.vs.rankZ",
@@ -356,18 +367,19 @@
                       "warningSmall",
                       "stopSmall"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when the number of observations does not exceed rank(Z) (no residual variance can be identified for a linear model): \"ignore\" (default), \"warning\", \"stop\", or \"warningSmall\" and \"stopSmall\" (the check only when Z has fewer than 1e6 elements).",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.nobs.vs.nlev",
@@ -380,18 +392,19 @@
                       "warning",
                       "message"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when a grouping factor has as many levels as there are observations: \"stop\" (default), \"warning\", \"message\" (lme4 gives no message) or \"ignore\".",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.nlev.gtreq.5",
@@ -403,18 +416,19 @@
                       "ignore",
                       "warning"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when a grouping factor has fewer than 5 levels: \"ignore\" (default), \"warning\" or \"stop\".",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.nlev.gtr.1",
@@ -426,18 +440,19 @@
                       "ignore",
                       "warning"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when a grouping factor has only one level: \"stop\" (default), \"warning\" or \"ignore\".",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.nobs.vs.nRE",
@@ -449,18 +464,19 @@
                       "ignore",
                       "warning"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when a random-effects term has at least as many effects as there are observations: \"stop\" (default), \"warning\" or \"ignore\".",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.rankX",
@@ -474,18 +490,19 @@
                       "warn+drop.cols",
                       "stop.deficient"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when the fixed-effects model matrix is rank deficient: \"message+drop.cols\" (default), \"silent.drop.cols\", \"warn+drop.cols\", \"stop.deficient\" (an error) or \"ignore\" (no column dropped; an error if the matrix is rank deficient).",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.scaleX",
@@ -500,18 +517,19 @@
                       "message+rescale",
                       "warn+rescale"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when predictors are on very different scales: \"warning\" (default), \"stop\", \"silent.rescale\", \"message+rescale\" (lme4 gives no message), \"warn+rescale\" or \"ignore\". The fit is the same whichever is chosen; only the warning or error changes.",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.formula.LHS",
@@ -521,120 +539,127 @@
                     "acceptedValues": [
                       "stop"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's check.formula.LHS; only \"stop\" is supported.",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.conv.nobsmax",
                     "type": "number",
                     "required": false,
                     "tsType": "number",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's check.conv.nobsmax: the largest number of observations for which the Hessian is used by the convergence check. Accepted; for glmer it decides whether vcov comes from the Hessian.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.conv.nparmax",
                     "type": "number",
                     "required": false,
                     "tsType": "number",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's check.conv.nparmax: the largest number of parameters for which the Hessian is used by the convergence check. Accepted; for glmer it decides whether vcov comes from the Hessian.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.conv.grad",
                     "type": "typescript-type",
                     "required": false,
                     "tsType": "unknown",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's gradient convergence check. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.conv.hess",
                     "type": "typescript-type",
                     "required": false,
                     "tsType": "unknown",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's Hessian convergence check. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.conv.singular",
                     "type": "typescript-type",
                     "required": false,
                     "tsType": "MixedCheckAction | { action?: MixedCheckAction; tol?: number; }",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "The singular-fit check: an action (\"message\" is the default; \"warning\", \"stop\" or \"ignore\"), or { action, tol } with the tolerance `tol` (default 1e-4) below which a diagonal element of theta counts as zero.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "optCtrl",
                     "type": "typescript-type",
                     "required": false,
                     "tsType": "Record<string, unknown>",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's optimiser control list. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "mod.type",
@@ -645,69 +670,73 @@
                       "lmer",
                       "glmer"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "lme4's mod.type (\"lmer\" or \"glmer\"). Accepted and without effect.",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "tolPwrss",
                     "type": "number",
                     "required": false,
                     "tsType": "number",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "glmer's tolPwrss. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "compDev",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "glmer's compDev. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "nAGQ0initStep",
                     "type": "boolean",
                     "required": false,
                     "tsType": "boolean",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "glmer's nAGQ0initStep. Accepted and without effect.",
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   },
                   {
                     "id": "check.response.not.const",
@@ -719,32 +748,34 @@
                       "ignore",
                       "warning"
                     ],
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-sonnet-5.5",
+                    "constraints": [],
+                    "description": "What to do when the response is constant (glmer): \"stop\" (default), \"warning\" or \"ignore\".",
                     "provenance": {
                       "acceptedValues": "typescript",
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints",
-                      "description"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -752,17 +783,18 @@
                 "required": false,
                 "tsType": "readonly number[] | { theta?: readonly number[]; }",
                 "description": "The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the\nresult's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has\nseveral local minima.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -1958,6 +1990,624 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Prior weights",
+        "help": "Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`\n(`null` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at\nleast 0; a row of weight 0 carries no information and is left out of the likelihood (its fitted value and\nresidual are still given; lme4 counts it, so that its log-likelihood is -Infinity: D1567).",
+        "localized": {
+          "ja": {
+            "label": "事前重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Offset",
+        "help": "An offset added to the linear predictor, as lme4's `offset`: one number per row of `data` (`null` or NaN is\nmissing), or the name of a numeric column. `offset()` terms of the formula add to it.",
+        "localized": {
+          "ja": {
+            "label": "オフセット"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.subset",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Subset",
+        "help": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data.",
+        "localized": {
+          "ja": {
+            "label": "部分集合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 10,
+        "label": "Control",
+        "help": "lme4's lmerControl() as an object, with R's names (see {@link MixedControl}): its checking options and the\nsingular-fit check change what the fit stops on, warns or tells about; the options of lme4's optimiser are\naccepted and change nothing (the estimate is the exact optimum).",
+        "localized": {
+          "ja": {
+            "label": "制御オプション"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.optimizer",
+        "widget": "union-input",
+        "order": 11,
+        "label": "Optimizer",
+        "localized": {
+          "ja": {
+            "label": "最適化手法"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.restart_edge",
+        "widget": "checkbox",
+        "order": 12,
+        "label": "Restart at the edge",
+        "localized": {
+          "ja": {
+            "label": "境界での再開始"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.boundary.tol",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Boundary tolerance",
+        "localized": {
+          "ja": {
+            "label": "境界の許容誤差"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.calc.derivs",
+        "widget": "union-input",
+        "order": 14,
+        "label": "Calculate derivatives",
+        "localized": {
+          "ja": {
+            "label": "導関数を計算"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.use.last.params",
+        "widget": "checkbox",
+        "order": 15,
+        "label": "Use the last parameters",
+        "localized": {
+          "ja": {
+            "label": "最後のパラメータを使用"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.sparseX",
+        "widget": "checkbox",
+        "order": 16,
+        "label": "Sparse X",
+        "localized": {
+          "ja": {
+            "label": "疎な X"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.standardize.X",
+        "widget": "checkbox",
+        "order": 17,
+        "label": "Standardize X",
+        "localized": {
+          "ja": {
+            "label": "X を標準化"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.autoscale",
+        "widget": "union-input",
+        "order": 18,
+        "label": "Autoscale",
+        "localized": {
+          "ja": {
+            "label": "自動尺度調整"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.nobs.vs.rankZ",
+        "widget": "select",
+        "order": 19,
+        "label": "Check observations against rank(Z)",
+        "localized": {
+          "ja": {
+            "label": "観測数と rank(Z) の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.nobs.vs.nlev",
+        "widget": "select",
+        "order": 20,
+        "label": "Check observations against levels",
+        "localized": {
+          "ja": {
+            "label": "観測数と水準数の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.nlev.gtreq.5",
+        "widget": "select",
+        "order": 21,
+        "label": "Check at least 5 levels",
+        "localized": {
+          "ja": {
+            "label": "水準数 5 以上の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.nlev.gtr.1",
+        "widget": "select",
+        "order": 22,
+        "label": "Check more than 1 level",
+        "localized": {
+          "ja": {
+            "label": "水準数 2 以上の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.nobs.vs.nRE",
+        "widget": "select",
+        "order": 23,
+        "label": "Check observations against random effects",
+        "localized": {
+          "ja": {
+            "label": "観測数と変量効果数の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.rankX",
+        "widget": "select",
+        "order": 24,
+        "label": "Check rank of X",
+        "localized": {
+          "ja": {
+            "label": "X の階数の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.scaleX",
+        "widget": "select",
+        "order": 25,
+        "label": "Check scale of X",
+        "localized": {
+          "ja": {
+            "label": "X の尺度の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.formula.LHS",
+        "widget": "text-input",
+        "order": 26,
+        "label": "Check formula left-hand side",
+        "localized": {
+          "ja": {
+            "label": "式の左辺の検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.conv.nobsmax",
+        "widget": "number-input",
+        "order": 27,
+        "label": "Convergence checks: maximum observations",
+        "localized": {
+          "ja": {
+            "label": "収束検査の観測数の上限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.conv.nparmax",
+        "widget": "number-input",
+        "order": 28,
+        "label": "Convergence checks: maximum parameters",
+        "localized": {
+          "ja": {
+            "label": "収束検査のパラメータ数の上限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.conv.grad",
+        "widget": "unknown",
+        "order": 29,
+        "label": "Gradient convergence check",
+        "localized": {
+          "ja": {
+            "label": "勾配の収束検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.conv.hess",
+        "widget": "unknown",
+        "order": 30,
+        "label": "Hessian convergence check",
+        "localized": {
+          "ja": {
+            "label": "ヘッセ行列の収束検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.conv.singular",
+        "widget": "union-input",
+        "order": 31,
+        "label": "Singular-fit check",
+        "localized": {
+          "ja": {
+            "label": "特異な当てはめの検査"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.optCtrl",
+        "widget": "record-input",
+        "order": 32,
+        "label": "Optimizer control",
+        "localized": {
+          "ja": {
+            "label": "最適化の制御"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.mod.type",
+        "widget": "select",
+        "order": 33,
+        "label": "Model type",
+        "localized": {
+          "ja": {
+            "label": "モデルの種類"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.tolPwrss",
+        "widget": "number-input",
+        "order": 34,
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "label": "PIRLS tolerance",
+        "localized": {
+          "ja": {
+            "label": "PIRLS の許容誤差"
+          }
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.compDev",
+        "widget": "checkbox",
+        "order": 35,
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "label": "Compute the deviance in C++",
+        "localized": {
+          "ja": {
+            "label": "逸脱度を C++ で計算"
+          }
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.nAGQ0initStep",
+        "widget": "checkbox",
+        "order": 36,
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "label": "Initial step with nAGQ 0",
+        "localized": {
+          "ja": {
+            "label": "nAGQ 0 の初期ステップ"
+          }
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.control.check.response.not.const",
+        "widget": "select",
+        "order": 37,
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "label": "Check constant response",
+        "localized": {
+          "ja": {
+            "label": "定数の応答の検査"
+          }
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "union-input",
+        "order": 38,
+        "label": "Starting theta",
+        "help": "The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the\nresult's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has\nseveral local minima.",
+        "localized": {
+          "ja": {
+            "label": "θ の初期値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

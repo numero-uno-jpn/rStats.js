@@ -209,17 +209,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
+                "conditional": "simple != null",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "exclude",
@@ -1662,6 +1663,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.combine",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Combine the parts",
+        "help": "With `simple` as a list or `\"each\"`: the parts as one family (R's `combine = TRUE`, the rbind of the list): the\nadjustment is `adjust` (default \"bonferroni\") over all the rows, with no `by` groups. Otherwise no effect.",
+        "localized": {
+          "ja": {
+            "label": "部分を 1 つの族に"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

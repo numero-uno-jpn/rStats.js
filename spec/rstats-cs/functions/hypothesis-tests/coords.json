@@ -140,18 +140,19 @@
                 "tsType": "\"sensitivity\" | \"specificity\" | \"threshold\" | (string & {})",
                 "defaultExpression": "threshold",
                 "description": "What the numbers of `x` are: `\"threshold\"` (default), or `\"specificity\"` or `\"sensitivity\"` (each in [0, 1]), when the\ncoordinates are those of the curve at that specificity (sensitivity): the other one is read off the curve, linearly\ninterpolated between its points, and the counts are then not integers. Where a point of the curve has exactly that\nvalue, its threshold is given (the upper-left-most point); otherwise the threshold is `NaN`. `x` as `\"all\"` or\n`\"best\"` ignores it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -851,6 +852,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.input",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Input type",
+        "help": "What the numbers of `x` are: `\"threshold\"` (default), or `\"specificity\"` or `\"sensitivity\"` (each in [0, 1]), when the\ncoordinates are those of the curve at that specificity (sensitivity): the other one is read off the curve, linearly\ninterpolated between its points, and the counts are then not integers. Where a point of the curve has exactly that\nvalue, its threshold is given (the upper-left-most point); otherwise the threshold is `NaN`. `x` as `\"all\"` or\n`\"best\"` ignores it.",
+        "localized": {
+          "ja": {
+            "label": "入力の種類"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

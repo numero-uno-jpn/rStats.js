@@ -134,6 +134,7 @@
             "required": true,
             "tsType": "T",
             "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -141,8 +142,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "prob",
@@ -151,6 +151,7 @@
             "required": true,
             "tsType": "RecycledParam",
             "description": "- Probability of success on each trial.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -158,8 +159,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "options",
@@ -176,6 +176,8 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -183,9 +185,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "logP",
@@ -194,6 +194,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -201,9 +203,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -219,13 +219,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(q: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>",
+        "description": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Distribution function of the geometric distribution (number of failures before the first success). Equivalent to R's `pgeom(q, prob, lower.tail = TRUE, log.p = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

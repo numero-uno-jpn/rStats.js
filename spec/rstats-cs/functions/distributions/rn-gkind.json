@@ -69,6 +69,8 @@
                   "Box-Muller",
                   "Kinderman-Ramage"
                 ],
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "acceptedValues": "typescript",
                   "defaultExpression": "tsdoc",
@@ -77,9 +79,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "sampleKind",

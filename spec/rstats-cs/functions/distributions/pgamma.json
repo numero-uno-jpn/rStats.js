@@ -105,6 +105,7 @@
             "required": true,
             "tsType": "T",
             "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -112,8 +113,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "shape",
@@ -122,6 +122,7 @@
             "required": true,
             "tsType": "RecycledParam",
             "description": "- Shape parameter.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -129,8 +130,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "options",
@@ -147,6 +147,8 @@
                 "tsType": "RecycledParam",
                 "default": 1,
                 "description": "Rate (`rate = 1 / scale`). Default `1`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -154,9 +156,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "scale",
@@ -165,6 +165,8 @@
                 "tsType": "RecycledParam",
                 "default": 1,
                 "description": "Scale. Default `1`. Do not combine with a different `rate`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -172,9 +174,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "lowerTail",
@@ -183,6 +183,8 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -190,9 +192,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "logP",
@@ -201,6 +201,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -208,9 +210,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -226,13 +226,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>",
+        "description": "Evaluate the gamma cumulative distribution function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Evaluate the gamma cumulative distribution function; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

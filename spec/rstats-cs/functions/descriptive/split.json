@@ -314,14 +314,12 @@
           }
         ],
         "tsSignature": "(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>",
+        "description": "The values of a Float64Array divided into groups by the grouping labels, as a map of group name to values.",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -470,14 +468,12 @@
           }
         ],
         "tsSignature": "<T>(x: readonly T[], f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, T[]>",
+        "description": "The elements of an array divided into groups by the grouping labels, as a map of group name to elements.",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

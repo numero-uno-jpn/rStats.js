@@ -179,17 +179,18 @@
                 "required": false,
                 "tsType": "MatrixInput",
                 "description": "With `exact: true` and a norm other than `\"2\"`: the inverse of `z` (or an approximation, a pseudo-inverse for a\nrectangular `z`) used in `norm(z) * norm(invZ)` in place of `solve(z)` (R's `inv_z`). Its size is not checked (as\nR); `z` may then be singular or not square. Ignored for the 2-norm and when `exact` is `false`.",
+                "conditional": "exact == true and norm != \"2\"",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -698,6 +699,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.invZ",
+        "widget": "matrix-picker",
+        "order": 7,
+        "label": "Inverse of z",
+        "help": "With `exact: true` and a norm other than `\"2\"`: the inverse of `z` (or an approximation, a pseudo-inverse for a\nrectangular `z`) used in `norm(z) * norm(invZ)` in place of `solve(z)` (R's `inv_z`). Its size is not checked (as\nR); `z` may then be singular or not square. Ignored for the 2-norm and when `exact` is `false`.",
+        "localized": {
+          "ja": {
+            "label": "z の逆行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

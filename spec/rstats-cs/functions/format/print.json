@@ -206,6 +206,7 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Deprecated alias of `exponentiate`: `true` is \"auto\" and `false` is \"never\"; giving both is an error.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
@@ -213,10 +214,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "description": "Output format, locale, numeric precision, detail, and effect-scale settings.",

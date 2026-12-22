@@ -163,6 +163,7 @@
             "required": true,
             "tsType": "T",
             "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -170,8 +171,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "size",
@@ -180,6 +180,7 @@
             "required": true,
             "tsType": "RecycledParam",
             "description": "- Target number of successes (need not be an integer).",
+            "constraints": [],
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",
@@ -187,8 +188,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "constraints": []
+            }
           },
           {
             "id": "options",
@@ -204,13 +204,6 @@
                 "required": false,
                 "tsType": "RecycledParam",
                 "description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
-                "provenance": {
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                },
                 "constraints": [
                   {
                     "kind": "range",
@@ -224,7 +217,14 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
-                "conditional": "always"
+                "conditional": "always",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               },
               {
                 "id": "mu",
@@ -232,15 +232,15 @@
                 "required": false,
                 "tsType": "RecycledParam",
                 "description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "log",
@@ -249,6 +249,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -256,9 +258,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               }
             ],
             "provenance": {
@@ -274,13 +274,13 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "<T extends Vectorizable>(x: T, size: RecycledParam, options: Recycled<DensityOptions & NegBinomialParams>): RecycledOut<T>",
+        "description": "Probability mass function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `dnbinom(x, size, prob, mu, log = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result).",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "description": "Probability mass function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `dnbinom(x, size, prob, mu, log = FALSE)`; the distribution parameters may be numbers or arrays, recycled to the length of the longest argument as in R, and the result has that length (an empty array gives an empty result)."
+        }
       }
     ]
   },

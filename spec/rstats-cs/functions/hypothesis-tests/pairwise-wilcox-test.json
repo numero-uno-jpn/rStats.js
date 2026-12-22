@@ -321,18 +321,19 @@
                 "tsType": "number",
                 "defaultExpression": "Infinity",
                 "description": "R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked\n(the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.\nDefault `Infinity` (no rounding). A number below 1 means 1; a non-integer is rounded; `NaN` means no rounding.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-sonnet-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -1087,6 +1088,27 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.digitsRank",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Rank digits",
+        "help": "R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked\n(the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.\nDefault `Infinity` (no rounding). A number below 1 means 1; a non-integer is rounded; `NaN` means no rounding.",
+        "localized": {
+          "ja": {
+            "label": "順位付け前の桁数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-sonnet-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -242,11 +242,8 @@
     "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
       "conditions": "llm",
-      "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+      "warnings": "human"
+    }
   },
   "interface": {
     "controls": [

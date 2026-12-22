@@ -158,6 +158,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Compute the probabilities by Monte Carlo simulation (R's `simulate`): the share of `B` random statistics (as\n{@link rsmirnov} draws them, from the current seed) below `q`. Default `false`. It takes precedence over `exact`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -165,9 +167,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "B",
@@ -176,6 +176,8 @@
                 "tsType": "number",
                 "default": 2000,
                 "description": "The number of simulated statistics with `simulate`. Default `2000`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -183,9 +185,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "lowerTail",
@@ -395,6 +395,8 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Compute the probabilities by Monte Carlo simulation (R's `simulate`): the share of `B` random statistics (as\n{@link rsmirnov} draws them, from the current seed) below `q`. Default `false`. It takes precedence over `exact`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -402,9 +404,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "B",
@@ -413,6 +413,8 @@
                 "tsType": "number",
                 "default": 2000,
                 "description": "The number of simulated statistics with `simulate`. Default `2000`.",
+                "constraints": [],
+                "conditional": "always",
                 "provenance": {
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -420,9 +422,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "constraints": [],
-                "conditional": "always"
+                }
               },
               {
                 "id": "lowerTail",
