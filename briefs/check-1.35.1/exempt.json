@@ -15,14 +15,42 @@
     {
       "fn": "concordance",
       "reason": "compared with R in the fixture concordance (oracle/concordance.R, test/concordance.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B4)"
+    },
+    {
+      "fn": "clmSlice",
+      "reason": "compared with R in the fixture w148b5clm (experiments/w148/b5/10-clm-slice-values.R, test/clmSliceConvergence.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function compared at least once (the user's decision 2026-12-22, B5)"
+    },
+    {
+      "fn": "clmConvergence",
+      "reason": "compared with R in the fixture w148b5clm (experiments/w148/b5/10-clm-slice-values.R, test/clmSliceConvergence.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function compared at least once (the user's decision 2026-12-22, B5)"
     }
   ],
   "options": [
-    {"fn": "contrast", "key": "combine", "reason": "compared with R in the fixture-like experiment outputs experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: simple as a list or each, combined into one family (bonferroni over all the rows)"},
-    {"fn": "pairs", "key": "combine", "reason": "compared with R in experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: the same option as contrast's combine"},
-    {"fn": "manova", "key": "singularResiduals", "reason": "compared with R in experiments/w148/b5/13-mlm-rank.txt (test/emmeansMlmRank.test.ts), not in a covering array: the fit of R's lm(cbind()) with fewer residual degrees of freedom than responses, its emmeans"},
-    {"fn": "rqSummary", "key": "R", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the number of bootstrap replicates of se boot"},
-    {"fn": "rqSummary", "key": "bsmethod", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the bootstrap method (xy only)"},
+    {
+      "fn": "contrast",
+      "key": "combine",
+      "reason": "compared with R in the fixture-like experiment outputs experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: simple as a list or each, combined into one family (bonferroni over all the rows)"
+    },
+    {
+      "fn": "pairs",
+      "key": "combine",
+      "reason": "compared with R in experiments/w148/b5/04-simple-list-values.txt (test/emmeansInteractionExclude.test.ts), not in a covering array: the same option as contrast's combine"
+    },
+    {
+      "fn": "manova",
+      "key": "singularResiduals",
+      "reason": "compared with R in experiments/w148/b5/13-mlm-rank.txt (test/emmeansMlmRank.test.ts), not in a covering array: the fit of R's lm(cbind()) with fewer residual degrees of freedom than responses, its emmeans"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "R",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the number of bootstrap replicates of se boot"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "bsmethod",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: the bootstrap method (xy only)"
+    },
     {
       "fn": "naiveBayes",
       "key": "names",
@@ -803,12 +831,42 @@
     }
   ],
   "values": [
-    {"fn": "rqSummary", "key": "se", "value": "ker", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
-    {"fn": "rqSummary", "key": "se", "value": "boot", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
-    {"fn": "rqSummary", "key": "bsmethod", "value": "xy", "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
-    {"fn": "geeglm", "key": "std.err", "value": "jack", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
-    {"fn": "geeglm", "key": "std.err", "value": "j1s", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
-    {"fn": "geeglm", "key": "std.err", "value": "fij", "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"},
+    {
+      "fn": "rqSummary",
+      "key": "se",
+      "value": "ker",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "se",
+      "value": "boot",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "rqSummary",
+      "key": "bsmethod",
+      "value": "xy",
+      "reason": "compared with R in the fixture w148b7rq (oracle/w148b7rq.R, test/w148b7rq.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "jack",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "j1s",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
+    {
+      "fn": "geeglm",
+      "key": "std.err",
+      "value": "fij",
+      "reason": "compared with R in the fixture w148b7gee (oracle/w148b7gee.R, test/w148b7gee.test.ts), not in a covering array: std.err/se values compared at 1e-6 or better"
+    },
     {
       "fn": "rlm",
       "key": "init",
