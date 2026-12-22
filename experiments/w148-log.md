@@ -87,3 +87,8 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   雛形にこの教訓を足した (exempt の書き方、--write-factors の注意、デモの例、8 辞書のラベル、全体の試験の失敗を残さない、最後の SHA)。
 - B4 の取り込みの後の全体の試験 (Node 24、a487ff626): 13937 件で失敗 0。
 - **B7 (回帰) のエージェントを起動** (dev/w148-b7、土台 a487ff626、差異は D1583 から、Sonnet 5.5。依頼文は雛形 + request-agent-b7.ja.md を組んだファイルを読ませた)。
+- **B7 を取り込んだ** (merge d8b028561、Sonnet 5.5 で 32 分・tool 124 回・約 26 万 token)。factors・todo はきれい (regression だけ、functions・options・values 0)。
+  済み: rq の se ker・boot、geeglm の jack・j1s・fij、svyglm の負の二項と quasi、weightit cbps の cauchit・cloglog、rlm の MM の init (R も無視)、regtest の lm の retFit。
+  差異 D1583 と 7 項目の書き直し。[ja-todo] 8 件は haiku ($0.0082)。全体の試験 (e1f16f2ba): 13995 件で失敗 0。判断待ち 2 件は推奨どおり (regtest の fit を和の型に、
+  D1583 の review)。**残り (1.48.0 の外へ):** rq の se "iid" (未解明、実験 3 回)・boot のほかの方法と重み、glm.nb の epsilon と高速化、weightit ipt の
+  cauchit・cloglog、GEE jack の scale.fix と fij の zcor。rStats-CS の契約の選択肢の列挙は P9 で。
