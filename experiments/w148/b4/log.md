@@ -23,3 +23,7 @@ D0621・D0834 を書き直し、D1007 を削除 (解決)、D1581 を追加 (exac
 
 ## 試験
 関係するファイルは全部通る (coxphResid2・coxphExact・concordance・survregCluster・coxphResid・coxZph・survreg*・fuzz135-survival・survival*)。全体は最後に後ろで実行 (tmp/b4/full.txt)。
+
+## 全体の試験の後の直し (2026-12-22)
+全体の試験は 21 失敗 (8 ファイル) だった。直したもの: realdata・fuzz135-survival の既知の差異 (exact は対応したので D0621 の行を外し、重み・robust・cluster つきと R が `$ operator` で失敗する場合は新しい D1582)、diag135SurvivalEdge・formula122 (新しい挙動)、comparisons.json、差異の review (D1581・D1582)、fuzz-coverage の todo と factors を `--write-todo`・`--write-factors` で更新、CHANGELOG に Unreleased 節 (concordance) と demo の NOT_IN_DEMO_YET。
+**未解決の失敗 (全体の再実行はしていない)**: test/demo.test.ts (concordance の例を demo に足すか、CHANGELOG の Unreleased の書き方を Claude が合わせる: 「すでに公開」の判定が 1.47.0 節の語 concordance に当たる)、test/formatDictionaries.test.ts (8 件: 新しいラベル `nId` (survTableData) の 8 言語の辞書、Claude が P9 でまとめて作る)。残りの試験は上の確認のとおり通る。

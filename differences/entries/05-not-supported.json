@@ -535,7 +535,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -544,6 +546,55 @@
         "topic:convergence",
         "topic:large",
         "topic:ties"
+      ]
+    },
+    {
+      "id": "D1582",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxph` with `ties = \"exact\"` and case weights, `robust` or `cluster`:** rStats.js stops with R's messages (\"Case weights are not supported for the exact method\"; the robust variance needs dfbeta residuals, which are \"not available for the exact method\"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with \"$ operator is invalid for atomic vectors\"); not reproduced by hand (experiments/w148/b4/log.md).",
+        "ja": "- [ja-todo] **`coxph` with `ties = \"exact\"` and case weights, `robust` or `cluster`:** rStats.js stops with R's messages (\"Case weights are not supported for the exact method\"; the robust variance needs dfbeta residuals, which are \"not available for the exact method\"). In the random cases of the survival comparison R gave a value for some of these calls (and failed for two others with \"$ operator is invalid for atomic vectors\"); not reproduced by hand (experiments/w148/b4/log.md)."
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:exact",
+        "topic:output",
+        "topic:random",
+        "topic:ties",
+        "topic:weights"
       ]
     },
     {

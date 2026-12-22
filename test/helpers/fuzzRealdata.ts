@@ -736,7 +736,6 @@ export const KNOWN: KnownFuzz[] = [
   // nonlinear least squares
   { fn: "nls", when: (c) => jsNum(c, "deviance") <= rNum(c, "deviance") * (1 + 1e-12), reason: "D1037: nls stops at R's relative-offset criterion (tol 1e-5): the estimates up to 1e-5 relative from the least squares solution; with tol 1e-8 R's equal rStats.js's to 1e-8 (probe 2: Puromycin, DNase, Orange, Loblolly, ChickWeight, cars), rStats.js's deviance the smaller" },
   // survival
-  { fn: "coxph", when: (c) => c.opts.ties === "exact", reason: "D0621: ties = \"exact\" is not supported (an error)" },
   // meta-analysis
   { fn: "rma", when: (c) => ["PM", "EB"].includes(c.opts.method), reason: "D0666 and D0667: PM's tau2 is R's uniroot stopped at eps^0.25 (probe 1, hackshaw: with control tol 1e-12 R's tau2 is rStats.js's, 0.0128767168045488), EB's Fisher scoring stops at 1e-5; and se.tau2 of EB and PM (rStats.js's delta method, R's formula unknown)" },
   // mixed models

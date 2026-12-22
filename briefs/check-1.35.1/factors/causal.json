@@ -8,6 +8,7 @@
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
       "factors": {
         "estimand": {"levels":[{"level":"default","absent":true},{"level":"ATC","eq":["ATC"]},{"level":"ATE","eq":["ATE"]},{"level":"ATT","eq":["ATT"]}]},
+        "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "M": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "caliper": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
       }
@@ -39,7 +40,8 @@
       "groups": [],
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
       "factors": {
-        "factor": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+        "factor": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "weightit": {
@@ -49,6 +51,7 @@
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"},{"levels":{"method":"default","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"default","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"default","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ipt","estimand":"ATO"},"reason":"R's error: ATO is not an estimand of ipt or ebal; compared on rows of their own outside the arrays"},{"levels":{"method":"ebal","estimand":"ATO"},"reason":"R's error: ATO is not an estimand of ipt or ebal; compared on rows of their own outside the arrays"}],
       "factors": {
         "method": {"levels":[{"level":"default","absent":true},{"level":"cbps","eq":["cbps"]},{"level":"ebal","eq":["ebal"]},{"level":"glm","eq":["glm"]},{"level":"ipt","eq":["ipt"]},{"level":"ps","eq":["ps"]}]},
+        "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "link": {"levels":[{"level":"default","absent":true},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"logit","eq":["logit"]},{"level":"probit","eq":["probit"]}]},
         "estimand": {"levels":[{"level":"default","absent":true},{"level":"ATC","eq":["ATC"]},{"level":"ATE","eq":["ATE"]},{"level":"ATO","eq":["ATO"]},{"level":"ATT","eq":["ATT"]}]},
         "stabilize": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
@@ -62,7 +65,8 @@
       "factors": {
         "at": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
         "lower": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
-        "treat": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+        "treat": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "weightSummary": {

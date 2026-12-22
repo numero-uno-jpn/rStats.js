@@ -164,13 +164,14 @@ const UNBOUNDED = "D0987, D0657: the likelihood has no maximum (an event alone, 
 const NOT_CONVERGED = "D0485: R's fit did not converge (\"Ran out of iterations\" or \"coefficient may be infinite\", a likelihood without a maximum): the iterations of R and rStats.js agree to 1e-12 for the first steps and part where the information becomes singular as the coefficients run off (experiments/check135-survival-probe2.R), so the coefficients and all that derives from them are where each stopped";
 const KNOWN: KnownFuzz[] = [
   // survfit
+  // (1.48.0: ties = "exact" is supported; R's own calls with weights, robust or cluster, or ones it fails on, differ: D1582)
+  { fn: "coxph", when: (c) => c.opts.ties === "exact" && (c.input.weights === true || c.opts.robust !== undefined || c.input.cluster !== undefined || rError(/\$ operator is invalid/)(c)), reason: "D1582: ties = \"exact\" with case weights, robust or a cluster: rStats.js stops as R's coxexact.fit does for case weights and for the robust variance's dfbeta residuals; in the random cases R gave a value in some (not reproduced by hand: experiments/w148/b4/log.md)" },
   { fn: "survfit", when: (c) => nonInteger(c) && c.opts.stype === 2, reason: "D0628: non-integer weights with stype 2 (robust variance) are not supported (an error); R gives a value" },
   { fn: "survfit", when: rError(/Truncation point/), reason: "D0630: a numeric rmean before the first time: R stops, rStats.js gives the area (survival 1 there)" },
   // survdiff
   { fn: "survdiff", when: rError(/singular/), reason: "D0382: a singular variance (all at risk fail at once): R stops, rStats.js the generalized inverse" },
   { fn: "survdiff", when: (c) => nums(rValue(c).var).every((v) => v === 0) && nums(rValue(c).chisq)[0] === 0, reason: "D1008: a variance matrix of 0 (no group but one has a positive expected count): R chisq 0 and p 1, rStats.js chisq 0 on 0 df and p NaN (as D0382)" },
   // coxph
-  { fn: "coxph", when: (c) => c.opts.ties === "exact", reason: "D0621: ties = \"exact\" is not supported (an error)" },
   { fn: "coxph", when: (c) => hasTerm(c, "cluster(cl)") && new Set(col(c, "cl")).size === 1, reason: "D0485: a single cluster: R fails (\"(subscript) logical subscript too long\") with two or more covariates, rStats.js stops (\"at least two clusters are needed\") unless the robust variance is not computed" },
   { fn: "coxph", when: (c) => /offset\(/.test(formula(c)) && c.opts.robust === true, reason: "D1014: R's robust score test of a fit with an offset() term leaves the offset out of the score residuals at the initial coefficients (rStats.js without it gives R's statistic to 1e-15, case 1041), while R's score test and everything else include it; rStats.js includes it in both (BUG-survival-1 fixed in 1.35.0)" },
   { fn: "coxph", when: (c) => Array.isArray(rValue(c).wald) && (rValue(c).wald as unknown[]).length === 0, reason: "D0978: every coefficient aliased: R leaves the Wald test out, rStats.js gives 0" },

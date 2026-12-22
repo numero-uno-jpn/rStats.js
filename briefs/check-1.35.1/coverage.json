@@ -507,18 +507,18 @@
   }
  ],
  "totals": {
-  "functions": 848,
-  "uncoveredFunctions": 0,
-  "keys": 3149,
-  "uncoveredKeys": 0,
-  "values": 2162,
-  "uncoveredValues": 0,
-  "pairs": 506694,
-  "uncoveredPairs": 85065,
-  "triples": 191921,
-  "uncoveredTriples": 56293,
-  "axisGaps": 3434,
-  "functionsWithAxisGaps": 606
+  "functions": 849,
+  "uncoveredFunctions": 1,
+  "keys": 3155,
+  "uncoveredKeys": 6,
+  "values": 2169,
+  "uncoveredValues": 6,
+  "pairs": 508451,
+  "uncoveredPairs": 86575,
+  "triples": 192297,
+  "uncoveredTriples": 56598,
+  "axisGaps": 3449,
+  "functionsWithAxisGaps": 607
  },
  "areas": {
   "causal": {
@@ -704,18 +704,18 @@
    "functionsWithAxisGaps": 18
   },
   "tests": {
-   "functions": 277,
-   "uncoveredFunctions": 0,
-   "keys": 1154,
-   "uncoveredKeys": 0,
-   "values": 1042,
-   "uncoveredValues": 0,
-   "pairs": 179707,
-   "uncoveredPairs": 47198,
-   "triples": 54920,
-   "uncoveredTriples": 19940,
-   "axisGaps": 1483,
-   "functionsWithAxisGaps": 234
+   "functions": 278,
+   "uncoveredFunctions": 1,
+   "keys": 1160,
+   "uncoveredKeys": 6,
+   "values": 1049,
+   "uncoveredValues": 6,
+   "pairs": 181464,
+   "uncoveredPairs": 48708,
+   "triples": 55296,
+   "uncoveredTriples": 20245,
+   "axisGaps": 1498,
+   "functionsWithAxisGaps": 235
   },
   "timeseries": {
    "functions": 94,
@@ -759,7 +759,6 @@
   "read.delim2: readDelim2/fileEncoding": 104
  },
  "unmatchedValues": {
-  "coxph: coxph/ties=exact": 70,
   "cov: cov/method=pear": 23,
   "cov: cov/use=every": 17,
   "cor: cor/method=pear": 22,
@@ -823,7 +822,6 @@
   "wilcox_TOST: wilcoxTOST/ses=x": 3
  },
  "unmatchedLevels": {
-  "coxph: ties=\"exact\"": 70,
   "qcc: confidenceLevel=-0.5": 789,
   "qcc: confidenceLevel=1.5": 559,
   "processCapability: confidenceLevel=1.5": 28,
@@ -1075,9 +1073,67 @@
  "factorFiles": [],
  "problems": [],
  "uncovered": {
-  "functions": [],
-  "options": [],
-  "values": []
+  "functions": [
+   "concordance"
+  ],
+  "options": [
+   [
+    "concordance",
+    "reverse"
+   ],
+   [
+    "concordance",
+    "weights"
+   ],
+   [
+    "concordance",
+    "strata"
+   ],
+   [
+    "survfitCoxph",
+    "scale"
+   ],
+   [
+    "survreg",
+    "robust"
+   ],
+   [
+    "survreg",
+    "cluster"
+   ]
+  ],
+  "values": [
+   [
+    "coxphResiduals",
+    "type",
+    "deviance"
+   ],
+   [
+    "coxphResiduals",
+    "type",
+    "martingale"
+   ],
+   [
+    "coxphResiduals",
+    "type",
+    "partial"
+   ],
+   [
+    "coxphResiduals",
+    "type",
+    "scaledsch"
+   ],
+   [
+    "coxphResiduals",
+    "type",
+    "schoenfeld"
+   ],
+   [
+    "survfitCoxph",
+    "ties",
+    "exact"
+   ]
+  ]
  },
  "combos": {
   "pairs": {
@@ -1893,6 +1949,10 @@
     8,
     "f74b64067dff"
    ],
+   "concordance": [
+    646,
+    "31cbc779022e"
+   ],
    "confint": [
     134,
     "3ac402c7669b"
@@ -1910,8 +1970,8 @@
     "f9a6d3dbb933"
    ],
    "coxph": [
-    1854,
-    "df1608f99949"
+    1891,
+    "36858b3a11de"
    ],
    "coxphResiduals": [
     5,
@@ -2311,19 +2371,19 @@
    ],
    "survfit": [
     389,
-    "c51e1630ef43"
+    "cb391ee058b5"
    ],
    "survfitCoxph": [
-    1981,
-    "3f3180c80dd2"
+    2425,
+    "e39a4e9dad73"
    ],
    "survivalROC": [
     89,
     "3bced2cf7a0b"
    ],
    "survreg": [
-    3208,
-    "904a21b108ac"
+    3591,
+    "03f77eac3759"
    ],
    "survregPredict": [
     501,
@@ -2648,8 +2708,8 @@
     "e464dd5f062f"
    ],
    "coxph": [
-    690,
-    "a05374369e5a"
+    695,
+    "ea8691a5644d"
    ],
    "crr": [
     29,
@@ -2733,15 +2793,15 @@
    ],
    "survfit": [
     180,
-    "9bce227e06e8"
+    "bef5c38cab09"
    ],
    "survivalROC": [
     17,
     "e3cd732cbe54"
    ],
    "survreg": [
-    5342,
-    "8b430cfe3a86"
+    5642,
+    "f8e34d879f4f"
    ],
    "survregPredict": [
     102,
@@ -25891,6 +25951,64 @@
     "uncovered": 0
    }
   },
+  "concordance": {
+   "area": "tests",
+   "r": [
+    "survival::concordance"
+   ],
+   "direct": 0,
+   "via": 0,
+   "keys": {
+    "reverse": 0,
+    "weights": 0,
+    "strata": 0
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "weights0": 0,
+    "weightsExtreme": 0,
+    "weightsFrac": 0,
+    "optionsCombined": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier",
+    "weights0",
+    "weightsExtreme",
+    "weightsFrac",
+    "optionsCombined"
+   ],
+   "factors": 18,
+   "groups": 0,
+   "pairs": {
+    "total": 646,
+    "uncovered": 646
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
   "confint": {
    "area": "tests",
    "r": [
@@ -26343,7 +26461,8 @@
     "naAction=fail": 7,
     "naAction=omit": 7,
     "ties=breslow": 139,
-    "ties=efron": 129
+    "ties=efron": 129,
+    "ties=exact": 70
    },
    "axes": {
     "na": 28,
@@ -26375,14 +26494,14 @@
     "singular"
    ],
    "factors": 35,
-   "groups": 1,
+   "groups": 2,
    "pairs": {
-    "total": 3746,
-    "uncovered": 1854
+    "total": 3831,
+    "uncovered": 1891
    },
    "triples": {
-    "total": 1308,
-    "uncovered": 690
+    "total": 1324,
+    "uncovered": 695
    }
   },
   "coxphResiduals": {
@@ -26398,8 +26517,13 @@
     "collapse": 46
    },
    "values": {
+    "type=deviance": 0,
     "type=dfbeta": 22,
     "type=dfbetas": 18,
+    "type=martingale": 0,
+    "type=partial": 0,
+    "type=scaledsch": 0,
+    "type=schoenfeld": 0,
     "type=score": 20
    },
    "axes": {
@@ -36293,6 +36417,7 @@
     "confType": 436,
     "confInt": 326,
     "times": 12,
+    "scale": 144,
     "group": 108,
     "start": 80,
     "id": 160,
@@ -36301,7 +36426,6 @@
     "stype": 321,
     "robust": 166,
     "rmean": 277,
-    "scale": 144,
     "naAction": 18
    },
    "values": {
@@ -36366,6 +36490,7 @@
     "confType": 97,
     "confInt": 82,
     "times": 14,
+    "scale": 0,
     "ties": 103,
     "weights": 150,
     "init": 13,
@@ -36384,7 +36509,8 @@
     "confType=none": 22,
     "confType=plain": 30,
     "ties=breslow": 9,
-    "ties=efron": 10
+    "ties=efron": 10,
+    "ties=exact": 0
    },
    "axes": {
     "na": 0,
@@ -36414,11 +36540,11 @@
     "weights0",
     "weightsExtreme"
    ],
-   "factors": 31,
+   "factors": 32,
    "groups": 0,
    "pairs": {
-    "total": 3314,
-    "uncovered": 1981
+    "total": 3814,
+    "uncovered": 2425
    },
    "triples": {
     "total": 0,
@@ -36492,6 +36618,7 @@
     "df": 62,
     "parms": 60,
     "control": 93,
+    "robust": 0,
     "control.maxiter": 93,
     "control.relTolerance": 93,
     "control.tolerChol": 93,
@@ -36499,6 +36626,7 @@
     "time2": 72,
     "offset": 90,
     "strata": 73,
+    "cluster": 0,
     "intercept": 71
    },
    "values": {
@@ -36549,15 +36677,15 @@
     "weightsExtreme",
     "singular"
    ],
-   "factors": 34,
+   "factors": 36,
    "groups": 4,
    "pairs": {
-    "total": 5191,
-    "uncovered": 3208
+    "total": 5717,
+    "uncovered": 3591
    },
    "triples": {
-    "total": 6808,
-    "uncovered": 5342
+    "total": 7168,
+    "uncovered": 5642
    }
   },
   "survregPredict": {
