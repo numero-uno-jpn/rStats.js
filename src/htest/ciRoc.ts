@@ -172,8 +172,7 @@ function ciAt(curve: RocResult, which: "specificity" | "sensitivity", at: number
 }
 
 /**
- * Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities. Equivalent to
- * `pROC::ci.se(roc, specificities)` in R.
+ * Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities. Equivalent to `pROC::ci.se()` in R.
  *
  * Each of `bootN` replicates resamples the controls and then the cases (stratified, the default) or all the
  * observations (a replicate without controls or cases is left out with pROC's warning, where pROC stops), with R's
@@ -202,8 +201,8 @@ export function ciSe(curve: RocResult, specificities?: number | readonly number[
 }
 
 /**
- * Bootstrap confidence intervals of the specificity of a ROC curve at given sensitivities. Equivalent to
- * `pROC::ci.sp(roc, sensitivities)` in R; see {@link ciSe}, with the roles of the two coordinates exchanged.
+ * Bootstrap confidence intervals of the specificity of a ROC curve at given sensitivities. Equivalent to `pROC::ci.sp()` in R.
+ * As {@link ciSe}, with the roles of the two coordinates exchanged.
  *
  * @param curve A curve from {@link roc}.
  * @param sensitivities Sensitivities in [0, 1] (default 0, 0.1, ..., 1).
@@ -238,8 +237,7 @@ function localMaxima(curve: RocResult): number[] {
 }
 
 /**
- * Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds. Equivalent
- * to `pROC::ci.thresholds(roc, thresholds)` in R.
+ * Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds. Equivalent to `pROC::ci.thresholds()` in R.
  *
  * The thresholds are numbers, `"all"` (every point of the curve), `"best"` (the best threshold(s) of the curve itself,
  * by `bestMethod` and `bestWeights`; each is then a fixed threshold in the replicates) or `"local maximas"` (default:

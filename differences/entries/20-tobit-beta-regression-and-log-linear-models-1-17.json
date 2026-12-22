@@ -1875,6 +1875,119 @@
       ]
     },
     {
+      "id": "D1584",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **Smoothing by `fitdistr`** (`smoothRoc`, `method: \"fitdistr\"`; pROC's `smooth(method = \"fitdistr\")`): the normal, log-normal, exponential, geometric and Poisson densities are fitted in closed form, the logistic, Cauchy, gamma and Weibull ones by BFGS to the optimum of the likelihood. R's `fitdistr` stops short of the optimum with `optim`'s default tolerance (a logistic fit of 25 values: the location 4.11041 against the optimum 4.11090, experiments/w148/b2/06), so that a smoothed sensitivity differs from R's by up to 1e-4 for those four. A fit of a constant sample (R: a curve of NaN) is an error; `t`, negative binomial and the other densities of `fitdistr`, and a density function with start values, are not offered; `logcondens` is not offered.",
+        "ja": "- [ja-todo] **Smoothing by `fitdistr`** (`smoothRoc`, `method: \"fitdistr\"`; pROC's `smooth(method = \"fitdistr\")`): the normal, log-normal, exponential, geometric and Poisson densities are fitted in closed form, the logistic, Cauchy, gamma and Weibull ones by BFGS to the optimum of the likelihood. R's `fitdistr` stops short of the optimum with `optim`'s default tolerance (a logistic fit of 25 values: the location 4.11041 against the optimum 4.11090, experiments/w148/b2/06), so that a smoothed sensitivity differs from R's by up to 1e-4 for those four. A fit of a constant sample (R: a curve of NaN) is an error; `t`, negative binomial and the other densities of `fitdistr`, and a density function with start values, are not offered; `logcondens` is not offered."
+      },
+      "functions": [
+        "optim",
+        "smoothRoc",
+        "t",
+        "smoothRoc"
+      ],
+      "rFunctions": [
+        "smooth"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "area:numerical-methods",
+        "area:smoothing",
+        "pkg:base-r",
+        "pkg:pROC",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1585",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **Rounded ranks and the three bootstrap intervals of pROC** (`wilcoxTest`'s `digitsRank`, `ciSe`, `ciSp`, `ciThresholds`; 1.48.0): `digitsRank` is an error with `confInt` unless `exact: false` (R's exact interval of rounded ranks takes its end points by a rule that three experiments did not find: one-sample 1.7903 where rounding the ranks gives 1.79005 and the data 1.79015), and `NaN` is an error as for every option (R reads NA as no rounding). In a non-stratified bootstrap a replicate with no controls or no cases is left out with the warning \"NA value(s) produced during bootstrap were ignored.\" where pROC stops (\"missing value where TRUE/FALSE needed\"), as `ciCoords`. The thresholds `\"local maximas\"` of `ciThresholds` are the points of the curve whose step in raises the specificity and whose step out lowers the sensitivity (found from R's outputs: experiments/w148/b2/01 and 03).",
+        "ja": "- [ja-todo] **Rounded ranks and the three bootstrap intervals of pROC** (`wilcoxTest`'s `digitsRank`, `ciSe`, `ciSp`, `ciThresholds`; 1.48.0): `digitsRank` is an error with `confInt` unless `exact: false` (R's exact interval of rounded ranks takes its end points by a rule that three experiments did not find: one-sample 1.7903 where rounding the ranks gives 1.79005 and the data 1.79015), and `NaN` is an error as for every option (R reads NA as no rounding). In a non-stratified bootstrap a replicate with no controls or no cases is left out with the warning \"NA value(s) produced during bootstrap were ignored.\" where pROC stops (\"missing value where TRUE/FALSE needed\"), as `ciCoords`. The thresholds `\"local maximas\"` of `ciThresholds` are the points of the curve whose step in raises the specificity and whose step out lowers the sensitivity (found from R's outputs: experiments/w148/b2/01 and 03)."
+      },
+      "functions": [
+        "ciCoords",
+        "ciSe",
+        "ciSp",
+        "ciThresholds",
+        "wilcoxTest",
+        "wilcoxTest",
+        "ciThresholds"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:exact",
+        "topic:interface",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1416",
       "kind": "item",
       "section": {

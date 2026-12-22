@@ -22,8 +22,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (144)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (656)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (237)
+- [意図的な違い](#design-choice) (657)
 - [R に合わせた挙動](#matched) (66)
 - [対応していないもの](#unsupported) (32)
 - [補足](#note) (37)
@@ -1079,6 +1079,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1322 | 1.35.1 | free1way の最適化の警告と、尤度比および Rao の限界 | (`free1way`, 1.35.1): R は rStats.js と一致する推定値で警告します ("NA/NaN function evaluation"、"unsuccessful optimisation in free1way")。R の尤度比と Rao の限界は rStats.js のものから約 1e-6 離れており、rStats.js のほうが根に近いです。 | R: R 本体 |
 | D1523 | 1.47.0 | Venkatraman の並べ替え検定と E のちょうどの同順位 | (`rocTest` の `method: "venkatraman"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。 | R: pROC |
 | D1547 | 1.47.0 | Grubbs の検定 (type 10) の裾の p 値 | (`grubbsTest`、issue #551): outliers の `grubbs.test` (type 10) は裾をt² = n(n − 2)G² / ((n − 1)² − nG²) から作り、桁落ちで桁を失います。rStats.js は同じ確率をベータ分布の裾として直接p = (n / 2) I_x((n − 2) / 2, 1 / 2)、x = ((n − 1)² − nG²) / (n − 1)² で求め、80 桁の計算と一致します: R の1.50131933551734e-7 に対して 1.5013193410354187e-7 (相対 3.7e-9)、n = 200 では R の 6.4406587219068e-5 に対して6.4406587212188423e-5 (1.1e-10)。統計量そのものは一致します。試験は R の値を残し、p 値を絶対の許容差 1e-14 で比べます(test/grubbsTest.test.ts)。 | R: outliers |
+| D1584 | 1.48.0 | `smoothRoc` | [ja-todo] **Smoothing by `fitdistr`** (`smoothRoc`, `method: "fitdistr"`; pROC's `smooth(method = "fitdistr")`): the normal, log-normal, exponential, geometric and Poisson densities are fitted in closed form, the logistic, Cauchy, gamma and Weibull ones by BFGS to the optimum of the likelihood. R's `fitdistr` stops short of the optimum with `optim`'s default tolerance (a logistic fit of 25 values: the location 4.11041 against the optimum 4.11090, experiments/w148/b2/06), so that a smoothed sensitivity differs from R's by up to 1e-4 for those four. A fit of a constant sample (R: a curve of NaN) is an error; `t`, negative binomial and the other densities of `fitdistr`, and a density function with start values, are not offered; `logcondens` is not offered. | 線形代数, 数値計算, 平滑化; R: R 本体, pROC |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
@@ -1505,6 +1506,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1477 | 1.45.0 | R が無視し rStats.js が検査する引数 | : オブジェクトでない `contrasts` (文字列や配列) は、式をとるどのモデル(`lm`・`glm`・`multinom`・`polr` など) でもエラーです。R の lm と multinom は "non-list contrasts argument ignored" と警告して無視し、polr は失敗します ("variable lengths differ")。rStats.js は文字列の文字を変数名として読んでいました。`powerRocTest`の未知の `focus` はどの形でもエラーです。pROC は部分 AUC を計算しないところでは無視します(`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` は 0.98785; experiments/cs145-lib/p3-tests-power.txt、p4-models-numerics-ts.txt)。 | 一般化線形モデル, 線形モデルと分散分析, 回帰; R: MASS, nnet, pROC |
 | D1516 | 1.47.0 | 一方の群を欠く複製のある ci.coords の層別しないブートストラップ | (`ciCoords` の `bootStratified: false`; 1.47.0): pROC はケースのない複製を残し、対照が決める座標 (specificity・tn・fp。ほかは NaN で、分位点から黙って除く) を使います。対照のない複製では止まります ("missing value where TRUE/FALSE needed")。rStats.js の複製は両方の群の ROC 曲線で、どちらかを欠く複製は警告 "NA value(s) produced during bootstrap were ignored." とともに除きます。小さな標本では限界が異なります (6 個の値で 0.698、pROC は 0.669)。experiments/w147/w3/15-cicoords-oneclass.R。 | R: pROC |
 | D1522 | 1.47.0 | 4 つの FPR の限界の一部を与えた二正規のパラメータの powerRocTest | (`powerRocTest` の `FPR11`・`FPR12`・`FPR21`・`FPR22`; 1.47.0): 1〜3 個だけ与えるとエラーです ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)")。pROC のヘルプは部分 AUC には 4 つすべてを求めています。pROC は黙って計算し、1.35.1 の配列の 15 例すべてで、そろわない組を除いたときの結果になります (両方の限界を与えた曲線は部分面積、そうでない曲線は全体の面積)。そのため delta は部分面積と全体の面積を比べることになります。1.47.0 より前の rStats.js は欠けた上限を 1、下限を 0 としていました。experiments/w147/w3/24b-power-fpr-cases.R。 | R: pROC |
+| D1585 | 1.48.0 | `wilcoxTest` | [ja-todo] **Rounded ranks and the three bootstrap intervals of pROC** (`wilcoxTest`'s `digitsRank`, `ciSe`, `ciSp`, `ciThresholds`; 1.48.0): `digitsRank` is an error with `confInt` unless `exact: false` (R's exact interval of rounded ranks takes its end points by a rule that three experiments did not find: one-sample 1.7903 where rounding the ranks gives 1.79005 and the data 1.79015), and `NaN` is an error as for every option (R reads NA as no rounding). In a non-stratified bootstrap a replicate with no controls or no cases is left out with the warning "NA value(s) produced during bootstrap were ignored." where pROC stops ("missing value where TRUE/FALSE needed"), as `ciCoords`. The thresholds `"local maximas"` of `ciThresholds` are the points of the curve whose step in raises the specificity and whose step out lowers the sensitivity (found from R's outputs: experiments/w148/b2/01 and 03). | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -2354,7 +2356,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0614 |  |  | Fisher の `hybrid` と `workspace`、Wilcoxon の `digits.rank`。Kendall の一致ペアの数え上げは O(n²) です。 |  |
+| D0614 |  |  | [ja-todo] Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank` with an exact interval (`digitsRank` rounds the ranks of the tests and of the asymptotic interval, 1.48.0; R's exact interval of rounded ranks picks its end points by a rule not found, experiments/w148/b2/08). Kendall's concordance count is O(n log n) from 64 observations (1.48.0). | R: R 本体 |
 
 <a id="unsupported-multiple-comparisons"></a>
 
@@ -2362,7 +2364,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0891 | 1.28.0 |  | 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定(PMCMRplus にもない)、power.williams.test、pROC の ci.se・ci.sp・ci.thresholds と coords・ci.coords の input sensitivity/specificity、fitdistr・logcondens による平滑化、図そのもの。(pROC の Venkatraman の検定、平滑化した曲線、多クラスの曲線、ci.coords は 1.35.0 で足しました: D1067、D1068。) | R: DescTools, PMCMRplus, pROC |
+| D0891 | 1.28.0 |  | [ja-todo] Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in PMCMRplus either), power.williams.test, pROC's smoothing by logcondens; the plots themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068; ci.se, ci.sp, ci.thresholds, the inputs sensitivity/specificity of coords and ci.coords, and smoothing by fitdistr in 1.48.0: D1584.) | R: DescTools, PMCMRplus, pROC |
 
 <a id="unsupported-agreement-reliability-and-factor-analysis"></a>
 
@@ -2442,7 +2444,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0615 |  | `kappa` | `kappa` の `inv_z`、複素行列、`EISPACK = TRUE` / `LINPACK = TRUE`。 |  |
+| D0615 |  | `kappa` | [ja-todo] `kappa`: complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE` (`inv_z` is `invZ`, 1.48.0). |  |
 
 <a id="unsupported-numerical-methods"></a>
 

@@ -21,8 +21,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (144)
 - [Where R fails and rStats.js returns a value](#r-fails) (411)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
-- [Deliberate differences](#design-choice) (656)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (237)
+- [Deliberate differences](#design-choice) (657)
 - [Behaviour matched to R](#matched) (66)
 - [Not supported](#unsupported) (32)
 - [Notes](#note) (37)
@@ -1078,6 +1078,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1322 | 1.35.1 | free1way's optimiser warnings and likelihood-ratio and Rao limits | (`free1way`, 1.35.1): R warns ("NA/NaN function evaluation", "unsuccessful optimisation in free1way") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots. | R: base R |
 | D1523 | 1.47.0 | Venkatraman's permutation tests and exact ties of E | (`rocTest` with `method: "venkatraman"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). experiments/w147/w3/c28-venk-mp.mts. | R: pROC |
 | D1547 | 1.47.0 | Grubbs' test, type 10: the p-value in the far tail | (`grubbsTest`; issue #551): outliers' `grubbs.test` (type 10) forms the tail from t² = n(n − 2)G² / ((n − 1)² − nG²) and loses digits to cancellation; rStats.js evaluates the same probability directly as a beta tail, p = (n / 2) I_x((n − 2) / 2, 1 / 2) with x = ((n − 1)² − nG²) / (n − 1)², which agrees with an 80-digit evaluation: 1.5013193410354187e-7 where R gives 1.50131933551734e-7 (3.7e-9 relative) and, for n = 200, 6.4406587212188423e-5 where R gives 6.4406587219068e-5 (1.1e-10). The statistic itself agrees. The tests keep R's values and compare the p-value with an absolute tolerance of 1e-14 (test/grubbsTest.test.ts). | R: outliers |
+| D1584 | 1.48.0 | Smoothing by `fitdistr` | (`smoothRoc`, `method: "fitdistr"`; pROC's `smooth(method = "fitdistr")`): the normal, log-normal, exponential, geometric and Poisson densities are fitted in closed form, the logistic, Cauchy, gamma and Weibull ones by BFGS to the optimum of the likelihood. R's `fitdistr` stops short of the optimum with `optim`'s default tolerance (a logistic fit of 25 values: the location 4.11041 against the optimum 4.11090, experiments/w148/b2/06), so that a smoothed sensitivity differs from R's by up to 1e-4 for those four. A fit of a constant sample (R: a curve of NaN) is an error; `t`, negative binomial and the other densities of `fitdistr`, and a density function with start values, are not offered; `logcondens` is not offered. | Linear algebra, Numerical methods, Smoothing; R: base R, pROC |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
@@ -1504,6 +1505,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1477 | 1.45.0 | Arguments R ignores that rStats.js checks | : `contrasts` that is not an object (a string or an array) is an error in every model with a formula (`lm`, `glm`, `multinom`, `polr`, ...): R's lm and multinom ignore it with the warning "non-list contrasts argument ignored" and polr fails ("variable lengths differ"); rStats.js read the characters of a string as variable names. An unknown `focus` of `powerRocTest` is an error in every form: pROC ignores it where no partial AUC is computed (`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` is 0.98785; experiments/cs145-lib/p3-tests-power.txt, p4-models-numerics-ts.txt). | Generalized linear models, Linear models and ANOVA, Regression; R: MASS, nnet, pROC |
 | D1516 | 1.47.0 | ci.coords' non-stratified bootstrap with a replicate lacking a class | (`ciCoords` with `bootStratified: false`; 1.47.0): pROC keeps a replicate without cases, with the coordinates the controls define (specificity, tn, fp; the others NaN and left out of the quantiles silently), and stops ("missing value where TRUE/FALSE needed") on a replicate without controls. rStats.js's replicates are ROC curves of both classes: a replicate lacking either is left out, with the warning "NA value(s) produced during bootstrap were ignored.". On small samples the limits differ (6 values: 0.698 for pROC's 0.669). experiments/w147/w3/15-cicoords-oneclass.R. | R: pROC |
 | D1522 | 1.47.0 | powerRocTest of binormal parameters with some of the four FPR limits | (`powerRocTest` with `FPR11`, `FPR12`, `FPR21`, `FPR22`; 1.47.0): giving one, two or three of them is an error ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)"), as pROC's help requires all four for a partial AUC. pROC computes silently: in all 15 cases of the 1.35.1 arrays its result is the one with the incomplete pair left out (a curve's partial area where both its limits are given, its full area otherwise), so that delta would compare a partial area with a full one. rStats.js took a missing upper limit as 1 and a missing lower one as 0 before 1.47.0. experiments/w147/w3/24b-power-fpr-cases.R. | R: pROC |
+| D1585 | 1.48.0 | Rounded ranks and the three bootstrap intervals of pROC | (`wilcoxTest`'s `digitsRank`, `ciSe`, `ciSp`, `ciThresholds`; 1.48.0): `digitsRank` is an error with `confInt` unless `exact: false` (R's exact interval of rounded ranks takes its end points by a rule that three experiments did not find: one-sample 1.7903 where rounding the ranks gives 1.79005 and the data 1.79015), and `NaN` is an error as for every option (R reads NA as no rounding). In a non-stratified bootstrap a replicate with no controls or no cases is left out with the warning "NA value(s) produced during bootstrap were ignored." where pROC stops ("missing value where TRUE/FALSE needed"), as `ciCoords`. The thresholds `"local maximas"` of `ciThresholds` are the points of the curve whose step in raises the specificity and whose step out lowers the sensitivity (found from R's outputs: experiments/w148/b2/01 and 03). | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -2353,7 +2355,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0614 |  |  | Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank`. Kendall's concordance count is O(n²). |  |
+| D0614 |  |  | Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank` with an exact interval (`digitsRank` rounds the ranks of the tests and of the asymptotic interval, 1.48.0; R's exact interval of rounded ranks picks its end points by a rule not found, experiments/w148/b2/08). Kendall's concordance count is O(n log n) from 64 observations (1.48.0). | R: base R |
 
 <a id="unsupported-multiple-comparisons"></a>
 
@@ -2361,7 +2363,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0891 | 1.28.0 |  | Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in PMCMRplus either), power.williams.test, pROC's ci.se, ci.sp and ci.thresholds and the inputs sensitivity/specificity of coords and ci.coords, smoothing by fitdistr or logcondens; the plots themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068.) | R: DescTools, PMCMRplus, pROC |
+| D0891 | 1.28.0 |  | Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in PMCMRplus either), power.williams.test, pROC's smoothing by logcondens; the plots themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068; ci.se, ci.sp, ci.thresholds, the inputs sensitivity/specificity of coords and ci.coords, and smoothing by fitdistr in 1.48.0: D1584.) | R: DescTools, PMCMRplus, pROC |
 
 <a id="unsupported-agreement-reliability-and-factor-analysis"></a>
 
@@ -2441,7 +2443,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0615 |  | `kappa` | `kappa`'s `inv_z`, complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE`. |  |
+| D0615 |  | `kappa` | `kappa`: complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE` (`inv_z` is `invZ`, 1.48.0). |  |
 
 <a id="unsupported-numerical-methods"></a>
 

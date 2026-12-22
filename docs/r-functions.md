@@ -577,6 +577,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `chisq.test()` | `chisqTest` | Pearson's chi-squared test. |
 | `pROC::ci.auc()` | `ciAuc` | Confidence interval of the area under a ROC curve, by DeLong's method or the bootstrap. |
 | `pROC::ci.coords()` | `ciCoords` | Bootstrap confidence intervals of the coordinates of a ROC curve at given thresholds, or at the best threshold of each replicate. |
+| `pROC::ci.se()` | `ciSe` | Bootstrap confidence intervals of the sensitivity of a ROC curve at given specificities. |
+| `pROC::ci.sp()` | `ciSp` | Bootstrap confidence intervals of the specificity of a ROC curve at given sensitivities. |
+| `pROC::ci.thresholds()` | `ciThresholds` | Bootstrap confidence intervals of the specificity and the sensitivity of a ROC curve at given thresholds. |
 | `survival::clogit()` | `clogit` | Conditional logistic regression for matched sets. |
 | `DescTools::CochranQTest()` | `cochranQTest` | Cochran's Q test for binary responses in an unreplicated complete block design. |
 | `lmtest::coefci()` | `coefci` | Confidence intervals of the coefficients of an `lm` or `glm` fit with a given covariance matrix. |

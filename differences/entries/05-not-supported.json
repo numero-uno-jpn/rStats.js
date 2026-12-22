@@ -113,8 +113,8 @@
       },
       "version": null,
       "text": {
-        "en": "- Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank`. Kendall's concordance count is O(n²).",
-        "ja": "- Fisher の `hybrid` と `workspace`、Wilcoxon の `digits.rank`。Kendall の一致ペアの数え上げは O(n²) です。"
+        "en": "- Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank` with an exact interval (`digitsRank` rounds the ranks of the tests and of the asymptotic interval, 1.48.0; R's exact interval of rounded ranks picks its end points by a rule not found, experiments/w148/b2/08). Kendall's concordance count is O(n log n) from 64 observations (1.48.0).",
+        "ja": "- [ja-todo] Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank` with an exact interval (`digitsRank` rounds the ranks of the tests and of the asymptotic interval, 1.48.0; R's exact interval of rounded ranks picks its end points by a rule not found, experiments/w148/b2/08). Kendall's concordance count is O(n log n) from 64 observations (1.48.0)."
       },
       "functions": [],
       "rFunctions": [],
@@ -147,7 +147,10 @@
         ]
       },
       "tags": [
-        "area:hypothesis-tests"
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:exact",
+        "topic:intervals"
       ]
     },
     {
@@ -163,8 +166,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `kappa`'s `inv_z`, complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE`.",
-        "ja": "- `kappa` の `inv_z`、複素行列、`EISPACK = TRUE` / `LINPACK = TRUE`。"
+        "en": "- `kappa`: complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE` (`inv_z` is `invZ`, 1.48.0).",
+        "ja": "- [ja-todo] `kappa`: complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE` (`inv_z` is `invZ`, 1.48.0)."
       },
       "functions": [
         "kappa"
