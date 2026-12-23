@@ -97,7 +97,7 @@ const SPAN_WORK = 2e9;
  * grow. The residual sum of squares tends to 0 only if y lies in the span of (X, Z_D), and is then of the order of
  * 1 / theta^2, so that the criterion changes by -(n - r) log theta^2, with r the rank of Z_D (ML), or by
  * -(n - r) log theta^2 with r the rank of (X, Z_D) (REML):
- * - "unbounded": y in the span and r < n for some D. The likelihood has no maximum;
+ * - "unbounded": y in the span and r < n for some D. The likelihood has no global maximum;
  * - "level": y in the span, with r = n only. The criterion tends to a limit, which may be below every minimum;
  * - "rises": in every other case it rises without end.
  * It is a property of the spans, the same for every origin and unit of the covariates. D runs over the terms, and in a
@@ -156,6 +156,14 @@ export function growthOfCriterion(s: MixedModelStructure, reml: boolean, parts: 
   return visit(0, []) ? "unbounded" : level ? "level" : "rises";
 }
 
+/**
+ * Where the criterion falls as variances grow without end, the theta (normalised: about the ratio of the random effects'
+ * standard deviation to the residual one) at which it is compared with a local minimum. The fall is by log theta^2 only,
+ * from a height that can be far above a local minimum, which is then an estimate as good as others (R reports it). It
+ * is none where the criterion is lower at a ratio that data can have
+ */
+export const LARGEST = 1e4;
+
 // ---------------------------------------------------------------- one scalar random effect: a proof
 //
 // With t = theta^2, V = I + t ZZ' and e_i the eigenvalues of ZZ' within the space orthogonal to X, the residual sum of
@@ -198,7 +206,7 @@ const clearly = (f: number): number => Math.max(1e-6, 1e-8 * Math.abs(f));
  * The theta of the lowest criterion of a structure with one term of one column, or undefined where it is not clearly
  * below `known` (which is then proved), the search is given up, or the lowest is the last point (no minimum)
  */
-function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | undefined, parts: PartsAt, known: { theta: number; f: number } | undefined): number | undefined {
+function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | undefined, parts: PartsAt, known: { theta: number; f: number } | undefined, bounded: boolean): number | undefined {
   const df = (s.nObs ?? s.y.length) - (reml ? s.xColNames.length : 0);
   const v2 = target === undefined ? 1 : target.value ** 2 / (target.kind === "sd" ? target.row[0]! ** 2 : 1);
   const constant = target === undefined ? df * (1 + Math.log((2 * Math.PI) / df)) : df * Math.log(2 * Math.PI * v2);
@@ -228,7 +236,7 @@ function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | u
   if (!(dMin < Infinity)) return undefined;
   const from = target?.kind === "sd" ? 1e-12 / dMax : 0;
   const zero = at(from);
-  const last = Math.max(1e12 / dMin, from * 2);
+  const last = bounded ? Math.max(1e12 / dMin, from * 2) : LARGEST ** 2;
   const limit = at(last);
   if (zero === undefined || limit === undefined) return undefined;
   const nodes: Point[] = [zero];
@@ -263,6 +271,9 @@ function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | u
 }
 
 // ---------------------------------------------------------------- several variance parameters: a search
+
+/** Whether a model has nearly as many parameters as rows */
+const isSmall = (s: MixedModelStructure): boolean => s.y.length < 2 * (s.xColNames.length + s.theta.length);
 
 /** Positions in the order of a covariate at which a random line is taken to be 0 */
 const ZERO_AT = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1];
@@ -314,7 +325,9 @@ function searchPoints(s: MixedModelStructure): number[][][] {
       ...[...single, ...lines, ...beside].map((b) => [0.5, 1.5, 5, 15, 50].map((v) => times(b, v))),
     ];
   }
-  const sizes = blocks.length === 2 ? [0, 0.3, 1, 3, 12] : blocks.length === 3 ? [0, 0.5, 2.5, 12] : [0, 2];
+  // (100 for a model with nearly as many parameters as rows, whose residual variance can be small at a minimum)
+  const small = isSmall(s);
+  const sizes = blocks.length === 2 ? [0, 0.3, 1, 3, 12, ...(small ? [100] : [])] : blocks.length === 3 ? [0, 0.5, 2.5, 12] : [0, 2];
   let points: number[][] = [[]];
   for (const { nc, diagonal, lines } of blocks) {
     const own = sizes.flatMap((v) => [
@@ -333,6 +346,8 @@ function searchPoints(s: MixedModelStructure): number[][][] {
  */
 const DESCENTS = 8;
 const DESCENTS_LARGE = 4;
+/** ... and more with nearly as many parameters as rows, where the criterion has many minima */
+const DESCENTS_SMALL = 16;
 const LARGE = 200;
 const DESCENT_STEPS = 60;
 
@@ -420,11 +435,11 @@ export function lowerMinimum(
   s: MixedModelStructure,
   reml: boolean,
   known: { theta: readonly number[]; f: number } | undefined,
-  options: { target?: Target | undefined; parts?: PartsAt; starts?: readonly (readonly number[])[] } = {},
+  options: { target?: Target | undefined; parts?: PartsAt; bounded?: boolean; starts?: readonly (readonly number[])[] } = {},
 ): number[] | undefined {
-  const { target, starts = [], parts = criterionParts(s, reml) } = options;
+  const { target, starts = [], bounded = true, parts = criterionParts(s, reml) } = options;
   if (s.theta.length === 1) {
-    const theta = scalarMinimum(s, reml, target, parts, known === undefined ? undefined : { theta: known.theta[0]!, f: known.f });
+    const theta = scalarMinimum(s, reml, target, parts, known === undefined ? undefined : { theta: known.theta[0]!, f: known.f }, bounded);
     return theta === undefined ? undefined : [theta];
   }
   const criterion = criterionOf(s, reml, target, parts);
@@ -449,9 +464,11 @@ export function lowerMinimum(
   });
   points.sort((a, b) => a.f - b.f);
   let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
-  for (const p of points.slice(0, s.y.length > LARGE && s.terms.some((t) => t.group !== s.terms[0]!.group) ? DESCENTS_LARGE : DESCENTS)) {
+  const several = s.terms.some((t) => t.group !== s.terms[0]!.group);
+  for (const p of points.slice(0, isSmall(s) ? DESCENTS_SMALL : several && s.y.length > LARGE ? DESCENTS_LARGE : DESCENTS)) {
     const e = descend(criterion, p.theta, seen, sameSign);
-    if (e === undefined) continue;
+    // (a point on the way to infinity is no minimum)
+    if (e === undefined || (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f))))) continue;
     see(e);
     if (best === undefined || e.f < best.f - clearly(best.f)) best = e;
   }

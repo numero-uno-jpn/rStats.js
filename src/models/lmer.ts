@@ -79,7 +79,7 @@ import { parseFormula } from "./formula.js";
 import { withSubset, type MixedSubset } from "./mixedSubset.js";
 import { controlSettings, type MixedControl } from "./mixedControl.js";
 import { rowValues } from "./glmerStructure.js";
-import { criterionOf, fromNormalised, growthOfCriterion, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
+import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
 import { criterionParts } from "./mixedCondensed.js";
 import { columnBasis, effectsFromBases, farOriginBases, onBases, slopeBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
 import { withGroups } from "../internal/dataUsage.js";
@@ -280,6 +280,8 @@ const FAR_FIXED = 1e-4;
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
 const UNBOUNDED_ERROR =
   "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
+const LOCAL_MESSAGE =
+  "lmer: the estimate is a local minimum: as theta grows the criterion decreases without bound (the response is fitted exactly by the fixed and random effects), but only very slowly";
 const Z_SCALE_ERROR =
   "lmer: the estimate of theta overflows in the units of the data (a column of a random-effects term is beyond 2^±500 in size, and theta is minimised on it rescaled): rescale that predictor";
 
@@ -803,11 +805,11 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const norm = normalised(sBase);
   const parts = criterionParts(norm.structure, reml);
   // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
-  // the criterion tends to -Infinity as θ grows and sigma to 0, so there is no estimate, whatever local minima it has.
-  // lme4 moves towards it and stops with a convergence warning (which depends on the case). An error, as for a response
-  // fitted exactly by the fixed effects (design rule 1; 1.34.0, experiments/check134-X3b-log.md)
+  // the criterion tends to -Infinity as θ grows and sigma to 0, or to a limit. There is then no estimate, unless a local
+  // minimum lies below the criterion with all variances large (LARGEST): that is returned, as by lme4, which otherwise moves
+  // towards infinity and stops with a convergence warning (which depends on the case). An error, as for a response fitted
+  // exactly by the fixed effects (design rule 1; 1.34.0, experiments/check134-X3b-log.md)
   const growth = growthOfCriterion(norm.structure, reml, parts);
-  if (growth === "unbounded") throw new Error(UNBOUNDED_ERROR);
   const toNorm = (t: readonly number[]): number[] => toNormalised(sBase, norm, t.map((v, k) => ldexp(v, firstExponents.theta[k]!)));
   const fromNorm = (t: readonly number[]): number[] => fromNormalised(sBase, norm, t).map((v, k) => ldexp(v, -firstExponents.theta[k]!));
   const valueAt = criterionOf(norm.structure, reml, undefined, parts);
@@ -846,7 +848,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     }
   };
   if (start === undefined) {
-    const lower = lowerMinimum(norm.structure, reml, at, { parts, starts: extraStart === undefined ? [] : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
+    const lower = lowerMinimum(norm.structure, reml, at, { parts, bounded: growth === "rises", starts: extraStart === undefined ? [] : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
     if (lower !== undefined) minimiseFrom(lower, (at?.f ?? Infinity) - 1e-8 * Math.max(1, Math.abs(at?.f ?? 0)));
     // (a minimum on the boundary that the columns as given only came near, a variance 1e-10 of the others: the one on
     // the boundary, since the degrees of freedom next to it are those of no estimate)
@@ -860,15 +862,9 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
       }
     }
   }
-  // Where the criterion tends to a limit below what was found (or falls to it from there), there is no minimum either
-  if (growth === "level") {
-    if (at === undefined) throw new Error(UNBOUNDED_ERROR);
-    const largest = at.theta.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-    const tolerance = 1e-6 * Math.max(1, Math.abs(at.f));
-    const limitBelow = [at.theta.map((v) => v / Math.max(largest, 1e-300)), s.theta].some((direction) =>
-      [1e4, 1e6].every((v) => (valueAt(direction.map((c) => c * v), false)?.f ?? Infinity) < at!.f - tolerance));
-    const onLevel = largest > 100 && (valueAt(at.theta.map((v) => 100 * v), false)?.f ?? Infinity) < at.f + tolerance;
-    if (limitBelow || onLevel) throw new Error(UNBOUNDED_ERROR);
+  if (growth !== "rises") {
+    const far = valueAt(s.theta.map((v) => v * LARGEST), false)?.f ?? Infinity;
+    if (at === undefined || far < at.f - 1e-6 * Math.max(1, Math.abs(at.f)) || at.theta.some((v) => Math.abs(v) > LARGEST)) throw new Error(UNBOUNDED_ERROR);
   }
   if (minimum === undefined) throw failure;
   // Fixed effects with a covariate far from 0 (a mean of 1e4 standard deviations and more) without a random slope on it:
@@ -1008,6 +1004,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // (the singular-fit check of lme4's control: its action and tolerance, default a message at 1e-4; `singular` stays
   // isSingular()'s with its default tolerance)
   const singularText = "boundary (singular) fit: see help('isSingular')";
+  if (growth === "unbounded") messages.push(LOCAL_MESSAGE);
   if (thetaScaled.some((v, j) => s.lower[j] === 0 && v < control.singular.tol)) {
     if (control.singular.action === "stop") throw new Error(singularText);
     if (control.singular.action === "message") messages.push(singularText);
