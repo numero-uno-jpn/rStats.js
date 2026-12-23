@@ -1,0 +1,6 @@
+import * as O from './or.mjs';
+const lib=await import('../lib/new.mjs');const mid=await import('../lib/mid.mjs');
+const sd=1078;const u=O.rng(sd*977+3),g=O.gauss(u);const ri=(a,b)=>a+Math.floor(u()*(b-a+1));const m=4;ri(0,4);const[p,d,q,P,D,Q]=[2,1,1,0,1,0];const dl=O.deltaOf(d,D,m),nd=5,n=nd+ri(24,60);
+const th=-.9+1.2*u(),TH=0,ph=-.5+1.2*u();const e=Array.from({length:n+40},g);let y=[],w=0;const dr=u()<.3?ri(1,4)*.1:0;for(let t=0;t<n;t++){const i=t+40;w=ph*w+e[i]+th*e[i-1]+dr;if(t<nd)y.push(3*g());else{let v=w;for(let k=0;k<nd;k++)v+=dl[k]*y[t-k-1];y.push(v)}}
+for(const dec of [6,3,2]){const z=y.map(v=>+v.toFixed(dec));console.log('dec',dec,n);if(dec==2)console.log(JSON.stringify(z));for(const L of [0,200,300,400,1000,5000]){const f=lib.arima(z.map(v=>+(v+L).toFixed(dec)),{order:[2,1,1],seasonal:{order:[0,1,0],period:4}});const r=lib.predictArima(f,4);const S=O.setup(z,1,1,4);const x=O.evalAt(S,f.model.phi,f.model.theta,z);
+console.log(L,f.coef.map(v=>v.toFixed(3)).join(' '),'se',f.varCoef.map((r,i)=>Math.sqrt(r[i]).toFixed(3)).join(' '),'ll',f.loglik.toFixed(4),'direct',x.ll.toFixed(4),'aic',f.aic.toFixed(3),'fc',r.pred.map(v=>(v-L).toFixed(3)).join(' '),'se',r.se.map(v=>v.toFixed(3)).join(' '))}}
