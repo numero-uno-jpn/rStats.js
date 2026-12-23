@@ -24,3 +24,4 @@
 - F6 PI for large shifts: fixed (closed forms above |d| = 8: probit normal, cloglog/loglog logistic).
 - F7 PI of NaN limits: fixed (NaN).
 - new, found while fixing F4: Monte Carlo p-value ignored the weights (weights all 3, B = 20000: p = 0; the expanded data: 0.069): fixed (hypergeometric counts of the copies; unit weights keep R's stream).
+- F2 mantelhaenTest exact underflow: fixed (convolution in logs when a density value is below 1e-280; same bits otherwise).
