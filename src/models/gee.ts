@@ -706,14 +706,17 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   if (typeof options.weights === "string") extras.push(options.weights);
   if (typeof options.offset === "string") extras.push(options.offset);
   else if (options.offset !== undefined) addVectorColumn("offset", options.offset);
-  const d = design(parsedMean, frameData as DataFrame, {
+  const designOptions = {
     extraVariables: extras, ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.levels === undefined ? {} : { levels: options.levels, anyResponse: true }),
-  });
+  };
+  // a level of `levels` without rows has no column, as in lm (R's drop.unused.levels)
+  const d = design(parsedMean, frameData as DataFrame, { ...designOptions, dropUnusedLevels: true });
   if (d.terms.response >= 0 && d.y === undefined) {
     // a response with levels given (1.46.0): a factor of two levels, the first 0 (R's binomial factor response); any
     // other response that is not numeric is the error it was
-    const rv = d.frame.variables[d.terms.response]!;
+    // (the response keeps both values of its levels, also when the data hold only one of them)
+    const rv = (options.levels === undefined ? d : design(parsedMean, frameData as DataFrame, designOptions)).frame.variables[d.terms.response]!;
     const name = d.terms.variables[d.terms.response]!;
     if (rv.kind !== "factor" || options.levels === undefined || !Object.hasOwn(options.levels, name)) throw new TypeError("the response must be numeric");
     const fam = typeof options.family === "string" ? options.family : (options.family?.family ?? "gaussian");

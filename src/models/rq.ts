@@ -781,6 +781,8 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame:
     ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
+    // a level of `levels` without rows has no column, as in lm (R's drop.unused.levels)
+    dropUnusedLevels: true,
   });
   if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rq");
   if (d.y === undefined) throw new TypeError("the formula must have a numeric response");

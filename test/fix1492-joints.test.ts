@@ -99,3 +99,28 @@ describe("K6: survfit's error for cluster()", () => {
     expect(() => R.survfit("Surv(t, st) ~ g + cluster(g)", data)).toThrow("survfit does not take a cluster() term (coxph and survreg do)");
   });
 });
+
+describe("R2-4 and K2: a declared level without rows", () => {
+  const data = { x: d.x, g: d.g, y: d.y, id: idx.map((i) => i >> 2), b: idx.map((i) => (Math.sin(i * 1.7) + Math.sin(i * 3.9) > 0 ? "yes" : "no")) };
+  const levels = { g: ["a", "b", "c", "zz"] };
+  const nd = { x: [1, 2, 3], g: ["a", "b", "c"] };
+  it("rq: as without the level", () => {
+    const a = R.rq("y ~ x + g", data);
+    const e = R.rq("y ~ x + g", data, { levels });
+    expect(e.coefficients).toEqual(a.coefficients);
+    expect(R.rqPredict(e, nd)).toEqual(R.rqPredict(a, nd));
+    expect(() => R.rqPredict(e, { x: [1], g: ["zz"] })).toThrow("new level zz");
+  });
+  it("geeglm: as without the level", () => {
+    const a = R.geeglm("y ~ x + g", data, { id: "id" });
+    const e = R.geeglm("y ~ x + g", data, { id: "id", levels });
+    expect(e.coefficients).toEqual(a.coefficients);
+    expect(R.geePredict(e, { newdata: nd })).toEqual(R.geePredict(a, { newdata: nd }));
+    expect(() => R.geePredict(e, { newdata: { x: [1], g: ["zz"] } })).toThrow("new level zz");
+  });
+  it("geeglm: the levels of the response are kept", () => {
+    const e = R.geeglm("b ~ x + g", data, { id: "id", family: "binomial", levels: { ...levels, b: ["no", "yes"] } });
+    const a = R.geeglm("b ~ x + g", { ...data, b: data.b.map((v) => (v === "yes" ? 1 : 0)) }, { id: "id", family: "binomial" });
+    expect(e.coefficients).toEqual(a.coefficients);
+  });
+});
