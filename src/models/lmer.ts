@@ -271,6 +271,8 @@ const EXACT_FIT_ERROR =
 
 /** A column of X whose part outside the columns before it is below this times its norm: the fit is on an orthogonal basis */
 const FAR_FIXED = 1e-4;
+/** An element of θ this times the largest on the orthogonal bases is minimised again on the bases */
+const EXTRAPOLATED = 30;
 
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
 const UNBOUNDED_ERROR =
@@ -845,7 +847,10 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     // the boundary, since the degrees of freedom next to it are those of no estimate)
     else if (every !== undefined && far === undefined && at !== undefined) {
       const large = at.theta.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-      const near = at.theta.map((v, j) => s.lower[j] === 0 && Math.abs(v) < 1e-3 * large);
+      // (beside an intercept extrapolated far from the data the criterion is flat along a line in θ, and the minimisation
+      // in the columns as given stops early on it, at a point that depends on the unit of y)
+      if (minimum!.theta.some((v) => Math.abs(v) > EXTRAPOLATED * large)) minimiseFrom(at.theta, at.f);
+      const near = at.theta.map((v, j) => s.lower[j] === 0 && Math.abs(v) < 0.1 * large);
       if (near.some(Boolean) && !onBoundary(s, minimum!.theta)) {
         const kept = [minimum, at, bases] as const;
         minimiseFrom(at.theta, at.f + 1e-9 * Math.max(1, Math.abs(at.f)));
