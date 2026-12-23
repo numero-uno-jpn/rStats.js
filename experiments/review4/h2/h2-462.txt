@@ -1,0 +1,10 @@
+R version 4.6.2 (2026-10-29) 
+ d interval 1.5 4.5 level 0.9609375 p 0.0078125 
+-d interval 1.0 4.5 level 0.9785156 p 0.0078125 
+ d interval 0 2 level 0.9753723 p 0.046875 
+-d interval 0 2 level 0.9746094 p 0.046875 
+ d interval -0.5  4.0 level 0.9765625 p 0.125 
+-d interval -0.5  4.0 level 0.9765625 p 0.125 
+ d interval 1 5 level 0.9609375 p 0.0234375 
+-d interval 0.5 4.5 level 0.9570312 p 0.0234375 
+p at 0.25: 0.5558472 
