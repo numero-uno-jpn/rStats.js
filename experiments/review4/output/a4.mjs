@@ -1,0 +1,17 @@
+import {N,O,t,both} from './h.mjs';
+const F=(name,g,fo={})=>both(name,L=>L.format(g(L),fo));
+const yi=[.1,.3,-.2,.5,.4,.05,.6],vi=[.02,.05,.04,.03,.06,.02,.05],m=[1,2,3,4,5,6,7.5],m2=[1,0,1,0,1,1,0];
+F('rma REML t',L=>L.rma(yi,vi,{test:'t',level:90}));
+F('rma knha mods',L=>L.rma(yi,vi,{test:'knha',mods:m.map((v,i)=>[v,m2[i]])}));
+F('rma mods z',L=>L.rma(yi,vi,{mods:m}));
+F('rma FE',L=>L.rma(yi,vi,{method:'FE'}));
+F('metagen k2',L=>L.metagen([.1,.5],[.1,.2],{sm:'OR',studlab:['A','B']}));
+F('metagen or',L=>L.metagen(yi,vi.map(Math.sqrt),{sm:'OR'}));
+F('metabias',L=>L.metabias(L.metagen(yi,vi.map(Math.sqrt)),{kMin:3}));
+const y=Array.from({length:60},(_,i)=>10+Math.sin(i)+.3*Math.sin(7*i*i)+i*.02);
+F('arima fixed',L=>L.arima(y,{order:[2,0,1],fixed:[NaN,0,NaN,NaN]}));
+console.log(JSON.stringify((({coef,coefNames,varCoef,mask})=>({coef,coefNames,varCoef,mask}))(t(()=>N.arima(y,{order:[2,0,1],fixed:[NaN,0,NaN,NaN]})))));
+F('arima xreg',L=>L.arima(y,{order:[1,1,0],xreg:y.map((_,i)=>[i%3,Math.cos(i)])}));
+F('multinom',L=>L.multinom('g~x',{g:['a','b','c','a','b','c','a','c','b','b','a','c'],x:[1,2,3,2,1,4,1,3,3,2,2,2.5]}));
+F('multinom S',L=>L.multinomSummary(L.multinom('g~x',{g:['a','b','c','a','b','c','a','c','b','b','a','c'],x:[1,2,3,2,1,4,1,3,3,2,2,2.5]})));
+F('aov err',L=>L.aovSummary(L.aov('y~t+Error(s)',{y:[5,6,7,5,6.5,8,4,6,6,5,7,9],t:['a','b','c','a','b','c','a','b','c','a','b','c'],s:['1','1','1','2','2','2','3','3','3','4','4','4']})));

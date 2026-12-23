@@ -1,0 +1,16 @@
+import {N,O,both,t} from './h.mjs';import {xlsx} from './xl.mjs';
+const sh=(f,o)=>L=>{const r=L.readXlsx(f,o);return JSON.stringify([r.data,r.columns.map(c=>c.name+':'+c.type),r.warnings])};
+const S=(...v)=>v.map(x=>`<c t="s"><v>${x}</v></c>`).join(''),n=(...v)=>v.map(x=>`<c><v>${x}</v></c>`).join('');
+const f1=xlsx({sheets:[{name:'Chart1',type:'chartsheet'},{name:"John's",xml:`<row>${S(0,1,2)}</row><row>${n(1,2)}${S(3)}</row><row r="5">${n(4,5,6)}</row><row>${n(7,8,9)}</row>`},{name:'Z',xml:`<row r="3">${S(0)}</row><row>${n(5)}</row>`}],sst:['a','b','a','x_x000D_\ny_x005F_x0041_ _x00e9_ _x41_']});
+both('sheets',L=>JSON.stringify(L.excelSheets(f1)));
+both('first',sh(f1));both('s2',sh(f1,{sheet:2}));both('s3',sh(f1,{sheet:'Z'}));both('range',sh(f1,{range:"'John''s'!A1:C2"}));both('range2',sh(f1,{range:"John's!A1:C2"}));
+both('names skip',sh(f1,{sheet:2,colNames:['p','q'],colTypes:['numeric','skip','text'],skip:1}));
+both('names full skip',sh(f1,{sheet:2,colNames:['p','q','r'],colTypes:['numeric','skip','text'],skip:1}));
+both('dup',sh(f1,{sheet:2,colNames:['p','p',''],skip:1}));
+both('dup skip',sh(f1,{sheet:2,colNames:['p','p'],colTypes:['numeric','skip','text'],skip:1}));
+both('hdr skip',sh(f1,{sheet:2,colTypes:['numeric','skip','text']}));
+const fm=['0.00_D_M','_P_t_s0','yyyy\\-mm\\-dd','[$-411]ggge"年"m"月"d"日"','#,##0_);[Red]\\(#,##0\\)','_-* #,##0.00\\ _€_-','0" days"','[h]:mm','[hh]:mm:ss','mm:ss','h:mm AM/PM','0.0\\s','_(* #,##0_)','yyyy"_"mm','yy_-m','*d0','_"yyyy','m/d;@','[ss]','[mm]','"d"0','0\\"d','d"\\"','\\\\d','General"m"','[>100]0;d','aaa','mmm'];
+const f2=xlsx({fmts:fm,sheets:[{name:'A',xml:`<row>${fm.map((_,i)=>`<c t="inlineStr"><is><t>c${i}</t></is></c>`).join('')}</row><row>${fm.map((_,i)=>`<c s="${i+1}"><v>1.5</v></c>`).join('')}</row>`}]});
+const a=N.readXlsx(f2).columns,b=O.readXlsx(f2).columns;fm.forEach((c,i)=>console.log(c.padEnd(34),a[i].type,b[i].type===a[i].type?'':'old '+b[i].type));
+const f3=xlsx({sst:['h','<r><t>a_x00</t></r><r><t>41_</t></r>'],sheets:[{name:'A',xml:`<row r="1">${S(0)}<c t="str"><f>x</f><v>k_x0041_</v></c><c t="inlineStr"><is><t>q_x0042_</t></is></c></row><row r="2">${S(1)}<c t="str"><f>x</f><v>_x000D_z</v></c><c t="d"><v>2020-01-02</v></c></row>`}]});
+both('esc',sh(f3)); both('na',sh(f3,{na:['A','\rz']}));

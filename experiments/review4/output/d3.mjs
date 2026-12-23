@@ -1,0 +1,4 @@
+import {N,O,both,t} from './h.mjs';import {sav} from './sav.mjs';
+const mk=(o)=>sav({vars:[{name:'V1',type:16},{name:'N',type:0}],rows:[['abé',1]],...o});
+for(const encName of ['windows-31j','x-sjis','ISO-8859-1','iso-8859-15','latin1','us-ascii','ASCII','windows-1250','ks_c_5601-1987','EUC-KR','GB18030','gb2312','big5','UTF8','utf8','CP1252','cp1252','windows-1252','macintosh','ISO_8859-1','ibm850','koi8-r','SHIFT_JIS','Shift-JIS','EUC-JP','unicode','Windows-1252 ','ANSI_X3.4-1968','CP1250','CP949','CP936','CP950']) {const g=L=>{const r=L.readSav(mk({encName}));return JSON.stringify([r.data.V1,r.encoding,r.warnings])};const a=t(()=>g(N)),b=t(()=>g(O));console.log(encName,'|',a.slice(0,170),'|',b.slice(0,120))}
+for(const code of [1,4,437,850,20127,28591,1361,1250,936,949]){const g=L=>{const r=L.readSav(mk({code}));return JSON.stringify([r.data.V1,r.encoding])};console.log(code,t(()=>g(N)).slice(0,150),'|',t(()=>g(O)).slice(0,150))}
