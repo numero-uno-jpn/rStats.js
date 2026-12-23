@@ -275,7 +275,21 @@ describe("profile, confint, predict, sparse and the boundaries (experiment 3)", 
     const pr = profileRmaMv(f, { rho: 1 }), rp = O.spProfRho.value;
     expect(rel(pr.x, rp.x, 1)).toBeLessThan(1e-5);
     expect(rel(profileRmaMv(f, { rho: 1, steps: arr(rp.x) }).ll, rp.ll, 1)).toBeLessThan(1e-8);
-    expect(rel(profileRmaMv(f, { tau2: 1, steps: arr(O.spProfTau.value.x) }).ll, O.spProfTau.value.ll, 1)).toBeLessThan(1e-8);
+    // metafor's profile of tau2 is not the maximum at two of its 20 points: the range 0 (no correlation) has a higher
+    // likelihood there, by the formula of the restricted likelihood of independent estimates
+    const st = arr(O.spProfTau.value.x), mine = profileRmaMv(f, { tau2: 1, steps: st }).ll, theirs = arr(O.spProfTau.value.ll);
+    expect(new Set(arr(sd.x).map((x, i) => `${x} ${sd.y[i]}`)).size).toBe(sd.yi.length);
+    const independent = (t: number): number => {
+      const y = arr(sd.yi), w = arr(sd.vi).map((v) => 1 / (v + t)), sw = w.reduce((q, v) => q + v, 0), mu = w.reduce((q, v, i) => q + v * y[i]!, 0) / sw, k = w.length;
+      return -0.5 * ((k - 1) * Math.log(2 * Math.PI) - Math.log(k) - w.reduce((q, v) => q + Math.log(v), 0) + Math.log(sw) + w.reduce((q, v, i) => q + v * (y[i]! - mu) ** 2, 0));
+    };
+    const higher = mine.map((v, i) => i).filter((i) => Math.abs(mine[i]! - theirs[i]!) > 1e-7);
+    expect(higher.length).toBe(2);
+    mine.forEach((v, i) => {
+      if (!higher.includes(i)) return expect(Math.abs(v - theirs[i]!)).toBeLessThan(1e-8 * Math.abs(theirs[i]!));
+      expect(v).toBeGreaterThan(theirs[i]! + 0.02);
+      expect(Math.abs(v - independent(st[i]!))).toBeLessThan(1e-8);
+    });
     // R's interval [est / 10, 10 est] is the end of its search: the profile is above the cut there; rStats.js goes on
     // to the bound 0 and to the root above
     const rc = arr(O.spCIrho.value);
