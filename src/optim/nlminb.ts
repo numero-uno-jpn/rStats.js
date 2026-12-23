@@ -398,6 +398,8 @@ function improve(first: Run, objective: (x: number[]) => number, options: Nlminb
     if (large) from = next.atStart / by;
     best = {
       ...next.result,
+      // (a search begun after a failure that ends at a limit: the failure is what there is to say)
+      ...(best.convergence === 1 && next.result.convergence === 1 ? { message: best.message } : {}),
       objective: value,
       iterations: best.iterations + next.result.iterations,
       evaluations: [best.evaluations[0] + next.result.evaluations[0], best.evaluations[1] + next.result.evaluations[1]],

@@ -48,3 +48,8 @@ In order of work. Base 6e494d099. Every fault was reproduced on the base before 
 - D1, D2, D3, D5, D6 fixed. R gives -Inf for D5 and a number for D6 (j7c.txt): not imitated. D7: differences.md. D8 left: the
   negative sd, scale and df give what R gives (-Inf, j7c.txt), and so do the ends with rate 0 and Infinity (NaN).
 - j7.R stopped at drop.square with one predictor (R refuses it); the rest is j7b.R.
+- Existing tests that changed: optim131edge (above); simple (pweibull: 30 cases where R gives -Inf are a known difference,
+  each checked against shape log(q / scale)); extradist (mean of F for df2 <= 2: a known difference, Infinity).
+- Bits, old against new, where there was no fault: loess (800 fits, both families and surfaces), se, anova, ppr, sample, pmvt,
+  pbvnorm, qf, besselJ, Y, I (30000 each): no difference. loessSmooth: 5 of 200, the last x (RS3). nlminb: 16 problems of
+  500 starts, the same but for 19 starts of Beale's function that had stopped short (objective 0.015 lower now).

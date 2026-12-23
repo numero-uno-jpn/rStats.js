@@ -162,6 +162,8 @@ htestSuite({
     if (a.distribution === "binom" && a.prob === "1" && (field === "skewness" || field === "kurtosis") && Number.isNaN(actual)) {
       return "a point mass has no skewness or kurtosis (R's closed forms divide by the variance 0)";
     }
+    // the integral of the mean diverges to Infinity (1.49.2)
+    if (a.distribution === "f" && field === "mean" && num(a.df2 as string) <= 2 && actual === Infinity) return "the mean of F for df2 <= 2 is Infinity";
     const r = summaryRef.get(JSON.stringify(a))?.[field];
     return r !== undefined && Math.abs(actual - num(r)) <= 3e-14 * Math.abs(num(r)) ? "R's raw-moment formulas cancel (agrees with mpmath)" : undefined;
   },
