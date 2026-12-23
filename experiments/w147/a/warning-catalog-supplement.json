@@ -1651,7 +1651,7 @@
     },
     {
       "file": "src/smoothing/loess.ts",
-      "line": 561,
+      "line": 896,
       "function": "loess",
       "kind": "literal",
       "text": "no observation has a positive weight near some points: their fitted values are NaN",
