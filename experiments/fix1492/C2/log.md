@@ -9,3 +9,11 @@
 - surv group 2: test/fix1492-surv-survreg.test.ts, 10 tests failed before the change (with stype 2 replaced by stype 1: non-integer weights with stype 2 are not supported). survfit id weights, survregPredict robust seFit, extreme response, seRmean overflow: fixed.
 - R experiment 01-surv: tmerge cumevent/strings confirmed R's behaviour (both faults fixed to match). survfit robust se(rmean) depends on the weights' scale in R too (0.9096, 1.2864, 2.8764, the numbers of this library): not a fault (surv S5). 6 new tests failed before (tmerge).
 - frailty group: test/fix1492-surv-frailty.test.ts, 13 tests failed before. Fixed: theta = 0 information, aliased columns, options and checks.
+- N2 (unverified/models2: robust survfit with ctype 2, stype 1): OPEN, needs the user's decision. Confirmed by the
+  numeric derivative: the IJ standard error of S does not depend on ctype, and this library reports S times it, with
+  limits from the survival-scale SE used as a log-scale one. But R 4.6.2 does exactly this (03-ctype.txt: std.err with
+  logse TRUE is the survival-scale 0.10942 again, lower[2] 0.46960416 = ours), D0633 describes it, and
+  test/survival2.test.ts ("uses the standard error of survival for robust stype 2 limits", fhRobust) expects these
+  numbers, so the item stopped here (rule 4). The change would be, in models/survival.ts:
+  `seLog = stype===1 ? (S===0?NaN:robustS/S) : robustH; seS = stype===1 ? robustS : S*robustH` (no ctype branch).
+- coxmeAnova: test/fix1492-surv-coxme.test.ts, 5 tests failed before. Fixed: strata, rows, comparison of different rows. coxme offset (F1/A2): done by block A.

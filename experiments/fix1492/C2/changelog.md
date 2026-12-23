@@ -13,3 +13,6 @@
 - `coxph`: frailty fit with theta = 0 (also when REML finds no heterogeneity): returned standard errors, coefficient df and tests inflated by the frailty block; now those of the model without the term.
 - `coxph`: frailty fit with a constant or collinear covariate: returned all coefficients 0, df -1.7e291, or se Infinity, without warning; now the aliased coefficient NaN, the rest as without it (as coxph).
 - `coxph`: frailty fit: confLevel outside (0,1), init, control, cluster(), start >= stop, event at Infinity: returned NaN limits, ignored options, or a fit; now errors.
+- `coxmeAnova`: one fit with strata(): returned intermediate rows refitted without strata: wrong loglik, negative chisq; now refits stratified.
+- `coxmeAnova`: one fit, a later term with missing values: returned smaller models on more rows: negative chisq; now all on the rows of the fit.
+- `coxmeAnova`: several fits on different rows: returned a p-value; now an error.

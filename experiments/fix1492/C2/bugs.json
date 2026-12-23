@@ -88,5 +88,23 @@
   "severity": "medium",
   "area": "cox",
   "en": "coxph: frailty fit: confLevel outside (0,1), init, control, cluster(), start >= stop, event at Infinity, returned NaN limits, ignored options, or a fit; now errors."
+ },
+ {
+  "item": "coxme-again A3",
+  "severity": "high",
+  "area": "coxme",
+  "en": "coxmeAnova: one fit with strata(), returned intermediate rows refitted without strata: wrong loglik, negative chisq; now refits stratified."
+ },
+ {
+  "item": "coxme F2, again A4",
+  "severity": "high",
+  "area": "coxme",
+  "en": "coxmeAnova: one fit, a later term with missing values, returned smaller models on more rows: negative chisq; now all on the rows of the fit."
+ },
+ {
+  "item": "coxme F6, again A8",
+  "severity": "medium",
+  "area": "coxme",
+  "en": "coxmeAnova: several fits on different rows, returned a p-value; now an error."
  }
 ]

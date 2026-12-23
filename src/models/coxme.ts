@@ -1171,11 +1171,12 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     result.varUnits = { unit: Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Vfull[q + a]![q + b]! * mant[a]! * mant[b]!)), exp: e.map((v) => -v) };
   }
   // the pieces of the formula, for the refits of anova
-  const strataTerms = (fixed === undefined ? [] : f.termLabels.filter((l) => /^strata\(/.test(l)));
+  // (the strata() terms are not among the term labels: they are those the frame took out, crossed into one call)
+  const strataTerms = f.strataCall === undefined ? [] : [deparseExpr(f.strataCall)];
   attachSurvInfo(result, f);
   result.formulaParts = {
     lhs: deparseExpr(lhs),
-    fixedTerms: f.termLabels.filter((l) => !/^strata\(/.test(l)),
+    fixedTerms: f.termLabels.filter((l) => !/^strata\([^)]*\)$/.test(l)),
     strataTerms,
     bars: bars.map((bar) => `(${deparseFormula(bar)})`),
     data,
@@ -1252,6 +1253,17 @@ export interface CoxmeAnovaResult extends DataUsageResult {
 
 type CoxphLike = Pick<CoxphFormulaResult, "loglik" | "coefficients" | "formula">;
 
+/** The data (and weights given as an array) of a fit cut to the rows it used; as given when it used them all */
+function keepRows(data: DataFrame, options: CoxmeOptions, rows: readonly number[]): { data: DataFrame; options: CoxmeOptions } {
+  const n = Math.max(0, ...Object.values(data).map((c) => (typeof c === "string" ? 0 : (c as ArrayLike<unknown>).length ?? 0)));
+  if (rows.length === n) return { data, options };
+  const cut = (c: ArrayLike<unknown>): unknown[] => rows.map((i) => c[i]);
+  const sub = Object.fromEntries(Object.entries(data).map(([k, c]) =>
+    [k, typeof c !== "string" && (c as ArrayLike<unknown>).length === n ? cut(c as ArrayLike<unknown>) : c])) as DataFrame;
+  const w = options.weights;
+  return { data: sub, options: w === undefined || typeof w === "string" ? options : { ...options, weights: cut(w as ArrayLike<unknown>) as number[] } };
+}
+
 const isCoxme = (f: unknown): f is CoxmeResult => typeof f === "object" && f !== null && "varCorr" in f && "ranef" in f;
 
 /**
@@ -1295,7 +1307,10 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
     const rows: CoxmeAnovaRow[] = [row("NULL", fit.loglik[0], undefined, 0)];
     let prev = { loglik: fit.loglik[0], df: 0 };
     const refitWarnings: string[] = fit.warnings.slice();
-    const { lhs, fixedTerms, strataTerms, bars, data, options } = pieces;
+    const { lhs, fixedTerms, strataTerms, bars } = pieces;
+    // the smaller models are fitted to the rows of the fit: fitted to the data as given they would also use the rows
+    // dropped for a value missing in a later term, and their likelihoods could not be compared
+    const { data, options } = keepRows(pieces.data, pieces.options, fit.rows);
     let cols = 0;
     fixedTerms.forEach((term, k) => {
       const formula = `${lhs} ~ ${[...fixedTerms.slice(0, k + 1), ...offsetTerms(fit.formula), ...strataTerms, ...bars].join(" + ")}`;
@@ -1310,6 +1325,15 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
   }
   const ll = (f: CoxmeResult | CoxphLike): { loglik: number; df: number } =>
     isCoxme(f) ? { loglik: f.loglik[1], df: f.df[0] } : { loglik: f.loglik[f.loglik.length - 1]!, df: f.coefficients.filter((c) => !Number.isNaN(c)).length };
+  // likelihoods of different data cannot be compared: the numbers of rows and events, and for coxme fits of one data
+  // object the rows themselves
+  const [first] = fits;
+  for (const f of fits) {
+    const data = isCoxme(f) && isCoxme(first!) && f.formulaParts?.data === first.formulaParts?.data;
+    if (f.n !== first!.n || f.nevent !== first!.nevent || (data && f.rows.some((r, i) => r !== first!.rows[i]))) {
+      throw new RangeError("coxmeAnova: the fits must use the same rows of the same data (a row with a missing value in one model's terms only is dropped from that fit)");
+    }
+  }
   const rows: CoxmeAnovaRow[] = [];
   let prev: { loglik: number; df: number } | undefined;
   fits.forEach((f, i) => {
