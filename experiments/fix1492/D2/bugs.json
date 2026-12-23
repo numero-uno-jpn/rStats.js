@@ -1,0 +1,98 @@
+[
+ {
+  "item": "1a survfit ctype 2 stype 1",
+  "severity": "high",
+  "area": "survival",
+  "en": "survfit with a robust variance, ctype 2 and stype 1 gave too narrow limits (S multiplied twice)."
+ },
+ {
+  "item": "1b btm empty contests",
+  "severity": "medium",
+  "area": "regression",
+  "en": "btm with random effects failed on a contest without an outcome."
+ },
+ {
+  "item": "survdiff rho",
+  "severity": "low",
+  "area": "survival",
+  "en": "The survdiff result did not record rho."
+ },
+ {
+  "item": "models2 N1",
+  "severity": "high",
+  "area": "meta",
+  "en": "rmaMv with UN, HCS or HAR could stop short of the maximum without a warning."
+ },
+ {
+  "item": "models2 N10",
+  "severity": "low",
+  "area": "meta",
+  "en": "baujat ignored the study labels."
+ },
+ {
+  "item": "models2 N11",
+  "severity": "low",
+  "area": "meta",
+  "en": "netconnection and netposet accepted vectors or rows of unequal length."
+ },
+ {
+  "item": "metaanalysis F3",
+  "severity": "medium",
+  "area": "regression",
+  "en": "lm influence measures were wrong or NaN for a tiny response."
+ },
+ {
+  "item": "metaanalysis F7",
+  "severity": "low",
+  "area": "regression",
+  "en": "isInfluential.dfbetas was false where dfbetas is NaN."
+ },
+ {
+  "item": "metaanalysis F5",
+  "severity": "medium",
+  "area": "meta",
+  "en": "rma EE/FE with a zero variance returned NaN without a message."
+ },
+ {
+  "item": "models-robust 3",
+  "severity": "high",
+  "area": "regression",
+  "en": "rq rank intervals were wrong at small responses or large covariates."
+ },
+ {
+  "item": "surv S4/S7",
+  "severity": "medium",
+  "area": "survival",
+  "en": "crr could diverge, and its time grew as n^4."
+ },
+ {
+  "item": "cat F3",
+  "severity": "medium",
+  "area": "regression",
+  "en": "clm failed with a call in nominal."
+ },
+ {
+  "item": "surv N9",
+  "severity": "medium",
+  "area": "survival",
+  "en": "coxphResiduals was wrong for covariates near 1e+-200."
+ },
+ {
+  "item": "surv S3",
+  "severity": "medium",
+  "area": "survival",
+  "en": "survreg read interval2 (0, u] as left censored for location-scale distributions."
+ },
+ {
+  "item": "models-robust 6",
+  "severity": "medium",
+  "area": "regression",
+  "en": "rq method fn failed on tied integer data."
+ },
+ {
+  "item": "models-robust F12",
+  "severity": "medium",
+  "area": "regression",
+  "en": "SSlogis had no start for decreasing data."
+ }
+]

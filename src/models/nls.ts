@@ -281,7 +281,8 @@ function initialValue(name: string, x: number[], y: number[]): number {
     return Math.abs(x[best]!) > 0 ? Math.abs(x[best]!) : 1e-6 * range;
   }
   if (name === "xmid" || name === "c0") return (xMin + xMax) / 2;
-  if (name === "scal") return range / 4;
+  // (a logistic that falls has a negative scal: with the sign of a rise the iterations failed, 1.49.2)
+  if (name === "scal") return (linearTrend(x, y)?.slope ?? 0) < 0 ? -range / 4 : range / 4;
   // the rates (as their logs) and b3 fit data whose x spans about 9.5 (11.75 for SSbiexp, 23.75 for SSfol's time):
   // they move with the scale of x, so that the start has the same shape whatever the unit of x (1.31.0)
   const logRate = (value: number, reference: number): number => value - Math.log(range / reference);
