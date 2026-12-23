@@ -1,0 +1,8 @@
+[
+  {"item": "S1/S5", "severity": "high", "area": "mixed", "en": "lmer returned a fit with a residual standard deviation of 1e-9 for a response fitted exactly by the fixed and random effects when the covariate was far from 0, and an error at the origin."},
+  {"item": "S8", "severity": "medium", "area": "mixed", "en": "lmer gave the error \"decreases without bound\" for some small weighted models whose criterion has a proper minimum below its values at large theta."},
+  {"item": "S2", "severity": "high", "area": "mixed", "en": "confintGlmer's profile limits of fixed effects, standard deviations and correlations were too narrow, or NaN, where the profile has a second minimum or the fit is singular."},
+  {"item": "S3", "severity": "high", "area": "mixed", "en": "confintLmer's profile limits were too narrow where the profile has two minima."},
+  {"item": "S4", "severity": "medium", "area": "mixed", "en": "confintLmer took a minute and more on some small models with a correlated random intercept and slope."},
+  {"item": "S6", "severity": "medium", "area": "mixed", "en": "lmer missed a lower minimum with several scalar random effects where one term hides another."}
+]
