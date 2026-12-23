@@ -16,3 +16,23 @@ What this changes against Q13: there, two spellings of one space of functions ha
 
 ### In order
 - First draft: 2b also asked that the columns of the mediator model stay. That refused bmi ~ X + w with Y ~ X + bmi + h and the like, which 1.49.1, mid and the column all answer alike; narrowed to the case with two answers.
+
+## Item 1, the tests of Q13 (rule 4)
+The definition contradicts expected values of test/fix1492-q13-causal.test.ts: that file puts M and pre in one group beside I(M - pre), as if holding the one or the other were the same effect. Commit 298c7be31 had edited those groups; that breaks the rule "never edit an existing expected value", so the file was put back (0bec81f96) and the edit is only a proposal, q13-tests.patch. With the file as it was, 3 of its tests fail. The decision is open.
+
+## Item 2 (O3, O4): clmConfint with a scale part
+- Rule: a finite limit is a point whose statistic, minimised from several starts (both neighbours on the profile, the fit, the null of the scale part, a continuation in 16 short steps), is the level. Without a scale part the path is the old one.
+- clm-lr.mjs (own multi-start likelihood), seeds 1 to 330, about 306 sets, 1632 limits, before -> after: jumps reported where there is none 15 -> 2 (seeds 117 and 170, limit at 0: probably real, nearer to 0 than the step of the check; not proved); NaN 407 -> 418 (most are fits that did not converge; the added ones were false jumps); time 17 s -> 51 s, slowest set 2.1 s -> 8.8 s (seed 103, n 34).
+- clmcase2, x lower 0.0746 -> -0.58795; clmcase, g upper 4.0399 -> 5.9491; clmcase2, g: "jumps" at -99.03 -> no finite limits, no jump.
+- n = 200: no scale, same bits; scale ~ g 72 -> 355 ms, ~ x + g 134 -> 379 ms against mid, same bits.
+- clmm and polr do not share the code.
+- test/fix1492-q17-clm.test.ts: 4 of 4 fail on the code before, pass on the new.
+
+## Item 3
+- O7: repaired and tested, but NOT in the tree: test/issue312.test.ts expects the two errors ("'p1' cannot be determined when 'p2' is 0", "'p2' cannot be determined when 'p1' is 1"), and fuzz1351-tests-Bpower lists R's error for p1 = 0 only. O7-proposed.patch has the fix with the changes of both tests and a new test; with it applied 23 files, 241 tests on power pass.
+- O8: documented (TSDoc of `lower`). A rule symmetric in y would leave quantreg's limits (Q11: 59 of 700 with ties, 84 of 700 without).
+- O9: the hint is back.
+
+## Item 4 (O10)
+The generated line and notOptions: null where the position takes options only gives {}. null-options.mjs, 17613 calls f(..., null) over the exports, before -> after: raw "Cannot read properties of null" and the like 5987 -> 3200; 1109 calls now answer as without options; no value changed, none lost. (Most of the calls have arguments that do not fit the function, so the rest is not a count of faults.)
+Left: positions that also take data (tTest(x, null), cor(x, null)): null there may be a missing second sample, and stays as it was.

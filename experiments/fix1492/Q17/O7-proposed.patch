@@ -1,0 +1,109 @@
+diff --git a/src/htest/power.ts b/src/htest/power.ts
+index f16e7bec3..7cd103013 100644
+--- a/src/htest/power.ts
++++ b/src/htest/power.ts
+@@ -91,7 +91,7 @@ function solveProportion(f: (x: number) => number, power: number, lower: number,
+   }
+   if (found >= lower && found <= upper) return found;
+   const g = (x: number): number => f(x) - power;
+-  const first = known === upper ? 0 : 1;
++  const first = name === "p1" ? 0 : 1;
+   const nearest = (end: number): number | undefined => {
+     // from the known proportion to the end, in steps that grow from 1e-9 of the way and shrink again to the other end
+     let before = NaN, at = known;
+@@ -379,7 +379,7 @@ export interface PowerPropTestResult {
+  * @param options See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.
+  * @returns See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between
+  * `p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always; one on the other side of the known proportion
+- * comes with R's warning (R gives it for `p2` above 1 only).
++ * comes with R's warning (R gives it for `p2` above 1 only, and has an error for `p1` with `p2` = 0 and `p2` with `p1` = 1).
+  * @throws RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`
+  * above 1 without a warning), or for an invalid option.
+  *
+@@ -437,12 +437,9 @@ export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTest
+       if (p1 === p2) throw new RangeError("'n' cannot be determined when 'p1' equals 'p2': the power does not depend on it");
+       n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!), target, 1, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
+     } else if (isUnknown(p1)) {
+-      // p1 is searched in [0, p2]: with p2 = 0 that is a point (R and before #312: "lower < upper is not fulfilled")
+-      if (p2 === 0) throw new RangeError("'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2");
++      // (p1 is searched in [0, p2]: with p2 = 0 that is a point, an error in R, and the one above p2 is returned)
+       p1 = solveProportion((x) => powerOf(n!, x, p2!, sigLevel!), target, 0, p2!, p2!, "p1", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
+     } else if (isUnknown(p2)) {
+-      // p2 is searched in [p1, 1]: with p1 = 1 that is a point (as for p1 above)
+-      if (p1 === 1) throw new RangeError("'p2' cannot be determined when 'p1' is 1: no p2 in [p1, 1] differs from p1");
+       p2 = solveProportion((x) => powerOf(n!, p1!, x, sigLevel!), target, p1, 1, p1, "p2", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
+     } else {
+       sigLevel = solveLevel((x) => powerOf(n!, p1!, p2!, x), target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
+diff --git a/test/fix1492-q17-power.test.ts b/test/fix1492-q17-power.test.ts
+new file mode 100644
+index 000000000..8887af164
+--- /dev/null
++++ b/test/fix1492-q17-power.test.ts
+@@ -0,0 +1,21 @@
++// 1.49.2, round 5 O7
++import { describe, expect, it } from "vitest";
++import { powerPropTest } from "../src/index.js";
++
++describe("powerPropTest with a known proportion at its end (O7)", () => {
++  it("p1 = 1 and p2 = 0: the proportion on the other side, as for every other known one", () => {
++    // (the power is symmetric in p1 and p2, and in p and 1 - p: all four are one problem)
++    const ref = powerPropTest({ n: 20, p2: 1, power: 0.8 }).p1;
++    for (const options of [{}, { strict: true }, { alternative: "one.sided" as const }]) {
++      const a = powerPropTest({ n: 20, p1: 1, power: 0.8, ...options }), b = powerPropTest({ n: 20, p2: 0, power: 0.8, ...options });
++      if (Object.keys(options).length === 0) expect(a.p2).toBeCloseTo(ref, 4);
++      expect(a.p2 + b.p1).toBeCloseTo(1, 8);
++      expect(powerPropTest({ n: 20, p1: 1, p2: a.p2, ...options }).power).toBeCloseTo(0.8, 8);
++      expect(a.warnings).toEqual(["No p2 in [p1, 1] can be found to achieve the desired power"]);
++      expect(b.warnings).toEqual(["No p1 in [0, p2] can be found to achieve the desired power"]);
++    }
++  });
++  it("an error where no proportion has the power", () => {
++    expect(() => powerPropTest({ n: 0.1, p1: 1, power: 0.99 })).toThrow("No p2 in [0, 1]");
++  });
++});
+diff --git a/test/fuzz1351-tests-Bpower.test.ts b/test/fuzz1351-tests-Bpower.test.ts
+index 62a20496e..c45b678df 100644
+--- a/test/fuzz1351-tests-Bpower.test.ts
++++ b/test/fuzz1351-tests-Bpower.test.ts
+@@ -69,16 +69,18 @@ const smallLevel = (c: FuzzCase): boolean => {
+     compareCall({ ...c.r, value: theirs, warnings: c.r.warnings.filter((w) => !PRECISION.test(w)) }, () => ours).length === 0;
+ };
+ 
+-/** p1 = 0 and p2 solved for, an error in R: ours is a proportion that gives the power asked for back */
++/** p1 = 0 and p2 solved for, or p2 = 0 and p1, an error in R: ours is a proportion that gives the power asked for back */
+ const zeroProportion = (c: FuzzCase): boolean => {
+-  if (c.r.error === undefined || !("p1" in c.opts) || c.opts.p1 === null || num1(c.opts.p1) !== 0 || num1(c.opts.power) === null) return false;
+-  const { p2 } = CALLS[c.fn]!.call(c.input, c.opts) as { p2: number };
+-  const back = (CALLS[c.fn]!.call(c.input, { ...c.opts, p2, power: null }) as { power: number }).power;
+-  return p2 >= 0 && p2 <= 1 && Math.abs(back - num1(c.opts.power)) < 1e-3;
++  const zero = (["p1", "p2"] as const).find((k) => k in c.opts && c.opts[k] !== null && num1(c.opts[k]) === 0);
++  if (c.r.error === undefined || zero === undefined || num1(c.opts.power) === null) return false;
++  const name = zero === "p1" ? "p2" : "p1";
++  const found = (CALLS[c.fn]!.call(c.input, c.opts) as Record<string, number>)[name]!;
++  const back = (CALLS[c.fn]!.call(c.input, { ...c.opts, [name]: found, power: null }) as { power: number }).power;
++  return found >= 0 && found <= 1 && Math.abs(back - num1(c.opts.power)) < 1e-3;
+ };
+ 
+ const KNOWN: KnownFuzz[] = [
+-  { fn: "power.prop.test", when: zeroProportion, reason: "1.49.2: with p1 = 0 R's search for p2 ends in an error; rStats.js finds the root (check: it gives the power back)" },
++  { fn: "power.prop.test", when: zeroProportion, reason: "1.49.2: with p1 = 0 R's search for p2 ends in an error, with p2 = 0 that for p1; rStats.js finds the root (check: it gives the power back)" },
+   ...["power.t.test", "power.prop.test", "power.anova.test"].map((fn): KnownFuzz => ({ fn, when: smallLevel, reason: "D1631: a significance level solved for that is below 2e-4 or misses the power by more than 0.5 % is refined to the doubles; R's uniroot stops at an absolute tolerance of 1.2e-4 (check: the level gives back the power, and the other values agree)" })),
+   { fn: "power.t.test", when: sigOutsideWarned, reason: "D1467 (1.44.3 X4): a sig.level solved for outside [0, 1] warns \"No significance level [0, 1] can be found to achieve the desired power\" (power.prop.test's warning) where R warns only \"NaNs produced\"; the values agree (check: the case agrees with that warning in place of R's)" },
+   { fn: "power.t.test", when: agreesButPrecision, reason: "D0435: R's distribution functions' warnings of their own precision (\"full precision may not have been achieved in 'pnt{final}'\") are not returned, nor \"NaNs produced\" of R's search for sig.level at trial points outside (0, 1); the values agree (check: the case agrees without them)" },
+diff --git a/test/issue312.test.ts b/test/issue312.test.ts
+index 5e0be1e4e..2387396f9 100644
+--- a/test/issue312.test.ts
++++ b/test/issue312.test.ts
+@@ -3,9 +3,9 @@ import { powerPropTest } from "../src/index.js";
+ 
+ // #312: solving for p1 with p2 = 0 (or p2 with p1 = 1) passed a single-point interval to uniroot (R the same)
+ describe("powerPropTest solving for a probability at an endpoint (#312)", () => {
+-  it("p2 = 0 and p1 = 1: a RangeError that says why", () => {
+-    expect(() => powerPropTest({ n: 50, p2: 0, power: 0.8 })).toThrow("'p1' cannot be determined when 'p2' is 0");
+-    expect(() => powerPropTest({ n: 50, p1: 1, power: 0.8 })).toThrow("'p2' cannot be determined when 'p1' is 1");
++  it("p2 = 0 and p1 = 1: the proportion on the other side, with a warning (1.49.2)", () => {
++    expect(powerPropTest({ n: 50, p2: 0, power: 0.8 }).warnings).toEqual(["No p1 in [0, p2] can be found to achieve the desired power"]);
++    expect(powerPropTest({ n: 50, p1: 1, power: 0.8 }).warnings).toEqual(["No p2 in [p1, 1] can be found to achieve the desired power"]);
+   });
+ 
+   it("interior probabilities are unchanged (R 0.23316995582343609 and 0.76683004417656395)", () => {

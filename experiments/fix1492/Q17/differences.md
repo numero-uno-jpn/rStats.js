@@ -1,0 +1,3 @@
+- rqSummary, rank intervals (D0533): the limits of y at tau and of -y at 1 - tau can differ, as quantreg's (2 to 3 % of whole-number data in the review); now in the TSDoc.
+- clmConfint with a scale model: a limit that no point of the profile reaches is null with a warning. (No new comparison with R was made in Q17.)
+- Only if O7-proposed.patch is taken: powerPropTest with p2 = 0 (p1 unknown) or p1 = 1 (p2 unknown) returns the proportion on the other side with a warning; R has an error ("lower < upper is not fulfilled").
