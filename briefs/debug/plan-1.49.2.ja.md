@@ -72,3 +72,8 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
   - 同じ読み方の 3 回目より、切り口 1・2 を先に行う。
 - D2 に足す分 (again/models-metaanalysis.md と stage2/models-metaanalysis.md): 収束しない rma の REML/ML に警告がない、escalc の負の度数、confintRma の EE/FE (重大)、分散 0 の EE/FE、escalc の ±Inf、regtest、mods の typed array、drop00 の文書。lm の dfbetas などの極小の応答 (influenceMeasures F3・F7) と M9・S1 も D2 で直す。
 - 塊 E (io・format・plot) は worktree fix1492e、ブランチ dev/fix-1.49.2-e (12-23 開始)。
+- **塊 C1 (12-23): 済み** (dev/fix-1.49.2、f2e37df8d)。1.49.1 との比較 6,979 件で、違いは rlm の 1 例の丸め (0 に収束する係数 5.6e-14 → 1.5e-14) だけ。lm・glm・emm・robust の再現の例は、again 3 のほかは直った後の値が正しい。C1 の試験 9,327 件通過 (エージェントの報告)。
+  - 残り → D2 で直す: **again 3 (重大): rq の順位の区間の絶対許容値** (y を 1e-9 倍で失敗、1e-12 倍で幅 0)、F5 の残り (0..3 の例)、F6 (rq fn の Cholesky)、F12 (SSlogis の減少するデータ)、S2 (nlsConfint port の境界)、rnegbin(theta = Infinity)。
+  - R が要る疑い: S1・S3 (robust)、emmeans の S1・S2。G10 (glmNb の start) は R との照合に反したので今のまま。
+  - 混合モデルの M6 (極端な尺度) は C3 へ。
+- 塊 C3 を分ける: C3 = 混合モデルと因果推論 (fix1492、12-23 開始)、C4 = 時系列と多変量 (作業場所が空いたら)。
