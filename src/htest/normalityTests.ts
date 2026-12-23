@@ -11,7 +11,8 @@
 import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
-import { center, covarianceOf, dropNaN, scaleToUnit, standardize, variance } from "../internal/summary.js";
+import { dataError, ulpOf } from "../internal/roundingTies.js";
+import { center, covarianceOf, dropNaN, ldexp, meanVariance, scaleToUnit, standardize, variance } from "../internal/summary.js";
 import type { HTest, Sample } from "./types.js";
 import { reported } from "../internal/warnings.js";
 import { attachUsage, sampleUsage } from "../internal/dataUsage.js";
@@ -243,7 +244,17 @@ export function pearsonTest(x: Sample, options: PearsonTestOptions = {}): Normal
   // R's tabulate(num, n.classes): beyond the integer range "attempt to make a table with >= 2^31 elements" (#305)
   if (k > 2147483647) throw new RangeError("attempt to make a table with >= 2^31 elements");
   const classes: number[] = [];
-  for (const z of standardized(xs)) {
+  // A value equal to the mean belongs to the class k/2 + 1 for even k. Where the mean of decimals rounds to the next
+  // double, z is about 1e-16 on either side of 0, and all those values changed their class with the unit of the data: z is 0
+  // within the rounding of the value and of the mean
+  const { groups, k: e2 } = scaleToUnit([xs]);
+  const { mean, variance } = meanVariance(groups[0]!);
+  const sd = Math.sqrt(variance);
+  const errors = xs.map((v) => ldexp(dataError(v), -e2));
+  const noise = errors.reduce((s, v) => s + v / n, 0) + ulpOf(mean);
+  const zs = standardized(xs);
+  for (let i = 0; i < n; i++) {
+    const z = Math.abs(zs[i]!) * sd <= noise + errors[i]! ? 0 : zs[i]!;
     // a value whose pnorm rounds to 1 belongs to the last class (nortest drops it: tabulate ignores the class k + 1)
     const c = Math.min(k, Math.floor(1 + k * pnorm(z)));
     if (c >= 1) classes.push(c);

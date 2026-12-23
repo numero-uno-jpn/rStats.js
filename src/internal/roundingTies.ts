@@ -136,3 +136,13 @@ export function tieMagnitudes({ value, error }: Rounded): number[] {
   const tied = tieRounded({ value: size, error: sizeError });
   return tied.map((v, i) => (value[i]! < 0 && size[i] !== 0 ? -v : v));
 }
+
+/** Whether the paired differences a_i - b_i are all equal up to the rounding of the data (36.7 - 36.5, 37 - 36.8, ...) */
+export function constantDifferences(a: readonly number[], b: readonly number[]): boolean {
+  const d = a.map((v, i) => v - b[i]!);
+  if (!d.every(Number.isFinite)) return false;
+  // (the largest double error of a difference is below 4 units in the last place of its operands)
+  if (d.some((v, i) => Math.abs(v - d[0]!) > 8 * Number.EPSILON * (Math.abs(a[i]!) + Math.abs(b[i]!) + Math.abs(a[0]!) + Math.abs(b[0]!)))) return false;
+  const t = tieRounded(minusPaired(a, b));
+  return t.every((v) => v === t[0]);
+}

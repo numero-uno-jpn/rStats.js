@@ -64,7 +64,8 @@ export interface AnsariTestOptions extends TestNaActionOptions, FormulaGroupLeve
  * Ansari-Bradley test that two samples differ in scale. Equivalent to R's `ansari.test()`.
  * `NaN` values are dropped.
  *
- * With `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` and `estimate` its
+ * With `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` (the exact one takes ratios
+ * that differ only by floating-point rounding as ties) and `estimate` its
  * estimate, both computed with the locations taken as 0 (exact without ties when both samples have fewer than 50
  * values, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits
  * that cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails

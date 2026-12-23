@@ -84,10 +84,16 @@ export function swilkCoefficients(n: number): Float64Array {
 export function swilkOneMinusW(data: readonly number[]): number {
   // divided by a power of 2 first (exact, so the ratios to the range are unchanged): the range of finite data can
   // overflow (shapiroTest([-1e308, 0, 1e308]) was NaN)
-  const sorted = scaleToUnit([data]).groups[0]!;
+  const sorted = Array.from(scaleToUnit([data]).groups[0]!);
   const n = sorted.length;
   const a = swilkCoefficients(n);
   const range = sorted[n - 1]! - sorted[0]!;
+  // Where the values are far from 0 for their range (time stamps), their quotients by the range keep few digits of the
+  // deviations: they are taken from the middle value first (W does not depend on the origin)
+  if (Math.max(Math.abs(sorted[0]!), Math.abs(sorted[n - 1]!)) > 16 * range) {
+    const middle = sorted[n >> 1]!;
+    for (let i = 0; i < n; i++) sorted[i] = sorted[i]! - middle;
+  }
   let mean = 0;
   for (const v of sorted) mean += v / range;
   mean /= n;

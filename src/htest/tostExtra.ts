@@ -780,6 +780,11 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
   const theta = new Float64Array(B);
   const seB = new Float64Array(B);
   const stat = new Float64Array(B);
+  // its numerator and standard error
+  const statNum = new Float64Array(B);
+  const statSe = new Float64Array(B);
+  // the rounding of a mean of n scaled values (at most 1 or so) and of a spread about it
+  const noise = (16 + Math.max(...groups.map((g) => g.length))) * Number.EPSILON * sc.groups.reduce((m, g) => g.reduce((t, v) => Math.max(t, Math.abs(v)), m), 0);
   const smdEst = new Float64Array(B);
   const smdSe = new Float64Array(B);
 
@@ -804,8 +809,9 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
         const [xc, yc] = [mx - m1 + z, my - m2 + z];
         const [w1, w2] = [(ss1[r]! + c1) / (n1 - 1), (ss2[r]! + c2) / (n2 - 1)];
         const seT = varEqual ? Math.sqrt((((n1 - 1) * w1 + (n2 - 1) * w2) / (n1 + n2 - 2)) * (1 / n1 + 1 / n2)) : Math.sqrt(w1 / n1 + w2 / n2);
-        stat[r] = (xc - yc) / seT;
-      } else stat[r] = (mx - my - d0) / seB[r]!;
+        [statNum[r], statSe[r]] = [xc - yc, seT];
+      } else [statNum[r], statSe[r]] = [mx - my - d0, seB[r]!];
+      stat[r] = statNum[r]! / statSe[r]!;
       const g = standardised({ design: "two", n1, n2, delta: theta[r]!, s1: Math.sqrt(v1), s2: Math.sqrt(v2) }, s);
       [smdEst[r], smdSe[r]] = [g.estimate, g.se];
     }
@@ -863,7 +869,8 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
       theta[r] = sums[r]! - muS;
       seB[r] = Math.sqrt(ss[r]! / (n - 1) / n);
       // (TOSTER's: the squares about the mean of the resample minus the observed mean)
-      stat[r] = statistic === "toster" ? M / Math.sqrt(ssC[r]! / (n - 1) / n) : M / seB[r]!;
+      [statNum[r], statSe[r]] = [M, statistic === "toster" ? Math.sqrt(ssC[r]! / (n - 1) / n) : seB[r]!];
+      stat[r] = M / statSe[r]!;
     }
   }
 
@@ -871,13 +878,19 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
   const equ = s.hypothesis === "EQU";
   const [t0, tL, tU] = [obs.tTest.t, obs.lower.t, obs.upper.t];
   let [valid, le, gt, cL, cU] = [0, 0, 0, 0, 0];
-  for (const T of stat) {
+  // Many resamples of a small sample have the observed statistic itself (0 where the mean is mu), or no spread. In decimals
+  // rounding splits those: a statistic within the rounding of its sums (`noise`, over its standard error) counts as equal,
+  // and a numerator and a standard error within it are 0, as they are for the same data in whole units
+  for (let r = 0; r < B; r++) {
+    const [flat, zero] = [statSe[r]! <= noise, Math.abs(statNum[r]!) <= noise];
+    const T = flat ? (zero ? NaN : statNum[r]! * Infinity) : stat[r]!;
     if (Number.isNaN(T)) continue;
     valid++;
-    if (T <= t0) le++;
+    const same = (t: number): boolean => !flat && Number.isFinite(t) && Math.abs(T - t) <= (noise / statSe[r]!) * (1 + Math.abs(t));
+    if (T <= t0 || same(t0)) le++;
     else gt++;
-    if (equ ? T > tL : T < tL) cL++;
-    if (equ ? T < tU : T > tU) cU++;
+    if ((equ ? T > tL : T < tL) && !same(tL)) cL++;
+    if ((equ ? T < tU : T > tU) && !same(tU)) cU++;
   }
   const p0 = (2 * Math.min(le, gt)) / valid;
   const [pL, pU] = [cL / valid, cU / valid];

@@ -212,6 +212,7 @@ const KNOWN: Record<string, string> = {
   "glmnet.pois0": "all-zero counts: R fails to converge and returns an empty model with two warnings, rStats.js throws (design rule 1; proposed entry, X3)",
   "tobit.one": "one uncensored observation: the likelihood is unbounded (scale to 0); both warn that the fit did not converge, R after its 30 iterations, rStats.js where no Newton step is left (iteration 6): the estimates differ (X3b)",
   "tukey.equal": "all values equal: R's p-values come from rounding residue, rStats.js NaN (0 / 0) (D0119)",
+  "tukey.within_const": "constant groups: the values agree, and rStats.js warns that the residual variance is 0 (1.49.2, review htest2 H2-9)",
   "tukey.two_rows": "no residual degrees of freedom: R NaN with \"NaNs produced\", rStats.js throws (design rule 1)",
 };
 

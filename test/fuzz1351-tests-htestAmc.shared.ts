@@ -173,6 +173,17 @@ export const KNOWN: KnownFuzz[] = [
     when: (c) => { const v = c.r.value as Any; return v !== undefined && [v.p].flat()[0] === "1" && nums(v.statistic)[0]! < 0; },
     reason: "D1328 (NEW-htestA-12, r-bug, for the owner): the permutation method's p-value of the first dose: PMCMRplus takes min(1, 2 P(Z >= z)), 1 for every negative statistic, whatever the alternative (78 cases: 2 Phi(-|z|) where z >= 0, 1 where z < 0; independent of the scale, experiments/check1351-p3n-swt1.txt); rStats.js the two-sided normal p-value 2 Phi(-|z|) (documented)",
   },
+  {
+    fn: "shirleyWilliamsTest",
+    when: (c) => {
+      const v = c.r.value as Any;
+      const js = CALLS.shirleyWilliamsTest!.call(c.input, camelOptions(c.opts, true)) as Any;
+      const [p, own] = [nums(v.p), nums(js.p)];
+      const same = nums(v.statistic).every((t, i) => Math.abs(t - nums(js.statistic)[i]!) <= 1e-12 * Math.max(1, Math.abs(t)));
+      return same && p.slice(1).some((q, i) => own[i + 1]! > q) && p.slice(1).every((q, i) => own[i + 1]! - q >= 0 && own[i + 1]! - q <= 0.01);
+    },
+    reason: "1.49.2 (review htest6 H4, r-bug): permutations whose statistic equals the observed one but for the rounding of the mean ranks: rStats.js counts them, R only those not rounded below it (check: the same statistics, p-values larger by at most 0.01, as the enumeration of test/fix1492-review-htest2.test.ts)",
+  },
   { fn: "shirleyWilliamsTest", when: flatGroups, reason: "D0979's kind: every group constant: PMCMRplus' permutation p-values are NA after the first dose, rStats.js's 0 (no ranks differ)" },
   { fn: "dunn.test", when: (c) => rErr(c, /missing value where TRUE\/FALSE needed/) && new Set(groupsOf(c).flat()).size === 1, reason: "D1326 (NEW-htestA-15, r-fails): all values equal: dunn.test stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns its NaN statistics" },
   {

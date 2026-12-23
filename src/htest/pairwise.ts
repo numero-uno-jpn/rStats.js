@@ -103,6 +103,8 @@ function byLevel(x: Sample, g: readonly GroupLabel[], dropNaN: boolean, order?: 
   return { levels, groups: levels.map((l) => map.get(l)!), usage };
 }
 
+const UNDEFINED_PAIR = "the comparison of two groups with all proportions 0, or all 1, is not defined: its p-value is NaN";
+
 /** Lower-triangular table of compare(i, j) for i > j, adjusted together */
 function table(k: number, compare: (i: number, j: number) => number, method: PAdjustMethod | string): number[][] {
   const raw: number[] = [];
@@ -273,7 +275,8 @@ export interface PairwisePropTestOptions {
 }
 
 /**
- * Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`.
+ * Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`. A pair
+ * with no success, or no failure, in either group has the p-value `NaN`, as in R, with a warning.
  *
  * @param x Numbers of successes per group.
  * @param n Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then
@@ -318,6 +321,12 @@ export function pairwisePropTest(
   const pv = table(
     k,
     (i, j) => {
+      // no success, or no failure, in either group: the comparison is 0/0, NaN as in R; the other pairs are tested
+      // (propTest alone is an error)
+      if ((xs[i] === 0 && xs[j] === 0 && ns[i]! > 0 && ns[j]! > 0) || (xs[i] === ns[i] && xs[j] === ns[j] && xs[i]! > 0 && xs[j]! > 0)) {
+        warnings.add(UNDEFINED_PAIR);
+        return NaN;
+      }
       const r = unreported(() => propTest([xs[i]!, xs[j]!], [ns[i]!, ns[j]!], { correct }));
       for (const w of r.warnings) warnings.add(w);
       return r.pValue;

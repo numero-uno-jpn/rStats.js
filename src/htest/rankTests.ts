@@ -277,7 +277,7 @@ export function pageTest(
     const { value, usage } = testFormulaData(f, groupsOrOptions as DataFrame, options.naAction, "pageTest", () => blockData(f, groupsOrOptions as DataFrame, true));
     matrix = value;
     dataRows = usage;
-  } else if (Array.isArray(blocks)) {
+  } else if (Array.isArray(blocks) || ArrayBuffer.isView(blocks)) {
     const x = Array.from(y as Sample);
     const groups = groupsOrOptions as readonly GroupLabel[];
     const blockLabelsInput = blocks as readonly GroupLabel[];
@@ -316,7 +316,7 @@ export function pageTest(
     matrix = (y as readonly (readonly number[])[]).map((row) => Array.from(row));
     options = groupsOrOptions as PageTestOptions;
   }
-  if (options?.levels !== undefined && !Array.isArray(blocks)) throw new RangeError("pageTest: levels apply to the form (x, groups, blocks)");
+  if (options?.levels !== undefined && !Array.isArray(blocks) && !ArrayBuffer.isView(blocks)) throw new RangeError("pageTest: levels apply to the form (x, groups, blocks)");
   const n = matrix.length;
   const k = matrix[0]?.length ?? 0;
   if (n < 1 || k < 2 || matrix.some((row) => row.length !== k)) {
@@ -532,9 +532,9 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
 }
 
 /**
- * Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`, except that absolute
- * deviations from the medians that differ only by floating-point rounding are ties, so that the result does not depend
- * on the unit of the data (R ranks them as computed). When all the deviations are equal (constant groups, or 0/1 data
+ * Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`. Absolute deviations
+ * from the medians that differ only by floating-point rounding are ties, so that the result does not depend on the unit
+ * of the data (R ranks them as computed). When all the deviations are equal (constant groups, or 0/1 data
  * with medians 0.5) the statistic is 0/0: it and the p-value are `NaN`.
  *
  * @param x An array of samples (each with at least one non-missing value, as R requires), or one sample with group
@@ -546,8 +546,8 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
  * @example
  * ```ts
  * const r = flignerTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]);
- * r.statistic; // 5.209183208821734
- * r.pValue;    // 0.07393332507668932
+ * r.statistic; // 5.223344723047877
+ * r.pValue;    // 0.0734116701945392
  * ```
  *
  * @category Hypothesis tests

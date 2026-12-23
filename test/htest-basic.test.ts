@@ -313,6 +313,14 @@ htestSuite({
   // at n = 5000 the p-value follows log(1 - W) with 1 - W near 3e-4, which the rounding of the sums of 5000 terms
   // leaves good to about 1e-12 (in R as here)
   fieldTolerance: { pValue: 3e-12 },
+  // values of 1e10 with a spread of 1: R divides them by their range before centring them and keeps about 8 digits of W;
+  // rStats.js's W is that of the values less 1e10 (checked here)
+  knownDifference: (a, field, _e, actual) => {
+    const x = arg.vec(a.x)!;
+    if (!x.every((v) => v > 9.9e9)) return undefined;
+    const own = shapiroTest(x.map((v) => v - 1e10)) as unknown as Record<string, number>;
+    return Math.abs(own[field]! / actual - 1) < 1e-12 ? "shapiroTest far from the origin: R loses digits of W (1.49.2, review htest2 H2-8)" : undefined;
+  },
 });
 htestSuite({
   name: "flignerTest",
@@ -337,6 +345,16 @@ htestSuite({
   tolerance: 1e-12,
   // a continuity correction reduced to |O - E| gives exactly 0 here and rounding residue in R
   floor: { statistic: 1e-3 },
+  // two groups with p given, a count less than 0.5 from its expectation: R subtracts the whole 0.5 there, against its
+  // help page ("Continuity correction is used only if it does not exceed the difference between sample and null
+  // proportions in absolute value"). R's statistic is checked to be that
+  knownDifference: (a, field) => {
+    const [x, n, p] = [arg.vec(a.x)!, arg.vec(a.n)!, arg.vec(a.p)];
+    if (p === undefined || arg.bool(a.correct) === false || !["statistic", "pValue"].includes(field)) return undefined;
+    const kept = x.map((_, i) => i).filter((i) => !Number.isNaN(x[i]! + n[i]! + p[i]!));
+    const short = kept.length === 2 && kept.some((i) => Math.abs(x[i]! - n[i]! * p[i]!) < 0.5);
+    return short ? "propTest, two groups with p given: R's continuity correction exceeds the distance |O - E| (1.49.2, review htest6 H10)" : undefined;
+  },
 });
 htestSuite({
   name: "mantelhaenTest",

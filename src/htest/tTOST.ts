@@ -21,6 +21,7 @@ import { reported } from "../internal/warnings.js";
 import { unirootCore } from "../numerics/integrate.js";
 import { hedgesJ } from "./effectSize.js";
 import { matchChoice } from "./power.js";
+import { constantDifferences } from "../internal/roundingTies.js";
 import { tTestMoments } from "./tTest.js";
 import type { Sample } from "./types.js";
 import { attachUsage, sampleUsage } from "../internal/dataUsage.js";
@@ -210,7 +211,6 @@ function ncpRoot(t: number, df: number, p: number, upperTail: boolean): number {
   }).root;
 }
 
-/** The standardised difference of section 4.3 of the behaviour file, from |delta|, with the sign restored at the end (internal; also bootTTOST's) */
 /**
  * The standard deviations of paired values and of their differences with 1 - r, where rounding would leave noise in
  * place of 0: a constant x or y has standard deviation 0, equal differences have 0, and pairs on a line have r = ±1. The
@@ -237,6 +237,10 @@ export function pairSpread(a: readonly number[], b: readonly number[], s1: numbe
   return { s1, s2, sdif, oneMinusR };
 }
 
+/** The standard error of Glass's delta from the variance of a noncentral t on df degrees of freedom, scaled by sqrt(h) */
+const glassSe = (df: number, h: number, g: number, J: number): number => (h === 0 ? 0 : Math.sqrt((df / (df - 2)) * h * (1 + (g * g) / h) - (g * g) / (J * J)));
+
+/** The standardised difference of section 4.3 of the behaviour file, from |delta|, with the sign restored at the end (internal; also bootTTOST's) */
 export function standardised(m: Moments, o: Settings): { label: string; denom: number; estimate: number; se: number; confInt: [number, number]; df: number; J: number } {
   const { alpha, smdCi } = o;
   const ad = Math.abs(m.delta);
@@ -267,14 +271,17 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
       label = bc ? "Glass's delta(g)" : "Glass's delta(d)";
       J = bc ? hedgesJ(df) : 1;
       g = (J * ad) / denom;
-      // (TOSTER's 1/n2 + s²/(n1 s²): 1/n1 + 1/n2 for either sample)
-      hn = 1 / n2 + 1 / n1;
       const r = sO / sG;
+      // the variance of (m1 - m2)/sG for a known sG. t = |delta|/(sG sqrt(hn)) has the noncentrality d/sqrt(hn), so the
+      // limits are the noncentralities times the same sqrt(hn). TOSTER takes 1/n1 + 1/n2 there, right for equal SDs only:
+      // with sO/sG = 3 its interval lies outside its own estimate
+      hn = 1 / nG + (r * r) / nO;
       seNct = Math.sqrt((r * r) / (nO - 1) + 1 / (nG - 1) + (g * g) / (2 * (nG - 1)));
-      tStat = ad / (sG * Math.sqrt(1 / nG + (r * r) / nO));
-      // as TOSTER: the noncentral t of Glass's delta on n1 + n2 - 2 df
-      dfNct = n1 + n2 - 2;
-      c = Math.sqrt(2 / ntilde);
+      tStat = ad / (sG * Math.sqrt(hn));
+      // the df of sG, the only SD in the denominator (TOSTER: n1 + n2 - 2, whose 90% intervals cover 82% for two
+      // samples of 30 and delta 2)
+      dfNct = df;
+      c = Math.sqrt(hn);
     } else if (o.varEqual) {
       denom = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2));
       df = n1 + n2 - 2;
@@ -302,7 +309,11 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
       c = Math.sqrt(2 / ntilde);
     }
     dfGoulet = df;
-    seGoulet = (gg, JJ) => Math.sqrt((dfGoulet / (dfGoulet - 2)) * (2 / ntilde) * (1 + (gg * gg * ntilde) / 2) - (gg * gg) / (JJ * JJ));
+    // (Glass's delta with its own scale hn in place of 2/ntilde = 1/n1 + 1/n2)
+    seGoulet =
+      o.glass !== undefined
+        ? (gg, JJ) => glassSe(df, hn, gg, JJ)
+        : (gg, JJ) => Math.sqrt((dfGoulet / (dfGoulet - 2)) * (2 / ntilde) * (1 + (gg * gg * ntilde) / 2) - (gg * gg) / (JJ * JJ));
   } else if (m.design === "paired") {
     const { n, s1, s2, sdif, oneMinusR } = m;
     const tag = o.glass !== undefined ? "" : o.rmCorrection ? "(rm)" : "(z)";
@@ -311,7 +322,7 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
     label = o.glass !== undefined ? (bc ? "Glass's delta(g)" : "Glass's delta(d)") : bc ? `Hedges's g${tag}` : `Cohen's d${tag}`;
     df = n - 1;
     dfGoulet = 2 * n - 2;
-    J = bc ? hedgesJ(smdCi === "goulet" ? dfGoulet : df) : 1;
+    J = bc ? hedgesJ(smdCi === "goulet" && o.glass === undefined ? dfGoulet : df) : 1;
     g = (J * ad) / denom;
     hn = 1 / n;
     tStat = (ad * Math.sqrt(n)) / denom;
@@ -324,8 +335,16 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
       const se = Math.sqrt((dfG / (dfG - 2)) * ((2 * oneMinusR) / n) * (1 + (gg * gg * n) / (2 * oneMinusR)) - (gg * gg) / (JJ * JJ));
       return o.rmCorrection ? se : se * Math.sqrt(2 * oneMinusR);
     };
-    if (o.glass !== undefined) {
+    if (o.glass !== undefined && denom > 0) {
       const r = sdif / denom;
+      // the difference of the means has the standard error sdif/sqrt(n), so t = |delta| sqrt(n)/sdif is the noncentral t,
+      // and its noncentrality times sqrt(hn) = r/sqrt(n) is the standardised difference. TOSTER takes 1/sqrt(n), as if the
+      // differences had the SD of the one sample: intervals too wide for correlated pairs and too narrow otherwise
+      hn = (r * r) / n;
+      tStat = (ad * Math.sqrt(n)) / sdif;
+      c = Math.sqrt(hn);
+      dfGoulet = df;
+      seGoulet = (gg, JJ) => glassSe(df, hn, gg, JJ);
       seNct = Math.sqrt((r * r) / (n - 1) + (g * g) / (2 * (n - 1)));
     } else if (!o.rmCorrection && smdCi === "nct") seNct = Math.sqrt(1 / n + g2(J, g, df));
     else seNct = seGoulet(g, J);
@@ -538,7 +557,10 @@ function tostCore(
  * (TOSTER tests the bounds on the difference itself, gives the raw interval of the difference, the two-sample SMD of
  * the difference plus mu and the paired SMD without mu); the one-sample `"t"` and `"z"` intervals of the standardised
  * difference are 1 - 2 alpha intervals (TOSTER's 1 - alpha); TOSTER's notes are warnings; alpha must be in (0, 0.5).
- * With `mu` 0 only the last three apply.
+ * With `mu` 0 only the last three apply. The `"nct"` and `"goulet"` intervals with `glass` are scaled by the standard
+ * error of the difference over the SD of that sample, sqrt(1/n1 + (s2²/s1²)/n2) for two samples and s_diff/(s1 sqrt(n)) for
+ * pairs, on that sample's n1 - 1 degrees of freedom; TOSTER's scale takes both samples to have the same SD (and pairs a
+ * correlation of 0.5), so that its interval can exclude its own estimate.
  *
  * With 2 observations (df 1) Hedges' correction J(1) is 0: the bias-corrected standardised difference is 0 (and its
  * `"nct"` interval), and some of its standard errors and intervals are NaN or infinite, as TOSTER's formulas give.
@@ -596,7 +618,8 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     const sc = scaleToUnit([a0, b0]);
     k = sc.k;
     const [a, b] = sc.groups as [number[], number[]];
-    const d = a.map((v, i) => v - b[i]!);
+    // (equal to the last rounding: a constant difference, an error as in whole units)
+    const d = constantDifferences(a0, b0) ? a.map(() => a[0]! - b[0]!) : a.map((v, i) => v - b[i]!);
     tt = tTestMoments(d, undefined, true, false);
     const ma = meanVariance(a);
     const mb = meanVariance(b);
