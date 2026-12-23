@@ -328,8 +328,12 @@ function extremeTail(m: Method, a: number, b: number, ncp: number, o: Odds, lowe
     if (lower) return log ? far : 0;
     return log ? -0 : 1;
   }
+  // b above 1e15 with a small a and λ is "integral" only because of b: W is then constant to 1e-7 and the expansion
+  // in it holds (its next term is of the order of 1/b). The integral misses the step of relative width 1/sqrt(b) there
+  // (pf(2, 10, 2.002e15, { ncp: 10 }) was 0.5187 for 0.5461)
+  const hugeB = m === "integral" && b > 1e15 && a + ncp < 1e5;
   const expansion =
-    m === "gamma" ? gammaExpansion(a, b, ncp, o, !lower, log) : m === "w" ? wExpansion(a, b, ncp, o, lower, log) : undefined;
+    m === "gamma" ? gammaExpansion(a, b, ncp, o, !lower, log) : m === "w" || hugeB ? wExpansion(a, b, ncp, o, lower, log) : undefined;
   if (expansion !== undefined) return expansion;
   const l = integralTailLog(a, b, ncp, o.lk, lower);
   if (l > -Math.LN2) {

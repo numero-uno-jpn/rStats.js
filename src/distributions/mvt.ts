@@ -539,8 +539,8 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
  * correlation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no
  * `delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised
  * lattice rule with fixed shifts) and has an absolute error below `abseps` (estimated); in two dimensions (a
- * correlation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative, whatever `abseps`
- * and `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.
+ * correlation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative (a probability far
+ * below 1, such as that of a very small rectangle, to about 1e-15 absolute), whatever `abseps` and `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.
  *
  * @param lower The lower limits (−Infinity allowed).
  * @param upper The upper limits (Infinity allowed).
