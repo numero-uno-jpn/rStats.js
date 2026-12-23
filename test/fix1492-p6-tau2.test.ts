@@ -91,7 +91,7 @@ describe("M8, M10: the stop of the iteration", () => {
   it("control.maxiter of the default or more keeps the search that follows an iteration that cycles", () => {
     const r = rng(3);
     let slow = 0;
-    for (let set = 0; set < 30000 && slow < 12; set++) {
+    for (let set = 0; set < 150000 && slow < 40; set++) {
       const k = r.int(3, 6), v = Array.from({ length: k }, () => Math.exp(-6 + 5 * r.u())), y = v.map((z) => r.n() * Math.sqrt(z + 0.05));
       try { rma(y, v, { control: { maxiter: 99 } }); } catch {
         slow++;
@@ -99,7 +99,7 @@ describe("M8, M10: the stop of the iteration", () => {
         for (const maxiter of [100, 1000]) expect(top - logLik(y, v, rma(y, v, { control: { maxiter } }).tau2, true)).toBeLessThan(2e-5);
       }
     }
-    expect(slow).toBe(12);
+    expect(slow).toBe(40);
   });
 });
 

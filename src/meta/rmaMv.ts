@@ -1032,8 +1032,8 @@ function geodesicKm(lon1: number, lat1: number, lon2: number, lat2: number): num
 /**
  * Points from which the scoring may reach a higher maximum than the one at `at`: the maxima, other than its own, of the
  * likelihood along each variance component with the others as they are and with the others at 0, along all of them
- * together, along each correlation, and over the only correlation of a term with a common variance. The grids follow from the sampling variances ({@link varianceGrid}). With one
- * component this is the search of rma, so that both give the same maximum of the same model.
+ * together, along each correlation, and over the only correlation of a term with a common variance. The grids follow
+ * from the sampling variances ({@link varianceGrid}). With one component this is the search of rma, so that both give the same maximum of the same model.
  */
 function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly number[], here: number, validG: (theta: number[]) => boolean): { theta: number[]; value: number }[] {
   const { k, V, y } = model, v = Array.from({ length: k }, (_, i) => V[i * k + i]!), positive = v.filter((z) => z > 0);
@@ -1048,7 +1048,8 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
     const mine = own === undefined ? undefined : ownPeak(points, values, own, here);
     // a point of the grid can be this far below the maximum beside it
     const margin = 1 + 0.01 * k;
-    for (const i of peaks(values)) if (i !== mine && values[i]! > here - margin) found.push({ theta: put(points[i]!), value: values[i]! });
+    // (`+ 1e-5`: from a flat stretch the grid climbs to a maximum elsewhere, not the one at `at`)
+    for (const i of peaks(values)) if ((i !== mine || values[i]! > here + 1e-5) && values[i]! > here - margin) found.push({ theta: put(points[i]!), value: values[i]! });
   };
   for (const i of variances) {
     line(grid, (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);

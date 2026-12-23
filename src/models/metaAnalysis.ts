@@ -758,7 +758,9 @@ function highestMaximum(y: readonly number[], v: readonly number[], X: readonly 
     const f = fitAt(at!), s = score(at!) / f.minVariance;
     return at === 0 && s <= 0 ? 0 : (s * s) / (2 * (reml ? 0.5 * f.traceP2Norm : f.mlInfo));
   };
-  const near = short && at !== undefined && !(gain() < 1e-7);
+  const flat = at !== undefined && gain() < 1e-7;
+  // (from a flat stretch, where the steps stop too, the grid climbs to a maximum elsewhere: not the one near `at`)
+  const near = at !== undefined && (flat ? own !== undefined && values[own]! > here + 1e-5 : short);
   let best: number | undefined, top = at === undefined ? here : here + 1e-9 * Math.max(1, Math.abs(here));
   for (const i of peaks(values)) {
     if (i === own && !near) continue;
