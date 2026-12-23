@@ -79,6 +79,12 @@ export function lmerProfile(s: MixedModelStructure, theta: readonly number[], si
   };
 }
 
+/** -2 log L of a structure at theta, sigma and the fixed effects at their estimates given theta */
+export function lmerDeviance(s: MixedModelStructure, theta: readonly number[]): number {
+  const n = normalised(s);
+  return criterionOf(n.structure, false)(toNormalised(s, n, theta), false)?.f ?? NaN;
+}
+
 /** The row `i` of the inverse of a basis' R: an effect of the given columns as a combination of those of the basis */
 function inverseRow(basis: ColumnBasis | undefined, nc: number, i: number): number[] {
   const unit = (j: number): number[] => Array.from({ length: nc }, (_, k) => (k === j ? 1 : 0));

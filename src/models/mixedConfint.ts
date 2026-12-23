@@ -5,7 +5,7 @@ import { attachState, stateOf } from "../internal/fitState.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerAgqDeviance, glmerDeviance } from "./glmerDeviance.js";
 import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
-import { profiledDeviance } from "./mixedDeviance.js";
+import { lmerDeviance, lmerProfile, type ProfileTarget } from "./mixedProfile.js";
 import { bootInterval, bootMerGlmer, bootMerLmer, type MixedBootType } from "./mixedBoot.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserSettings } from "./mixedMinimiser.js";
 import type { MixedModelStructure, RandomEffectsTerm } from "./mixedStructure.js";
@@ -783,17 +783,16 @@ function profileLimit(
 
 type IntervalCache = Map<number, [number, number]>;
 function profileIntervals(
-  kind: "lmer" | "glmer",
   parameters: readonly Parameter[],
-  evaluate: (values: readonly number[], target: number, targetValue: number) => number,
   selected: readonly number[],
   level: number,
   parameterScales: readonly number[],
   cache: IntervalCache,
   warnings: string[],
-  gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
-  other?: ProfileCoordinates["other"],
-  otherAt?: ProfileCoordinates["otherAt"],
+  /** The deviance of the fit */
+  minimum: number,
+  /** The profiled deviance of a parameter as a function of its value */
+  profileOf: (index: number) => (value: number) => number,
 ): { lower: number[]; upper: number[] } {
   const z = qnorm((1 + level) / 2) as number;
   const lower = new Array<number>(parameters.length).fill(NaN);
@@ -810,13 +809,13 @@ function profileIntervals(
     const estimate = parameter.value;
     // At the fitted estimate, ζ is exactly zero by definition. Do not re-minimise nuisance
     // parameters here: numerical noise in that redundant refit can exceed a very small cutoff.
-    const dHat = evaluate(parameters.map((p) => p.value), index, estimate);
+    const dHat = minimum;
     const pointCache = new Map<number, number>([[estimate, dHat]]);
+    const at = profileOf(index);
     const profile = (value: number): number => {
       const cached = pointCache.get(value);
       if (cached !== undefined) return cached;
-      let result = profileAt(kind, parameters, evaluate, index, value, parameterScales, gradientOf);
-      if (other !== undefined && (otherAt === undefined || otherAt(value))) result = Math.min(result, profileAt(kind, other.parameters, other.evaluate, index, value, other.scales, other.gradientOf));
+      const result = at(value);
       pointCache.set(value, result);
       return result;
     };
@@ -953,55 +952,32 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
     ? parameterSet(s.terms, s.groups, profileFit.varCorr, profileFit.fixef, profileFit.fixefNames, profileFit.sigma)
     : set;
 
-  const deviance = (from: MixedModelStructure, values: readonly number[], parameters: readonly Parameter[], target: number, targetValue: number): number => {
-    const sigmaIndex = parameters.findIndex((p) => p.kind === "sigma");
-    const sigma = values[sigmaIndex]!;
-    const theta = thetaOf(s.terms, parameters, values, sigma, true);
-    if (theta === undefined) return Infinity;
-    const targetParameter = parameters[target]!;
-    let structure = from;
-    const reml = false;
-    if (targetParameter.kind === "beta") {
-      const j = targetParameter.beta!;
-      const delta = targetValue - profileInternals.beta0[j]!;
-      structure = {
-        ...from,
-        y: s.y.map((v, i) => v - s.x[i]![j]! * delta),
-        x: s.x.map((row) => row.filter((_, k) => k !== j)),
-        xColNames: s.xColNames.filter((_, k) => k !== j),
-        xAssign: s.xAssign.filter((_, k) => k !== j),
-      };
-    }
-    const r = profiledDeviance(structure, theta, reml);
-    // (the observations of the likelihood: a weighted fit's rows of weight 0 left out)
-    const n = structure.nObs ?? structure.y.length;
-    const p = structure.xColNames.length;
-    const df = reml ? n - p : n;
-    return r.logDetL + (reml ? r.logDetRX : 0) + r.prss / (sigma * sigma) + df * Math.log(2 * Math.PI * sigma * sigma);
-  };
-  const evaluate = (values: readonly number[], target: number, targetValue: number): number => deviance(s, values, profileSet.parameters, target, targetValue);
   const byLevel = stateOf<Map<number, IntervalCache>>(fit, LMER_CACHE) ?? new Map<number, IntervalCache>();
   attachState(fit, LMER_CACHE, byLevel);
   const cache = byLevel.get(level) ?? new Map<number, [number, number]>();
   byLevel.set(level, cache);
-  const residualScale = profileSet.parameters.find((p) => p.kind === "sigma")?.value ?? 1;
-  const parameterScales = profileSet.parameters.map((p) => {
+  const { parameters } = profileSet;
+  const residualScale = parameters.find((p) => p.kind === "sigma")?.value ?? 1;
+  const parameterScales = parameters.map((p) => {
     if (p.kind === "beta") return profileFit.coefTable.stdError[p.beta!]!;
-    if (p.kind === "sd") return p.value > 0 ? p.value : residualScale;
+    // (a standard deviation of 0: the residual one in the unit of the effect's column)
+    if (p.kind === "sd") return p.value > 0 ? p.value : residualScale / (Math.sqrt(s.terms[p.term!]!.matrix.reduce((sum, row) => sum + row[p.row!]! ** 2, 0) / s.y.length) || 1);
     if (p.kind === "sigma") return p.value;
     return 1;
   });
-  const profile = (): { lower: number[]; upper: number[] } => {
-    const lower = new Array<number>(profileSet.parameters.length).fill(NaN),
-      upper = lower.slice();
-    for (const index of selected) {
-      const own = centredCoordinates(s, profileInternals.theta, profileSet.parameters, parameterScales, index, residualScale, deviance);
-      const r = profileIntervals("lmer", own?.parameters ?? profileSet.parameters, own?.evaluate ?? evaluate, [index], level, own?.scales ?? parameterScales, cache, warnings, undefined, own?.other);
-      lower[index] = r.lower[index]!;
-      upper[index] = r.upper[index]!;
-    }
-    return { lower, upper };
+  // (src/models/mixedProfile.ts: a point is found as the fit is. The deviance here is that of the structure the fit was made
+  // from, without the terms of the weights that do not depend on the parameters)
+  const profileOf = (index: number): ((value: number) => number) => {
+    const p = parameters[index]!;
+    const target: ProfileTarget =
+      p.kind === "beta" ? { kind: "beta", column: p.beta!, origin: profileInternals.beta0[p.beta!]! }
+      : p.kind === "sigma" ? { kind: "sigma" }
+      : p.kind === "sd" ? { kind: "sd", term: p.term!, row: p.row! }
+      : { kind: "cor", term: p.term!, first: p.col!, second: p.row! };
+    return lmerProfile(s, profileInternals.theta, residualScale, target, parameterScales[index]!);
   };
+  const minimum = method === "profile" ? lmerDeviance(s, profileInternals.theta) : NaN;
+  const profile = (): { lower: number[]; upper: number[] } => profileIntervals(parameters, selected, level, parameterScales, cache, warnings, minimum, profileOf);
   const standardErrors = set.parameters.map((p) => (p.kind === "beta" ? fit.coefTable.stdError[p.beta!]! : NaN));
   const result = finish(set.parameters, names, selected, level, method, profile, standardErrors, warnings);
   reportWarnings("confintLmer", result.warnings);
@@ -1157,7 +1133,13 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
       upper = lower.slice();
     for (const index of selected) {
       const own = glmerCoordinates(s, internals.theta, uStart, set.parameters, parameterScales, fit.vcov, index, devianceAt);
-      const r = profileIntervals("glmer", own?.parameters ?? set.parameters, own?.evaluate ?? evaluate, [index], level, own?.scales ?? parameterScales, new Map(), warnings, own === undefined ? gradientOf : own.gradientOf, own?.other, own?.otherAt);
+      const main = own ?? { parameters: set.parameters, scales: parameterScales, evaluate, gradientOf };
+      const hat = main.evaluate(main.parameters.map((p) => p.value), index, main.parameters[index]!.value);
+      const at = (value: number): number => {
+        const f = profileAt("glmer", main.parameters, main.evaluate, index, value, main.scales, main.gradientOf);
+        return own?.other === undefined || own.otherAt?.(value) === false ? f : Math.min(f, profileAt("glmer", own.other.parameters, own.other.evaluate, index, value, own.other.scales, own.other.gradientOf));
+      };
+      const r = profileIntervals(main.parameters, [index], level, main.scales, new Map(), warnings, hat, () => at);
       lower[index] = r.lower[index]!;
       upper[index] = r.upper[index]!;
     }
