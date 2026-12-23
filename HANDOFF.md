@@ -5,7 +5,18 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.0 と rstats-ui 0.5.0 を公開 (2026-12-23、セッション 94)
+## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
+
+**1.49.1 を 2026-12-23 に公開** (main 2e4a0c71e、CI run 51207517082 緑、タグ v1.49.1、Release run 51214449605、npm 承認済み (staged a819068f))。
+速さだけの版で、結果は 1.49.0 と約 59 万件の比較でビット単位で同じ (Mac と Linux)。公開後の確認: npm の latest 1.49.1、jsDelivr の入口 19 と 409 ファイル
+すべて 200、API 英日 v1.49.1、公開中のデモはエラー 0、「R と比べる」532 例すべて pass。提案の Issue (claude-code-work #2〜#11) は結果を書いて閉じた。
+記録 experiments/dup1491-log.md、作業ブランチ dev/dup-1.49.1 (公開の木と同じなのは 8e32db719。archive のタグはこれに付ける)。
+
+**1.49.2 を作業中:** 独立レビューで見つかった誤りの直し。計画と進み具合は briefs/debug/plan-1.49.2.ja.md (7 節 = 切り口を変えた読み直し、8 節 = 塊 C の分け方)、
+報告は experiments/review2/、エージェントの決まりは briefs/debug/fix-1492-rules.md、記録は experiments/fix1492/<塊>/。
+ブランチ: dev/fix-1.49.2 (A・C)、dev/fix-1.49.2-b (B)、dev/fix-1.49.2-d (D)。すべて手元だけ。
+
+## 前の状態: 1.49.0 と rstats-ui 0.5.0 を公開 (2026-12-23、セッション 94)
 
 **1.49.0 を 2026-12-23 に公開** (main cbda88bab、CI run 51153079126 緑、タグ v1.49.0、Release run 51160971886、npm 承認済み (staged 3a69b2dc))。
 公開後の確認: npm の latest 1.49.0、jsDelivr の入口 19 と 406 ファイルすべて 200、Pages の API 英日 v1.49.0 で「References」「文献」が出る
