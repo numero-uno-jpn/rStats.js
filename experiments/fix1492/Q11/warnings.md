@@ -1,0 +1,3 @@
+- clmConfint (profile): new "the profile of {term} jumps at the {lower|upper} limit": the likelihood-ratio statistic passes the level by a jump at a slope of 0; the limit given is the jump. Catalog: models.clm.profile-lower-limit-jump, models.clm.profile-upper-limit-jump.
+- clmConfint (profile): "does not reach the ... limit" (limit infinite) and "could not be followed to the ... limit" (limit NaN), as before, now also where a wrong or no limit was given.
+- rqSummary, rqPredictInterval, rqAnova: new "the columns of the design cannot be told apart in double precision: no standard errors or limits"; the values are NaN. For se "rank" in place of the RangeError "rank inversion: the path of the test could not be followed". Catalog: models.rq.columns-alike.
