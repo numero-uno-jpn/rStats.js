@@ -85,3 +85,5 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - **塊 C2 (12-23): 重大はほぼ済み** (dev/fix-1.49.2-d、1a1589a7e。その後 A・B・C1 を取り込み 5fb1cf8e0)。1.49.1 との比較 6,979 件で、数値の違いは survfitCoxph の 2 例 (最初の事象より前の生存率 NaN → 1) だけ (ほかは塊 D の分)。A・B・C1・C2・D を合わせて型検査と新しい試験 817 件が通過。
   - 私の判断 (R の誤りは模倣しない、の方針): survfit の ctype 2・stype 1 の頑健 SE は R 4.6.2 も同じ誤りなので直し、D0633 と fhRobust の試験を改める。btm の結果のない対戦は patch を採用し、誤りから出るエラーを期待していた試験を改める。
 - D2 = C2 の残り + メタ分析の追加 + C1 の残り (rq など)。fix1492d で 12-23 開始。
+- **塊 E (12-23): 済み** (dev/fix-1.49.2-e)。代表例の結果を format・format full・report に通した 2,226 件の文面を 1.49.1 と比べ、59 件が変わった。私が見つけて直した 2 点: coxph・coxZph の p 値の見出しが "p" になっていた、rmaMv の分散成分の表が崩れていた。未了: コードページ 437・850 (TextDecoder に無い)、ordinalProbData の at の知らない名前 (G へ)。
+  - ほかの塊へ: survdiff の rho・metagen の seTE = 0 の理由 → D2 に依頼済み。forecast の level [0.95] → C4 に依頼済み。手引き 12 章 13 節の「lm and glm」の文 → 文書の仕上げで。
