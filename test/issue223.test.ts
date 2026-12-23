@@ -8,14 +8,15 @@ const ulps = (a: number, b: number, k: number): boolean => Math.abs(a - b) <= k 
 describe("issue #223", () => {
   it("gives the finite expected count", () => {
     // R 4.5.2 (the same doubles as hex): poisson.test(c(1e308, 0), r = 2, T = c(1, 1e308))$parameter is NaN; was NaN
-    // here. Rmpfr: n r T1 / (T1 + r T2) = 2D / (1 + 2D) rounds to 1
-    expect(poissonTest([1e308, 0], { r: 2, T: [1, 1e308] }).parameter).toBe(1);
+    // here. n r T1 / (r T1 + T2) = 2D / (2 + D) rounds to 2 (1.49.2: 1 before, from R's formula n r T1 / (T1 + r T2))
+    expect(poissonTest([1e308, 0], { r: 2, T: [1, 1e308] }).parameter).toBe(2);
     // n r overflows (R: "result would be too long a vector"; was Infinity here). Rmpfr: 0x1.c7b1f3cac7433p+1022
     const p4 = poissonTest([1e308, 0], { r: 4, T: [1, 1] }).parameter;
     expect(ulps(p4, 0x1c7b1f3cac7433 * 2 ** (1022 - 52), 2)).toBe(true);
-    // r T2 / T1 overflows (R: 0; was 0 here). Rmpfr: 0x1.2725dd1d243acp-60
+    // T2 / T1 overflows (R: 0; was 0 here). n r T1 / (r T1 + T2) = 2e290 / 1e308 = 2e-18, 0x1.2725dd1d243acp-59
+    // (1.49.2: half of that before, from R's formula)
     const pt = poissonTest([1e300, 0], { r: 2, T: [1e-10, 1e308] }).parameter;
-    expect(ulps(pt, 0x12725dd1d243ac * 2 ** (-60 - 52), 2)).toBe(true);
+    expect(ulps(pt, 0x12725dd1d243ac * 2 ** (-59 - 52), 2)).toBe(true);
   });
 
   it("gives 0 for r = 0 where the time bases are out of range", () => {

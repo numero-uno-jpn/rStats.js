@@ -44,9 +44,9 @@ export interface PoissonTestOptions {
  */
 export interface PoissonTestResult extends HTest {
   /**
-   * Time base (one sample); for two samples R's "expected count1", `n r T1 / (T1 + r T2)` with the total count n. It is the
-   * expected first count under the null hypothesis for `r` 1 only: for a rate ratio r that is `n r T1 / (r T1 + T2)`, whose
-   * probability the p-value uses.
+   * Time base (one sample); for two samples the expected first count under the null hypothesis, `n r T1 / (r T1 + T2)` with
+   * the total count n: that of the binomial distribution of the p-value. R reports `n r T1 / (T1 + r T2)`, which is the
+   * expected count for `r` 1 or equal time bases only.
    */
   parameter: number;
   confInt: [number, number];
@@ -102,32 +102,30 @@ function frexp(v: number): [number, number] {
 }
 
 /**
- * n r T1 / (T1 + r T2), with the ratio T2 / T1 where the products overflow, fall below the normal range or underflow
- * to 0. Where that
- * overflows too (n r, or r T2 / T1; #223: n = 1e308, r = 2, T = (1, 1e308) gave Inf / Inf), from the mantissas of n, r,
- * T1 and T2 with their powers of 2 applied last
+ * n r T1 / (r T1 + T2), the expected first of n events for a rate ratio r. Where a product overflows or falls below the
+ * normal range, n r / (r + T2 / T1); where that does so too, from the mantissas of n, r, T1 and T2 with their powers
+ * of 2 applied last (n = 1e308, r = 2, T = (1, 1e308) is 2)
  */
 function expectedCount1(n: number, r: number, T1: number, T2: number): number {
-  const den = T1 + r * T2;
-  const v = (n * r * T1) / den;
-  // (a 0 from positive n and r is n r T1 underflowing, not the value: n = T2 = MAX_VALUE, r = T1 = MIN_VALUE gave 0
-  // for MIN_VALUE; issue #481)
-  if (Number.isFinite(v) && Number.isFinite(den) && den >= MIN_NORMAL && (v !== 0 || n === 0 || r === 0)) return v;
-  const nr = n * r;
-  const den1 = 1 + r * (T2 / T1);
-  // (n or r of 0: 0, as R's n r T1 / (T1 + r T2); 0 r (T2 / T1) here was 0 Inf = NaN)
+  // (also where T2 / T1 overflows: 0 Inf would be NaN)
   if (n === 0 || r === 0) return 0;
-  if (Number.isFinite(nr) && Number.isFinite(den1)) return nr / den1;
+  const normal = (v: number): boolean => v >= MIN_NORMAL && v < Infinity;
+  const nr = n * r;
+  const top = nr * T1;
+  const den = r * T1 + T2;
+  if (normal(nr) && normal(top) && normal(den)) return top / den;
+  const den1 = r + T2 / T1;
+  if (normal(nr) && normal(den1)) return nr / den1;
   const [fn, en] = frexp(n);
   const [fr, er] = frexp(r);
   const [f1, e1] = frexp(T1);
   const [f2, e2] = frexp(T2);
-  // T1 / (T1 + r T2) = f1 / (f1 + f 2^-d) = 2^d f1 / (2^d f1 + f), with f = fr f2 in [1, 4) and d = e1 - er - e2; the
-  // power of 2 goes on the term it makes smaller (2^-d for d >= 0, 2^d otherwise), so g is in (0, 2) and fn fr g < 8
-  const f = fr * f2;
-  const d = e1 - er - e2;
-  const g = d >= 0 ? f1 / (f1 + ldexp(f, -d)) : f1 / (ldexp(f1, d) + f);
-  return ldexp(fn * fr * g, en + er + Math.min(d, 0));
+  // r T1 / (r T1 + T2) = f / (f + f2 2^-d) = 2^d f / (2^d f + f2), with f = fr f1 in [1, 4) and d = er + e1 - e2; the
+  // power of 2 goes on the term it makes smaller (2^-d for d >= 0, 2^d otherwise), so g is in (0, 4) and fn g < 8
+  const f = fr * f1;
+  const d = er + e1 - e2;
+  const g = d >= 0 ? f / (f + ldexp(f2, -d)) : f / (ldexp(f, d) + f2);
+  return ldexp(fn * g, en + Math.min(d, 0));
 }
 
 /** (x1 / T1) / (x2 / T2), as (x1 / x2) (T2 / T1) where the rates overflow or fall below the normal range */
@@ -214,8 +212,8 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
       alternative,
       statistic: x1,
       statisticName: "count1",
-      // R reports sum(x) r T1 / (T1 + r T2) here (r on the other time base than in the binomial probability; so in R 4.6.2,
-      // experiments/fix1492/J5/01-htest6.txt): not the expected count under a ratio r other than 1
+      // n p0, the expectation of the binomial above. R reports sum(x) r T1 / (T1 + r T2), with r on the other time base
+      // than in its own binomial probability (R 4.6.2, experiments/fix1492/J5/01-htest6.txt)
       parameter: expectedCount1(n, r, T1, T2),
       parameterName: "expected count1",
       pValue: b.pValue,
