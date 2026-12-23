@@ -8,7 +8,7 @@
 // columns nearly orthogonal: the loss and the vertices are the same for every such T (b = T g), and a pivot can be told
 // from rounding whatever the origin and unit of the columns.
 
-import { type DD, ddAdd, ddDiv, ddMul, ddMulNum, ddSub, twoProd } from "../special/dd.js";
+import { type DD, ddAdd, ddDiv, ddDivNum, ddMul, ddMulNum, ddSub, twoProd } from "../special/dd.js";
 import { solveUpper } from "./mixedBasis.js";
 import { designBasis } from "./designBasis.js";
 
@@ -39,13 +39,54 @@ export function rqCoordinates(x: readonly (readonly number[])[]): Pick<CheckLoss
     const top = x.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0);
     return top > 0 ? 2 ** Math.max(-1000, Math.min(1000, -Math.round(Math.log2(top)))) : 1;
   });
-  const { r, smallest, aliased } = designBasis(x.map((row) => row.map((v, j) => v * unit[j]!)));
+  const scaled = x.map((row) => row.map((v, j) => v * unit[j]!));
+  const { r, smallest: share, aliased } = designBasis(scaled);
+  // (where the doubles of that lose a column, the square of a date beside the date, in double-double)
+  const closer = aliased.size > 0 ? closeColumns(scaled) : undefined;
+  const smallest = closer?.smallest ?? share;
   // T = D R^-1, rounded: any invertible T gives the same program
-  const columns = Array.from({ length: p }, (_, k) => solveUpper(r, Array.from({ length: p }, (_, i) => (i === k ? 1 : 0))));
+  const columns = closer?.columns ?? Array.from({ length: p }, (_, k) => solveUpper(r, Array.from({ length: p }, (_, i) => (i === k ? 1 : 0))));
   const t = unit.map((u, j) => columns.map((column) => u * column[j]!));
   const q = x.map((row) => columns.map((_, k) => row.reduce<DD>((s, v, j) => (t[j]![k] === 0 ? s : ddAdd(s, twoProd(v, t[j]![k]!))), ZERO)));
   const terms = x.map((row) => columns.map((_, k) => row.reduce((s, v, j) => s + Math.abs(v * t[j]![k]!), 0)));
-  return { q, terms, t, smallest, dependent: aliased.size > 0 };
+  return { q, terms, t, smallest, dependent: aliased.size > 0 && closer === undefined };
+}
+
+/**
+ * What is left of a column beside the others is that column where it is above this times the rounding of the cells
+ * (half a unit in their last place, over the terms of the combination that leaves it): the rounding of a column that is
+ * the sum of others is at most 1 of these
+ */
+const LEFT = 4;
+
+/**
+ * The columns of T = R^-1 for a design x = Q R whose columns are too nearly parallel for the products of doubles: x^2 of
+ * dates, whose own doubles still hold the square about the dates' middle. Undefined where a column lies in the span of
+ * the ones before it to the rounding of the cells
+ */
+function closeColumns(x: readonly (readonly number[])[]): { columns: number[][]; smallest: number } | undefined {
+  const n = x.length, p = x[0]!.length;
+  const mean = (a: readonly DD[], b: readonly DD[]): DD => ddDivNum(a.reduce<DD>((s, v, i) => ddAdd(s, ddMul(v, b[i]!)), ZERO), n);
+  const size = x[0]!.map((_, j) => Math.sqrt(x.reduce((s, row) => s + row[j]! ** 2, 0) / n));
+  const done: { q: DD[]; t: DD[] }[] = [];
+  let smallest = 1;
+  for (let j = 0; j < p; j++) {
+    let q = x.map((row): DD => [row[j]!, 0]);
+    let t = x[0]!.map((_, i): DD => [i === j ? 1 : 0, 0]);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const e of done) {
+        const c = mean(e.q, q);
+        q = q.map((v, i) => ddSub(v, ddMul(c, e.q[i]!)));
+        t = t.map((v, i) => ddSub(v, ddMul(c, e.t[i]!)));
+      }
+    }
+    const left = Math.sqrt(mean(q, q)[0]);
+    const terms = t.reduce((m, v, i) => Math.max(m, Math.abs(v[0]) * size[i]!), 0);
+    if (!(left > (LEFT * Number.EPSILON * terms) / 2)) return undefined;
+    smallest = Math.min(smallest, left / size[j]!);
+    done.push({ q: q.map((v) => ddDivNum(v, left)), t: t.map((v) => ddDivNum(v, left)) });
+  }
+  return { columns: done.map((e) => e.t.map((v) => v[0])), smallest };
 }
 
 /** A row of the design (of new data) in the coordinates: x T, its large terms cancelled in double-double */
@@ -316,24 +357,27 @@ const TIED = 1e-10;
  * residuals of y + e v reach 0 one after another, which gives the order in which those of y do; the statistic is recorded
  * after each of them at the place where the residual of y itself is 0, and the limit is the interpolation between the two
  * values around the critical one. That order depends on v, as it does on any small noise in the data: the median over several v is taken, which the order of the rows of the data does not change.
- * Undefined where no path could be followed
+ * Undefined where no path could be followed. `upsideDown`: the response is that of the data with its sign changed
  */
-export function tiedRankLimit(rank: TiedRank, tau: number, direction: 1 | -1, critical: number, back: number): number | undefined {
+export function tiedRankLimit(rank: TiedRank, tau: number, direction: 1 | -1, critical: number, back: number, upsideDown = false): number | undefined {
   if ((direction < 0 ? rank.up : rank.down) / rank.scale < critical * (1 - 1e-12)) return direction * Infinity;
-  const found: number[] = [];
+  let found: number[] = [];
+  const chosen: number[] = [];
   const take = (from: number, to: number): void => {
-    for (const start of rank.starts.slice(from, to)) { const b = tiedPath(rank, start, tau, direction, critical); if (b !== undefined) found.push(b); }
+    for (const start of rank.starts.slice(from, to)) { const p = tiedPath(rank, start, tau, direction, critical, upsideDown); if (p !== undefined) (p.choice ? chosen : found).push(p.b); }
   };
   take(0, 3);
   const spread = (): number => Math.max(...found) - Math.min(...found);
   if (found.length < 3 || !(spread() <= 1e-9 * Math.max(...found.map(Math.abs)))) take(3, rank.starts.length);
+  // (a path with a choice between exchanges alike, by the order of the rows, only where there is no other)
+  if (found.length === 0) found = chosen;
   if (found.length === 0) return undefined;
   // (an odd number, so that the median is one of them)
   const b = found.sort((x, y) => x - y)[Math.floor((found.length - (direction < 0 ? 0 : 1)) / 2)]!;
   return b === 0 ? rank.estimate : rank.estimate + b * back;
 }
 
-function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][number], tau: number, direction: 1 | -1, critical: number): number | undefined {
+function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][number], tau: number, direction: 1 | -1, critical: number, upsideDown: boolean): { b: number; choice: boolean } | undefined {
   const n = own.length, q = others[0]!.length;
   const size = start.residual.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
   const c0 = start.residual.map((v) => v / size), c1 = start.moved.map((v) => v / size);
@@ -369,11 +413,12 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
     if (a === undefined) continue;
     const t = score(basis, positive, a);
     const better = state === undefined ? 1 : -direction * (t - state.t);
-    if (better > TIED || (better > -TIED && positive[leave]! && !leaving)) { state = { basis, positive, t }; leaving = positive[leave]!; }
+    if (better > TIED || (better > -TIED && positive[leave] !== upsideDown && !leaving)) { state = { basis, positive, t }; leaving = positive[leave] !== upsideDown; }
   }
   if (state === undefined) return undefined;
   const target = direction < 0 ? critical : -critical, past = (t: number): boolean => (direction < 0 ? t >= target : t <= target);
-  if (past(state.t)) return start.at;
+  let choice = false;
+  if (past(state.t)) return { b: start.at, choice };
   let b = 0, moved = 0;
   for (let iteration = 0; iteration < 100 * n; iteration++) {
     const ln = lines(state.basis);
@@ -387,7 +432,7 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
       // (the row that left the basis at this very place is not met again)
       if (ahead > 1e-13 * (1 + Math.abs(root)) && (k < 0 || (root - next0) * direction < 0)) { k = i; next0 = root; }
     }
-    if (k < 0) return direction * Infinity;
+    if (k < 0) return { b: direction * Infinity, choice };
     const at = ln.c[k]! / ln.d[k]!;
     const flipped: boolean[] = state.positive.map((v, i) => (i === k ? !v : v));
     let next: { basis: number[]; positive: boolean[]; a: number[] } | undefined;
@@ -395,19 +440,22 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
     if (kept !== undefined) next = { basis: state.basis, positive: flipped, a: kept };
     else {
       // a pivot: of the rows that can leave, the one whose residual changes least with b (as without ties)
-      let least = Infinity;
+      let least = Infinity, alike = false;
       for (const leave of state.basis) {
         const basis = state.basis.map((i) => (i === leave ? k : i)), after = lines(basis);
         if (after === undefined) continue;
         const rate = Math.abs(after.d[leave]!), positive = flipped.map((v, i) => (i === leave ? -direction * after.d[i]! > 0 : v));
-        if (!(rate < least * (1 - 1e-9))) continue;
+        if (!(rate <= least * (1 + 1e-9))) continue;
         const a = dualOf(basis, positive);
-        if (a !== undefined) { least = rate; next = { basis, positive, a }; }
+        if (a === undefined) continue;
+        if (rate >= least * (1 - 1e-9)) alike = true;
+        else { least = rate; next = { basis, positive, a }; alike = false; }
       }
+      choice ||= alike;
     }
     if (next === undefined) return undefined;
     const t = score(next.basis, next.positive, next.a);
-    if (past(t)) return (b + ((at - b) * (target - state.t)) / (t - state.t)) * size + start.at;
+    if (past(t)) return { b: (b + ((at - b) * (target - state.t)) / (t - state.t)) * size + start.at, choice };
     b = at; moved = next0; state = { basis: next.basis, positive: next.positive, t };
   }
   return undefined;

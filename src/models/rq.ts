@@ -1110,15 +1110,20 @@ function rqMeat(model: RqModel): number[][] {
 /**
  * The model in the coordinates of its covariances. Where columns are nearly parallel (the square of a calendar year) the
  * products X'WX lose the coefficients: the sandwich is then formed on Z = X T, whose columns are orthogonal, and the
- * coefficients are T times those of Z. Undefined for other designs, computed on the columns as they are
+ * coefficients are T times those of Z. Undefined for other designs, computed on the columns as they are, and "lost" where
+ * the doubles of the columns do not hold what tells them apart (the square of a time in milliseconds within a second)
  */
-function rqFarModel(model: RqModel): { model: RqModel; T: number[][] } | undefined {
+function rqFarModel(model: RqModel): { model: RqModel; T: number[][] } | "lost" | undefined {
   const { x } = model;
   if (x[0]!.length < 2) return undefined;
   const c = rqCoordinates(x);
-  if (c.dependent || !(c.smallest < NEARLY_PARALLEL)) return undefined;
+  if (c.dependent) return "lost";
+  if (!(c.smallest < NEARLY_PARALLEL)) return undefined;
   return { model: { ...model, x: c.q.map((row) => row.map((v) => v[0])) }, T: c.t };
 }
+/** The warning of a design that is "lost" */
+const LOST = "the columns of the design cannot be told apart in double precision: no standard errors or limits";
+const lostCovariance = (p: number): number[][] => Array.from({ length: p }, () => new Array<number>(p).fill(NaN));
 /** The covariance of the coefficients, from that in the coordinates of the fit, T V T' */
 function ofCoefficients(T: readonly number[][] | undefined, cov: number[][]): number[][] {
   if (T === undefined) return cov;
@@ -1127,6 +1132,7 @@ function ofCoefficients(T: readonly number[][] | undefined, cov: number[][]): nu
 }
 function rqNidCovariance(model: RqModel, tau: number, level: number, warnings?: string[]): number[][] {
   const far = rqFarModel(model);
+  if (far === "lost") { warnings?.push(LOST); return lostCovariance(model.columnNames.length); }
   return ofCoefficients(far?.T, rqNidCovarianceOf(far?.model ?? model, tau, level, warnings));
 }
 /**
@@ -1149,11 +1155,13 @@ function influenceRows(far: { model: RqModel; T: number[][] }, tested: readonly 
 // Powell's kernel estimate (Powell 1991): a Gaussian kernel of bandwidth hk = min(sd, IQR / 1.34) of the residuals times
 // qnorm(tau + h) - qnorm(tau - h), h the Hall-Sheather bandwidth (level 0.95); the density at 0 of each row weights the
 // bread. Found to agree with R's se = "ker" to 12 digits (experiments/w148/b7/01-rq-iid-ker.txt)
-function rqKerCovariance(model: RqModel, tau: number, fit: RqResult, k: number): number[][] {
+function rqKerCovariance(model: RqModel, tau: number, fit: RqResult, k: number, warnings: string[]): number[][] {
   const n = model.y.length, p = model.columnNames.length;
   const beta = model.columnNames.map((term) => { const raw = fit.coefficients[term]!; return Array.isArray(raw) ? raw[k]! : raw; });
   const r = model.y.map((v, i) => v - dot(model.x[i]!, beta));
-  const far = rqFarModel(model), { x } = far?.model ?? model;
+  const far = rqFarModel(model);
+  if (far === "lost") { warnings.push(LOST); return lostCovariance(p); }
+  const { x } = far?.model ?? model;
   let h = rqBandwidth(n, tau, 0.95);
   while (tau - h <= 0 || tau + h >= 1) h /= 2;
   const mean = r.reduce((s, v) => s + v, 0) / n;
@@ -1442,7 +1450,35 @@ const TIE_PATHS = 9;
  * The limits where several residuals reach 0 together (tied data), or where {@link rqRankEndpoint} finds no feasible
  * exchange: those of the same path without the ties, see {@link tiedRankLimit}
  */
-function rankLimitOfTies(model: RqModel, beta: readonly number[], tau: number, level: number): (j: number, direction: 1 | -1) => number {
+function rankLimitOfTies(given: RqModel, estimate: readonly number[], ofTau: number, level: number): (j: number, direction: 1 | -1) => number {
+  const { columns, response } = rankSigns(given, ofTau);
+  const model: RqModel = { ...given, x: given.x.map((row) => row.map((v, j) => columns[j]! * v)), y: given.y.map((v) => response * v) };
+  const beta = estimate.map((v, j) => response * columns[j]! * v), tau = response < 0 ? 1 - ofTau : ofTau;
+  const limitOf = tiedLimits(model, beta, tau, level, response < 0);
+  return (j, direction) => {
+    const sign = response * columns[j]!;
+    return sign * limitOf(j, (sign * direction) as 1 | -1);
+  };
+}
+/**
+ * The signs with which the columns and the response go into the limits of tied data, so that x and -x, or y at tau and -y
+ * at 1 - tau, are one problem with one order of the rows: tau is at most 1/2, and what is skew or goes with the response
+ * is so upwards
+ */
+function rankSigns({ x, y }: RqModel, tau: number): { columns: number[]; response: number } {
+  const n = y.length;
+  const about = (v: readonly number[]): number[] => { const m = v.reduce((s, a) => s + (a - v[0]!) / n, v[0]!); return v.map((a) => a - m); };
+  // (0 where the sum is the rounding of its terms)
+  const signOf = (terms: readonly number[]): number => { const sum = terms.reduce((s, v) => s + v, 0); return Math.abs(sum) > 1e-9 * terms.reduce((s, v) => s + Math.abs(v), 0) ? Math.sign(sum) : 0; };
+  const r = about(y), response = tau !== 0.5 ? Math.sign(0.5 - tau) : signOf(r.map((v) => v ** 3)) || 1;
+  const columns = x[0]!.map((_, j) => {
+    const c = x.map((row) => row[j]!), d = about(c);
+    if (d.every((v) => v === 0)) return Math.sign(c[0]!) || 1;
+    return signOf(d.map((v) => v ** 3)) || signOf(d.map((v, i) => response * v * r[i]!)) || signOf(d.map((v, i) => v * r[i]! ** 2)) || 1;
+  });
+  return { columns, response };
+}
+function tiedLimits(model: RqModel, beta: readonly number[], tau: number, level: number, upsideDown: boolean): (j: number, direction: 1 | -1) => number {
   let prepared: { program: CheckLoss; vertex: RqVertex | undefined; starts: ReturnType<typeof tiedStarts>; ranks: Map<number, TiedRank> } | undefined;
   return (j, direction) => {
     if (prepared === undefined) {
@@ -1461,7 +1497,7 @@ function rankLimitOfTies(model: RqModel, beta: readonly number[], tau: number, l
     const critical = qt((1 + level) / 2, model.y.length - beta.length) as number;
     if (vertex !== undefined && !ranks.has(j)) ranks.set(j, tiedRank(program, starts, j, beta[j]!));
     const rank = ranks.get(j), back = Math.sqrt(program.t[j]!.reduce((s, v) => s + v * v, 0));
-    const limit = rank === undefined ? undefined : tiedRankLimit(rank, tau, direction, critical, back);
+    const limit = rank === undefined ? undefined : tiedRankLimit(rank, tau, direction, critical, back, upsideDown);
     if (limit === undefined) throw new RangeError("rank inversion: the path of the test could not be followed");
     return limit;
   };
@@ -1575,12 +1611,14 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
   const warnings = [...fit.warnings];
   if (se === "rank") {
     const coefficients: RqCoefficientSummary[] = [];
+    const lost = designCentering(model.x) !== undefined && rqFarModel(model) === "lost";
+    if (lost) warnings.push(LOST);
     for (let k = 0; k < model.tau.length; k++) {
       const beta = model.columnNames.map((term) => {
         const raw = fit.coefficients[term]!;
         return Array.isArray(raw) ? raw[k]! : raw;
       });
-      const intervals = rqRankIntervals(model, beta, model.tau[k]!, level);
+      const intervals = lost ? beta.map((): [number, number] => [NaN, NaN]) : rqRankIntervals(model, beta, model.tau[k]!, level);
       model.columnNames.forEach((term, j) => {
         const [lower, upper] = intervals[j]!;
         coefficients.push({ tau: model.tau[k]!, term, estimate: beta[j]!, stdError: NaN, statistic: NaN, pValue: NaN, lower, upper });
@@ -1592,7 +1630,7 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
   // before 1.35.1 the level changed the bandwidth, BUG-reg-7, experiments/check1351-p3b-rqprobe3.txt)
   if ((se === "ker" || se === "boot") && model.weights.some((w) => w !== 1))
     throw new RangeError(`se = "${se}" with weights is not supported`);
-  const covariances = model.tau.map((tau, k) => se === "ker" ? rqKerCovariance(model, tau, fit, k)
+  const covariances = model.tau.map((tau, k) => se === "ker" ? rqKerCovariance(model, tau, fit, k, warnings)
     : se === "boot" ? rqBootCovariance(model, tau, draws, warnings)
     : rqNidCovariance(model, tau, 0.95, warnings));
   const coefficients: RqCoefficientSummary[] = [];
@@ -1647,6 +1685,11 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
     // BUG-reg-7, experiments/check1351-p3b-rqprobe3.txt)
     // (in the coordinates of the fit: the variance of a row far from 0 is the small difference of large terms)
     const far = rqFarModel(model);
+    if (far === "lost") {
+      reportWarnings("rqPredictInterval", [LOST]);
+      const none = predicted.map(() => NaN);
+      return inheritUsage({ fit: predicted, lower: none, upper: none.slice(), level, type }, [fit]);
+    }
     const cov = rqNidCovarianceOf(far?.model ?? model, tau, 0.95);
     const beta = model.columnNames.map((name) => fit.coefficients[name] as number);
     const critical = qt((1 + level) / 2, model.y.length - model.columnNames.length) as number;
@@ -1721,7 +1764,10 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     const difference = omitted.map(({ name }) => fit.coefficients[name] as number);
     const tau = model.tau[0]!, far = rqFarModel(model);
     let statistic: number;
-    if (far === undefined) {
+    if (far === "lost") {
+      warnings.push(LOST);
+      statistic = NaN;
+    } else if (far === undefined) {
       const covariance = rqNidCovarianceOf(model, tau, 0.95, warnings);
       const inv = rqInverse(indices.map((i) => indices.map((j) => covariance[i]![j]!)));
       const weighted = inv.map((row) => row.reduce((sum, value, i) => sum + value * difference[i]!, 0));
@@ -1796,6 +1842,7 @@ function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
   const result = (statistic: number): RqWaldResult => ({ statistic: statistic / q, df: q, dfResidual,
     pValue: pf(statistic / q, q, dfResidual, { lowerTail: false }) as number, method: "Wald", warnings: [...new Set(warnings)] });
   const far = rqFarModel(model);
+  if (far === "lost") { warnings.push(LOST); return result(NaN); }
   if (far !== undefined) {
     // the covariance is the influence rows' products times min(s, t) - s t = the product of the rows of a Cholesky factor
     const root = chol(model.tau.map((a) => model.tau.map((b) => Math.min(a, b) - a * b)));
