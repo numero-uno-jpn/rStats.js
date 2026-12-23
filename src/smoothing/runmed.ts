@@ -170,17 +170,21 @@ export function runmed(x: readonly number[], k: number, options: RunmedOptions =
   // +B, -B, ... (or -B first) for the interior medians
   let big = 1;
   for (const v of x) if (!Number.isNaN(v) && Number.isFinite(v)) big = Math.max(big, Math.abs(v));
-  const B = Number.isFinite(2 * big) ? 2 * big : Number.MAX_VALUE;
+  // with infinite values too, +-B must lie beyond them: they stand as +-MAX_VALUE / 2 for the medians, and B as
+  // MAX_VALUE (with B = twice the largest finite value, a median of +-Infinity was taken for B and became missing)
+  const infinite = nas.length > 0 && x.some((v) => v === Infinity || v === -Infinity);
+  const stand = Number.MAX_VALUE / 2;
+  const B = !infinite && Number.isFinite(2 * big) ? 2 * big : Number.MAX_VALUE;
   let sign = naAction === "-Big_alternate" ? -1 : 1;
   const filled = x.map((v) => {
-    if (!Number.isNaN(v)) return v;
+    if (!Number.isNaN(v)) return infinite && !Number.isFinite(v) ? Math.sign(v) * stand : v;
     const r = sign * B;
     sign = -sign;
     return r;
   });
   const k2 = (kk - 1) / 2;
   // a median that is +-B comes from a window of mostly missing values: missing (also for the end rules after it)
-  const mid = interior(filled, kk).map((v) => (Math.abs(v) === B ? NaN : v));
+  const mid = interior(filled, kk).map((v) => (Math.abs(v) === B ? NaN : infinite && Math.abs(v) === stand ? Math.sign(v) * Infinity : v));
   const y = endsFor(x, mid, k2, endrule);
   return reported("runmed", { y, k: kk, warnings });
 }

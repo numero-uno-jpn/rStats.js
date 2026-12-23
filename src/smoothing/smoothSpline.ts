@@ -216,6 +216,11 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   if (!wGiven.some((v) => v > 0)) throw new RangeError("some weights should be positive");
   if (options.spar !== undefined && options.lambda !== undefined) throw new RangeError("must not specify both 'spar' and 'lambda'");
   const warnings: string[] = [];
+  // y near 1e+-160 and beyond: its squares leave the range of the doubles (the criterion was Infinity or 0 everywhere,
+  // and a near-straight line came back). The fit is that of y / sc, a power of 2, scaled back
+  const big = y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+  const sc = big > 2 ** 256 || (big > 0 && big < 2 ** -256) ? 2 ** Math.round(Math.log2(big)) : 1;
+  const yv = sc === 1 ? y : y.map((v) => v / sc);
   // the weights scaled to sum to the number of observations with positive weight
   const npos = wGiven.filter((v) => v > 0).length;
   const wsum = wGiven.reduce((a, b) => a + b, 0);
@@ -237,7 +242,7 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     const g = ux.length - 1;
     groupOf[i] = g;
     wk[g]! += wn[i]!;
-    wy[g]! += wn[i]! * y[i]!;
+    wy[g]! += wn[i]! * yv[i]!;
   }
   const nx = ux.length;
   if (nx < 4) throw new RangeError("need at least four unique 'x' values");
@@ -324,7 +329,7 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     });
     const df = lev.reduce((a, b) => a + b, 0);
     let rss = 0;
-    for (let i = 0; i < n0; i++) rss += wn[i]! * (y[i]! - f[groupOf[i]!]!) ** 2;
+    for (let i = 0; i < n0; i++) rss += wn[i]! * (yv[i]! - f[groupOf[i]!]!) ** 2;
     const gcv = rss / nObs / (1 - (dfOffset + penalty * df) / nObs) ** 2;
     let cvMse = 0;
     for (let k = 0; k < nx; k++) cvMse += wk[k]! * ((yin[k]! - f[k]!) / (1 - lev[k]!)) ** 2;
@@ -335,7 +340,7 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
       const k = groupOf[i]!;
       if (!(wn[i]! > 0)) continue;
       const h = (lev[k]! * wn[i]!) / wk[k]!;
-      pn += wn[i]! * ((y[i]! - f[k]!) / (1 - h)) ** 2;
+      pn += wn[i]! * ((yv[i]! - f[k]!) / (1 - h)) ** 2;
       pd += wn[i]!;
     }
     let penCrit = 0;
@@ -371,11 +376,15 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     last = lastE!;
   }
   const fitted = Array.from({ length: n0 }, (_, i) => last.f[groupOf[i]!]!);
+  // back to the scale of y (the criteria are squares; the one of a df target is not one of y)
+  const back = (v: number[]): number[] => (sc === 1 ? v : v.map((t) => t * sc));
+  const square = (v: number): number => v * sc * sc;
   return reported("smoothSpline", {
-    x: ux, y: last.f, w: wk, yin, lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio, crit,
-    cvCrit: cv ? last.cvCrit : last.gcv, penCrit: last.penCrit, iter,
-    fit: { knot, nk, coef: last.coef, min, range },
-    fitted, residuals: y.map((v, i) => v - fitted[i]!), warnings,
+    x: ux, y: back(last.f), w: wk, yin: back(yin), lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio,
+    crit: dfTarget === undefined ? square(crit) : crit,
+    cvCrit: square(cv ? last.cvCrit : last.gcv), penCrit: square(last.penCrit), iter,
+    fit: { knot, nk, coef: back(last.coef), min, range },
+    fitted: back(fitted), residuals: back(yv.map((v, i) => v - fitted[i]!)), warnings,
   });
 }
 

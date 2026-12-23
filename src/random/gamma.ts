@@ -10,7 +10,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { gammaScale } from "../distributions/gamma.js";
-import { defined, generate, recycleDraws, recycledAt, type RecycledParam } from "./common.js";
+import { defined, generate, recycleDraws, recycledAt, type RecycledParam, checkParams } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
 import { rpois1 } from "./poisson.js";
 import { rnorm, rnorm1 } from "./continuous.js";
@@ -318,17 +318,27 @@ const emptyParam = (p: RecycledParam | undefined): boolean => p !== undefined &&
 /** rt with vector parameters: as R's rnorm(n, ncp) / sqrt(rchisq(n, df) / df), all the normal variates first (central: one by one) */
 function rtRecycled(n: number, df: RecycledParam, ncp: RecycledParam | undefined): number[] {
   if (ncp === undefined) return recycleDraws(n, [df], (d) => rt(1, d!)[0]!);
+  checkParams([df, ncp]);
   if (emptyParam(df) || emptyParam(ncp)) return generate(n, () => NaN);
   const z = rnorm(n, { mean: ncp });
   const v = rchisq(n, df);
-  return z.map((zi, i) => zi / Math.sqrt(v[i]! / recycledAt(df, i)));
+  // df = Inf: V / df is 1, as in the scalar call (rchisq draws nothing for it)
+  return z.map((zi, i) => (recycledAt(df, i) === Infinity ? zi : zi / Math.sqrt(v[i]! / recycledAt(df, i))));
 }
 
 /** rf with vector parameters: as R's (rchisq(n, df1, ncp) / df1) / (rchisq(n, df2) / df2) */
 function rfRecycled(n: number, df1: RecycledParam, df2: RecycledParam, ncp: RecycledParam | undefined): number[] {
   if (ncp === undefined) return recycleDraws(n, [df1, df2], (a, b) => rf(1, a!, b!)[0]!);
+  checkParams([df1, df2, ncp]);
   if (emptyParam(df1) || emptyParam(df2) || emptyParam(ncp)) return generate(n, () => NaN);
   const x = rchisq(n, df1, { ncp });
   const y = rchisq(n, df2);
-  return x.map((xi, i) => xi / recycledAt(df1, i) / (y[i]! / recycledAt(df2, i)));
+  // element by element the rules of the scalar call: an infinite df's chi-squared over its df is 1, and df1 and df2
+  // must be positive
+  return x.map((xi, i) => {
+    const d1 = recycledAt(df1, i), d2 = recycledAt(df2, i);
+    if (!(d1 > 0 && d2 > 0)) return NaN;
+    const top = d1 === Infinity ? (Number.isNaN(xi) ? NaN : 1) : xi / d1;
+    return top / (d2 === Infinity ? 1 : y[i]! / d2);
+  });
 }

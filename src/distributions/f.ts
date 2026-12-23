@@ -222,6 +222,15 @@ function qChisqLimit(p: number, m: number, lowerTail: boolean, logP: boolean): n
   return t / m;
 }
 
+/**
+ * df1 infinite, or so large that χ²_m/m is 1 on the scale of the result (it moves it by about n²/m relative, below
+ * 1e-20 here): F = n / χ²_n. (The incomplete beta function forms r x - a with a = df1/2, and the 1e-32 of the
+ * double-double ratios times an a of 5e34 and more swamped it: pf(0.8, 1e40, 60) was 0.886 for 0.092)
+ */
+function hugeDf1(m: number, n: number): boolean {
+  return !Number.isFinite(m) || (m > 1e32 && n * n + 1e6 < 1e-20 * m);
+}
+
 export function pf1(q: number, m: number, n: number, lowerTail: boolean, logP: boolean): number {
   if (Number.isNaN(q) || Number.isNaN(m) || Number.isNaN(n)) return NaN;
   if (m <= 0 || n <= 0) return NaN;
@@ -233,7 +242,7 @@ export function pf1(q: number, m: number, n: number, lowerTail: boolean, logP: b
     return q < 1 ? dt0(lowerTail, logP) : dt1(lowerTail, logP);
   }
   if (!Number.isFinite(n)) return pChisqLimit(q, m, lowerTail, logP); // χ²_m
-  if (!Number.isFinite(m)) return pgamma1(n / q, n / 2, 2, !lowerTail, logP); // n / χ²_n
+  if (hugeDf1(m, n)) return pgamma1(n / q, n / 2, 2, !lowerTail, logP); // n / χ²_n
   return pfRaw(q, m, n, lowerTail, logP);
 }
 
@@ -244,7 +253,7 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
   if (b !== undefined) return b;
   if (!Number.isFinite(m) && !Number.isFinite(n)) return 1;
   if (!Number.isFinite(n)) return qChisqLimit(p, m, lowerTail, logP);
-  if (!Number.isFinite(m)) return n / qgamma1(p, n / 2, 2, !lowerTail, logP);
+  if (hugeDf1(m, n)) return n / qgamma1(p, n / 2, 2, !lowerTail, logP);
   const { lower, logTarget, linearTarget } = smallerTail(p, lowerTail, logP);
   // A df2 so large that χ²_n/n is 1 on the scale of the quantile: the χ² limit, as for n = Inf. With W = χ²_n/n and G
   // the distribution function of χ²_m, P[F <= x] = E G(m x W) moves from G(m x) by Var W (m x)² G''/2 = (m x)² G''/n,
@@ -269,6 +278,14 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
   // upper tail below the target from the smallest positive number on
   if (lower && n < 1 && pfRaw(Number.MAX_VALUE, m, n, true, true) < logTarget) return Infinity;
   if (!lower && m < 1 && pfRaw(Number.MIN_VALUE, m, n, false, true) < logTarget) return 0;
+  // Without a guess (a small shape gives none, and x0 is 1) a huge df2 starts from the χ² limit, which is very near:
+  // from 1 the first step overshoots to where log f - log F is lost to rounding (terms of size df2), and the search
+  // stopped at 1 (qf(1e-30, 1e-12, 1e18, { lowerTail: false }) was 1, 7.4227e13 expected)
+  let x0 = fQuantileGuess(m, n, lower, logTarget);
+  if (x0 === 1 && n > 1e15) {
+    const limit = qChisqLimit(p, m, lowerTail, logP);
+    if (limit > 0 && limit < Infinity) x0 = limit;
+  }
   return invertContinuous({
     logTarget,
     ...(linearTarget !== undefined && { linearTarget }),
@@ -278,7 +295,7 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
     cdfBoth: (x, l) => pfRawBoth(x, m, n, l),
     pdfLog: (x) => fDensity(x, m, n, true),
     dlogPdf: (x) => (m / 2 - 1) / x - ((m + n) / 2) * (m / (n + m * x)),
-    x0: fQuantileGuess(m, n, lower, logTarget),
+    x0,
     lo: 0,
     hi: Infinity,
     positive: true,

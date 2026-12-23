@@ -73,7 +73,58 @@ function exactCoincidence(n: number, c: number, k: number): number {
       gp *= 2;
     }
   }
-  return 1 - result![n]!;
+  const p = 1 - result![n]!;
+  // a small probability is lost in 1 - S: computed again as the probability of a coincidence itself
+  return p < 1e-3 ? coincidenceSum(n, c, k, lf) : p;
+}
+
+/** The same powers on A = 1 - S: two groups have a coincidence with probability sum w (x + y - x y) */
+function coincidenceSum(n: number, c: number, k: number, lf: readonly number[]): number {
+  const combine = (a: number[], ga: number, b: number[], gb: number): number[] => {
+    const lp = Math.log(ga / (ga + gb)), lq = Math.log(gb / (ga + gb));
+    return Array.from({ length: n + 1 }, (_, m) => {
+      let s = 0;
+      for (let j = 0; j <= m; j++) {
+        const x = a[j]!, y = b[m - j]!;
+        if (x === 0 && y === 0) continue;
+        s += Math.exp(lf[m]! - lf[j]! - lf[m - j]! + j * lp + (m - j) * lq) * (x + y - x * y);
+      }
+      return Math.min(s, 1);
+    });
+  };
+  let result: number[] | undefined, gr = 0;
+  let pow: number[] = Array.from({ length: n + 1 }, (_, m) => (m < k ? 0 : 1)), gp = 1;
+  for (let rest = c; rest > 0; rest = Math.floor(rest / 2)) {
+    if (rest % 2 === 1) {
+      result = result === undefined ? pow : combine(result, gr, pow, gp);
+      gr += gp;
+    }
+    if (rest > 1) {
+      pow = combine(pow, gp, pow, gp);
+      gp *= 2;
+    }
+  }
+  return result![n]!;
+}
+
+/**
+ * log prod_{i = 1}^{top} (1 - i / c) for many terms (c an integer or not, top < c). As lgamma(c) - lgamma(c - top) -
+ * top log c it is a small difference of terms of size c log c. With x = top / c < 1/2, Stirling's formula rearranged
+ * gives -c sum_{k >= 2} x^k / (k (k - 1)) + log(1 - x) / 2 - x / (12 (c - top)), without cancellation. From x = 1/2
+ * on the logarithm is below -top / 4, and the probability 1
+ */
+function logNoPair(top: number, c: number): number {
+  const x = top / c;
+  if (!(x < 0.5)) return lgamma(c) - lgamma(c - top) - top * Math.log(c);
+  let term = x, series = 0;
+  for (let k = 2; k < 80; k++) {
+    term *= x;
+    const next = series + term / (k * (k - 1));
+    if (next === series) break;
+    series = next;
+  }
+  // (c series = top (series / x), which stays in range for a huge c)
+  return -top * (series / x) + Math.log1p(-x) / 2 - x / (12 * (c - top));
 }
 
 function pOne(n: number, c: number, k: number, exact: boolean): number {
@@ -87,8 +138,7 @@ function pOne(n: number, c: number, k: number, exact: boolean): number {
     const top = Math.floor(n - 1);
     let s = 0;
     if (top <= 1e5) for (let i = 1; i <= top; i++) s += Math.log1p(-i / c);
-    // many terms: log prod (1 - i/c) = lgamma(c) - lgamma(c - top) - top log c (exact c integer or not, top < c)
-    else s = lgamma(c) - lgamma(c - top) - top * Math.log(c);
+    else s = logNoPair(top, c);
     return -Math.expm1(s);
   }
   if (n < k) return 0;

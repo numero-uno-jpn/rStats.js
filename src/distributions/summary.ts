@@ -397,7 +397,17 @@ function kumar(a: number, b: number): DistSummary {
     const [m1, c2, c3, c4] = centralMoments((s) => a * Math.expm1(q(s) / a));
     const [sk, ku] = shape(c2, c3, c4);
     const mean = a > 100 ? cc * (1 + m1 / a) : b * Math.exp(lbeta(1 + 1 / a, b));
-    return result(mean, mul(cc, cc, c2, div(1, mul(a, a))), median, mode, sk, ku);
+    const got = result(mean, mul(cc, cc, c2, div(1, mul(a, a))), median, mode, sk, ku);
+    // with a from 1e-3 to about 0.02, q / a runs into the hundreds and the powers of a moment overflow: that moment
+    // from the raw moments in logs, as below 1e-3 (the finite ones stay those of the integration)
+    if ([c2, c3, c4].every(Number.isFinite)) return got;
+    const logs = kumarSmallA(a, b, median, mode);
+    return {
+      ...got,
+      ...(!Number.isFinite(c2) && { variance: logs.variance, sd: logs.sd }),
+      ...(!Number.isFinite(sk) && { skewness: logs.skewness }),
+      ...(!Number.isFinite(ku) && { kurtosis: logs.kurtosis }),
+    };
   }
   // b < 1: X is close to 1 for most s; X = 1 + V/a with V = a expm1(log1p(-exp(-x)) / a) (V/a is tiny for a huge a).
   // X differs from 1 where x is of order 1, at s near log(b): a breakpoint there.
