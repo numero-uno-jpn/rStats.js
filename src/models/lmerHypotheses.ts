@@ -23,6 +23,7 @@ import { parseFormula, splitBarTerms, termsOf, type FormulaNode } from "./formul
 import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { LevelsOption } from "../internal/levels.js";
+import { fittedLevels } from "../internal/levels.js";
 
 /** A term of the fixed-effects formula. */
 export interface FixedEffectsTerm {
@@ -371,7 +372,7 @@ export function treatmentModelMatrix(desc: FixedEffectsDescription): { x: number
     else if (frame.kind === "matrix") matrices[name] = { cols: frame.columns, names: frame.colNames };
     else {
       data[name] = frame.codes.map((c) => frame.levels[c]!);
-      levels[name] = frame.levels;
+      levels[name] = fittedLevels(frame.levels);
     }
   }
   const sum = (nodes: FormulaNode[]): FormulaNode | undefined => nodes.reduce<FormulaNode | undefined>((l, r) => (l === undefined ? r : { type: "binary", op: "+", left: l, right: r }), undefined);

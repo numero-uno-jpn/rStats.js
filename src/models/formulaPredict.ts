@@ -12,6 +12,8 @@ import { exprVariables, type FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type ColumnPart, type Design, type DesignContrast } from "./modelMatrix.js";
 import { fittedLevels, levelText } from "../internal/levels.js";
+import { naLabels } from "../internal/missing.js";
+import { maxOf } from "../internal/extremes.js";
 
 /** What a formula fit keeps to build its model matrix on new data. */
 export interface FormulaModelInfo {
@@ -125,6 +127,21 @@ export function dataRows(data: DataFrame, rows: readonly number[]): DataFrame {
   })) as DataFrame;
 }
 
+/** An error for a value of a factor's column in new data that is none of the fit's levels */
+export function checkNewLevels(name: string, column: ArrayLike<unknown>, levels: readonly string[]): void {
+  let values = Array.from(column);
+  // ("" among numbers is a missing value, as in the fit's data)
+  if (values.includes("")) values = naLabels(values);
+  for (const v of values) {
+    // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
+    if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
+    // labelled as the model frame labels them (levelText), so that a value is checked against the level it is matched
+    // to there: Inf and 0.1 + 0.2 are found, and 1 is new against "1.0" (experiments/debug144-log.md M4)
+    const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : levelText(v);
+    if (!levels.includes(label)) throw new RangeError(`factor ${name} has new level ${label}`);
+  }
+}
+
 /**
  * The rows of the fit's model matrix for new data (one per row of `newdata`, NaN where a value is missing) and the
  * offset of each row (0 without offset() terms, NaN where missing).
@@ -132,18 +149,7 @@ export function dataRows(data: DataFrame, rows: readonly number[]): DataFrame {
 export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { x: number[][]; offset: number[]; n: number; warnings: string[] } {
   // a level not seen in the fit, in a plain column (calls check theirs)
   for (const [name, levels] of Object.entries(info.xlevels)) {
-    if (!Object.hasOwn(newdata, name)) continue;
-    const col = Array.from(newdata[name] as ArrayLike<unknown>);
-    for (const v of col) {
-      // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
-      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
-      // labelled as the model frame labels them (levelText), so that a value is checked against the level it is matched
-      // to there: Inf and 0.1 + 0.2 are found, and 1 is new against "1.0" (experiments/debug144-log.md M4)
-      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : levelText(v);
-      if (!levels.includes(label)) {
-        throw new RangeError(`factor ${name} has new level ${label}`);
-      }
-    }
+    if (Object.hasOwn(newdata, name)) checkNewLevels(name, newdata[name] as ArrayLike<unknown>, levels);
   }
   const d = designOn(info, newdata);
   // the rows of the variables the model uses, not of the first column (experiments/debug144-log.md M2)
@@ -173,7 +179,7 @@ export function marginalDesign(fit: object, labels: readonly string[], x: readon
   const info = formulaInfoOf(fit);
   if (info?.data === undefined || info.rows === undefined || info.intercept || labels.length === 0) return undefined;
   const rows = info.rows;
-  const n = Math.max(...rows) + 1;
+  const n = maxOf(rows) + 1;
   const data = Object.fromEntries(Object.entries(info.data).map(([name, c]) => [name, (c as ArrayLike<unknown> | undefined)?.length! >= n && typeof c !== "string" ? rows.map((i) => (c as ArrayLike<unknown>)[i]) : c])) as DataFrame;
   const parsed = parseFormula(`~ ${labels.join(" + ")} - 1`);
   const d = design(parsed, data, {

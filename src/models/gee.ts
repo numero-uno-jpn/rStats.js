@@ -3,7 +3,7 @@
 // No geepack or R implementation code is used.
 
 // generated: na-normalize.mjs (import)
-import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
+import { fittedLevels, levelsKeyWarnings, fittedLevelsOf } from "../internal/levels.js";
 import { naOptions, naLabelOptions } from "../internal/missing.js";
 import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
@@ -11,7 +11,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { reported, Warnings, withWarnings, unreported } from "../internal/warnings.js";
 import { glm } from "./glm.js";
 import { makeFamily, type GlmFamilyName, type GlmFamilySpec, type GlmLink, type Family } from "./glmFamily.js";
-import { predictionState, setFormulaState } from "./formulaPredict.js";
+import { predictionState, setFormulaState, checkNewLevels } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
 import { parseFormula } from "./formula.js";
@@ -1032,18 +1032,12 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
   const predictionData = { ...newdata } as unknown as Record<string, unknown>;
   const predictionLength = Object.values(newdata)[0]?.length ?? 0;
   const levels = fit.model.factorLevels ?? {};
-  for (const [name, lv] of Object.entries(levels)) {
-    for (const v of Array.from((predictionData[name] ?? []) as ArrayLike<unknown>)) {
-      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
-      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
-      if (!lv.includes(label)) throw new RangeError(`factor ${name} has new level ${label}`);
-    }
-  }
+  for (const [name, lv] of Object.entries(levels)) checkNewLevels(name, (predictionData[name] ?? []) as ArrayLike<unknown>, lv);
   // the right-hand side only: the response of new data is not used (a missing value there gave NaN, 1.43.0 review),
   // as glm's and lm's predictions
   const { response: _r, responseColumns: _rc, responseExpr: _re, ...rhsOnly } = parseFormula(fit.model.meanFormula);
   const d = design({ ...rhsOnly, response: undefined }, predictionData as DataFrame, {
-    levels: levels as Record<string, string[]>,
+    levels: fittedLevelsOf(levels),
     ...predictionState(fit),
     extraVariables: fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn],
   });

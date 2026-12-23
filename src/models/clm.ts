@@ -33,7 +33,7 @@ import {
 } from "./clmCore.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
 import { withoutNaAction } from "./naAction.js";
-import { maxOf, minOf } from "../internal/extremes.js";
+import { maxOf, minOf, pushAll } from "../internal/extremes.js";
 import type { LevelsOption } from "../internal/levels.js";
 import { formulaMissing } from "./naFail.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -754,7 +754,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, farR
     const next: string[][] = [];
     // (expand.grid: the first factor varies fastest)
     for (const l of f.levels) for (const c of combos) next.push([...c, l]);
-    combos.splice(0, combos.length, ...next);
+    combos.length = 0;
+    pushAll(combos, next);
   }
   const alphaSets = nKeep.map((_, k) => Array.from({ length: a }, (_, q) => est[k * a + q]!));
   const nRowFor = (combo: readonly string[]): number[] => {

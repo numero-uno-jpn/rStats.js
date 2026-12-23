@@ -17,6 +17,7 @@ import { nullBasisOf } from "./emmGrid.js";
 import { dot } from "./emmLinalg.js";
 import { unreported } from "../internal/warnings.js";
 import { maxOf } from "../internal/extremes.js";
+import { fittedLevelsOf } from "../internal/levels.js";
 
 /**
  * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
@@ -201,7 +202,7 @@ export function ordinalParts(fit: object): {
     // the offset argument of polr (not an offset() term) enters the grid as its mean, as glm's does
     let external = 0;
     if (m.externalOffset) {
-      const train = design({ response: undefined, rhs: m.rhs }, atRows(polrData(pf), m.rows), { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) }).offset;
+      const train = design({ response: undefined, rhs: m.rhs }, atRows(polrData(pf), m.rows), { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) }).offset;
       external = m.offset.reduce((s, v, i) => s + v - (train?.[i] ?? 0), 0) / m.offset.length;
     }
     // The columns the fit kept, by position in the design without its intercept (a level of a factor and a variable can
@@ -211,7 +212,7 @@ export function ordinalParts(fit: object): {
       kind: "polr", link, cuts: Object.keys(pf.zeta), response: m.response, categories: m.responseLevels.slice(), tJac, a: J - 1,
       alphaAt: (_c, q) => pX + q, betaAt: (r) => r, zetaAt: () => -1, nN: 1, pX, pS: 0,
       rows: (nd) => {
-        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
+        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
         const first = d.terms.intercept ? 1 : 0;
         const cols = keptOf(d.colNames.slice(first));
         const x = d.x.map((r) => cols.map((j) => r[first + j]!));
@@ -221,7 +222,7 @@ export function ordinalParts(fit: object): {
     };
     {
       const fullRows = (nd: DataFrame): { x: number[][]; names: string[] } => {
-        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
+        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
         return { x: d.terms.intercept ? d.x : d.x.map((r) => [1, ...r]), names: d.terms.intercept ? d.colNames : ["(Intercept)", ...d.colNames] };
       };
       const tr = fullRows(atRows(polrData(pf), m.rows));

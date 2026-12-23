@@ -8,7 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
-import { cellNumber } from "../internal/missing.js";
+import { cellNumber, matrixRows } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { attachState, stateOf } from "../internal/fitState.js";
@@ -641,7 +641,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
 }
 
 function toRows(x: MatrixInput | Sample): number[][] {
-  return x.length > 0 && typeof x[0] !== "number" ? (x as MatrixInput).map((r) => Array.from(r)) : Array.from(x as Sample, (v) => [v]);
+  return matrixRows(x) ?? Array.from(x as Sample, (v) => [v]);
 }
 
 /** After the fit: the warnings about convergence and fitted values at the boundary */
@@ -809,11 +809,13 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
   if (xr.some((r) => r.length !== xr[0]!.length)) throw new TypeError("all rows of x must have the same length");
   // a two-column response (successes, failures) is an array of rows; booleans are 0 and 1, and strings are labels,
   // which need levels.y (a string was read as a row: "13" as 1 success and 3 failures)
-  const yIsMatrix = y.length > 0 && (Array.isArray(y[0]) || ArrayBuffer.isView(y[0]));
+  // (any row, not the first alone: a row given as null is a row of missing values)
+  const yRows = matrixRows(y);
+  const yIsMatrix = yRows !== undefined;
   if (!yIsMatrix && Array.from(y as ArrayLike<unknown>).some((v) => typeof v === "string")) {
     throw new TypeError("y must be numbers or booleans; for a response of strings give its two values as levels.y");
   }
-  const yr: number[] | number[][] = yIsMatrix ? (y as MatrixInput).map((r) => Array.from(r)) : Array.from(y as Sample, Number);
+  const yr: number[] | number[][] = yRows ?? Array.from(y as Sample, Number);
   const nAll = yr.length;
   if (xr.length !== nAll) throw new RangeError("variable lengths differ (found for 'x1')");
   const wGiven = options.weights === undefined ? undefined : Array.from(options.weights);
@@ -956,7 +958,8 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   withUsedRows(fit.usedRows, out);
   const info = formulaModelInfo(parsed, d, data, contrasts);
   if (typeof options.offset === "string") info.offsetColumn = options.offset;
-  else if (options.offset !== undefined) info.offsetArray = true;
+  // (an array of zeros only is no offset: newdata then needs no newoffset)
+  else if (options.offset !== undefined && Array.from(options.offset).some((o) => typeof o === "number" && o !== 0 && !Number.isNaN(o))) info.offsetArray = true;
   return attachFormulaInfo(recordNaAction(reported("glm", setInputRowCount(out, nAll)), na, rows, nAll, sink), info);
 }
 

@@ -1,0 +1,10 @@
+- drop1, step, Anova of lm/glm without an intercept: from about 125000 rows on they threw "Maximum call stack size exceeded"; now the table.
+- loess (two or more predictors), autoArima, fitDensity, iccPsych, survfit of a Cox model, survSplit, emmeans, lmer step, classIntervals, pacf, format of a long list: arrays of data length are no longer spread into a call (same overflow).
+- polrPredict, multinomPredict, betaregPredict, geePredict, emmeans of polr: a factor level "" of the fit with newdata threw "levels of 'g' cannot contain a missing value"; now the prediction. lmer's treatment-contrast matrix: same repair.
+- formulas and prediction newdata: "" among numbers in a column with the option levels threw TypeError ("mixes number and string values") or "has new level"; now missing, as null.
+- naiveBayes (and predict): "" in a numeric column made it categorical; now missing.
+- labels: ["", null] lost all rows (the "" became a missing number); now "" is a label, as in 1.49.1.
+- aovEz: "" in a numeric between or within column was a level (errors); now missing. A text label "" was refused; now a level.
+- loglm (data frame), btm: "" in a numeric column was a level or player; now missing.
+- glmPredict: an offset option of zeros beside a formula offset() required newoffset; now not.
+- lm, glm and their predictions with matrices: a row given as null is a missing row wherever it stands (first row of a two-column response gave "0 (non-NA) cases").

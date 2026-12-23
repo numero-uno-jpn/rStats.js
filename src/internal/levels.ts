@@ -131,6 +131,10 @@ export function fittedLevels(levels: readonly string[]): string[] {
   return out;
 }
 
+/** fittedLevels for each factor of a fit */
+export const fittedLevelsOf = (levels: Readonly<Record<string, readonly string[]>>): Record<string, string[]> =>
+  Object.fromEntries(Object.entries(levels).map(([name, lv]) => [name, fittedLevels(lv)]));
+
 /** Whether `""` is a missing value beside these levels: beside levels a caller gave */
 export const emptyIsMissingIn = (levels: object | undefined): boolean => levels !== undefined && !FITTED.has(levels);
 

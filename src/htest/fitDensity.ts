@@ -17,6 +17,7 @@ import { dweibull1 } from "../distributions/weibull.js";
 import { optim } from "../optim/optim.js";
 import { unreported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
+import { maxOf } from "../internal/extremes.js";
 
 /** The names of the densities (MASS::fitdistr's, those that smoothRoc fits) */
 export const FIT_DENSITIES = ["normal", "logistic", "lognormal", "log-normal", "exponential", "gamma", "weibull", "cauchy", "geometric", "poisson"] as const;
@@ -139,7 +140,7 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       const centre = mean(lm);
       const unit = sdMle(lm);
       const z = lm.map((v) => (v - centre) / unit);
-      const top = Math.max(...z);
+      const top = maxOf(z);
       const g = (c: number): number => {
         let sw = 0;
         let sz = 0;

@@ -13,7 +13,7 @@ import { attachState, stateOf } from "../internal/fitState.js";
 import { parseFormula } from "./formula.js";
 import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
-import { maxOf } from "../internal/extremes.js";
+import { maxOf, pushAll } from "../internal/extremes.js";
 import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { givenLevelTexts, levelKey, levelsOf, type LevelsOption, type LevelValue } from "../internal/levels.js";
@@ -518,7 +518,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
         }
         pc[name] = v;
       }
-      next.push(...pieces);
+      pushAll(next, pieces);
     }
     rows = next;
     counts[name] = cnt;
