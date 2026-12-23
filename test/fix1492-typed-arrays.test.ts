@@ -50,7 +50,7 @@ const calls: Call[] = [
   ["nlminb", [[1, 2], (p: readonly number[]) => (p[0]! - 3) ** 2 + (p[1]! + 1) ** 2]],
   ["addmargins", [{ counts: [3, 5, 2, 8], dim: [2, 2] }]], ["propTable", [{ counts: [3, 5, 2, 8], dim: [2, 2] }]], ["marginTable", [{ counts: [3, 5, 2, 8], dim: [2, 2] }, 1]], ["tapply", [y, g2, (v: number[]) => v.length]],
   ["mean", [ints]], ["quantile", [y, [0.25, 0.5]]], ["rank", [y]], ["cumsum", [y]], ["diff", [y]], ["tabulate", [ints]], ["ecdf", [y]], ["density", [y]],
-  ["dunif", [ints, { min: 0, max: 20 }]], ["dbinom", [ints, 12, 0.4]], ["dpois", [ints, 3]], ["plogis", [ints]], ["pgrubbs", [[1.5, 2], 10]], ["ptriang", [[0.2, 0.5], 0, 1, 0.5]],
+  ["dunif", [ints, { min: 0, max: 20 }]], ["dbinom", [ints, 12, 0.4]], ["dpois", [ints, 3]], ["plogis", [ints]], ["pgrubbs", [[1.5, 2], 10]], ["ptriang", [[0.2, 0.5], { a: 0, b: 1, c: 0.5 }]],
   ["split", [ints, g2]], ["lm", ["y ~ x", frame]], ["glm", ["y ~ x", frame, { family: "poisson" }]], ["rq", ["y ~ x", frame]],
   ["mcnemarTest", [[[10, 5], [3, 12]]]], ["mcnemarTest", [ints.map((v) => v % 2), bin]], ["kmeans", [mat, [mat[0]!, mat[3]!]]],
   ["numDEpi", [{ x1: bin, x2: [0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0] }, 0.8, 2]],
