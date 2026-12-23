@@ -301,7 +301,8 @@ function correlationPower(n: number, r: number, p: number, rho0: number, alpha: 
  *
  * Exactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on
  * WebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided (two-sided with `rho0` ≠ 0, where
- * (0, 1) has no single solution, the r beyond `rho0`, on the side away from 0), alpha in (0, 1) (WebPower's
+ * (0, 1) has no single solution, the r beyond `rho0`, on the side away from 0; a second r on the other side of `rho0`
+ * can have the same power, as 0.143 beside the 0.742 returned for n 50, rho0 0.5 and power 0.8, and is not returned), alpha in (0, 1) (WebPower's
  * solved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the
  * limit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming
  * the cause.
