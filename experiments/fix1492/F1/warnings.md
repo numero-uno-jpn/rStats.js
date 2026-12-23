@@ -14,3 +14,4 @@
 | loess | weights | RangeError "loess: 'weights' must be non-negative finite numbers, at least one of them positive" |
 | predictLoess | row width | RangeError "predictLoess: each point of newdata must have the {p} predictor(s) of the fit" |
 | pprPredict | row width | RangeError "pprPredict: each row of newx must have the {p} predictor(s) of the fit" |
+| loess, loessSmooth | a local fit without an observation of positive weight | warning "no observation has a positive weight near some points: their fitted values are NaN" (needs the catalogue and its 7 translations) |

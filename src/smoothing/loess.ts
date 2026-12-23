@@ -550,6 +550,8 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     cur = operator(robust);
     fitted = fittedBy(cur);
   }
+  // (1.49.2: these were 0, or a blend with 0, without a word)
+  if (fitted.some((v) => Number.isNaN(v))) warnings.push("no observation has a positive weight near some points: their fitted values are NaN");
   const residuals = Y.map((v, i) => v - fitted[i]!);
   // the statistics of the first (Gaussian) operator
   const stats = options.statistics ?? "approximate";

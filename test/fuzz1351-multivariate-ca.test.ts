@@ -82,7 +82,7 @@ const CALLS: Record<string, FuzzCall> = {
       if (f.indmat !== undefined && f.indmat !== "NA") Object.assign(out, { indmat: flat(f.indmat), indmatNcol: ncolOf(f.indmat) });
       return out;
     },
-    skip: ["rowdist", "rowinertia"],
+    options: { skip: ["rowdist", "rowinertia"] },
     normTol: TOL,
   },
 };

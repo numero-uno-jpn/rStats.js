@@ -112,3 +112,12 @@ describe("pprPredict", () => {
     expect(() => pprPredict(fit, [[1, 2, 3]])).toThrow(RangeError);
   });
 });
+
+describe("loess where the robustness weights leave a neighbourhood empty", () => {
+  it("warns about the NaN", () => {
+    const x = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7], y = [0, 0.1, 1, 1.1, 2, 2.1, 90, -80, 4, 4.1, 5, 5.1, 6, 6.1, 7];
+    const fit = loess(x, y, { family: "symmetric", span: 0.2, degree: 1 });
+    expect(fit.warnings.length > 0).toBe(fit.fitted.some((v) => Number.isNaN(v)));
+    expect(fit.warnings.join()).toContain("no observation has a positive weight");
+  });
+});
