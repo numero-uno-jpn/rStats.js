@@ -1,0 +1,3 @@
+import {old,mid,nw,seed,u,z} from "./lib.mjs";
+const n=+process.argv[2],G={uniform:()=>u(),rep:()=>Math.round(45+12*z()),ln1:()=>Math.exp(z()),ln2:()=>Math.exp(2*z())};
+for(const g in G){seed(5);const x=Array.from({length:n},G[g]),y=x.map(v=>Math.sin(v)+z());for(const o of [{},{span:.2,degree:1},{family:"symmetric"},...(n<2000?[{surface:"direct"},{weights:x.map(()=>.5+u())}]:[])]){const r=[];for(const m of n>2000?[old,nw]:[old,mid,nw]){const t=performance.now();const f=m.loess(x,y,o);r.push(((performance.now()-t)/1000).toFixed(2)+(m===nw?" "+f.surface:""))}console.log(n,g,JSON.stringify(o).slice(0,40),r.join(" / "))}}
