@@ -4,7 +4,8 @@
 
 // generated: na-normalize.mjs (import)
 import { distinctNames } from "./coefficientNames.js";
-import { type CheckLoss, coordinateRow, rankLimit, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex } from "./rqPolish.js";
+import { type CheckLoss, coordinateRow, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex, tiedRank, type TiedRank, tiedRankLimit, tiedStarts } from "./rqPolish.js";
+import { ddDiv } from "../special/dd.js";
 import { designBasis } from "./designBasis.js";
 import { solveUpperTransposed } from "./ordinalBasis.js";
 import { naOptions } from "../internal/missing.js";
@@ -1423,34 +1424,42 @@ function orthogonalOthers(x: readonly number[][], k: number): number[][] {
   }
   return out;
 }
+/** The number of ways in which ties are taken apart (odd) */
+const TIE_PATHS = 9;
 /**
- * The limits where several residuals reach 0 together (tied data), or where the path of {@link rqRankEndpoint} finds no
- * feasible exchange: by the definition of T (see {@link rankLimit}). With ties the events and the vertices of the path
- * depend on the order of the rows; the definition does not
+ * The limits where several residuals reach 0 together (tied data), or where {@link rqRankEndpoint} finds no feasible
+ * exchange: those of the same path without the ties, see {@link tiedRankLimit}
  */
-function rankLimitByDefinition(model: RqModel, beta: readonly number[], tau: number, level: number): (j: number, direction: 1 | -1) => number {
-  let prepared: { program: CheckLoss; vertex: RqVertex | undefined; slopes: number[] } | undefined;
+function rankLimitOfTies(model: RqModel, beta: readonly number[], tau: number, level: number): (j: number, direction: 1 | -1) => number {
+  let prepared: { program: CheckLoss; vertex: RqVertex | undefined; starts: ReturnType<typeof tiedStarts>; ranks: Map<number, TiedRank> } | undefined;
   return (j, direction) => {
     if (prepared === undefined) {
-      const { x, y, weights: w } = model;
-      const program = { ...rqCoordinates(x), y, w, tau };
-      // sum_i xt_i^2 = 1 / (Xw'Xw)^-1_jj, and (Xw'Xw)^-1 = T T' / n in the coordinates of the weighted rows
-      const t = w.every((v) => v === 1) ? program.t : rqCoordinates(x.map((row, i) => row.map((v) => v * w[i]!))).t;
-      const critical = qt((1 + level) / 2, y.length - beta.length) as number;
-      const slopes = t.map((row) => critical * Math.sqrt((tau * (1 - tau) * y.length) / row.reduce((s, v) => s + v * v, 0)));
-      prepared = { program, vertex: rqVertex(program, x, beta), slopes };
+      // (the rows in an order that is not that of the data: of two exchanges alike the first is taken)
+      const rows = model.y.map((_, i) => i).sort((a, b) => model.y[a]! - model.y[b]! || model.x[a]!.reduce((s, v, k) => s || v - model.x[b]![k]!, 0) || model.weights[a]! - model.weights[b]!);
+      const x = rows.map((i) => model.x[i]!), y = rows.map((i) => model.y[i]!), w = rows.map((i) => model.weights[i]!);
+      // (the coordinates of the weighted rows: those in which the projections of the test are orthogonal. The rows of the
+      // program are those of the design itself, as its loss takes the weights)
+      const { q, terms, ...weighted } = rqCoordinates(w.every((v) => v === 1) ? x : x.map((row, i) => row.map((v) => v * w[i]!)));
+      const program = { ...weighted, q: w.every((v) => v === 1) ? q : q.map((row, i) => row.map((v) => ddDiv(v, [w[i]!, 0]))), terms: terms.map((row, i) => row.map((v) => v / w[i]!)), y, w, tau };
+      // (a vertex that does not depend on which of several solutions the fit is)
+      const least = qrCoef(qr(program.q.map((row) => row.map((v) => v[0]))), y), vertex = rqVertex(program, program.q.map((row) => row.map((v) => v[0])), least);
+      prepared = { program, vertex, starts: vertex === undefined ? [] : tiedStarts(program, vertex, TIE_PATHS), ranks: new Map() };
     }
-    const { program, vertex, slopes } = prepared;
-    const limit = vertex === undefined ? undefined : rankLimit(program, vertex, beta[j]!, j, direction, slopes[j]!);
-    if (limit === undefined) throw new RangeError("rank inversion: the profile of the check loss could not be followed");
+    const { program, vertex, starts, ranks } = prepared;
+    const critical = qt((1 + level) / 2, model.y.length - beta.length) as number;
+    if (vertex !== undefined && !ranks.has(j)) ranks.set(j, tiedRank(program, starts, j, beta[j]!));
+    const rank = ranks.get(j), back = Math.sqrt(program.t[j]!.reduce((s, v) => s + v * v, 0));
+    const limit = rank === undefined ? undefined : tiedRankLimit(rank, tau, direction, critical, back);
+    if (limit === undefined) throw new RangeError("rank inversion: the path of the test could not be followed");
     return limit;
   };
 }
+
 function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, level: number): [number, number][] {
-  const byDefinition = rankLimitByDefinition(model, beta, tau, level);
+  const ofTies = rankLimitOfTies(model, beta, tau, level);
   const cen = designCentering(model.x);
   if (cen === undefined) {
-    const own = rqRankOn(model, model.x, beta, tau, level, byDefinition);
+    const own = rqRankOn(model, model.x, beta, tau, level, ofTies);
     return beta.map((_, j) => own(j));
   }
   // With a covariate far from 0 the restricted paths lose their vertices (no feasible basis on tied data, limits that
@@ -1460,10 +1469,10 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
   const centred = [...beta];
   for (let j = 0; j < beta.length; j++) if (j !== cen.k) centred[cen.k] = centred[cen.k]! + cen.ratio[j]! * beta[j]!;
   const design = centerRows(model.x, cen);
-  const about = rqRankOn(model, design, centred, tau, level, byDefinition);
+  const about = rqRankOn(model, design, centred, tau, level, ofTies);
   // (the intercept's paths are walked on the design as it is, with the start and the fit of the tied case taken from
   // the centred one: the same rows, where their rank can be told)
-  const atZero = rqRankOn(model, model.x, beta, tau, level, byDefinition, { design, beta: centred, ...cen });
+  const atZero = rqRankOn(model, model.x, beta, tau, level, ofTies, { design, beta: centred, ...cen });
   return beta.map((_, j) => (j === cen.k ? atZero(j) : about(j)));
 }
 /**
@@ -1471,17 +1480,14 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
  * design of the same column space, for the choice of rows where `design` has columns far from 0
  */
 function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly number[], tau: number, level: number,
-  byDefinition: (j: number, direction: 1 | -1) => number, about?: { design: readonly number[][]; beta: readonly number[]; k: number; ratio: number[] }): (j: number) => [number, number] {
+  ofTies: (j: number, direction: 1 | -1) => number, about?: { design: readonly number[][]; beta: readonly number[]; k: number; ratio: number[] }): (j: number) => [number, number] {
   const w = model.weights;
   const xw = design.map((row, i) => row.map((v) => v * w[i]!));
   const yw = model.y.map((v, i) => v * w[i]!);
   const p = beta.length;
-  // the tolerances of the path are absolute: a response or a column far from 1 is taken in units of a power of two
-  // (exact; the intervals are equivariant under a change of units). One of ordinary size is left as it is
-  const unit = (v: readonly number[]): number => {
-    const k = powerOfTwoScale(v);
-    return k < 2 ** -8 || k > 2 ** 20 ? k : 1;
-  };
+  // the tolerances of the path are absolute: the response and the columns are taken in units of a power of two (exact;
+  // the intervals are equivariant under a change of units)
+  const unit = powerOfTwoScale;
   const ky = unit(yw);
   const kx = beta.map((_, j) => unit(xw.map((row) => row[j]!)));
   const x = xw.map((row) => row.map((v, j) => v / kx[j]!));
@@ -1519,7 +1525,7 @@ function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly nu
         v = rqRankEndpoint(onSpan, response, j, tau, bj, startBasis, direction, critical);
       } catch (error) {
         if (!(error instanceof RankPathError)) throw error;
-        return byDefinition(j, direction);
+        return ofTies(j, direction);
       }
       return v === bj ? beta[j]! : moved ? beta[j]! + back(v) : back(v);
     };

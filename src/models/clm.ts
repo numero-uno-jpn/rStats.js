@@ -838,7 +838,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
       again = undefined;
     }
     const here = -ldexp(fit.evaluation.value, wExp);
-    if (again !== undefined && again.convergence.code === 0 && !(again.logLik < here - 1e-8 * (1 + Math.abs(here)))) return reported("clm", again);
+    // (-3, thresholds out of order, is a judgement on a maximum that was found)
+    if (again !== undefined && converged(again) && !(again.logLik < here - 1e-8 * (1 + Math.abs(here)))) return reported("clm", again);
   }
   const vCentred = vInternal;
   if (centring !== undefined) vInternal = centring.covariance(vCentred, fit.psi);
@@ -1025,6 +1026,9 @@ function stateOf(fit: ClmResult, fn: string): ClmState {
   return s;
 }
 
+/** Did the iterations end at a maximum, valid thresholds or not */
+const converged = (fit: ClmResult): boolean => fit.convergence.code === 0 || fit.convergence.code === -3;
+
 /** Above this share of the columns left, and with the scale covariates' middles within this many half-ranges of 0, a computation on the fit's coordinates as they are loses nothing */
 const CONDITIONED_SHARE = 0.1, CONDITIONED_RATIO = 2;
 
@@ -1036,7 +1040,7 @@ const CONDITIONED_SHARE = 0.1, CONDITIONED_RATIO = 2;
  * itself where that has nothing to add or does not end at the same maximum
  */
 export function conditionedState(fit: ClmResult, s: ClmState, always = false): ClmState {
-  if (fit.convergence.code !== 0) return s;
+  if (!converged(fit)) return s;
   const { X, N, S } = s.problem;
   const share = (): number => {
     if (s.basis !== undefined || X[0]!.length + N[0]!.length < 3) return 1;
@@ -1049,7 +1053,7 @@ export function conditionedState(fit: ClmResult, s: ClmState, always = false): C
   void _; void __;
   try {
     const again = unreported(() => clmFit(fit.formula, s.data, { ...withoutNaAction(options), start: fit.coefficients.filter((_v, i) => s.free[i]) }, true));
-    if (again.convergence.code === 0 && Math.abs(again.logLik - fit.logLik) < 1e-7 * (1 + Math.abs(fit.logLik))) return stateField(again)!;
+    if (converged(again) && Math.abs(again.logLik - fit.logLik) < 1e-7 * (1 + Math.abs(fit.logLik))) return stateField(again)!;
   } catch {
     // (the fit as it is)
   }

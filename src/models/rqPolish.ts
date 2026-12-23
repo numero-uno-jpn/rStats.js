@@ -116,11 +116,8 @@ function nearRows(problem: CheckLoss, b: readonly number[], x: readonly (readonl
   return independentRows(problem, residual.map((_, i) => i).sort((a, c) => residual[a]! - residual[c]! || a - c));
 }
 
-/**
- * The minimum of the check loss less `tilt`'g by the simplex from the vertex of the rows `start`; "unbounded" where
- * the tilt has none, undefined where the search did not end
- */
-function walk(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[], response: readonly number[] = problem.y): RqVertex | "unbounded" | undefined {
+/** The minimum of the check loss by the simplex from the vertex of the rows `start`, undefined where the search did not end */
+function walk(problem: CheckLoss, start: readonly number[], response: readonly number[] = problem.y): RqVertex | undefined {
   const { q, terms, w, tau } = problem;
   const n = response.length, p = start.length;
   const basis = [...start];
@@ -135,7 +132,7 @@ function walk(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[]
     if (inverse === undefined) return undefined;
     const g = inverse.map((row) => row.reduce<DD>((s, v, k) => ddAdd(s, ddMulNum(v, response[basis[k]!]!)), ZERO));
     const r = new Array<number>(n).fill(0);
-    const gradient: DD[] = tilt === undefined ? new Array<DD>(p).fill(ZERO) : [...tilt];
+    const gradient = new Array<DD>(p).fill(ZERO);
     for (let i = 0; i < n; i++) {
       if (inBasis[i]) continue;
       const value = ddSub([response[i]!, 0], ddDot(q[i]!, g))[0];
@@ -165,7 +162,6 @@ function walk(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[]
     for (const { k, sign, slope } of edges) {
       const delta = inverse.map((row) => row[k]!);
       let size = w[basis[k]!]!;
-      if (tilt !== undefined) size += tilt.reduce((s, v, j) => s + Math.abs(v[0] * delta[j]![0]), 0);
       const breaks: { i: number; t: number; change: number }[] = [];
       for (let i = 0; i < n; i++) {
         if (inBasis[i]) continue;
@@ -178,16 +174,12 @@ function walk(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[]
       }
       // (a slope of rounding size: the loss does not change along this edge)
       if (!(slope < -1e-12 * size)) continue;
-      if (breaks.length === 0) {
-        if (tilt === undefined) continue;
-        return "unbounded";
-      }
+      if (breaks.length === 0) continue;
       breaks.sort((a, b) => a.t - b.t || a.i - b.i);
       let at = 0;
       if (iteration < bland) {
         let total = slope;
         while (at < breaks.length - 1 && total + breaks[at]!.change < 0) total += breaks[at++]!.change;
-        if (tilt !== undefined && total + breaks[at]!.change < -1e-12 * size) return "unbounded";
       }
       for (let m = 0; m < at; m++) side[breaks[m]!.i] = -side[breaks[m]!.i]!;
       const entering = breaks[at]!.i, leaving = basis[k]!;
@@ -207,16 +199,16 @@ function walk(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[]
  * The minimum from the rows `start`. Where the search does not end (it went round vertices of tied rows), it is made
  * on a response without ties, moved by a millionth of its size, and from the vertex found there again on the response
  */
-function minimum(problem: CheckLoss, start: readonly number[], tilt?: readonly DD[]): RqVertex | "unbounded" | undefined {
-  const direct = walk(problem, start, tilt);
+function minimum(problem: CheckLoss, start: readonly number[]): RqVertex | undefined {
+  const direct = walk(problem, start);
   if (direct !== undefined) return direct;
   const { y } = problem;
   const size = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   for (const share of [1e-6, 1e-9]) {
     // (the fractional parts of the multiples of the golden ratio: fixed, and no two alike)
-    const moved = walk(problem, start, tilt, y.map((v, i) => v + share * size * (((i + 1) * 0.6180339887498949) % 1)));
-    if (moved === undefined || moved === "unbounded") continue;
-    const found = walk(problem, moved.basis, tilt);
+    const moved = walk(problem, start, y.map((v, i) => v + share * size * (((i + 1) * 0.6180339887498949) % 1)));
+    if (moved === undefined) continue;
+    const found = walk(problem, moved.basis);
     if (found !== undefined) return found;
   }
   return undefined;
@@ -238,7 +230,7 @@ export function rqMinimum(problem: CheckLoss, x: readonly (readonly number[])[],
   const rows = nearRows(problem, start, x);
   if (rows === undefined) return undefined;
   const found = minimum(problem, rows);
-  return found === undefined || found === "unbounded" ? undefined : fromCoordinates(problem, found.g).map((v) => v[0]);
+  return found === undefined ? undefined : fromCoordinates(problem, found.g).map((v) => v[0]);
 }
 
 /**
@@ -254,102 +246,190 @@ export function rqImprove(problem: CheckLoss, x: readonly (readonly number[])[],
   return found.loss < old.loss - 1e-10 * old.loss - 4 * Number.EPSILON * old.size - slack ? better : "minimum";
 }
 
-/**
- * A limit of the inversion of the rank-score test by its definition, for tied data. With V(b) the minimum of the check
- * loss for the coefficient j held at b, a convex function made of straight pieces, the statistic is
- * T(b) = -V'(b) / scale. With b_k the point (a kink of V) where T passes the critical value, from t_(k-1) on the piece
- * that starts at b_(k-1) to t_k on the next, the limit is the interpolation
- * b_(k-1) + (b_k - b_(k-1)) (critical - t_(k-1)) / (t_k - t_(k-1)), and the first piece starts at the estimate.
- * V does not depend on the order of the rows nor on the vertices met, so neither does the limit.
- * b_k is the minimiser of the check loss tilted by the critical slope; the pieces beside it are found by tilting by the
- * slope of a chord until no point lies below the chord. `start` is a vertex of the minimum, `estimate` the coefficient.
- * Undefined where a minimum could not be found.
- */
-export function rankLimit(problem: CheckLoss, start: RqVertex, estimate: number, j: number, direction: 1 | -1, criticalSlope: number): number | undefined {
-  const { q, y, w, tau, t } = problem;
-  const n = y.length;
-  // u: the direction-wise distance from the estimate, linear in g; the tilt by a slope s is s u
-  const functional = t[j]!.map((v): DD => [direction * v, 0]);
-  const tiltBy = (slope: number): DD[] => functional.map((v) => ddMulNum(v, slope));
-  const point = (v: RqVertex): { u: number; loss: DD; basis: number[] } => {
-    let loss = ZERO;
-    for (let i = 0; i < n; i++) {
-      const r = v.basis.includes(i) ? ZERO : ddSub([y[i]!, 0], ddDot(q[i]!, v.g));
-      loss = ddAdd(loss, ddMul(r, twoProd(w[i]!, r[0] < 0 ? tau - 1 : tau)));
-    }
-    return { u: ddSub(ddDot(functional, v.g), [direction * estimate, 0])[0], loss, basis: v.basis };
-  };
-  const least = point(start);
-  // the estimate has the least loss, wherever it lies among several minima: that of the vertex, the rounding of the
-  // estimate's own digits (an intercept of -4000 for y near 1) left out, or its own
-  const span = (y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) * Math.max(...t[j]!.map(Math.abs)) + Math.abs(estimate)) * Number.EPSILON;
-  const origin = { ...least, u: Math.abs(least.u) <= 4096 * span ? least.u : 0 };
-  const at = minimum(problem, start.basis, tiltBy(criticalSlope));
-  if (at === undefined) return undefined;
-  if (at === "unbounded") return direction * Infinity;
-  const kink = point(at);
-  // points nearer than this are one kink that the rounding of the data has split
-  const near = 1e-9 * Math.abs(kink.u - origin.u) + 64 * span;
-  if (!(kink.u - origin.u > near)) return estimate;
-  const slopeOf = (a: { u: number; loss: DD }, b: { u: number; loss: DD }): number => ddSub(b.loss, a.loss)[0] / (b.u - a.u);
-  // the piece next to the kink on the side of `from`
-  const beside = (from: { u: number; loss: DD; basis: number[] }): { u: number; slope: number } | undefined => {
-    let far = from;
-    for (let step = 0; step <= n * n; step++) {
-      const slope = slopeOf(far, kink);
-      const found = minimum(problem, kink.basis, tiltBy(slope));
-      if (found === undefined || found === "unbounded") return undefined;
-      const next = point(found);
-      const below = ddSub(far.loss, next.loss)[0] - slope * (far.u - next.u);
-      if (Math.abs(next.u - kink.u) <= near || Math.abs(next.u - far.u) <= near || !(below > 1e-11 * Math.abs(criticalSlope * (kink.u - far.u)))) return { u: far.u, slope };
-      far = next;
-    }
-    return undefined;
-  };
-  const inner = beside(origin);
-  if (inner === undefined) return undefined;
-  // a point beyond the kink: the loss with the coefficient held there
-  const beyondU = 2 * kink.u - origin.u;
-  const held = heldAt(problem, at, functional, beyondU, direction * estimate);
-  if (held === undefined) return undefined;
-  const outer = beside({ u: beyondU, loss: held, basis: kink.basis });
-  if (outer === undefined) return undefined;
-  const share = (criticalSlope - inner.slope) / (outer.slope - inner.slope);
-  const u = inner.u + (kink.u - inner.u) * Math.max(0, Math.min(1, share));
-  return estimate + direction * (u - origin.u);
+/** The rank inversion of one coefficient on tied data, prepared for {@link tiedRankLimit} */
+export interface TiedRank {
+  /** The other columns of the design as an orthogonal basis of their span, and column j less its projection on them */
+  others: number[][];
+  own: number[];
+  /** The least and the greatest score that any dual vector gives, over the scale of the statistic */
+  up: number;
+  down: number;
+  scale: number;
+  /** The starts, one for each of the responses without ties: the residuals of the data and those of the response moved */
+  starts: { basis: number[]; residual: number[]; moved: number[]; at: number }[];
+  estimate: number;
 }
 
-/** V at distance u: the least loss with functional'g - origin = u, the coordinate of its largest entry eliminated */
-function heldAt(problem: CheckLoss, from: RqVertex, functional: readonly DD[], u: number, origin: number): DD | undefined {
-  const { q, terms, y, w, tau } = problem;
-  const n = y.length, p = functional.length;
-  let k = 0;
-  for (let c = 1; c < p; c++) if (Math.abs(functional[c]![0]) > Math.abs(functional[k]![0])) k = c;
-  // g_k = (u + origin - sum_c f_c g_c) / f_k
-  const at = ddDiv(ddAdd([origin, 0], [u, 0]), functional[k]!);
-  const others = functional.map((_, c) => c).filter((c) => c !== k);
-  const ratio = others.map((c) => ddDiv(functional[c]!, functional[k]!));
-  const rest = q.map((row) => others.map((c, m) => ddSub(row[c]!, ddMul(ratio[m]!, row[k]!))));
-  const response = y.map((v, i) => ddSub([v, 0], ddMul(at, q[i]![k]!))[0]);
-  const lossAt = (g: readonly DD[]): DD => {
-    let loss = ZERO;
-    for (let i = 0; i < n; i++) {
-      const r = ddSub([response[i]!, 0], ddDot(rest[i]!, g));
-      loss = ddAdd(loss, ddMul(r, twoProd(w[i]!, r[0] < 0 ? tau - 1 : tau)));
-    }
-    return loss;
+/**
+ * The starts of the paths of {@link tiedRankLimit}. A response without ties is y + e v for a small e and v without a pattern; its fit is a vertex of the minimum of the
+ * check loss
+ */
+export function tiedStarts(problem: CheckLoss, vertex: RqVertex, count: number): { basis: number[]; residual: number[]; moved: number[]; g: DD[] }[] {
+  const { q, y } = problem, size = q.reduce((m, row, i) => Math.max(m, Math.abs(ddSub([y[i]!, 0], ddDot(row, vertex.g))[0])), 0) || 1;
+  const starts: { basis: number[]; residual: number[]; moved: number[]; g: DD[] }[] = [];
+  // (a fixed sequence without a pattern, so that a call repeated gives the same: Park and Miller 1988, "minimal standard")
+  let state = 1;
+  const next = (): number => { state = (state * 48271) % 2147483647; return state / 2147483647 - 0.5; };
+  for (let m = 1; m <= count; m++) {
+    const v = y.map((a) => { const by = MOVE * size * next(); return a + by - a; });
+    const found = walk(problem, vertex.basis, y.map((a, i) => a + v[i]!));
+    if (found === undefined) continue;
+    const inverse = invertRows(q, found.basis);
+    if (inverse === undefined) continue;
+    const solve = (u: readonly number[]): DD[] => inverse.map((row) => row.reduce<DD>((s, a, k) => ddAdd(s, ddMulNum(a, u[found.basis[k]!]!)), ZERO));
+    const less = (u: readonly number[], g: readonly DD[]): number[] => u.map((a, i) => (found.basis.includes(i) ? 0 : ddSub([a, 0], ddDot(q[i]!, g))[0]));
+    const g = solve(y);
+    const residual = less(y, g), change = less(v, solve(v));
+    starts.push({ basis: found.basis, g, residual, moved: residual.map((r, i) => r + change[i]!) });
+  }
+  return starts;
+}
+
+/** What {@link tiedRankLimit} needs for coefficient j */
+export function tiedRank(problem: CheckLoss, starts: ReturnType<typeof tiedStarts>, j: number, estimate: number): TiedRank {
+  const { q, tau, w } = problem, t = problem.t[j]!;
+  // With X W = Q T^-1 and Q orthogonal, column j less its projection on the others is Q t_j / |t_j|^2 (t_j row j of T), and
+  // the others span Q v for the v orthogonal to t_j: the last columns of the reflection that takes t_j to the first axis
+  const square = t.reduce((s, v) => s + v * v, 0), norm = Math.sqrt(square);
+  const unit = t.map((v) => v / norm), h = unit.slice();
+  h[0] = h[0]! + (h[0]! < 0 ? -1 : 1);
+  const hh = h.reduce((s, v) => s + v * v, 0);
+  const z = q.map((row, i) => row.map((v) => v[0] * w[i]!));
+  const others = z.map((row) => { const c = (2 * row.reduce((s, v, k) => s + v * h[k]!, 0)) / hh; return row.map((v, k) => v - c * h[k]!).slice(1); });
+  const own = z.map((row) => row.reduce((s, v, k) => s + v * unit[k]!, 0));
+  let up = 0, down = 0;
+  for (const v of own) if (v > 0) { up += v * tau; down += v * (1 - tau); } else { up -= v * (1 - tau); down -= v * tau; }
+  // (0 but for the rounding of the estimate and of the terms that add up to it)
+  const at = (g: readonly DD[]): number => t.reduce<DD>((s, v, k) => ddAdd(s, ddMulNum(g[k]!, v)), [-estimate, 0])[0];
+  return { others, own, up, down, scale: Math.sqrt(tau * (1 - tau) * own.reduce((s, v) => s + v * v, 0)), estimate,
+    starts: starts.map((s) => ({ basis: s.basis, residual: s.residual.map((v, i) => v * w[i]!), moved: s.moved.map((v, i) => v * w[i]!), at: ((u) => (Math.abs(u) <= 1e-13 * (Math.abs(estimate) + t.reduce((m, v, k) => m + Math.abs(v * s.g[k]![0]), 0)) ? 0 : u / norm))(at(s.g)) })) };
+}
+
+/** How far the response is moved to take ties apart, over the largest residual */
+const MOVE = 1e-6;
+/** What is below this times the size of its terms is 0 on the path (the design's columns and the response are about 1) */
+const TIED = 1e-10;
+
+/**
+ * A limit of the inversion of the rank-score test on tied data: the limit, as the ties are taken apart by less and less, of
+ * the path followed without ties (`rqRankEndpoint` in rq.ts), so that there is one rule for both. The
+ * residuals of y + e v reach 0 one after another, which gives the order in which those of y do; the statistic is recorded
+ * after each of them at the place where the residual of y itself is 0, and the limit is the interpolation between the two
+ * values around the critical one. That order depends on v, as it does on any small noise in the data: the median over several v is taken, which the order of the rows of the data does not change.
+ * Undefined where no path could be followed
+ */
+export function tiedRankLimit(rank: TiedRank, tau: number, direction: 1 | -1, critical: number, back: number): number | undefined {
+  if ((direction < 0 ? rank.up : rank.down) / rank.scale < critical * (1 - 1e-12)) return direction * Infinity;
+  const found: number[] = [];
+  const take = (from: number, to: number): void => {
+    for (const start of rank.starts.slice(from, to)) { const b = tiedPath(rank, start, tau, direction, critical); if (b !== undefined) found.push(b); }
   };
-  if (p === 1) return lossAt([]);
-  const reduced: CheckLoss = { ...problem, q: rest, y: response, terms: terms.map((row) => others.map((c, m) => row[c]! + Math.abs(ratio[m]![0]) * row[k]!)) };
-  const rows = independentRows(reduced, [...from.basis, ...y.map((_, i) => i).filter((i) => !from.basis.includes(i))]);
-  if (rows === undefined) return undefined;
-  const found = minimum(reduced, rows);
-  return found === undefined || found === "unbounded" ? undefined : lossAt(found.g);
+  take(0, 3);
+  const spread = (): number => Math.max(...found) - Math.min(...found);
+  if (found.length < 3 || !(spread() <= 1e-9 * Math.max(...found.map(Math.abs)))) take(3, rank.starts.length);
+  if (found.length === 0) return undefined;
+  // (an odd number, so that the median is one of them)
+  const b = found.sort((x, y) => x - y)[Math.floor((found.length - (direction < 0 ? 0 : 1)) / 2)]!;
+  return b === 0 ? rank.estimate : rank.estimate + b * back;
+}
+
+function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][number], tau: number, direction: 1 | -1, critical: number): number | undefined {
+  const n = own.length, q = others[0]!.length;
+  const size = start.residual.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  const c0 = start.residual.map((v) => v / size), c1 = start.moved.map((v) => v / size);
+  /** The residuals under a basis: c - b d for the data, e - b d for the response moved */
+  const lines = (basis: readonly number[]): { c: number[]; e: number[]; d: number[] } | undefined => {
+    const inverse = inverseOf(basis.map((i) => others[i]!));
+    if (inverse === undefined) return undefined;
+    const less = (v: readonly number[]): number[] => {
+      const u = inverse.map((row) => row.reduce((s, a, k) => s + a * v[basis[k]!]!, 0));
+      return v.map((a, i) => (basis.includes(i) ? 0 : others[i]!.reduce((s, x, k) => s - x * u[k]!, a)));
+    };
+    return { c: less(c0), e: less(c1), d: less(own) };
+  };
+  /** The dual values of the basic rows, undefined where one is outside [0, 1] */
+  const dualOf = (basis: readonly number[], positive: readonly boolean[]): number[] | undefined => {
+    const inverse = inverseOf(basis.map((i) => others[i]!));
+    if (inverse === undefined) return undefined;
+    const rhs = new Array<number>(q).fill(0);
+    for (let i = 0; i < n; i++) { const f = 1 - tau - (positive[i] && !basis.includes(i) ? 1 : 0); for (let k = 0; k < q; k++) rhs[k] = rhs[k]! + f * others[i]![k]!; }
+    const a = basis.map((_, m) => inverse.reduce((s, row, k) => s + row[m]! * rhs[k]!, 0));
+    return a.every((v) => v > -TIED && v < 1 + TIED) ? a : undefined;
+  };
+  const score = (basis: readonly number[], positive: readonly boolean[], a: readonly number[]): number =>
+    own.reduce((s, v, i) => { const k = basis.indexOf(i); return s + v * ((k < 0 ? (positive[i] ? 1 : 0) : a[k]!) - (1 - tau)); }, 0) / scale;
+  // the restricted basis at the estimate: that of the fit less one row, the one that is best just beyond the estimate
+  // (alike: the one whose leaving row has a positive residual there, as without ties)
+  let state: { basis: number[]; positive: boolean[]; t: number } | undefined, leaving = false;
+  for (const leave of start.basis) {
+    const basis = start.basis.filter((i) => i !== leave), ln = lines(basis);
+    if (ln === undefined) continue;
+    const positive = own.map((_, i) => (i === leave ? -direction * ln.d[i]! > 0 : c1[i]! > 0));
+    const a = dualOf(basis, positive);
+    if (a === undefined) continue;
+    const t = score(basis, positive, a);
+    const better = state === undefined ? 1 : -direction * (t - state.t);
+    if (better > TIED || (better > -TIED && positive[leave]! && !leaving)) { state = { basis, positive, t }; leaving = positive[leave]!; }
+  }
+  if (state === undefined) return undefined;
+  const target = direction < 0 ? critical : -critical, past = (t: number): boolean => (direction < 0 ? t >= target : t <= target);
+  if (past(state.t)) return start.at;
+  let b = 0, moved = 0;
+  for (let iteration = 0; iteration < 100 * n; iteration++) {
+    const ln = lines(state.basis);
+    if (ln === undefined) return undefined;
+    // the first non-basic residual to reach 0 beyond `moved`
+    let k = -1, next0 = 0;
+    for (let i = 0; i < n; i++) {
+      const d = ln.d[i]!;
+      if (state.basis.includes(i) || Math.abs(d) <= 1e-12) continue;
+      const root = ln.e[i]! / d, ahead = (root - moved) * direction;
+      // (the row that left the basis at this very place is not met again)
+      if (ahead > 1e-13 * (1 + Math.abs(root)) && (k < 0 || (root - next0) * direction < 0)) { k = i; next0 = root; }
+    }
+    if (k < 0) return direction * Infinity;
+    const at = ln.c[k]! / ln.d[k]!;
+    const flipped: boolean[] = state.positive.map((v, i) => (i === k ? !v : v));
+    let next: { basis: number[]; positive: boolean[]; a: number[] } | undefined;
+    const kept = dualOf(state.basis, flipped);
+    if (kept !== undefined) next = { basis: state.basis, positive: flipped, a: kept };
+    else {
+      // a pivot: of the rows that can leave, the one whose residual changes least with b (as without ties)
+      let least = Infinity;
+      for (const leave of state.basis) {
+        const basis = state.basis.map((i) => (i === leave ? k : i)), after = lines(basis);
+        if (after === undefined) continue;
+        const rate = Math.abs(after.d[leave]!), positive = flipped.map((v, i) => (i === leave ? -direction * after.d[i]! > 0 : v));
+        if (!(rate < least * (1 - 1e-9))) continue;
+        const a = dualOf(basis, positive);
+        if (a !== undefined) { least = rate; next = { basis, positive, a }; }
+      }
+    }
+    if (next === undefined) return undefined;
+    const t = score(next.basis, next.positive, next.a);
+    if (past(t)) return (b + ((at - b) * (target - state.t)) / (t - state.t)) * size + start.at;
+    b = at; moved = next0; state = { basis: next.basis, positive: next.positive, t };
+  }
+  return undefined;
+}
+
+/** The inverse of a small well-scaled matrix, undefined where it is singular */
+function inverseOf(rows: readonly (readonly number[])[]): number[][] | undefined {
+  const q = rows.length, m = rows.map((row, i) => [...row, ...rows.map((_, k): number => (i === k ? 1 : 0))]);
+  for (let k = 0; k < q; k++) {
+    let pivot = k;
+    for (let i = k + 1; i < q; i++) if (Math.abs(m[i]![k]!) > Math.abs(m[pivot]![k]!)) pivot = i;
+    if (!(Math.abs(m[pivot]![k]!) > 1e-11)) return undefined;
+    [m[k], m[pivot]] = [m[pivot]!, m[k]!];
+    const d = m[k]![k]!;
+    for (let c = k; c < 2 * q; c++) m[k]![c] = m[k]![c]! / d;
+    for (let i = 0; i < q; i++) { const f = m[i]![k]!; if (i !== k && f !== 0) for (let c = k; c < 2 * q; c++) m[i]![c] = m[i]![c]! - f * m[k]![c]!; }
+  }
+  return m.map((row) => row.slice(q));
 }
 
 /** The vertex of the minimum that the rows of the smallest residuals of `beta` lead to */
 export function rqVertex(problem: CheckLoss, x: readonly (readonly number[])[], beta: readonly number[]): RqVertex | undefined {
   const rows = nearRows(problem, beta, x);
-  const found = rows === undefined ? undefined : minimum(problem, rows);
-  return found === "unbounded" ? undefined : found;
+  return rows === undefined ? undefined : minimum(problem, rows);
 }

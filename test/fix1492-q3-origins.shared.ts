@@ -113,7 +113,8 @@ export function consumers(L: Lib, c: Case, d: Sample, move: Move): Record<string
   if (!xInScale) add("clmAnova III", () => { const a = L.clmAnova(fit); return a.values.at(-1); });
   add("clmAnova models", () => L.clmAnova(L.clm("y ~ 1", data, { link: c.options?.link ?? "logit" }), fit).values);
   // (a square or a product is of the origin when it is moved without the terms it is made of)
-  const test = (t: any): number[][] => t.values.filter((_: any, i: number) => ["<none>", "x", "g", "z"].includes(t.rows[i]));
+  // (thresholds and a scale for each group are all but one parameter too many)
+  const test = (t: any): number[][] => t.values.filter((_: any, i: number) => ["<none>", "x", "z", ...(String(c.options?.scale ?? "").includes("g") ? [] : ["g"])].includes(t.rows[i]));
   add("clmNominalTest", () => test(L.clmNominalTest(fit)));
   add("clmScaleTest", () => test(L.clmScaleTest(fit)));
   add("clmConvergence", () => { const r = L.clmConvergence(fit); return whole(r.rows, r.coefficients.estimate.map((v: number, i: number) => [v, r.coefficients.stdErr[i]])); });
