@@ -783,11 +783,14 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
   // criterion with code 1 and the warning naming both criteria, and so does clm here, with its own estimates (1.34.0,
   // experiments/check134-X3b-log.md)
   let relativeNotMet = false;
-  if (code === -1 && gradient.every((v) => Math.abs(v) < 1e-6)) {
+  // (the gradient in R's parameters is in the units of the covariates: with one in 1e-4 of its unit and far from 0 it stays
+  // above 1e-6 at the maximum, where that in the coordinates of the fit is below)
+  const small = gradient.every((v) => Math.abs(v) < 1e-6);
+  if (code === -1 && (small || fit.evaluation.gradient.every((v) => Math.abs(ldexp(v, wExp)) < 1e-6))) {
     const step = cholSolve(H, fit.evaluation.gradient);
     if (step !== undefined && step.every((v, j) => Math.abs(v) <= 1e-6 * Math.max(1, Math.abs(fit.psi[j]!)))) {
       code = 0; message = "successful convergence";
-    } else {
+    } else if (small) {
       code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
       relativeNotMet = true;
     }
