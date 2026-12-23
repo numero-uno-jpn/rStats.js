@@ -1,0 +1,75 @@
+truth 23 23.5 26.9 28.5 
+1 two doses deg 2 direct shift 0 : 7.409874 7.584322 8.638266 9.259688 
+1 two doses deg 2 direct shift 1000 : -659.2568 -659.0823 -658.0284 -657.407 
+1 two doses deg 2 interpolate shift 0 : 76.95777 78.90526  88.7099 94.23323 
+1 two doses deg 2 interpolate shift 1000 :  2133.62 2135.567 2145.372 2150.895 
+2 two doses deg 1 direct shift 0 : 11.10829  11.3503 12.99186 13.82709 
+2 two doses deg 1 direct shift 1000 : -488.8917 -488.6497 -487.0081 -486.1729 
+2 two doses deg 1 interpolate shift 0 : 105.5962 107.8652 121.7801  128.785 
+2 two doses deg 1 interpolate shift 1000 : 3242.113 3244.382 3258.297 3265.302 
+3 two doses parametric direct shift 0 : 21.09929 21.61091 24.35071 26.24892 
+3 two doses parametric direct shift 1000 : -51.2989 -50.78728 -48.04748 -46.14927 
+3 two doses parametric interpolate shift 0 : 22.98539 23.54742   26.535 28.55134 
+3 two doses parametric interpolate shift 1000 : 23.76957  24.3316 27.31918 29.33552 
+4 two doses dropSquare direct shift 0 : 11.11481 11.37648  12.9574 13.88953 
+4 two doses dropSquare direct shift 1000 : -488.8852 -488.6235 -487.0426 -486.1105 
+4 two doses dropSquare interpolate shift 0 : 105.4717 108.1667 121.4533 128.8966 
+4 two doses dropSquare interpolate shift 1000 : 3241.988 3244.683  3257.97 3265.413 
+truth 25.6 25.7 25.75 25.799 
+5 two neighbours deg 2 direct shift 0 :  7.30441 6.657658 6.393625 6.323858 
+5 two neighbours deg 2 direct shift 1000 : -696.3799 -725.6726 -738.5123 -743.674 
+5 two neighbours deg 2 interpolate shift 0 : 2.999268e+19 2.938059e+19 2.777384e+19 2.555489e+19 
+5 two neighbours deg 2 interpolate shift 1000 : 2.999268e+19 2.938059e+19 2.777384e+19 2.555489e+19 
+6 jitter 0.1 direct shift 0 : 22.53016 22.86881 25.91788 27.21147 
+6 jitter 0.1 direct shift 1000 : 22.53016 22.86881 25.91788 27.21147 
+6 jitter 0.1 interpolate shift 0 : 22.39587 22.86881 25.93398  27.3248 
+6 jitter 0.1 interpolate shift 1000 : 22.39587 22.86881 25.93398  27.3248 
+6 jitter 0.01 direct shift 0 : 23.24614 23.91185 25.12903 23.28801 
+6 jitter 0.01 direct shift 1000 : 23.24614 23.91185 25.12903 23.28801 
+6 jitter 0.01 interpolate shift 0 : 23.85235 24.35218  25.8709  24.6783 
+6 jitter 0.01 interpolate shift 1000 : 23.85235 24.35218  25.8709  24.6783 
+6 jitter 0.001 direct shift 0 : 33.08978  35.1119 17.17048 -15.28569 
+6 jitter 0.001 direct shift 1000 : 33.08978  35.1119 17.17048 -15.28569 
+6 jitter 0.001 interpolate shift 0 : 36.22029 36.82063 22.09089 -3.333799 
+6 jitter 0.001 interpolate shift 1000 : 36.22029 36.82063 22.09089 -3.333799 
+6 jitter 1e-04 direct shift 0 : 133.9957 147.1063 -62.42019     -401 
+6 jitter 1e-04 direct shift 1000 : 133.9957 147.1063 -62.42019     -401 
+6 jitter 1e-04 interpolate shift 0 : 159.2744 160.8603 -16.36447 -284.2191 
+6 jitter 1e-04 interpolate shift 1000 : 159.2744 160.8603 -16.36447 -284.2191 
+6 jitter 1e-05 direct shift 0 : 1143.419  1267.05 -858.3274 -4258.143 
+6 jitter 1e-05 direct shift 1000 : 1143.419  1267.05 -858.3274 -4258.143 
+6 jitter 1e-05 interpolate shift 0 :  1389.75 1401.189 -400.987 -3093.152 
+6 jitter 1e-05 interpolate shift 1000 :  1389.75 1401.189 -400.987 -3093.152 
+6 jitter 1e-06 direct shift 0 : 11237.69 12466.49 -8817.399 -42829.57 
+6 jitter 1e-06 direct shift 1000 : 11237.69 12466.49 -8817.399 -42829.57 
+6 jitter 1e-06 interpolate shift 0 :  13694.5 13804.47 -4247.219 -31182.49 
+6 jitter 1e-06 interpolate shift 1000 :  13694.5 13804.47 -4247.219 -31182.49 
+6 jitter 1e-07 direct shift 0 : 112180.4 124460.9 -88408.12 -428543.9 
+6 jitter 1e-07 direct shift 1000 : 112180.4 124460.9 -88408.12 -428543.9 
+6 jitter 1e-07 interpolate shift 0 :   136742 137837.3 -42709.54 -312075.9 
+6 jitter 1e-07 interpolate shift 1000 :   136742 137837.3 -42709.54 -312075.9 
+6 jitter 1e-08 direct shift 0 :  1121607  1244405 -884315.3 -4285687 
+6 jitter 1e-08 direct shift 1000 :  1121607  1244405 -884315.3 -4285687 
+6 jitter 1e-08 interpolate shift 0 :  1367217  1378166 -427332.7 -3121010 
+6 jitter 1e-08 interpolate shift 1000 :  1367217  1378166 -427332.7 -3121010 
+6 jitter 1e-09 direct shift 0 : 1.121588e+07 1.244384e+07 -8843387 -4.285712e+07 
+6 jitter 1e-09 direct shift 1000 : 1.121588e+07 1.244384e+07 -8843387 -4.285712e+07 
+6 jitter 1e-09 interpolate shift 0 : 1.367197e+07 1.378145e+07 -4273565 -3.121035e+07 
+6 jitter 1e-09 interpolate shift 1000 : 1.367197e+07 1.378145e+07 -4273565 -3.121035e+07 
+7 one predictor few x direct shift 0 :    21.02 7.006667        0        0        0    45.02 
+7 one predictor few x direct shift 1000 :    21.02  -659.66    -1000    -1000    -1000    45.02 
+7 one predictor few x interpolate shift 0 :    21.02   22.076    22.52    26.52    37.02    45.02 
+7 one predictor few x interpolate shift 1000 :    21.02   22.076    22.52    26.52    37.02    45.02 
+8 rows of weight 0 direct shift 0 : ..3 used in an incorrect context, no ... to look in 
+8 rows of weight 0 direct shift 1000 : ..3 used in an incorrect context, no ... to look in 
+8 rows of weight 0 interpolate shift 0 : ..3 used in an incorrect context, no ... to look in 
+8 rows of weight 0 interpolate shift 1000 : ..3 used in an incorrect context, no ... to look in 
+truth 31 36 32.5 
+9 grid of doses direct shift 0 : 10.35833   12.025   16.325 
+9 grid of doses direct shift 1000 : -656.3083 -654.6417 -483.675 
+9 grid of doses interpolate shift 0 : 31.08594 105.8252   32.575 
+9 grid of doses interpolate shift 1000 : 31.08594 2026.228   32.575 
+10 far from the data deg 1 direct shift 0 : 40.50483  127.261 1104.883 10881.35   108646  1086293 
+10 far from the data deg 1 direct shift 1000 : 40.50483  127.261 1104.883 10881.35   108646  1086293 
+10 far from the data deg 1 interpolate shift 0 :       NA       NA       NA       NA       NA       NA 
+10 far from the data deg 1 interpolate shift 1000 :       NA       NA       NA       NA       NA       NA 

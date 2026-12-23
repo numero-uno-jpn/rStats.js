@@ -1,0 +1,9 @@
+[
+{"item": "L1", "severity": "high", "area": "smoothing", "en": "loess with two or more predictors gave values of up to 1e15 where all neighbours shared the value of a predictor (1.49.1: values drawn towards 0)."},
+{"item": "L2", "severity": "medium", "area": "smoothing", "en": "loess with several predictors gave values far outside the data where two neighbours had nearly equal weights (1.49.1: values drawn towards 0)."},
+{"item": "A1", "severity": "medium", "area": "timeseries", "en": "arima counted one past level as an observation for d + D of 3 or more: nobs, sigma2, logLik and AIC were wrong."},
+{"item": "A2", "severity": "medium", "area": "timeseries", "en": "arima with d = 2 and a long gap dropped an ordinary observation from the likelihood, depending on the AR coefficient: wrong logLik and NaN standard errors."},
+{"item": "A3", "severity": "medium", "area": "timeseries", "en": "arima with two maxima of the likelihood kept the lower one at some levels of the series."},
+{"item": "A4", "severity": "low", "area": "timeseries", "en": "arima with method CSS returned the starting value of a slope that the complete differences do not determine."},
+{"item": "A5", "severity": "low", "area": "timeseries", "en": "arima forecast a season that was never observed near 0, whatever the level of the series."}
+]
