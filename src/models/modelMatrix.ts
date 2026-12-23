@@ -6,7 +6,7 @@
 // columns, as chosen by the codes of src/models/formula.ts. Without an intercept the first factor found is coded by
 // indicators.
 
-import { levelsKeyWarnings } from "../internal/levels.js";
+import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
 import { evalExpr, exprVariables, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
 import { modelFrame, type DataFrame, type FrameVariable, type ModelFrame } from "./modelFrame.js";
@@ -289,7 +289,8 @@ export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame,
         break;
       case "fac":
         out[label] = fill(v.codes.map((c) => (c < 0 ? null : v.levels[c]!)));
-        levels[label] = v.levels;
+        // made from the values, so "" among them is a level
+        levels[label] = fittedLevels(v.levels);
         break;
       case "mat":
         // (one column: named by the label alone, as R's model.matrix names poly(x, 1) and ns(x, df = 1))
