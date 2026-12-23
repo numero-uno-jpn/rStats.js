@@ -198,7 +198,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly (null | number | readonly number[])[]",
-                "description": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the variances followed by the correlations (by column of the\nlower triangle), as R's `vfixed = list(...)`.",
+                "description": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the lower triangle by column of the matrix with the variances on\nthe diagonal and the correlations below it, as R's `vfixed = list(...)`: `[v1, r21, v2]` for two variables,\n`[v1, r21, r31, v2, r32, v3]` for three.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -407,7 +407,7 @@
     "details": [
       "Times are compared exactly: times within rounding error of each other are not merged into ties, unlike coxph.",
       "When the partial likelihood is monotone in a binary fixed effect, the fit returns with the warning 'Loglik converged before variable j ; coefficient may be infinite.'; that coefficient and its variance are the values where the iterations stopped, not estimates.",
-      "vfixed and vinit take one entry per random term in the order of varCorr; a correlated term takes its variances followed by its correlations (lower triangle, by column), and null estimates a term.",
+      "vfixed and vinit take one entry per random term in the order of varCorr; a correlated term takes the lower triangle by column of the matrix with its variances on the diagonal and its correlations below it ([v1, r21, v2] for two variables), and null estimates a term.",
       "With sparse = false the exact Laplace approximation is used; the default sparse approximation is [50, 0.02].",
       "When vinit is not given, the starting variances are the best of a grid of values following R's varinit."
     ],
@@ -1546,7 +1546,7 @@
         "widget": "array-input",
         "order": 6,
         "label": "Fixed variances",
-        "help": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the variances followed by the correlations (by column of the\nlower triangle), as R's `vfixed = list(...)`.",
+        "help": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the lower triangle by column of the matrix with the variances on\nthe diagonal and the correlations below it, as R's `vfixed = list(...)`: `[v1, r21, v2]` for two variables,\n`[v1, r21, r31, v2, r32, v3]` for three.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

@@ -4,6 +4,7 @@
 // R T T' R'. In the units of the data the penalised least-squares system squares the condition of Z (about mean / sd of
 // x), and the minimisation failed or stopped short of the minimum (x + 45292: 13 of 40 fits; experiments/fix1492/J3).
 
+import { ldexp } from "../internal/summary.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 
 /** Q (array of rows) and the upper triangular R of the columns of a matrix, A = Q R; Q's columns have mean square 1 */
@@ -212,4 +213,56 @@ export function basisView(s: MixedModelStructure, theta: readonly number[], limi
       return out;
     },
   };
+}
+
+/**
+ * The coordinates in which the random effects of one term are fitted: column c is (z_c - centre_c) / 2^exp_c, the centre
+ * taken out through the term's intercept. With b the effects of the columns as given, b* = T b, T = [[1, centre'],
+ * [0, diag(2^exp)]], so the term's covariance factor is the rotation to lower-triangular form of T^-1 L*.
+ */
+export interface TermCoordinates { centre: number[]; exp: number[]; active: boolean }
+
+/** A covariate of a random slope whose middle is more than this many half-ranges from 0 is centred */
+const FAR_FROM_ZERO = 8;
+
+/** The coordinate of a slope's column with the least and the largest value given (0 included for rows without it) */
+export function slopeCoordinate(lo: number, hi: number, hasIntercept: boolean): { centre: number; exp: number } {
+  const mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
+  const centre = hasIntercept && half > 0 && Math.abs(mid) > FAR_FROM_ZERO * half ? mid : 0;
+  const size = Math.max(Math.abs(lo - centre), Math.abs(hi - centre));
+  return { centre, exp: size > 0 && Number.isFinite(size) && (size < 1 || size > 256) ? Math.round(Math.log2(size)) : 0 };
+}
+
+/** The lower-triangular L with a diagonal >= 0 and the rotation Q with A Q = L (the same covariance A A' = L L') */
+export function lowerFactor(A: readonly (readonly number[])[]): { L: number[][]; Q: number[][] } {
+  const k = A.length;
+  const L = A.map((r) => r.slice());
+  const Q: number[][] = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
+  for (let r = 0; r < k; r++) {
+    const size = Math.hypot(...L[r]!);
+    for (let c = r + 1; c < k; c++) {
+      const x = L[r]![r]!, y = L[r]![c]!, h = Math.hypot(x, y);
+      if (y === 0) continue;
+      for (const M of [L, Q]) for (const row of M) { const p = row[r]!, q = row[c]!; row[r] = (x * p + y * q) / h; row[c] = (x * q - y * p) / h; }
+      L[r]![c] = 0;
+    }
+    // (what is left of a row in the span of those above it is rounding: a variance of 0)
+    if (Math.abs(L[r]![r]!) < 1e-13 * size) L[r]![r] = 0;
+    if (L[r]![r]! < 0) for (const M of [L, Q]) for (const row of M) row[r] = -row[r]!;
+  }
+  return { L, Q };
+}
+
+/** T^-1 M for a term's coordinates: a row of slopes is divided by its unit, the intercept's row loses centre times them */
+export function fromSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
+  const slopes = M.map((r, i) => r.map((v) => ldexp(v, -t.exp[i]!)));
+  if (t.centre.some((v) => v !== 0)) slopes[0] = slopes[0]!.map((v, j) => v - t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * slopes[c]![j]!), 0));
+  return slopes;
+}
+
+/** T M, the inverse of {@link fromSearch} */
+export function toSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
+  const out = M.map((r, i) => r.map((v) => ldexp(v, t.exp[i]!)));
+  if (t.centre.some((v) => v !== 0)) out[0] = M[0]!.map((v, j) => v + t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * M[c]![j]!), 0));
+  return out;
 }

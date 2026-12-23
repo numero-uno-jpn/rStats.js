@@ -26,7 +26,9 @@
 
 // generated: na-normalize.mjs (import)
 import { offsetTerms } from "./offsets.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 import { naOptions } from "../internal/missing.js";
+import { ldexp, norm2 } from "../internal/summary.js";
 import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
 import { formatR } from "../htest/core/simulate.js";
@@ -34,6 +36,7 @@ import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, formulaVariables, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { deparseExpr, evalExpr, exprVariables, type Expr } from "./formulaExpr.js";
 import type { FormulaModelInfo } from "./formulaPredict.js";
+import { fromSearch, lowerFactor, slopeCoordinate, toSearch, type TermCoordinates } from "./mixedBasis.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import { LMER_SETTINGS, localMinimum, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
@@ -50,7 +53,7 @@ import {
   type SparseRow,
   type StructuredFactor,
 } from "./penalizedCox.js";
-import { attachSurvInfo, survFrame, type SurvFormulaInfo } from "./survivalFormula.js";
+import { attachSurvInfo, survFrame, type SurvFormulaInfo, type SurvFrame } from "./survivalFormula.js";
 import { type NaActionOptions, type NaActionResult, padOut, withNaAction } from "./naAction.js";
 import { failBeforeFit, formulaMissing } from "./naFail.js";
 import { withoutNaAction } from "./naAction.js";
@@ -86,8 +89,9 @@ export interface CoxmeOptions extends NaActionOptions {
   levels?: LevelsOption;
   /**
    * Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a
-   * term with one variance, or for a correlated term the variances followed by the correlations (by column of the
-   * lower triangle), as R's `vfixed = list(...)`.
+   * term with one variance, or for a correlated term the lower triangle by column of the matrix with the variances on
+   * the diagonal and the correlations below it, as R's `vfixed = list(...)`: `[v1, r21, v2]` for two variables,
+   * `[v1, r21, r31, v2, r32, v3]` for three.
    */
   vfixed?: readonly (number | readonly number[] | null)[];
   /** Starting variances, in the same form as `vfixed` (default: the best of a grid of R's `varinit`). */
@@ -252,8 +256,30 @@ export interface CoxmeFormulaParts {
   options: CoxmeOptions;
 }
 
+/** The first column that is a linear combination of those before it (columns of mean 0), if there is one */
+function firstDependent(x: readonly (readonly number[])[]): number | undefined {
+  const basis: number[][] = [];
+  for (let j = 0; j < (x[0]?.length ?? 0); j++) {
+    const v = x.map((row) => row[j]!);
+    const norm = norm2(v);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const q of basis) {
+        const c = q.reduce((s, u, i) => s + u * v[i]!, 0);
+        q.forEach((u, i) => (v[i]! -= c * u));
+      }
+    }
+    const left = norm2(v);
+    if (!(left > 1e-7 * norm)) return j;
+    basis.push(v.map((u) => u / left));
+  }
+  return undefined;
+}
+
 /** The number of coefficients up to which the Newton direction uses the exact information (see the inner fit) */
 const EXACT_NEWTON_LIMIT = 400;
+
+/** What joins the levels of a nesting inside the fit ("/" can be part of a level); "/" in the result, as R's */
+const NESTED = "\u0000";
 
 const SYNTAX = (why: string): SyntaxError => new SyntaxError(`invalid formula: ${why}`);
 
@@ -459,18 +485,23 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   for (const [k, col] of Object.entries(data)) sub[k] = keepIdx.map((i) => (col as ArrayLike<unknown>)[i]) as never;
   const fixedRhs = fixed === undefined ? "1" : deparseFormula(fixed);
   const fForm = `${deparseExpr(lhs)} ~ ${fixedRhs}`;
-  const f = survFrame(fForm, sub, {
+  const frameOf = (text: string): SurvFrame => survFrame(text, sub, {
     ...(options.weights === undefined ? {} : { weights: typeof options.weights === "string" ? options.weights : keepIdx.map((i) => (options.weights as ArrayLike<number | null>)[i]!) }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
     allowCluster: false,
   });
+  let f = frameOf(fForm);
+  // (the baseline hazard is the intercept, so "- 1" does not give a factor a column for its first level, as in R:
+  // experiments/fix1492/J10/04-order-names.txt)
+  if (!f.intercept) f = frameOf(`${fForm} + 1`);
   const rows = f.rows.map((r) => keepIdx[r]!);
   const n = rows.length;
   if (n === 0) throw new RangeError("no observations without missing values");
 
   // 2. the random terms
   const terms: RandomTerm[] = [];
+  const isFixed = (t: number): boolean => vfixed?.[t] !== undefined && vfixed[t] !== null;
   const nestedNames = new Set<number>();
   barInfo.forEach(({ parts, chain }, b) => {
     const variables = parts.vars.map((v) => (v as Extract<FormulaNode, { type: "var" }>).name);
@@ -485,7 +516,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     // nested a/b/c: the terms a/b/c, a/b, a (finest first)
     for (let depth = chain.length; depth >= 1; depth--) {
       const names = chain.slice(0, depth).map((v) => (v as Extract<FormulaNode, { type: "var" }>).name);
-      const labels = rows.map((i) => g.slice(0, depth).map((gg) => gg.labels[i]!).join("/"));
+      const labels = rows.map((i) => g.slice(0, depth).map((gg) => gg.labels[i]!).join(NESTED));
       const keys = new Map<string, (number | string)[]>();
       rows.forEach((i, r) => keys.set(labels[r]!, g.slice(0, depth).map((gg) => gg.key(gg.labels[i]!))));
       const levels = [...keys.keys()].sort((a, c) => {
@@ -518,6 +549,28 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const pos = new Map(term.levels.map((l, i) => [l, i]));
     term.codes = term.labels.map((l) => pos.get(l)!);
   }
+
+  // The coordinates of the random slopes: the steps and limits of the maximisation are absolute, so that a slope on a
+  // covariate of a large unit had a variance of 0 (steps per day, an SD of 3000 or more), and one far from 0 next to an
+  // intercept (a year) stopped before the maximum. Its columns are centred and divided by a power of 2 for the fit, as
+  // clmm's, and everything is given for the columns of the data. (A shrinkage term has one variance, so one unit.) Terms
+  // of fixed variances, and columns near 0 of a size from 1 to 256, are taken as they are
+  const coords = terms.map((term, t): TermCoordinates => {
+    if (!term.grouped) {
+      const size = term.columns.reduce((m, c) => Math.max(m, maxOf(c.map(Math.abs))), 0);
+      const { exp } = slopeCoordinate(0, size, false);
+      return { centre: [0], exp: [exp], active: exp !== 0 && !isFixed(t) };
+    }
+    const own = term.columns.map((c) => slopeCoordinate(minOf(c), maxOf(c), term.intercept));
+    if (term.intercept) own.unshift({ centre: 0, exp: 0 });
+    return { centre: own.map((c) => c.centre), exp: own.map((c) => c.exp), active: own.some((c) => c.centre !== 0 || c.exp !== 0) && !isFixed(t) };
+  });
+  const searchColumns = terms.map((term, t) => {
+    const { active, centre, exp } = coords[t]!;
+    if (!active) return term.columns;
+    const at = (c: number): number => (!term.grouped ? 0 : term.intercept ? c + 1 : c);
+    return term.columns.map((col, c) => col.map((v) => ldexp(v - centre[at(c)]!, -exp[at(c)]!)));
+  });
 
   // 3. the coefficients u (per term: per column, per level) and the parameters θ (lower triangle of T by column)
   const termOffset: number[] = [];
@@ -579,10 +632,11 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       const T = lambda[t]!;
       const k = T.length;
       const off = termOffset[t]!;
+      const columns = searchColumns[t]!;
       if (!term.grouped) {
         // shrinkage: b_c = θ u_c, z = x_c
         for (let r = 0; r < n; r++) {
-          term.columns.forEach((col, c) => {
+          columns.forEach((col, c) => {
             const v = col[r]! * T[0]![0]!;
             if (v !== 0) {
               zRows[r]!.cols.push(off + c);
@@ -595,7 +649,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       const L = term.levels.length;
       for (let r = 0; r < n; r++) {
         // the row's design over the term's variables: (1, x1, x2 ...) → z' T, b = T u per level
-        const zr = term.variables.map((_, c) => (term.intercept ? (c === 0 ? 1 : term.columns[c - 1]![r]!) : term.columns[c]![r]!));
+        const zr = term.variables.map((_, c) => (term.intercept ? (c === 0 ? 1 : columns[c - 1]![r]!) : columns[c]![r]!));
         const l = term.codes[r]!;
         for (let c = 0; c < k; c++) {
           let v = 0;
@@ -638,6 +692,9 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       for (let c = 0; c < k; c++) for (let a = c; a < k; a++) T[a]![c] = theta[idx++]!;
       return T;
     });
+
+  /** The factors of the covariance matrices of the data's columns: T⁻¹ Λ_t, not triangular for a centred column */
+  const givenFactors = (lambda: readonly number[][][]): number[][][] => lambda.map((T, t) => (coords[t]!.active ? fromSearch(coords[t]!, T) : T));
 
   /** The inner fit at θ from a start */
   let warm: Float64Array<ArrayBufferLike> = new Float64Array(m);
@@ -692,14 +749,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const l = (j - off) % L;
     const idx: number[] = [];
     const coef: number[] = [];
-    for (let a = c; a < T.length; a++) {
+    for (let a = coords[t]!.active ? 0 : c; a < T.length; a++) {
       idx.push(off + a * L + l);
       coef.push(T[a]![c]!);
     }
     return { idx, coef };
   };
   const sparseSlopeFactor = (theta: readonly number[], u: ArrayLike<number>): StructuredFactor => {
-    const lambda = lambdaOf(theta);
+    const lambda = givenFactors(lambdaOf(theta));
     const maps = Array.from({ length: m }, (_, j) => uToB(lambda, j));
     const bc = new Float64Array(m);
     maps.forEach((mp, j) => mp.idx.forEach((i, a) => (bc[i]! += mp.coef[a]! * u[j]!)));
@@ -851,7 +908,18 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   };
   if (vfixed !== undefined && vfixed.length !== terms.length) throw new RangeError(`'vfixed' must have one entry per random term (${terms.length})`);
   if (vinit !== undefined && vinit.length !== terms.length) throw new RangeError(`'vinit' must have one entry per random term (${terms.length})`);
-  const fixedTerm = terms.map((_, t) => vfixed?.[t] !== undefined && vfixed[t] !== null);
+  const fixedTerm = terms.map((_, t) => isFixed(t));
+  /** θ of a term's variances in the units of the data, in its coordinates */
+  const startTheta = (spec: number | readonly number[], t: number): number[] => {
+    const own = thetaFromSpec(spec, t);
+    if (!coords[t]!.active) return own;
+    const k = coords[t]!.exp.length;
+    const T = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+    let idx = 0;
+    for (let c = 0; c < k; c++) for (let a = c; a < k; a++) T[a]![c] = own[idx++]!;
+    const { L } = lowerFactor(toSearch(coords[t]!, T));
+    return L.flatMap((_, c) => L.slice(c).map((row) => row[c]!));
+  };
   const theta = new Array<number>(nTheta).fill(0);
   terms.forEach((_, t) => {
     if (fixedTerm[t]) thetaFromSpec(vfixed![t]!, t).forEach((v, j) => (theta[thetaOffset[t]! + j] = v));
@@ -876,8 +944,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const startOf = (sds: readonly number[]): number[] => {
       const th = theta.slice();
       freeTerms.forEach((t, a) => {
-        const spec = vinit?.[t] ?? [sds[a]! * sds[a]!];
-        thetaFromSpec(spec, t).forEach((v, j) => (th[thetaOffset[t]! + j] = v));
+        const spec = vinit?.[t];
+        // (the grid is of the coordinates)
+        const start = spec === undefined || spec === null ? thetaFromSpec([sds[a]! * sds[a]!], t) : startTheta(spec, t);
+        start.forEach((v, j) => (th[thetaOffset[t]! + j] = v));
       });
       return free.map((j) => th[j]!);
     };
@@ -1019,7 +1089,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   const fit = iterMax === undefined ? innerFit(thetaPos) : innerFit(thetaPos, new Float64Array(m), iterMax);
   // (the penalty's eigenvalue 1 in the directions the partial likelihood leaves free, such as the sum of a term's
   // intercepts, is lost to the rounding of an information of 1e16 times more, e.g. with weights of 1e200)
-  if (fit.factor.singular) throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
+  if (fit.factor.singular) {
+    // (R: "one of the covariates is a constant", "No starting estimate was successful")
+    const constant = means.findIndex((_, j) => f.x.every((row) => row[j] === f.x[0]![j]));
+    if (constant >= 0) throw new RangeError(`coxme: one of the covariates is a constant ('${f.colNames[constant]!}')`);
+    const dependent = firstDependent(data0.x);
+    if (dependent !== undefined) throw new RangeError(`coxme: the covariate '${f.colNames[dependent]!}' is a linear combination of the others: leave it out`);
+    throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
+  }
   if (fit.diverging.length > 0) {
     // (R's wording, its two spaces and the trailing one included)
     warnings.add(`Loglik converged before variable  ${fit.diverging.map((j) => j + 1).join(",")} ; coefficient may be infinite. `);
@@ -1029,9 +1106,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
 
   // 6. back to b and β
   const uOf = fit.coef;
+  const factors = givenFactors(lambda);
   const b = new Array<number>(q).fill(0);
   terms.forEach((term, t) => {
-    const T = lambda[t]!;
+    const T = factors[t]!;
     const k = T.length;
     const off = termOffset[t]!;
     if (!term.grouped) {
@@ -1041,7 +1119,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const L = term.levels.length;
     for (let l = 0; l < L; l++) for (let a = 0; a < k; a++) {
       let v = 0;
-      for (let c = 0; c <= a; c++) v += T[a]![c]! * uOf[off + c * L + l]!;
+      for (let c = 0; c <= (coords[t]!.active ? k - 1 : a); c++) v += T[a]![c]! * uOf[off + c * L + l]!;
       b[off + a * L + l] = v;
     }
   });
@@ -1066,7 +1144,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     let t = 0;
     while (t + 1 < termOffset.length && termOffset[t + 1]! <= j) t++;
     const term = terms[t]!;
-    const T = lambda[t]!;
+    const T = factors[t]!;
     const off = termOffset[t]!;
     if (!term.grouped) return { idx: [j], coef: [T[0]![0]!] };
     const L = term.levels.length;
@@ -1074,7 +1152,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const l = (j - off) % L;
     const idx: number[] = [];
     const coef: number[] = [];
-    for (let c = 0; c <= a; c++) {
+    for (let c = 0; c <= (coords[t]!.active ? T.length - 1 : a); c++) {
       idx.push(off + c * L + l);
       coef.push(T[a]![c]!);
     }
@@ -1103,7 +1181,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     return { chisq, df: d, pValue: pchisq(chisq, d, { lowerTail: false }), aic: chisq - 2 * d, bic: chisq - Math.log(nevent) * d };
   };
   const varCorr: CoxmeVarCorr[] = terms.map((term, t) => {
-    const T = lambda[t]!;
+    const T = factors[t]!;
     const k = T.length;
     const S = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, c) => {
       let s = 0;
@@ -1119,7 +1197,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const off = termOffset[t]!;
     if (!term.grouped) return { group: term.group, levels: term.variables.slice(), variables: ["(Shrinkage)"], values: term.variables.map((_, c) => [b[off + c]!]) };
     const L = term.levels.length;
-    return { group: term.group, levels: term.levels.slice(), variables: term.variables.slice(), values: term.levels.map((_, l) => term.variables.map((__, c) => b[off + c * L + l]!)) };
+    return { group: term.group, levels: term.levels.map((l) => l.replaceAll(NESTED, "/")), variables: term.variables.slice(), values: term.levels.map((_, l) => term.variables.map((__, c) => b[off + c * L + l]!)) };
   });
   // linear predictors in input order: offset + X β + Z b (not centred, as R's)
   const lp = new Array<number>(n).fill(0);
@@ -1227,9 +1305,9 @@ export interface CoxmeAnovaRow {
   name: string;
   /** The log partial likelihood: the integrated one of a coxme fit, the final one of a coxph fit. */
   loglik: number;
-  /** 2 × the change of loglik from the row before (NaN in the first row). */
+  /** 2 × the change of loglik from the row before to the larger of the two models (NaN in the first row). */
   chisq: number;
-  /** The change of the degrees of freedom (NaN in the first row). */
+  /** The change of the degrees of freedom, not negative (NaN in the first row). */
   df: number;
   /** Upper chi-squared tail (NaN in the first row). */
   pValue: number;
@@ -1271,8 +1349,8 @@ const isCoxme = (f: unknown): f is CoxmeResult => typeof f === "object" && f !==
  * Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood
  * (no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each
  * model refitted with the random terms; R refits through the fit's call, which fails for more than one term, log
- * 3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph} formula fits, from the
- * smallest): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one
+ * 3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph} formula fits, in either
+ * order of size): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one
  * before, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a
  * coxph fit).
  *
@@ -1296,8 +1374,10 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
   if (fits.length === 0) throw new RangeError("coxmeAnova needs a fit");
   const row = (name: string, loglik: number, prev: { loglik: number; df: number } | undefined, df: number): CoxmeAnovaRow => {
     if (prev === undefined) return { name, loglik, chisq: NaN, df: NaN, pValue: NaN };
-    const chisq = 2 * (loglik - prev.loglik);
-    const d = df - prev.df;
+    // (a smaller model after a larger one: the same test, as R's)
+    const sign = df < prev.df ? -1 : 1;
+    const chisq = sign * 2 * (loglik - prev.loglik);
+    const d = sign * (df - prev.df);
     return { name, loglik, chisq, df: d, pValue: pchisq(chisq, d, { lowerTail: false }) };
   };
   if (fits.length === 1) {

@@ -20,6 +20,7 @@ import { attachFormulaInfo, formulaModelInfo, predictionMatrix, type FormulaMode
 import { mixedModelStructure, fixedPartDesign, type MixedModelStructure } from "./mixedStructure.js";
 import { rowValues } from "./glmerStructure.js";
 import { gaussHermiteRule } from "./glmerDeviance.js";
+import { fromSearch, lowerFactor, slopeCoordinate, toSearch, type TermCoordinates } from "./mixedBasis.js";
 import type { DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -440,16 +441,6 @@ function thetaFromTau(s: MixedModelStructure, tau: readonly number[], scalarPath
 }
 
 /**
- * The coordinates in which the random effects of one term are fitted: column c is (z_c - centre_c) / 2^exp_c, the centre
- * taken out through the term's intercept. With b the effects of the columns as given, b* = T b, T = [[1, centre'],
- * [0, diag(2^exp)]], so the term's covariance factor is the rotation to lower-triangular form of T^-1 L*.
- */
-interface TermCoordinates { centre: number[]; exp: number[]; active: boolean }
-
-/** A covariate of a random slope whose middle is more than this many half-ranges from 0 is centred */
-const FAR_FROM_ZERO = 8;
-
-/**
  * The structure on which the likelihood is searched, and the coordinates of each term. The search's steps and bounds of
  * theta are absolute, so a slope is taken in a unit in which its covariate is about 1; and a covariate far from 0 (a
  * year, 2015 to 2022) makes the term's intercept and slope nearly collinear, so it is centred where the term has the
@@ -469,10 +460,7 @@ function searchStructure(s: MixedModelStructure): { structure: MixedModelStructu
       const entries = cols.reduce((m, j) => m + s.z[j]!.rows.length, 0);
       let lo = entries < s.rows.length ? 0 : Infinity, hi = entries < s.rows.length ? 0 : -Infinity;
       for (const j of cols) for (const v of s.z[j]!.values) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-      const mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
-      if (hasIntercept && half > 0 && Math.abs(mid) > FAR_FROM_ZERO * half) centre[c] = mid;
-      const size = Math.max(Math.abs(lo - centre[c]!), Math.abs(hi - centre[c]!));
-      if (size > 0 && Number.isFinite(size) && (size < 1 || size > 256)) exp[c] = Math.round(Math.log2(size));
+      ({ centre: centre[c]!, exp: exp[c]! } = slopeCoordinate(lo, hi, hasIntercept));
       if (centre[c] === 0 && exp[c] === 0) continue;
       any = true;
       cols.forEach((j, g) => {
@@ -503,40 +491,6 @@ function tauOfFactor(L: readonly (readonly number[])[]): number[] {
   const k = L.length, out: number[] = [];
   for (let d = 0; d < k; d++) out.push(L[d]![d]!);
   for (let c = 0; c < k; c++) for (let r = c + 1; r < k; r++) out.push(L[r]![c]!);
-  return out;
-}
-
-/** The lower-triangular L with a diagonal >= 0 and the rotation Q with A Q = L (the same covariance A A' = L L') */
-function lowerFactor(A: readonly (readonly number[])[]): { L: number[][]; Q: number[][] } {
-  const k = A.length;
-  const L = A.map((r) => r.slice());
-  const Q: number[][] = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
-  for (let r = 0; r < k; r++) {
-    const size = Math.hypot(...L[r]!);
-    for (let c = r + 1; c < k; c++) {
-      const x = L[r]![r]!, y = L[r]![c]!, h = Math.hypot(x, y);
-      if (y === 0) continue;
-      for (const M of [L, Q]) for (const row of M) { const p = row[r]!, q = row[c]!; row[r] = (x * p + y * q) / h; row[c] = (x * q - y * p) / h; }
-      L[r]![c] = 0;
-    }
-    // (what is left of a row in the span of those above it is rounding: a variance of 0)
-    if (Math.abs(L[r]![r]!) < 1e-13 * size) L[r]![r] = 0;
-    if (L[r]![r]! < 0) for (const M of [L, Q]) for (const row of M) row[r] = -row[r]!;
-  }
-  return { L, Q };
-}
-
-/** T^-1 M for a term's coordinates: a row of slopes is divided by its unit, the intercept's row loses centre times them */
-function fromSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
-  const slopes = M.map((r, i) => r.map((v) => ldexp(v, -t.exp[i]!)));
-  if (t.centre.some((v) => v !== 0)) slopes[0] = slopes[0]!.map((v, j) => v - t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * slopes[c]![j]!), 0));
-  return slopes;
-}
-
-/** T M, the inverse of {@link fromSearch} */
-function toSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
-  const out = M.map((r, i) => r.map((v) => ldexp(v, t.exp[i]!)));
-  if (t.centre.some((v) => v !== 0)) out[0] = M[0]!.map((v, j) => v + t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * M[c]![j]!), 0));
   return out;
 }
 
