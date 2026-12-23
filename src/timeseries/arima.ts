@@ -537,6 +537,34 @@ function likelihoodGivenLevels(y: readonly number[], phi: readonly number[], the
 }
 
 /**
+ * The innovations of the likelihood of `likelihoodGivenLevels`, each value given the ones before it, over their standard
+ * deviations: the residuals of the same regression computed forwards (what is left of a row once it is rotated into the
+ * triangle of the rows before it), whose sum of squares is its residual sum of squares. 0 at the rows `determining` the
+ * past levels, NaN at the missing ones
+ */
+function innovationsGivenLevels(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], levels: readonly (readonly number[])[], determining: ReadonlySet<number>): number[] {
+  const columns = kalman(y, phi, theta, delta, 0, true, new Set(), levels).innovations!, k = levels.length;
+  const triangle: (number[] | undefined)[] = new Array<undefined>(k).fill(undefined);
+  let at = 0;
+  return y.map((v, t) => {
+    if (Number.isNaN(v)) return NaN;
+    const row = columns.map((c) => c[at]!);
+    at++;
+    for (let j = 0; j < k; j++) {
+      const old = triangle[j];
+      if (old === undefined) {
+        // (a level comes in at its own row; before it, its value here is rounding)
+        if (determining.has(t) && Math.abs(row[j]!) > 1e-9) { triangle[j] = row.slice(); return 0; }
+        continue;
+      }
+      const size = Math.hypot(old[j]!, row[j]!) * Math.sign(old[j]!), c = old[j]! / size, s = row[j]! / size;
+      for (let i = j; i <= k; i++) { const a = old[i]!, b = row[i]!; old[i] = c * a + s * b; row[i] = c * b - s * a; }
+    }
+    return row[k]!;
+  });
+}
+
+/**
  * CSS residuals of the differenced series w (mean / regression already removed before differencing). `arLags` are the
  * lags (from 1) at which `phi` can differ from 0: with a missing value, only a lag that is used makes a residual missing
  */
@@ -797,6 +825,8 @@ const LEVEL_LOGLIK = 0.01;
  * first state by a hundredth of a step or more) */
 const LEVEL_RATIO = 1e4;
 
+/** The relative difference from the sum of squares of the likelihood up to which the residuals are those of the filter with the prior */
+const PRIOR_SHARE = 1e-3;
 /** The share of the sum of squared residuals up to which those of the past levels are reported as R's */
 const LEVEL_SHARE = 0.01;
 
@@ -952,6 +982,10 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     }
     return likelihoodGivenLevels(x.map((_, t) => combined(work!.columns, reg, t)), phi, theta, delta, levels);
   };
+  const residualsWithoutPrior = (reg: readonly number[], phi: readonly number[], theta: readonly number[]): number[] => {
+    if (!differences) return innovationsGivenLevels(x.map((_, t) => combined(work!.columns, reg, t)), phi, theta, delta, levels, diffuse!);
+    return [...new Array<number>(delta.length).fill(0), ...kalman(differences[0]!.map((_, t) => combined(differences, reg, t)), phi, theta, [], 0, false, new Set()).resid];
+  };
   let ownLevels = !work;
   const filtered = (reg: readonly number[], phi: readonly number[], theta: readonly number[], light = false): FilterResult => {
     if (!work || ownLevels) return kalman(residualSeries(reg), phi, theta, delta, kappa, light, diffuse);
@@ -973,12 +1007,18 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   };
   /**
    * The residuals reported: R's, whose first ones, of the past levels, are the series over sqrt(kappa), while they are
-   * nothing beside the others; else (a level far above the steps) those of the filter without the levels, about 0 there
+   * nothing beside the others; else (a level far above the steps) those of the filter without the levels, about 0 there.
+   * Where the prior of the past levels shows in these (d + D of 3 or more with an AR root near 1) they are the
+   * innovations of the likelihood that has no prior, as sigma2 and loglik: nobs sigma2 is their sum of squares
    */
   const reportedResiduals = (f: FilterResult, reg: readonly number[], phi: readonly number[], theta: readonly number[]): number[] => {
     if (!work) return f.resid;
     if (ownLevels) f = kalman(x.map((_, t) => combined(work.columns, reg, t)), phi, theta, delta, kappa, false, diffuse);
     const squares = (v: readonly number[]): number => v.reduce((a, e) => (Number.isNaN(e) ? a : a + e * e), 0);
+    if (!ownLevels) {
+      const counted = f.counted.reduce((a, t) => a + f.resid[t]! ** 2, 0);
+      if (!(Math.abs(counted - f.ssq) <= PRIOR_SHARE * f.ssq)) return residualsWithoutPrior(reg, phi, theta);
+    }
     const own = kalman(residualSeries(reg), phi, theta, delta, kappa).resid;
     return squares(own) - squares(f.resid) <= LEVEL_SHARE * squares(f.resid) ? own : f.resid;
   };
