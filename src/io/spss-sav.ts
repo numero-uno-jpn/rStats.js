@@ -65,6 +65,10 @@ export interface SpssSavMetadata extends ImportMetadata {
   readonly encoding: string;
   /** Whether the file declares its encoding (a character encoding record or a known code page) */
   readonly encodingDeclared: boolean;
+  /** Whether the file declares UTF-8 (whatever encoding it was read in) */
+  readonly declaresUtf8: boolean;
+  /** Whether the file only says "7-bit ASCII" or "8-bit ASCII" (codes 2 and 3): no code page, whatever the strings are */
+  readonly encodingUnspecific: boolean;
   readonly floatingPointRepresentation: "IEEE" | "IBM" | "VAX D";
   readonly variables: readonly SpssSavVariableMetadata[];
 }
@@ -486,6 +490,15 @@ function parseAttributeRecords(info: RawInfo[], decoder: TextDecoder): {
   return { dataFileAttributes, variableAttributes };
 }
 
+/**
+ * A name as the dictionary's records are matched by it, letters' case aside. Names read as windows-1252 may still be
+ * bytes of another encoding: beyond ASCII they are compared as they are (83 41 and 83 61, two kana in Shift_JIS, would
+ * become one)
+ */
+function nameKey(name: string, decoder: TextDecoder): string {
+  return decoder.encoding === "windows-1252" && /[^\x00-\x7f]/.test(name) ? name : name.toUpperCase();
+}
+
 function parseLongNames(info: RawInfo[], decoder: TextDecoder): Map<string, string> {
   const names = new Map<string, string>();
   for (const record of info) {
@@ -494,7 +507,7 @@ function parseLongNames(info: RawInfo[], decoder: TextDecoder): Map<string, stri
     for (const pair of text.split("\t")) {
       const equals = pair.indexOf("=");
       if (equals <= 0) continue;
-      const key = trimField(pair.slice(0, equals)).toUpperCase();
+      const key = nameKey(trimField(pair.slice(0, equals)), decoder);
       const value = trimField(pair.slice(equals + 1));
       if (key && value) names.set(key, value);
     }
@@ -542,7 +555,7 @@ function parseLongStringValueLabels(info: RawInfo[], decoder: TextDecoder, littl
     let offset = 0;
     while (offset < data.length) {
       const parsedName = readPascalString(data, offset, littleEndian, decoder, record.offset, record.record, "info-record:21");
-      const name = parsedName.value.toUpperCase();
+      const name = nameKey(parsedName.value, decoder);
       offset = parsedName.next;
       if (offset + 8 > data.length) throw savRange("SPSS SAV: truncated long-string value-label header.", "TRUNCATED_LONG_STRING_LABEL_HEADER", record.offset + offset, "info-record:21", record.record);
       offset += 4; // Reserved word between the variable name and label count.
@@ -579,7 +592,7 @@ function parseLongStringMissingValues(info: RawInfo[], decoder: TextDecoder, lit
     let offset = 0;
     while (offset < data.length) {
       const parsedName = readPascalString(data, offset, littleEndian, decoder, record.offset, record.record, "info-record:22");
-      const name = parsedName.value.toUpperCase();
+      const name = nameKey(parsedName.value, decoder);
       offset = parsedName.next;
       if (offset >= data.length) throw savRange("SPSS SAV: truncated long-string missing-value count.", "TRUNCATED_LONG_STRING_MISSING_COUNT", record.offset + offset, "info-record:22", record.record);
       const missingCount = data[offset++]!;
@@ -831,7 +844,7 @@ function makeVariables(
       segments = segmentSlots.reduce((a, b) => a + b, 0);
       r += count - 1;
     }
-    const name = longNames.get(shortName.toUpperCase()) ?? shortName;
+    const name = longNames.get(nameKey(shortName, decoder)) ?? shortName;
     let missingValues: (number | string | null)[] = [];
     if (record.missingCount !== 0) {
       const count = Math.abs(record.missingCount);
@@ -853,7 +866,7 @@ function makeVariables(
         }
       }
     }
-    const extendedMissing = longMissing.get(name.toUpperCase()) ?? longMissing.get(shortName.toUpperCase());
+    const extendedMissing = longMissing.get(nameKey(name, decoder)) ?? longMissing.get(nameKey(shortName, decoder));
     if (extendedMissing) missingValues = extendedMissing;
     variables.push({
       dictionaryIndex: record.dictionaryIndex,
@@ -864,8 +877,8 @@ function makeVariables(
       writeFormat: formatInfo(record.write),
       missingKind: extendedMissing ? "discrete" : (record.missingCount < 0 ? "range" : (record.missingCount > 0 ? "discrete" : null)),
       missingValues,
-      valueLabels: Object.fromEntries(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? []),
-      valueLabelList: Array.from(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? [], ([value, label]) => ({ value, label })),
+      valueLabels: Object.fromEntries(longLabels.get(nameKey(name, decoder)) ?? longLabels.get(nameKey(shortName, decoder)) ?? []),
+      valueLabelList: Array.from(longLabels.get(nameKey(name, decoder)) ?? longLabels.get(nameKey(shortName, decoder)) ?? [], ([value, label]) => ({ value, label })),
       display: null
     });
   }
@@ -1058,7 +1071,8 @@ export function readSpssSav(
       : view.getFloat64(84, littleEndian));
   if (!Number.isFinite(bias)) throw savSyntax("SPSS SAV: invalid compression bias.", "INVALID_COMPRESSION_BIAS", 84, "file-header");
 
-  let encoding = options.encoding ?? machine.charsetName ?? encodingForCode(machine.charsetCode) ?? "windows-1252";
+  const declared = machine.charsetName ?? encodingForCode(machine.charsetCode);
+  let encoding = options.encoding ?? declared ?? "windows-1252";
   let decoder: TextDecoder;
   try {
     // (the names R and iconv give, "CP932" among them, as for the encoding option)
@@ -1077,7 +1091,7 @@ export function readSpssSav(
   const maxRows = options.maxRows ?? 10_000_000;
   const extendedCaseCount = parseExtendedCaseCount(raw.info, littleEndian);
   const maxRowLength = options.maxRowLength ?? 64 * 1024 * 1024;
-  const maxCells = options.maxCells ?? 10_000_000;
+  const maxCells = options.maxCells ?? Number.MAX_SAFE_INTEGER;
   const maxDataBytes = options.maxDataBytes ?? 512 * 1024 * 1024;
   if (!Number.isSafeInteger(maxRows) || maxRows < 0) throw new TypeError("maxRows must be a nonnegative safe integer.");
   if (!Number.isSafeInteger(maxRowLength) || maxRowLength < 8) throw new TypeError("maxRowLength must be a safe integer of at least 8.");
@@ -1201,7 +1215,9 @@ export function readSpssSav(
       compression: compressionCode === 0 ? "none" : (compressionCode === 1 ? "rows" : "zsav"),
       byteOrder: littleEndian ? "little" : "big",
       encoding,
-      encodingDeclared: Boolean(machine.charsetName ?? encodingForCode(machine.charsetCode)),
+      encodingDeclared: declared !== undefined,
+      declaresUtf8: declared !== undefined && /^utf-?8$/i.test(declared),
+      encodingUnspecific: machine.charsetName === undefined && (machine.charsetCode === 2 || machine.charsetCode === 3),
       floatingPointRepresentation: machine.floatingRep === 1 ? "IEEE" : (machine.floatingRep === 2 ? "IBM" : "VAX D"),
       variables: variableMetadata
     }

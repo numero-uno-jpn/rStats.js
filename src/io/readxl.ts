@@ -104,7 +104,8 @@ function bytesOf(bytes: unknown, fn: string): BinaryBufferInput {
 }
 
 /**
- * The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.
+ * The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them (chart sheets
+ * included, which {@link readXlsx} cannot read: they have no cells).
  * Equivalent to `readxl::excel_sheets()` in R.
  *
  * @param bytes - the file's bytes
@@ -195,7 +196,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   if (rangeText !== undefined) {
     const bang = rangeText.lastIndexOf("!");
     if (bang >= 0) {
-      sheetOpt = rangeText.slice(0, bang).replace(/^'(.*)'$/, "$1");
+      sheetOpt = rangeText.slice(0, bang).replace(/^'(.*)'$/, (_, name: string) => name.replaceAll("''", "'"));
       rangeText = rangeText.slice(bang + 1);
     }
   }

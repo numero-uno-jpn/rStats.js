@@ -152,7 +152,7 @@ export function readXptV8(
 ): SasXptV8DataFrame {
   const input = bytesOf(inputValue);
   const maxDataBytes = options.maxDataBytes ?? 512 * 1024 * 1024;
-  const maxCells = options.maxCells ?? 10_000_000;
+  const maxCells = options.maxCells ?? Number.MAX_SAFE_INTEGER;
   if (!Number.isSafeInteger(maxDataBytes) || maxDataBytes < 0) throw new TypeError("maxDataBytes must be a nonnegative safe integer.");
   if (!Number.isSafeInteger(maxCells) || maxCells < 0) throw new TypeError("maxCells must be a nonnegative safe integer.");
   if (input.length > maxDataBytes) throw new BinaryFormatRangeError("SAS XPORT V8: file exceeds configured byte limit.", { format: "SAS XPORT V8", code: "INPUT_BYTE_LIMIT", offset: 0, section: "input" });

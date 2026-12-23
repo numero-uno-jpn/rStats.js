@@ -1,0 +1,25 @@
+readxl 1.6.0 
+-- chart second: sheets 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file16d7a288.xlsx'
+-- default 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file16d7a288.xlsx'
+-- sheet 2 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file16d7a288.xlsx'
+-- Chart1 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file16d7a288.xlsx'
+-- chart first: sheets 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file157e4bf7a.xlsx'
+-- default 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file157e4bf7a.xlsx'
+-- sheet 2 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file157e4bf7a.xlsx'
+-- S 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file157e4bf7a.xlsx'
+-- formats 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file13dfb959a.xlsx'
+-- escape 
+ERROR: Couldn't find '_rels/.rels' in '/tmp/RtmpoBAMoB/file114ce9aaa.xlsx'
+-- range 
+ERROR: length(parsed$ref_v) %in% 1:2 is not TRUE
+-- range one apostrophe 
+ERROR: length(parsed$ref_v) %in% 1:2 is not TRUE

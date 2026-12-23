@@ -47,7 +47,8 @@ export interface SpssPorMetadata extends ImportMetadata {
 export interface SpssPorDataFrame extends ImportResult<SpssPorMetadata> { readonly metadata: SpssPorMetadata }
 
 const PORTABLE_CODEPOINTS = new Uint16Array(256);
-const portableAscii = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .<(+|&[]!$*);^-/|,%_>`:#@'=\"";
+// the published character set from place 64 (the digits) to 155 (the double quote); 156 on: portableExtended
+const portableAscii = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .<(+|&[]!$*);^-/|,%_>?`:#@'=\"";
 for (let i = 0; i < portableAscii.length; i++) PORTABLE_CODEPOINTS[64 + i] = portableAscii.charCodeAt(i);
 const portableExtended: number[] = [
   0x2264,0x25a1,0x00b1,0x25a0,0x00b0,0x2020,0x007e,0x2013,0x2514,0x250c,
@@ -275,7 +276,7 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
   const maxColumns = options.maxColumns ?? 100_000;
   const maxStringLength = options.maxStringLength ?? 20_000;
   const maxDataBytes = options.maxDataBytes ?? 512 * 1024 * 1024;
-  const maxCells = options.maxCells ?? 10_000_000;
+  const maxCells = options.maxCells ?? Number.MAX_SAFE_INTEGER;
   for (const [key,value] of Object.entries({maxRows,maxColumns,maxStringLength,maxDataBytes,maxCells}))
     if (!Number.isSafeInteger(value) || value < 0) throw new TypeError(`SPSS POR: ${key} must be a nonnegative safe integer.`);
   if (maxColumns < 1 || maxStringLength < 1) throw new TypeError("SPSS POR: maxColumns and maxStringLength must be positive.");

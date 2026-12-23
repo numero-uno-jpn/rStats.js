@@ -142,6 +142,34 @@ export function chooseEncoding(bytes: readonly Uint8Array[]): EncodingChoice {
   return { encoding: "windows-1252", invalid: 0, ambiguous: false };
 }
 
+/**
+ * Whether strings that a file calls ASCII of 7 or 8 bits (no code page) are surely not windows-1252, the reading of such
+ * a file: valid UTF-8, or valid Shift_JIS or EUC-JP whose Japanese characters mostly stand in runs of two or more. Latin
+ * text can be valid Shift_JIS too, but a letter with an accent (or a curly apostrophe) then makes one character with the
+ * letter after it ("Müller", "it’s"), and the runs of French ("éléments") begin with bytes of E0 to FC, not with the
+ * bytes 81 to 9F of kana and common kanji
+ */
+export function surelyNotLatin(bytes: readonly Uint8Array[]): boolean {
+  const { encoding, invalid } = chooseEncoding(bytes);
+  if (encoding === "windows-1252" || invalid > 0) return false;
+  if (encoding === "utf-8") return true;
+  let japanese = 0, inRuns = 0, common = 0;
+  const dec = new TextDecoder(encoding);
+  for (const b of bytes) {
+    for (const run of dec.decode(b).match(new RegExp(`(?:${JAPANESE.source})+`, "g")) ?? []) {
+      japanese += run.length;
+      if (run.length > 1) inRuns += run.length;
+    }
+    for (let i = 0; i < b.length; i++) {
+      const lead = b[i]!;
+      if (lead < 0x81 || (encoding === "shift_jis" && lead >= 0xa0 && lead <= 0xdf)) continue;
+      if (lead <= 0x9f || encoding === "euc-jp") common++;
+      i++;
+    }
+  }
+  return inRuns > japanese / 2 && common > japanese / 2;
+}
+
 /** The sequences of the bytes that are not valid in the encoding (TextDecoder's name): each is read as U+FFFD */
 export function invalidSequences(label: string, bytes: readonly Uint8Array[]): number {
   if (label !== "utf-8" && label !== "shift_jis" && label !== "euc-jp") {

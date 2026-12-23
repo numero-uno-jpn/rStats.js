@@ -651,10 +651,9 @@ function dateFormatFor(id: number, definedCode: string | undefined): DateFormat 
     return { date: true, time: false };
   }
   const code = definedCode ?? "";
-  const cleaned = code.toLowerCase()
-    .replace(/"[^"]*"/g, "")
-    .replace(/\\./g, "")
-    .replace(/\[[^\]]*\]/g, "");
+  // without its literal texts ("...", \x), its brackets, and the characters after "_" (a blank as wide as the character)
+  // and "*" (the character that fills the cell): ECMA-376, 18.8.31
+  const cleaned = code.toLowerCase().replace(/"[^"]*"|\\.|\[[^\]]*\]|[_*]./gsu, "");
   const hasHourOrSecond = /h|s/.test(cleaned) || /\[h\]/.test(code.toLowerCase());
   const hasMonth = /m/.test(cleaned);
   const date = /y|d/.test(cleaned) || (hasMonth && !hasHourOrSecond);
@@ -754,7 +753,8 @@ function decodeRawCell(type: string, style: number, inner: string, sharedStrings
     return { kind: "bool", value: value === "1", raw: value };
   }
   if (type === "e") return { kind: "error", value, raw: value };
-  if (type === "str" || type === "d") return { kind: "text", value, raw: value };
+  if (type === "str") return { kind: "text", value: unescapeString(value), raw: unescapeString(value) };
+  if (type === "d") return { kind: "text", value, raw: value };
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return { kind: "text", value, raw: value };
   const format = styles.get(style);
@@ -820,7 +820,8 @@ export function readXlsx(
   const dateSystem: "1900" | "1904" = date1904 === "1" || date1904 === "true" ? "1904" : "1900";
 
   const relationships = parsePackageRelationships(relsXml);
-  const sheets: { name: string; path: string }[] = [];
+  // (path null: a chart sheet or a sheet of another kind without cells, as those of the old macro sheets)
+  const sheets: { name: string; path: string | null }[] = [];
   const sheetNames = new Set<string>();
   const sheetIds = new Set<string>();
   const sheetsXml = tagContent(workbookXml, "sheets") ?? "";
@@ -856,6 +857,10 @@ export function readXlsx(
     if (relationship.external) {
       throw packageSyntax("XLSX: worksheet " + attrs.name + " cannot use an external relationship.", "EXTERNAL_WORKSHEET_RELATIONSHIP", "workbook-relationships");
     }
+    if (/\/(?:chartsheet|dialogsheet|xlMacrosheet|xlIntlMacrosheet)$/i.test(relationship.type)) {
+      sheets.push({ name: sheetName, path: null });
+      continue;
+    }
     if (!/\/worksheet$/i.test(relationship.type)) {
       throw packageSyntax("XLSX: relationship for worksheet " + attrs.name + " is not a worksheet relationship.", "INVALID_WORKSHEET_RELATIONSHIP_TYPE", "workbook-relationships");
     }
@@ -884,6 +889,7 @@ export function readXlsx(
     ? (Number.isInteger(selected) && selected >= 1 ? sheets[selected - 1] : undefined)
     : sheets.find((item) => item.name === selected);
   if (!sheet) throw new RangeError(`XLSX: worksheet ${String(selected)} was not found.`);
+  if (sheet.path === null) throw new RangeError(`XLSX: sheet ${JSON.stringify(sheet.name)} is a chart sheet or another sheet without cells; the worksheets are ${sheets.filter((s) => s.path !== null).map((s) => JSON.stringify(s.name)).join(", ") || "none"}.`);
 
   const sheetXml = readText(sheet.path, true);
   const sharedXml = readText("xl/sharedStrings.xml");

@@ -264,7 +264,17 @@ function trimBlanks(t: string): string {
   return a === 0 && b === t.length ? t : t.slice(a, b);
 }
 
-const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", "0": "\0", a: "\x07", b: "\b", f: "\f", v: "\v", "\\": "\\", '"': '"', "'": "'", " ": " " };
+const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", a: "\x07", b: "\b", f: "\f", v: "\v", "\\": "\\", '"': '"', "'": "'", " ": " " };
+
+/**
+ * The escape after the backslash at `at`: its character and how many characters it takes after the backslash (as C's:
+ * up to three octal digits, x with up to two hexadecimal ones; another character stands for itself)
+ */
+function escapeAt(text: string, at: number): [string, number] {
+  const m = /^(?:([0-7]{1,3})|x([0-9A-Fa-f]{1,2}))/.exec(text.slice(at + 1, at + 4));
+  if (m) return [String.fromCharCode(m[1] === undefined ? parseInt(m[2]!, 16) : parseInt(m[1], 8) & 0xff), m[0].length];
+  return [ESCAPES[text[at + 1]!] ?? text[at + 1]!, 1];
+}
 
 /**
  * The records of the text as scan reads them: fields split by the separator (or runs of white space), quotes (a
@@ -329,8 +339,9 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
       }
       raw += ch;
       if (o.allowEscapes && ch === "\\" && i + 1 < n) {
-        cur += ESCAPES[text[i + 1]!] ?? text[i + 1]!;
-        i++;
+        const [c, used] = escapeAt(text, i);
+        cur += c;
+        i += used;
       } else if (ch === q) {
         if (!ws && text[i + 1] === q) {
           cur += q;
@@ -382,8 +393,9 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
       continue;
     }
     if (o.allowEscapes && ch === "\\" && i + 1 < n) {
-      cur += ESCAPES[text[i + 1]!] ?? text[i + 1]!;
-      i++;
+      const [c, used] = escapeAt(text, i);
+      cur += c;
+      i += used;
       started = true;
       continue;
     }
