@@ -53,3 +53,5 @@ In order of work. Base 6e494d099. Every fault was reproduced on the base before 
 - Bits, old against new, where there was no fault: loess (800 fits, both families and surfaces), se, anova, ppr, sample, pmvt,
   pbvnorm, qf, besselJ, Y, I (30000 each): no difference. loessSmooth: 5 of 200, the last x (RS3). nlminb: 16 problems of
   500 starts, the same but for 19 starts of Beale's function that had stopped short (objective 0.015 lower now).
+- precleanroomBits: 71 recorded cases of distSummary's F differ on purpose (D3): the mean for df2 <= 2 (only that field is
+  replaced in the recorded result) and df2 = Infinity (decidedPatterns).
