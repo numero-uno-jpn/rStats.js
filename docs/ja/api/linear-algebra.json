@@ -40,9 +40,9 @@
     "ja": "対角ピボットを使います (残りの対角要素のうち最大のものを先に選びます)。これは半正定値行列でも使えます。既定: `false` です。"
   },
   "CholOptions.tol#summary": {
-    "hash": "043038584c91",
-    "en": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`.",
-    "ja": "ピボット付き分解の停止判定の許容誤差です。負の値は `n * eps * max(diag(x))` を意味します。既定: `-1` です。`pivot: true` の場合にのみ使われます。"
+    "hash": "449e6fa092b1",
+    "en": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))` with eps = 2^-53, as LAPACK. Default: `-1`. Used only with `pivot: true`.",
+    "ja": "ピボット付き分解の停止判定の許容誤差です。負の値は、LAPACK と同じく `n * eps * max(diag(x))` (eps = 2^-53) を意味します。既定は `-1` です。`pivot: true` の場合にだけ使います。"
   },
   "CholPivotResult#summary": {
     "hash": "7fe2d4fb4473",

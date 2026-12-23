@@ -455,9 +455,9 @@
     "ja": "新しい説明変数の値です: `x` と同じ列を持つ行列 (1 の列は含みません)、または式で当てはめた fit のときは式の\n変数を持つデータフレーム (その呼び出しは当てはめで学んだ値を使い回します。offset() の項と、fit のオフセットが\n列を名指していればその列も、このデータで評価します)。"
   },
   "GlmPredictOptions.newoffset#summary": {
-    "hash": "b864db2fdf13",
-    "en": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
-    "ja": "`newdata` のオフセットです (データフレームのときは式のオフセットに足します)。既定は 0。"
+    "hash": "2dfc690ffe60",
+    "en": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. RangeError without `newdata`.",
+    "ja": "`newdata` のオフセットです (データフレームのときは式のオフセットに足します)。既定は 0。`newdata` なしでは RangeError です。"
   },
   "GlmPredictOptions.type#summary": {
     "hash": "88b67fff2b1a",

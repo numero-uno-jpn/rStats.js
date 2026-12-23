@@ -105,14 +105,14 @@
     "ja": "共通効果の推定値を表示します (meta の結果のみ)。既定は `true` です。"
   },
   "ForestPlotDataOptions.labels#summary": {
-    "hash": "c652cb82286c",
-    "en": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ...",
-    "ja": "研究のラベルです。既定は `\"Study 1\"`、`\"Study 2\"`、... です。"
+    "hash": "e93403b4fb33",
+    "en": "The study labels. Default the fit's `studlab` (rma.mh, rma.peto and rma.mv fits: their labels), else\n`\"Study 1\"`, `\"Study 2\"`, ...",
+    "ja": "研究のラベルです。既定は当てはめの `studlab` (rma.mh、rma.peto、rma.mv の当てはめではそのラベル)、なければ `\"Study 1\"`、`\"Study 2\"`、... です。"
   },
   "ForestPlotDataOptions.level#summary": {
-    "hash": "5b057408691b",
-    "en": "The level of the study intervals. Default `0.95` (the pooled intervals are the fit's).",
-    "ja": "研究ごとの区間の信頼水準です。既定は `0.95` です (統合区間は当てはめ結果のものです)。"
+    "hash": "1e8c2f3d0ae5",
+    "en": "The level of the study intervals. Default the fit's `level` (0.95 unless the fit was given another); the pooled\nintervals are the fit's.",
+    "ja": "研究ごとの区間の信頼水準です。既定は当てはめの `level` (当てはめに別の値を与えていなければ 0.95) です (統合区間は当てはめのものです)。"
   },
   "ForestPlotDataOptions.prediction#summary": {
     "hash": "648e33be3257",
@@ -145,9 +145,9 @@
     "ja": "等高線付きファンネルプロット (Peters et al. 2008) の等高線水準です。`contourCentre` の周囲に `[0.9, 0.95,\n0.99]` のように指定します。既定では等高線を表示しません。"
   },
   "FunnelPlotDataOptions.level#summary": {
-    "hash": "c838244557a0",
-    "en": "The level of the pseudo confidence region. Default `0.95`.",
-    "ja": "擬似信頼領域の水準です。既定は `0.95` です。"
+    "hash": "45ecdef2c263",
+    "en": "The level of the pseudo confidence region. Default the fit's `level` (0.95 unless the fit was given another).",
+    "ja": "擬似信頼領域の水準です。既定は当てはめの `level` (当てはめに別の値を与えていなければ 0.95) です。"
   },
   "FunnelPlotDataOptions.n#summary": {
     "hash": "b568dab88f68",
@@ -1895,9 +1895,9 @@
     "ja": "曲線の尺度と、リスク表に表示する時刻を指定します。"
   },
   "survPlotData#summary": {
-    "hash": "c88a289142f0",
-    "en": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`).\n\n *",
-    "ja": "{@link survfit} または {@link survfitCoxph} から Kaplan-Meier (または他の) 生存曲線を描くためのデータです: 信頼帯付きの階段、打ち切りの印、リスク表を返します。各層は時刻 0 (または最初の時刻が負の場合はその時刻) に S = 1 から始まります。R の `plot.survfit` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `steps` (`x`、`y`、`ymin`、`ymax`、`group`)、`censor` (`x`、`y`、`group`、`n`: 打ち切り数)、`riskTable` (`x`、`group`、`nRisk`)。"
+    "hash": "514b26587bb4",
+    "en": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`). Of a `survfitCoxph` result: one curve per `newdata` row (and stratum), the\ngroups named \"curve 2\" or \"stratum, 2\" where there is more than one.\n\n *",
+    "ja": "{@link survfit} または {@link survfitCoxph} から Kaplan-Meier (または他の) 生存曲線を描くためのデータです: 信頼帯付きの階段、打ち切りの印、リスク表を返します。各層は時刻 0 (または最初の時刻が負の場合はその時刻) に S = 1 から始まります。R の `plot.survfit` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `steps` (`x`、`y`、`ymin`、`ymax`、`group`)、`censor` (`x`、`y`、`group`、`n`: 打ち切り数)、`riskTable` (`x`、`group`、`nRisk`)。\n\n`survfitCoxph` の結果では、`newdata` の行 (と層) ごとに 1 本の曲線で、2 本以上あるときの群の名前は \"curve 2\" や \"層, 2\" です。"
   },
   "survPlotData.layers#summary": {
     "hash": "fa52cf89fb10",

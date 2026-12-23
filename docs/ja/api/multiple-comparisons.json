@@ -595,9 +595,9 @@
     "ja": "順列による p 値です (`method` が `\"boot\"` の場合)。それ以外は `null` です。"
   },
   "WilliamsTestResult.reject#summary": {
-    "hash": "77ca41151418",
-    "en": "Whether each statistic exceeds its critical value (R's \"reject\"), or `null` for the permutation p-values.",
-    "ja": "各統計量が臨界値を超えるかどうかです (R の \"reject\")。順列による p 値の場合は `null` です。"
+    "hash": "dda761a04db5",
+    "en": "Whether each statistic exceeds its critical value (R's \"reject\"; `null` for a dose without a critical value), or\n`null` for the permutation p-values.",
+    "ja": "各統計量が臨界値を超えるかどうかです (R の \"reject\"。臨界値のない用量は `null`)。順列による p 値の場合は `null` です。"
   },
   "WilliamsTestResult.rowNames#summary": {
     "hash": "6aab2aa10d3f",
@@ -1010,9 +1010,9 @@
     "ja": "応答変数の値。"
   },
   "manyOneUTest#summary": {
-    "hash": "5f7d793ab339",
-    "en": "Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the\ncontrol (the first group), each pair ranked on its own (midranks), standardised with the tie-corrected variance.\nEquivalent to `PMCMRplus::manyOneUTest()` in R. The statistic is positive when the group ranks higher than the\ncontrol. With `pAdjustMethod` `\"single-step\"` (the default; at least three groups) the p-values are the exact\nsimultaneous normal probabilities (R approximates them by randomised integration).",
-    "ja": "Steel の多対一順位検定を正規近似で行います。各群の Mann-Whitney 統計量を\n対照群 (最初の群) と比べて求めます。各ペアは個別に順位づけされ (中間順位)、同順位補正を含む分散で標準化されます。\nR の `PMCMRplus::manyOneUTest()` と同等です。群の順位が対照群より\n高いとき、統計量は正になります。`pAdjustMethod` が `\"single-step\"` の場合 (既定。3 群以上のとき)、p 値は正確な\n同時正規確率です (R は乱数による積分で近似します)。"
+    "hash": "1cb2e557927c",
+    "en": "Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the\ncontrol (the first group), each pair ranked on its own (midranks), standardised with the tie-corrected variance.\nEquivalent to `PMCMRplus::manyOneUTest()` in R. The statistic is positive when the group ranks higher than the\ncontrol (PMCMRplus takes the sign from the rank sums: with unequal group sizes a higher group can get a negative\nstatistic, and the one-sided p-values are then those of the other direction). With `pAdjustMethod` `\"single-step\"` (the default; at least three groups) the p-values are the exact\nsimultaneous normal probabilities (R approximates them by randomised integration).",
+    "ja": "Steel の多対一順位検定を正規近似で行います。各群の Mann-Whitney 統計量を\n対照群 (最初の群) と比べて求めます。各ペアは個別に順位づけされ (中間順位)、同順位補正を含む分散で標準化されます。\nR の `PMCMRplus::manyOneUTest()` と同等です。群の順位が対照群より\n高いとき、統計量は正になります (PMCMRplus は順位和から符号をとるので、群の人数が違うと、高い群の統計量が負になり、片側 p 値が逆向きのものになることがあります)。`pAdjustMethod` が `\"single-step\"` の場合 (既定。3 群以上のとき)、p 値は正確な\n同時正規確率です (R は乱数による積分で近似します)。"
   },
   "pAdjust#@example": {
     "hash": "f2167be5edf2",
@@ -1255,8 +1255,8 @@
     "ja": "反応値です (欠測値は除かれます)。"
   },
   "williamsTest#summary": {
-    "hash": "807116fc57b2",
-    "en": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
-    "ja": "増加 (または減少) する用量の水準を、用量ゼロの対照と比べる Williams の段階的な傾向検定です。共通の分散を持つ正規データを対象とします。R の `PMCMRplus::williamsTest()` と同等です。順序の制約のある平均 (単調回帰の平均、isotonic means) は、対照と用量について、プール隣接違反者法 (pool adjacent violators algorithm) で求めます (R と同じです)。t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) で、s は併合した標準偏差です (`\"less\"` の場合は、減少する当てはめによる x̄₀ − μ*_i)。これを、α = 0.05 の片側の Williams の臨界値と比べます (最初の用量は Student の t 分布)。臨界値は自由度について補間し、R と同じく n₀/n_i で補正します。R と同じく p 値はありません。n₀/n_i が [1, 6] の外にある用量ごとに、R の警告が出ます。臨界値は自由度が 5 以上必要で (それ未満は NaN、R の NA)、最大 10 用量まで対応します。自由度が 1e6 を超える場合は、自由度無限大の行を使います (R では NA)。用量が 1 つの場合 (R はエラーになります) は、片側の t 検定になります。"
+    "hash": "d3005db30b04",
+    "en": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA, and `reject` null)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
+    "ja": "増加 (または減少) する用量の水準を、用量ゼロの対照と比べる Williams の段階的な傾向検定です。共通の分散を持つ正規データを対象とします。R の `PMCMRplus::williamsTest()` と同等です。順序の制約のある平均 (単調回帰の平均、isotonic means) は、対照と用量について、プール隣接違反者法 (pool adjacent violators algorithm) で求めます (R と同じです)。t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) で、s は併合した標準偏差です (`\"less\"` の場合は、減少する当てはめによる x̄₀ − μ*_i)。これを、α = 0.05 の片側の Williams の臨界値と比べます (最初の用量は Student の t 分布)。臨界値は自由度について補間し、R と同じく n₀/n_i で補正します。R と同じく p 値はありません。n₀/n_i が [1, 6] の外にある用量ごとに、R の警告が出ます。臨界値は自由度が 5 以上必要で (それ未満は NaN、R の NA。`reject` は null)、最大 10 用量まで対応します。自由度が 1e6 を超える場合は、自由度無限大の行を使います (R では NA)。用量が 1 つの場合 (R はエラーになります) は、片側の t 検定になります。"
   }
 }

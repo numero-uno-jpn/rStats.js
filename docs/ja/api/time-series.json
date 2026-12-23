@@ -4035,9 +4035,9 @@
     "ja": "{@link SpecPgramOptions} を参照してください。テーパー、パディング、平滑化カーネル、スペクトルのスケーリングを制御します。"
   },
   "specPgram#@param x": {
-    "hash": "42e716900966",
-    "en": "Numeric series or a matrix of series, with observations in rows.",
-    "ja": "数値の系列、または観測値を行とした系列の行列です。"
+    "hash": "df8a7b974348",
+    "en": "Numeric series, or a matrix given as an array of series (one array per column of observations).",
+    "ja": "数値の系列、または系列の配列として与える行列です (観測値の列ごとに 1 つの配列)。"
   },
   "specPgram#@throws": {
     "hash": "539fdb66a946",
@@ -4085,9 +4085,9 @@
     "ja": "{@link SpectrumOptions} を参照してください。スペクトルの方法とそのオプションを選択します。"
   },
   "spectrum#@param x": {
-    "hash": "42e716900966",
-    "en": "Numeric series or a matrix of series, with observations in rows.",
-    "ja": "数値の系列、または観測値を行とした系列の行列です。"
+    "hash": "df8a7b974348",
+    "en": "Numeric series, or a matrix given as an array of series (one array per column of observations).",
+    "ja": "数値の系列、または系列の配列として与える行列です (観測値の列ごとに 1 つの配列)。"
   },
   "spectrum#summary": {
     "hash": "5f5c76d7d040",

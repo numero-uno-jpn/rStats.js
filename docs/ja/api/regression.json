@@ -1390,9 +1390,9 @@
     "ja": "交差検証した損失の 1 標準誤差下限です。"
   },
   "CvGlmnetResult.cvm#summary": {
-    "hash": "b9491265b9a1",
-    "en": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.",
-    "ja": "各ペナルティ値における交差検証した損失の平均で、観測値の重みで重み付けされます (grouped: フォールドの重み付き平均を、フォールドの重みの和で重み付け)。R と同じです。AUC はフォールドの AUC の単純な平均です。"
+    "hash": "fa6d8d4a56cd",
+    "en": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; a fold's AUC counts each pair with the product of its weights, and the folds are combined the same way.",
+    "ja": "各ペナルティ値における交差検証した損失の平均で、観測値の重みで重み付けされます (grouped: フォールドの重み付き平均を、フォールドの重みの和で重み付け)。R と同じです。フォールドの AUC は各ペアをその重みの積で数え、フォールドは同じようにまとめます。"
   },
   "CvGlmnetResult.cvsd#summary": {
     "hash": "24c1b27a4404",
@@ -1770,9 +1770,9 @@
     "ja": "当てはめの反復回数の最大値です。"
   },
   "GeeResult.model.meanFormula#summary": {
-    "hash": "b25ec7ff2658",
-    "en": "Mean-model formula after offset terms are separated.",
-    "ja": "オフセット項を分離した後の平均モデルの式です。"
+    "hash": "47f16daf619d",
+    "en": "The mean model's formula (the given one, offset() terms included).",
+    "ja": "平均モデルの式です (与えた式のまま。offset() の項を含みます)。"
   },
   "GeeResult.model.offset#summary": {
     "hash": "4251dec3b88b",
@@ -1783,6 +1783,11 @@
     "hash": "40d8f6a1f8e5",
     "en": "Name of the data column supplied through the offset option, if any.",
     "ja": "offset オプションで指定されたデータ列の名前です (指定されている場合)。"
+  },
+  "GeeResult.model.offsetTerms#summary": {
+    "hash": "32bcdbdafc7e",
+    "en": "The formula's offset() terms as written, e.g. \"offset(log(t))\".",
+    "ja": "式の offset() の項を書かれたとおりに並べたものです。例: \"offset(log(t))\"。"
   },
   "GeeResult.model.responseVariable#summary": {
     "hash": "678c45597679",
@@ -2799,10 +2804,20 @@
     "en": "Result of {@link multinomConfint}: limits with the shape of the coefficients.",
     "ja": "{@link multinomConfint} の結果です: 係数と同じ形の信頼限界です。"
   },
+  "MultinomConfintResult.columnNames#summary": {
+    "hash": "c08e82f679e2",
+    "en": "The names of the limits' columns (the model matrix's).",
+    "ja": "限界の列の名前です (モデル行列の列名)。"
+  },
   "MultinomConfintResult.level#summary": {
     "hash": "b01d237f1ff5",
     "en": "The confidence level.",
     "ja": "信頼水準です。"
+  },
+  "MultinomConfintResult.levels#summary": {
+    "hash": "faae99b77643",
+    "en": "The levels of the response: the limits have one row per level after the first (the reference).",
+    "ja": "応答の水準です。限界は、最初の水準 (基準) より後の水準ごとに 1 行です。"
   },
   "MultinomConfintResult.lower#summary": {
     "hash": "084aa5f58bf9",
@@ -3024,6 +3039,11 @@
     "en": "Coefficients (rows the non-reference levels).",
     "ja": "係数です (行は基準以外の水準)。"
   },
+  "MultinomSummaryResult.columnNames#summary": {
+    "hash": "1aca1d5daad0",
+    "en": "The names of the matrices' columns (the model matrix's).",
+    "ja": "行列の列の名前です (モデル行列の列名)。"
+  },
   "MultinomSummaryResult.coxSnell#summary": {
     "hash": "5124031eca90",
     "en": "Cox and Snell's: 1 − exp(2 (nullLogLik − logLik) / n).",
@@ -3033,6 +3053,11 @@
     "hash": "00c67838ee0b",
     "en": "Deviance of the fit (R's).",
     "ja": "当てはめの逸脱度です (R のもの)。"
+  },
+  "MultinomSummaryResult.levels#summary": {
+    "hash": "f7bcaf1ac264",
+    "en": "The levels of the response: the matrices have one row per level after the first (the reference).",
+    "ja": "応答の水準です。行列は、最初の水準 (基準) より後の水準ごとに 1 行です。"
   },
   "MultinomSummaryResult.logLik#summary": {
     "hash": "eda609b766c9",
@@ -5630,9 +5655,9 @@
     "ja": "{@link geeglm} が返す結果です。"
   },
   "geeQIC#summary": {
-    "hash": "b6947939598c",
-    "en": "Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).\nEquivalent to `geepack::QIC()` in R.",
-    "ja": "GEE の当てはめに対する準尤度情報量規準を計算します (Pan, 2001)。\nR の `geepack::QIC()` と同等です。"
+    "hash": "c2bcd95381ae",
+    "en": "Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).\nEquivalent to `geepack::QIC()` in R.\nQuasi families with constant variance, quasipoisson, quasibinomial and inverse.gaussian are handled; a RangeError\nsays when there is no quasi-likelihood for the variance function.",
+    "ja": "GEE の当てはめに対する準尤度情報量規準を計算します (Pan, 2001)。\nR の `geepack::QIC()` と同等です。\n分散が一定の quasi 族、quasipoisson、quasibinomial、inverse.gaussian を扱います。分散関数に準尤度がないときは、そう述べる RangeError になります。"
   },
   "geeSummary#@param fit": {
     "hash": "09b579a5e9bf",
@@ -5813,6 +5838,11 @@
     "hash": "54a7db18624a",
     "en": "See {@link GlmnetPredictOptions}; selects the penalty value and prediction type.",
     "ja": "{@link GlmnetPredictOptions} を参照してください。ペナルティ値と予測の種類を選択します。"
+  },
+  "glmnetPredict(0)#@throws": {
+    "hash": "94dafe8fb611",
+    "en": "RangeError when the fit used a nonzero offset and `offset` is not given for the rows of `newx` (R's\n  `newoffset`).",
+    "ja": "当てはめが 0 でないオフセットを使っていて、`newx` の行の `offset` (R の\n  `newoffset`) を与えないときは RangeError です。"
   },
   "glmnetPredict(0)#summary": {
     "hash": "f95fa91f356b",

@@ -2385,9 +2385,9 @@
     "ja": "個数が負または有限でない場合は RangeError です。"
   },
   "ppoints#summary": {
-    "hash": "a1ed36714bd3",
-    "en": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array whose length is the count (R's vector argument).",
-    "ja": "Q-Q プロット用の確率点 (i - a) / (n + 1 - 2a)、i = 1, ..., n です。R の `ppoints()` と同等です。`n` は個数、または長さを個数とする配列です (R のベクトル引数と同じ)。"
+    "hash": "fed407c9c82a",
+    "en": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array of two or more values whose length is the count (R's vector argument; an array of one value\nis the count itself, as in R).",
+    "ja": "Q-Q プロット用の確率点 (i - a) / (n + 1 - 2a)、i = 1, ..., n です。R の `ppoints()` と同等です。`n` は個数、または長さを個数とする 2 つ以上の値の配列です (R のベクトル引数と同じ。値が 1 つの配列は、R と同じくその値が個数です)。"
   },
   "pretty#@example": {
     "hash": "f2167be5edf2",
@@ -2935,8 +2935,8 @@
     "ja": "式の形式が不正な場合、未知の列を指定した場合、または左辺と `weights` の両方を指定した場合は RangeError を投げます。"
   },
   "xtabs#summary": {
-    "hash": "001104ba2336",
-    "en": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).",
-    "ja": "データフレームの行を、式の変数で分類した分割表です。`\"~ a + b\"` は行を数え、`\"n ~ a +\nb\"` は列 `n` を合計します (`weights` を指定してもかまいません)。R の `xtabs()` と同等です。変数に欠測値のある行は、`addNA` を指定しない限り除外されます。文字列の列の水準はコードポイント順 (R ではロケール順)、数値は昇順に並べられ、`levels` を指定すると因子の水準がその順序になります (使われない水準は、`dropUnusedLevels` を指定しない限り残ります)。"
+    "hash": "8e65b82ed896",
+    "en": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`). A missing\nvalue of the left-hand side or of `weights` is not such a row: it makes its cell NaN, as R's NA by default.",
+    "ja": "データフレームの行を、式の変数で分類した分割表です。`\"~ a + b\"` は行を数え、`\"n ~ a +\nb\"` は列 `n` を合計します (`weights` を指定してもかまいません)。R の `xtabs()` と同等です。変数に欠測値のある行は、`addNA` を指定しない限り除外されます。文字列の列の水準はコードポイント順 (R ではロケール順)、数値は昇順に並べられ、`levels` を指定すると因子の水準がその順序になります (使われない水準は、`dropUnusedLevels` を指定しない限り残ります)。左辺や `weights` の欠測値の行はそうした行ではありません: R の既定の NA と同じく、そのセルは NaN になります。"
   }
 }

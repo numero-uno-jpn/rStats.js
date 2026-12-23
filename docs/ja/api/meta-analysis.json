@@ -145,9 +145,9 @@
     "ja": "2x2 表: 群 2 の非イベント数です。"
   },
   "EscalcOptions.drop00#summary": {
-    "hash": "2e5c5539726b",
-    "en": "Drop the tables with no events (or only events) in both groups (default true).",
-    "ja": "両群ともイベントがない (またはすべてイベントである) 表を除きます (既定 true)。"
+    "hash": "06241fc229b8",
+    "en": "Drop the tables with no events (or only events) in both groups (default false, as metafor).",
+    "ja": "両群ともイベントがない (またはすべてイベントである) 表を除きます (metafor と同じく既定は false)。"
   },
   "EscalcOptions.m1i#summary": {
     "hash": "66cef41a8c20",
@@ -434,10 +434,25 @@
     "en": "The number of studies.",
     "ja": "研究数です。"
   },
+  "MetaResult.level#summary": {
+    "hash": "5bf16fe038a4",
+    "en": "The level of the study intervals (the option `level`), present only where it is not 0.95.",
+    "ja": "研究ごとの区間の信頼水準 (オプション `level`) です。0.95 でないときだけあります。"
+  },
+  "MetaResult.levelHetstat#summary": {
+    "hash": "cc36421b43f4",
+    "en": "The level of the heterogeneity intervals (`levelHetstat`), which the refits of the fit use.",
+    "ja": "異質性の区間の信頼水準 (`levelHetstat`) です。当てはめをやり直す関数が使います。"
+  },
   "MetaResult.levelMa#summary": {
-    "hash": "73d243023dfa",
-    "en": "The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use.",
-    "ja": "統合区間の信頼水準です (meta の level.ma)。metainf、metacum、trimfill はこの値を使います。"
+    "hash": "042e300a2f90",
+    "en": "The confidence level of the pooled intervals (meta's level.ma), which the refits (metainf, metacum, trimfill, metareg) use.",
+    "ja": "統合区間の信頼水準です (meta の level.ma)。当てはめをやり直す関数 (metainf、metacum、trimfill、metareg) が使います。"
+  },
+  "MetaResult.levelPredict#summary": {
+    "hash": "327b16f053ca",
+    "en": "The level of the prediction interval (`levelPredict`), which the refits of the fit use.",
+    "ja": "予測区間の信頼水準 (`levelPredict`) です。当てはめをやり直す関数が使います。"
   },
   "MetaResult.lower.H#summary": {
     "hash": "5b88bfa31bef",
@@ -488,6 +503,11 @@
     "hash": "6da70f524cc6",
     "en": "The tau2 interval method used.",
     "ja": "用いた tau2 の区間の手法です。"
+  },
+  "MetaResult.nullTE#summary": {
+    "hash": "fa060e35cfdf",
+    "en": "The value of the tests of the pooled effects under the null hypothesis, on the scale of TE (0; NaN for no test, the\ndefault of metaprop, metamean and metarate), which the refits of the fit use.",
+    "ja": "統合効果の検定の帰無仮説の値で、TE の尺度です (0。NaN は検定なしで、metaprop、metamean、metarate の既定)。当てはめをやり直す関数が使います。"
   },
   "MetaResult.pval.Q#summary": {
     "hash": "7ffa8372d21b",
@@ -905,9 +925,9 @@
     "ja": "成分名です (`inactive` のものを除く)。並べ替えてあります。"
   },
   "NetcombResult.df.Q.additive#summary": {
-    "hash": "80e0ae33678d",
-    "en": "Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix).",
-    "ja": "加法モデルの Q の自由度です (比較の数 - デザイン行列の階数)。"
+    "hash": "33b6eeff14d9",
+    "en": "Degrees of freedom of the additive Q (the sum over studies of arms - 1, minus the rank of the design matrix).",
+    "ja": "加法モデルの Q の自由度です (研究ごとの群の数 - 1 の和から、デザイン行列の階数を引いた値)。"
   },
   "NetcombResult.seComb.common#summary": {
     "hash": "aee9e82fe44e",
@@ -1783,6 +1803,11 @@
     "hash": "02d222d231da",
     "en": "For UM.RS, the variance of the study effects.",
     "ja": "UM.RS では、研究効果の分散です。"
+  },
+  "RmaGlmmResult.slab#summary": {
+    "hash": "c55e038e5958",
+    "en": "The number in the input (from 1) of each study of yi and vi.",
+    "ja": "yi と vi の各研究の、入力での番号 (1 から) です。"
   },
   "RmaGlmmResult.tau2#summary": {
     "hash": "50750bcb989d",
@@ -3155,9 +3180,9 @@
     "ja": "Baujat プロットの座標です (meta の `baujat()`): x は各研究の Q への寄与 w (TE - TE.common)^2、y は共通効果推定値への影響 (その研究を除いた TE.common と TE.common の差)^2 / (その研究を除いた seTE.common)^2 です。\nR の `meta::baujat()` と同等です。"
   },
   "baujat.studlab#summary": {
-    "hash": "8afbea2b4fc8",
-    "en": "The study of each value: its number in `m` (1-based, R's default labels), since the studies without weight (a\nseTE of 0 in metagen) have no value.",
-    "ja": "各値の研究です: `m` での番号 (1 から始まる、R の既定のラベル)。重みのない研究 (metagen で seTE が 0 のもの) には値がないためです。"
+    "hash": "de16bec38bde",
+    "en": "The study of each value: its label in `m` (`studlab`; without one its number in `m`, 1-based, R's default\nlabels), since the studies without weight (a seTE of 0 in metagen) have no value.",
+    "ja": "各値の研究です: `m` でのラベル (`studlab`。ない場合は `m` での番号、1 から始まる R の既定のラベル)。重みのない研究 (metagen で seTE が 0 のもの) には値がないためです。"
   },
   "baujat.x#summary": {
     "hash": "af03843ba1ab",
@@ -3330,9 +3355,9 @@
     "ja": "各比較の第 2 治療のラベル。組み合わせのラベルは成分に分けられます。"
   },
   "discomb#summary": {
-    "hash": "70b4b71459e0",
-    "en": "The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network\nmay be disconnected): treatments are \"+\"-joined components; the components' effects by weighted least squares on\nX = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares\non comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix (two-arm studies; log 77).\nEquivalent to `netmeta::discomb()` in R.",
-    "ja": "加法的成分ネットワーク・メタアナリシスです (netmeta の `netcomb()` / `discomb()`、Ruecker et al. 2020。ネットワークが非連結でも構いません)。治療は成分を \"+\" で連結した名前です。成分の効果は X = B C (C は治療 x 成分行列で、`inactive` の治療を除外) に対する重み付き最小二乗法で求めます。Q.additive は比較数 - rank(X) を自由度とする重み付き残差平方和です。tau2 は加法的ハット行列を用いた DL の一般化で求めます (2 群研究。log 77)。\nR の `netmeta::discomb()` と同等です。"
+    "hash": "8e660a9efa2b",
+    "en": "The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network\nmay be disconnected): treatments are \"+\"-joined components; the components' effects by weighted least squares on\nX = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares\non sum(arms - 1) - rank(X) df, tau2 by the DL generalisation with the additive hat matrix and the correlation of a\nmulti-arm study's contrasts (log 77). Every multi-arm study must have all its comparisons.\nEquivalent to `netmeta::discomb()` in R.",
+    "ja": "加法的成分ネットワーク・メタアナリシスです (netmeta の `netcomb()` / `discomb()`、Ruecker et al. 2020。ネットワークが非連結でも構いません)。治療は成分を \"+\" で連結した名前です。成分の効果は X = B C (C は治療 x 成分行列で、`inactive` の治療を除外) に対する重み付き最小二乗法で求めます。Q.additive はsum(群の数 - 1) - rank(X) を自由度とする重み付き残差平方和です。tau2 は加法的ハット行列を用いた DL の一般化で求めます (多群研究の対比の相関を含みます。log 77)。多群研究はすべての比較がそろっていなければなりません。\nR の `netmeta::discomb()` と同等です。"
   },
   "escalc#@param measure": {
     "hash": "eac3a9b0721d",
@@ -3660,9 +3685,9 @@
     "ja": "メタ分析の共通の設定と、各段階で報告する統合推定値 (`common` または `random`) です。"
   },
   "metainf#summary": {
-    "hash": "b7a04714b36e",
-    "en": "Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: omitting a study without weight (an NA estimate or standard\nerror) gives the full fit. Each step is pooled with the method of `m`, as meta: a {@link metabin} fit by\nMantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are refitted on the studies of the step (before\n1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metainf()` in R.",
-    "ja": "1 件除外メタ分析です (meta の `metainf()`): 各研究を順に 1 件ずつ除いた統合推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を除くと、全体の当てはめになります。各ステップは、meta と同じく `m` の方法で統合します: Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metainf()` と同等です。"
+    "hash": "64387b3c7ada",
+    "en": "Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: omitting a study without weight (an NA estimate or standard\nerror) gives the full fit. Each step is pooled with the method of `m` and its settings (interval methods, levels, null\neffect), as meta: a {@link metapropGlmm} fit is refitted as a GLMM (one study alone: its own logit); a {@link metabin} fit by\nMantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are refitted on the studies of the step (before\n1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metainf()` in R.",
+    "ja": "1 件除外メタ分析です (meta の `metainf()`): 各研究を順に 1 件ずつ除いた統合推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を除くと、全体の当てはめになります。各ステップは、meta と同じく `m` の方法と設定 (区間の方法、水準、帰無値) で統合します: {@link metapropGlmm} の当てはめは GLMM として当てはめ直し (研究が 1 つなら、そのロジット)、Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metainf()` と同等です。"
   },
   "metamean#@param mean": {
     "hash": "82e88c80e466",

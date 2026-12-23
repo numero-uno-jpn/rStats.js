@@ -1130,9 +1130,9 @@
     "ja": "クラス水準の順序におけるクラスの事前確率です。既定では、観測されたクラス比率を使用します。"
   },
   "LdaOptions.tol#summary": {
-    "hash": "911aae60975e",
-    "en": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
-    "ja": "ランクの判定およびクラス内共分散の計算に用いる数値許容誤差です。既定は 1e-4 です。MASS の lda と同じく、群内分散が tol^2 より小さい、単位分散の変数の線形結合は棄却されます。"
+    "hash": "55abe2139ef2",
+    "en": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4 for the rank; a\nvariable whose within-groups standard deviation is below `tol` is rejected only when `tol` is given (a constant one\nalways). As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+    "ja": "ランクの判定と群内共分散の計算の数値許容誤差です。ランクの既定は 1e-4 です。群内標準偏差が `tol` を下回る変数は、`tol` を与えた場合にだけ棄却されます (定数の変数は常に棄却)。MASS の lda と同じく、単位分散の変数の線形結合で群内分散が tol^2 を下回るものは棄却されます。"
   },
   "LdaOptions.xNames#summary": {
     "hash": "6fe4a6c35bdd",

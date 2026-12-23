@@ -1005,9 +1005,9 @@
     "ja": "`covRatio` のフラグです。観測値ごとに 1 つで、値が NaN の位置は `null` です。"
   },
   "InfluenceMeasures.isInfluential.dfbetas#summary": {
-    "hash": "156df5be1831",
-    "en": "Flags of `dfbetas`, one row per observation, columns as in `dfbetas`.",
-    "ja": "`dfbetas` のフラグです。観測値ごとに 1 行で、列は `dfbetas` と同じです。"
+    "hash": "dc0e0112e14f",
+    "en": "Flags of `dfbetas`, one row per observation, columns as in `dfbetas`; `null` where the value is NaN.",
+    "ja": "`dfbetas` のフラグです。観測値ごとに 1 行で、列は `dfbetas` と同じです。値が NaN の所は `null` です。"
   },
   "InfluenceMeasures.isInfluential.dffit#summary": {
     "hash": "2628d88b771e",
@@ -1263,6 +1263,11 @@
     "hash": "175bfd0e95f8",
     "en": "Whether the model has an intercept.",
     "ja": "モデルに切片があるかどうかです。"
+  },
+  "LmResult.offset#summary": {
+    "hash": "61baec1350aa",
+    "en": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
+    "ja": "式の offset() の項の和 (使った行) です。offset() の項がある式の当てはめにだけあります。最小二乗は y - offset に対するものです。"
   },
   "LmResult.qr#summary": {
     "hash": "c3d358aa4cba",
@@ -1865,9 +1870,9 @@
     "ja": "{@link LmFormulaOptions} を参照してください。"
   },
   "aov(1)#summary": {
-    "hash": "ca95c3c14030",
-    "en": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm} with a formula; {@link aovSummary} gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum.",
-    "ja": "モデル式からの分散分析です。R の `aov(formula, data)` と同じく (`weights` と\n`contrasts` を含みます)、式を指定した {@link lm} と同じ当てはめです。R の\n`summary(aov(...))` の表は {@link aovSummary} で得られます。`Error()` の項を 1 つ (`y ~ W + Error(id/W)`) 含むときは、当てはめは誤差層を持ちます。その場合の結果は\n{@link AovStrataFit} で、{@link aovSummary} は層ごとに 1 つの表を返します。"
+    "hash": "470cea7a7bc7",
+    "en": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm} with a formula, accepted wherever that fit is (predict, emmeans, step, ...;\na model chosen by {@link step} is an lm fit); {@link aovSummary} gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum. An `offset()` term is subtracted from\nthe response, with `Error()` too (R's aov with `Error()` ignores it).",
+    "ja": "モデル式からの分散分析です。R の `aov(formula, data)` と同じく (`weights` と\n`contrasts` を含みます)、式を指定した {@link lm} と同じ当てはめです。R の\n`summary(aov(...))` の表は {@link aovSummary} で得られます。`Error()` の項を 1 つ (`y ~ W + Error(id/W)`) 含むときは、当てはめは誤差層を持ちます。その場合の結果は\n{@link AovStrataFit} で、{@link aovSummary} は層ごとに 1 つの表を返します。`offset()` の項は、`Error()` があっても応答から引きます (R の `Error()` のある aov は無視します)。"
   },
   "aovEz#@example": {
     "hash": "f2167be5edf2",
@@ -2470,9 +2475,9 @@
     "ja": "{@link SeContrastOptions} を参照。対比の共分散と標準誤差の計算を制御します。"
   },
   "seContrast#@throws": {
-    "hash": "38f93883891f",
-    "en": "RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length.",
-    "ja": "合計が 0 にならない係数や列、または長さの違う群のときは RangeError です。"
+    "hash": "715ffcddf991",
+    "en": "RangeError for coefficients or columns that do not sum to 0, groups of the wrong length, or a matrix\nwithout one row for each observation of the fit.",
+    "ja": "合計が 0 にならない係数や列、長さの違う群、当てはめの観測値ごとに 1 行がない行列のときは RangeError です。"
   },
   "seContrast#summary": {
     "hash": "49b9863a982f",
