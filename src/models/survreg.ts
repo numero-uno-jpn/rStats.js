@@ -498,26 +498,35 @@ function inv(a: number[][]): number[][] {
   }
   return aug.map((r) => r.slice(n));
 }
-/** Generalised Cholesky factorisation I = L D L' with tolerance on pivots. */
-function cholFactor(m: number[][], tol: number): number {
+/** The default pivot tolerance of the Cholesky factorisation (`control.tolerChol`). */
+const TOLER_CHOL = 1e-10;
+/**
+ * Generalised Cholesky factorisation I = L D L'. At tolerances up to the default a pivot is dropped where it is not
+ * above `tol` times that column's own diagonal entry (the share of the column that the earlier columns do not explain),
+ * so the columns kept do not depend on the unit of any column. R compares every pivot with the largest diagonal entry,
+ * which drops log(scale) or a covariate of a small unit beside a large one; that rule is applied only to a looser
+ * tolerance that the caller asks for, whose fits are R's, and where `largestRule` is set (a design with no more rows
+ * than columns: the likelihood is unbounded there and R ends by dropping log(scale)). `aliased` columns (see {@link aliasedColumns}) are dropped
+ * whatever their pivot.
+ */
+function cholFactor(
+  m: number[][],
+  tol: number,
+  aliased: ReadonlySet<number> = new Set(),
+  largestRule = false,
+): number {
   const p = m.length;
-  let scale = 0,
-    anyPositive = false;
-  for (let i = 0; i < p; i++) {
-    const d = m[i]![i]!;
-    if (d > 0 && (!anyPositive || d > scale)) {
-      scale = d;
-      anyPositive = true;
-    }
-  }
-  const limit = anyPositive ? scale * tol : tol;
+  let largest = 0;
+  for (let i = 0; i < p; i++) if (m[i]![i]! > largest) largest = m[i]![i]!;
+  const limits = m.map((row, i) => (largestRule || tol > TOLER_CHOL ? (largest > 0 ? largest * tol : tol) : tol * Math.abs(row[i]!)));
   let rank = 0,
     nonNegative = true;
   for (let i = 0; i < p; i++) {
-    const pivot = m[i]![i]!;
-    if (!Number.isFinite(pivot) || pivot <= limit) {
+    const pivot = m[i]![i]!,
+      limit = Number.isFinite(limits[i]!) ? limits[i]! : 0;
+    if (aliased.has(i) || !Number.isFinite(pivot) || pivot <= limit) {
       m[i]![i] = 0;
-      if (pivot < -8 * limit) nonNegative = false;
+      if (!aliased.has(i) && pivot < -8 * limit) nonNegative = false;
       for (let j = i + 1; j < p; j++) m[j]![i] = 0;
       continue;
     }
@@ -530,6 +539,30 @@ function cholFactor(m: number[][], tol: number): number {
     }
   }
   return nonNegative ? rank : -rank;
+}
+/**
+ * The columns of a design that are exactly aliased with earlier ones: those whose squared residual on the earlier
+ * columns kept is not above min(`tol`, 1e-20) times their own sum of squares (the rounding of an exact alias is near
+ * 1e-30). Found by Gram-Schmidt on the columns themselves (orthogonalised twice):
+ * the pivots of the information carry rounding of the order of the earlier columns' cross-products, which for a column
+ * with a large offset (a calendar year) can exceed `tol` times the diagonal entry of an exactly aliased later column.
+ */
+function aliasedColumns(X: number[][], tol: number): Set<number> {
+  const out = new Set<number>(),
+    basis: number[][] = [];
+  for (let j = 0; j < X[0]!.length; j++) {
+    const v = X.map((row) => row[j]!),
+      own = v.reduce((t, x) => t + x * x, 0);
+    for (let pass = 0; pass < 2; pass++)
+      for (const q of basis) {
+        const c = v.reduce((t, x, i) => t + x * q[i]!, 0);
+        for (let i = 0; i < v.length; i++) v[i]! -= c * q[i]!;
+      }
+    const rest = v.reduce((t, x) => t + x * x, 0);
+    if (!(rest > Math.min(tol, 1e-20) * own)) out.add(j);
+    else basis.push(v.map((x) => x / Math.sqrt(rest)));
+  }
+  return out;
 }
 function cholInverse(m: number[][]): number[][] {
   const p = m.length;
@@ -566,7 +599,7 @@ function dot(a: number[], b: number[]): number {
   return checkedDot(a, b, s);
 }
 /** Use the verified scaler when squared column units could cross the 1e-10 Cholesky pivot tolerance. */
-function scaleDesign(X: number[][], tolerChol = 1e-10): { values: number[][]; exponent: number[] } {
+function scaleDesign(X: number[][], tolerChol = TOLER_CHOL): { values: number[][]; exponent: number[] } {
   const bound = tolerChol > 0 ? Math.min(2 ** 16, 1 / Math.sqrt(tolerChol)) : 2 ** 16;
   const columns = Array.from({ length: X[0]!.length }, (_, j) => {
     const values = X.map((row) => row[j]!);
@@ -607,7 +640,7 @@ function fitCore(
   start: number[],
   maxiter: number,
   tol: number,
-  tolerChol = 1e-10,
+  tolerChol = TOLER_CHOL,
   llShift = 0,
 ): {
   b: number[];
@@ -701,22 +734,23 @@ function fitCore(
     const score = kU === 0 ? u : u.map((x) => ldexpWide(x, kU));
     return { ll, u, H, B, kU, kH, kB, score };
   };
-  const factorAt = (e: ReturnType<typeof evaluate>) => {
-    const f = e.H.map((r) => r.map((x) => -x));
-    const rank = cholFactor(f, tolerChol);
-    return { factor: f, rank };
-  };
-  // The columns of the design aliased with earlier ones (to the Cholesky tolerance of X'X). Where the information
-  // is not negative definite the step comes from the outer product of the scores B, which is singular whenever a
-  // column is aliased: B is then inverted on the other parameters, the aliased ones not moving (BUG-survival-5 of
-  // 1.34.1: inv(B) threw, the first step was 0 and the fit was reported converged at its start). Without aliased
-  // columns the step is as before
-  const aliased = new Set<number>();
+  // The columns of the design aliased with earlier ones. Where the information is not negative definite the step comes
+  // from the outer product of the scores B, which is singular whenever a column is aliased: B is then inverted on the
+  // other parameters, the aliased ones not moving (BUG-survival-5 of 1.34.1: inv(B) threw, the first step was 0 and the
+  // fit was reported converged at its start). The exactly aliased ones are also dropped in every factorisation
+  const exact = aliasedColumns(design, tolerChol),
+    aliased = new Set(exact);
   if (p > 1) {
     const g = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, c) => design.reduce((t, r) => t + r[a]! * r[c]!, 0)));
-    cholFactor(g, tolerChol);
+    cholFactor(g, tolerChol, exact);
     for (let j = 0; j < p; j++) if (g[j]![j] === 0) aliased.add(j);
   }
+  const saturated = weights.filter((w) => w > 0).length <= p - exact.size;
+  const factorAt = (e: ReturnType<typeof evaluate>) => {
+    const f = e.H.map((r) => r.map((x) => -x));
+    const rank = cholFactor(f, tolerChol, exact, saturated);
+    return { factor: f, rank };
+  };
   const kept = Array.from({ length: q }, (_, j) => j).filter((j) => !aliased.has(j));
   const scoreStep = (e: ReturnType<typeof evaluate>): number[] => {
     const back = (x: number[]): number[] => (e.kU === e.kB ? x : x.map((t) => ldexpWide(t, e.kU - e.kB)));
@@ -1476,7 +1510,7 @@ function survregArraysAsIs(
     nullStart,
     nullMaxiter,
     tol,
-    control.tolerChol ?? 1e-10,
+    control.tolerChol ?? TOLER_CHOL,
     llShift,
   );
   let start = base.slice();
@@ -1492,7 +1526,7 @@ function survregArraysAsIs(
         w = -ww[i]! * gg.ee;
       return w > 0 && Number.isFinite(w) ? { w, r: yy[i]! - gg.e / gg.ee - oo[i]! } : { w: 0, r: 0 };
     });
-    const scaled = scaleDesign(X, control.tolerChol ?? 1e-10),
+    const scaled = scaleDesign(X, control.tolerChol ?? TOLER_CHOL),
       A = Array.from({ length: p }, (_, a) =>
         Array.from({ length: p }, (_, b) => scaled.values.reduce((s, row, i) => s + z[i]!.w * row[a]! * row[b]!, 0)),
       );
@@ -1501,14 +1535,14 @@ function survregArraysAsIs(
     );
     try {
       const factor = A.map((r) => r.slice()),
-        rank = cholFactor(factor, control.tolerChol ?? 1e-10);
+        rank = cholFactor(factor, control.tolerChol ?? TOLER_CHOL, aliasedColumns(scaled.values, control.tolerChol ?? TOLER_CHOL));
       const theta = rank >= 0 ? cholSolve(factor, rhs) : matVec(solve(A), rhs);
       start.splice(0, p, ...theta.map((v, j) => ldexpWide(v, -scaled.exponent[j]!)));
     } catch {}
   }
   let model = isNull
     ? nullFit
-    : fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, control.tolerChol ?? 1e-10, llShift);
+    : fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
   // A fit that ends below the intercept-only fit, a point of the same model, has failed (BUG-survival-5 of 1.34.1: with
   // an aliased column on 3 observations the start's information was indefinite and the steps from the scores too short
   // to get anywhere in 30 iterations; weibull ended at -296 against the null fit's -4.81): it is fitted again from the
@@ -1516,7 +1550,7 @@ function survregArraysAsIs(
   // above it are not touched, so that their iterations stay R's, nor fits stopped on purpose (maxiter 0 or 1)
   if (!isNull && intercept && options.init === undefined && maxiter >= 2 && model.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
     const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
-    const again = fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, control.tolerChol ?? 1e-10, llShift);
+    const again = fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
     if (!again.warn && again.ll > model.ll) model = again;
   }
   // A covariate with a large common value (x + 1e8) is collinear with the intercept to the Cholesky tolerance, though
@@ -1544,7 +1578,7 @@ function survregArraysAsIs(
       startC,
       maxiter,
       tol,
-      control.tolerChol ?? 1e-10,
+      control.tolerChol ?? TOLER_CHOL,
       llShift,
     );
     if (!refit.z.slice(0, p).some(Number.isNaN)) {
