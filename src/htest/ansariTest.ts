@@ -376,10 +376,63 @@ function exactInterval(
   return { confInt, estimate };
 }
 
+/** Above this number of ratios x_i / y_j, insideBracket does not build them (65536: two samples of 256) */
+const RATIO_LIMIT = 65536;
+
+/**
+ * The ratios x_i / y_j >= 0 of the pairs of the same sign without building them: how many are at most v (one pass over
+ * the sorted values, as the rounded quotient is monotone in x and in y), and the k-th smallest of them (1-based, up to
+ * `hi`) by bisection on its value
+ */
+function ratioOrder(xs: readonly number[], ys: readonly number[], hi: number): { atMost: (v: number) => number; kth: (k: number) => number } {
+  const sizes = (v: readonly number[]): number[] => v.map(Math.abs).sort((p, q) => p - q);
+  const groups = [
+    [sizes(xs.filter((v) => v > 0)), sizes(ys.filter((v) => v > 0))],
+    [sizes(xs.filter((v) => v <= 0)), sizes(ys.filter((v) => v < 0))],
+  ] as const;
+  const atMost = (v: number): number => {
+    let count = 0;
+    for (const [x, y] of groups) {
+      let i = 0;
+      for (const d of y) {
+        while (i < x.length && x[i]! / d <= v) i++;
+        count += i;
+      }
+    }
+    return count;
+  };
+  // bisection until a few thousand ratios are left in (a, b], which are then built and sorted (equal ratios are not
+  // separated by it: then down to adjacent doubles)
+  const kth = (k: number): number => {
+    let [a, b] = [-1, hi];
+    let [below, upTo] = [0, atMost(hi)];
+    for (let mid = a + (b - a) / 2; upTo - below > 4096 && mid > a && mid < b; mid = a + (b - a) / 2) {
+      const count = atMost(mid);
+      if (count >= k) [b, upTo] = [mid, count];
+      else [a, below] = [mid, count];
+    }
+    if (upTo - below > 4096) return b;
+    const between: number[] = [];
+    for (const [x, y] of groups) {
+      let i = 0;
+      for (const d of y) {
+        while (i < x.length && x[i]! / d <= a) i++;
+        for (let j = i; j < x.length && x[j]! / d <= b; j++) between.push(x[j]! / d);
+      }
+    }
+    return between.sort((p, q) => p - q)[k - below - 1]!;
+  };
+  return { atMost, kth };
+}
+
 /**
  * Two points a < b inside (lo, hi) with f(a) < 0 < f(b), for a statistic f that steps at the ratios x_i / y_j: the
  * middles of two steps (of up to 256, evenly spread) between which f goes from below 0 to above with only zeros between.
- * Where there are several such pairs, the middle one. undefined where there is none
+ * Where there are several such pairs, the middle one. undefined where there is none.
+ *
+ * With more than RATIO_LIMIT ratios (they were all built and sorted: 100 s and 3 GB for two samples of 8000) the ratios
+ * at the sampled ranks are found one by one, and only every 16th (or 4th) of them is looked at before the two steps
+ * around the pair are found by bisection
  */
 function insideBracket(
   xs: readonly number[],
@@ -388,28 +441,85 @@ function insideBracket(
   hi: number,
   f: (s: number) => number,
 ): { a: number; b: number; za: number; zb: number } | undefined {
-  const inner: number[] = [];
-  for (const x of xs) for (const y of ys) if (x / y > lo && x / y < hi) inner.push(x / y);
-  inner.sort((p, q) => p - q);
-  // the ends of the steps, without those that differ only by rounding
-  const ends = [lo];
-  for (const r of inner) if (r - ends[ends.length - 1]! > 1e-12 * r && hi - r > 1e-12 * hi) ends.push(r);
-  ends.push(hi);
-  const steps = ends.length - 1;
-  const samples = Math.min(steps, 256);
-  const found: { a: number; b: number; za: number; zb: number }[] = [];
-  let below: { s: number; value: number } | undefined;
-  for (let i = 0; i < samples; i++) {
-    const k = samples === 1 ? 0 : Math.round((i * (steps - 1)) / (samples - 1));
-    const s = ends[k]! + (ends[k + 1]! - ends[k]!) / 2;
-    const value = f(s);
-    if (value < 0) below = { s, value };
-    else if (value > 0 && below !== undefined) {
-      found.push({ a: below.s, b: s, za: below.value, zb: value });
-      below = undefined;
-    }
+  // the number of steps and the two ends of the step k (without the ratios that differ from an end only by rounding)
+  let steps: number;
+  let step: (k: number) => [number, number];
+  // (the steps depend on the distinct ratios alone, those of the distinct values: tied data have few)
+  const [ux, uy] = [[...new Set(xs)], [...new Set(ys)]];
+  const order = ux.length * uy.length > RATIO_LIMIT ? ratioOrder(xs, ys, hi) : undefined;
+  const first = order?.atMost(lo / (1 - 1e-12)) ?? 0;
+  const count = order === undefined ? 0 : Math.max(0, order.atMost(hi * (1 - 1e-12)) - first);
+  if (order !== undefined && count > RATIO_LIMIT) {
+    steps = count + 1;
+    step = (k) => {
+      const a = k === 0 ? lo : order.kth(first + k);
+      const next = order.atMost(a / (1 - 1e-12)) + 1;
+      return [a, next > first + count ? hi : order.kth(next)];
+    };
+  } else {
+    const inner: number[] = [];
+    for (const x of ux) for (const y of uy) if (x / y > lo && x / y < hi) inner.push(x / y);
+    inner.sort((p, q) => p - q);
+    // the ends of the steps, without those that differ only by rounding
+    const ends = [lo];
+    for (const r of inner) if (r - ends[ends.length - 1]! > 1e-12 * r && hi - r > 1e-12 * hi) ends.push(r);
+    ends.push(hi);
+    steps = ends.length - 1;
+    step = (k) => [ends[k]!, ends[k + 1]!];
   }
-  return found[(found.length - 1) >> 1];
+  const samples = Math.min(steps, 256);
+  const seen = new Map<number, { s: number; value: number }>();
+  const at = (i: number): { s: number; value: number } => {
+    let out = seen.get(i);
+    if (out === undefined) {
+      const [a, b] = step(samples === 1 ? 0 : Math.round((i * (steps - 1)) / (samples - 1)));
+      const s = a + (b - a) / 2;
+      seen.set(i, (out = { s, value: f(s) }));
+    }
+    return out;
+  };
+  /** The pairs of the sampled steps among `indices` (increasing) between which f goes from below 0 to above */
+  const pairs = (indices: readonly number[]): [number, number][] => {
+    const out: [number, number][] = [];
+    let below: number | undefined;
+    for (const i of indices) {
+      const { value } = at(i);
+      if (value < 0) below = i;
+      else if (value > 0 && below !== undefined) {
+        out.push([below, i]);
+        below = undefined;
+      }
+    }
+    return out;
+  };
+  const all = Array.from({ length: samples }, (_, i) => i);
+  let found: [number, number][] = [];
+  // (every 16th step, then every 4th where no pair shows: a stretch below 0 can be narrow)
+  for (const every of order !== undefined && count > RATIO_LIMIT ? [16, 4] : []) {
+    found = pairs(all.filter((i) => i % every === 0 || i === samples - 1));
+    if (found.length > 0) break;
+  }
+  const coarse = found.length > 0;
+  if (!coarse) found = pairs(all);
+  let pair = found[(found.length - 1) >> 1];
+  if (pair !== undefined && coarse) {
+    // the last step below 0 and the first above 0 between the two
+    const edge = (lo0: number, hi0: number, inside: (v: number) => boolean): [number, number] => {
+      let [p, q] = [lo0, hi0];
+      while (q - p > 1) {
+        const mid = (p + q) >> 1;
+        if (inside(at(mid).value)) p = mid;
+        else q = mid;
+      }
+      return [p, q];
+    };
+    const [a] = edge(pair[0], pair[1], (v) => v < 0);
+    const [, b] = edge(a, pair[1], (v) => !(v > 0));
+    pair = [a, b];
+  }
+  if (pair === undefined) return undefined;
+  const [a, b] = [at(pair[0]), at(pair[1])];
+  return { a: a.s, b: b.s, za: a.value, zb: b.value };
 }
 
 /** Normal-approximation interval and estimate (undefined when the search range is not finite, NaN when it is empty) */

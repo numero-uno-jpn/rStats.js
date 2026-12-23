@@ -108,6 +108,27 @@ export function naVectorized<T>(x: T): T {
   return isTyped(x) ? (Float64Array.from(x) as T) : naNumbers(x);
 }
 
+/**
+ * The numbers of new data (a vector or a matrix of rows of the fit's numeric predictors, after naNumbers): every ""
+ * is a missing value, also where no value stands beside it, as the fit says that the column is numeric (naNumbers
+ * leaves an array of nothing but "", which could be of labels; as numbers, "" times a coefficient is 0 and the
+ * prediction was the intercept). `x` itself when there is no "", and whatever is not an array (a data frame)
+ */
+export function naCells<T>(x: T): T {
+  if (!Array.isArray(x)) return x;
+  const visit = (a: readonly unknown[]): unknown[] | undefined => {
+    let out: unknown[] | undefined;
+    for (let i = 0; i < a.length; i++) {
+      const v = a[i];
+      if (typeof v === "number") continue;
+      const w = v === "" ? NaN : Array.isArray(v) ? visit(v) : undefined;
+      if (w !== undefined) (out ??= a.slice())[i] = w;
+    }
+    return out;
+  };
+  return (visit(x) as T | undefined) ?? x;
+}
+
 /** NaN for null, `x` otherwise (undefined stays undefined: it means the default) */
 export function naNumber<T>(x: T): T {
   return (x === null ? NaN : x) as T;

@@ -723,7 +723,9 @@ export type BootStatistic = "studentized" | "toster";
  * everywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus
  * mu); `glass` and `rmCorrection` apply to the standardised difference as in
  * tTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose
- * difference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); TOSTER's notes
+ * difference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); a standard error
+ * within the rounding of the data is 0, in the p-values and the intervals alike, so that no result depends on the unit;
+ * TOSTER's notes
  * are warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.
  *
  * @param x Sample (NaN values are dropped; for paired samples, the pairs with a NaN).
@@ -788,6 +790,12 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
   const noise = (16 + maxOf(groups.map((g) => g.length))) * Number.EPSILON * sc.groups.reduce((m, g) => g.reduce((t, v) => Math.max(t, Math.abs(v)), m), 0);
   const smdEst = new Float64Array(B);
   const smdSe = new Float64Array(B);
+  // One rule for a resample with no spread, for the p-values and every interval: a standard error within `noise` is 0, as
+  // it is for the same data in whole units (in decimals the differences 0.6 - 0.5 and 0.5 - 0.4 are not one number, and
+  // the pivot (θ* - θ)/1e-17 gave limits of 1e14). `spread` is a sum of squares or a variance, `per` what divides it to
+  // give the squared standard error; a difference within `noise` of a resample with no spread is 0 too
+  const flatten = (spread: number, per: number): number => (Math.sqrt(spread / per) <= noise ? 0 : spread);
+  const settle = (delta: number, flat: boolean): number => (flat && Math.abs(delta) <= noise ? 0 : delta);
 
   if (design === "two") {
     const [a, b] = sc.groups as [number[], number[]];
@@ -803,7 +811,7 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
     const [c1, c2] = [n1 * (m1 - z) ** 2, n2 * (m2 - z) ** 2];
     for (let r = 0; r < B; r++) {
       const [mx, my] = [sum1[r]!, sum2[r]!];
-      const [v1, v2] = [ss1[r]! / (n1 - 1), ss2[r]! / (n2 - 1)];
+      const [v1, v2] = [flatten(ss1[r]! / (n1 - 1), n1), flatten(ss2[r]! / (n2 - 1), n2)];
       theta[r] = mx - my - muS;
       seB[r] = varEqual ? Math.sqrt((((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2)) * (1 / n1 + 1 / n2)) : Math.sqrt(v1 / n1 + v2 / n2);
       if (statistic === "toster") {
@@ -813,7 +821,7 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
         [statNum[r], statSe[r]] = [xc - yc, seT];
       } else [statNum[r], statSe[r]] = [mx - my - d0, seB[r]!];
       stat[r] = statNum[r]! / statSe[r]!;
-      const g = standardised({ design: "two", n1, n2, delta: theta[r]!, s1: Math.sqrt(v1), s2: Math.sqrt(v2) }, s);
+      const g = standardised({ design: "two", n1, n2, delta: settle(theta[r]!, v1 === 0 && v2 === 0), s1: Math.sqrt(v1), s2: Math.sqrt(v2) }, s);
       [smdEst[r], smdSe[r]] = [g.estimate, g.se];
     }
   } else {
@@ -845,23 +853,24 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
           qd += (v[i]! - md) ** 2;
           qc += (v[i]! - M) ** 2;
         }
+        qd = flatten(qd, n * (n - 1));
         sums[r] = md;
         ss[r] = qd;
         ssC[r] = qc;
         // the SDs and 1 - r as tTOST's, without the rounding noise of a resample with few distinct pairs
         const { s1, s2, sdif, oneMinusR } = pairSpread(Array.from(idx, (i) => a[i]!), Array.from(idx, (i) => b![i]!), Math.sqrt(qa / (n - 1)), Math.sqrt(qb / (n - 1)), Math.sqrt(qd / (n - 1)));
-        const g = standardised({ design: "paired", n, delta: md - muS, s1, s2, sdif, oneMinusR }, s);
+        const g = standardised({ design: "paired", n, delta: settle(md - muS, qd === 0), s1, s2, sdif, oneMinusR }, s);
         [smdEst[r], smdSe[r]] = [g.estimate, g.se];
       }
     } else {
       // R × n draws at once, the replicate b taking the draws b, b + R, ... (as for two samples)
       const [m, q] = welfordRows(v, B);
       sums.set(m);
-      ss.set(q);
+      ss.set(q.map((u) => flatten(u, n * (n - 1))));
       // (TOSTER's: the squares about mean* - mean, i.e. plus n mean²)
       for (let r = 0; r < B; r++) ssC[r] = q[r]! + n * m0 * m0;
       for (let r = 0; r < B; r++) {
-        const g = standardised({ design: "one", n, delta: sums[r]! - muS, s: Math.sqrt(ss[r]! / (n - 1)) }, s);
+        const g = standardised({ design: "one", n, delta: settle(sums[r]! - muS, ss[r] === 0), s: Math.sqrt(ss[r]! / (n - 1)) }, s);
         [smdEst[r], smdSe[r]] = [g.estimate, g.se];
       }
     }

@@ -9,7 +9,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
 import { parseFormula, type FormulaNode } from "./formula.js";
-import { predictionState, setFormulaState, checkNewLevels } from "./formulaPredict.js";
+import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -729,7 +729,7 @@ export function betaregPredictRows(fit: BetaregResult, options: BetaregPredictOp
   let e1: number[], e2: number[];
   if (options.newdata === undefined) { e1 = fit.linearPredictor.slice(); e2 = fit.precision.map((f) => l2.fun(f)); }
   else {
-    const data = options.newdata, m = fit.model;
+    const m = fit.model, data = blankCells(options.newdata, m.factorLevels);
     const nRows = dataRowCount(data, m.variables);
     if (nRows === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     // a level the fit did not see is an error (the design would take it as missing)
