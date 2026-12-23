@@ -55,3 +55,4 @@ In order of work. Base 6e494d099. Every fault was reproduced on the base before 
   500 starts, the same but for 19 starts of Beale's function that had stopped short (objective 0.015 lower now).
 - precleanroomBits: 71 recorded cases of distSummary's F differ on purpose (D3): the mean for df2 <= 2 (only that field is
   replaced in the recorded result) and df2 = Infinity (decidedPatterns).
+- The first bit comparison of manova called it wrongly (the same error in both versions); repeated with a formula, 400 fits: no difference.
