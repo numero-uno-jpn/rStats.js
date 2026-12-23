@@ -321,7 +321,8 @@ export function tmergeCounts(x: DataFrame): Record<string, Record<TmergeMatchTyp
  * subject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval
  * splits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last
  * stop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are
- * dropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. The counts of the match
+ * dropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. A tdc or event value may be text
+ * (no event is then the empty string); an interval ending in cumevent records of value 0 is 0, not the count so far. The counts of the match
  * types are in {@link tmergeCounts}.
  *
  * @param data1 The base data (first call), or the result of an earlier call.

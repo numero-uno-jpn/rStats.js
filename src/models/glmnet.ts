@@ -270,7 +270,7 @@ export interface CvGlmnetResult extends DataUsageResult {
   lambda: number[];
   /**
    * Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted
-   * means weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.
+   * means weighted by the folds' sums of weights), as R; a fold's AUC counts each pair with the product of its weights, and the folds are combined the same way.
    */
   cvm: number[];
   /**

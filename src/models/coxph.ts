@@ -1167,7 +1167,8 @@ const COXPH_FORMULA_KEYS = new Set(["ties", "weights", "init", "control", "confL
 export type TimeTransform = (x: readonly number[], t: readonly number[]) => readonly number[];
 
 /**
- * The data split at every event time for the tt() terms: one row per (row, event time at which it is at risk), the
+ * The data split at every event time for the tt() terms (the robust variance sums over the input rows, not the split
+ * ones; R sums over the split rows): one row per (row, event time at which it is at risk), the
  * interval (previous event time or the row's start, t], the event at the row's own time, and the tt() columns
  * transformed at t
  */
