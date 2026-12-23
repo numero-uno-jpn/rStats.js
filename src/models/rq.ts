@@ -7,7 +7,7 @@ import { distinctNames } from "./coefficientNames.js";
 import { type CheckLoss, coordinateRow, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex, tiedRank, type TiedRank, tiedRankLimit, tiedStarts } from "./rqPolish.js";
 import { ddDiv } from "../special/dd.js";
 import { designBasis } from "./designBasis.js";
-import { solveUpperTransposed } from "./ordinalBasis.js";
+import { inverseUpper, solveUpperTransposed } from "./ordinalBasis.js";
 import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -1175,11 +1175,19 @@ function rqKerCovariance(model: RqModel, tau: number, fit: RqResult, k: number):
 // The pairs bootstrap (bsmethod "xy"): `draws` resamples of the n rows with replacement (unifIndex on the global
 // stream, as R's sample()), the coefficients refitted by the model's method; the covariance is the sample covariance
 // (divisor draws - 1) of the refitted coefficients. Found to agree with R's se = "boot" (experiments/w148/b7/04-rq-boot.txt)
-/** The rounding of coefficient j: that of its value, or of the response in the units of the column */
-function rqRounding(model: RqModel, j: number, value: number): number {
-  const y = model.y.reduce((t, v) => Math.max(t, Math.abs(v)), 0);
-  const x = model.x.reduce((t, row) => Math.max(t, Math.abs(row[j]!)), 0);
-  return 1024 * Number.EPSILON * Math.max(Math.abs(value), x > 0 ? y / x : 0);
+/**
+ * The bound of the rounding of coefficient j of `beta`: that of the response and of the largest term of the model over the
+ * spread of the column about the others (its root mean square off their span), so that a slope over x near 45000 and
+ * the intercept there have the rounding of 45000, not that of their own size
+ */
+function rqRounding(model: RqModel): (j: number, beta: readonly number[]) => number {
+  const size = (v: readonly number[]): number => v.reduce((m, u) => Math.max(m, Math.abs(u)), 0);
+  const y = size(model.y);
+  const sizes = model.columnNames.map((_, j) => size(model.x.map((row) => row[j]!)));
+  const unit = sizes.map((v) => (v > 0 ? 2 ** -Math.round(Math.log2(v)) : 1));
+  const { r, aliased } = designBasis(model.x.map((row) => row.map((v, j) => v * unit[j]!)));
+  const spread = aliased.size > 0 ? sizes : inverseUpper(r).map((row, j) => 1 / (Math.hypot(...row) * unit[j]!));
+  return (j, beta) => (spread[j]! > 0 ? (1024 * Number.EPSILON * beta.reduce((m, b, k) => Math.max(m, Math.abs(b) * sizes[k]!), y)) / spread[j]! : 0);
 }
 function rqBootCovariance(model: RqModel, tau: number, draws: number, warnings: string[]): number[][] {
   const n = model.y.length, p = model.columnNames.length;
@@ -1194,8 +1202,9 @@ function rqBootCovariance(model: RqModel, tau: number, draws: number, warnings: 
   const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   for (const c of coefs) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) cov[a]![b]! += (c[a]! - mean[a]!) * (c[b]! - mean[b]!) / (draws - 1);
   // refits that agree up to rounding (data on a line) have no spread: a standard error of 1e-16 is not one
+  const rounding = rqRounding(model);
   for (let j = 0; j < p; j++) {
-    if (Math.sqrt(cov[j]![j]!) > rqRounding(model, j, mean[j]!)) continue;
+    if (Math.sqrt(cov[j]![j]!) > rounding(j, mean)) continue;
     for (let k = 0; k < p; k++) cov[j]![k] = cov[k]![j] = 0;
   }
   return cov;
@@ -1596,13 +1605,15 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
     : se === "boot" ? rqBootCovariance(model, tau, draws, warnings)
     : rqNidCovariance(model, tau, 0.95, warnings));
   const coefficients: RqCoefficientSummary[] = [];
+  const rounding = se === "boot" ? rqRounding(model) : undefined;
   for (let k = 0; k < model.tau.length; k++) for (let j = 0; j < model.columnNames.length; j++) {
     const term = model.columnNames[j]!;
     const raw = fit.coefficients[term]!;
     const estimate = Array.isArray(raw) ? raw[k]! : raw;
     const stdError = Math.sqrt(covariances[k]![j]![j]!);
+    const beta = (): number[] => model.columnNames.map((name) => { const b = fit.coefficients[name]!; return Array.isArray(b) ? b[k]! : b; });
     // (a coefficient within rounding of 0 whose resamples have no spread is 0/0)
-    const statistic = stdError === 0 && se === "boot" && Math.abs(estimate) <= rqRounding(model, j, 0) ? NaN : estimate / stdError;
+    const statistic = stdError === 0 && se === "boot" && Math.abs(estimate) <= rounding!(j, beta()) ? NaN : estimate / stdError;
     const pValue = 2 * (pt(-Math.abs(statistic), model.y.length - model.columnNames.length) as number);
     coefficients.push({ tau: model.tau[k]!, term, estimate, stdError, statistic, pValue });
   }
