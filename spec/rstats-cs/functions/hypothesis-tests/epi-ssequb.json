@@ -698,7 +698,7 @@
         "Effect sizes and power"
       ],
       "examples": [
-        "```ts\nepiSsequb(0.5, 0.45, 0.1, { n: 120 }).power;\n```"
+        "```ts\nepiSsequb(0.5, 0.45, 0.1, { n: 3000 }).power;\n```"
       ],
       "returns": [
         "The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation."

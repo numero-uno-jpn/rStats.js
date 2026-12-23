@@ -696,7 +696,7 @@
         "Effect sizes and power"
       ],
       "examples": [
-        "```ts\nepiSssupc(20, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;\n```"
+        "```ts\nepiSssupc(30, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;\n```"
       ],
       "returns": [
         "The fractional and requested group sizes, and power."

@@ -251,7 +251,7 @@ function epi(
  * @returns The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation.
  * @example
  * ```ts
- * epiSsequb(0.5, 0.45, 0.1, { n: 120 }).power;
+ * epiSsequb(0.5, 0.45, 0.1, { n: 3000 }).power;
  * ```
  * @category Effect sizes and power
  */
@@ -359,7 +359,7 @@ export function epiSssupb(treat: number, control: number, delta: number, options
  * @returns The fractional and requested group sizes, and power.
  * @example
  * ```ts
- * epiSssupc(20, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;
+ * epiSssupc(30, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;
  * ```
  * @category Effect sizes and power
  */
