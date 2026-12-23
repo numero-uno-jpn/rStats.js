@@ -841,7 +841,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     }
   };
   if (start === undefined) {
-    const lower = lowerMinimum(norm.structure, reml, at, { parts, bounded: growth === "rises", starts: extraStart === undefined ? [] : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
+    const lower = lowerMinimum(norm.structure, reml, at, { parts, bounded: growth === "rises", starts: extraStart === undefined ? s.theta.length === 1 ? [] : [1, 1 / 2, 2].map((c) => s.theta.map((v) => c * v)) : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
     if (lower !== undefined) minimiseFrom(lower, (at?.f ?? Infinity) - 1e-8 * Math.max(1, Math.abs(at?.f ?? 0)));
     // (a minimum on the boundary that the columns as given only came near, a variance 1e-10 of the others: the one on
     // the boundary, since the degrees of freedom next to it are those of no estimate)
