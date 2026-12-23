@@ -420,7 +420,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const extra = [
     ...(parsedS === undefined ? [] : rawColumns(parsedS.rhs, dotColumns(parsedS, cols))),
     ...(parsedN === undefined ? [] : rawColumns(parsedN.rhs, dotColumns(parsedN, cols))),
-  ];
+  ].filter((v) => (v !== "T" && v !== "F") || Object.hasOwn(data, v)); // (else the constants of a call, scale(x, F))
   const contrasts = options.contrasts;
   const dOpts: Parameters<typeof design>[2] = { anyResponse: true, dropUnusedLevels: true, extraVariables: extra };
   if (options.weights !== undefined) dOpts.weights = options.weights;
@@ -661,7 +661,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
       if (Object.hasOwn(sub, v)) nd[v] = [level ?? 0];
       else if (fv?.kind === "factor") {
         const row = fv.codes.indexOf(fv.levels.indexOf(level!));
-        for (const name of rawColumns(parseFormula(`~ ${v}`).rhs!, [])) nd[name] = [(sub[name] as ArrayLike<unknown>)[row] as never];
+        for (const name of rawColumns(parseFormula(`~ ${v}`).rhs!, [])) if (Object.hasOwn(sub, name)) nd[name] = [(sub[name] as ArrayLike<unknown>)[row] as never];
       }
     });
     const pm = predictionMatrix(nominalInfo!, nd);

@@ -1182,8 +1182,13 @@ function fitWarnings(fit: object): string[] {
 
 /** The reference grid (see refGrid); `fn` names the caller in messages */
 export function buildGrid(fn: string, fit: object, options: RefGridOptions, extra: { covAt?: Record<string, number[]> } = {}): EmmGrid {
-  const model = emmModelOf(fn, fit);
-  const data = model.data;
+  const fitted = emmModelOf(fn, fit);
+  const data = fitted.data;
+  // (T and F in a call, scale(x, F), are the constants where the data have no such column)
+  const isConstant = (v: string): boolean => (v === "T" || v === "F") && !Object.hasOwn(data, v);
+  const model = fitted.terms.some((t) => t.variables.some(isConstant))
+    ? { ...fitted, terms: fitted.terms.map((t) => ({ ...t, variables: t.variables.filter((v) => !isConstant(v)) })) }
+    : fitted;
   const ord = model.ordinal;
   if (ord === undefined && (options.mode !== undefined || options.rescale !== undefined)) throw new RangeError(`${fn}: 'mode' and 'rescale' are for ordinal fits (clm, clmm, polr)`);
   const mode: OrdinalMode = options.mode ?? "latent";
@@ -1193,7 +1198,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   if (rescale.length !== 2 || !rescale.every((v) => Number.isFinite(v))) throw new RangeError(`${fn}: 'rescale' must be two finite numbers`);
   // (the ordinal pseudo-factor: cut for the thresholds, the response for prob)
   const pseudoName = ord === undefined ? undefined : mode === "linear.predictor" || mode === "cum.prob" || mode === "exc.prob" ? "cut" : mode === "prob" ? ord.response : undefined;
-  const vars = gridVariables(ord !== undefined && mode === "scale" ? ord.scaleRhs! : model.rhs);
+  const vars = gridVariables(ord !== undefined && mode === "scale" ? ord.scaleRhs! : model.rhs).filter((v) => !isConstant(v.name));
   const at = options.at ?? {};
   for (const name of Object.keys(at)) {
     if (name === pseudoName) continue;

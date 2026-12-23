@@ -251,7 +251,7 @@ export function usedRowCount(names: readonly string[], calls: ReadonlyMap<string
     const call = calls.get(name);
     for (const v of call === undefined ? [name] : exprVariables(call)) {
       const col: unknown = Object.hasOwn(data, v) ? data[v] : undefined;
-      if (Array.isArray(col) || col instanceof Float64Array) return col.length;
+      if (Array.isArray(col) || ArrayBuffer.isView(col)) return (col as ArrayLike<unknown>).length;
     }
   }
   return undefined;

@@ -280,7 +280,9 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   if (TE.length === 0) {
     // no study to pool (metabin with every study double-zero): R's NA everywhere
     const r = metaCoreScaled([0], [1], options) as unknown as Record<string, unknown>;
-    for (const key of Object.keys(r)) if (typeof r[key] === "number" && key !== "levelMa" && key !== "level") r[key] = NaN;
+    // (the settings stay: metacum and metainf refit with them)
+    const settings = ["level", "levelMa", "levelPredict", "levelHetstat", "nullTE"];
+    for (const key of Object.keys(r)) if (typeof r[key] === "number" && !settings.includes(key)) r[key] = NaN;
     return { ...(r as unknown as MetaResult), TE: [], seTE: [], k: 0, "w.common": [], "w.random": [], "df.Q": NaN, "df.predict": NaN };
   }
   const k = TE.length; const v = seTE.map((s) => s * s);
