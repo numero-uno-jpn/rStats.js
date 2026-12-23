@@ -666,13 +666,24 @@ function spatialCorr(s: RmaMvStruct, d: number, rho: number): [number, number] {
     default: return u < 1 ? [1 - 1.5 * u + 0.5 * u * u * u, (1.5 * u * (1 - u * u)) / rho] : [0, 0]; // SPSPH
   }
 }
+/** GEN: z_i' G z_j for the rows i, j of two estimates of one outer level (the others, not in the model, are left at 0) */
+function ofRows(term: InnerTerm, G: number[][]): number[][] {
+  const { J, pairs: P } = term, Z = term.z!, q = G.length, out = Array.from({ length: J }, () => new Array<number>(J).fill(0));
+  for (let z = 0; z < P.length; z += 4) {
+    const i = P[z + 2]!, j = P[z + 3]!, x = Z[i]!, y = Z[j]!;
+    let s = 0;
+    for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) s += x[a]! * G[a]![b]! * y[b]!;
+    out[i]![j] = s;
+  }
+  return out;
+}
 /** The J x J covariance of an inner | outer term's levels from its variances t and correlations r. */
 function innerG(term: InnerTerm, t: number[], r: number[]): number[][] {
   const J = term.J;
   if (term.z !== undefined) {
     // GEN: z_i' G z_j with G the unstructured covariance of the columns
-    const q = term.innerNames.length, Gq = factorG("UN", q, t, r), Z = term.z;
-    return Array.from({ length: J }, (_, i) => Array.from({ length: J }, (_, j) => { let s = 0; for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) s += Z[i]![a]! * Gq[a]![b]! * Z[j]![b]!; return s; }));
+    const q = term.innerNames.length, Gq = factorG("UN", q, t, r);
+    return ofRows(term, Gq);
   }
   if (term.dist !== undefined) {
     const D = term.dist;
@@ -1055,8 +1066,8 @@ function factorDerivative(s: RmaMvStruct, J: number, t: number[], r: number[], w
 function innerDerivative(term: InnerTerm, t: number[], r: number[], which: "t" | "r", index: number): number[][] {
   const J = term.J;
   if (term.z !== undefined) {
-    const q = term.innerNames.length, dGq = factorDerivative("UN", q, t, r, which, index), Z = term.z;
-    return Array.from({ length: J }, (_, i) => Array.from({ length: J }, (_, j) => { let s = 0; for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) s += Z[i]![a]! * dGq[a]![b]! * Z[j]![b]!; return s; }));
+    const q = term.innerNames.length, dGq = factorDerivative("UN", q, t, r, which, index);
+    return ofRows(term, dGq);
   }
   if (term.dist !== undefined) {
     const D = term.dist;
