@@ -290,7 +290,7 @@ export function ses(y: readonly number[], options: SesOptions = {}): SimpleForec
 interface HoltOptions {
   /** Number of future observations to forecast. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. */
+  /** Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). */
   level?: readonly number[];
   /** Whether to damp the trend component. */
   damped?: boolean;
@@ -337,7 +337,7 @@ interface HwOptions {
   frequency: number;
   /** Number of future observations to forecast. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. */
+  /** Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). */
   level?: readonly number[];
   /** Additive or multiplicative seasonal component. */
   seasonal?: "additive" | "multiplicative";

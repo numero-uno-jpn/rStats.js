@@ -161,7 +161,7 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
 interface ForecastStlmOptions {
   /** Number of future observations to forecast. Default twice the fitted seasonal period. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  /** Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). Default [80, 95]. */
   level?: readonly number[];
 }
 
@@ -207,7 +207,7 @@ const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind ===
 interface ForecastOptions {
   /** Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  /** Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). Default [80, 95]. */
   level?: readonly number[];
   /** Seasonal period when the input is a raw series. Default 1.
  */

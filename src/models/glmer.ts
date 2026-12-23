@@ -413,6 +413,8 @@ function metricFactor(m: readonly (readonly number[])[], phi: number): Float64Ar
  * effects (lme4's optimiser and its penalised IRLS stop early, so lme4's values typically differ in the 4th to 6th
  * significant digit, its standard errors by up to about 1%). Elements of θ on the boundary are exactly 0, and the fit
  * is then singular. lme4's warnings about its optimiser and its convergence checks are not given.
+ * The deviance can have several local minima: without a `start`, further starts are tried and the lowest point found
+ * is kept, so that the estimate does not depend on the unit of a random-slope covariate.
  *
  * The scale of the response: lme4's Laplace criterion leaves out the dispersion, so for the poisson,
  * inverse.gaussian and gaussian families it is not invariant to the scale of the response (or of the prior weights).

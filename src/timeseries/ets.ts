@@ -806,7 +806,7 @@ export interface EtsForecast {
 interface ForecastEtsOptions {
   /** Number of future observations to forecast. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. */
+  /** Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). */
   level?: readonly number[];
   /** Number of simulated paths used when analytic forecast variances are unavailable. */
   npaths?: number;
