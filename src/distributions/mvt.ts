@@ -19,6 +19,8 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pnorm1, qnorm1 } from "./normal.js";
 import { qgamma1 } from "./gamma.js";
+import { pt1, qt1 } from "./t.js";
+import { eigen } from "../linalg/eigen.js";
 import { lgamma } from "../special/gamma.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { maxOf } from "../internal/extremes.js";
@@ -121,15 +123,28 @@ function standardise(fn: string, lower: readonly number[], upper: readonly numbe
   for (const [i, v] of [...lower.entries(), ...upper.entries()]) {
     if (Number.isNaN(v)) throw new RangeError(`${fn}: the limits must not be NaN (element ${i + 1})`);
   }
+  if (lower.some((v, i) => v > upper[i]!)) throw new RangeError(`${fn}: a lower limit is larger than the upper one`);
   return { lower: lower.map((v, i) => v / sd[i]!), upper: upper.map((v, i) => v / sd[i]!), corr };
 }
 
 /**
- * Whether a matrix with a unit diagonal is a correlation matrix (up to rounding): a Cholesky factorisation that takes
+ * Whether a matrix with a unit diagonal is a correlation matrix, also one whose elements were rounded to two decimals
+ * or more: a singular one (Tukey contrasts) is then slightly indefinite, its smallest eigenvalue at worst
+ * -(k - 1) 0.005, and the probability is off by about the size of the rounding. Anything below is refused
+ */
+function positiveSemidefinite(corr: readonly (readonly number[])[]): boolean {
+  if (exactlySemidefinite(corr)) return true;
+  if (corr.some((r) => r.some((v) => Math.abs(v) > 1 + 1e-8))) return false;
+  const { values } = eigen(corr.map((r) => [...r]), { symmetric: true, onlyValues: true });
+  return Math.min(...values) >= -0.005 * (corr.length - 1);
+}
+
+/**
+ * Whether a matrix with a unit diagonal is a correlation matrix (up to rounding errors): a Cholesky factorisation that takes
  * the largest remaining pivot first; once none is above 1e-8, everything that remains must be about 0. Without this an
  * indefinite matrix would be read as a singular one and give a number
  */
-function positiveSemidefinite(corr: readonly (readonly number[])[]): boolean {
+function exactlySemidefinite(corr: readonly (readonly number[])[]): boolean {
   const tol = 1e-8;
   const s = corr.map((r) => [...r]);
   const rest = s.map((_, i) => i);
@@ -500,6 +515,12 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
   let N = Math.min(512, maxpts);
   let value = NaN;
   let error = Infinity;
+  // The probability that some coordinate is outside its limits lies between the largest and the sum of those of the
+  // single coordinates. At low df with limits far out it comes from rare small chi values, which a few thousand points
+  // can all miss: the shifts agree, and the error estimate says 1e-15 for 1e-5. Out of these bounds the loop goes on
+  const single = t && abseps > 0 ? p.lower.map((v, i) => pt1(v, df, true, false) + pt1(p.upper[i]!, df, false, false)) : [];
+  const most = 1 - maxOf([0, ...single]), least = Math.max(0, 1 - single.reduce((x, y) => x + y, 0));
+  const outside = (): number => (single.length === 0 ? 0 : Math.max(value - most, least - value));
   for (;;) {
     for (let r = 0; r < SHIFTS; r++) {
       let s = sums[r]!;
@@ -530,8 +551,12 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
     value = means.reduce((x, y) => x + y, 0) / SHIFTS;
     const varMean = means.reduce((acc, m) => acc + (m - value) ** 2, 0) / (SHIFTS * (SHIFTS - 1));
     error = 3.5 * Math.sqrt(varMean);
-    if (error < Math.max(abseps, releps * value) || N >= maxpts) break;
+    if ((error < Math.max(abseps, releps * value) && !(outside() > Math.max(abseps, 3 * error))) || N >= maxpts) break;
     N = Math.min(2 * N, maxpts);
+  }
+  if (outside() > Math.max(abseps, 3 * error)) {
+    value = Math.min(most, Math.max(least, value));
+    error = Math.max(error, most - least);
   }
   return { value: Math.min(1, Math.max(0, value)), error, n };
 }
@@ -620,6 +645,11 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
   // the ends of the support at p = 0 and 1 (mvtnorm's in one dimension, where it is qnorm; 1.35.1 P3e)
   if (prob === 0) return mode === "lower.tail" ? -Infinity : mode === "upper.tail" ? Infinity : 0;
   if (prob === 1) return mode === "upper.tail" ? -Infinity : Infinity;
+  // one dimension: the t quantile itself (the search left c as good as abseps in the probability)
+  if (k === 1 && df <= MAX_T_DF) {
+    const c = mode === "both.tails" ? qt1((1 - prob) / 2, df, false, false) : qt1(prob, df, mode === "lower.tail", false);
+    return c * (sd?.[0] ?? 1);
+  }
   // the quantile is proportional to the standard deviations, and the root's tolerances are absolute below 1: far from 1
   // the problem is solved for c / m, m a power of 2 (the division is exact)
   const largest = sd === undefined ? 1 : maxOf(sd);
@@ -651,16 +681,16 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
       hi = hi > 0 ? Math.min(hi * 2, Number.MAX_VALUE) : hi < -1 ? hi / 2 : 1;
       ghi = g(hi);
     }
-    for (let i = 0; i < 60 && glo > 0; i++) {
+    for (let i = 0; i < 1100 && glo > 0 && lo > -Number.MAX_VALUE; i++) {
       hi = lo;
       ghi = glo;
-      lo = lo < 0 ? lo * 2 : lo > 1 ? lo / 2 : mode === "both.tails" ? 0 : -1;
+      lo = lo < 0 ? Math.max(lo * 2, -Number.MAX_VALUE) : lo > 1 ? lo / 2 : mode === "both.tails" ? 0 : -1;
       glo = g(lo);
       if (mode === "both.tails" && lo === 0) break;
     }
     // beyond the largest double
     if (ghi < 0 && hi === Number.MAX_VALUE) return Infinity;
-    if (glo > 0) return lo;
+    if (glo > 0) return lo === -Number.MAX_VALUE ? -Infinity : lo;
     for (let it = 0; it < 100 && hi - lo > tol * Math.max(1, Math.abs(hi)); it++) {
       let m = hi - (ghi * (hi - lo)) / (ghi - glo);
       if (!(m > lo && m < hi)) m = 0.5 * (lo + hi);

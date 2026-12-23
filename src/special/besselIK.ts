@@ -12,12 +12,13 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber } from "../internal/missing.js";
-import { lgamma1p, sinpi } from "./gamma.js";
+import { gamma, lgamma1p, sinpi } from "./gamma.js";
 import {
   certainRange,
   LARGE_ORDER,
   logHalf,
   logISeriesBounds,
+  powHalf,
   seriesTimesPrefix,
   type LogBounds,
 } from "./besselSeries.js";
@@ -458,7 +459,14 @@ export function besselI(x: number, nu: number, options: BesselOptions = {}): num
   if (!negNonInt) return i;
   // A&S 9.6.2: I_-v = I_v + (2/pi) sin(pi v) K_v, each term in the requested scaling
   const k = kPos(v, x, "besselI", nu);
-  return i + resolve({ ...k, m: (2 / Math.PI) * sinpi(v) * k.m }, x, want);
+  const sum = i + resolve({ ...k, m: (2 / Math.PI) * sinpi(v) * k.m }, x, want);
+  // K can overflow where its product with a small sin(pi v) does not: the first term of the series of I_-v, (x/2)^-v /
+  // gamma(1 - v), is all of it at such an x
+  if (!Number.isFinite(sum) && x < 1e-290 && v < 2) {
+    const half = powHalf(x, v / 2);
+    return 1 / half / gamma(1 - v) / half;
+  }
+  return sum;
 }
 
 /**

@@ -221,10 +221,13 @@ function student(df: number): DistSummary {
 }
 
 function fisher(d1: number, d2: number): DistSummary {
-  if (!positive(d1, d2)) return NAN;
+  if (!positive(d1) || !(d2 > 0)) return NAN;
   const median = med(() => qf(0.5, d1, d2));
+  // (df2 = Infinity: the chi-square with df1 degrees of freedom over df1)
+  if (d2 === Infinity) return result(1, div(2, d1), median, d1 > 2 ? num(div(sub(d1, 2), d1)) : 0, num(sqrt(div(8, d1))), num(div(12, d1)));
   const mode = d1 > 2 ? num(div(mul(sub(d1, 2), d2), mul(d1, add(d2, 2)))) : 0;
-  if (!(d2 > 2)) return { ...NAN, median, mode };
+  // (the integral of the mean diverges to Infinity)
+  if (!(d2 > 2)) return { ...NAN, mean: Infinity, median, mode };
   const mean = num(div(d2, sub(d2, 2)));
   const s = add(d1, sub(d2, 2));
   const variance = d2 > 4 ? div(mul(2, d2, d2, s), mul(d1, pow(sub(d2, 2), 2), sub(d2, 4))) : sc(Infinity);
@@ -437,12 +440,6 @@ function kumarSmallA(a: number, b: number, median: number, mode: number): DistSu
 // Discrete distributions
 
 const isCount = (x: number): boolean => Number.isFinite(x) && x >= 0 && Number.isInteger(x);
-/** floor(x) for x = hi + lo exactly, with lo the part below the rounding of hi */
-function floorExact(hi: number, lo: number): number {
-  const f = Math.floor(hi);
-  return f === hi && lo < 0 ? f - 1 : f;
-}
-
 const isProb = (p: number): boolean => p >= 0 && p <= 1;
 
 function binomial(n: number, p: number): DistSummary {
@@ -498,13 +495,13 @@ function negbinomial(size: number, prob: number | undefined, mu: number | undefi
   // mean size q / p (mu itself), variance size q / p^2 (mu (1 + mu / size))
   const mean = mu !== undefined ? mu : num(div(mul(size, q), p));
   const variance = mu !== undefined ? mul(mu, add(1, div(mu, size))) : div(mul(size, q), mul(p, p));
-  // the mode floor((size - 1) q / p), the larger of two equal modes where it is an integer: from the double-double
-  // value, whose low part decides an integer high part
+  // the mode floor((size - 1) q / p), the larger of two equal modes where it is an integer to rounding, as binom's
+  // (prob = 0.4 is a little above 2 / 5 as a double, and the exact comparison took the smaller of the two)
   let mode = 0;
   if (size > 1) {
     const m = mu !== undefined ? mul(mu, div(sub(size, 1), size)) : div(mul(sub(size, 1), q), p);
-    const hi = num(m);
-    mode = Number.isInteger(hi) && m.e <= 52 ? floorExact(hi, num(sub(m, hi))) : Math.floor(hi);
+    const hi = num(m), near = Math.round(hi);
+    mode = near > hi && near - hi <= 4 * Number.EPSILON * near ? near : Math.floor(hi);
   }
   const nq = mul(size, q);
   const skewness = num(div(sub(2, p), sqrt(nq)));

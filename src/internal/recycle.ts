@@ -28,7 +28,9 @@ export type Recycled<O> = { [K in keyof O]: O[K] extends number | undefined ? O[
  */
 export type RecycledOut<T> = T extends Float64Array ? Float64Array : number[];
 
-const isVec = (v: unknown): v is readonly number[] | Float64Array => Array.isArray(v) || v instanceof Float64Array;
+// (any typed array: an Int32Array was taken as one number and gave a wrong one, or a quantile search without an end)
+const isVec = (v: unknown): v is readonly number[] | Float64Array =>
+  typeof v === "object" && (Array.isArray(v) || v instanceof Float64Array || (ArrayBuffer.isView(v) && !(v instanceof DataView)));
 
 // logical options are never recycled (a vector there is left to the function's own check)
 const NOT_RECYCLED = new Set(["log", "lowerTail", "logP"]);
@@ -79,5 +81,5 @@ export function recycleDpq(
     }
     out[i] = call(at(x, i), ...params.map((p) => at(p, i)), o) as number;
   }
-  return x instanceof Float64Array ? Float64Array.from(out) : out;
+  return ArrayBuffer.isView(x) ? Float64Array.from(out) : out;
 }

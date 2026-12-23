@@ -1,0 +1,18 @@
+10 -4.705547e-11 [1] 0.9439137199
+6 -5.340004e-07 [1] 0
+3 -8.239752e-05 [1] 0
+2 0.00235353 [1] 0.9442992493
+[1] 0
+ERROR at least one element of ‘lower’ is larger than ‘upper’ 
+ERROR at least one element of ‘lower’ is larger than ‘upper’ 
+ERROR at least one element of ‘lower’ is larger than ‘upper’ 
+[1] 0.9999872737
+[1] 24.77102972
+[1] 0.2
+[1] -Inf
+[1] -Inf
+WARNING NaNs produced 
+WARNING NaNs produced 
+[1] -Inf
+[1] -Inf
+[1] -Inf
