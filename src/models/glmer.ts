@@ -46,7 +46,7 @@ import { pearsonResidualOf, workingResidualOf, workingWeight, type GlmerFamilyNa
 import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance } from "./glmerDeviance.js";
 import { glmerStructure, type GlmerStructure } from "./glmerStructure.js";
 import { checkLmerOptions, columnsOfTheta, exchangedTerms, thetaColumnExponents, type LmerContrastName, type LmerRanef, type LmerVarCorr } from "./lmer.js";
-import { columnBasis, covarianceFromBasis, effectsFromBases, farOriginBases, onBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
+import { columnBasis, covarianceFromBasis, effectsFromBases, farOriginBases, onBases, slopeBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserResult, type MinimiserSettings } from "./mixedMinimiser.js";
 import { backSolve, forwardSolve } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -258,6 +258,12 @@ const GLMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
 
 /** A column of X whose part outside the columns before it is below this times its norm is fitted on a basis */
 const FIXED_FAR_ORIGIN = 1e-4;
+
+/**
+ * That limit for the columns of a random-effects term, higher than lmer's: the Hessian of vcov from differences of the
+ * gradient in the columns as given was up to 2 % off for a covariate with a mean of 200 to 500 standard deviations
+ */
+const SLOPE_FAR_ORIGIN = 2e-2;
 
 const OPTIMISATION_FAILED = "glmer: the minimisation of the deviance did not converge";
 
@@ -550,7 +556,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
   // no cross-product of X or Z overflows (a predictor times 1e160 made X'WX overflow, times 1e-160 the vcov)
   // (a random slope on a covariate far from 0 next to an intercept: on orthogonal bases of the columns, as lmer's)
   const extreme = thetaColumnExponents(s).z.some((v) => Math.abs(v) > 500) || columnExponents(s.x, p).some((v) => Math.abs(v) > 500);
-  const bases = extreme ? undefined : farOriginBases(s);
+  const bases = extreme ? undefined : farOriginBases(s, SLOPE_FAR_ORIGIN);
   // Without such a slope too where a column of X lies almost in the span of those before it (x + 2.46e6, a Julian day,
   // beside the intercept: the minimisation failed, and at x + 1e5 the standard errors were 20 % off; 1.49.2, K15)
   const fixedBasis = extreme || p === 0 ? undefined : columnBasis(s.x);
@@ -796,6 +802,22 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       for (const c of [1, 1 / 2, 2]) {
         tryFrom(() => {
           const alternative = stageZero(s.theta.map((v) => v * c));
+          if (seen.some((t) => alternative.theta.every((v, j) => Math.abs(v - t[j]!) <= 1e-4 * Math.max(1, Math.abs(v))))) return undefined;
+          seen.push(alternative.theta);
+          return stageOne(alternative.theta, alternative.f);
+        });
+      }
+    }
+    // θ = 1 on the orthogonal bases of the terms with a slope, which are the same for every origin and unit of its
+    // covariate, and on the boundary 1/2 and 2 too: the lowest estimate must not depend on them (a Gamma model of 39
+    // rows ended at log-likelihood -19.17 for x and at -17.81 for 12 x)
+    const every = further ? slopeBases(s) : undefined;
+    if (every !== undefined) {
+      const boundary = estimate === undefined || estimate.thetaScaled.some((v, j) => v === 0 && s.lower[j] === 0);
+      const seen = zero === undefined ? [] : [zero.theta];
+      for (const c of boundary ? [1, 1 / 2, 2] : [1]) {
+        tryFrom(() => {
+          const alternative = stageZero(givenScaled(thetaOnBases(s, every, s.theta.map((v) => v * c), true)));
           if (seen.some((t) => alternative.theta.every((v, j) => Math.abs(v - t[j]!) <= 1e-4 * Math.max(1, Math.abs(v))))) return undefined;
           seen.push(alternative.theta);
           return stageOne(alternative.theta, alternative.f);

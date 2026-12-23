@@ -287,7 +287,8 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   // variance of a coefficient of a column near 1e300 (about 1e-600) would underflow, and a column 1e15 + small
   // differences lose its digits in the centring; newdata is mapped the same way
   // (the maps from the rows the fit uses: experiments/debug144-log.md S6)
-  const maps = (x[0] ?? []).map((_, j) => columnMap(rows.map((i) => x[i]![j]!)));
+  // (a fit in the orthogonal basis of its covariates has neither fault: its columns as they are)
+  const maps = (x[0] ?? []).map((_, j) => (fit.varUnits?.basis !== undefined ? { map: (v: number): number => v, exponent: 0 } : columnMap(rows.map((i) => x[i]![j]!))));
   const scaledX = x.map((r) => r.map((v, j) => maps[j]!.map(v ?? NaN)));
   // (columns that need no rescaling: the fit above is the same)
   const same = scaledX.every((r, i) => r.every((v, j) => Object.is(v, x[i]![j] ?? NaN)));

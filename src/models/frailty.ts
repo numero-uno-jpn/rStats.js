@@ -14,7 +14,7 @@
 // (as coxme's sparse approximation).
 
 import { dot } from "../internal/denseHelpers.js";
-import { cholFactor, stratumBasis } from "./coxph.js";
+import { cholFactor, hasFarColumn, stratumBasis } from "./coxph.js";
 import { covarianceOfDesign, ILL_CONDITIONED, rowOnBasis } from "./designBasis.js";
 import { solveUpper } from "./mixedBasis.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -247,7 +247,7 @@ export function fitFrailty(
   const gamma = spec.distribution === "gamma";
   const nullEv = evaluatePenalizedCox(data, new Float64Array(m), false);
   // nearly collinear covariates (x + I(x^2) of a calendar year) are fitted in their orthogonal basis, as coxph's
-  const design = p > 1 ? stratumBasis(data, means.map((m, j) => m * scales[j]!)) : undefined;
+  const design = p > 1 && hasFarColumn(x) ? stratumBasis(data, means.map((m, j) => m * scales[j]!)) : undefined;
   if (design !== undefined && design.smallest < ILL_CONDITIONED) {
     const { basis, centre } = design;
     const kept = Array.from({ length: p }, (_, j) => j).filter((j) => !basis.aliased.has(j));

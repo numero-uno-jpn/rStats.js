@@ -876,6 +876,25 @@ const timesR = (row: readonly number[], r: readonly (readonly number[])[]): numb
   row.map((_, j) => r.reduce((sum, rk, k) => (k > j ? sum : sum + row[k]! * rk[j]!), 0));
 
 /**
+ * Whether the values other than 0 of some covariate lie far from 0 for their range (a year, a date, their squares and
+ * their products with 0/1 columns): the middle of the range more than 8 half-ranges from 0
+ * @internal
+ */
+export function hasFarColumn(x: readonly (readonly number[])[]): boolean {
+  return x[0]!.some((_, j) => {
+    let lo = Infinity,
+      hi = -Infinity;
+    for (const row of x) {
+      const v = row[j]!;
+      if (v === 0) continue;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    return hi > lo && Math.abs(lo / 2 + hi / 2) > 8 * (hi / 2 - lo / 2);
+  });
+}
+
+/**
  * The last rows of the blocks of rows that no risk set joins: the strata, and in counting-process data (a tt() term: one
  * interval per event time) the stretches of time that no interval at risk crosses. A constant added to a covariate in a
  * block does not change the likelihood
@@ -1799,11 +1818,12 @@ export function fitCoxph(
   // and the variance of a linear predictor lost its digits. The likelihood does not change with a constant added to a
   // covariate within a stratum, so the design is centred within the strata, and where less than 1 % of a column is left
   // outside the earlier ones the fit is made in the orthogonal basis (designBasis.ts), where the rank is judged too.
-  // Newton's steps are the same in exact arithmetic. Other designs are fitted as they are
+  // Newton's steps are the same in exact arithmetic. Other designs are fitted as they are, among them those with a
+  // covariate that is nearly another one while none lies far from 0: it is dropped, as R drops it (issue #13)
   const plainFit = (): ReturnType<typeof newton> => newton(data, initial, iterMax);
   let model: ReturnType<typeof newton>;
   let inBasis: BasisFit | undefined;
-  const design = p > 1 ? stratumBasis(data, means.map((m, j) => ldexp(m, -shift[j]!) * scales[j]!)) : undefined;
+  const design = p > 1 && hasFarColumn(keep.map((i) => x[i]!)) ? stratumBasis(data, means.map((m, j) => ldexp(m, -shift[j]!) * scales[j]!)) : undefined;
   const lost = (m: ReturnType<typeof newton>): number[] =>
     iterMax > 0 && Math.abs(m.rank) < p ? m.inverse.flatMap((row, j) => (row[j] === 0 && !design!.basis.aliased.has(j) ? [j] : [])) : [];
   const fitInBasis = (): void => {
