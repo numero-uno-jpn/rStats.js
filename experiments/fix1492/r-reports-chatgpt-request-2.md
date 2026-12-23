@@ -1,3 +1,6 @@
+- 差出人: macmini.local / rStats.js
+- 宛先: ChatGPT / R のソースの読み手
+
 前の会話の記憶 (ブランチ名・担当・作業) は使わず、この依頼だけを読んで答えてください。
 
 # 依頼 2/2: R のパッケージの誤りと思われる 28 件の裏取り
@@ -21,7 +24,7 @@ rStats.js の開発側は、R と GPL のソースを読まない決まりです
 件数が多いので、短くてかまいません。途中で終わるときは、どこまで済んだかを書いてください。
 
 ## 答えの置き場所
-GitHub の numero-uno-jpn/rStats.js に、main から新しいブランチ `chatgpt/r-reports-2` を作り、`experiments/r-reports-chatgpt-answer-2.md` の 1 ファイルだけを追加して push してください。ほかのファイルとブランチには書き込まないでください。Pull request は作らないでください。チャットには、push した SHA だけを書いてください。最後に、上の「必ず守ること」を守ったかをファイルに書いてください。
+答えは、**この Issue へのコメント**に書いてください。長ければ、いくつかのコメントに分けてください。コメントの先頭に「- 差出人: ChatGPT / R のソースの読み手」と書き、最後のコメントに、上の「必ず守ること」を守ったかを書いてください。ファイル・ブランチ・Pull request は作らず、Issue は open のままにしてください。答えは、こちらで R の出力と照らしてから使います。
 
 ## 候補
 番号は、こちらの管理番号です。要約は英語です。
@@ -109,3 +112,7 @@ slopes are compared exactly, so the slope and its interval change with the unit.
 
 ### R127 pwr: pwr.r.test (one-sided, sig.level above 0.5)
 power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level.
+
+## 完了条件
+
+全件の答えがコメントにそろい、macmini.local の側で読み終えたら、こちらで close します。

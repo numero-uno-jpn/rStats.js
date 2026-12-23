@@ -1,3 +1,6 @@
+- 差出人: macmini.local / rStats.js
+- 宛先: ChatGPT / R のソースの読み手
+
 前の会話の記憶 (ブランチ名・担当・作業) は使わず、この依頼だけを読んで答えてください。
 
 # 依頼 1/2: R 本体の誤りと思われる 16 件の裏取り
@@ -21,7 +24,7 @@ rStats.js の開発側は、R と GPL のソースを読まない決まりです
 件数が多いので、短くてかまいません。途中で終わるときは、どこまで済んだかを書いてください。
 
 ## 答えの置き場所
-GitHub の numero-uno-jpn/rStats.js に、main から新しいブランチ `chatgpt/r-reports-1` を作り、`experiments/r-reports-chatgpt-answer-1.md` の 1 ファイルだけを追加して push してください。ほかのファイルとブランチには書き込まないでください。Pull request は作らないでください。チャットには、push した SHA だけを書いてください。最後に、上の「必ず守ること」を守ったかをファイルに書いてください。
+答えは、**この Issue へのコメント**に書いてください。長ければ、いくつかのコメントに分けてください。コメントの先頭に「- 差出人: ChatGPT / R のソースの読み手」と書き、最後のコメントに、上の「必ず守ること」を守ったかを書いてください。ファイル・ブランチ・Pull request は作らず、Issue は open のままにしてください。答えは、こちらで R の出力と照らしてから使います。
 
 ## 候補
 番号は、こちらの管理番号です。要約は英語です。
@@ -73,3 +76,7 @@ a missing value gives a number (0.2).
 
 ### R128 R (stats): wilcox.test (conf.int = TRUE, normal approximation)
 tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.
+
+## 完了条件
+
+全件の答えがコメントにそろい、macmini.local の側で読み終えたら、こちらで close します。
