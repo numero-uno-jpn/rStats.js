@@ -496,6 +496,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
+      "test/fix1492-desc-qcc.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/helpers134.test.ts"
     ],

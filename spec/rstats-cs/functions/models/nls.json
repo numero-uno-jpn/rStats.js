@@ -1471,6 +1471,8 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/dataUsage146.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-regression-robust.test.ts",
+      "test/fix1492-robust2-sslogis.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/guide09.test.ts",

@@ -186,6 +186,7 @@
   "verification": {
     "tests": [
       "test/debug144.test.ts",
+      "test/fix1492-regression-robust.test.ts",
       "test/fuzz1351-smoothing-splines.test.ts",
       "test/rest133splines.test.ts"
     ],

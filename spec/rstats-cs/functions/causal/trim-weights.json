@@ -933,6 +933,7 @@
     "tests": [
       "test/check1351Fixes-p2c.test.ts",
       "test/degenerate134b-causal.test.ts",
+      "test/fix1492-causal-review.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
       "test/levels1451.test.ts",

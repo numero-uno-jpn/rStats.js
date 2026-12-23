@@ -942,6 +942,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/fix1492-htest-power.test.ts",
       "test/fuzz1351-tests-power.test.ts",
       "test/gsdesign.test.ts",
       "test/tests1443e.test.ts"

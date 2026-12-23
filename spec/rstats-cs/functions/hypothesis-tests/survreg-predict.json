@@ -946,6 +946,7 @@
     "tests": [
       "test/debug144-survival.test.ts",
       "test/degenerate134-followups.test.ts",
+      "test/fix1492-surv-survreg.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz135-survival.test.ts",

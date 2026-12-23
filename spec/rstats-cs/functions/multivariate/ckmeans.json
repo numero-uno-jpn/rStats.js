@@ -850,7 +850,8 @@
   },
   "verification": {
     "tests": [
-      "test/cluster138.test.ts"
+      "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts"
     ],
     "fixtures": [
       "test/fixtures/cluster138.json"

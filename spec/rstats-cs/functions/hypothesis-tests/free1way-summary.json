@@ -74,7 +74,6 @@
                 "type": "alternative-hypothesis",
                 "required": false,
                 "tsType": "\"greater\" | \"less\" | \"two.sided\"",
-                "default": "two.sided",
                 "acceptedValues": [
                   "two.sided",
                   "less",
@@ -88,7 +87,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -119,7 +117,7 @@
     ]
   },
   "semantics": {
-    "summary": "The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to\nR's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics\nz (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the\nlikelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the\npermutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found\nfrom its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of\n{@link free1wayConfint}.",
+    "summary": "The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to\nR's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics\nz (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the\nlikelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the\npermutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found\nfrom its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of\n{@link free1wayConfint}.\n\nFor a fit made with `exact` or `B`, the permutation p-value is that of those permutations, for the alternative asked\n(`\"greater\"`: a positive shift). Exact p-values need integer weights and count the observations of the informative\nblock only; with weights, the Monte Carlo test permutes each observation's w copies. Unknown `test`, `alternative`\nor `what` strings are errors.",
     "details": [
       "For one coefficient the permutation statistic is z, and the Wald and Rao statistics are z for a one-sided alternative and chi-squared otherwise.",
       "The Rao statistic for a one-sided alternative is the signed square root, with the sign of the score at mu.",
@@ -481,6 +479,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3t.test.ts",
+      "test/fix1492-htest-free1way.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
       "test/rest133free1way.test.ts",

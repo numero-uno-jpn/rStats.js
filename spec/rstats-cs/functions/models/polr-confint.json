@@ -701,6 +701,8 @@
   "verification": {
     "tests": [
       "test/degenerate134-followups.test.ts",
+      "test/fix1492-cat-misc.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/polr.test.ts"
     ],
     "fixtures": [

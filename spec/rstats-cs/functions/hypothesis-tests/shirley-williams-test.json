@@ -332,7 +332,7 @@
         "id": "reject",
         "type": "typescript-type",
         "tsType": "(boolean | null)[] | null",
-        "description": "Whether each statistic exceeds its critical value (R's \"reject\"), or `null` for the permutation p-values.",
+        "description": "Whether each statistic exceeds its critical value (R's \"reject\"; `null` for a dose without a critical value), or\n`null` for the permutation p-values.",
         "required": true,
         "provenance": {
           "description": "tsdoc",

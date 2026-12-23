@@ -1095,6 +1095,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-mixed-confint.test.ts",
       "test/lmerWeights148.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixed1443.test.ts",

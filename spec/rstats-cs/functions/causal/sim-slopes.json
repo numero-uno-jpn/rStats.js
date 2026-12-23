@@ -268,7 +268,7 @@
     ]
   },
   "semantics": {
-    "summary": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.",
+    "summary": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.\nOther interactions of the predictor are included with their other variables held at their means (a factor at its\nreference level), as sim_slopes centres them; b_X and b_XW stand for these sums. With prior weights the means and\nthe SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).",
     "details": [
       "The slope at moderator value w is b_X + b_XW·w, with standard error sqrt(V_XX + 2·w·V_XW + w²·V_WW) taken from the model covariance, or from the HC3 sandwich estimator when robust is \"HC3\".",
       "Intervals and p-values use the t distribution on the residual degrees of freedom for lm fits and the normal distribution for glm fits.",
@@ -799,6 +799,7 @@
   "verification": {
     "tests": [
       "test/degenerate134b-causal.test.ts",
+      "test/fix1492-causal-review.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/mediationEdge.test.ts",
       "test/resultWarnings134b.test.ts",

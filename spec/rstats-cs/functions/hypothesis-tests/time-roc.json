@@ -1132,6 +1132,8 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-htest-roc2.test.ts",
       "test/fuzz1351-tests-Ctdroc.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/tdroc119Edge.test.ts",

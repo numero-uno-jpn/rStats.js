@@ -252,6 +252,7 @@
       "test/acf.test.ts",
       "test/debug144-na-options.test.ts",
       "test/errors.test.ts",
+      "test/fix1492-dist-random.test.ts",
       "test/issue396.test.ts",
       "test/linalg-invariants.test.ts",
       "test/optim131edge.test.ts",

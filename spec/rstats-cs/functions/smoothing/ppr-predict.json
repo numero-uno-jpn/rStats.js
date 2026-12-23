@@ -159,6 +159,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-ppr.test.ts",
       "test/rest133ppr.test.ts"
     ],

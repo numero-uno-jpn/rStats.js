@@ -197,6 +197,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-causal-review.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
       "test/resultWarnings134b.test.ts",

@@ -373,6 +373,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-desc-qcc.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/qcc.test.ts",
       "test/qccbt118Edge.test.ts",

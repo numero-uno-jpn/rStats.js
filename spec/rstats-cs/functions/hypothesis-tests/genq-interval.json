@@ -243,6 +243,7 @@
   "verification": {
     "tests": [
       "test/fix135-meta.test.ts",
+      "test/fix1492-args-lengths.test.ts",
       "test/helpers134.test.ts"
     ],
     "fixtures": [

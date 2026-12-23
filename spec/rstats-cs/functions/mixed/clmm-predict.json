@@ -698,6 +698,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-cat-clmm.test.ts",
       "test/options134.test.ts",
       "test/ordinal125edge.test.ts"
     ],

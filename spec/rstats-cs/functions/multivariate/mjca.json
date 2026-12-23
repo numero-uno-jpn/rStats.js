@@ -1102,6 +1102,7 @@
   "verification": {
     "tests": [
       "test/ca-acf-sammon-numerics.test.ts",
+      "test/fix1492-mv-review.test.ts",
       "test/fuzz1351-multivariate-ca.test.ts",
       "test/mjca.test.ts",
       "test/mjcaSubset.test.ts",

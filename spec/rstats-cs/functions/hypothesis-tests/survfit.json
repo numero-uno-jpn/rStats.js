@@ -2199,6 +2199,23 @@
         }
       },
       {
+        "id": "models.survfit.offset-ignored",
+        "when": "(pending)",
+        "message": "Offset term ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.survival.infinite-restricted-mean",
         "when": "a restricted mean is requested but the chosen truncation time is infinite",
         "message": "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",
@@ -2783,6 +2800,10 @@
       "test/debug144-survival.test.ts",
       "test/degenerate134-survival.test.ts",
       "test/diag135SurvivalEdge.test.ts",
+      "test/fix1492-args-lengths.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-surv-survreg.test.ts",
+      "test/fix1492-surv2-survfit.test.ts",
       "test/format.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",

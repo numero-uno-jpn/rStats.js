@@ -248,6 +248,7 @@
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/fitState.test.ts",
+      "test/fix1492-cat-misc.test.ts",
       "test/polr.test.ts"
     ],
     "fixtures": [

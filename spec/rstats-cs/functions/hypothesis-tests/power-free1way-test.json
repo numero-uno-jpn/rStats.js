@@ -1004,6 +1004,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3v.test.ts",
+      "test/fix1492-htest-unverified.test.ts",
       "test/fuzz1351-tests-Bpf.test.ts",
       "test/guide11.test.ts",
       "test/posnan1446.test.ts",

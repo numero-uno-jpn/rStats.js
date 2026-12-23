@@ -353,6 +353,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
       "test/simulateFit.test.ts"
     ],
     "fixtures": [

@@ -1307,7 +1307,7 @@
         "id": "cvm",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.",
+        "description": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; a fold's AUC counts each pair with the product of its weights, and the folds are combined the same way.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -2422,6 +2422,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
+      "test/fix1492-surv-glmnet.test.ts",
       "test/glmnet.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",

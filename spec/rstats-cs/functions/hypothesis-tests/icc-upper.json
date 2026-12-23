@@ -753,6 +753,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-agreement.test.ts",
       "test/fuzz1351-tests-agree.test.ts",
       "test/iccMissing.test.ts",
       "test/iccPsych.test.ts",

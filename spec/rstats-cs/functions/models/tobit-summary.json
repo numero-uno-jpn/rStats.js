@@ -332,6 +332,7 @@
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/edge116117Third.test.ts",
+      "test/fix1492-cat-misc.test.ts",
       "test/fuzz1351-regression-tobit.test.ts",
       "test/resultWarnings134.test.ts",
       "test/scalesilent.test.ts",

@@ -268,6 +268,20 @@
         }
       },
       {
+        "id": "level",
+        "type": "number",
+        "tsType": "number",
+        "description": "The level of the study intervals (the option `level`), present only where it is not 0.95.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "tau2",
         "type": "number",
         "tsType": "number",
@@ -803,7 +817,49 @@
         "id": "levelMa",
         "type": "number",
         "tsType": "number",
-        "description": "The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use.",
+        "description": "The confidence level of the pooled intervals (meta's level.ma), which the refits (metainf, metacum, trimfill, metareg) use.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levelPredict",
+        "type": "number",
+        "tsType": "number",
+        "description": "The level of the prediction interval (`levelPredict`), which the refits of the fit use.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levelHetstat",
+        "type": "number",
+        "tsType": "number",
+        "description": "The level of the heterogeneity intervals (`levelHetstat`), which the refits of the fit use.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullTE",
+        "type": "number",
+        "tsType": "number",
+        "description": "The value of the tests of the pooled effects under the null hypothesis, on the scale of TE (0; NaN for no test, the\ndefault of metaprop, metamean and metarate), which the refits of the fit use.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1772,6 +1828,8 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/degenerate134-mixmeta.test.ts",
+      "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-meta-refits.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/glmerRare120.test.ts",
       "test/meta.test.ts",

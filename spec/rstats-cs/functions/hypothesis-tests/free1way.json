@@ -984,6 +984,23 @@
         }
       },
       {
+        "id": "htest.free1way.monte-carlo-permutation-unavailable",
+        "when": "(pending)",
+        "message": "cannot compute Monte Carlo permutation distribution in free1way",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "htest.free1way.mu-length",
         "when": "the mu argument has a length other than one or the number of groups minus one",
         "message": "incompatible length of argument 'mu' in free1way",
@@ -1389,6 +1406,8 @@
       "test/check1351Fixes-p3s.test.ts",
       "test/check1351Fixes-p3t.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-confint.test.ts",
+      "test/fix1492-htest-free1way.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
       "test/levels146Order.test.ts",

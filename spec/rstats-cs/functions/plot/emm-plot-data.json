@@ -632,6 +632,7 @@
       "test/arrows135edge.test.ts",
       "test/emmeans123.test.ts",
       "test/emmeans123edge.test.ts",
+      "test/fix1492-plot-data.test.ts",
       "test/fuzz1351-emmeans-new.test.ts"
     ],
     "fixtures": [

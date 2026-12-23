@@ -784,6 +784,8 @@
   "verification": {
     "tests": [
       "test/debug144.test.ts",
+      "test/fix1492-mixed-follow.test.ts",
+      "test/fix1492-mixed-simulate.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-gaps-mixed.test.ts",

@@ -838,6 +838,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta-refits.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/meta.test.ts",
       "test/meta134.test.ts",

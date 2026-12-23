@@ -914,6 +914,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-format-results.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",

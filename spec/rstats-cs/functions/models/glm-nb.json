@@ -2126,6 +2126,9 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-regression-glm.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
       "test/fuzz1351-regression-glmnb.test.ts",
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",

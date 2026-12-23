@@ -1986,6 +1986,8 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-regression-glm.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-regression-gee.test.ts",

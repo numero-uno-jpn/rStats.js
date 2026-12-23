@@ -293,7 +293,7 @@
     ]
   },
   "semantics": {
-    "summary": "Build (tstart, tstop] data with time-dependent covariates and events. Equivalent to R's `survival::tmerge()`. The\nfirst call makes one interval per subject of `data1` (its `tstart`, default 0, to its `tstop`, default the\nsubject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval\nsplits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last\nstop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are\ndropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. The counts of the match\ntypes are in {@link tmergeCounts}.",
+    "summary": "Build (tstart, tstop] data with time-dependent covariates and events. Equivalent to R's `survival::tmerge()`. The\nfirst call makes one interval per subject of `data1` (its `tstart`, default 0, to its `tstop`, default the\nsubject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval\nsplits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last\nstop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are\ndropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. A tdc or event value may be text\n(no event is then the empty string); an interval ending in cumevent records of value 0 is 0, not the count so far. The counts of the match\ntypes are in {@link tmergeCounts}.",
     "details": [
       "The first call creates one row per subject of data1; the start defaults to 0 and the stop to the subject's last event time when no tstop column is given.",
       "Later calls match rows by the id column in both data sets; the id must identify exactly one row per subject in data1 on the first call.",
@@ -893,6 +893,7 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/debug144-survival.test.ts",
+      "test/fix1492-surv-tmerge.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/guide04.test.ts",
       "test/survival126.test.ts",

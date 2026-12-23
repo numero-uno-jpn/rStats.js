@@ -1034,6 +1034,7 @@
   "verification": {
     "tests": [
       "test/equivalence.test.ts",
+      "test/fix1492-format-results.test.ts",
       "test/tests1443f.test.ts"
     ],
     "fixtures": [],

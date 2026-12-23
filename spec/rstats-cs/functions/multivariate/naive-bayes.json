@@ -1013,6 +1013,7 @@
   "verification": {
     "tests": [
       "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts",
       "test/glm1443-deep-naivebayes.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",

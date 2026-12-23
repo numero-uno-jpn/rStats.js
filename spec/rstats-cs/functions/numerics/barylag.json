@@ -270,6 +270,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-num-numerics.test.ts",
       "test/fuzz1351-numerics-pkg.test.ts",
       "test/issue14.test.ts",
       "test/issue215.test.ts",

@@ -133,6 +133,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-special-review.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/fuzz1351-special-fns.test.ts",
       "test/psigamma.test.ts",

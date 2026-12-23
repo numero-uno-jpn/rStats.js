@@ -168,6 +168,7 @@
     "tests": [
       "test/extremeAccuracy.test.ts",
       "test/extremeParameters.test.ts",
+      "test/fix1492-dist-fk.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/fuzz1351-special-fns.test.ts",
       "test/jstat-replacement.test.ts",

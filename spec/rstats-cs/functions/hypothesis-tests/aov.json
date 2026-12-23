@@ -282,7 +282,7 @@
             "provenance": "llm"
           }
         ],
-        "description": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula; {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum.",
+        "description": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula, accepted wherever that fit is (predict, emmeans, step, ...;\na model chosen by {@link step } is an lm fit); {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum. An `offset()` term is subtracted from\nthe response, with `Error()` too (R's aov with `Error()` ignores it).",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -293,7 +293,7 @@
     ]
   },
   "semantics": {
-    "summary": "Analysis of variance. Equivalent to R's `aov()`. From samples, one way: the fit of the model `y ~ g` (as\n`aov(\"y ~ g\", data)`), with the values in a column `y` and the groups as a factor `g`; {@link aovSummary } gives the\ntable of R's `summary(aov(y ~ g))`.\n\nThe levels of `g` are the group labels (sorted as R orders factor levels), or the positions of the samples in the\nlist (from 1) for an array of samples, as in {@link TukeyHSD}. Missing values are left out, and a sample left empty\nhas no level.\nAnalysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula; {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum.",
+    "summary": "Analysis of variance. Equivalent to R's `aov()`. From samples, one way: the fit of the model `y ~ g` (as\n`aov(\"y ~ g\", data)`), with the values in a column `y` and the groups as a factor `g`; {@link aovSummary } gives the\ntable of R's `summary(aov(y ~ g))`.\n\nThe levels of `g` are the group labels (sorted as R orders factor levels), or the positions of the samples in the\nlist (from 1) for an array of samples, as in {@link TukeyHSD}. Missing values are left out, and a sample left empty\nhas no level.\nAnalysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula, accepted wherever that fit is (predict, emmeans, step, ...;\na model chosen by {@link step } is an lm fit); {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum. An `offset()` term is subtracted from\nthe response, with `Error()` too (R's aov with `Error()` ignores it).",
     "details": [
       "With samples, the levels of g are the group labels sorted as R orders factor levels, or the positions 1, 2, ... of the samples in the list.",
       "Missing values are left out of the samples, and a sample left empty has no level.",
@@ -711,10 +711,10 @@
         }
       },
       {
-        "id": "offset",
-        "type": "numeric-vector",
-        "tsType": "number[]",
-        "description": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
+        "id": "inputRowCount",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -725,10 +725,10 @@
         }
       },
       {
-        "id": "inputRowCount",
-        "type": "number",
-        "tsType": "number",
-        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+        "id": "offset",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -1467,6 +1467,10 @@
       "test/dataUsage146.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/etaSquaredRm.test.ts",
+      "test/fix1492-format-results.test.ts",
+      "test/fix1492-htest-aov.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-proj-signs.test.ts",
       "test/formula122.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",

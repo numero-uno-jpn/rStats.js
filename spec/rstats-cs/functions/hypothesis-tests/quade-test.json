@@ -169,7 +169,7 @@
     ]
   },
   "semantics": {
-    "summary": "Quade test for an unreplicated complete block design. Equivalent to R's `quade.test()`. Takes a matrix.\nQuade test from a formula and a data frame. As R's `quade.test(formula, data)`: `\"y ~ w | b\"` with the\ngroups `w` and the blocks `b`. The rows where `y`, `w` or `b` is missing are dropped first; then every combination\nof group and block must occur exactly once (else the error `not an unreplicated complete block design`).",
+    "summary": "Quade test for an unreplicated complete block design. Equivalent to R's `quade.test()`. Takes a matrix.\n\nWhen every block has all its values tied the statistic and the p-value are `NaN` (R: a p-value of (k!)^(1 - b),\nwhich is meant for blocks that all rank the treatments in the same order).\nQuade test from a formula and a data frame. As R's `quade.test(formula, data)`: `\"y ~ w | b\"` with the\ngroups `w` and the blocks `b`. The rows where `y`, `w` or `b` is missing are dropped first; then every combination\nof group and block must occur exactly once (else the error `not an unreplicated complete block design`).",
     "details": [
       "Missing values (null or NaN) in the matrix are handled by dropping every row that contains one before the test is computed.",
       "With a formula, rows where the response, group or block variable is missing are removed first, and then each group and block combination must occur exactly once.",
@@ -718,6 +718,7 @@
     "tests": [
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-htest-ranks.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",

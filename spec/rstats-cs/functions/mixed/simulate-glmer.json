@@ -687,6 +687,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
+      "test/fix1492-mixed-simulate.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixedSimulate.test.ts",
       "test/mixedSimulateNew.test.ts"

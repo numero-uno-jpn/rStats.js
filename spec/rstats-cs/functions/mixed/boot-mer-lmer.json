@@ -906,9 +906,11 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
+      "test/fix1492-mixed-simulate.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixedBoot.test.ts",
-      "test/mixedBootSemi148.test.ts"
+      "test/mixedBootSemi148.test.ts",
+      "test/review148.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/mixed.json",

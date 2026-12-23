@@ -382,6 +382,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
       "test/guide08.test.ts",
       "test/smooth130spline.test.ts"

@@ -182,7 +182,7 @@
     ]
   },
   "semantics": {
-    "summary": "The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network\nmay be disconnected): treatments are \"+\"-joined components; the components' effects by weighted least squares on\nX = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares\non comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix (two-arm studies; log 77).\nEquivalent to `netmeta::discomb()` in R.",
+    "summary": "The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network\nmay be disconnected): treatments are \"+\"-joined components; the components' effects by weighted least squares on\nX = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares\non sum(arms - 1) - rank(X) df, tau2 by the DL generalisation with the additive hat matrix and the correlation of a\nmulti-arm study's contrasts (log 77). Every multi-arm study must have all its comparisons.\nEquivalent to `netmeta::discomb()` in R.",
     "details": [
       "Treatment labels are split into components with the separator (default \"+\"); each component's effect is estimated by weighted least squares on the design matrix X = B C.",
       "The treatment given as inactive is left out of the component matrix, so its component is omitted from the component estimates.",
@@ -356,7 +356,7 @@
         "id": "df.Q.additive",
         "type": "number",
         "tsType": "number",
-        "description": "Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix).",
+        "description": "Degrees of freedom of the additive Q (the sum over studies of arms - 1, minus the rank of the design matrix).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -629,6 +629,7 @@
   "verification": {
     "tests": [
       "test/debug144.test.ts",
+      "test/fix1492-meta-faults.test.ts",
       "test/fuzz1351-tests-Cnet.test.ts",
       "test/netmeta.test.ts",
       "test/resultWarnings134.test.ts"

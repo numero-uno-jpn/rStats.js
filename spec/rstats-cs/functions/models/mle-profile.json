@@ -398,6 +398,23 @@
         }
       },
       {
+        "id": "models.mle.profile-higher-likelihood",
+        "when": "(pending)",
+        "message": "the profile found a higher likelihood than at the estimates: the fit had not converged, and the profile and its intervals are not to be relied on",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",

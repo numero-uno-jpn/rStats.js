@@ -3111,6 +3111,7 @@
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/glmnet.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",

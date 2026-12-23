@@ -213,6 +213,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-dist-random.test.ts",
       "test/issue31.test.ts",
       "test/issue486.test.ts",
       "test/random.test.ts",

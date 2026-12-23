@@ -1915,6 +1915,8 @@
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/emtrendsOrdinalModes.test.ts",
+      "test/fix1492-cat-clmm.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",

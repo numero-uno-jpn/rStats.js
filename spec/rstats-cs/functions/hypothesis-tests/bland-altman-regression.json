@@ -653,6 +653,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-ba.test.ts",
       "test/loaMore.test.ts",
       "test/tests1443f.test.ts"
     ],

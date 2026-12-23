@@ -98,7 +98,7 @@
             "required": false,
             "tsType": "EpiOptions",
             "default": {},
-            "description": "Sample-size, power and allocation options.",
+            "description": "Sample-size, power and allocation options.\nSolving for the size with |treat − control| beyond the margin is an error (epiR returns a finite size).",
             "options": [
               {
                 "id": "n",

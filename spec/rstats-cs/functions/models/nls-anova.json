@@ -466,6 +466,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-regression-robust.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/nls.test.ts"

@@ -90,7 +90,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"Box-Pierce\" | \"Ljung-Box\"",
-                "default": "Box-Pierce",
                 "description": "Test statistic: Box-Pierce (default) or Ljung-Box.",
                 "acceptedValues": [
                   "Box-Pierce",
@@ -103,7 +102,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

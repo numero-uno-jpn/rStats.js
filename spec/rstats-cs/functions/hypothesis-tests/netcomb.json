@@ -278,7 +278,7 @@
         "id": "df.Q.additive",
         "type": "number",
         "tsType": "number",
-        "description": "Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix).",
+        "description": "Degrees of freedom of the additive Q (the sum over studies of arms - 1, minus the rank of the design matrix).",
         "required": true,
         "provenance": {
           "description": "tsdoc",

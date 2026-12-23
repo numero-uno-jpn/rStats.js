@@ -199,6 +199,7 @@
   "verification": {
     "tests": [
       "test/bessel.test.ts",
+      "test/fix1492-special-review.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/fuzz1351-special-fns.test.ts",
       "test/issue490.test.ts",

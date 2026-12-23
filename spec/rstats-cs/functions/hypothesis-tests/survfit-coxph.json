@@ -2157,6 +2157,7 @@
       "test/coxphId146.test.ts",
       "test/debug144-survival.test.ts",
       "test/fix135-survival.test.ts",
+      "test/fix1492-surv-cox.test.ts",
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/fuzz1351-gaps-surv.test.ts",

@@ -1421,6 +1421,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-mixed-follow.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-gaps-mixed.test.ts",
       "test/issue08.test.ts",

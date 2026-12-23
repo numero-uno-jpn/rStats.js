@@ -911,6 +911,7 @@
   "verification": {
     "tests": [
       "test/fix135-models.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/fuzz135-models.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/glmConfint.test.ts",

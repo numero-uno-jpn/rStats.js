@@ -81,7 +81,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"Z(alpha)\" | \"Z(t_alpha)\"",
-                "default": "Z(alpha)",
                 "description": "Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha).",
                 "acceptedValues": [
                   "Z(alpha)",
@@ -94,7 +93,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

@@ -126,7 +126,7 @@
             "required": false,
             "tsType": "PowerPaired2x2Options",
             "default": {},
-            "description": "Test options. `errbound=0` evaluates the full sum; a positive value may omit extreme discordant-pair-count tails with total omitted probability no greater than `errbound`.",
+            "description": "Test options. `errbound=0` evaluates the full sum; a positive value may omit extreme discordant-pair-count tails with total omitted probability no greater than `errbound`.\nThe non-strict and one-sided tests reject on the side of the alternative against `nullOddsRatio` (exact2x2 takes the side from `pb >= pc` whatever the null).",
             "options": [
               {
                 "id": "sigLevel",
@@ -947,6 +947,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/fix1492-htest-power.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
       "test/numerics15.test.ts",
       "test/sampleSize.test.ts",

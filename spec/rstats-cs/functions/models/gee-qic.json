@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).\nEquivalent to `geepack::QIC()` in R.",
+    "summary": "Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).\nEquivalent to `geepack::QIC()` in R.\nQuasi families with constant variance, quasipoisson, quasibinomial and inverse.gaussian are handled; a RangeError\nsays when there is no quasi-likelihood for the variance function.",
     "details": [
       "The fit argument must be the result returned by geeglm.",
       "The function computes quasi-likelihood information criteria for a GEE fit following Pan (2001).",
@@ -255,6 +255,8 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-regression-glm.test.ts",
       "test/fuzz1351-regression-gee.test.ts",
       "test/gee.test.ts",
       "test/regression18-oracle-all.test.ts"

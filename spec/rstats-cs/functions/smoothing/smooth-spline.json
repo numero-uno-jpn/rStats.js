@@ -1489,6 +1489,7 @@
       "test/cs145Lib.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
       "test/guide08.test.ts",
       "test/sizeedge.test.ts",

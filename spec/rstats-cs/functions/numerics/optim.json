@@ -1571,6 +1571,7 @@
     "tests": [
       "test/check1351Fixes-p2.test.ts",
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-optim.test.ts",
       "test/fuzz1351-numerics-optim.test.ts",
       "test/glm1443-optim.test.ts",
       "test/issue15.test.ts",

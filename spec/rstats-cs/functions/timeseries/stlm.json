@@ -1120,6 +1120,7 @@
       "test/degenerate134c-ts2.test.ts",
       "test/forecastSimple.test.ts",
       "test/options134.test.ts",
+      "test/review148.test.ts",
       "test/stlmSeasonalModel148.test.ts"
     ],
     "fixtures": [

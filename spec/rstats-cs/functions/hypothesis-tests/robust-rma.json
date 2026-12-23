@@ -620,6 +620,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta-faults.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/fuzz1351-tests-meta.test.ts",
       "test/guide05.test.ts",

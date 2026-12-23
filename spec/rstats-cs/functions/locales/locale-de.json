@@ -172,6 +172,7 @@
       "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts",
+      "test/formatTerms.test.ts",
       "test/guide12.test.ts"
     ],
     "fixtures": [],

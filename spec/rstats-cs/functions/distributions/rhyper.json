@@ -234,6 +234,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-dist-random.test.ts",
       "test/issue410.test.ts",
       "test/random.test.ts",
       "test/review18.test.ts",

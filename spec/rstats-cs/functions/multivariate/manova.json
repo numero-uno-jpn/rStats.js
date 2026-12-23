@@ -1050,6 +1050,7 @@
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
       "test/emmeansMlmRank.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",

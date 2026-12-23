@@ -75,7 +75,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: SurvfitResult | SurvfitCoxphResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
+        "tsSignature": "(fit: SurvfitCoxphResult | SurvfitResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -396,6 +396,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-plot-data.test.ts",
       "test/guide04.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts"

@@ -286,6 +286,7 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/debug144-na-options.test.ts",
+      "test/fix1492-dist-random.test.ts",
       "test/issue409.test.ts",
       "test/random.test.ts",
       "test/review19.test.ts",

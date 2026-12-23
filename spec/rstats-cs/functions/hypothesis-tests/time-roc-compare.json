@@ -570,6 +570,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-roc.test.ts",
       "test/fuzz1351-tests-Ctdroc.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/tdroc119Edge.test.ts",

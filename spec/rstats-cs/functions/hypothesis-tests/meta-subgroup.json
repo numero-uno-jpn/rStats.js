@@ -1206,6 +1206,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-meta-refits.test.ts",
       "test/formatB2146-stage2.test.ts",
       "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",

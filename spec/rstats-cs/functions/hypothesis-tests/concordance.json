@@ -585,7 +585,8 @@
   },
   "verification": {
     "tests": [
-      "test/concordance.test.ts"
+      "test/concordance.test.ts",
+      "test/fix1492-surv-cox.test.ts"
     ],
     "fixtures": [
       "test/fixtures/concordance.json"

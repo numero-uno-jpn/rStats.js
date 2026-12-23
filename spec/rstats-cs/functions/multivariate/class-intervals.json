@@ -1082,6 +1082,23 @@
         }
       },
       {
+        "id": "multivariate.class-intervals.infinite-omitted",
+        "when": "(pending)",
+        "message": "var has infinite values, omitted in finding classes",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "multivariate.class-intervals.jittering",
         "when": "the bclust clustering fails and the values must be jittered and clustered again",
         "message": "jittering in bclust",
@@ -1851,7 +1868,8 @@
   },
   "verification": {
     "tests": [
-      "test/cluster138.test.ts"
+      "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts"
     ],
     "fixtures": [
       "test/fixtures/cluster138.json",

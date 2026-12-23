@@ -1337,6 +1337,8 @@
       "test/cs145Lib.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-cat-misc.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/levels146Same.test.ts",

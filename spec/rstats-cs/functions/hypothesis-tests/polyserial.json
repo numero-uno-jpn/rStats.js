@@ -666,6 +666,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-polycor.test.ts",
+      "test/fix1492-htest-unverified.test.ts",
       "test/fuzz1351-tests-htestA2.test.ts",
       "test/numberLevels.test.ts",
       "test/polycor.test.ts",

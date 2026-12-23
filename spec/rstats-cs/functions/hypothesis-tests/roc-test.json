@@ -1976,6 +1976,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/diag135RocEdge.test.ts",
       "test/fitState.test.ts",
+      "test/fix1492-htest-roc.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
       "test/guide06.test.ts",
       "test/rocScale.test.ts",

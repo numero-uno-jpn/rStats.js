@@ -1640,6 +1640,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-num-optim.test.ts",
       "test/fuzz1351-numerics-nlm.test.ts",
       "test/guide09.test.ts",
       "test/optim131constr.test.ts",

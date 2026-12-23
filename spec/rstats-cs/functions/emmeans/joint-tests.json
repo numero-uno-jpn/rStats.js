@@ -1626,6 +1626,7 @@
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
       "test/fix135-emmixed.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",

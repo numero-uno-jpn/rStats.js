@@ -405,6 +405,23 @@
     ],
     "warnings": [
       {
+        "id": "smoothing.loess.no-positive-weight",
+        "when": "(pending)",
+        "message": "no observation has a positive weight near some points: their fitted values are NaN",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "smoothing.loess.span-and-enp-target",
         "when": "both span and enp.target are supplied, so enp.target is ignored",
         "message": "both 'span' and 'enp.target' specified: 'span' will be used",
@@ -568,6 +585,8 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2c.test.ts",
+      "test/fix1492-args-lengths.test.ts",
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/guide08.test.ts",
       "test/smooth130loess.test.ts"

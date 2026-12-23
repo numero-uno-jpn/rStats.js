@@ -109,7 +109,7 @@
     ]
   },
   "semantics": {
-    "summary": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array whose length is the count (R's vector argument).",
+    "summary": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array of two or more values whose length is the count (R's vector argument; an array of one value\nis the count itself, as in R).",
     "details": [
       "n is either a count or an array; when an array is given, its length is used as the count and its values are ignored.",
       "The default offset a is 3/8 when the count is 10 or less, and 1/2 otherwise. An explicit options.a overrides this default for any count.",
@@ -275,6 +275,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-desc-qcc.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-descriptive-basic.test.ts",
       "test/nan1445.test.ts",

@@ -273,7 +273,7 @@
     ]
   },
   "semantics": {
-    "summary": "Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or\nan object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the\nsame tolerance); the iteration counts are rStats.js's own.",
+    "summary": "Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or\nan object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the\nsame tolerance); the iteration counts are rStats.js's own. Where the search stops with code 2 or 3 (and `steptol` is\nnot above its default) but the Newton step of the hessian by differences is large and lowers f, it goes on from\nthere, so f is called for that hessian at such a stop.",
     "details": [
       "f may return a number, or an object holding the value and its analytic gradient; the gradient is used in place of finite differences.",
       "The estimate agrees with R's nlm() to about gradtol; the iteration count is specific to rStats.js and need not match R.",
@@ -786,6 +786,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-optim.test.ts",
       "test/fuzz1351-numerics-nlm.test.ts",
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",

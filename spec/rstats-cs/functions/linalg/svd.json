@@ -407,6 +407,7 @@
       "test/compare134.test.ts",
       "test/degenerate134c-numla.test.ts",
       "test/errors.test.ts",
+      "test/fix1492-linalg-review.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue131.test.ts",
       "test/issue273.test.ts",

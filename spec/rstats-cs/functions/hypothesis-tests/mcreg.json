@@ -1094,6 +1094,23 @@
         }
       },
       {
+        "id": "htest.mcreg.jackknife-undefined",
+        "when": "(pending)",
+        "message": "the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "htest.mcreg.nonconvergence-iterations",
         "when": "an iterative regression fit reaches the iteration limit without converging",
         "message": "no konvergence after {iterations} iterations",
@@ -1431,6 +1448,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-agreement.test.ts",
       "test/fuzz1351-tests-agree.test.ts",
       "test/mcreg.test.ts",
       "test/mcreg135Edge.test.ts",

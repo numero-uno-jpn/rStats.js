@@ -115,6 +115,34 @@
     "type": "typescript-type",
     "fields": [
       {
+        "id": "levels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The levels of the response: the limits have one row per level after the first (the reference).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "columnNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the limits' columns (the model matrix's).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "lower",
         "type": "matrix",
         "tsType": "number[][]",

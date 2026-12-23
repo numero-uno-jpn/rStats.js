@@ -867,10 +867,10 @@
         }
       },
       {
-        "id": "offset",
-        "type": "numeric-vector",
-        "tsType": "number[]",
-        "description": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
+        "id": "inputRowCount",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -881,10 +881,10 @@
         }
       },
       {
-        "id": "inputRowCount",
-        "type": "number",
-        "tsType": "number",
-        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+        "id": "offset",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -1554,6 +1554,15 @@
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fix135-models.test.ts",
+      "test/fix1492-args-lengths.test.ts",
+      "test/fix1492-causal-review.test.ts",
+      "test/fix1492-format-results.test.ts",
+      "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-proj-signs.test.ts",
+      "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-surv2-influence.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatAnova1451.test.ts",
@@ -1639,6 +1648,7 @@
       "test/scaleInvarianceModels.test.ts",
       "test/simSlopes.test.ts",
       "test/simulateFit.test.ts",
+      "test/sortNumbers.test.ts",
       "test/step.test.ts",
       "test/stepEdge.test.ts",
       "test/synthetic-air-quality.test.ts",

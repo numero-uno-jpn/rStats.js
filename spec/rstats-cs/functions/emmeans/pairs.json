@@ -1108,6 +1108,7 @@
       "test/emmeansMlmRank.test.ts",
       "test/emmeansSimpleEach.test.ts",
       "test/fix135-emmixed.test.ts",
+      "test/fix1492-regression-emm.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/glmnb142generics.test.ts",

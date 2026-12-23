@@ -410,6 +410,7 @@
   "verification": {
     "tests": [
       "test/emmeans123edge.test.ts",
+      "test/fix1492-dist-mvt.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/mvt.test.ts",
       "test/options134.test.ts"

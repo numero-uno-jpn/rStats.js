@@ -109,7 +109,7 @@
                 "required": false,
                 "tsType": "boolean | readonly string[]",
                 "default": true,
-                "description": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
+                "description": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column; with `colTypes` per column, also one per column not skipped).\nDuplicate or empty names given are repaired as the header's are",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -1064,6 +1064,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-io-files.test.ts",
       "test/fuzz1351-io-readxl.test.ts",
       "test/io/debug144-io.test.ts",
       "test/io/demoSamples.test.ts",

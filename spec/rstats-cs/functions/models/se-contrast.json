@@ -580,7 +580,7 @@
         "```ts\nconst d = { y: [5.1, 4.8, 5.5, 6.2, 6.8, 6.1, 4.1, 3.9, 4.4], g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"] };\nseContrast(lm(\"y ~ g\", d), [d.g.map((v) => v === \"a\"), d.g.map((v) => v === \"b\")]); // 0.27080\n```"
       ],
       "throws": [
-        "RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length."
+        "RangeError for coefficients or columns that do not sum to 0, groups of the wrong length, or a matrix\nwithout one row for each observation of the fit."
       ]
     },
     "provenance": {
@@ -591,6 +591,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
       "test/guide11.test.ts",
       "test/rest133aov.test.ts",

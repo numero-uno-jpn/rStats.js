@@ -463,6 +463,8 @@
   "verification": {
     "tests": [
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-surv-coxme.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-mixed-coxme.test.ts",
       "test/guide04.test.ts",

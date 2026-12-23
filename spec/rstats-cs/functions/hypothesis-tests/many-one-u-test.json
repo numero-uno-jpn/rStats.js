@@ -188,7 +188,7 @@
     ]
   },
   "semantics": {
-    "summary": "Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the\ncontrol (the first group), each pair ranked on its own (midranks), standardised with the tie-corrected variance.\nEquivalent to `PMCMRplus::manyOneUTest()` in R. The statistic is positive when the group ranks higher than the\ncontrol. With `pAdjustMethod` `\"single-step\"` (the default; at least three groups) the p-values are the exact\nsimultaneous normal probabilities (R approximates them by randomised integration).",
+    "summary": "Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the\ncontrol (the first group), each pair ranked on its own (midranks), standardised with the tie-corrected variance.\nEquivalent to `PMCMRplus::manyOneUTest()` in R. The statistic is positive when the group ranks higher than the\ncontrol (PMCMRplus takes the sign from the rank sums: with unequal group sizes a higher group can get a negative\nstatistic, and the one-sided p-values are then those of the other direction). With `pAdjustMethod` `\"single-step\"` (the default; at least three groups) the p-values are the exact\nsimultaneous normal probabilities (R approximates them by randomised integration).",
     "details": [
       "Each group is compared with the first group in sorted label order, which serves as the control; the statistic is positive when the group ranks higher than the control.",
       "Each pairwise comparison is ranked on its own using midranks, and the variance is corrected for ties.",
@@ -765,6 +765,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-ranks.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",
       "test/mcompPMCMR.test.ts",
