@@ -6,6 +6,7 @@
 // (the vignette "xplanations" describes only the system R_i + L_j = e_ij and an "ad hoc weighted regression").
 
 // generated: na-normalize.mjs (import)
+import { unreported } from "../internal/warnings.js";
 import { naOptions } from "../internal/missing.js";
 import { isEmmGrid, type EmmGrid } from "../models/emmGrid.js";
 import { emmConfint, emmeans, emmSummary, pairs, type EmmeansOptions } from "../models/emmeans.js";
@@ -89,7 +90,7 @@ export function emmipData(object: object, formula: string, options: EmmipDataOpt
   const optBy = rest.by === undefined ? [] : [rest.by].flat().filter((v) => !trace.includes(v) && !by.includes(v) && !x.includes(v));
   const emm = emmeans(object, [...optBy, ...trace, ...by, ...x], rest);
   const columns = [...emm.variables.map((v) => v.name).filter((v) => !optBy.includes(v)), ...optBy];
-  const type = rest.type ?? "link";
+  const type = rest.type ?? emm.type ?? "link";
   const s = CIs === true ? emmSummary(emm, { type, level: lv, infer: [true, false] }) : emmSummary(emm, { type, infer: [false, false] });
   const est = s.columns.find((c) => !emm.variables.some((v) => v.name === c))!;
   const n = s.data[est]!.length;
@@ -301,7 +302,7 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
   const s = emmConfint(grid, { level: levelCheck(options.level ?? 0.95), ...(options.type === undefined ? {} : { type: options.type }), adjust: options.adjust ?? "none" });
   // (R's plot data keep the SE of the linear-predictor scale with back-transformed means and limits: 1.35.1,
   // fuzz1351-emmeans-new)
-  const linkSE = options.type === "response" ? emmConfint(grid, { level: levelCheck(options.level ?? 0.95), type: "link", adjust: options.adjust ?? "none" }).data.SE! : s.data.SE!;
+  const linkSE = (options.type ?? grid.type) === "response" ? emmConfint(grid, { level: levelCheck(options.level ?? 0.95), type: "link", adjust: options.adjust ?? "none" }).data.SE! : s.data.SE!;
   const est = s.columns.find((c) => !grid.variables.some((v) => v.name === c))!;
   const primary = grid.variables.map((v) => v.name).filter((n) => !grid.by.includes(n));
   const n = s.data[est]!.length;
@@ -340,8 +341,18 @@ function addArrows(grid: EmmGrid, means: PlotRow[], options: EmmPlotDataOptions,
   const pest = conf.data.estimate!.map(Number);
   const pairRows = new Map<string, number[]>();
   for (let r = 0; r < upper.length; r++) { const key = keyOf(pg.grid, r); pairRows.set(key, [...(pairRows.get(key) ?? []), r]); }
-  const tran = options.type === "response" ? grid.tran : undefined;
-  const back = (x: number): number => (tran === undefined || Number.isNaN(x) ? x : tran.linkinv(x));
+  const tran = (options.type ?? grid.type) === "response" ? grid.tran : undefined;
+  // the arrow ends of the rows on the means' scale: the inverse link, or with a bias adjustment the means of a grid
+  // whose linear predictors are the ends (its offsets moved by their distances from the estimates)
+  const back = (ends: readonly number[]): number[] => {
+    if (tran === undefined) return ends.slice();
+    if (!(grid.biasAdjust ?? false)) return ends.map((x) => (Number.isNaN(x) ? x : tran.linkinv(x)));
+    const offset = grid.offset.map((o, i) => (Number.isNaN(o) ? 0 : o) + (Number.isNaN(ends[i]! - eta[i]!) ? 0 : ends[i]! - eta[i]!));
+    const moved = unreported(() => emmSummary({ ...grid, offset }, { type: "response", infer: [false, false] }));
+    return moved.data[moved.columns.find((c) => !grid.variables.some((v) => v.name === c))!]!.map((v, i) => (Number.isNaN(ends[i]!) ? NaN : Number(v)));
+  };
+  // the ends of the arrows on the linear-predictor scale, taken to the means' scale together
+  const left = new Array<number>(n).fill(NaN), right = new Array<number>(n).fill(NaN);
   let g = 0;
   for (const [key, rows] of groups) {
     g++;
@@ -359,12 +370,17 @@ function addArrows(grid: EmmGrid, means: PlotRow[], options: EmmPlotDataOptions,
     const arrows = ok ? comparisonArrows(m, E) : { left: Array<number>(k).fill(NaN), right: Array<number>(k).fill(NaN), discrepancies: [], negative: false };
     if (arrows.negative) throw new Error(`Aborted -- Some comparison arrows have negative length!\n(in group "${g}")`);
     rows.forEach((i, a) => {
-      means[i]!.lcmpl = back(m[a]! - arrows.left[a]!);
-      means[i]!.rcmpl = back(m[a]! + arrows.right[a]!);
+      left[i] = m[a]! - arrows.left[a]!;
+      right[i] = m[a]! + arrows.right[a]!;
     });
     const round4 = (x: number): string => formatDigits(Math.round(x * 1e4) / 1e4 + 0);
     for (const dsc of arrows.discrepancies) {
       warnings.push(`Comparison discrepancy in group "${g}", ${String(means[rows[dsc.i]!]!["pri.fac"])} - ${String(means[rows[dsc.j]!]!["pri.fac"])}:\n    Target overlap = ${round4(dsc.target)}, overlap on graph = ${round4(dsc.overlap)}`);
     }
   }
+  const lows = back(left), highs = back(right);
+  means.forEach((row, i) => {
+    row.lcmpl = lows[i]!;
+    row.rcmpl = highs[i]!;
+  });
 }

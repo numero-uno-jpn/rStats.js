@@ -704,7 +704,7 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
     names0.forEach((n0, j) => {
       const c = cls0(j);
       if (c === "NULL" || j === drop0) return;
-      data[n0] = [];
+      Object.defineProperty(data, n0, { value: [], enumerable: true, writable: true, configurable: true });
       const type = c === "double" ? "numeric" : c === null || c === undefined ? ((options.tryLogical ?? true) ? "logical" : "integer") : c;
       columns0.push({ name: n0, type: type as TableColumn["type"] });
     });
@@ -892,7 +892,8 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
       if (cls === "NULL") continue;
       const r = convertColumn(j, cls);
       const name = names[j]!;
-      data[name] = r.values;
+      // (data[name] = values would set the prototype for a column named "__proto__")
+      Object.defineProperty(data, name, { value: r.values, enumerable: true, writable: true, configurable: true });
       columns.push({ name, type: r.type });
       if (r.type === "character" || r.type === "factor") {
         const twins = formTwins(new Set(r.values.filter((v): v is string => typeof v === "string")));

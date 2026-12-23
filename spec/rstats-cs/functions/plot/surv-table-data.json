@@ -20,7 +20,7 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "SurvfitResult",
+            "tsType": "SurvfitCoxphResult | SurvfitResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "description": "The survival-curve fit from which to calculate the risk and event tables.",
@@ -75,7 +75,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: SurvfitResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
+        "tsSignature": "(fit: SurvfitResult | SurvfitCoxphResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

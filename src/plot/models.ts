@@ -272,7 +272,15 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
   const level = levelCheck(options.level ?? 0.95);
   const c = predict(fit, newdata, { interval: "confidence", level });
   const p = predict(fit, newdata, { interval: "prediction", level });
-  const xs = Array.from(newdata as ArrayLike<number | readonly number[]>, (r) => (typeof r === "number" ? r : r[0]!));
+  // the first predictor of each row: of a data frame (a formula fit), the column of the formula's first variable
+  let rows = newdata as ArrayLike<number | readonly number[]>;
+  if (!Array.isArray(newdata) && !ArrayBuffer.isView(newdata)) {
+    const frame = newdata as unknown as Record<string, ArrayLike<number>>;
+    const formula = (fit as { formula?: string }).formula ?? "";
+    const names = formula.slice(formula.indexOf("~") + 1).match(/[\p{L}_.][\p{L}\p{N}_.]*/gu) ?? [];
+    rows = frame[names.find((v) => Object.hasOwn(frame, v)) ?? Object.keys(frame)[0]!]!;
+  }
+  const xs = Array.from(rows, (r) => (typeof r === "number" ? r : r[0]!));
   const band = xs.map((x, i) => ({
     /** The value of the first predictor. */
     x,

@@ -157,6 +157,8 @@ export function boxplotData(
   const named: [string, Sample][] = Array.isArray(groups) || groups instanceof Float64Array
     ? [["", groups as Sample]]
     : Object.entries(groups as Record<string, Sample>);
+  // (an array of arrays is not one sample: its one box was NaN)
+  for (const [, v] of named) if (Array.from(v as ArrayLike<unknown>).some((x) => Array.isArray(x))) throw new TypeError("boxplotData: groups are given as an object of samples, { a: [...], b: [...] }, not as an array of arrays");
   const boxes = [], outliers = [];
   for (const [group, v] of named) {
     const b = boxplotStats(v, options);

@@ -20,7 +20,7 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "SurvfitResult",
+            "tsType": "SurvfitCoxphResult | SurvfitResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "description": "The survival-curve fit to represent.",
@@ -103,7 +103,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: SurvfitResult, options?: SurvPlotDataOptions): { layers: { steps: SurvStepRow[]; censor: Record<string, number | string>[]; riskTable: Record<string, number | string>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }",
+        "tsSignature": "(fit: SurvfitResult | SurvfitCoxphResult, options?: SurvPlotDataOptions): { layers: { steps: SurvStepRow[]; censor: Record<string, number | string>[]; riskTable: Record<string, number | string>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

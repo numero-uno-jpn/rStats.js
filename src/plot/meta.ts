@@ -295,6 +295,8 @@ export function funnelPlotData(
   // 1.45.0 (review R1): the matched choice is used, so an abbreviation ("ran") selects what it matches
   const refChoice = typeof refOpt === "number" ? undefined : matchChoice(refOpt, ["common", "random"] as const, "reference");
   let ref: number;
+  // (a meta-regression's first coefficient is the effect where the moderators are 0, not a centre of the studies)
+  if (typeof refOpt !== "number" && rma && (fit.p !== 1 || !fit.intercept)) throw new RangeError("funnelPlotData: a meta-regression has no single pooled estimate; give 'reference' as a number");
   if (typeof refOpt === "number") ref = refOpt;
   else if (rma) ref = fit.beta.rows[0]![0]!;
   else ref = refChoice === "random" ? fit["TE.random"] : fit["TE.common"];
@@ -691,8 +693,13 @@ function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: 
     const keep = fit["yi.f"].map((y, i) => (Number.isFinite(y) ? i : -1)).filter((i) => i >= 0);
     te = keep.map((i) => fit["yi.f"][i]!); se = keep.map((i) => Math.sqrt(fit["vi.f"][i]!));
     const t = rmaTablesOf(fit)!;
-    const W = t.a.map((a, i) => {
-      const b = t.b[i]!, c = t.c[i]!, d = t.d[i]!, n = a + b + c + d;
+    // (the cells with the correction of the pooled estimate, its second add and to, as the estimate was computed)
+    const add = fit.add[1] ?? 0, to = fit.to[1] ?? "none";
+    const zero = (i: number): boolean => t.a[i] === 0 || t.b[i] === 0 || t.c[i] === 0 || t.d[i] === 0;
+    const anyZero = t.a.some((_, i) => zero(i));
+    const W = t.a.map((a0, i) => {
+      const inc = to === "all" || (to === "only0" && zero(i)) || (to === "if0all" && anyZero) ? add : 0;
+      const a = a0 + inc, b = t.b[i]! + inc, c = t.c[i]! + inc, d = t.d[i]! + inc, n = a + b + c + d;
       if (fit.model === "rma.peto") { const n1 = a + b, n2 = c + d, m1 = a + c; return (n1 / n) * (n2 / n) * m1 * ((n - m1) / (n - 1)); }
       switch (fit.measure) {
         case "OR": return (b * c) / n;

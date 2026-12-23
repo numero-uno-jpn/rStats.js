@@ -128,11 +128,14 @@ export function qccPlotData(fit: QccResult) {
     status: statusOf(i + 1, beyond, runs),
   }));
   const one = fit.limits.lcl.length === 1;
+  // (an np chart's centre is the group's size times p-bar, for the new groups too)
+  const centerAt = (i: number): number =>
+    fit.type === "np" && i >= nCal && Array.isArray(fit.center) ? (sizes[i]! * (fit.center as number[])[0]!) / sizes[0]! : at(fit.center, i);
   const limits = stats.map((_, i) => ({
     /** The group's 1-based index. */
     x: i + 1,
     /** The center line at the group. */
-    center: at(fit.center, i),
+    center: centerAt(i),
     /** The lower control limit at the group. */
     lcl: fit.limits.lcl[one ? 0 : i]!,
     /** The upper control limit at the group. */

@@ -25,5 +25,19 @@ function trimZeros(s: string): string {
   return s.includes(".") ? s.replace(/\.?0+$/, "") : s;
 }
 
+/**
+ * A confidence level as percent, not rounded to the digits of the result: a stated level as it is (97.5, 99.999), the
+ * achieved level of an exact interval (96.1181640625) to four significant digits, more where that would give 100
+ */
+export function formatLevel(level: number): string {
+  const percent = Number((100 * level).toPrecision(12));
+  if (/^-?\d+(\.\d{1,3})?$/.test(String(percent))) return String(percent);
+  for (let d = 4; d < 12; d++) {
+    const s = Number(percent.toPrecision(d));
+    if (s !== 100) return String(s);
+  }
+  return String(percent);
+}
+
 /** The smallest p-value printed as a number; below it "< 0.0001" (in the locale's words) */
 export const P_FLOOR = 1e-4;

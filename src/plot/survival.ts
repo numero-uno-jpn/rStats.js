@@ -3,6 +3,7 @@
 // plots: a survival curve is a step function that starts at time 0 with survival 1 and marks the censoring times
 // (?plot.survfit's mark.time), fun = "event" plots 1 - S, "cloglog" log(-log S) against log time.
 // generated: na-normalize.mjs (import)
+import type { SurvfitCoxphResult } from "../models/survfitCoxph.js";
 import { naOptions } from "../internal/missing.js";
 import type { SurvfitResult } from "../models/survival.js";
 import { coxphFrameOf, type CoxphFormulaResult } from "../models/coxph.js";
@@ -51,6 +52,28 @@ export interface SurvStepRow {
   group: string;
 }
 
+/** The curves of a fit in one vector per column, each row with its group: survfit's strata; for survfitCoxph (one
+ * vector per newdata row) the strata of each row, numbered "stratum, 2" or "curve 2" where there is more than one */
+function curvesOf(fit: SurvfitResult | SurvfitCoxphResult) {
+  if (!Array.isArray(fit.surv[0])) return fit as SurvfitResult;
+  const cox = fit as SurvfitCoxphResult;
+  const columns = ["time", "nRisk", "nEvent", "nCensor", "surv", "lower", "upper", "cumhaz"] as const;
+  const out = { time: [] as number[], nRisk: [] as number[], nEvent: [] as number[], nCensor: [] as number[], surv: [] as number[], lower: [] as number[], upper: [] as number[], cumhaz: [] as number[], strata: [] as string[] };
+  cox.surv.forEach((_, c) => {
+    for (const k of columns) {
+      const v = cox[k] as number[] | number[][];
+      // (time and the counts are one vector for all the curves; surv, the limits and cumhaz have one per curve)
+      out[k].push(...(Array.isArray(v[0]) ? (v as number[][])[c]! : (v as number[])));
+    }
+    out.strata.push(...cox.time.map((_t, i) => {
+      const stratum = cox.strata?.[i];
+      if (cox.surv.length === 1) return stratum ?? "all";
+      return stratum === undefined ? `curve ${c + 1}` : `${stratum}, ${c + 1}`;
+    }));
+  });
+  return out;
+}
+
 /**
  * Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with
  * their confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if
@@ -58,7 +81,8 @@ export interface SurvStepRow {
  * Not an R function. R's plots draw these values without returning them.
  *
  * Layers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);
- * `riskTable` (`x`, `group`, `nRisk`).
+ * `riskTable` (`x`, `group`, `nRisk`). Of a `survfitCoxph` result: one curve per `newdata` row (and stratum), the
+ * groups named "curve 2" or "stratum, 2" where there is more than one.
  *
  *  * @param fit The survival-curve fit to represent.
  * @param options The curve scale and the times to display in the risk table.
@@ -72,45 +96,46 @@ export interface SurvStepRow {
  * @category Plot data
  */
 export function survPlotData(
-  fit: SurvfitResult,
+  fit: SurvfitResult | SurvfitCoxphResult,
   options: SurvPlotDataOptions = {},
 ) {
   checkOptions(options, SURV_PLOT_DATA_KEYS, "survPlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["riskTimes"]); // generated: na-normalize.mjs
   const fun = options.fun ?? "surv";
   if (!["surv", "event", "cumhaz", "cloglog"].includes(fun)) throw new RangeError(`unknown 'fun': ${fun}`);
-  const groups = [...new Set(fit.strata)];
+  const curves = curvesOf(fit);
+  const groups = [...new Set(curves.strata)];
   const steps: SurvStepRow[] = [], censor: Record<string, number | string>[] = [], risk: Record<string, number | string>[] = [];
   const tr = (s: number): number =>
     fun === "event" ? 1 - s : fun === "cloglog" ? Math.log(-Math.log(s)) : fun === "cumhaz" ? -Math.log(s) : s;
-  const lastTime = Math.max(0, maxOf(fit.time.filter(Number.isFinite)));
+  const lastTime = Math.max(0, maxOf(curves.time.filter(Number.isFinite)));
   const riskTimes = options.riskTimes ?? pretty([0, lastTime]).filter((t) => t <= lastTime);
   for (const g of groups) {
-    const rows = fit.strata.flatMap((s, i) => (s === g ? [i] : []));
-    const value = (i: number): number => (fun === "cumhaz" ? fit.cumhaz[i]! : tr(fit.surv[i]!));
+    const rows = curves.strata.flatMap((s, i) => (s === g ? [i] : []));
+    const value = (i: number): number => (fun === "cumhaz" ? curves.cumhaz[i]! : tr(curves.surv[i]!));
     // the band in the transformed scale: 1 - S reverses the limits; the cumulative hazard has none (as R's fun is
     // applied to the limits, cloglog keeps their order reversed too)
     const band = (i: number): [number, number] => {
       if (fun === "cumhaz") return [NaN, NaN];
-      const a = tr(fit.lower[i]!), b = tr(fit.upper[i]!);
+      const a = tr(curves.lower[i]!), b = tr(curves.upper[i]!);
       return a <= b ? [a, b] : [b, a];
     };
     if (fun !== "cloglog") {
-      const t0 = Math.min(0, fit.time[rows[0]!]!);
+      const t0 = Math.min(0, curves.time[rows[0]!]!);
       const y0 = fun === "surv" ? 1 : 0;
       steps.push({ x: t0, y: y0, ymin: y0, ymax: y0, group: g });
     }
     for (const i of rows) {
-      const t = fit.time[i]!;
+      const t = curves.time[i]!;
       const x = fun === "cloglog" ? Math.log(t) : t;
       const [ymin, ymax] = band(i);
       steps.push({ x, y: value(i), ymin, ymax, group: g });
-      if (fit.nCensor[i]! > 0) censor.push({ x, y: value(i), group: g, n: fit.nCensor[i]! });
+      if (curves.nCensor[i]! > 0) censor.push({ x, y: value(i), group: g, n: curves.nCensor[i]! });
     }
     for (const t of riskTimes) {
-      const at = rows.find((i) => fit.time[i]! >= t);
+      const at = rows.find((i) => curves.time[i]! >= t);
       // the number at risk just before t: that of the first time at or after t; none after the last time
-      risk.push({ x: t, group: g, nRisk: at === undefined ? 0 : fit.nRisk[at]! });
+      risk.push({ x: t, group: g, nRisk: at === undefined ? 0 : curves.nRisk[at]! });
     }
   }
   const yLabel = { surv: "Survival probability", event: "Cumulative incidence", cumhaz: "Cumulative hazard", cloglog: "log(-log(S))" }[fun];
@@ -288,41 +313,42 @@ export interface SurvTableDataOptions {
  *
  * @category Plot data
  */
-export function survTableData(fit: SurvfitResult, options: SurvTableDataOptions = {}) {
+export function survTableData(fit: SurvfitResult | SurvfitCoxphResult, options: SurvTableDataOptions = {}) {
   checkOptions(options, SURV_TABLE_DATA_KEYS, "survTableData"); // generated: option-keys.mjs
   options = naOptions(options, ["times"]); // generated: na-normalize.mjs
   if (typeof options !== "object" || options === null) throw new TypeError("options must be an object");
   for (const k of Object.keys(options)) if (k !== "times") throw new RangeError(`unknown option '${k}' for survTableData (known: times)`);
-  const groups = [...new Set(fit.strata)];
-  const lastTime = Math.max(0, maxOf(fit.time.filter(Number.isFinite)));
+  const curves = curvesOf(fit);
+  const groups = [...new Set(curves.strata)];
+  const lastTime = Math.max(0, maxOf(curves.time.filter(Number.isFinite)));
   const times = (options.times ?? pretty([0, lastTime]).filter((t) => t <= lastTime)).slice();
   if (times.some((t) => !Number.isFinite(t))) throw new RangeError("'times' must be finite");
   times.sort((a, b) => a - b);
   const rows: Record<string, number | string>[] = [];
   for (const g of groups) {
-    const idx = fit.strata.flatMap((s, i) => (s === g ? [i] : []));
-    const start = idx.length === 0 ? 0 : fit.nRisk[idx[0]!]!;
+    const idx = curves.strata.flatMap((s, i) => (s === g ? [i] : []));
+    const start = idx.length === 0 ? 0 : curves.nRisk[idx[0]!]!;
     let prev = -Infinity;
     let cumE = 0;
     let cumC = 0;
     for (const t of times) {
       // the number at risk at t: that of the first time at or after t (0 after the last time)
-      const at = idx.find((i) => fit.time[i]! >= t);
+      const at = idx.find((i) => curves.time[i]! >= t);
       let e = 0;
       let c = 0;
       for (const i of idx) {
-        const ti = fit.time[i]!;
+        const ti = curves.time[i]!;
         if (ti > prev && ti <= t) {
-          e += fit.nEvent[i]!;
-          c += fit.nCensor[i]!;
+          e += curves.nEvent[i]!;
+          c += curves.nCensor[i]!;
         }
       }
       cumE += e;
       cumC += c;
       // the survival at t: that of the last time at or before t (1 before the first)
       let last: number | undefined;
-      for (const i of idx) if (fit.time[i]! <= t) last = i;
-      const nRisk = at === undefined ? 0 : fit.nRisk[at]!;
+      for (const i of idx) if (curves.time[i]! <= t) last = i;
+      const nRisk = at === undefined ? 0 : curves.nRisk[at]!;
       rows.push({
         x: t,
         group: g,
@@ -332,10 +358,10 @@ export function survTableData(fit: SurvfitResult, options: SurvTableDataOptions 
         nCensor: c,
         cumEvent: cumE,
         cumCensor: cumC,
-        surv: last === undefined ? 1 : fit.surv[last]!,
-        lower: last === undefined ? 1 : fit.lower[last]!,
-        upper: last === undefined ? 1 : fit.upper[last]!,
-        cumhaz: last === undefined ? 0 : fit.cumhaz[last]!,
+        surv: last === undefined ? 1 : curves.surv[last]!,
+        lower: last === undefined ? 1 : curves.lower[last]!,
+        upper: last === undefined ? 1 : curves.upper[last]!,
+        cumhaz: last === undefined ? 0 : curves.cumhaz[last]!,
       });
       prev = t;
     }

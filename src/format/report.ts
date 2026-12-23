@@ -2,6 +2,7 @@
 // This module formats only; it does not calculate tests, intervals, or effect sizes.
 import type { FormatLocale } from "./locale.js";
 import { localeEn } from "./locale.js";
+import { formatLevel } from "./number.js";
 import { exponentiatedMeasureLabel, shouldExponentiate } from "./exponentiation.js";
 import { messages as en } from "./report/en.js";
 import { messages as ja } from "./report/ja.js";
@@ -78,9 +79,7 @@ function number(v: number, digits: number, omitZero = false): string {
   return s;
 }
 function dfNumber(v: number): string { return Number.isInteger(v) ? String(v) : number(v, 2); }
-function percent(level: number): string {
-  return (level * 100).toFixed(10).replace(/\.?0+$/, "");
-}
+const percent = formatLevel;
 function pText(p: number, digits: number, d: Dict, markdown = false): string {
   const prefix = (v: string): string => markdown ? v.replace(/^p/, "*p*") : v;
   return p < 0.001 ? prefix(d.pLess) : prefix(d.pEqual) + number(p, p < 0.005 && digits === 2 ? 3 : digits, true);
@@ -168,8 +167,9 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   let sentence = (method || symbol) + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) {
-    const paired = typeof x.method === "string" && /paired/i.test(x.method);
-    const meanDifference = paired || /difference/i.test(estimateName);
+    // (only an interval of means is called so: Wilcoxon's "difference in location" is not one)
+    const paired = typeof x.method === "string" && /paired (t|z)-?test/i.test(x.method);
+    const meanDifference = paired || /mean difference|difference in means/i.test(estimateName);
     if (meanDifference) {
       let interval = (get(x, "confLevel") === undefined ? d.meanDiffCiNoLevel : d.meanDiffCi)
         .replace("{level}", get(x, "confLevel") === undefined ? "" : percent(get(x, "confLevel")!))
@@ -319,7 +319,10 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
 
 function survival(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (!isNum(x.chisq) || !Number.isFinite(x.chisq) || !isNum(x.df) || !Number.isFinite(x.df) || !isPValue(x.pValue ?? x.pvalue)) throw new TypeError(d.unsupported);
-  return finish(d.logrank + statName("X-squared", markdown) + "(" + dfNumber(x.df as number) + ") = " + number(x.chisq as number, digits) +
+  // (with rho other than 0 the test is one of the G-rho family, not the log-rank test)
+  const rho = get(x, "rho");
+  const name = rho !== undefined && rho !== 0 ? d.gRho.replace("{rho}", String(rho)) : d.logrank;
+  return finish(name + statName("X-squared", markdown) + "(" + dfNumber(x.df as number) + ") = " + number(x.chisq as number, digits) +
     d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d, markdown), d);
 }
 
@@ -362,7 +365,8 @@ export function report(result: unknown, options: ReportOptions = {}): string {
   const digits = options.digits ?? 2, pDigits = options.pDigits ?? 3, markdown = options.as === "markdown";
   const locale = options.locale ?? localeEn();
   const d = dictionaries[locale.tag.split("-")[0]!] ?? en;
-  if (typeof result.method === "string" && isNum(result.statistic) && isNum(result.pValue)) return htest(result, options, d, digits, pDigits, markdown);
+  // (Fisher's exact test has no statistic)
+  if (typeof result.method === "string" && isNum(result.pValue) && (isNum(result.statistic) || /fisher/i.test(result.method))) return htest(result, options, d, digits, pDigits, markdown);
   if (isStrings(result.colNames) && isStrings(result.rowNames) && Array.isArray(result.table)) return anova(result, options, d, digits, pDigits, markdown);
   if (Array.isArray(result.strata) && result.strata.length > 0 && result.strata.every((s) => isObj(s) && isStrings(s.colNames) && isStrings(s.rowNames) && Array.isArray(s.table))) return strata(result, options, d, digits, pDigits, markdown);
   if (isNum(result.chisq) && isNum(result.df) && (isNum(result.pValue) || isNum(result.pvalue))) return survival(result, d, digits, pDigits, markdown);

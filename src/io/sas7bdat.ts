@@ -399,7 +399,8 @@ export function readSas7bdat(input:BinaryBufferInput,options:ReadSas7bdatOptions
     informat:fmt(c.informatRef,c.informatWidth,c.informatDigits,m.blobs,h.decoder)
   }));
   const names=variables.map(v=>v.name);
-  if(names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==names.length) throw new BinaryFormatSyntaxError("SAS7BDAT: empty or duplicate variable names.", { format: "SAS7BDAT", code: "INVALID_VARIABLE_NAMES", section: "variable-metadata" });
+  // (SAS names ignore case; only ASCII letters are folded, as the names may still be bytes to be decoded: "auto")
+  if(names.some(n=>!n)||new Set(names.map(n=>n.replace(/[A-Z]/g,c=>c.toLowerCase()))).size!==names.length) throw new BinaryFormatSyntaxError("SAS7BDAT: empty or duplicate variable names.", { format: "SAS7BDAT", code: "INVALID_VARIABLE_NAMES", section: "variable-metadata" });
   const columns:Record<string,DataValue[]>=Object.fromEntries(names.map(n=>[n,[]]));
   let decoded=0,deleted=0,totalBytes=0;
   const append=(row:Bytes,sourceOffset?:number)=>{if(row.length!==m.rowLength) throw new BinaryFormatSyntaxError("SAS7BDAT: decoded row width does not match row-size metadata.", { format: "SAS7BDAT", code: "DECODED_ROW_WIDTH_MISMATCH", offset: sourceOffset, section: "row-data", record: decoded + 1 }); if(decoded>=maxRows) throw new BinaryFormatRangeError("SAS7BDAT: row count exceeds configured limit.", { format: "SAS7BDAT", code: "DECODED_ROW_LIMIT", offset: sourceOffset, section: "row-data", record: decoded + 1 }); totalBytes+=m.rowLength; if(totalBytes>maxDataBytes) throw new BinaryFormatRangeError("SAS7BDAT: decoded data exceeds configured byte limit.", { format: "SAS7BDAT", code: "DECODED_DATA_SIZE_LIMIT", offset: sourceOffset, section: "row-data", record: decoded + 1 }); const vals=decodeRow(row,m.cols,h); for(let i=0;i<names.length;i++) columns[names[i]!]!.push(vals[i]!); decoded++;};

@@ -44,7 +44,8 @@ export interface ReadXlsxOptions {
   range?: string;
   /**
    * `true` (the default): the first row holds the names; `false`: no names, the columns are "...1", "...2", ...;
-   * an array of strings: the names (one per column)
+   * an array of strings: the names (one per column; with `colTypes` per column, also one per column not skipped).
+   * Duplicate or empty names given are repaired as the header's are
    */
   colNames?: boolean | readonly string[];
   /** The type of every column, or one per column (readxl's `col_types`). Default "guess" */
@@ -274,10 +275,20 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
     // nothing read (nMax 0, an empty sheet): no columns, whatever the names given (readxl)
     names = [];
   } else if (Array.isArray(colNames)) {
-    if (colNames.length !== ncol) {
-      throw new RangeError(`colNames: the sheet has ${ncol} columns, but colNames has ${colNames.length} names`);
+    let given: readonly string[] = colNames;
+    if (given.length !== ncol) {
+      // (with colTypes for each column, one name per column that is not skipped, as readxl's help says)
+      const types = options.colTypes;
+      const kept = Array.isArray(types) && types.length === ncol ? types.flatMap((t, j) => (t === "skip" ? [] : [j])) : [];
+      if (given.length !== kept.length || given.length === 0) {
+        throw new RangeError(`colNames: the sheet has ${ncol} columns, but colNames has ${colNames.length} names`);
+      }
+      const all = new Array<string>(ncol).fill("");
+      kept.forEach((j, i) => (all[j] = colNames[i]!));
+      given = all.map((t, j) => (kept.includes(j) ? t : `...skip${j}`));
     }
-    names = [...colNames];
+    // (duplicate or empty names are repaired, as readxl's: one column was lost)
+    names = new Set(given).size < given.length || given.includes("") ? repairNames(given) : [...given];
   } else if (header) {
     names = [];
     for (let j = 0; j < ncol; j++) {
@@ -362,7 +373,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   resolved.forEach((type, j) => {
     if (type === "skip") return;
     kept.push(j);
-    data[names[j]!] = new Array(nrow);
+    Object.defineProperty(data, names[j]!, { value: new Array(nrow), enumerable: true, writable: true, configurable: true });
     columns.push({ name: names[j]!, type });
   });
   // row by row, as readxl goes (the order of its warnings)
