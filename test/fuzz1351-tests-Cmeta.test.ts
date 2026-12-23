@@ -132,8 +132,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "metapropGlmm",
-    when: (c) => throwsWith(c, /Response is constant/) && rWarns(c, /Cannot fit ML model/),
-    reason: "D1337 (NEW-Cmeta-5, design): equal proportions in every study: rStats.js stops (\"Response is constant\"); metafor's ML fit fails (its error a warning of meta's) and meta reports the common-effect fit with NA for the random effects",
+    when: (c) => equalProportions(c) && rWarns(c, /Cannot fit ML model/),
+    reason: "D1337 (NEW-Cmeta-5, r-fails): equal proportions in every study: metafor's ML fit fails (its error a warning of meta's) and meta reports the common-effect fit, with its normal interval also for the method HK; rStats.js gives the maximum of the likelihood, which is that fit with tau2 0 (1.49.2; an error before), with HK's t interval",
   },
   {
     fn: "metapropGlmm",
@@ -146,6 +146,12 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1338 (NEW-Cmeta-6, R's warning): a study of 5000 with 90% events beside small ones: R's glm warns \"algorithm did not converge\" where the values agree",
   },
 ];
+
+/** Every study with both counts has the same proportion */
+const equalProportions = (c: FuzzCase): boolean => {
+  const x = nums(c.input.event), n = nums(c.input.n), p = x.map((v, i) => v / n[i]!).filter((v) => !Number.isNaN(v));
+  return p.every((v) => v === p[0]);
+};
 
 describe("fuzz1351-tests-Cmeta: baujat, metareg and metaprop's GLMM on covering arrays", () => {
   it("matches R on every case", () => {

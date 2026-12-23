@@ -56,19 +56,20 @@ describe("rma", () => {
     expect(rma(yi, vi, { method: "ML", control: { tau2Init: 0 } }).tau2).toBe(0);
   });
 
-  it("M3: newmods with a value for a moderator that was dropped is an error", () => {
+  it("M3: newmods with a value for a moderator that was dropped is read in the order of the columns given", () => {
     const fit = rma(y, v, { mods: x.map((z) => [z, 2 * z]) });
     const alone = rma(y, v, { mods: x });
-    expect(() => predictRma(fit, { newmods: [[5, 10]] })).toThrow("redundant");
-    near(predictRma(fit, { newmods: [[5]] }).pred as number, predictRma(alone, { newmods: [5] }).pred as number, 1e-12);
-    near(predictRma(fit, { newmods: [[1, 5]] }).pred as number, predictRma(alone, { newmods: [5] }).pred as number, 1e-12);
-    const three = rma(y, v, { mods: x.map((z, i) => [z, 2 * z, q[i]!]) });
-    expect(() => predictRma(three, { newmods: [[5, 10, 3]] })).toThrow("redundant");
-    expect(() => predictRma(three, { newmods: [5, 10, 3] })).toThrow("redundant");
+    const at5 = predictRma(alone, { newmods: [5] }).pred as number;
+    near(predictRma(fit, { newmods: [[5, 10]] }).pred as number, at5, 1e-12);
+    near(predictRma(fit, { newmods: [[5]] }).pred as number, at5, 1e-12);
+    // (a row of two values is one of the two columns given: 5 is not the double of 1)
+    expect(() => predictRma(fit, { newmods: [[1, 5]] })).toThrow("redundancy");
+    const three = rma(y, v, { mods: x.map((z, i) => [z, 2 * z, q[i]!]) }), two = rma(y, v, { mods: x.map((z, i) => [z, q[i]!]) });
+    for (const newmods of [[[5, 10, 3]], [5, 10, 3], [[5, 3]]]) near(predictRma(three, { newmods }).pred as number, predictRma(two, { newmods: [[5, 3]] }).pred as number, 1e-12);
     // a contrast of the coefficients of a fit that dropped nothing is as before
     near(predictRma(alone, { newmods: [[0, 1]] }).pred as number, alone.beta.rows[1]![0]!, 1e-12);
     const mv = rmaMv(y, v, { mods: x.map((z) => [z, 2 * z]), random: "~ 1 | id", data: { id: x } });
-    expect(() => predictRmaMv(mv, { newmods: [[5, 10]] })).toThrow("redundant");
+    near(predictRmaMv(mv, { newmods: [[5, 10]] }).pred[0]!, at5, 1e-6);
   });
 
   it("M6: an own column of 1 is the intercept wherever it stands (R: 04-order-names.txt)", () => {

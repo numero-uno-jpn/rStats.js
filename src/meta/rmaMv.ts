@@ -13,6 +13,8 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
+import { ownPeak, peaks, varianceGrid } from "./maximaOfGrid.js";
+import type { GivenModerators } from "../internal/newmods.js";
 import { buildDesign, metaforLevel, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { compareCodePoints } from "../models/modelFrame.js";
@@ -278,6 +280,11 @@ export interface RmaMvResult extends DataUsageResult {
   warnings: string[];
   /** The data and the model of the fit as plain data (for `profile`, `confint`, `robust` and `predict`). R has no such element. */
   mvModel?: RmaMvModelData;
+  /**
+   * The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`
+   * is matched to them. R has no such element.
+   */
+  modsGiven?: GivenModerators;
 }
 
 /** A random-effects term of the model, with the k x k pattern of its covariance. */
@@ -801,6 +808,69 @@ class MvModel {
     });
     return out;
   }
+  /** Each block's pairs of an inner term: positions a, b in the block, inner levels ia, ib (made at the first use) */
+  private blockPairs: Int32Array[][] | undefined;
+  /**
+   * The log-likelihood of {@link evaluate} alone, from the blocks of M without the k x k matrices; -Infinity if M is not
+   * positive definite
+   */
+  logLikelihood(theta: readonly number[]): number {
+    const { k, p, y, X, V, blocks } = this, c = this.components(this.full(theta));
+    this.blockPairs ??= this.innerTerms.map((t) => {
+      const block = new Int32Array(k), place = new Int32Array(k);
+      blocks.forEach((rows, q) => rows.forEach((r, i) => { block[r] = q; place[r] = i; }));
+      const lists: number[][] = blocks.map(() => []);
+      for (let z = 0; z < t.pairs.length; z += 4) lists[block[t.pairs[z]!]!]!.push(place[t.pairs[z]!]!, place[t.pairs[z + 1]!]!, t.pairs[z + 2]!, t.pairs[z + 3]!);
+      return lists.map((l) => Int32Array.from(l));
+    });
+    const G = this.innerTerms.map((t, ti) => innerG(t, c.inner[ti]!.t, c.inner[ti]!.r));
+    let logDet = 0;
+    // [X y]' M^-1 [X y], added up over the blocks
+    const S = new Float64Array((p + 1) * (p + 1));
+    for (let q = 0; q < blocks.length; q++) {
+      const rows = blocks[q]!, n = rows.length, B = new Float64Array(n * n);
+      for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) B[a * n + b] = V[rows[a]! * k + rows[b]!]!;
+      this.sigma2Terms.forEach((t, j) => {
+        const v = c.s2[j]!, g = t.groups, R = t.Rm, m = t.nlevels;
+        if (v === 0) return;
+        for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) {
+          const ga = g[rows[a]!]!, gb = g[rows[b]!]!;
+          if (R !== undefined) B[a * n + b]! += v * R[ga * m + gb]!;
+          else if (ga === gb) B[a * n + b]! += v;
+        }
+      });
+      this.innerTerms.forEach((_, ti) => {
+        const P = this.blockPairs![ti]![q]!, g = G[ti]!;
+        for (let z = 0; z < P.length; z += 4) B[Math.max(P[z]!, P[z + 1]!) * n + Math.min(P[z]!, P[z + 1]!)]! += g[P[z + 2]!]![P[z + 3]!]!;
+      });
+      const L = cholesky(B, n);
+      if (L === null) return -Infinity;
+      logDet += logDetChol(L, n);
+      const Z = rows.map((r) => Float64Array.from([...X[r]!, y[r]!]));
+      for (let i = 0; i < n; i++) {
+        const zi = Z[i]!;
+        for (let j = 0; j < i; j++) { const l = L[i * n + j]!; if (l !== 0) { const zj = Z[j]!; for (let a = 0; a <= p; a++) zi[a]! -= l * zj[a]!; } }
+        for (let a = 0; a <= p; a++) zi[a]! /= L[i * n + i]!;
+        for (let a = 0; a <= p; a++) for (let b = 0; b <= a; b++) S[a * (p + 1) + b]! += zi[a]! * zi[b]!;
+      }
+    }
+    // the last pivot of its factor is the residual sum of squares
+    let rss = 0, logDetX = 0;
+    for (let a = 0; a <= p; a++) {
+      for (let b = 0; b <= a; b++) {
+        let v = S[a * (p + 1) + b]!;
+        for (let j = 0; j < b; j++) v -= S[a * (p + 1) + j]! * S[b * (p + 1) + j]!;
+        if (b < a) S[a * (p + 1) + b] = v / S[b * (p + 1) + b]!;
+        else if (a === p) rss = Math.max(0, v);
+        else {
+          if (!(v > 0)) return -Infinity;
+          S[a * (p + 1) + a] = Math.sqrt(v);
+          logDetX += Math.log(v);
+        }
+      }
+    }
+    return this.reml ? -0.5 * ((k - p) * Math.log(2 * Math.PI) + logDet + logDetX + rss) : -0.5 * (k * Math.log(2 * Math.PI) + logDet + rss);
+  }
   /** log-likelihood (ML or REML), its gradient and the Fisher information at the free values; null if M is not PD */
   evaluate(theta: readonly number[], withDerivatives: boolean, gradientOnly = false) {
     const { k, p, y, X } = this;
@@ -953,12 +1023,61 @@ function geodesicKm(lon1: number, lat1: number, lon2: number, lat2: number): num
 }
 
 /**
+ * Points from which the scoring may reach a higher maximum than the one at `at`: the maxima, other than its own, of the
+ * likelihood along each variance component with the others as they are and with the others at 0, along all of them
+ * together, along each correlation, and over the only correlation of a term with a common variance. The grids follow from the sampling variances ({@link varianceGrid}). With one
+ * component this is the search of rma, so that both give the same maximum of the same model.
+ */
+function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly number[], here: number, validG: (theta: number[]) => boolean): { theta: number[]; value: number }[] {
+  const { k, V, y } = model, v = Array.from({ length: k }, (_, i) => V[i * k + i]!), positive = v.filter((z) => z > 0);
+  if (positive.length === 0) return [];
+  const mean = y.reduce((s, z) => s + z, 0) / k, squares = y.reduce((s, z) => s + (z - mean) ** 2, 0);
+  const variances = free.flatMap((s, i) => (s.group === "rho" || s.group === "phi" ? [] : [i]));
+  // (several components: a coarser grid; the search is repeated from each maximum found)
+  const grid = varianceGrid(minOf(positive), maxOf(v), squares, variances.length === 1 ? undefined : 1.6);
+  const found: { theta: number[]; value: number }[] = [];
+  const line = (points: readonly number[], put: (t: number) => number[], own?: number): void => {
+    const values = points.map((t) => { const theta = put(t); return validG(theta) ? model.logLikelihood(theta) : -Infinity; });
+    const mine = own === undefined ? undefined : ownPeak(points, values, own, here);
+    // a point of the grid can be this far below the maximum beside it
+    const margin = 1 + 0.01 * k;
+    for (const i of peaks(values)) if (i !== mine && values[i]! > here - margin) found.push({ theta: put(points[i]!), value: values[i]! });
+  };
+  for (const i of variances) {
+    line(grid, (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
+    if (variances.length > 1) line(grid, (t) => at.map((z, j) => (j === i ? t : variances.includes(j) ? 0 : z)));
+  }
+  if (variances.length > 1) line(grid, (t) => at.map((z, j) => (variances.includes(j) ? t : z)));
+  free.forEach((s, i) => {
+    if (variances.includes(i) || !Number.isFinite(s.upper)) return;
+    const points = Array.from({ length: 21 }, (_, q) => s.lower + ((s.upper - s.lower) * q) / 20);
+    line(points, (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
+  });
+  // a term with one correlation: over it and a common variance of the term's levels
+  for (const term of new Set(free.filter((s) => s.term >= 0).map((s) => s.term))) {
+    const own = free.flatMap((s, i) => (s.term === term ? [i] : [])), taus = own.filter((i) => variances.includes(i)), rhos = own.filter((i) => !variances.includes(i));
+    if (rhos.length !== 1 || taus.length === 0 || !Number.isFinite(free[rhos[0]!]!.upper)) continue;
+    const { lower, upper } = free[rhos[0]!]!, coarse = grid.filter((_, i) => i % 2 === 0);
+    // (with several levels also one of them without variance, where the correlation often ends at a bound)
+    for (const without of [undefined, ...(taus.length > 1 ? taus : [])]) {
+      const put = (t: number, q: number): number[] => at.map((z, j) => (j === rhos[0] ? lower + ((upper - lower) * q) / 8 : j === without ? 0 : taus.includes(j) ? t : z));
+      const map = coarse.map((t) => Array.from({ length: 9 }, (_, q) => { const theta = put(t, q); return validG(theta) ? model.logLikelihood(theta) : -Infinity; }));
+      map.forEach((row, i) => row.forEach((value, q) => {
+        if (i === 0 || !(value > here - 6 - 0.02 * k)) return;
+        if ([-1, 0, 1].every((a) => [-1, 0, 1].every((b) => !((map[i + a]?.[q + b] ?? -Infinity) > value)))) found.push({ theta: put(coarse[i]!, q), value });
+      }));
+    }
+  }
+  return found.sort((a, b) => b.value - a.value);
+}
+
+/**
  * Points of high likelihood found by a quasi-Newton search (BFGS) from several starts, in coordinates in which the
  * parameter space has no edge: a variance w^2, another correlation lo + (hi - lo)(1 + tanh w) / 2, and for an inner
  * term of struct UN with every variance and correlation free G = L L' (L lower triangular; correlations sharing no
- * outer level, fixed to 0, leave the term to the plain coordinates).
+ * outer level, fixed to 0, leave the term to the plain coordinates). `starts`: the starts, instead of the general ones.
  */
-function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean): number[][] {
+function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean, starts?: number[][]): number[][] {
   const tiny = 1e-10 * total;
   const isTau = (s: ParamSpec): boolean => s.group === "tau2" || s.group === "gamma2";
   const isRho = (s: ParamSpec): boolean => s.group === "rho" || s.group === "phi";
@@ -1038,8 +1157,8 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
   };
   // the starts: the point found (its variances of 0 moved inside), and equal variances with a few correlations
   const meanTau = (() => { const v = free.flatMap((s, i) => (isTau(s) && from[i]! > tiny ? [from[i]!] : [])); return v.length === 0 ? total : v.reduce((a, b) => a + b, 0) / v.length; })();
-  const thetas = [from.map((v, i) => (isTau(free[i]!) && v <= tiny ? meanTau / 2 : v))];
-  for (const [tau, rho] of [[1, 0], [1, 0.5], [1, -0.3], [0.25, 0.9]] as const) {
+  const thetas = starts ?? [from.map((v, i) => (isTau(free[i]!) && v <= tiny ? meanTau / 2 : v))];
+  if (starts === undefined) for (const [tau, rho] of [[1, 0], [1, 0.5], [1, -0.3], [0.25, 0.9], [1, -0.8]] as const) {
     thetas.push(free.map((s, i) => (isTau(s) ? tau * total : isRho(s) ? rho : Math.max(from[i]!, 0.1 * total))));
   }
   const found: number[][] = [];
@@ -1346,7 +1465,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // 1.49.2 (review N1): with UN, HCS or HAR the scoring can stop well short of the maximum (at a singular G, or at a
   // tau^2 of 0 where a correlation's covariance has an infinite slope). More starts, in coordinates without those edges;
   // a fit is replaced only where the likelihood is higher, so that one at the maximum keeps its bits
-  if (innerTerms.some((t) => t.struct === "UN" || t.struct === "HCS" || t.struct === "HAR")) {
+  // (review 4, M5: DIAG and AR too)
+  if (innerTerms.some((t) => ["UN", "HCS", "HAR", "DIAG", "AR"].includes(t.struct))) {
     for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG)) {
       const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
       try {
@@ -1356,6 +1476,27 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
         if (o.cur.ll > better) opt = o;
       } catch { /* (the fit found stands) */ }
     }
+  }
+  // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
+  // caller asks for the maximum near it, as in rma
+  const initGiven = [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
+  for (let round = 0; !initGiven && free.length > 0 && round < 10; round++) {
+    const here = opt.cur.ll, better = here + 1e-9 * Math.max(1, Math.abs(here));
+    let starts = otherMaxima(model, free, opt.theta, here, validG).slice(0, 10).map((z) => z.theta);
+    // (with correlations the scoring is slow near the bounds: the search in coordinates without them goes first)
+    const smooth = free.some((s) => s.group === "rho" || s.group === "phi") && free.every((s) => (s.group !== "rho" && s.group !== "phi") || Number.isFinite(s.upper));
+    // (and a few steps of the scoring, which moves along the bounds)
+    if (smooth) {
+      const few = starts.slice(0, 5).flatMap((theta) => { try { return [maximise(model, theta, lowerB, upperB, Math.min(maxiter, 30), validG).theta]; } catch { return []; } });
+      starts = [...smoothStarts(model, free, innerTerms, opt.theta, total, validG, starts), ...few].filter((theta) => model.logLikelihood(theta) > better);
+    }
+    for (const theta of starts) {
+      try {
+        const o = maximise(model, theta, lowerB, upperB, maxiter, validG);
+        if (o.cur.ll > opt.cur.ll && o.cur.ll > better) opt = o;
+      } catch { /* (the fit found stands) */ }
+    }
+    if (!(opt.cur.ll > better)) break;
   }
   // cvvc: the inverse Hessian of the log-likelihood in the components' own scale; the Hessian by central differences of
   // the analytic gradient (metafor: numDeriv's Hessian of the objective; both approximate the same matrix)

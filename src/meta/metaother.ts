@@ -413,7 +413,8 @@ export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
  * glm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the
  * common glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones. A study with a missing count is
  * left out of the fits, with metafor's notes (meta stops on a missing n, D1425); with every study missing the pooled
- * values are NaN and k is 0 (R's NA; before 1.47.0 an error).
+ * values are NaN and k is 0 (R's NA; before 1.47.0 an error). With equal proportions in every study tau2 is 0 and the
+ * random effect is the common one, the maximum of the likelihood.
  * Equivalent to `meta::metaprop()` in R.
  *
  * @param event Study-level event counts.
@@ -467,9 +468,13 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   // (the fits are internal: their warnings, lme4's and glm's, are not those of meta's metaprop, which fits by metafor's
   // rma.glmm; R's metaprop gave none on the inputs of experiments/check134-C-log.md, 1, but for the fallback to the
   // common-effect model, which rStats.js does not make)
-  const fitR = unreported(() => glmer("p ~ 1 + (1 | study)", data, { family: "binomial", weights: "w", nAGQ: 7 }));
-  const tau2 = fitR.theta[0]! ** 2; const teR = fitR.fixef[0]!; const seR = Math.sqrt(fitR.vcov[0]![0]!);
   const fitC = unreported(() => glm("p ~ 1", data, { family: "binomial", weights: "w" })); const teC = fitC.coefficients[0]!; const seC = Math.sqrt(unreported(() => glmSummary(fitC)).covUnscaled[0]![0]!);
+  // equal proportions: every study's likelihood is highest at the same logit, so that of the model is highest at tau2 = 0,
+  // where it is the common-effect one (glmer stops at a constant response; meta falls back to the common effect:
+  // experiments/fix1492/P6/01-metaprop-equal.txt)
+  const equal = data.p.every((p) => p === data.p[0]);
+  const fitR = equal ? undefined : unreported(() => glmer("p ~ 1 + (1 | study)", data, { family: "binomial", weights: "w", nAGQ: 7 }));
+  const tau2 = fitR === undefined ? 0 : fitR.theta[0]! ** 2, teR = fitR?.fixef[0] ?? teC, seR = fitR === undefined ? seC : Math.sqrt(fitR.vcov[0]![0]!);
   const fitS = unreported(() => glm("p ~ study", data, { family: "binomial", weights: "w" })); const V = unreported(() => glmSummary(fitS)).covUnscaled;
   const d = fitS.coefficients.slice(1); const Vd = V.slice(1).map((r) => r.slice(1));
   const qWald = dot(d, solveSym(Vd, d)); const qLrt = fitC.deviance; const df = k - 1;

@@ -317,11 +317,32 @@ const SE_INF: Patch = (js, c) => {
   js.seTE = nums(js.seTE).map((v, i) => (Number.isNaN(v) && r[i] === Infinity ? Infinity : v));
 };
 
+/** The case agrees with R once the fit is asked for metafor's stop, a change of tau2 below the absolute 1e-5 */
+const atRsStop = (c: FuzzCase): boolean => {
+  if (!["REML", "ML"].includes(method(c)) || tight(c)) return false;
+  const control = { threshold: 1e-5 }, inFit = c.input.fit !== undefined, f = CALLS[c.fn]!;
+  const input = inFit ? { ...c.input, fit: { ...c.input.fit, control } } : c.input, opts = inFit ? c.opts : { ...c.opts, control };
+  return compareCall(c.r, () => f.call(input, camelOptions(opts)), typeof f.options === "function" ? f.options(c) : f.options).length === 0;
+};
+/** The (restricted) log-likelihood of an rma case at a tau2, for one or two columns, up to a constant */
+const rmaLogLik = (c: FuzzCase, tau2: number): number => {
+  const f = fitRma(c.input, camelOptions(c.opts)), w = f.vi.map((z) => 1 / (z + tau2)), X = f.mods, p = X[0]!.length;
+  const Q: number[][] = [];
+  let logDet = 0, r = f.yi.map((y, i) => y * Math.sqrt(w[i]!));
+  const out = (v: number[]): number[] => Q.reduce((u, q) => { const s = q.reduce((t, z, i) => t + z * u[i]!, 0); return u.map((z, i) => z - s * q[i]!); }, v);
+  for (let j = 0; j < p; j++) { const u = out(X.map((row, i) => row[j]! * Math.sqrt(w[i]!))), n = Math.hypot(...u); logDet += 2 * Math.log(n); Q.push(u.map((z) => z / n)); }
+  r = out(r);
+  return 0.5 * (w.reduce((s, z) => s + Math.log(z), 0) - (method(c) === "REML" ? logDet : 0) - r.reduce((s, z) => s + z * z, 0));
+};
+
 const KNOWN: KnownFuzz[] = [
   // rma
+  { fn: "predict.rma", when: atRsStop, reason: "D0806: as for rma, the predictions of a fit at R's stopping rule" },
   { fn: "rma", when: (c) => explained(c, useR("R2")) && rNums(c, "tau2")[0]! < 1e-12 && method(c) !== "EB", reason: "D1026 (r-inaccurate): R2 from tau2 values at the rounding level (R's tau2 with the moderators 6e-14 and an R2 of 81%, the tight control's REML halving its steps short of 0): rStats.js's tau2 are 0 (the maximum on the boundary) and its R2 0" },
   { fn: "rma", when: (c) => method(c) === "EB" && rNums(c, "tau2")[0] === 0 && explained(c, useR("R2", "se.tau2")), reason: "D0666 and D0667: EB without moderators solved to the root, 0 where Q(0) <= k - 1 (R's Fisher scoring stops at a positive tau2, so R's R2 is 100 where rStats.js's is 0); and the EB se.tau2 (D0667)" },
   { fn: "rma", when: (c) => ["REML", "ML"].includes(method(c)) && !tight(c) && nums(jsOf(c)?.tau2)[0] === 0 && rNums(c, "tau2")[0]! > 0 && rNums(c, "tau2")[0]! < 1e-5, reason: "D0806: R's REML (ML) stops at an absolute change of 1e-5 in tau2, here after its first step (estimates at the scale 1e-3, tau2 near 1e-8): R a small positive tau2, rStats.js 0, the maximum (from 1.34.1 a step below 0 goes to 0 where the likelihood decreases from 0, otherwise it is halved; the log-likelihood at 0 is higher than at R's tau2 in the 4 cases, experiments/check135-fixmeta-log.md)" },
+  { fn: "rma", when: atRsStop, reason: "D0806: R's REML (ML) stops at an absolute change of 1e-5 in tau2; from 1.49.2 rStats.js goes on to the maximum where the log-likelihood there is more than 1e-5 below it (estimates at the scale 1e-3). With control.threshold 1e-5 it gives R's values" },
+  { fn: "rma", when: (c) => ["REML", "ML"].includes(method(c)) && !tight(c) && rmaLogLik(c, nums(jsOf(c)!.tau2)[0]!) > rmaLogLik(c, rNums(c, "tau2")[0]!) + 1e-4, reason: "1.49.2 (review 4, M6; r-inaccurate): the likelihood has two maxima and R's scoring ends at the lower one (one case)" },
   { fn: "rma", when: (c) => explained(c) === false && explained(c, (js, cc) => { if (Math.abs(nums(js["se.tau2"])[0]! / rNums(cc, "se.tau2")[0]! - 1) < 1e-5) useR("se.tau2")(js, cc); }) && nums(jsOf(c)?.tau2)[0] === 0, reason: "allowed: se.tau2 of REML at tau2 = 0 within 4.4e-6 relative (one case, estimates at the scale 1e3; R's tau2 0 as rStats.js's): not explained, below 1e-5" },
   { fn: "rma", when: (c) => noIntercept(c), reason: "D1025 (unresolved): rma with intercept = FALSE: R's QE is not the sum of its own squared Pearson residuals (probe 1-2, case 410: QE 0.996, sum 71.93 = rStats.js's QE; equivariant in the scale); with it QEp, I2, H2 and the QE-based estimators (DL, HS, HSk) differ" },
   // predict.rma

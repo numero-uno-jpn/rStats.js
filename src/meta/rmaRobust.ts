@@ -11,7 +11,7 @@
 import { attachState, stateOf } from "../internal/fitState.js";
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
-import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
+import { checkNewmods, rowsOfGiven } from "../internal/newmods.js";
 import { naOptions, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -341,7 +341,11 @@ function invertSym(M: Float64Array, n: number): Float64Array {
  * @category Meta-analysis
  */
 export interface PredictRmaMvOptions {
-  /** The moderators of the predictions (one row per prediction, without the intercept column). */
+  /**
+   * The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a
+   * constant column of the moderators to the front or dropped redundant ones, a row with a value for every column given
+   * is read in their order, one with a value for each moderator kept as those; any other is an error.
+   */
   newmods?: readonly number[] | readonly (readonly number[])[];
   /** The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names). */
   tau2Levels?: readonly (number | string)[];
@@ -422,12 +426,11 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     const nm = options.newmods;
     checkNewmods("predictRmaMv", nm);
     const asRows: number[][] = typeof nm[0] === "number" ? (p - (hasInt ? 1 : 0) === 1 ? (nm as readonly number[]).map((v) => [v]) : [Array.from(nm as readonly number[])]) : (nm as readonly (readonly number[])[]).map((r) => Array.from(r));
-    rows = asRows.map((r) => {
+    rows = fit.modsGiven !== undefined ? rowsOfGiven("predictRmaMv", nm, fit.modsGiven, hasInt) : asRows.map((r) => {
       if (r.length === p) return r;
       if (hasInt && r.length === p - 1) return [1, ...r];
       throw new RangeError(`Dimensions of 'newmods' (${r.length}) do not match the number of coefficients (${p - (hasInt ? 1 : 0)}).`);
     });
-    checkDroppedColumns("predictRmaMv", rows, hasInt, fit.warnings);
   }
   if (rows.some((r) => r.some(Number.isNaN))) {
     if (p !== 1 || !hasInt) throw new RangeError("Need to specify 'newmods' argument for a model with moderators.");
