@@ -5077,15 +5077,15 @@
     },
     "drafts": [],
     "reproductions": [
-      "experiments/fix1492/D2/02-int2.R",
-      "experiments/fix1492/D2/02-int2.txt"
+      "experiments/fix1492/r-reports-check15d.R",
+      "experiments/fix1492/r-reports-check15d.txt"
     ],
     "entries": [],
     "summary": "std.err is on the survival scale while logse is TRUE.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the file registered before was of another matter; run again: robust, stype 1, ctype 2 returns the standard error on the scale of S with logse TRUE, and summary multiplies by S again (0.0331 for 0.1641 at the last time, lower limit 0.146 for 0.041)."
   },
   {
     "id": "R102",
@@ -5162,14 +5162,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J5/02-packages.R",
-      "experiments/fix1492/J5/02-packages.txt"
+      "experiments/fix1492/J5/02-packages.txt",
+      "experiments/fix1492/r-reports-check15c.R",
+      "experiments/fix1492/r-reports-check15c.txt"
     ],
     "entries": [],
     "summary": "only the upward statistic is used: p 0.0705 for x and 0.7628 for -x.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the result says two.sided and changes a one-sided request to it, yet p of the highest dose is 0.001 for x and 0.0995 for -x."
   },
   {
     "id": "R105",
@@ -5236,7 +5238,7 @@
     "component": "pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
@@ -5248,14 +5250,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J7/j7c.R",
-      "experiments/fix1492/J7/j7c.txt"
+      "experiments/fix1492/J7/j7c.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
     ],
     "entries": [],
     "summary": "gives 0 where the probability is 0.94378.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): not a fault as described: the rounded matrix is indefinite and the result carries error 1 and \"Covariance matrix not positive semidefinite\"."
   },
   {
     "id": "R108",
@@ -5304,14 +5308,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/r-reports-repro.R",
-      "experiments/fix1492/r-reports-repro.txt"
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
     ],
     "entries": [],
     "summary": "the degrees of freedom lack a square: a 95 % interval covers 100 % at a distance of 2 sd from the target.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the interval is reproduced exactly with 55.56 degrees of freedom, n (1 + d^2) / (1 + 2 d^2); with the square it is 277.8. The reader confirms the missing square."
   },
   {
     "id": "R110",
@@ -5339,7 +5345,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): only terasvirta.test was run: df2 11 for 8 at n 20, lag 2."
   },
   {
     "id": "R111",
@@ -5360,14 +5366,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J6/03-mv.R",
-      "experiments/fix1492/J6/03-mv.txt"
+      "experiments/fix1492/J6/03-mv.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
     ],
     "entries": [],
     "summary": "the coordinates of supplementary categories are multiplied by the singular value once too often: a supplementary twin of an active category is elsewhere.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): a supplementary copy of an active column has the same standard coordinates and principal coordinates times the singular value once more."
   },
   {
     "id": "R112",
@@ -5388,14 +5396,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J6/03-mv.R",
-      "experiments/fix1492/J6/03-mv.txt"
+      "experiments/fix1492/J6/03-mv.txt",
+      "experiments/fix1492/r-reports-check15c.R",
+      "experiments/fix1492/r-reports-check15c.txt"
     ],
     "entries": [],
     "summary": "an underflowing density is replaced by 0.001, more than the density in nearer classes: the class farther away is predicted.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): at x = 5 the log densities are -14.7 (a) and -1644 (b), b is predicted with 0.9996; whether the manual describes the replacement is asked."
   },
   {
     "id": "R113",
@@ -5451,7 +5461,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): R warns that n equals the number of different values, but the given breaks are lost."
   },
   {
     "id": "R115",
@@ -5460,7 +5470,7 @@
     "component": "clm (scale covariate far from 0)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
@@ -5472,14 +5482,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J4/05-ordinal2.R",
-      "experiments/fix1492/J4/05-ordinal2.txt"
+      "experiments/fix1492/J4/05-ordinal2.txt",
+      "experiments/fix1492/J4/04-ordinal.R",
+      "experiments/fix1492/J4/04-ordinal.txt"
     ],
     "entries": [],
     "summary": "stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000).",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): R warns that the fit did not converge (gradient 969, iteration limit), so it does not fail silently."
   },
   {
     "id": "R116",
@@ -5725,14 +5737,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/C3/02-simslopes-weighted.R",
-      "experiments/fix1492/C3/02-simslopes-weighted.txt"
+      "experiments/fix1492/C3/02-simslopes-weighted.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
     ],
     "entries": [],
     "summary": "the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): weights times 0.05, 1 and 10 give 0.7755, 0.7110 and 0.7083 for the mean + 1 sd."
   },
   {
     "id": "R125",

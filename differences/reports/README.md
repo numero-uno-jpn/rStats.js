@@ -59,7 +59,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387 |
 
-## candidate (47)
+## candidate (45)
 
 worth reporting; nothing drafted or decided yet
 
@@ -90,7 +90,6 @@ worth reporting; nothing drafted or decided yet
 | [R104](R104.md) | PMCMRplus | shirleyWilliamsTest (two-sided permutation test) |  |  |  |
 | [R105](R105.md) | pROC | roc.test (method = "venkatraman") with ties |  |  |  |
 | [R106](R106.md) | TOSTER | smd intervals of Glass's delta (nct, goulet) |  |  |  |
-| [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  |  |
 | [R108](R108.md) | qcc | qcc (type "np", newdata of another size) |  |  |  |
 | [R109](R109.md) | qcc | process.capability (Cpm interval) |  |  |  |
 | [R110](R110.md) | tseries | terasvirta.test, white.test (type "F") |  |  |  |
@@ -98,7 +97,6 @@ worth reporting; nothing drafted or decided yet
 | [R112](R112.md) | e1071 | predict.naiveBayes (densities that underflow) |  |  |  |
 | [R113](R113.md) | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k) |  |  |  |
 | [R114](R114.md) | classInt | classIntervals (style "fixed") |  |  |  |
-| [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  |  |
 | [R116](R116.md) | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate |  |  |  |
 | [R117](R117.md) | lme4 | isSingular (units of a random slope) |  |  |  |
 | [R118](R118.md) | lme4 | glmer (rows of weight 0) |  |  |  |
@@ -159,7 +157,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (13)
+## withdrawn (15)
 
 not to be reported (decided against)
 
@@ -178,3 +176,5 @@ not to be reported (decided against)
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
 | [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  |  |
+| [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  |  |
+| [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  |  |

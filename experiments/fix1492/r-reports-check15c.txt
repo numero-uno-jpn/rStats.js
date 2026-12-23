@@ -1,0 +1,30 @@
+R version 4.6.2 (2026-10-29) PMCMRplus 1.9.12 e1071 1.7.17 
+## R104
+two.sided sign 1 statistic 0 2.1231 2.7578 p 1 0.0145 0.001 alternative two.sided 
+two.sided sign -1 statistic 0 -1.1109 -1.5404 p 1 0.2495 0.0995 alternative two.sided 
+Warning in shirleyWilliamsTest.default(s * x, g, alternative = a, method = "boot",  :
+  As method is 'boot', alternative was set to 'two.sided'.
+greater sign 1 statistic 0 2.1231 2.7578 p 1 0.0145 0.001 alternative two.sided 
+Warning in shirleyWilliamsTest.default(s * x, g, alternative = a, method = "boot",  :
+  As method is 'boot', alternative was set to 'two.sided'.
+greater sign -1 statistic 0 -1.1109 -1.5404 p 1 0.2495 0.0995 alternative two.sided 
+Warning in shirleyWilliamsTest.default(s * x, g, alternative = a, method = "boot",  :
+  As method is 'boot', alternative was set to 'two.sided'.
+less sign 1 statistic 0 2.1231 2.7578 p 1 0.0145 0.001 alternative two.sided 
+Warning in shirleyWilliamsTest.default(s * x, g, alternative = a, method = "boot",  :
+  As method is 'boot', alternative was set to 'two.sided'.
+less sign -1 statistic 0 -1.1109 -1.5404 p 1 0.2495 0.0995 alternative two.sided 
+## R112
+$x
+   x
+k        [,1]       [,2]
+  a 0.1905239 0.91325372
+  b 9.9993528 0.08713652
+
+x 5 raw 0.0004147 0.9996 log densities -14.695 -1644.4 larger: a predicted: b 
+x 12 raw 1 7.246e-78 log densities -84.436 -262.06 larger: a predicted: a 
+x 14 raw 9.763e-48 1 log densities -115.15 -1052.5 larger: a predicted: b 
+x 30 raw 1.926e-229 1 log densities -533.54 -26341 larger: a predicted: b 
+x 60 raw 0.5 0.5 log densities -2145.3 -164630 larger: a predicted: a 
+threshold 0.001 x 60 predicted a 
+threshold 1e-300 x 60 predicted a 

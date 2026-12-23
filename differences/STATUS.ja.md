@@ -384,7 +384,7 @@
 | R104 | PMCMRplus | shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used | 候補 |  |  |  |
 | R105 | pROC | roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired) | 候補 |  |  |  |
 | R106 | TOSTER | smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate | 候補 |  |  |  |
-| R107 | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378 | 候補 |  |  |  |
+| R107 | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378 | 取り下げ |  |  |  |
 | R108 | qcc | qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12 | 候補 |  |  |  |
 | R109 | qcc | process.capability (Cpm interval): the degrees of freedom lack a square | 候補 |  |  |  |
 | R110 | tseries | terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df | 候補 |  |  |  |
@@ -392,7 +392,7 @@
 | R112 | e1071 | predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes | 候補 |  |  |  |
 | R113 | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice | 候補 |  |  |  |
 | R114 | classInt | classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values | 候補 |  |  |  |
-| R115 | ordinal | clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000) | 候補 |  |  |  |
+| R115 | ordinal | clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000) | 取り下げ |  |  |  |
 | R116 | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200 | 候補 |  |  |  |
 | R117 | lme4 | isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data | 候補 |  |  |  |
 | R118 | lme4 | glmer (rows of weight 0): sigma, BIC and nobs count them | 候補 |  |  |  |
@@ -677,7 +677,6 @@
 - R104 candidate: decide whether to send (PMCMRplus: shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used)
 - R105 candidate: decide whether to send (pROC: roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired))
 - R106 candidate: decide whether to send (TOSTER: smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate)
-- R107 candidate: decide whether to send (mvtnorm: pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378)
 - R108 candidate: decide whether to send (qcc: qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12)
 - R109 candidate: decide whether to send (qcc: process.capability (Cpm interval): the degrees of freedom lack a square)
 - R110 candidate: decide whether to send (tseries: terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df)
@@ -685,7 +684,6 @@
 - R112 candidate: decide whether to send (e1071: predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes)
 - R113 candidate: decide whether to send (Ckmeans.1d.dp: Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice)
 - R114 candidate: decide whether to send (classInt: classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values)
-- R115 candidate: decide whether to send (ordinal: clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000))
 - R116 candidate: decide whether to send (ordinal: clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200)
 - R117 candidate: decide whether to send (lme4: isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data)
 - R118 candidate: decide whether to send (lme4: glmer (rows of weight 0): sigma, BIC and nobs count them)
