@@ -209,8 +209,8 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
         for (const edge of region) features.push([(edge * Math.sqrt(t[k - 1]!) + theta * before) / s, Math.sqrt(before) / s]);
       }
     }
-    // a density convolved again with a narrow law needs that resolution throughout (at most 2000 panels)
-    const maxWidth = k + 2 < K && next < NARROW ? Math.max(next, (c - a) / 2000) : 0.25;
+    // a density convolved again with a narrow law needs that resolution throughout: 16 points on 3 SD of the law
+    const maxWidth = k + 2 < K && next < NARROW ? 3 * next : 0.25;
     return refinedNodes(a, c, features, maxWidth);
   };
   // the density of Z_1 on its continuation region, as nodes and weights (truncated 12 SD from the mean)
@@ -250,8 +250,8 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
       const nd = gridOf(k, a, c);
       nd.z.forEach((v, j) => {
         let d = 0;
-        // the nodes (ascending) within 40 conditional SD of v; the density is 0 beyond
-        const centre = (v * sk - theta * dt) / sprev, reach = (40 * csd * sk) / sprev;
+        // the nodes (ascending) within 40 conditional SD of v (9 for a narrow law); the density is 0 beyond
+        const centre = (v * sk - theta * dt) / sprev, reach = ((csd < NARROW ? 9 : 40) * csd * sk) / sprev;
         let first = 0, last = z.length;
         while (first < last) {
           const mid = (first + last) >> 1;
@@ -296,6 +296,8 @@ function design(
     throw new RangeError(`${name}: 'ifrac' must increase in (0, 1]`);
   }
   if (t[t.length - 1] !== 1) throw new RangeError(`${name}: the last information fraction must be 1`);
+  // (closer ones would need millions of nodes; with fewer the type I error was wrong)
+  if (t.some((v, i) => i > 0 && v - t[i - 1]! < 1e-6 * v)) throw new RangeError(`${name}: 'ifrac' has looks closer than 1e-6 of the information; give them as one look`);
   // 1.44.3 (X5): a null r, sigLevel, power or deltaEb is a missing value (an error in the checks), not the default
   // (clinfun cannot solve for any of them)
   const r = naNumber(options.r) ?? 1;

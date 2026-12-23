@@ -15,6 +15,7 @@ import { naOptions } from "../internal/missing.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
+import { formulaInfoOf, predictionMatrix } from "../models/formulaPredict.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
@@ -179,7 +180,7 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
     const all = term.split(":");
     if (term === pred || term === inter || !all.includes(pred)) return;
     let value = 1;
-    for (const part of all) if (part !== pred && part !== modx) value *= heldAt(data, rows, weights, part);
+    for (const part of all) if (part !== pred && part !== modx) value *= heldAt(fit, data, rows, weights, part);
     (all.includes(modx) ? b : a)[j] = value;
   });
   const coefficients = cov.names.map((term) => c[names.indexOf(term)]!);
@@ -193,13 +194,26 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   };
 }
 
-/** The value at which a variable of an interaction with the predictor is held: its mean, or 0 for a factor's column */
-function heldAt(data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, part: string): number {
+/**
+ * The value at which a part of an interaction with the predictor is held: the mean of a numeric column or of scale() of
+ * one, 0 for a column of a factor (its reference level)
+ */
+function heldAt(fit: LmFormulaResult | GlmFormulaResult, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, part: string): number {
   const column = data[part] as readonly unknown[] | undefined;
   if (column !== undefined && rows.every((r) => typeof column[r] === "number")) return weightedMeanSd(rows.map((r) => column[r] as number), weights).mean;
-  const factor = part.startsWith("factor(") || Object.keys(data).some((name) => part.startsWith(name) && (data[name] as readonly unknown[]).some((v) => typeof v !== "number" && v !== null));
-  if (!factor) throw new RangeError(`cannot hold '${part}', which interacts with the predictor, at its mean: make it a column of 'data' and refit`);
-  return 0;
+  const info = formulaInfoOf(fit);
+  if (info !== undefined) {
+    // (a factor's column is named by the factor, a column or a call, and the level)
+    if (Object.entries(info.xlevels).some(([name, levels]) => levels.some((l) => part === `${name}${l}`) || (part.startsWith(name) && info.contrasts?.[name] !== undefined))) return 0;
+    if (info.state[part]?.kind === "scale") {
+      const j = info.colNames.indexOf(part);
+      if (j >= 0) {
+        const { x } = predictionMatrix(info, data);
+        return weightedMeanSd(rows.map((r) => x[r]![j]!), weights).mean;
+      }
+    }
+  }
+  throw new RangeError(`cannot hold '${part}', which interacts with the predictor, at its mean: make it a column of 'data' and refit`);
 }
 
 /**

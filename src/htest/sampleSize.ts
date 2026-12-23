@@ -223,10 +223,9 @@ function epi(
     } else if (kind === "noninferiority") {
       actualPower = phi((D + delta!) / se - z(1 - alpha));
     } else {
-      const e = Math.abs(D - delta!) / se;
-      // below the margin only a rejection in the direction of superiority counts (epiR's |D - delta| gives a power near
-      // 1 for a much worse treatment)
-      actualPower = D < delta! ? phi(-e - critical) : phi(e - critical) + phi(-e - critical);
+      // only a rejection in the direction of superiority counts (epiR's |D - delta| gives a power near 1 for a much worse
+      // treatment, and adds the rejections in the other direction above the margin: twice alpha on it)
+      actualPower = phi((D - delta!) / se - critical);
     }
   }
   const result: EpiResult = {

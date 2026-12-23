@@ -7,3 +7,19 @@ Part a (a-models.md), all seven reproduced from the code and fixed; tests test/f
 - A5 (new): polynomial contrasts with the binomial coefficients of 23 and more levels had length 1; now exact integers up to 1e9.
 - A6 (older): geeSummary's p-value 2 (1 - pnorm) was 0 beyond z = 8.3.
 - A7 (older): polrConfint's first distance had a floor of 1e-6 in the unit of the covariate.
+
+Part c (c-tests-multivariate.md); tests test/fix1492-review-tests.test.ts.
+- C1 (older; the tails new): free1way's exact p-value lost ties when the statistic is near 0 (tolerance 1e-7 of a unit of scores rounded to a unit). Now N units of 1e-9.
+- C2 (new): looks close together took 14 to 30 s; panels of 3 SD of the narrow law and a reach of 9 SD: 1 s, the same values to 1e-9.
+- C3 (older): looks closer than 1e-6 of the information gave a wrong type I error; now an error.
+- C4 (older, fix incomplete): mjca's row distances with subsetcat run over the subset.
+- C5 (older, fix incomplete): the power of epiSssupb/c on and above the margin counted rejections in the other direction.
+
+Part b (b-mixed-survival-causal.md); tests test/fix1492-review-causal.test.ts.
+- B1 (new): bootstrap replicates of mediate with scale()/poly() used the fit's centre and basis; now the replicate's.
+- B2, B3, B10 (new): moderatedMediation refuses terms by their variables, not by the text of the coefficient names.
+- B4 (older), B5, B6 (new): simSlopes/johnsonNeyman find factors by the fit's levels; scale() is held at its mean.
+- B7 (older): scaledsch and dfbetas of a robust coxph with a covariate near 1e200 (varUnits.naive).
+- B8 (older): survregPredict's se of a tobit fit with a response near 1e200 (numericState.yExponent).
+- B9 (older): btm's contestCovariates of another length.
+- B11 left as it is: sobelTest and mediationMonteCarlo take a * b whatever other terms the models have (documented procedures; a choice for the owner).

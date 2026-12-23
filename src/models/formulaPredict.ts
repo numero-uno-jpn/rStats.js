@@ -6,8 +6,8 @@
 // na.action = na.pass, a row with a missing value gets NaN columns (its prediction NaN), and a factor level not seen in
 // the fit is an error ("factor g has new level d").
 
-import { dotColumns, expandDot, type FormulaNode, type ParsedFormula } from "./formula.js";
-import type { FormulaState } from "./formulaExpr.js";
+import { dotColumns, expandDot, formulaCalls, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { exprVariables, type FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
 import { fittedLevels, levelText } from "../internal/levels.js";
@@ -111,6 +111,18 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     if (d.offset !== undefined) offset[r] = d.offset[k]!;
   });
   return { x, offset, n, warnings: d.warnings };
+}
+
+/** The variables of a fit's formula (columns and calls), those of each term, and the columns that a variable reads */
+export function termVariables(info: FormulaModelInfo): { variables: string[]; terms: string[][]; columnsOf: (variable: string) => readonly string[] } {
+  const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
+  const { variables, terms } = termsOf(parsed, []);
+  const calls = formulaCalls(parsed);
+  return {
+    variables,
+    terms: terms.map((t) => t.map((j) => variables[j]!)),
+    columnsOf: (variable) => (calls.has(variable) ? exprVariables(calls.get(variable)!) : [variable]),
+  };
 }
 
 /**

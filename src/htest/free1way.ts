@@ -890,7 +890,9 @@ function exactTwoSample(r: readonly number[], g: readonly number[], w: readonly 
   const mean = (m / N) * ints.reduce((a, b) => a + b, 0);
   const obs = centred * scale;
   const obsDev = Math.abs(obs);
-  const tol = 1e-7 * Math.max(1, obsDev);
+  // each score is rounded to a whole unit, so a sum of m of them and its mean are up to m / 2 units off each: less than
+  // that is a tie with the observed statistic (with 1e-7 units a statistic of 0 left out half of its ties)
+  const tol = Math.max(N, 1e-7 * obsDev);
   // the distribution of the sum of m of N scores: counts by value
   let dist: Map<number, number>[] | undefined = Array.from({ length: m + 1 }, () => new Map());
   dist[0]!.set(0, 1);

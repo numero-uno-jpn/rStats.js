@@ -13,6 +13,7 @@ import { fitKind, notKind } from "../models/fitKind.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
+import { formulaInfoOf, termVariables } from "../models/formulaPredict.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { quantile } from "../descriptive/quantile.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
@@ -339,26 +340,36 @@ const isLinearFit = (fit: MediationModel): boolean =>
 
 /**
  * The coefficient name of a variable: its own, or, for a boolean or "0"/"1" string column (a factor in the models),
- * the column of its second level (`WTRUE`, `W1`), whose coefficient is that of the 0/1 number
+ * the column of its second level (`WTRUE`, `W1`), whose coefficient is that of the 0/1 number. A variable that is in
+ * no model keeps its name (it has no coefficient)
  */
-function indicatorName(data: DataFrame, name: string, names: readonly string[]): string {
-  const value = (data[name] as readonly unknown[] | undefined)?.find((v) => v !== null && v !== undefined);
-  if (typeof value !== "boolean" && typeof value !== "string") return name;
-  const coded = `${name}${typeof value === "boolean" ? "TRUE" : "1"}`;
-  if (!names.some((term) => term.split(":").includes(coded)))
+function indicatorName(data: DataFrame, name: string, names: readonly string[], models: readonly MediationModel[]): string {
+  const values = Array.from((data[name] ?? []) as ArrayLike<unknown>).filter((v) => v !== null && v !== undefined);
+  if (typeof values[0] !== "boolean" && typeof values[0] !== "string") return name;
+  if (!models.some((fit) => termsOfFit(fit).terms.some((t) => t.includes(name)))) return name;
+  const parts = new Set(names.flatMap((term) => term.split(":")));
+  const coded = `${name}${typeof values[0] === "boolean" ? "TRUE" : "1"}`;
+  if (!parts.has(coded) || values.some((v) => typeof v === "string" && v !== "0" && v !== "1" && parts.has(`${name}${v}`)))
     throw new RangeError(`method "monteCarlo" needs '${name}' as numbers, booleans or "0"/"1" (no coefficient '${coded}')`);
   return coded;
 }
 
-/** Refuses a term that involves one of `variables` and is none of `allowed`: the formulas of the Monte Carlo form leave it out */
-function checkTerms(names: readonly string[], variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
-  const involves = (part: string): boolean =>
-    variables.some((v) => new RegExp(`(^|[^\\p{L}\\p{N}_.])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}_.(])`, "u").test(part));
-  for (const term of names) {
-    const parts = term.split(":");
-    if (!parts.some(involves)) continue;
-    if (allowed.some((a) => a.length === parts.length && a.every((x) => parts.includes(x)))) continue;
-    throw new RangeError(`method "monteCarlo" does not take the term '${term}' of the ${model} model (its effects would be left out); use method "mediate"`);
+function termsOfFit(fit: MediationModel): ReturnType<typeof termVariables> {
+  const info = formulaInfoOf(fit);
+  if (info === undefined) throw new TypeError("moderatedMediation: pass the fits as returned by lm or glm");
+  return termVariables(info);
+}
+
+/**
+ * Refuses a term that involves one of `variables` and is none of `allowed`: the formulas of the Monte Carlo form leave it
+ * out. By the variables of the terms (the coefficients' names also hold the factors' levels)
+ */
+function checkTerms(fit: MediationModel, variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
+  const { terms, columnsOf } = termsOfFit(fit);
+  for (const term of terms) {
+    if (!term.some((part) => columnsOf(part).some((c) => variables.includes(c)))) continue;
+    if (allowed.some((a) => a.length === term.length && a.every((x) => term.includes(x)))) continue;
+    throw new RangeError(`method "monteCarlo" does not take the term '${term.join(":")}' of the ${model} model (its effects would be left out); use method "mediate"`);
   }
 }
 const rowsOfFit = (fit: MediationModel): number[] => ("family" in fit ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows);
@@ -464,12 +475,13 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
     return k;
   };
   const allNames = [...covM.names, ...covY.names];
-  const t = indicatorName(data, treat, allNames), w = indicatorName(data, moderator, allNames);
+  const fits = [modelM, modelY];
+  const t = indicatorName(data, treat, allNames, fits), w = indicatorName(data, moderator, allNames, fits);
   const a1 = find(covM.names, t), a3 = find(covM.names, t, w);
   const b1 = find(covY.names, mediator), b3 = find(covY.names, mediator, w);
   const c1 = find(covY.names, t), c3 = find(covY.names, t, w);
-  checkTerms(covM.names, [treat], [[t], [t, w]], "mediator");
-  checkTerms(covY.names, [treat, mediator], [[t], [mediator], [mediator, w], [t, w]], "outcome");
+  checkTerms(modelM, [treat], [[treat], [treat, moderator]], "mediator");
+  checkTerms(modelY, [treat, mediator], [[treat], [mediator], [mediator, moderator], [treat, moderator]], "outcome");
   const at = (v: readonly number[], k: number) => (k < 0 ? 0 : v[k]!);
   const dx = t1 - t0;
   const acme = (m: readonly number[], o: readonly number[], w: number) => dx * (at(m, a1) + at(m, a3) * w) * (at(o, b1) + at(o, b3) * w);

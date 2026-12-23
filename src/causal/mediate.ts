@@ -19,7 +19,7 @@ import { glm, familyOf, type GlmFormulaResult } from "../models/glm.js";
 import { fitOptions } from "../models/fitOptions.js";
 import { design, type Design } from "../models/modelMatrix.js";
 import { formulaCalls, parseFormula } from "../models/formula.js";
-import { exprVariables } from "../models/formulaExpr.js";
+import { exprVariables, type FormulaState } from "../models/formulaExpr.js";
 import { formulaInfoOf, predictionMatrix } from "../models/formulaPredict.js";
 import { rejectOffsets } from "../models/offsets.js";
 import type { DataFrame, FrameVariable } from "../models/modelFrame.js";
@@ -163,6 +163,8 @@ interface Prepared {
   /** The columns each call of the formula (log(x), I(m^2), ...) reads */
   calls: Map<string, readonly string[]>;
   data: DataFrame;
+  /** Of a bootstrap replicate: what the calls of the refit learned (the centre of scale(), the basis of poly()) */
+  relearned?: FormulaState;
 }
 
 function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outcome"): Prepared {
@@ -229,9 +231,10 @@ function rowsWith(p: Prepared, values: ReadonlyMap<string, number | readonly num
     const j = p.d.terms.variables.indexOf(name);
     if (j >= 0) set.set(j, v);
   }
-  if ([...p.calls].some(([, used]) => used.some((u) => values.has(u)))) {
-    const info = formulaInfoOf(p.fit);
-    if (info === undefined) throw new TypeError("mediate: the model's formula calls cannot be evaluated (pass the fit as returned by lm or glm)");
+  if (p.relearned !== undefined || [...p.calls].some(([, used]) => used.some((u) => values.has(u)))) {
+    const own = formulaInfoOf(p.fit);
+    if (own === undefined) throw new TypeError("mediate: the model's formula calls cannot be evaluated (pass the fit as returned by lm or glm)");
+    const info = p.relearned === undefined ? own : { ...own, state: p.relearned };
     const at: Record<string, unknown> = Object.fromEntries(Object.entries(p.data).map(([k, col]) => [k, col.length === p.d.rowCount ? p.rows.map((r) => (col as ArrayLike<unknown>)[r]) : col]));
     for (const [name, v] of values) at[name] = typeof v === "number" ? new Array<number>(n).fill(v) : v.slice();
     return predictionMatrix(info, at as DataFrame).x;
@@ -484,7 +487,9 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
         return [v, take.map((r) => col[r]!)];
       }));
       const fm = refit(m, resample), fy = refit(y, resample);
-      draws.push(effectsOnce(ctx, aligned(fm, m, warnings), linearM ? sigmaOf({ ...m, fit: fm, isGlm: "family" in fm }) : NaN, aligned(fy, y, warnings)));
+      // each replicate's coefficients go with its own centres and bases (with the fit's, scale(M) and M disagreed)
+      const drawn: Context = { ...ctx, m: relearned(m, fm), y: relearned(y, fy) };
+      draws.push(effectsOnce(drawn, aligned(fm, m, warnings), linearM ? sigmaOf({ ...m, fit: fm, isGlm: "family" in fm }) : NaN, aligned(fy, y, warnings)));
     }
     point = effectsOnce(ctx, m.coef, sigmaM, y.coef);
   }
@@ -537,6 +542,13 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
 function refit(p: Prepared, resample: DataFrame): MediationModel {
   const opts = { ...p.options } as Record<string, unknown>;
   return unreported(() => (p.isGlm ? glm(p.formula, resample, opts as never) : lm(p.formula, resample, opts as never)));
+}
+
+/** The model with what the calls of a refit learned; the levels of factor() calls stay (a resample may lose one) */
+function relearned(p: Prepared, fit: MediationModel): Prepared {
+  const own = formulaInfoOf(p.fit)?.state ?? {}, state = formulaInfoOf(fit)?.state ?? {};
+  if (!Object.values(own).some((s) => s.kind !== "factor")) return p;
+  return { ...p, relearned: Object.fromEntries(Object.entries(own).map(([k, s]) => [k, s.kind === "factor" ? s : state[k] ?? s])) };
 }
 
 const RANK_DEFICIENT = 'prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases';

@@ -164,7 +164,7 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
  */
 export function timesModelVariance(fit: CoxphResult): (row: readonly number[]) => number[] {
   const v = fit.naiveVar ?? fit.var;
-  const units = fit.naiveVar === undefined && varianceOutOfRange(fit) ? fit.varUnits : undefined;
+  const units = varianceOutOfRange(fit) ? (fit.naiveVar === undefined ? fit.varUnits : fit.varUnits?.naive) : undefined;
   if (units === undefined) return (row) => v.map((_, l) => row.reduce((sum, value, j) => sum + value * v[j]![l]!, 0));
   return (row) => {
     const scaled = row.map((value, j) => ldexp(value, -units.exp[j]!));

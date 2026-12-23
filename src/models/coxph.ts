@@ -274,6 +274,8 @@ export interface CoxphResult extends NaActionResult {
 export interface CoxphVarUnits {
   unit: number[][];
   exp: number[];
+  /** The model-based variance of a robust fit in units too, where it leaves the double range */
+  naive?: { unit: number[][]; exp: number[] };
 }
 
 const isMissingLabel = (v: GroupLabel | null | undefined): boolean =>
@@ -1889,14 +1891,13 @@ export function fitCoxph(
   // the variance in units (for emmeans): var_ij = unit_ij 2^(-e_i - e_j), whatever the covariates' scales (a
   // covariate of 1e300 has a variance of 1e−600, below the doubles)
   {
-    let g = robustUnit === undefined ? -weightExp : -2 * dfExp;
-    const src = robustUnit ?? varFit;
-    let f = 1;
-    if (g % 2 !== 0) {
-      f = 2;
-      g -= 1;
-    }
-    result.varUnits = { unit: src.map((row) => row.map((v) => v * f)), exp: expo.map((e) => -(e + g / 2)) };
+    const inUnits = (src: readonly (readonly number[])[], power: number): { unit: number[][]; exp: number[] } => {
+      const odd = power % 2 !== 0;
+      const g = odd ? power - 1 : power;
+      return { unit: src.map((row) => row.map((v) => (odd ? v * 2 : v))), exp: expo.map((e) => -(e + g / 2)) };
+    };
+    result.varUnits = robustUnit === undefined ? inUnits(varFit, -weightExp) : inUnits(robustUnit, -2 * dfExp);
+    if (robustUnit !== undefined && variance.some((r, j) => !Number.isNaN(beta[j]!) && !(r[j]! > 2 ** -1000 && r[j]! < 2 ** 1000))) result.varUnits.naive = inUnits(varFit, -weightExp);
   }
   result.coxZphData = {
     time: mergedTime.slice(),

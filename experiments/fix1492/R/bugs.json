@@ -1,4 +1,56 @@
 [
-  {"item": "A6", "severity": "medium", "area": "models", "en": "geeSummary: the p-values were 2 (1 - pnorm(|z|)), exactly 0 beyond z of about 8.3 and with few digits before."},
-  {"item": "A7", "severity": "low", "area": "models", "en": "polrConfint (profile likelihood): NaN limits for a covariate whose values are above about 1e20."}
+ {
+  "item": "A6",
+  "severity": "medium",
+  "area": "models",
+  "en": "geeSummary: the p-values were 2 (1 - pnorm(|z|)), exactly 0 beyond z of about 8.3 and with few digits before."
+ },
+ {
+  "item": "A7",
+  "severity": "low",
+  "area": "models",
+  "en": "polrConfint (profile likelihood): NaN limits for a covariate whose values are above about 1e20."
+ },
+ {
+  "item": "C1",
+  "severity": "medium",
+  "area": "htest",
+  "en": "free1way (exact: true): the exact permutation p-value left out ties when the statistic was 0 or nearly so (0.8 for 1)."
+ },
+ {
+  "item": "C3",
+  "severity": "low",
+  "area": "htest",
+  "en": "gsdesignNormal and the others: looks closer than about 1e-6 of the information gave boundaries with a wrong type I error."
+ },
+ {
+  "item": "C5",
+  "severity": "low",
+  "area": "htest",
+  "en": "epiSssupb, epiSssupc: the power on or just above the margin also counted rejections in the wrong direction (twice alpha on the margin)."
+ },
+ {
+  "item": "B4",
+  "severity": "medium",
+  "area": "causal",
+  "en": "simSlopes, johnsonNeyman: an interaction with a call such as sqrt(Z) was held at 0 without a word when the data had a string column whose name begins the call."
+ },
+ {
+  "item": "B7",
+  "severity": "low",
+  "area": "models",
+  "en": "coxphResiduals (scaledsch, dfbetas) of a robust fit: NaN or wrong for a covariate near 1e200 or 1e-200."
+ },
+ {
+  "item": "B8",
+  "severity": "low",
+  "area": "models",
+  "en": "survregPredict of a tobit fit: a standard error of NaN or 0 for a response near 1e200 or 1e-200."
+ },
+ {
+  "item": "B9",
+  "severity": "low",
+  "area": "models",
+  "en": "btm: contestCovariates columns shorter than the contests dropped contests without a word."
+ }
 ]

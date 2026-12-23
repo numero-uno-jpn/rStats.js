@@ -300,6 +300,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
     const pair = options.contestCovariates?.[name];
     if (pair === undefined) throw new RangeError(`btm: the contest variable "${name}" needs contestCovariates`);
     const a = column(contests, pair[0]).map(numberOf), b = column(contests, pair[1]).map(numberOf);
+    if (a.length !== K || b.length !== K) throw new RangeError(`btm: the contest covariates '${pair[0]}' and '${pair[1]}' must have one value per contest (${K})`);
     names.push(name);
     Xcols.push(a.map((v, k) => v - b[k]!));
     levels.forEach((_, j) => abilityRows[j]!.push(0));
