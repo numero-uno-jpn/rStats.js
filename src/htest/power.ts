@@ -91,7 +91,7 @@ function solveProportion(f: (x: number) => number, power: number, lower: number,
   }
   if (found >= lower && found <= upper) return found;
   const g = (x: number): number => f(x) - power;
-  const first = known === upper ? 0 : 1;
+  const first = name === "p1" ? 0 : 1;
   const nearest = (end: number): number | undefined => {
     // from the known proportion to the end, in steps that grow from 1e-9 of the way and shrink again to the other end
     let before = NaN, at = known;
@@ -379,7 +379,7 @@ export interface PowerPropTestResult {
  * @param options See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.
  * @returns See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between
  * `p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always; one on the other side of the known proportion
- * comes with R's warning (R gives it for `p2` above 1 only).
+ * comes with R's warning (R gives it for `p2` above 1 only, and has an error for `p1` with `p2` = 0 and `p2` with `p1` = 1).
  * @throws RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`
  * above 1 without a warning), or for an invalid option.
  *
@@ -437,12 +437,9 @@ export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTest
       if (p1 === p2) throw new RangeError("'n' cannot be determined when 'p1' equals 'p2': the power does not depend on it");
       n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!), target, 1, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
     } else if (isUnknown(p1)) {
-      // p1 is searched in [0, p2]: with p2 = 0 that is a point (R and before #312: "lower < upper is not fulfilled")
-      if (p2 === 0) throw new RangeError("'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2");
+      // (p1 is searched in [0, p2]: with p2 = 0 that is a point, an error in R, and the one above p2 is returned)
       p1 = solveProportion((x) => powerOf(n!, x, p2!, sigLevel!), target, 0, p2!, p2!, "p1", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
     } else if (isUnknown(p2)) {
-      // p2 is searched in [p1, 1]: with p1 = 1 that is a point (as for p1 above)
-      if (p1 === 1) throw new RangeError("'p2' cannot be determined when 'p1' is 1: no p2 in [p1, 1] differs from p1");
       p2 = solveProportion((x) => powerOf(n!, p1!, x, sigLevel!), target, p1, 1, p1, "p2", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
     } else {
       sigLevel = solveLevel((x) => powerOf(n!, p1!, p2!, x), target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
