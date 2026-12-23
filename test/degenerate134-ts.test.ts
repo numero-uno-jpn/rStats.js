@@ -172,7 +172,6 @@ const KNOWN: Record<string, string> = {
   "const.stl_robust": "an exact fit: R's robustness weights come from rounding noise (D0814)",
   "linear.stl_robust": "an exact fit: R's robustness weights come from rounding noise (D0814)",
   "const.kpss": "a constant series: R's statistic is rounding noise (0.33, p 0.1), rStats.js's NaN with p NaN; both warn of the perfect fit (experiments/check134-C-log.md)",
-  "linear.arima100": "AR(1) with a mean on an exact line: R's optimiser stops at log-likelihood -36.46, rStats.js reaches -32.50 (a higher maximum)",
 };
 
 describe("time series functions on degenerate data against R (experiments/degenerate134-ts.R)", () => {
