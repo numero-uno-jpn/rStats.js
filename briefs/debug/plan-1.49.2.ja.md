@@ -58,3 +58,4 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 数: `xs.map(mean)` や `[1, 2].map(pnorm)` は 2 番目に番号が渡るので、単純にエラーにすると正しいコードを壊す。**決定 (ユーザー、12-23): 数もエラーにする。ただし `map` などから呼ばれた場合 (次の引数が配列) は今までどおり通す。**
 - 注意: `Array.from(xs, mean)` は番号だけを渡し、配列を渡さないので区別できず、エラーになる。エラーの文に書き方 (`{ mean: ... }` と `Array.from(xs, (x) => mean(x))`) を入れる。
 - 全関数の checkOptions の行 (scripts/option-keys.mjs が作る) を変えるので、A〜F を取り込んだ後に行う。
+- 乱数の関数 (`rgamma(2, { shape: 2, scale: 3 })`・`rnorm(2, { mean: "5" })`・`rbinom(2, "10", "0.5")` など約 14 関数): パラメータに物や文字列を渡すと recycleDraws が無限に再帰し「Maximum call stack size exceeded」で止まる。黙って誤ることはない (軽) が、文を分かりやすいエラーに。再現: experiments/review2/again/rg.mjs
