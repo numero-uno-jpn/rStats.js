@@ -80,9 +80,11 @@ export function rowsOfGiven(fn: string, newmods: readonly number[] | readonly (r
   const own = (row: readonly number[]): number[] | undefined => (ownConstant >= 0 && row[ownConstant] !== 1 ? undefined : fromGiven(row, given));
   if (typeof newmods[0] === "number") {
     const values = newmods as readonly number[];
-    // a vector is one row, or one value per prediction where the model kept one moderator
+    // a vector is one row, or one value per prediction where the model kept one moderator; there too it is one row if it
+    // can be one of the columns given (as many values, in agreement with the redundancy)
     if (keptNames.length !== 1) return rowsOfGiven(fn, [values], given, hasIntercept);
-    if (values.length === width && width > 1 && own(values) !== undefined) throw fail("the vector 'newmods' may be one row or several predictions");
+    const row = values.length === width && width > 1 ? own(values) : undefined;
+    if (row !== undefined) return [row];
     return values.map((v) => (hasIntercept ? [1, v] : [v]));
   }
   return (newmods as readonly (readonly number[])[]).map((row) => {

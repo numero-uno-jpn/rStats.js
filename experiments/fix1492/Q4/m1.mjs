@@ -1,0 +1,8 @@
+// all tables at an end of their range: is the error given exactly where a dense grid of (tau, c) does not exceed the supremum?
+import{u,seed}from'./util.mjs';import * as N from './now.mjs';import{tableMargins,wideIntegral,logDensity,pnorm}from'./nch.mjs';seed(8);const c={fit:0,none:0,wrong:0,sep:0,maxms:0};const taus=Array.from({length:60},(_,i)=>.3*1.25**i),cs=Array.from({length:161},(_,i)=>-4+i/20);
+for(let q=0;q<150;q++){const k=2+Math.floor(u()*4),d={ai:[],n1i:[],ci:[],n2i:[]};const sz=()=>[1,3,30,400][Math.floor(u()*4)]+Math.floor(u()*3);for(let i=0;i<k;i++){const n1=sz(),n2=sz(),e=1+Math.floor(u()*Math.min(4,n1,n2));if(u()<.5){d.ai.push(0);d.ci.push(e)}else{d.ai.push(e);d.ci.push(0)}d.n1i.push(n1);d.n2i.push(n2)}
+const T=d.ai.map((a,i)=>tableMargins(a,d.n1i[i]-a,d.ci[i],d.n2i[i]-d.ci[i]));const hi=T.filter(t=>t.x===t.hi&&t.x!==t.lo).length,lo=T.filter(t=>t.x===t.lo).length;let r;const t0=performance.now();try{r=N.rmaGlmm({measure:'OR',model:'CM.EL',...d})}catch(e){r=e.message}c.maxms=Math.max(c.maxms,performance.now()-t0);if(typeof r==='string'&&!/no finite/.test(r)){c.sep++;c[r.slice(0,60)]=(c[r.slice(0,60)]??0)+1;continue}
+const S=hi*Math.log(hi/k)+lo*Math.log(lo/k);let best=-1e9;for(const t of taus)for(const x of cs){let s=0;for(const m of W(T))s+=m.logLik(x*t,t);if(s>best)best=s}for(const x of cs){let s=0;for(const m of T)s+=logDensity(m,x*4).ll;best=Math.max(best,s)}
+const truth=best>S+1e-9;if(typeof r==='string'){c.none++;if(truth){c.wrong++;console.log('error but',best-S,JSON.stringify(d))}}else{c.fit++;const l=r['fit.stats'].ll;if(l<best-1e-7||l<S){c.wrong++;console.log('short',l-best,l-S,r.tau2,JSON.stringify(d))}}}
+function W(T){return T.w??=T.map(wideIntegral)}
+console.log(c)

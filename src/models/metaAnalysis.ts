@@ -6,7 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { requireKind } from "./fitKind.js";
 import { columnBasis, covarianceFromBasis, solveUpper } from "./mixedBasis.js";
-import { designCoordinates, type DesignCoordinates } from "./designBasis.js";
+import { designBasis, designCoordinates, type DesignCoordinates } from "./designBasis.js";
 import { ownPeak, peaks, varianceGrid } from "../meta/maximaOfGrid.js";
 import { checkNewmods, givenModerators, rowsOfGiven, type GivenModerators } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
@@ -317,7 +317,9 @@ export interface PredictRmaOptions {
    * The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value
    * per prediction for a model with one moderator, and one row for a model with two or more (as metafor). Where the
    * model moved a constant column of the moderators to the front or dropped redundant ones, a row with a value for every
-   * column given is read in their order, one with a value for each moderator kept as those; any other is an error.
+   * column given is read in their order, one with a value for each moderator kept as those; any other is an error. A
+   * vector is one row there if it has a value for every column given and agrees with their redundancy (`[1, 2]` for the
+   * columns x and 2 x), else one value per prediction where one moderator was kept; give rows to be independent of that.
    */
   newmods?: MatrixInput | readonly number[];
   /** The prediction interval: "default" or "riley" (a t critical value on k - p - 1 degrees of freedom). */
@@ -921,10 +923,17 @@ function tauEstimate(
     const found = highestMaximum(y, v, X, method === "REML", raw, fitAt);
     if (found !== undefined) return found;
   }
-  if (change > 1e-10 * tau2 && !(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");
+  // (settled, in units in which the threshold is below the rounding of tau2: the higher maximum is sought as above)
+  if (change <= 1e-10 * tau2) return highest(tau2) ?? tau2;
+  if (!(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");
   return tau2;
 }
-function independentColumnIndices(allRows: number[][]): number[] {
+/**
+ * The columns that are no linear combinations of those before them. A column is kept when at least 1e-10 of it is left
+ * outside of them; with `powers` also when what is left is more than the rounding of the numbers in it (the cube of a
+ * year over five years: 1e-10 of the column, but exact in a double). That is for fits in the coordinates of designCoordinates.
+ */
+function independentColumnIndices(allRows: number[][], powers = false): number[] {
   // 1.44.3 (K2): on the rows without a missing or infinite value only; a NaN or Inf made its whole column look
   // redundant, which dropped the moderator instead of the study (the callers deal with such rows)
   if (allRows.length === 0 || allRows[0]!.length === 0) return [];
@@ -936,6 +945,9 @@ function independentColumnIndices(allRows: number[][]): number[] {
   // that the check depends neither on the columns' scales (1e+-300 overflowed the squares) nor on such a common value
   // (x + 1e15 looked collinear with the intercept; log 110)
   const hasOne = rows[0]!.some((_, j) => rows.every((r) => r[j] === 1));
+  // (no more columns than rows: beyond that one of them is redundant whatever its rounding)
+  const wellLeft = new Set<number>();
+  const aliased = powers && hasOne && rows[0]!.length <= rows.length ? roundingOnly(rows) : undefined;
   for (let j = 0; j < rows[0]!.length; j++) {
     const raw = rows.map((r) => r[j]!);
     const isOne = raw.every((z) => z === 1);
@@ -949,12 +961,26 @@ function independentColumnIndices(allRows: number[][]): number[] {
       residual = residual.map((z, i) => z - a * q[i]!);
     }
     const norm = Math.sqrt(dot(residual, residual));
-    if (original > 0 && norm > 1e-10 * original) {
+    if (norm > 1e-10 * original) wellLeft.add(j);
+    if (original > 0 && (norm > 1e-10 * original || (aliased !== undefined && !aliased.has(j) && norm > 0))) {
       keep.push(j);
       basis.push(residual.map((z) => z / norm));
     }
   }
-  return keep;
+  // (the fit's own coordinates must agree that they are independent)
+  return aliased === undefined || keep.every((j) => wellLeft.has(j)) || designCoordinates(rows.map((r) => keep.map((j) => r[j]!))) !== undefined
+    ? keep
+    : independentColumnIndices(allRows);
+}
+/** The columns whose part outside the columns before them is of the size of their rounding (designBasis.ts), beside a column of 1 */
+function roundingOnly(rows: readonly (readonly number[])[]): ReadonlySet<number> {
+  const columns = rows[0]!.map((_, j) => {
+    const raw = rows.map((r) => r[j]!), first = raw.every((z) => z === 1) ? 0 : raw[0]!;
+    const size = raw.reduce((m, z) => Math.max(m, Math.abs(z - first)), 0) || 1;
+    // (the size of the numbers themselves is what their rounding is measured by)
+    return { values: raw.map((z) => (z - first) / size), given: Math.sqrt(raw.reduce((s, z) => s + (z / size) * (z / size), 0) / raw.length) };
+  });
+  return designBasis(rows.map((_, i) => columns.map((c) => c.values[i]!)), undefined, columns.map((c) => c.given)).aliased;
 }
 export function buildDesign(
   k: number,
@@ -962,10 +988,12 @@ export function buildDesign(
   intercept: boolean,
   data?: DataFrame,
   dropFirst = false,
+  powers = false,
 ): { x: number[][]; names: string[]; warnings: string[]; info?: FormulaModelInfo; dropped?: boolean; modsGiven?: GivenModerators } {
   // dropFirst (rma): the redundant columns are dropped before the number of coefficients is compared with k, as
   // metafor's rma.uni (1.34.1, BUG-meta-6: two studies and "~ x + g" with redundant columns fit with EE); rma checks
   // k against the coefficients kept. rma.mv and rma.glmm keep the check on the columns given.
+  // powers (rma, rmaMv): see independentColumnIndices; rma.glmm fits in the columns themselves.
   let rows: number[][],
     names: string[] = [],
     explicitNames = false,
@@ -988,7 +1016,7 @@ export function buildDesign(
     });
     if (!dropFirst && rows[0]!.length > k)
       throw new Error("Number of parameters to be estimated is larger than the number of observations.");
-    const keep = independentColumnIndices(rows);
+    const keep = independentColumnIndices(rows, powers);
     // (the columns a row of newmods is asked for are those behind the intercept)
     const first = names[0] === "intrcpt" ? 1 : 0;
     const modsGiven = givenModerators(names.slice(first), rows, names.map((_, j) => j - first), keep);
@@ -1002,7 +1030,7 @@ export function buildDesign(
       ...(modsGiven === undefined ? {} : { modsGiven }),
     };
   } else if (ArrayBuffer.isView(mods)) {
-    return buildDesign(k, Array.from(mods as unknown as ArrayLike<number>), intercept, data, dropFirst);
+    return buildDesign(k, Array.from(mods as unknown as ArrayLike<number>), intercept, data, dropFirst, powers);
   } else if (mods === undefined) {
     rows = Array.from({ length: k }, () => []);
   } else if (Array.isArray(mods)) {
@@ -1083,7 +1111,7 @@ export function buildDesign(
   }
   if (!dropFirst && rows[0]!.length > k)
     throw new Error("Number of parameters to be estimated is larger than the number of observations.");
-  const keep = independentColumnIndices(rows),
+  const keep = independentColumnIndices(rows, powers),
     dropped = keep.length < rows[0]!.length;
   const modsGiven = givenModerators(givenNames, rows, source, keep);
   if (dropped && !explicitNames && rawModeratorCount > 0) {
@@ -1583,7 +1611,7 @@ export function rma(
     test = opts.test ?? "z",
     level = metaforLevel(opts.level ?? 95),
     intercept = opts.intercept ?? true;
-  const built = buildDesign(y.length, opts.mods, intercept, opts.data, true),
+  const built = buildDesign(y.length, opts.mods, intercept, opts.data, true, true),
     X = built.x;
   // 1.44.3 (K2, K11): a missing or infinite moderator is an error, as a missing estimate or variance (D1335; metafor
   // leaves the study out for NA and stops with this message for Inf); it dropped the whole column before

@@ -1,0 +1,10 @@
+[
+  {"item":"Q4-M1","severity":"high","area":"meta","en":"rmaGlmm (CM.EL) ran for 40 s or more and returned an arbitrary tau2 where every table lies at an end of its range and the likelihood has no finite maximum."},
+  {"item":"Q4-M7","severity":"low","area":"meta","en":"rmaGlmm (CM.EL) returned an arbitrary slope with a standard error of NaN where the moderators separate tables at an end of their range from the other tables."},
+  {"item":"Q4-M4","severity":"medium","area":"meta","en":"rmaGlmm: QE.Wld was rounding noise where the tables with a positive weight do not identify every coefficient, and depended on the origin of a moderator."},
+  {"item":"Q4-M3","severity":"medium","area":"meta","en":"profileRmaMv and confintRmaMv could stop at a lower maximum over the other components, so that a limit was too near the estimate."},
+  {"item":"Q4-M5","severity":"medium","area":"meta","en":"rma (ML, REML) could return a lower maximum of the likelihood for effects in units of 1e4 or more."},
+  {"item":"Q4-M8","severity":"low","area":"meta","en":"rma and rmaMv dropped a power of a year or a day number as redundant although the numbers determine it."},
+  {"item":"Q4-M9","severity":"low","area":"meta","en":"rmaMv with struct DIAG missed in rare cases a higher maximum at which one variance is 0."},
+  {"item":"Q4-G1","severity":"medium","area":"mixed","en":"confintGlmer (profile) took minutes and gave NaN limits with a covariate far from 0."}
+]
