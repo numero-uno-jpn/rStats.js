@@ -5,7 +5,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
-import { arima, predictArima, registerScaledArima, scaledArima, unscaleArima, type ArimaResult } from "./arima.js";
+import { arima, FAR_LEVEL, predictArima, registerScaledArima, scaledArima, unscaleArima, type ArimaResult } from "./arima.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
 import { tsInput, forecastLevels } from "./input.js";
 import { optimize } from "../numerics/integrate.js";
@@ -248,7 +248,9 @@ export interface ForecastArimaResult extends ArimaResult {
 /**
  * Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and
  * forecast's innovations variance, AICc and BIC.
- * Equivalent to `forecast::Arima()` in R.
+ * Equivalent to `forecast::Arima()` in R, except for a differenced model of a series far from 0 (a level above
+ * 1000 / sqrt(d + D period) times the size of the differenced series): R's variance then grows with the level, through
+ * the residuals of the first d + D period values, and here it does not depend on it.
  *
  * @param y Numeric time series to fit.
  * @param options See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.
@@ -292,7 +294,11 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   // far from unit scale, the fit of z / c (a power of two) as in arima, and forecast's sigma2 from its residuals, so
   // that the squares stay in range (1.20.0, log 104)
   const c0 = powerOfTwoScale(z); const c = Math.abs(Math.log2(c0)) > 200 ? c0 : 1;
-  const fitS = unreported(() => arima(c === 1 ? z : z.map((v) => v / c), { order, seasonal: { order: seasonal, period: frequency }, frequency, includeMean, method: options.method ?? "CSS-ML", ...(fixed ? { fixed: fixed.map((v) => v / c) } : {}),
+  // forecast's sigma2 below counts the first d + sD residuals, those of the past levels under R's prior of variance
+  // 1e6 about 0: the first is the level / 1000, which beyond a level of 1000 times the steps exceeds an ordinary
+  // residual (y + 45000: sigma2 50 for 21), and there are sD of them after a seasonal difference. There the filter runs
+  // on the series less its first value (1.49.2, K13)
+  const fitS = unreported(() => arima(c === 1 ? z : z.map((v) => v / c), { ...({ [FAR_LEVEL]: 1e3 } as object), order, seasonal: { order: seasonal, period: frequency }, frequency, includeMean, method: options.method ?? "CSS-ML", ...(fixed ? { fixed: fixed.map((v) => v / c) } : {}),
     ...(xreg.length ? { xreg, xregNames: names } : {}) }));
   const fit = c === 1 ? fitS : unscaleArima(fitS, c, z);
   const ncoef = fit.coef.length;

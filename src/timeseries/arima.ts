@@ -673,6 +673,10 @@ export function arimaFields<T extends ArimaResult>(r: T): Omit<T, "scaledFit"> {
   return fields;
 }
 
+/** Internal, a key of arima's options: the ratio of the level to the steps from which the filter takes the level out,
+ * where the residuals of the past levels are counted */
+export const FAR_LEVEL: unique symbol = Symbol("far level");
+
 function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const n = x.length;
   const [p, d, q] = (options.order ?? [0, 0, 0]) as [number, number, number];
@@ -765,6 +769,10 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   // variance kappa sigma^2, does once the level reaches about sqrt(kappa) times the size of the steps (1.49.2, T8: the
   // log-likelihood of lh + 1e6 under ARIMA(0,2,2) was -45.7 for -36.1). There the filter runs on the series less its
   // first observed value. Not below, where the fit is R's; not with a kappa given, which is a prior asked for
+  // (forecastArima asks for a lower ratio of level to steps, FAR_LEVEL: it counts the residuals of the past levels
+  // too, one for each lag of the differences, so the ratio is that over the square root of their number)
+  const counted = (options as { [FAR_LEVEL]?: number })[FAR_LEVEL];
+  const farRatio = counted === undefined ? 1e4 : counted / Math.sqrt(delta.length);
   const firstOf = (z: readonly number[]): number => z.find((v) => !Number.isNaN(v)) ?? 0;
   const filtered = (reg: readonly number[], phi: readonly number[], theta: readonly number[], light = false): FilterResult => {
     const z = residualSeries(reg);
@@ -779,7 +787,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const farLevel = delta.length > 0 && options.kappa === undefined && (() => {
     const z = residualSeries(init.slice(narma)), steps = differenced(z, delta).filter((v) => !Number.isNaN(v));
     const size = Math.sqrt(steps.reduce((a, v) => a + v * v, 0) / steps.length);
-    return size > 0 && Math.abs(firstOf(z)) > 1e4 * size;
+    return size > 0 && Math.abs(firstOf(z)) > farRatio * size;
   })();
   // transformed <-> natural parameters
   const toNatural = (u: readonly number[]): number[] => {
@@ -893,8 +901,29 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
         // inside the invertible region from it (R's optimiser stays at the invertible local optimum, the fixture's
         // first run)
         if (invertible(coefNat)) {
-          const res2 = tightBfgs((u) => { const c = toNatural(full(u)); return invertible(c) ? mlObjectiveNat(c) : Infinity; }, freeOf(toTransformed(coefNat)));
-          coefNat = toNatural(full(res2.par)); code = res2.code;
+          const inside = (u: readonly number[]): number => { const c = toNatural(full(u)); return invertible(c) ? mlObjectiveNat(c) : Infinity; };
+          const start = freeOf(toTransformed(coefNat));
+          try {
+            const res2 = tightBfgs(inside, start);
+            coefNat = toNatural(full(res2.par)); code = res2.code;
+          } catch (e) {
+            // Next to the edge of the region (a seasonal MA near -1: monthly series at a level of some thousands) a
+            // difference of the gradient crosses it, and the next step is not finite (1.49.2, K8). Then the fully free
+            // MA blocks are searched by their partial autocorrelations, which cannot leave the region
+            if (!(e instanceof Error && e.message === "non-finite value supplied by optim")) throw e;
+            const blocks = [{ at: p, size: q }, { at: p + q + P, size: Q }]
+              .filter(({ at, size }) => size > 0 && mask.slice(at, at + size).every(Boolean))
+              .map(({ at, size }) => ({ at: mask.slice(0, at).filter(Boolean).length, size }));
+            const natural = (v: readonly number[]): number[] => {
+              const u = v.slice();
+              for (const { at, size } of blocks) pacfToAr(v.slice(at, at + size).map(Math.tanh)).forEach((a, i) => { u[at + i] = -a; });
+              return u;
+            };
+            const from = start.slice();
+            for (const { at, size } of blocks) arToPacf(start.slice(at, at + size).map((m) => -m)).forEach((r, i) => { from[at + i] = Math.atanh(r); });
+            const res2 = tightBfgs((v) => inside(natural(v)), from);
+            coefNat = toNatural(full(natural(res2.par))); code = res2.code;
+          }
         }
       }
     }

@@ -123,8 +123,10 @@ export function anovaHypotheses(fit: LmerResult, type: HypothesisType): { hypoth
   const descOptions: Parameters<typeof fixedEffectsDescription>[2] = {};
   if (options.contrasts !== undefined) descOptions.contrasts = options.contrasts;
   if (options.levels !== undefined) descOptions.levels = options.levels;
-  // (rows of weight 0 are not in the fit: nor do they count in the hypotheses)
-  if (weights?.some((w) => w === 0)) descOptions.counted = new Set(fit.rows.filter((_, i) => weights[i]! > 0));
+  // Only the rows in the fit count in the hypotheses: not those of weight 0, nor those left out for a missing weight or
+  // offset, which the description (made from the formula's variables) would still take (1.49.2, K7)
+  const counted = weights?.some((w) => w === 0) ? fit.rows.filter((_, i) => weights[i]! > 0) : fit.rows;
+  if (counted.length < (Object.values(data)[0]?.length ?? 0)) descOptions.counted = new Set(counted);
   const desc = fixedEffectsDescription(fit.formula, data, descOptions);
   if (desc.colNames.length !== structure.xColNames.length || desc.colNames.some((c, j) => c !== structure.xColNames[j])) {
     throw new Error("lmerAnova: the columns of the hypotheses differ from the fit's fixed effects");

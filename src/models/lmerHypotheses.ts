@@ -66,7 +66,7 @@ export interface FixedEffectsDescriptionOptions {
   contrasts?: Record<string, DesignContrast>;
   /** The order of the levels of a factor. */
   levels?: LevelsOption;
-  /** The rows of the data (0-based) that count, where the fit has rows of prior weight 0 (default: all) */
+  /** The rows of the data (0-based) that count: those in the fit with a positive weight (default: all) */
   counted?: ReadonlySet<number>;
 }
 
@@ -121,7 +121,8 @@ export function fixedEffectsDescription(formula: string, data: DataFrame, option
   );
   const { terms, frame } = d;
   const { counted } = options;
-  const at = counted === undefined ? undefined : frame.rows.flatMap((row, i) => (counted.has(row) ? [i] : []));
+  const chosen = counted === undefined ? undefined : frame.rows.flatMap((row, i) => (counted.has(row) ? [i] : []));
+  const at = chosen?.length === frame.rows.length ? undefined : chosen;
   const x = at === undefined ? d.x : at.map((i) => d.x[i]!);
   const frameOf = (v: FrameVariable): FrameVariable => {
     if (at === undefined) return v;
