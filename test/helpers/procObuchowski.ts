@@ -20,6 +20,8 @@ export function pRocVar(r: RocResult, spec?: readonly [number, number]): number 
 
 /** pROC's cov(r1, r2, method = "obuchowski") for two curves of one direction on the same subjects */
 export function pRocCov(r1: RocResult, r2: RocResult, spec?: readonly [number, number]): number {
+  // pROC correlates the markers as given, rStats.js negates one of two curves of opposite directions: they differ there
+  if (r1.direction !== r2.direction) throw new Error("pRocCov: curves of one direction only");
   const p1 = pRocFit(r1), p2 = pRocFit(r2);
   const rn = cor(r1.controls, r2.controls) as number, ra = cor(r1.cases, r2.cases) as number;
   return obuchowskiC(p1, p2, rn, ra, r1.controls.length / r1.cases.length, fg(p1, spec), fg(p2, spec)) / r1.cases.length;

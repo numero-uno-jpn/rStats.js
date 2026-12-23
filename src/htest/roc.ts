@@ -692,8 +692,8 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
  *
  * The partial area sums the trapezoids of the points within the limits and interpolates the curve linearly at the
  * limits. With `correct`, it is standardised as McClish (1989): (1 + (A − min)/(max − min))/2, with min the area under
- * the diagonal and max that of the perfect curve between the limits, computed exactly from the counts of the points and
- * rounded once (a curve on the diagonal gives 0.5); below the diagonal that is undefined, an error (pROC: NA with a
+ * the diagonal and max that of the perfect curve between the limits, computed exactly from the counts of the points (of
+ * a smoothed curve, which has no observations, in floating point) and rounded once (a curve on the diagonal gives 0.5); below the diagonal that is undefined, an error (pROC: NA with a
  * warning). Limits outside [0, 1] are an error (pROC: NA).
  *
  * @param curve A curve from {@link roc}.
@@ -731,10 +731,19 @@ export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
   const sp = curve.specificities;
   const [x, y] = focus === "specificity" ? [sp, se] : [[...se].reverse(), [...sp].reverse()];
   let area: number;
-  const n = curve.controls.length;
-  const m = curve.cases.length;
-  if (correct) area = focus === "specificity" ? mcClishExact(x, y, n, m, lo, hi) : mcClishExact(x, y, m, n, lo, hi);
-  else area = partialArea(x, y, lo, hi);
+  if (correct && curve.controls !== undefined) {
+    const n = curve.controls.length;
+    const m = curve.cases.length;
+    area = focus === "specificity" ? mcClishExact(x, y, n, m, lo, hi) : mcClishExact(x, y, m, n, lo, hi);
+  } else {
+    area = partialArea(x, y, lo, hi);
+    // a smoothed curve (smoothRoc) has no observations to count: McClish's map of the area of its points
+    if (correct) {
+      const min = ((hi - lo) * (2 - hi - lo)) / 2;
+      if (area < min) throw new Error("Partial AUC correction not defined for ROC curves below the diagonal.");
+      area = mcClishLinear(area, { lo, hi, focus, correct });
+    }
+  }
   return reported("auc", inheritUsage({ auc: area, partialAuc: [hi, lo], focus, correct, warnings: [] }, [curve]));
 }
 

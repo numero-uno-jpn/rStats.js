@@ -11,3 +11,5 @@
 - tTest, wilcoxTest, ansariTest: "'y' must be a numeric sample, not a string".
 - powerFree1wayTest solving delta: "'power' must be in (sig.level, 1)", "the power cannot be reached".
 - binormal fit (varRoc/covRoc "obuchowski"): "ROC curve not smoothable (not enough points)." also for a flat fit.
+- powerRocTest: "'auc' cannot be given with a curve: the AUC is the curve's"; "'ncases' and 'ncontrols' cannot be given with two curves: the sizes are the curves'".
+- auc (smoothRoc curve, correct): "Partial AUC correction not defined for ROC curves below the diagonal."

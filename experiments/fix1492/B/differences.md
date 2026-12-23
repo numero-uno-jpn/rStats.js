@@ -6,3 +6,5 @@
 - pROC Obuchowski var/cov/power: A, B with the standard deviations exchanged and specificity limits as FPR limits (fixtures tests128, fuzz1351 Croc, guide06; reproduced to 1e-12 by test/helpers/procObuchowski.ts, so R's numbers are explained; no new R run).
 - R power.free1way.test: alternative "less" cannot solve delta (fuzz Bpf #73).
 - polycor polyserial chisq: bins standardised codes (not checked in R).
+- covRoc and powerRocTest, method "obuchowski", curves of opposite directions: pROC correlates the markers as given, so negating one marker changes the sign of the covariance (0.010954 / -0.008094), with a warning; rStats.js negates one of the two (04-roc.out).
+- powerRocTest: `auc` with a curve and `ncases`/`ncontrols` with two curves are errors; pROC ignores them (05-power.out).

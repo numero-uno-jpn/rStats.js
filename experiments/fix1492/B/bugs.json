@@ -106,5 +106,17 @@
   "severity": "medium",
   "area": "htest",
   "en": "powerFree1wayTest could not solve delta for less or mu != 0"
+ },
+ {
+  "item": "htest-3 second reading F3",
+  "severity": "high",
+  "area": "htest",
+  "en": "covRoc/powerRocTest obuchowski: sign of the covariance for curves of opposite directions"
+ },
+ {
+  "item": "htest-3 second reading F6-F8",
+  "severity": "low",
+  "area": "htest",
+  "en": "powerRocTest ignored options; auc of a smoothed curve with partialAuc threw; timeROCConfint dataUsage"
  }
 ]

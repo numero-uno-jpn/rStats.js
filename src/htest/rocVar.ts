@@ -263,7 +263,8 @@ export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocRes
  * The covariance of the (partial) areas under two paired ROC curves (on the same observations). Equivalent to
  * `pROC::cov()` in R. For two `roc` objects it is DeLong's (the covariance of the placements), the bootstrap's (roc.test's
  * paired draws) or Obuchowski's (the binormal fits of both curves and Pearson's correlations of the two predictors
- * within the controls and the cases). Unpaired curves give 0 with pROC's message.
+ * within the controls and the cases, one predictor negated where the curves have opposite directions, so that the
+ * result does not depend on the sign of a marker; pROC's changes sign there). Unpaired curves give 0 with pROC's message.
  *
  * @param roc1 A curve from {@link roc}.
  * @param roc2 A curve from {@link roc} on the same observations.
@@ -338,8 +339,12 @@ export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions 
   } else {
     const p1 = binormalFit(r1);
     const p2 = binormalFit(r2);
-    const rn = cor(r1.controls, r2.controls);
-    const ra = cor(r1.cases, r2.cases);
+    // the binormal fits are those of markers whose cases are higher: where the two curves have opposite directions, one
+    // marker is negated, and so are the correlations. pROC correlates the markers as given, so that its covariance
+    // changes sign (with a warning) when a marker is negated (experiments/fix1492/B/04-roc.R)
+    const sign = r1.direction === r2.direction ? 1 : -1;
+    const rn = sign * (cor(r1.controls, r2.controls) as number);
+    const ra = sign * (cor(r1.cases, r2.cases) as number);
     value = obuchowskiC(p1, p2, rn, ra, n / m, fgOf(p1, spec), fgOf(p2, spec)) / m;
     if (spec?.correct) value *= mcClishScale(spec) ** 2;
   }
@@ -517,7 +522,8 @@ function checkProb(v: number, name: string): void {
  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
  *
  * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the
- * sizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
+ * sizes is an error, as pROC's). `auc` with a curve, and `ncases` or `ncontrols` with two curves, are errors (the
+ * curves give them; pROC ignores them). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
  * curves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full
  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
@@ -572,6 +578,14 @@ export function powerRocTest(
   // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
   const focus = (opts as PowerRocTestOptions | undefined)?.focus;
   if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
+  if (isCurve(a)) {
+    // the AUC of a curve is the curve's, and so are the sizes of two curves: given ones are not ignored (pROC ignores
+    // them; experiments/fix1492/B/05-power.R)
+    const two = isCurve(b);
+    const o = (two ? c : b) as PowerRocTestOptions | undefined;
+    if (o?.auc != null) throw new RangeError("'auc' cannot be given with a curve: the AUC is the curve's");
+    if (two && (o?.ncases != null || o?.ncontrols != null)) throw new RangeError("'ncases' and 'ncontrols' cannot be given with two curves: the sizes are the curves'");
+  }
   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
   if (isCurve(a)) {
     const o = (b ?? {}) as PowerRocTestOptions;

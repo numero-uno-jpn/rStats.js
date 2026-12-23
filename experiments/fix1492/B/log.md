@@ -40,3 +40,10 @@
 - U4 fixed; also "two.sided" searches below mu when the power is not reached above it.
 - Second reading: F1, F9, F6 (sizes) = first reader's, fixed; F5 = S1, fixed for DeLong full AUC.
 - Not done (length limit of the rules): second reading F3, F6 (auc ignored with a curve), F7, F8; htest-2 F1, F2; tamhaneT2Test levels.
+
+## Second agent (again/htest-3, htest-2, again/htest6, stage2 re-read)
+- again/htest-3 F3 (covRoc "obuchowski", opposite directions): fixed (rn, ra negated). R (04-roc.R): pROC gives 0.010954 for a and -0.008094 for -a, with its "different direction" warning; rStats.js had the same numbers without the warning. procObuchowski.ts now refuses two directions.
+- again/htest-3 F6 (auc with a curve; ncases/ncontrols with two curves, silently ignored): fixed, errors. pROC ignores them (05-power.R).
+- F7 (auc of a smoothRoc curve, partialAuc: TypeError): fixed. F8 (timeROCConfint dataUsage without competing risks): fixed.
+- Rerun of verify-roc.mjs on the source: F1 formula = vectors [0.875, 0.75]; F2 obuchowski/bootstrap [1,0.8] 0.004176/0.001886, [0.2,0] 2.9e-6/3.5e-5 (12 observations; each region now has its own value); F3 0.010954281890379917 for a and -a, DeLong 0.0074074074 both. F5 ncases at kappa 0.2/1/10: 2036.4/678.8/373.3. F6 errors / 500 kept. F9 error.
+- 04-roc.out, 05-power.out: R. covRoc "delong" of two directions: pROC warns, covRoc does not (rocTest does); left as it is, the value is right.

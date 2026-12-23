@@ -20,3 +20,7 @@
 - polyserial chisq: categories merged (1021.6 for 13.96 in the review's data) → categories.
 - varRoc/covRoc/rocTest-independent "obuchowski" and powerRocTest: A and B with the standard deviations exchanged; partial areas over the mirrored range → fixed.
 - powerFree1wayTest: delta for "less" or a large mu could not be solved → searched on the right side.
+- covRoc/powerRocTest "obuchowski": two curves of opposite directions gave the covariance with the wrong sign (-0.0081 for 0.0110) → the same as for the negated marker.
+- powerRocTest: auc with a curve, and ncases/ncontrols with two curves, were ignored → errors.
+- auc: partialAuc of a smoothRoc curve threw a TypeError → the area of its points (with correct, McClish's map).
+- timeROCConfint: no dataUsage without competing risks → the fit's.

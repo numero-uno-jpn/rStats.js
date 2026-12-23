@@ -873,7 +873,7 @@ export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOption
   const nSim = naNumber(options.nSim) ?? 2000;
   if (!Number.isInteger(nSim) || nSim < 1) throw new RangeError("'nSim' must be a positive integer");
   const a1 = iidOf(fit, 1);
-  if (!fit.competingRisks) return { times: fit.times, level, auc: intervals([a1], level, nSim)[0]!, warnings: [...fit.warnings] };
+  if (!fit.competingRisks) return inheritUsage({ times: fit.times, level, auc: intervals([a1], level, nSim)[0]!, warnings: [...fit.warnings] }, [fit]);
   const [auc1, auc2] = intervals([a1, iidOf(fit, 2)], level, nSim) as [TimeROCInterval, TimeROCInterval];
   return inheritUsage({ times: fit.times, level, auc1, auc2, warnings: [...fit.warnings] }, [fit]);
 }
