@@ -1,0 +1,776 @@
+// Linear mixed models fitted by REML or maximum likelihood (lme4's lmer): the estimate of θ that minimises the
+// profiled REML criterion or ML deviance, and the fit's results at it (fixed effects and their covariance, σ, the
+// variance components, the conditional modes of the random effects, fitted values, log-likelihood and information
+// criteria).
+//
+// Written for rStats.js (no ported code) from oracle/lmer-behaviour.md (stage 1c, "The fit and its results") and
+// D. Bates, M. Mächler, B. Bolker, S. Walker (2015), "Fitting Linear Mixed-Effects Models Using lme4", Journal of
+// Statistical Software 67(1). The structure comes from src/models/mixedStructure.ts and the criterion with its
+// analytic gradient from src/models/mixedDeviance.ts. The minimiser described below is in src/models/mixedMinimiser.ts
+// (shared with glmer).
+//
+// The criterion does not change when a column of a block T_k changes sign (Λ_θ → Λ_θ D with D = diag(±1) per level,
+// matched by u → D u), so the bounds θ_jj ≥ 0 on the diagonal elements only choose one of equivalent parameter
+// vectors. They are therefore not enforced during the minimisation: θ is minimised without bounds and, at the end,
+// each column whose diagonal element is negative changes sign. This removes the difficulties of the bounds: the
+// last diagonal element of a block is alone in its column, so the criterion is even in it, and 0 is a stationary
+// point that may be a minimum (the optimum on the boundary) or a maximum along it (the optimum just inside, with a
+// concave region between); a method that enforces the bound stops at 0 in both cases (its projected gradient is
+// exactly 0, and L-BFGS-B's first step from θ = 1 lands exactly there in a one-element problem). And a leading
+// diagonal element at 0 with a positive derivative satisfies the bound's optimality conditions without being a
+// minimum of the model: with the elements below it changed in sign (the same model), the derivative is negative.
+//
+// The minimisation is a trust-region Newton method (θ has few elements): at each iteration the Hessian on the free
+// elements from central differences of the analytic gradient (step 1e-4 |θ_j|, at least 1e-6 max(1, max |θ|)), its
+// eigen-decomposition (Jacobi rotations), and the step that minimises the quadratic model within the region: the
+// Newton step when the Hessian is positive definite and the step fits, otherwise a step on the boundary of the region
+// that follows negative curvature where there is some, so that concave regions and stationary points that are not
+// minima are left. The region starts at 0.25 max(1, max |θ|), so that the search stays local (as lme4's does) when
+// the criterion has several minima. A step is accepted when the actual reduction is at least 0.1 of the predicted one;
+// where the values of the criterion are equal to rounding (it can be that flat near 0), the actual reduction is taken
+// from the gradients by the trapezoid rule. Eigenvalues below 1e-6 of the largest count as 0 (flat to the accuracy of
+// the Hessian, as along a set of equivalent minimisers). Convergence: a Newton step below 1e-13 max(1, max |θ|), or
+// steps at rounding level that stop decreasing (with a fresh Hessian), with the gradient below 1e-9 max(1, |criterion|).
+// The Hessian is used again in the next iteration after a Newton step that was accepted with an actual reduction
+// within 0.75 to 1/0.75 of the predicted one and at most half the previous Newton step: the model is still good there,
+// and its 2m evaluations of the gradient are saved while the convergence stays fast.
+//
+// A criterion flat in every free element, to the accuracy of the gradient and of the Hessian (the gradient below
+// 64 eps max(1, |criterion|), the Hessian's eigenvalues below that over its smallest difference step), is converged
+// there: the elements on which it does not depend stay where they are (1.35.0; a Hessian of rounding noise otherwise
+// had steps along its noise until the limit of iterations).
+//
+// At convergence, diagonal elements below 1e-4 max(1, max |θ|) are set to exactly 0 and held there while the others
+// converge again; an element held at 0 is released if the derivative there is not 0 (to rounding), or if the Hessian
+// of all the elements has a direction of negative curvature that moves it (then θ is moved a little along it).
+// lme4's own optimiser (and its convergence warnings) are not reproduced: the result is the exact minimiser, which
+// lme4 approaches to its tolerances.
+//
+// The criterion can have several local minima (crossed terms without a fixed intercept, for example, where one term
+// can take the place of the missing intercept). So the local minimum θ* reached from the initial θ is compared with
+// the boundary points of whole terms (oracle/report-0.14.0-behaviour.md, section 1): for each term whose block is not
+// entirely 0 in θ*, the local minimum started at θ* with that term removed (its whole block set to 0) and held at 0.
+// If the lowest of these is lower than θ*'s criterion by more than 1e-8 max(1, |criterion|), the minimisation starts
+// again from it with every element free, and the comparison is repeated; otherwise θ* is the estimate (at most 50
+// restarts). Only whole terms are removed, one at a time.
+//
+// The penalised least-squares problem is linear in y: y − X β₀ for any β₀ gives the same criterion, residuals,
+// random effects and derivatives, and β̂ − β₀. So the fit works with y − X β₀, β₀ the least-squares coefficients of y
+// on X, and adds β₀ back to the fixed effects: with a response of large mean, the rounding error of the fixed effects
+// from the normal equations would otherwise be large next to the residuals, and the criterion noisy. If y − X β₀ is
+// 0 (to 1e-12 max |y|), the criterion is −∞ for every θ and there is no estimate: an error.
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
+import { ldexp, ldexpAll } from "../internal/summary.js";
+import { qr, qrCoef, qrQy } from "../linalg/qr.js";
+import { profiledDeviance } from "./mixedDeviance.js";
+import { mixedModelStructure } from "./mixedStructure.js";
+import { LMER_SETTINGS, minimiseWithRestarts } from "./mixedMinimiser.js";
+import { reported } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
+import { withNaAction } from "./naAction.js";
+import { withoutNaAction } from "./naAction.js";
+import { formulaMissing } from "./naFail.js";
+import { parseFormula } from "./formula.js";
+import { withSubset } from "./mixedSubset.js";
+import { controlSettings } from "./mixedControl.js";
+import { rowValues } from "./glmerStructure.js";
+import { withGroups } from "../internal/dataUsage.js";
+// Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
+const LMER_KEYS = /* @__PURE__ */ new Set([
+    "REML", "contrasts", "levels", "weights", "offset", "subset", "control", "start", "naAction",
+]);
+const LMER_CONTROL_KEYS = /* @__PURE__ */ new Set([
+    "optimizer", "restart_edge", "boundary.tol", "calc.derivs", "use.last.params", "sparseX", "standardize.X",
+    "autoscale", "check.nobs.vs.rankZ", "check.nobs.vs.nlev", "check.nlev.gtreq.5", "check.nlev.gtr.1",
+    "check.nobs.vs.nRE", "check.rankX", "check.scaleX", "check.formula.LHS", "check.conv.nobsmax", "check.conv.nparmax",
+    "check.conv.grad", "check.conv.hess", "check.conv.singular", "optCtrl", "mod.type", "tolPwrss", "compDev",
+    "nAGQ0initStep", "check.response.not.const",
+]);
+const LMER_CONTROL_CHECK_CONV_SINGULAR_KEYS = ["action", "tol"];
+const LMER_START_KEYS = ["theta"];
+/**
+ * The response is fitted exactly by the fixed effects when its least-squares residuals are below this × max |y|: a
+ * few times the rounding error of the residuals, so that a response with a large mean and a small spread (around
+ * 1e12 with residuals of 0.1, say) is not taken for an exact fit. (64 eps rejected 1e16 plus values 0 to 180, whose
+ * residuals of about 90 are 40 ulps; issue #12)
+ */
+const EXACT_FIT = 16 * Number.EPSILON;
+const EXACT_FIT_ERROR = "lmer: the response is fitted exactly by the fixed effects (a constant response, for example), so the residual variance is 0";
+const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
+const UNBOUNDED_ERROR = "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
+const Z_SCALE_ERROR = "lmer: the estimate of theta overflows in the units of the data (a column of a random-effects term is beyond 2^±500 in size, and theta is minimised on it rescaled): rescale that predictor";
+/**
+ * The columns of the blocks T_k as lists of θ indices, the diagonal element first: changing the sign of a column
+ * leaves the criterion unchanged (Λ_θ → Λ_θ D with D = diag(±1) per level, matched by u → D u)
+ */
+export function columnsOfTheta(s) {
+    const out = [];
+    for (const t of s.terms) {
+        const nc = t.columns.length;
+        let k = t.thetaOffset;
+        for (let c = 0; c < nc; c++) {
+            const column = [];
+            for (let i = c; i < nc; i++)
+                column.push(k++);
+            out.push(column);
+        }
+    }
+    return out;
+}
+/** The criterion and its gradient from the sparse {@link profiledDeviance} */
+const sparseCriterion = (s, theta, reml) => {
+    const r = profiledDeviance(s, theta, reml, { gradient: true });
+    return { f: r.deviance, g: r.gradient };
+};
+/** The minimisation problem of lmer's criterion over θ (src/models/mixedMinimiser.ts) */
+function lmerProblem(s, reml, criterion) {
+    return {
+        evaluate: (theta) => criterion(s, theta, reml),
+        diagonal: s.lower.map((b) => b === 0),
+        columns: columnsOfTheta(s),
+        settings: LMER_SETTINGS,
+        rejectNonFinite: false,
+        failure: OPTIMISATION_FAILED,
+    };
+}
+/**
+ * The estimate of θ: the local minimum reached from the initial θ, then compared with the local minima reached from
+ * its boundary points with one whole term removed (see the header); a clearly better one is the start of a new local
+ * minimisation, until none is.
+ */
+/**
+ * The exponent e_k of 2 of each element of θ (internal; issue #11): that of the largest |value| of the column of Z of
+ * its row in the term (over the levels). With the columns of Z divided by c_i = 2^e_i, Λ' = C Λ: θ'_k = c_i θ_k, the
+ * blocks stay lower triangular with the same signs, and the model (and its criterion) is the same
+ */
+export function thetaColumnExponents(s) {
+    const theta = new Array(s.theta.length).fill(0);
+    const z = new Array(s.z.length).fill(0);
+    for (const t of s.terms) {
+        const nc = t.columns.length;
+        const levels = s.groups[t.group].levels.length;
+        const e = Array.from({ length: nc }, (_, i) => {
+            let top = 0;
+            for (let l = 0; l < levels; l++)
+                for (const v of s.z[t.zOffset + l * nc + i].values)
+                    top = Math.max(top, Math.abs(v));
+            return top > 0 && Number.isFinite(top) ? Math.floor(Math.log2(top)) : 0;
+        });
+        for (let l = 0; l < levels; l++)
+            for (let i = 0; i < nc; i++)
+                z[t.zOffset + l * nc + i] = e[i];
+        let k = t.thetaOffset;
+        for (let j = 0; j < nc; j++)
+            for (let i = j; i < nc; i++)
+                theta[k++] = e[i];
+    }
+    return { theta, z };
+}
+/** The structure with the columns of Z divided by 2^e (thetaColumnExponents): both Z and the terms' left-hand side
+ * matrices, from which the criterion forms its products */
+function zColumnsScaled(s, e) {
+    return {
+        ...s,
+        z: s.z.map((col, j) => ({ rows: col.rows, values: col.values.map((v) => ldexp(v, -e.z[j])) })),
+        terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row) => row.map((v, i) => ldexp(v, -e.z[t.zOffset + i]))) })),
+    };
+}
+/**
+ * The minimiser over θ, computed on Z with its columns divided by powers of 2 (thetaColumnExponents) and returned in
+ * the units of the given Z: a column of x times 1e6 (or 1e-5) made θ of the slope 1e-6 (1e5) and the minimisation, whose
+ * steps and tolerances do not tell the elements apart, failed (issue #11; lme4 stops elsewhere with a warning)
+ */
+function minimiseCriterionScaled(s, reml, criterion, extraStart, userStart = false) {
+    const e = thetaColumnExponents(s);
+    if (e.z.every((v) => v === 0)) {
+        const first = minimiseCriterion(s, reml, criterion);
+        return (extraStart === undefined ? first : fromExtraStart(first, () => minimiseCriterion(s, reml, criterion, extraStart))).theta;
+    }
+    const scaled = zColumnsScaled(s, e);
+    // (a start given in the units of the data: the same point on Z rescaled, θ' = 2^e θ)
+    let best = userStart ? minimiseCriterion(scaled, reml, criterion, s.theta.map((v, k) => ldexp(v, e.theta[k]))) : minimiseCriterion(scaled, reml, criterion);
+    // A minimiser on the boundary (a diagonal element 0) can be a local minimum of its own, with a lower one inside that
+    // the start in the units of the data (θ = 1, lme4's start) leads to: y ~ x + (x || S) with the intercept's term at 0
+    // (1.34.1, BUG-emmixed-15). Then the minimisation from that start too, kept if clearly lower (as the restarts); a
+    // failure there (the scales that made the scaled minimisation necessary, issue #11) leaves the first
+    if (best.theta.some((v, j) => v === 0 && s.lower[j] === 0)) {
+        try {
+            const other = minimiseCriterion(scaled, reml, criterion, s.theta.map((v, k) => ldexp(v, e.theta[k])));
+            if (other.f < best.f - 1e-8 * Math.max(1, Math.abs(best.f)))
+                best = other;
+        }
+        catch {
+            // (the first minimiser stands)
+        }
+    }
+    if (extraStart !== undefined)
+        best = fromExtraStart(best, () => minimiseCriterion(scaled, reml, criterion, extraStart.map((v, k) => ldexp(v, e.theta[k]))));
+    return best.theta.map((v, k) => ldexp(v, -e.theta[k]));
+}
+/** The starting θ of lmer's `start` (lme4's: a vector, or a list with theta only), checked; undefined without one */
+function startTheta(start, k) {
+    if (start === undefined)
+        return undefined;
+    let theta = start;
+    if (typeof start === "object" && start !== null && !Array.isArray(start) && !(start instanceof Float64Array)) {
+        const bad = Object.keys(start).find((key) => key !== "theta");
+        // (R: "'start' has invalid names "fixef"": lmer's fixed effects are profiled out, not started)
+        if (bad !== undefined)
+            throw new RangeError(`'start' has invalid names "${bad}"`);
+        theta = start.theta;
+        if (theta === undefined)
+            return undefined;
+    }
+    if (!Array.isArray(theta) && !(theta instanceof Float64Array))
+        throw new TypeError("start must be an array of numbers or { theta: [...] }");
+    const values = Array.from(theta, (v) => {
+        if (typeof v !== "number" || !Number.isFinite(v))
+            throw new TypeError("start.theta must be an array of finite numbers");
+        return v;
+    });
+    if (values.length !== k)
+        throw new RangeError(`start.theta must have ${k} value${k === 1 ? "" : "s"} (one per element of theta), not ${values.length}`);
+    return values;
+}
+/**
+ * The minimisation from a further start (internal: confintLmer's ML refit of a REML fit starts there from the REML
+ * estimate too, 1.35.1 P3j): kept where its criterion is clearly lower than the first one's, as the restarts above; a
+ * failure there leaves the first
+ */
+function fromExtraStart(first, other) {
+    try {
+        const o = other();
+        return o.f < first.f - 1e-8 * Math.max(1, Math.abs(first.f)) ? o : first;
+    }
+    catch {
+        return first;
+    }
+}
+function minimiseCriterion(s, reml, criterion, start) {
+    /** The θ indices of each term's block (its whole lower triangle) */
+    const blocks = s.terms.map((t) => {
+        const nc = t.columns.length;
+        return Array.from({ length: (nc * (nc + 1)) / 2 }, (_, i) => t.thetaOffset + i);
+    });
+    return minimiseWithRestarts(lmerProblem(s, reml, criterion), start ?? s.theta, blocks);
+}
+/**
+ * The first option check of lmer and of lmerTest's functions (internal; oracle/report-0.14.0-behaviour.md, section
+ * 3): `options` must be an object when given (not null, not an array), and none of its own keys, in order, among those
+ * of R that are not supported (the first gives an Error naming it). A key whose value is `undefined` counts as given.
+ * The unknown keys are checked after it (a RangeError of checkOptions, generated by scripts/option-keys.mjs, which
+ * keeps a first statement calling this function before its checks).
+ */
+export function checkLmerOptions(fn, options, unsupported) {
+    if (options === undefined)
+        return;
+    if (typeof options !== "object" || options === null || Array.isArray(options))
+        throw new TypeError("options must be an object");
+    const notSupported = Object.keys(options).find((k) => unsupported.includes(k));
+    if (notSupported !== undefined)
+        throw new Error(`${fn}: argument '${notSupported}' is not supported`);
+}
+/**
+ * A logical option as R's conditions take it (internal): `undefined` gives the default, a boolean itself, a number
+ * other than NaN `false` for 0 and `true` otherwise; `null` and anything else are TypeErrors.
+ */
+export function logicalOption(value, defaultValue) {
+    if (value === undefined)
+        return defaultValue;
+    if (typeof value === "boolean")
+        return value;
+    if (typeof value === "number" && !Number.isNaN(value))
+        return value !== 0;
+    if (value === null)
+        throw new TypeError("argument is of length zero");
+    throw new TypeError("argument is not interpretable as logical");
+}
+const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
+/**
+ * Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the
+ * quantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,
+ * `ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.
+ *
+ * The formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level
+ * of `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and
+ * `a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a
+ * message). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`
+ * lists those used; see `naAction`), and `subset` restricts the data first. Prior `weights` make the residual variance
+ * of row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a
+ * row of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its
+ * checks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`
+ * the starting θ.
+ *
+ * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate
+ * is the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
+ * differ in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.
+ * Elements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group
+ * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
+ * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
+ * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
+ * depends on the case, or at a local minimum on the boundary). A criterion that does not depend on θ (REML with one
+ * residual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
+ * the units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
+ *
+ * The functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need
+ * the object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the
+ * internal values they use and is a TypeError. The fields of a copy keep their values.
+ *
+ * @param formula A formula such as `"Reaction ~ Days + (Days | Subject)"`.
+ * @param data The data frame: an object of columns.
+ * @param options `REML`, `weights`, `offset`, `subset`, `control`, `start`, `naAction`, and `contrasts` and `levels`
+ *   as in {@link lm} (see {@link LmerOptions} for the keys accepted).
+ *
+ * @example
+ * ```ts
+ * // R: lme4::lmer(y ~ 1 + (1 | g), data)
+ * const fit = lmer("y ~ 1 + (1 | g)", {
+ *   y: [9.8, 10.4, 10.1, 12.3, 12.9, 12.0, 8.1, 7.6, 8.4],
+ *   g: ["a", "a", "a", "b", "b", "b", "c", "c", "c"],
+ * });
+ * fit.fixef;           // [10.177778]
+ * fit.sigma;           // 0.39299
+ * fit.varCorr[0].sd;   // [2.1726]
+ * fit.ranef[0].levels; // ["a", "b", "c"]
+ * fit.ranef[0].values; // [[-0.076939], [2.1982], [-2.1213]]
+ * fit.REMLcrit;        // 19.015
+ * ```
+ *
+ * @category Mixed models
+ */
+export function lmer(formula, data, options) {
+    checkLmerOptions("lmer", options, LMER_UNSUPPORTED);
+    checkOptions(options, LMER_KEYS, "lmer"); // generated: option-keys.mjs
+    checkOptions(nestedOptions(options, "control"), LMER_CONTROL_KEYS, "lmer", "control"); // generated: option-keys.mjs
+    checkOptions(nestedOptions(options, "control.check.conv.singular"), LMER_CONTROL_CHECK_CONV_SINGULAR_KEYS, "lmer", "control.check.conv.singular"); // generated: option-keys.mjs
+    checkOptions(nestedOptions(options, "start"), LMER_START_KEYS, "lmer", "start"); // generated: option-keys.mjs
+    options = naOptions(options, ["start"]); // generated: na-normalize.mjs
+    ({ data, options } = withSubset(data, options, "lmer"));
+    // (dataUsage, 1.46.0: one part per grouping factor, its levels left out with all their rows, as R's ngrps)
+    const fit = withNaAction(() => lmerFit(formula, data, withoutNaAction(options)), options, data, "lmer", undefined, (u) => formulaMissing(formula, data, u, options?.weights));
+    return withGroups(fit, data, fit.ranef.map((r) => r.group));
+}
+function lmerFit(formula, data, options) {
+    return reported("lmer", lmerWithCriterion(formula, data, options, sparseCriterion));
+}
+/**
+ * The internals of every result returned by {@link lmer} (and {@link lmerWithCriterion}), kept with the result object
+ * itself (attachState: not enumerable, not in a copy `{ ...fit }` or JSON). Not a field: they hold the criterion (a
+ * function), the data object given (compared by identity) and the model's structure, large and not plain data.
+ */
+const INTERNALS = "lmerInternals";
+/**
+ * The internals of a fit (see {@link LmerInternals}). Internal. Throws a TypeError for an object that is not a result
+ * returned by {@link lmer}.
+ */
+export function lmerInternals(fit) {
+    const internals = typeof fit === "object" && fit !== null ? stateOf(fit, INTERNALS) : undefined;
+    if (internals === undefined)
+        throw new TypeError("fit must be a result returned by lmer (not a copy of one)");
+    return internals;
+}
+/**
+ * The exponent of 2 of each column of X whose largest |value| is beyond 2^±500, where the cross-products of X overflow
+ * or underflow; 0 for the other columns (internal: lmer's standard errors and lmerTest's quantities)
+ */
+export function extremeColumnExponents(x, p) {
+    return Array.from({ length: p }, (_, k) => {
+        let top = 0;
+        for (const row of x)
+            top = Math.max(top, Math.abs(row[k]));
+        return top > 2 ** 500 || (top > 0 && top < 2 ** -500) ? Math.floor(Math.log2(top)) : 0;
+    });
+}
+/**
+ * An orthonormal basis (n × p, by rows) of the column space of X (rank p; Householder QR, Q's first p columns) when its
+ * columns are nearly collinear: some |R_kk| below 1e-2 of the norm of its column (whatever the columns' units: an
+ * intercept with 1000 + N(0, 1) is 1e-3, R_X'R_X loses six digits). Otherwise X itself (the fits of other data are
+ * unchanged, bit for bit)
+ */
+function minimisationColumns(x, p) {
+    const x0 = x;
+    if (p < 2)
+        return x0;
+    const q = qr(x0);
+    const collinear = q.pivot.slice(0, p).some((col, k) => {
+        const norm = Math.hypot(...x.map((row) => row[col]));
+        return Math.abs(q.qr[k][k]) < 1e-2 * norm;
+    });
+    return collinear ? qrQy(q, x.map((_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : 0)))) : x0;
+}
+/** The weights and offset options as values over the rows of the data (glmer's rules, src/models/glmerStructure.ts) */
+function priorValues(formula, data, options) {
+    if (options.weights === undefined && options.offset === undefined)
+        return {};
+    if (typeof data !== "object" || data === null)
+        throw new TypeError("data must be an object of columns");
+    const parsed = parseFormula(formula, false, true, false);
+    const firstColumn = parsed.response !== undefined && Object.hasOwn(data, parsed.response) ? data[parsed.response] : Object.values(data)[0];
+    const nAll = firstColumn?.length ?? 0;
+    const weightsAll = options.weights === undefined ? undefined : rowValues(options.weights, data, nAll, "weights");
+    const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset, data, nAll, "offset");
+    // (R's message, before the model frame's own for negative weights)
+    if (weightsAll?.some((w) => w < 0))
+        throw new RangeError("all(weights >= 0) is not TRUE");
+    return { ...(weightsAll === undefined ? {} : { weightsAll }), ...(offsetAll === undefined ? {} : { offsetAll }) };
+}
+/**
+ * The whitened structure of a weighted lmer, with its offset subtracted (internal): with w_i the prior weight and o_i
+ * the offset of row i, y'_i = √w_i (y_i − o_i) and the rows of X, Z and the terms' left-hand sides times √w_i. The
+ * model y = o + Xβ + Zb + ε, Var(ε_i) = σ² / w_i, is then y' = X'β + Z'b + ε' with Var(ε') = σ² I: the same β̂, b̂, θ̂
+ * and σ̂, and every derivative of the criterion (lmerTest's, Kenward-Roger's) is that of the weighted model. The
+ * log-likelihood of y is that of y' plus ½ Σ log w_i (the Jacobian; lme4 includes it: its log-likelihood does not
+ * change when every weight is doubled, experiments/w148/b3/01-lmer-weights.txt). Without weights and offset (or with
+ * weights all 1 and no offset) the structure is returned as it is, and the fit is unchanged bit for bit.
+ */
+function weightedStructure(s, prior) {
+    const rows = s.rows;
+    let offset = prior.offsetAll === undefined ? undefined : rows.map((i) => prior.offsetAll[i]);
+    // offset() terms of the formula add to the offset argument (as R's)
+    if (s.formulaOffset !== undefined)
+        offset = s.formulaOffset.map((o, i) => o + (offset?.[i] ?? 0));
+    // (an infinite offset or weight: errors, as glmer's)
+    if (offset?.some((v) => !Number.isFinite(v)))
+        throw new RangeError("the offset must be finite");
+    const weights = prior.weightsAll === undefined ? undefined : rows.map((i) => prior.weightsAll[i]);
+    if (weights?.some((v) => v < 0))
+        throw new RangeError("all(weights >= 0) is not TRUE");
+    if (weights?.some((v) => !Number.isFinite(v)))
+        throw new RangeError("non-finite weights not allowed");
+    const unit = weights === undefined || weights.every((w) => w === 1);
+    if (unit && offset === undefined)
+        return { structure: s, weights, offset };
+    const y = offset === undefined ? s.y : s.y.map((v, i) => v - offset[i]);
+    if (unit)
+        return { structure: { ...s, y }, weights, offset };
+    const root = weights.map(Math.sqrt);
+    const zeros = weights.reduce((c, w) => c + (w === 0 ? 1 : 0), 0);
+    const structure = {
+        ...s,
+        y: y.map((v, i) => v * root[i]),
+        x: s.x.map((row, i) => row.map((v) => v * root[i])),
+        z: s.z.map((col) => ({ rows: col.rows, values: col.values.map((v, k) => v * root[col.rows[k]]) })),
+        terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row, i) => row.map((v) => v * root[i])) })),
+        ...(zeros > 0 ? { nObs: rows.length - zeros } : {}),
+    };
+    return { structure, weights, offset };
+}
+/**
+ * The structure without its rows of prior weight 0 (internal: Kenward-Roger's V, where a row of zeros would be an
+ * observation of the residual variance; the groups and their levels are kept). The structure itself when it has none.
+ */
+export function withoutZeroWeightRows(s, weights) {
+    if (weights === undefined || !weights.some((w) => w === 0))
+        return s;
+    const keep = weights.flatMap((w, i) => (w === 0 ? [] : [i]));
+    const index = new Map(keep.map((i, k) => [i, k]));
+    const { nObs: _, ...rest } = s;
+    return {
+        ...rest,
+        rows: keep.map((i) => s.rows[i]),
+        y: keep.map((i) => s.y[i]),
+        x: keep.map((i) => s.x[i]),
+        z: s.z.map((col) => {
+            const rows = [];
+            const values = [];
+            col.rows.forEach((r, k) => {
+                const at = index.get(r);
+                if (at !== undefined) {
+                    rows.push(at);
+                    values.push(col.values[k]);
+                }
+            });
+            return { rows, values };
+        }),
+        terms: s.terms.map((t) => ({ ...t, matrix: keep.map((i) => t.matrix[i]) })),
+        groups: s.groups.map((g) => ({ ...g, codes: keep.map((i) => g.codes[i]) })),
+    };
+}
+/**
+ * {@link lmer} with the criterion and its gradient given (internal: not exported from the package). The regression
+ * test of the sparse computation fits with the dense reference implementation through it. `extraStart`: θ from which
+ * the criterion is minimised too, the lower minimum kept (confintLmer's ML refit of a REML fit, from the REML θ̂).
+ */
+export function lmerWithCriterion(formula, data, options, criterion, extraStart) {
+    const given = options ?? {};
+    const reml = logicalOption(given.REML, true);
+    options = { ...given, REML: reml };
+    const modelOptions = {};
+    if (options.contrasts !== undefined)
+        modelOptions.contrasts = options.contrasts;
+    if (options.levels !== undefined)
+        modelOptions.levels = options.levels;
+    const control = controlSettings(options.control, "lmer");
+    const prior = priorValues(formula, data, options);
+    const unweighted = mixedModelStructure(formula, data, { ...modelOptions, checks: control.checks, ...(prior.weightsAll === undefined ? {} : { dropMask: prior.weightsAll }), ...(prior.offsetAll === undefined ? {} : { missingIn: { "(offset)": prior.offsetAll } }) });
+    // as R (#297: an infinite response passed the exact-fit check below as Infinity <= Infinity, or failed inside the QR)
+    if (unweighted.y.some((v) => !Number.isFinite(v)))
+        throw new RangeError("NA/NaN/Inf in 'y'");
+    const { structure: original, weights, offset } = weightedStructure(unweighted, prior);
+    // (a row of weight 0 has no information: it is left out of n here, and of Σ log w below; the rows of the system
+    // keep it, as rows of zeros)
+    const nAll = original.y.length;
+    const n = weights === undefined ? nAll : weights.reduce((c, w) => c + (w > 0 ? 1 : 0), 0);
+    const p = original.xColNames.length;
+    // β₀, the least-squares coefficients of y on X, and the residuals y − X β₀ (see the header)
+    const beta0 = p === 0 ? [] : qrCoef(qr(original.x), original.y);
+    const yc = original.y.map((y, i) => y - original.x[i].reduce((sum, v, k) => sum + v * beta0[k], 0));
+    // a response in the column space of X: the criterion is −∞ for every θ (no estimate)
+    const maxAbs = (v) => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+    const ycMax = maxAbs(yc);
+    if (ycMax <= EXACT_FIT * maxAbs(original.y))
+        throw new Error(EXACT_FIT_ERROR);
+    const s = { ...original, y: yc };
+    // A response whose squares overflow or underflow (|y − X β₀| beyond 2^±500; 1e200 made the penalised sum of squares
+    // Infinity and the minimisation fail, R's sigma Inf) is fitted divided by 2^ky (exact): θ does not depend on it, and
+    // β, b, σ and the residuals scale back by 2^ky, the variances by 4^ky, the criteria shift by 2 n ky log 2. Otherwise
+    // ky = 0 and nothing changes (issue #9)
+    const ky = ycMax > 2 ** 500 || ycMax < 2 ** -500 ? Math.floor(Math.log2(ycMax)) : 0;
+    const sResponse = ky === 0 ? s : { ...s, y: ldexpAll(yc, -ky) };
+    // Columns of X beyond 2^±500 (predictors times 1e160 or 1e-160: X'X overflowed to NaN in the minimiser, or was
+    // subnormal and lost its digits, and (R_X'R_X)⁻¹ overflowed) are divided by their powers of 2 (exact; as Z's columns
+    // in issue #11): θ does not depend on it, β_k scales back by 2^-f_k, vcov by 2^(-f_a - f_b), and the REML criterion
+    // shifts by 2 Σ f log 2 (log det R_X'R_X). Otherwise f = 0 and nothing changes
+    const xScale = extremeColumnExponents(s.x, p);
+    const xScaled = xScale.some((e) => e !== 0);
+    const sScaled = xScaled ? { ...sResponse, x: sResponse.x.map((row) => row.map((v, k) => ldexp(v, -xScale[k]))) } : sResponse;
+    // With nearly collinear columns of X (an intercept and a covariate of 1000 + N(0, 1), whose R_X loses six digits to
+    // cancellation) the criterion's gradient was noisy above the convergence tolerance and the minimisation failed (1.34.1,
+    // BUG-emmixed-6: lme4 fits). θ is then minimised with X replaced by an orthonormal basis Q of its columns (X = Q R): the
+    // profiled ML deviance depends on X through its column space only and the REML criterion shifts by the constant
+    // log det(R'R), so the minimiser is the same. The results below are computed at θ̂ with X itself
+    const start = startTheta(options.start, s.theta.length);
+    const sStart = start === undefined ? sScaled : { ...sScaled, theta: start };
+    // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
+    // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
+    // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without
+    // one. An error, as for a response fitted exactly by the fixed effects (design rule 1; 1.34.0,
+    // experiments/check134-X3b-log.md): the criterion at the diagonal elements of theta 1e8 below the one found
+    const criterionAt = (t) => {
+        const e = profiledDeviance(sScaled, t, reml);
+        return reml ? e.logDetL + e.logDetRX + (n - p) * Math.log(e.prss) : e.logDetL + n * Math.log(e.prss);
+    };
+    const thetaLarge = s.theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
+    let large = Infinity;
+    let mid = Infinity;
+    const below = (v) => large < v - 1e-6 * Math.max(1, Math.abs(v)) && mid < v - 1e-6 * Math.max(1, Math.abs(v));
+    try {
+        // (at θ 1e6 where the factorisation at 1e8 fails in double: ML on 5 rows of y ~ A + x + (1 | S), whose deviance falls
+        // from 8.2 at 1e4 to -10.2 at 1e6; 1.48.0 B3b)
+        try {
+            large = criterionAt(thetaLarge);
+        }
+        catch {
+            large = criterionAt(s.theta.map((_, j) => (s.lower[j] === 0 ? 1e6 : 0)));
+        }
+        // (and at θ 1e4 below it too: a criterion that does not depend on θ (REML with n − p = 1, D1551; the columns of Z
+        // within those of X) carries the rounding of θ 1e8, which came out 0.25 below the one found on 6 rows of
+        // y ~ A + B + x + (1 | S) and 2e-4 below on 5 rows of y ~ A * B + (1 | S), while at θ 1e4 it is the one found to
+        // 1e-9: the fits were this error where lme4 fits; 1.48.0 B3b, experiments/w148/b3b/log.md)
+        mid = criterionAt(s.theta.map((_, j) => (s.lower[j] === 0 ? 1e4 : 0)));
+    }
+    catch {
+        // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
+    }
+    let theta;
+    try {
+        theta = minimiseCriterionScaled({ ...sStart, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart, start !== undefined);
+    }
+    catch (err) {
+        // (the minimiser followed the criterion towards θ = ∞ and stopped there without converging: the same case as
+        // below, said as such. y ~ x1 + x2 + (1 | g) on 4 rows of 2 groups under ML: y is fitted exactly by the fixed
+        // effects and g; lme4 ends at θ 94953 with σ 6e-6 and convergence warnings, experiments/w148/b3/13-ml-four-rows.txt)
+        if (err.message === OPTIMISATION_FAILED) {
+            let atStart = Infinity;
+            try {
+                atStart = criterionAt(sStart.theta);
+            }
+            catch {
+                // (no evidence)
+            }
+            if (below(atStart))
+                throw new Error(UNBOUNDED_ERROR);
+        }
+        throw err;
+    }
+    // A column of Z beyond 2^±500 (a random slope on x near 4e-306, constant there, 1.35.1 NEW-mpost-4): θ is minimised
+    // on Z rescaled (minimiseCriterionScaled), but in the units of the data an element of θ near 2^±1000 overflows in
+    // Λ'Z'ZΛ (θ² Infinity times x² 0) and the factorisation failed with an internal message. The fit and the functions
+    // that take it (lmerTest, confint, predict) work in the data's units, so an error that says so (lme4 returns its
+    // start with convergence warnings there)
+    let found;
+    try {
+        found = criterionAt(theta);
+    }
+    catch (err) {
+        if (thetaColumnExponents(sScaled).z.some((e) => Math.abs(e) > 500))
+            throw new RangeError(Z_SCALE_ERROR);
+        throw err;
+    }
+    if (below(found))
+        throw new Error(UNBOUNDED_ERROR);
+    // With a column of Z beyond 2^±500 (whose θ was minimised on Z rescaled) the solution at θ̂ on Z rescaled too, the
+    // random effects scaled back (b = b' / 2^e; the criterion, β and (R_X'R_X)⁻¹ are the same): in the units of the data
+    // Z'Z of a column of 1e-301 is subnormal or 0 next to θ² of 1e600, and the deviance came out wrong (y ~ 1 + (x | S)
+    // with x a constant of 2^-1000: 19.56 for the REML criterion of 19.909, 71.13 for the ML deviance of 19.80;
+    // experiments/w147/w1num/c5-tiny2.mts). Otherwise, as before, in the units of the data
+    const ze = thetaColumnExponents(sScaled);
+    const zExtreme = ze.z.some((v) => Math.abs(v) > 500);
+    const r0 = zExtreme
+        ? profiledDeviance(zColumnsScaled(sScaled, ze), theta.map((v, k) => ldexp(v, ze.theta[k])), reml, { rxInverse: true })
+        : profiledDeviance(sScaled, theta, reml, { rxInverse: true });
+    const r = zExtreme ? { ...r0, b: r0.b.map((v, j) => ldexp(v, -ze.z[j])) } : r0;
+    const up = (v) => ldexp(v, ky);
+    const fixef = r.beta.map((b, k) => (xScaled ? ldexp(up(b), -xScale[k]) : up(b)) + beta0[k]);
+    const twoPi = 2 * Math.PI;
+    const logScale = 2 * ky * Math.LN2;
+    const logDetRX = xScaled ? r.logDetRX + 2 * xScale.reduce((a, b) => a + b, 0) * Math.LN2 : r.logDetRX;
+    // (prior weights: −2 log L of y is that of the whitened response less Σ log w_i, over the rows of positive weight)
+    const logWeights = weights === undefined ? 0 : weights.reduce((a, w) => (w > 0 ? a + Math.log(w) : a), 0);
+    const deviance = r.logDetL + n * (1 + Math.log((twoPi * r.prss) / n) + logScale) - logWeights;
+    const REMLcrit = r.logDetL + logDetRX + (n - p) * (1 + Math.log((twoPi * r.prss) / (n - p)) + logScale) - logWeights;
+    // (σ² of the scaled response; the variances below are 4^ky times what is formed from it)
+    const sigma2 = r.prss / (reml ? n - p : n);
+    const sigma = up(Math.sqrt(sigma2));
+    // (an entry of vcov may overflow where the standard error does not)
+    const vcov = r.rxInverse.map((row, a) => row.map((v, b) => ldexp(sigma2 * v, 2 * ky - (xScaled ? xScale[a] + xScale[b] : 0))));
+    const stdError = r.rxInverse.map((row, i) => (xScaled ? ldexp(up(Math.sqrt(sigma2 * row[i])), -xScale[i]) : up(Math.sqrt(sigma2 * row[i]))));
+    // (a standard error of 0 gives ±Infinity or NaN, as R's division does: not guarded on purpose)
+    const tValue = fixef.map((b, i) => b / stdError[i]);
+    // the blocks T_k and the variance components
+    const varCorr = s.terms.map((term) => {
+        const nc = term.columns.length;
+        const t = Array.from({ length: nc }, () => new Array(nc).fill(0));
+        let k = term.thetaOffset;
+        for (let j = 0; j < nc; j++)
+            for (let i = j; i < nc; i++)
+                t[i][j] = theta[k++];
+        if (zExtreme) {
+            // (a column of Z beyond 2^±500: its row of T near 2^±1000, whose squares overflow or underflow; the standard
+            // deviations from the rows' norms and the correlations from the rows divided by them, the bits of the form
+            // below aside; it gave the slope's SD Infinity and its correlation 0 for -1, experiments/w147/w1num/c5-tiny3.mts)
+            const norms = t.map((ti) => {
+                const m = ti.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+                return m === 0 ? 0 : m * Math.sqrt(ti.reduce((a, v) => a + (v / m) ** 2, 0));
+            });
+            const units = t.map((ti, i) => ti.map((v) => v / norms[i]));
+            const sd = norms.map((v) => up(Math.sqrt(sigma2) * v));
+            const corr = units.map((ui, i) => units.map((uj, j) => (i === j ? 1 : ui.reduce((a, v, m) => a + v * uj[m], 0))));
+            return { group: s.groups[term.group].name, columns: [...term.columns], sd, corr };
+        }
+        const covScaled = t.map((ti) => t.map((tj) => sigma2 * ti.reduce((sum, v, m) => sum + v * tj[m], 0)));
+        const sdScaled = covScaled.map((row, i) => Math.sqrt(row[i]));
+        const sd = sdScaled.map(up);
+        // (a column with variance 0 has the correlations 0/0 = NaN with the others, as lme4's VarCorr: not a bug)
+        const corr = covScaled.map((row, i) => row.map((v, j) => (i === j ? 1 : v / (sdScaled[i] * sdScaled[j]))));
+        return { group: s.groups[term.group].name, columns: [...term.columns], sd, corr };
+    });
+    const ranef = s.groups.map((g, gi) => {
+        const terms = s.terms.filter((t) => t.group === gi);
+        return {
+            group: g.name,
+            levels: [...g.levels],
+            columns: terms.flatMap((t) => t.columns),
+            values: g.levels.map((_, l) => terms.flatMap((t) => {
+                const nc = t.columns.length;
+                return t.columns.map((_, j) => up(r.b[t.zOffset + l * nc + j]));
+            })),
+        };
+    });
+    // the residuals from y − X β₀ (the more accurate), the fitted values with the whole fixed effects
+    const fitted = s.x.map((xi) => xi.reduce((sum, v, k) => sum + v * fixef[k], 0));
+    // (the residuals on the scaled response, scaled back)
+    const residuals = sScaled.x.map((xi, i) => sScaled.y[i] - xi.reduce((sum, v, k) => sum + v * r.beta[k], 0));
+    s.z.forEach((col, j) => {
+        const bj = r.b[j];
+        if (bj !== 0) {
+            col.rows.forEach((i, k) => {
+                fitted[i] += col.values[k] * up(bj);
+                residuals[i] -= col.values[k] * bj;
+            });
+        }
+    });
+    if (ky !== 0)
+        residuals.forEach((v, i) => (residuals[i] = up(v)));
+    if (original !== unweighted) {
+        // a weighted fit or one with an offset: the fitted values in the units of y, o + Xβ̂ + Zb̂, and the response
+        // residuals y − fitted (R's residuals(), type "response"), from the unweighted structure
+        unweighted.x.forEach((xi, i) => (fitted[i] = (offset?.[i] ?? 0) + xi.reduce((sum, v, k) => sum + v * fixef[k], 0)));
+        unweighted.z.forEach((col, j) => {
+            const bj = up(r.b[j]);
+            if (bj !== 0)
+                col.rows.forEach((i, k) => (fitted[i] += col.values[k] * bj));
+        });
+        unweighted.y.forEach((y, i) => (residuals[i] = y - fitted[i]));
+    }
+    const logLik = -(reml ? REMLcrit : deviance) / 2;
+    const df = p + theta.length + 1;
+    // (an absolute threshold on θ's diagonal elements, as lme4's isSingular with its default tolerance 1e-4; it is not
+    // meant to match the minimiser's relative boundary test)
+    const singular = theta.some((v, j) => s.lower[j] === 0 && v < 1e-4);
+    const messages = [...s.messages];
+    // (the singular-fit check of lme4's control: its action and tolerance, default a message at 1e-4; `singular` stays
+    // isSingular()'s with its default tolerance)
+    const singularText = "boundary (singular) fit: see help('isSingular')";
+    if (theta.some((v, j) => s.lower[j] === 0 && v < control.singular.tol)) {
+        if (control.singular.action === "stop")
+            throw new Error(singularText);
+        if (control.singular.action === "message")
+            messages.push(singularText);
+    }
+    // (with n − p = 1 the REML criterion profiled over σ is the same for every θ: one residual contrast has one
+    // variance, which σ and θ share, so θ stays at its start and σ and β follow from it. lme4 stops elsewhere on the
+    // same flat criterion with "Hessian is numerically singular"; rStats.js says why: D1551,
+    // experiments/w147/w3/40-lmer-269-ridge.R)
+    const warnings = [...s.warnings];
+    if (control.singular.action === "warning" && theta.some((v, j) => s.lower[j] === 0 && v < control.singular.tol))
+        warnings.push(singularText);
+    if (reml && n - p === 1 && theta.length > 0) {
+        warnings.push("REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined");
+    }
+    const result = {
+        formula,
+        REML: reml,
+        nObs: n,
+        rows: [...s.rows],
+        theta,
+        fixefNames: [...s.xColNames],
+        fixef,
+        coefTable: { estimate: [...fixef], stdError, tValue },
+        vcov,
+        sigma,
+        varCorr,
+        ranef,
+        fitted,
+        residuals,
+        logLik,
+        df,
+        AIC: -2 * logLik + 2 * df,
+        BIC: -2 * logLik + Math.log(n) * df,
+        deviance,
+        REMLcrit,
+        singular,
+        messages,
+        warnings,
+    };
+    const snapshot = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.slice()]));
+    attachState(result, INTERNALS, {
+        structure: s,
+        beta0,
+        data,
+        snapshot,
+        options,
+        reml,
+        criterion,
+        theta: [...theta],
+        fixef: [...fixef],
+        b: r.b.map(up),
+        sigma,
+        ...(weights === undefined ? {} : { weights }),
+        ...(offset === undefined ? {} : { offset }),
+        ...(original === unweighted ? {} : { unweighted }),
+    });
+    return result;
+}
