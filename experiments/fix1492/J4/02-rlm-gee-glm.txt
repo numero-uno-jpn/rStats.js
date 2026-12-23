@@ -1,0 +1,249 @@
+## ten rows 
+$coef
+                    Value    Std. Error      t value
+(Intercept) -0.1242594867 0.33557949173 -0.370283315
+x            2.0593038187 0.05408353214 38.076355913
+
+$s
+[1] 0.4115881781
+
+$sigma
+[1] 0.4115881781
+
+$stddev
+[1] 0.4912380757
+
+$w
+ [1] 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000
+ [6] 1.0000000000 1.0000000000 0.8512290040 1.0000000000 0.1221767445
+
+$df
+[1] 2 8 2
+
+## inv, 6 rows of weight 0 
+[1] "ERROR ..2 used in an incorrect context, no ... to look in"
+## case, 6 rows of weight 0 
+[1] "ERROR ..2 used in an incorrect context, no ... to look in"
+## inv proposal 2, ten rows 
+$coef
+                    Value    Std. Error       t value
+(Intercept) -0.1453516011 0.32474794721 -0.4475828174
+x            2.0638837700 0.05233787068 39.4338505438
+
+$s
+[1] 0.495595259
+
+$sigma
+[1] 0.495595259
+
+$stddev
+[1] 0.4753823181
+
+$w
+ [1] 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000
+ [6] 1.0000000000 1.0000000000 1.0000000000 1.0000000000 0.1479203781
+
+$df
+[1] 2 8 2
+
+## inv proposal 2, 6 rows of weight 0 
+[1] "ERROR ..2 used in an incorrect context, no ... to look in"
+## MM ten rows 
+$coef
+                    Value    Std. Error       t value
+(Intercept) 0.05705028849 0.24223751179  0.2355138478
+x           2.00825566896 0.03904010995 51.4408302518
+
+$s
+[1] 0.47242407
+
+$sigma
+[1] 0.47242407
+
+$stddev
+[1] 0.3545994081
+
+$w
+ [1] 0.9995086628 0.9877398137 0.9806577385 0.9659455012 0.9631858031
+ [6] 0.9826560980 0.9061994495 0.9282621763 0.9980747531 0.0000000000
+
+$df
+[1] 2 8 2
+
+## MM 6 rows of weight 0 
+[1] "ERROR ..2 used in an incorrect context, no ... to look in"
+GEE -0.96,-0.29,0.26,-1.15,0.2,0.03,0.09,1.12,-1.22,1.27,-0.74,-1.13,-0.72,0.25,0.15,-0.31,-0.95,-0.65,1.22,0.2,-0.58,-0.94,-0.2,-1.67,-0.48,-0.74,1.16,1.01,-0.07,-1.14,0.9,0.85,0.73,0.74,-0.35,0.71,1.3,0.04,-0.98,0.79,0.79,-0.31,1.7,-0.79,0.35,-2.27,-0.16,1.13 | -0.46,-0.9,0.73,-0.81,0.27,-1.74,-1.41,-0.45,-1.04,1.36,0.92,-0.79,0.57,0.92,0.26,0.35,1.17,-0.48,-0.42,0.96,-1.29,0.19,-0.03,0.47,1.02,0.27,0.23,0.75,1.22,0.38,-0.99,-0.16,1.74,-0.35,0.69,1.22,0.79,-0.01,0.22,-0.89,0.44,-0.89,-0.85,-0.99,-0.65,1.05,-0.39,-0.07 | -0.67,0.63,0.4,-0.44,1.29,2.65,0.43,1.4,1.15,3.06,2.1,1.19,-0.82,1.53,1.45,0.29,2.26,0.45,2.37,1.32,-1.75,1.43,1.2,0.21,3.66,0.21,2.71,0.28,3.38,0.38,0.36,1.02,1.67,0.23,1.09,2.52,3.28,2.03,0.04,1.01,3.58,1.23,0.34,3.23,-0.47,-0.64,0.01,-0.24 
+## san.se anova full 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+Z  1 9.933749248 0.0016228 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## san.se anova smaller 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## san.se anova two 
+Analysis of 'Wald statistic' Table
+
+Model 1 Y ~ X + Z 
+Model 2 Y ~ X
+  Df          X2 P(>|Chi|)   
+1  1 9.934067906 0.0016225 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## san.se Wald 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1146032484 0.2050725829 29.541014524 5.474586329e-08
+X           0.3629760210 0.1387859840  6.840134686 8.913211861e-03
+Z           0.5615167493 0.1781583241  9.933749248 1.622756626e-03
+## san.se Wald smaller 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1412180751 0.1918195899 35.395770208 2.690705769e-09
+X           0.4079931522 0.1384921358  8.678716898 3.219475703e-03
+## jack anova full 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+Z  1 9.933749248 0.0016228 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## jack anova smaller 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## jack anova two 
+Analysis of 'Wald statistic' Table
+
+Model 1 Y ~ X + Z 
+Model 2 Y ~ X
+  Df         X2  P(>|Chi|)    
+1  1 12.5962076 0.00038653 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## jack Wald 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1146032484 0.1753862106 40.387755576 2.082420902e-10
+X           0.3629760210 0.1186668126  9.356153033 2.222381130e-03
+Z           0.5615167493 0.1582156463 12.595823638 3.866096492e-04
+## jack Wald smaller 
+                Estimate      Std.err        Wald        Pr(>|W|)
+(Intercept) 1.1412180751 0.1711254562 44.47418984 2.577327241e-11
+X           0.4079931522 0.1249962530 10.65397710 1.098344715e-03
+## j1s anova full 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+Z  1 9.933749248 0.0016228 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## j1s anova smaller 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## j1s anova two 
+Analysis of 'Wald statistic' Table
+
+Model 1 Y ~ X + Z 
+Model 2 Y ~ X
+  Df          X2  P(>|Chi|)    
+1  1 12.59618532 0.00038653 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## j1s Wald 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1146032484 0.1753870236 40.387381156 2.082819472e-10
+X           0.3629760210 0.1186666214  9.356183181 2.222344575e-03
+Z           0.5615167493 0.1582169832 12.595610772 3.866536823e-04
+## j1s Wald smaller 
+                Estimate      Std.err        Wald        Pr(>|W|)
+(Intercept) 1.1412180751 0.1711255868 44.47412194 2.577416058e-11
+X           0.4079931522 0.1249961292 10.65399821 1.098332177e-03
+## fij anova full 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+Z  1 9.933749248 0.0016228 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## fij anova smaller 
+Analysis of 'Wald statistic' Table
+Model: gaussian, link: identity
+Response: Y
+Terms added sequentially (first to last)
+
+  Df          X2 P(>|Chi|)   
+X  1 8.678716898 0.0032195 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## fij anova two 
+Analysis of 'Wald statistic' Table
+
+Model 1 Y ~ X + Z 
+Model 2 Y ~ X
+  Df          X2  P(>|Chi|)    
+1  1 12.01158627 0.00052871 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+## fij Wald 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1146032484 0.1773657998 39.491246820 3.295331785e-10
+X           0.3629760210 0.1308503109  7.694959769 5.537524416e-03
+Z           0.5615167493 0.1620193255 12.011349136 5.287756639e-04
+## fij Wald smaller 
+                Estimate      Std.err         Wald        Pr(>|W|)
+(Intercept) 1.1412180751 0.1723284288 43.855435335 3.535483017e-11
+X           0.4079931522 0.1549531984  6.932735922 8.463212702e-03
+## fitted 
+           1            2            3            4            5            6 
+10.721305898  3.902678094  5.327323153  6.464022065  8.823667640  2.676596702 
+           7            8 
+ 1.217889804  8.866516645 
+## same number of rows 
+           1            2            3            4            5            6 
+10.721305898  3.902678094  5.327323153  6.464022065  8.823667640  2.676596702 
+           7            8 
+ 1.217889804  8.866516645 
+Warning in predictor + offset :
+  longer object length is not a multiple of shorter object length
+## fewer rows 
+[1] 10.721305898  3.902678094  5.327323153  8.577044718 11.708034281
+[6]  3.551548768  2.144261180 15.610712375
+## t in newdata 
+          1           2           3 
+2.144261180 1.951339047 1.775774384 

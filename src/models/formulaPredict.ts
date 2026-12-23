@@ -25,6 +25,8 @@ export interface FormulaModelInfo {
   colNames: string[];
   /** The fit's offset argument when it named a column (evaluated on new data too, as R) */
   offsetColumn?: string;
+  /** glm: the offset option was given as an array, whose values for new rows are not known */
+  offsetArray?: boolean;
   /** The data frame given to the fit (the same object: the reference grids of emmeans read its variables) */
   data?: DataFrame;
   /** 0-based indices of the rows of `data` the fit used */

@@ -199,7 +199,10 @@ export interface RlmOptions extends NaActionOptions {
  scaleEst?: "MAD" | "Huber" | "proposal 2";
  /** Least-squares start, deterministic LTS start, or initial coefficients. Default "ls". */
  init?: "ls" | "lts" | Sample;
- /** Non-negative observation weights, or a column name. */
+ /**
+  * Non-negative observation weights, or a column name. A row of weight 0 is left out of the estimation (its fitted value
+  * and residual are given), with either `wtMethod`.
+  */
  weights?: Sample | string;
  /** Meaning of weights. "inv" uses inverse-variance weights; "case" uses frequency weights. */
  wtMethod?: "inv" | "case";
@@ -491,7 +494,7 @@ function unscaledCovariance(x: readonly (readonly number[])[], weights: readonly
  };
 }
 
-function covarianceScale(residuals: readonly number[], scale: number, weights: readonly number[], model: RlmModel, p: number): { stddev: number; cov: UnscaledCovariance } {
+function covarianceScale(residuals: readonly number[], scale: number, x: readonly (readonly number[])[], weights: readonly number[], model: RlmModel, p: number): { stddev: number; cov: UnscaledCovariance } {
  const { u, q, n } = effectiveResiduals(residuals, weights, model.wtMethod);
  const d = u.map((v) => psiDerivative(model.psi, v / scale, model));
  const meanD = q.reduce((sum, w, i) => sum + w * d[i]!, 0) / n;
@@ -504,7 +507,7 @@ function covarianceScale(residuals: readonly number[], scale: number, weights: r
  // no residual degrees of freedom: R's NA (score2 / 0 would give Inf; 1.34.0, experiments/check134-X3-log.md)
  const stddev = n > p ? scale * kappa * Math.sqrt(score2 / (n - p)) / meanD : Number.NaN;
  const designWeights = weights;
- return { stddev, cov: unscaledCovariance(model.x, designWeights) };
+ return { stddev, cov: unscaledCovariance(x, designWeights) };
 }
 
 
@@ -827,17 +830,25 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  const d = design(parsed, data, designOptions);
  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rlm");
  if (d.y === undefined) throw new TypeError("response must be numeric");
- const x = d.x;
- const y = d.y;
- const observationWeights = d.frame.weights ?? new Array<number>(y.length).fill(1);
- if (observationWeights.some((w) => !Number.isFinite(w) || w < 0)) throw new RangeError("weights must be finite and non-negative");
- if (!x.every((row) => row.every(Number.isFinite)) || !y.every(Number.isFinite)) throw new RangeError("NA/NaN/Inf in model matrix or response");
+ const allX = d.x;
+ const allY = d.y;
+ const allWeights = d.frame.weights ?? new Array<number>(allY.length).fill(1);
+ if (allWeights.some((w) => !Number.isFinite(w) || w < 0)) throw new RangeError("weights must be finite and non-negative");
+ if (!allX.every((row) => row.every(Number.isFinite)) || !allY.every(Number.isFinite)) throw new RangeError("NA/NaN/Inf in model matrix or response");
+ // The rows of weight 0 carry no information (an infinite variance, or no case): the estimation leaves them out, as lm
+ // and glm do. MASS's rlm with wt.method "inv" counts each as a residual of 0, so that its scale and its standard errors
+ // shrink with every such row (experiments/fix1492/J4/03-rlm-weight0.txt); that is not copied
+ const positive = (_: unknown, i: number): boolean => allWeights[i]! > 0;
+ const zeroRows = !allWeights.every(positive);
+ const x = zeroRows ? allX.filter(positive) : allX;
+ const y = zeroRows ? allY.filter(positive) : allY;
+ const observationWeights = zeroRows ? allWeights.filter(positive) : allWeights;
  const p = x[0]?.length ?? 0;
  if (p === 0) throw new Error("model has no coefficients");
  // Reject an aliased design before any robust-start search can discard singular subsets.
  const leastSquaresCoefficients = weightedLeastSquares(x, y, observationWeights);
  const model: RlmModel = {
-   formula, x, y, columnNames: d.colNames, observationWeights, wtMethod, psi, scaleEst,
+   formula, x: allX, y: allY, columnNames: d.colNames, observationWeights: allWeights, wtMethod, psi, scaleEst,
    k, a, b, c, k2, rows: d.frame.rows,
  };
  const searchWarnings: string[] = [];
@@ -962,29 +973,30 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    scale = nextScale;
    if (residual <= acc || (scoreNorm <= Math.max(acc, scoreFloor) && scaleNorm <= Math.max(acc, scaleFloor))) { converged = true; break; }
  }
- const fittedValues = x.map((row) => row.reduce((sum, v, j) => sum + v * coefficients[j]!, 0));
- const residuals = y.map((v, i) => v - fittedValues[i]!);
- scale = fixedScale ?? robustScale(residuals, observationWeights, wtMethod, scaleEst, k2, p);
- const inlierMask = majorityExactResiduals(x, y, coefficients);
- const exactFit = scale === 0 && residuals.every((r, i) => observationWeights[i]! === 0 || r === 0);
+ const fittedValues = allX.map((row) => row.reduce((sum, v, j) => sum + v * coefficients[j]!, 0));
+ const residuals = allY.map((v, i) => v - fittedValues[i]!);
+ const usedResiduals = zeroRows ? residuals.filter(positive) : residuals;
+ scale = fixedScale ?? robustScale(usedResiduals, observationWeights, wtMethod, scaleEst, k2, p);
+ const inlierMask = majorityExactResiduals(allX, allY, coefficients);
+ const exactFit = scale === 0 && residuals.every((r, i) => allWeights[i]! === 0 || r === 0);
  const majorityExactFit = scale === 0
-   && inlierMask.filter((inlier, i) => inlier && observationWeights[i]! > 0).length > y.length / 2;
+   && inlierMask.filter((inlier, i) => inlier && allWeights[i]! > 0).length > y.length / 2;
  if (scale === 0 && !exactFit && !majorityExactFit) throw new Error("robust scale is zero but fewer than half the observations lie on the fitted line");
  robustWeights = majorityExactFit
-   ? inlierMask.map((inlier, i) => inlier && observationWeights[i]! > 0 ? 1 : 0)
-   : exactFit ? observationWeights.map((w) => w > 0 ? 1 : 0) : residuals.map((r, i) => {
-     const u = (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * r : r) / scale;
+   ? inlierMask.map((inlier, i) => inlier && allWeights[i]! > 0 ? 1 : 0)
+   : exactFit ? allWeights.map((w) => w > 0 ? 1 : 0) : residuals.map((r, i) => {
+     const u = (wtMethod === "inv" ? Math.sqrt(allWeights[i]!) * r : r) / scale;
      return psiWeight(psi, u, model);
    });
  workingWeights = majorityExactFit
-   ? robustWeights.map((weight, i) => weight * observationWeights[i]!)
-   : exactFit ? observationWeights.slice() : effectiveObsWeights(residuals, scale);
+   ? robustWeights.map((weight, i) => weight * allWeights[i]!)
+   : exactFit ? allWeights.slice() : residuals.map((_, i) => robustWeights[i]! * allWeights[i]!);
  const undefinedCovariance = () => Array.from({ length: p }, () => new Array<number>(p).fill(Number.NaN));
  const covariance = majorityExactFit
    ? { stddev: Number.NaN, cov: { covUnscaled: undefinedCovariance(), times: () => undefinedCovariance() } }
    : exactFit
      ? { stddev: 0, cov: unscaledCovariance(x, observationWeights) }
-     : covarianceScale(residuals, scale, observationWeights, model, p);
+     : covarianceScale(usedResiduals, scale, x, observationWeights, model, p);
  const warnings = [...(mmSmallC ? ["'c' must be at least 1.548 and has been ignored"] : []), ...d.warnings, ...searchWarnings];
  if (majorityExactFit) warnings.push("more than half of the observations lie exactly on the fitted line; scale and inference are undefined");
  if (!converged) warnings.push("'rlm' failed to converge in " + maxit + " steps");

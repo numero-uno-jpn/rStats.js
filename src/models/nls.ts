@@ -247,6 +247,9 @@ const SELF_START_PARAMETERS: Record<string, { inputs: number; parameters: string
   SSweibull: { inputs: 1, parameters: ["Asym", "Drop", "lrc", "pwr"] },
 };
 
+// The parameters (by the models' own names) that carry the units of the response: asymptotes and amplitudes
+const RESPONSE_SCALE_PARAMETERS = new Set(["Asym", "A", "B", "Vm", "R0", "Drop", "A1", "A2"]);
+
 /**
  * The self-starting call of a formula whose arguments are plain names: its inputs and, for each parameter as the
  * formula names it, the model's own name for that position (1.44.3: the starts were looked up by the names the
@@ -814,33 +817,36 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   const startX = column(data, startPredictor ?? parsed.response);
   const complete = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(startX[i]!));
   const startXs = startX.filter((_, i) => complete[i]), startYs = rawY.filter((_, i) => complete[i]);
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(canonicalOf(name), startXs, startYs, ssCall?.model));
-  if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
-    const predictorName = startPredictor;
-    if (predictorName) {
-      const x = column(data, predictorName);
-      const pairs = rawY.map((value, i) => [x[i]!, value] as const)
-        .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0);
-      const u = pairs.map(([a]) => 1 / a), v = pairs.map(([, b]) => 1 / b);
-      const meanU = u.reduce((sum, value) => sum + value, 0) / u.length;
-      const meanV = v.reduce((sum, value) => sum + value, 0) / v.length;
-      const slope = u.reduce((sum, value, i) => sum + (value - meanU) * (v[i]! - meanV), 0)
-        / u.reduce((sum, value) => sum + (value - meanU) ** 2, 0);
-      const intercept = meanV - slope * meanU;
-      if (intercept > 0 && slope > 0) {
-        for (let i = 0; i < parameterNames.length; i++) {
-          if (canonicalOf(parameterNames[i]!) === "Vm") start[i] = 1 / intercept;
-          if (canonicalOf(parameterNames[i]!) === "K") start[i] = slope / intercept;
+  // The model's starting values from the data (sign 1), or from the data turned upside down (sign -1: every model but
+  // SSfol is linear in its asymptotes and amplitudes, so the values found for -y are those of y with them negated)
+  const selfStart = (sign: 1 | -1): number[] => {
+    const response = sign === 1 ? rawY : rawY.map(v => -v);
+    const start = parameterNames.map(name => initialValue(canonicalOf(name), startXs, sign === 1 ? startYs : startYs.map(v => -v), ssCall?.model));
+    if (/\bSSmicmen\s*\(/.test(formula)) {
+      const predictorName = startPredictor;
+      if (predictorName) {
+        const x = column(data, predictorName);
+        const pairs = response.map((value, i) => [x[i]!, value] as const)
+          .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0);
+        const u = pairs.map(([a]) => 1 / a), v = pairs.map(([, b]) => 1 / b);
+        const meanU = u.reduce((sum, value) => sum + value, 0) / u.length;
+        const meanV = v.reduce((sum, value) => sum + value, 0) / v.length;
+        const slope = u.reduce((sum, value, i) => sum + (value - meanU) * (v[i]! - meanV), 0)
+          / u.reduce((sum, value) => sum + (value - meanU) ** 2, 0);
+        const intercept = meanV - slope * meanU;
+        if (intercept > 0 && slope > 0) {
+          for (let i = 0; i < parameterNames.length; i++) {
+            if (canonicalOf(parameterNames[i]!) === "Vm") start[i] = 1 / intercept;
+            if (canonicalOf(parameterNames[i]!) === "K") start[i] = slope / intercept;
+          }
         }
       }
     }
-  }
-  if (!options.start) {
     const predictorName = startPredictor;
     if (predictorName) {
       const x0 = column(data, predictorName);
-      const keep = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(x0[i]!));
-      const x = x0.filter((_, i) => keep[i]), yk = rawY.filter((_, i) => keep[i]);
+      const keep = response.map((v, i) => Number.isFinite(v) && Number.isFinite(x0[i]!));
+      const x = x0.filter((_, i) => keep[i]), yk = response.filter((_, i) => keep[i]);
       let improved: Record<string, number> | undefined;
       if (/\bSSasympOrig\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, false);
       else if (/\bSSasympOff\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, true);
@@ -851,7 +857,9 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
         if (value !== undefined && Number.isFinite(value)) start[i] = value;
       }
     }
-  }
+    return sign === 1 ? start : start.map((v, i) => RESPONSE_SCALE_PARAMETERS.has(canonicalOf(parameterNames[i]!)) ? -v : v);
+  };
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : selfStart(1);
   // SSfol: lCl only scales the curve (y = exp(-lCl) g(Dose, t; lKe, lKa)), so its start is the least-squares scale
   // given the rates' starts, which follows the units of Dose and of the response (1.44.3: a fixed start failed with
   // Dose 0.402 or 402 where R fits)
@@ -927,7 +935,22 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   if (!(control.minFactor > 0 && control.minFactor <= 1)) throw new RangeError("minFactor must be in (0, 1]");
   if (!(control.scaleOffset >= 0 && Number.isFinite(control.scaleOffset))) throw new RangeError("scaleOffset must be non-negative and finite");
 
-  const fitted = fitCore(parsed.expression, dataRows, y, weights, parameterNames, start, algorithm, lower, upper, control);
+  const fitFrom = (from: number[]) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control);
+  // The generic starts suit a curve above 0, and SSweibull's a rising one. Where they fail, the start of the data
+  // turned upside down is tried (a logistic with a negative asymptote). A falling SSweibull has two families of
+  // solutions, Drop < 0 with pwr > 0 and Drop > 0 with pwr < 0: both starts are fitted and the smaller sum of squares
+  // is the result.
+  const turned = !options.start && ssCall !== undefined && ssCall.model !== "SSfol";
+  const compareBoth = turned && ssCall.model === "SSweibull" && (linearTrend(startXs, startYs)?.slope ?? 0) < 0;
+  let fitted: ReturnType<typeof fitCore> | undefined, failure: unknown;
+  try { fitted = fitFrom(start); } catch (error) { if (!turned) throw error; failure = error; }
+  if (turned && (compareBoth || !fitted?.converged)) {
+    try {
+      const other = fitFrom(selfStart(-1));
+      if (other.converged && (!fitted?.converged || other.objective < fitted.objective)) fitted = other;
+    } catch { /* the first start's result or error stands */ }
+  }
+  if (fitted === undefined) throw failure;
   const coefficientNames = algorithm === "plinear" ? [...parameterNames, ".lin"] : parameterNames;
   const coefficients: Record<string, number> = {};
   parameterNames.forEach((name, i) => { coefficients[name] = fitted.values[i]!; });
@@ -1078,7 +1101,6 @@ interface ProfilePoint {
   jacobian: number[][];
 }
 
-/** Refit nuisance parameters with one coefficient fixed, starting from the nearest profile point. */
 /** The rows of positive weight of a fit (those of its estimation): their data, responses, weights and residuals */
 function estimationRows(fit: NlsResult): { rows: Record<string, number>[]; y: number[]; weights: number[]; residuals: number[] } {
   const keep = fit.weights.map((w, k) => (w > 0 ? k : -1)).filter(k => k >= 0);
@@ -1088,11 +1110,21 @@ function estimationRows(fit: NlsResult): { rows: Record<string, number>[]; y: nu
   };
 }
 
+/**
+ * Refit nuisance parameters with one coefficient fixed, starting from the nearest profile point. Every tolerance is
+ * relative to the residual sum of squares, the data's rounding noise or a parameter's standard error, so that the
+ * result does not depend on the units of the response or of the parameters.
+ */
 function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, initial: number[]): ProfilePoint {
   const est = estimationRows(fit);
   const nonlinearNames = fit.parameterNames.filter(name => name !== ".lin");
   const nuisanceIndices = nonlinearNames.map((_, i) => i).filter(i => i !== fixedIndex);
   let nuisance = [...initial];
+  // the scale of a step in each nuisance parameter: its standard error at the estimate, in its own units
+  const nuisanceSe = nuisanceIndices.map(i => {
+    const k = fit.parameterNames.indexOf(nonlinearNames[i]!), se = Math.sqrt(fit.covariance[k]![k]!);
+    return se > 0 && Number.isFinite(se) ? se : 1;
+  });
   const parameters = (): number[] => {
     const full = nonlinearNames.map(name => fit.coefficients[name]!);
     full[fixedIndex] = fixedValue;
@@ -1115,7 +1147,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
     const scaledRhs = rhs.map((value, i) => value / scales[i]!);
     const gradientNorm = Math.max(0, maxOf(rhs.map((value, i) =>
       Math.abs(value) / Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE)))));
-    if (gradientNorm <= 1e-11 * (Math.sqrt(current.objective) + 1)) break;
+    if (gradientNorm <= 1e-11 * Math.sqrt(current.objective)) break;
     let accepted = false;
     for (const damping of [0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4, 1e-2]) {
       let delta: number[];
@@ -1123,7 +1155,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
         const system = scaled.map((row, i) => row.map((value, j) => value + (i === j ? damping : 0)));
         delta = solve(system, scaledRhs).map((value, i) => value / scales[i]!);
       } catch { continue; }
-      const stepNorm = Math.max(0, maxOf(delta.map((value, i) => Math.abs(value) / (1 + Math.abs(nuisance[i]!)))));
+      const stepNorm = Math.max(0, maxOf(delta.map((value, i) => Math.abs(value) / (nuisanceSe[i]! + Math.abs(nuisance[i]!)))));
       if (stepNorm <= 1e-12) continue;
       let alpha = 1;
       while (alpha >= 1 / 4096) {
@@ -1132,7 +1164,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
         nuisance = candidate;
         try {
           const trial = calculate();
-          const roundingAllowance = 8 * Number.EPSILON * Math.max(1, current.objective);
+          const roundingAllowance = 8 * Number.EPSILON * current.objective + objectiveNoise(current.residuals, est.y, est.weights);
           if (trial.objective < current.objective
             || (alpha * stepNorm <= 1e-10 && trial.objective <= current.objective + roundingAllowance)) {
             current = trial; accepted = true; break;
@@ -1152,7 +1184,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   return { value: fixedValue, objective: full.objective, nuisance, residuals: full.residuals, jacobian: full.jacobian.map(row => [row[fixedIndex]!]), };
 }
 
-/** Find one profile endpoint by outward bracketing and safeguarded Newton refinement. */
+/** Find one profile endpoint by outward bracketing and safeguarded Newton refinement (unit-free, as profilePoint). */
 function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number): number {
   const names = fit.parameterNames.filter(name => name !== ".lin");
   const estimate = fit.coefficients[names[index]!]!;
@@ -1164,7 +1196,7 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   const est = estimationRows(fit);
   const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: est.residuals, jacobian: [] };
   let inside = center, outside: ProfilePoint | undefined;
-  let distance = Math.max(se, Math.abs(estimate) * 1e-4, 1e-8);
+  let distance = Math.max(se, Math.abs(estimate) * 1e-4);
   const evaluateAt = (value: number, start: number[]) => profilePoint(fit, index, value, start);
   for (let k = 0; k < 60; k++) {
     const candidateValue = estimate + direction * distance;
@@ -1184,8 +1216,8 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   for (let iteration = 0; iteration < 100; iteration++) {
     const f = current.objective - target;
     const t = direction * (current.value - estimate);
-    if (Math.abs(f) <= 2e-11 * Math.max(1, target)) { rootValue = current.value; break; }
-    if (Math.abs(outerT - innerT) <= 2e-10 * Math.max(1, Math.abs(estimate))) {
+    if (Math.abs(f) <= 2e-11 * target) { rootValue = current.value; break; }
+    if (Math.abs(outerT - innerT) <= Math.max(1e-10 * se, 4 * Number.EPSILON * Math.abs(estimate))) {
       rootValue = estimate + direction * ((innerT + outerT) / 2);
       break;
     }
@@ -1207,7 +1239,9 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   const endpoint = Number.isFinite(rootValue) ? rootValue : estimate + direction * ((innerT + outerT) / 2);
   // Independently verify the endpoint from the original fitted nuisance values.
   const checked = evaluateAt(endpoint, nuisanceNames.map(name => fit.coefficients[name]!));
-  if (Math.abs(checked.objective - target) > 2e-8 * Math.max(1, target)) return Number.NaN;
+  // (a near-exact fit has an objective known only to the rounding of the response)
+  const allowance = Math.max(2e-8 * target, 1e-6 * (target - fit.deviance), 8 * objectiveNoise(checked.residuals, est.y, est.weights));
+  if (!(Math.abs(checked.objective - target) <= allowance)) return Number.NaN;
   return endpoint;
 }
 
