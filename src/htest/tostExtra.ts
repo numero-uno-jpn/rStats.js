@@ -723,7 +723,9 @@ export type BootStatistic = "studentized" | "toster";
  * everywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus
  * mu); `glass` and `rmCorrection` apply to the standardised difference as in
  * tTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose
- * difference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); TOSTER's notes
+ * difference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); a standard error
+ * within the rounding of the data is 0, in the p-values and the intervals alike, so that no result depends on the unit;
+ * TOSTER's notes
  * are warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.
  *
  * @param x Sample (NaN values are dropped; for paired samples, the pairs with a NaN).

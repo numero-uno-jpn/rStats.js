@@ -1,0 +1,12 @@
+[
+  {"item":"O1","severity":"high","area":"tests","en":"bootTTOST studentized limits of 1e13 for data with decimals"},
+  {"item":"O1","severity":"medium","area":"tests","en":"mcreg bootstrap-t limits and rqSummary bootstrap standard errors depend on rounding"},
+  {"item":"O2","severity":"high","area":"regression","en":"prediction of the intercept for new data of only empty strings"},
+  {"item":"O4","severity":"medium","area":"regression","en":"error for a column of only empty strings in new data of formula fits"},
+  {"item":"O5","severity":"low","area":"regression","en":"empty string in new data was a new level where levels were given"},
+  {"item":"O2","severity":"medium","area":"descriptive","en":"control charts counted an empty string in newdata as 0"},
+  {"item":"O3","severity":"medium","area":"tests","en":"ansariTest confInt took 100 s and 3 GB for 8000 per group"},
+  {"item":"O6","severity":"low","area":"format","en":"report() did not say one-sided beside a limit that is infinite because of the data"},
+  {"item":"O7","severity":"low","area":"tests","en":"proportions summing to 0.55 accepted with many strata"},
+  {"item":"O8","severity":"low","area":"io","en":"readSav read UTF-8 as windows-1252 without warning with an ASCII encoding record"}
+]

@@ -702,7 +702,8 @@ export interface PredictOptions {
  * @param newdata New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data
  *   frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,
  *   `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;
- *   rows with a missing value give NaN.
+ *   rows with a missing value give NaN. The empty string "" of an empty cell is a missing value here, and in the new
+ *   data of the other predictions, unless it is a level of the factor in the fit.
  *
  * @param fit The fitted linear model.
  * @param options See {@link PredictOptions}; `interval` selects confidence or prediction intervals.

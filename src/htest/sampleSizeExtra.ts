@@ -43,15 +43,15 @@ function alphaOf(options: { alpha?: number }, name: string): number {
   return alpha;
 }
 
-/** Whether proportions sum to 1 within the rounding of each to two decimals (0.005 each, 0.01 at least) */
-const sumToOne = (v: readonly number[]): boolean => Math.abs(v.reduce((a, b) => a + b, 0) - 1) <= Math.max(0.01, 0.005 * v.length) + 1e-12;
+/** Whether proportions sum to 1 within the rounding of each to two decimals (0.005 each; 0.01 at least, 0.02 at most) */
+const sumToOne = (v: readonly number[]): boolean => Math.abs(v.reduce((a, b) => a + b, 0) - 1) <= Math.min(0.02, Math.max(0.01, 0.005 * v.length)) + 1e-12;
 
 // ---------------------------------------------------------------------------------------------------------------
 // powerSurvEpi: interaction
 
 /**
  * The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`
- * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, within the rounding to two decimals), or the cell counts of a pilot study
+ * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, within the rounding to two decimals, at most 0.02), or the cell counts of a pilot study
  * `{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and
  * x2 = 0, x1 = 1 and x2 = 1).
  *

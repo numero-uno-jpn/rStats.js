@@ -13,7 +13,7 @@ describe("ansariTest confInt, large samples", () => {
     state = 1;
     for (const [n, expected] of [[400, 0.766632950829411], [600, 0.8307367469004037], [900, 0.7295273115688317], [1000, 0.7531929026189053]] as const) {
       const r = ansariTest(sample(n, 8), sample(n, 10), { confInt: true });
-      expect(Math.abs(r.estimate! - expected)).toBeLessThan(1e-4);
+      expect(Math.abs((r.estimate as number) - expected)).toBeLessThan(1e-4);
     }
   });
 

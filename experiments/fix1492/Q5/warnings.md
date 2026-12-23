@@ -1,0 +1,1 @@
+No new or changed text. Calls that now reach an existing one: mcreg bootstrap-t of decimal data gives the error of whole numbers ("missing values and NaN's not allowed if 'na.rm' is FALSE") where a resample is 0/0; lmerPredict with "" in a grouping column gives the error of null; readSav with an ASCII record gives 'the file only declares "ASCII"; ...'.

@@ -67,7 +67,10 @@ export interface SpssSavMetadata extends ImportMetadata {
   readonly encodingDeclared: boolean;
   /** Whether the file declares UTF-8 (whatever encoding it was read in) */
   readonly declaresUtf8: boolean;
-  /** Whether the file only says "7-bit ASCII" or "8-bit ASCII" (codes 2 and 3): no code page, whatever the strings are */
+  /**
+   * Whether the file only says "7-bit ASCII" or "8-bit ASCII" (codes 2 and 3, or an encoding record that names ASCII):
+   * no code page, whatever the strings are
+   */
   readonly encodingUnspecific: boolean;
   readonly floatingPointRepresentation: "IEEE" | "IBM" | "VAX D";
   readonly variables: readonly SpssSavVariableMetadata[];
@@ -1217,7 +1220,9 @@ export function readSpssSav(
       encoding,
       encodingDeclared: declared !== undefined,
       declaresUtf8: declared !== undefined && /^utf-?8$/i.test(declared),
-      encodingUnspecific: machine.charsetName === undefined && (machine.charsetCode === 2 || machine.charsetCode === 3),
+      encodingUnspecific: machine.charsetName === undefined
+        ? machine.charsetCode === 2 || machine.charsetCode === 3
+        : /^(us-?ascii|ascii|ansi_x3\.4-1968)$/i.test(machine.charsetName),
       floatingPointRepresentation: machine.floatingRep === 1 ? "IEEE" : (machine.floatingRep === 2 ? "IBM" : "VAX D"),
       variables: variableMetadata
     }

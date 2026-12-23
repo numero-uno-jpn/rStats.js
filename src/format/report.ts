@@ -143,11 +143,15 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
 function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   const estimateName = Array.isArray(x.estimateNames) ? x.estimateNames.join(" ") :
     typeof x.estimateNames === "string" ? x.estimateNames : "";
-  // (a one-sided interval, open at one end, shows the side; otherwise it is said: without an interval, or with one that
-  // is closed at both ends, as of a probability, a correlation or a ratio of variances. jonckheereTest's alternatives are
+  // (a one-sided interval, open at the end that the alternative opens, shows the side; otherwise it is said: without an
+  // interval, with one that is closed at both ends, as of a probability, a correlation or a ratio of variances, or where
+  // an infinite limit or estimate comes from the data, as from a zero cell. jonckheereTest's alternatives are
   // "increasing" and "decreasing"; ksTest's is a sentence, its one-sided statistics D^+ and D^-)
   const sided = ["less", "greater", "increasing", "decreasing"].includes(x.alternative as string) || x.statisticName === "D^+" || x.statisticName === "D^-";
-  const open = isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!) && (x.confInt[0] === -Infinity || x.confInt[1] === Infinity);
+  const lower = isNums(x.confInt) && x.confInt.length === 2 ? x.confInt[0]! : NaN;
+  const upper = isNums(x.confInt) && x.confInt.length === 2 ? x.confInt[1]! : NaN;
+  const open = x.estimate !== Infinity && x.estimate !== -Infinity &&
+    (x.alternative === "greater" ? upper === Infinity && Number.isFinite(lower) : x.alternative === "less" && lower === -Infinity && Number.isFinite(upper));
   const oneSided = sided && !open ? d.comma + d.oneSided : "";
   if (typeof x.method === "string" && /fisher/i.test(x.method) && /odds ratio/i.test(estimateName) &&
       isNum(x.estimate) && isPValue(x.pValue)) {

@@ -654,7 +654,7 @@
     },
     "mqcc": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
-      "groups": [],
+      "groups": [["newdata","type"]],
       "factors": {
         "type": {"levels":[{"level":"default","absent":true},{"level":"T2","eq":["T2"]},{"level":"T2.single","eq":["T2.single"]}]},
         "center": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},

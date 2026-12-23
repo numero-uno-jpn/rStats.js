@@ -167,7 +167,7 @@
     },
     "clm": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","singular","optionsCombined"],
-      "groups": [["link","start"]],
+      "groups": [["link","start"],["maxIter","start"]],
       "forbidden": [{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant values have no outlier"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant values have only ties"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"},{"levels":{"@constant":"yes","@singular":"yes"},"reason":"a constant x1 is already aliased with the thresholds"},{"levels":{"@weights0":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsExtreme":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsFrac":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weights0":"yes","@weightsExtreme":"yes"},"reason":"one weight axis at a time"},{"levels":{"@weights0":"yes","@weightsFrac":"yes"},"reason":"one weight axis at a time"},{"levels":{"@weightsExtreme":"yes","@weightsFrac":"yes"},"reason":"one weight axis at a time"},{"levels":{"start":"given","@singular":"yes"},"reason":"the start of a rank-deficient design has no layout of its own (R and rStats.js drop the aliased column differently)"}],
       "factors": {
         "scale": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
