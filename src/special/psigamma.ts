@@ -69,8 +69,11 @@ function psi(x: number): number {
   if (x === 0) return NaN;
   if (x < 0) {
     // argument reduction before evaluating tan(pi x)
-    const r = x - Math.trunc(x);
+    let r = x - Math.trunc(x);
     if (r === 0) return NaN;
+    // just above a negative integer r is near -1, where pi r rounds at the size of pi while tan depends on its distance
+    // from -pi (digamma(-0.9999999999999999) was 38% off): the period brings it next to 0, exactly
+    if (r < -0.99) r += 1; // (farther from the pole the two agree to 4e-15, and are left as they were)
     y = -Math.PI / Math.tan(Math.PI * r);
     x = 1 - x;
   }

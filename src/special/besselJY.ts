@@ -469,7 +469,10 @@ function besselJYPos(v: number, x: number, needY: boolean, name: string, nu: num
     if (big !== undefined) return big;
   }
   if (!needY && (x < 5 || v > (x * x) / 4)) return { j: jSmallZ(v, x), y: { m: NaN, e2: 0 } };
-  if (x < 1 && u !== 0 && Math.log(EPS / 2) > v * Math.log(((x / 2) * (x / 2)) / v)) {
+  // ((x/2)^2 / v below the normal range: its logarithm from log(x/2); it was -Infinity, so that the series for x small
+  // beside v was used for a tiny v too: besselY(1e-200, 1e-20) was 0)
+  const h2 = ((x / 2) * (x / 2)) / v;
+  if (x < 1 && u !== 0 && Math.log(EPS / 2) > v * (h2 >= 2 ** -1022 ? Math.log(h2) : 2 * logHalf(x) - Math.log(v))) {
     return { j: jSmallZ(v, x), y: ySmallZ(v, x) };
   }
   if (Math.max(v, 1) < x * 0.011048543456039806) {

@@ -112,10 +112,14 @@ export function invertContinuous(problem: InvertProblem): number {
     let next = u - step;
     // If rounding keeps the Newton step from moving u, it has converged (do not fall back to bisection even if a bracket end equals u)
     const stuck = next === u && Number.isFinite(slope) && slope !== 0;
-    if (!stuck && (!Number.isFinite(next) || next <= lo || next >= hi)) next = midpoint(lo, hi, u);
+    // a step that does not move u, or hardly, while the probability is off by more than a factor: the slope is rounding
+    // (log f - log F of terms of size df), not convergence; the search goes on by bisection
+    const still = positive ? Math.abs(next - u) <= 2e-16 : Math.abs(next - u) <= 4e-16 * Math.abs(u);
+    const lost = (stuck || still) && Math.abs(resid) > Math.max(0.5, 1e-9 * Math.abs(logTarget));
+    if (lost || (!stuck && (!Number.isFinite(next) || next <= lo || next >= hi))) next = midpoint(lo, hi, u);
     // Convergence test: in u = log x, the absolute error of u (= relative error of x); otherwise the relative error
     const converged = positive ? Math.abs(next - u) <= 2e-16 : Math.abs(next - u) <= 4e-16 * Math.abs(u);
-    if (stuck || converged) {
+    if ((stuck && !lost) || converged) {
       // Converged. The next step would be below 2e-16, so instead of re-evaluating, return the evaluated point with the smallest residual
       return polish(toX(best));
     }
