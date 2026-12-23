@@ -125,13 +125,14 @@ describe("lmer and lmerTest's functions: option checks (section 3)", () => {
   const any = (o: unknown): never => o as never;
 
   it("options must be an object when given", () => {
-    for (const bad of [null, [], 1, "REML", true]) {
+    for (const bad of [[], 1, "REML", true]) {
       expect(() => lmer("y ~ x + (1 | g)", data, any(bad))).toThrow(new TypeError("options must be an object"));
       expect(() => lmerSummary(fit, any(bad))).toThrow(new TypeError("options must be an object"));
       expect(() => lmerContest(fit, [0, 1], any(bad))).toThrow(new TypeError("options must be an object"));
       expect(() => lmerAnova(fit, any(bad))).toThrow(new TypeError("options must be an object"));
       expect(() => lmerAnova([fit0, fit], any(bad))).toThrow(new TypeError("options must be an object"));
     }
+    // (null as the options is no options in every function since 1.49.2)
     expect(lmer("y ~ x + (1 | g)", data, undefined).REML).toBe(true);
     expect(lmerSummary(fit, undefined).ddf).toBe("Satterthwaite");
   });
