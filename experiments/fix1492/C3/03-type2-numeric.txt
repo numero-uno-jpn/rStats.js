@@ -1,0 +1,69 @@
+y ~ B + x:z + (1 | g)
+type 1 
+Type I Analysis of Variance Table with Satterthwaite's method
+         Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B   10.26774475  5.133872377     2 37.03193619  4.38838   0.019483 *  
+x:z 29.35050957 29.350509568     1 38.37128405 25.08850 1.2633e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 2 
+Type II Analysis of Variance Table with Satterthwaite's method
+         Sum Sq     Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    0.83805993  0.41902997     2 37.13010543  0.35818    0.70133    
+x:z 38.60373619 38.60373619     1 38.19714740 32.99806 1.2551e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 3 
+Type III Analysis of Variance Table with Satterthwaite's method
+         Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    0.83805993  0.419029965     2 37.13010543  0.35818    0.70133    
+x:z 29.35050957 29.350509568     1 38.37128405 25.08850 1.2633e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+y ~ A:x + B + (1 | g)
+type 1 
+Type I Analysis of Variance Table with Satterthwaite's method
+         Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B   10.26774475  5.133872377     2 36.00000019 14.12019 2.9710e-05 ***
+A:x 58.44714214 29.223571070     2 36.00000019 80.37646 5.2828e-14 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 2 
+Type II Analysis of Variance Table with Satterthwaite's method
+         Sum Sq     Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    2.36433467  1.18216734     2 36.00000019  3.25143   0.050341 .  
+A:x 66.35055222 33.17527611     2 36.00000019 91.24522 8.0105e-15 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 3 
+Type III Analysis of Variance Table with Satterthwaite's method
+         Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    2.36433467  1.182167335     2 36.00000019  3.25143   0.050341 .  
+A:x 58.44714214 29.223571070     2 36.00000019 80.37646 5.2828e-14 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+y ~ x:z + B + A + (1 | g)
+type 1 
+Type I Analysis of Variance Table with Satterthwaite's method
+         Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B   10.26774475  5.133872377     2 36.01773376  7.25469  0.0022519 ** 
+A   29.46554483 29.465544832     1 36.01773376 41.63786 1.7292e-07 ***
+x:z 17.16901296 17.169012956     1 36.86142159 24.26159 1.7895e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 2 
+Type II Analysis of Variance Table with Satterthwaite's method
+         Sum Sq     Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    1.77379499  0.88689749     2 36.08290429  1.25328     0.2977    
+A   17.73772266 17.73772266     1 36.07181449 25.06524 1.4660e-05 ***
+x:z 37.48154748 37.48154748     1 36.70981867 52.96531 1.2699e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+type 3 
+Type III Analysis of Variance Table with Satterthwaite's method
+          Sum Sq      Mean Sq NumDF       DenDF  F value     Pr(>F)    
+B    1.773794986  0.886897493     2 36.08290429  1.25328     0.2977    
+A   17.737722659 17.737722659     1 36.07181449 25.06524 1.4660e-05 ***
+x:z 17.169012956 17.169012956     1 36.86142159 24.26159 1.7895e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

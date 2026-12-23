@@ -461,9 +461,12 @@ function trimmed(w: readonly number[], rows: readonly number[], at: number, lowe
     if (at >= v.length) return null;
     // a count above half the units is read as its complement (8 of 10 trims the top 2), as R
     const k = at > v.length / 2 ? v.length - at : at;
-    const s = v.slice().sort((a, b) => a - b);
-    hi = s[s.length - 1 - k]!;
-    lo = s[k]!;
+    // Missing weights are left out of the order statistics, as R's sort, and the positions are counted on the length
+    // with them, as WeightIt does (experiments/fix1492/C3/01-trim-simslopes.txt); left in, a NaN made the order, and
+    // so the cap, depend on where it stood. A position beyond the values caps nothing
+    const s = v.filter((x) => !Number.isNaN(x)).sort((a, b) => a - b);
+    hi = s[v.length - 1 - k] ?? NaN;
+    lo = s[k] ?? NaN;
   }
   for (const i of rows) {
     if (w[i]! > hi) out[i] = hi;
@@ -580,17 +583,22 @@ export interface WeightSummaryResult extends DataUsageResult {
 function groupSummary(w: readonly number[], index: readonly number[]): WeightSummaryGroup {
   const v = index.map((i) => w[i]!);
   const n = v.length;
+  // (the sums in units of a power of 2 near the largest weight, exactly: the squares of weights near 1e±200 over- or
+  // underflowed, and the ESS and the coefficient of variation do not depend on the unit)
+  const top = maxOf(v.map((x) => Math.abs(x)));
+  const unit = top > 0 && top < Infinity ? 2 ** Math.floor(Math.log2(top)) : 1;
+  const u = v.map((x) => x / unit);
   let sum = 0, sum2 = 0;
-  for (const x of v) { sum += x; sum2 += x * x; }
-  const mean = sum / n;
-  const ss = v.reduce((a, x) => a + (x - mean) * (x - mean), 0);
+  for (const x of u) { sum += x; sum2 += x * x; }
+  const uMean = sum / n, mean = uMean * unit;
+  const ss = u.reduce((a, x) => a + (x - uMean) * (x - uMean), 0);
   // all weights 0: r is undefined, and so the spread measures (R's NA)
   const r = v.map((x) => (mean > 0 ? x / mean : NaN));
   const order = v.map((_, k) => k).sort((a, b) => v[b]! - v[a]! || a - b).slice(0, 5).reverse();
   return {
     range: [minOf(v), maxOf(v)],
     top: { index: order.map((k) => index[k]! + 1), weights: order.map((k) => v[k]!) },
-    mean, coefOfVar: Math.sqrt(ss / (n - 1)) / mean, scaledMad: r.reduce((a, x) => a + Math.abs(x - 1), 0) / n,
+    mean, coefOfVar: Math.sqrt(ss / (n - 1)) / uMean, scaledMad: r.reduce((a, x) => a + Math.abs(x - 1), 0) / n,
     negativeEntropy: r.reduce((a, x) => a + (Number.isNaN(x) ? NaN : x > 0 ? x * Math.log(x) : 0), 0) / n,
     // R counts the weights below about 1e-10 as zeros (weightit.json: 7.9e-11 counted, 1.7e-10 not)
     numZeros: v.filter((x) => Math.abs(x) < 1e-10).length, n, ess: (sum * sum) / sum2,

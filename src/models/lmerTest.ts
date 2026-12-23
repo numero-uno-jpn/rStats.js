@@ -126,10 +126,11 @@ export function satterthwaiteAt(
   reml: boolean,
   beta0: readonly number[] = [],
 ): LmerSatterthwaite {
-  // a response whose squares overflow or underflow: the derivatives of the response divided by 2^scale (as lmer fits it)
+  // a response of a large or small unit: the derivatives of the response divided by 2^scale (exact; the same model).
+  // The derivatives in σ go as σ⁻⁴, which overflowed from y × 1e-80 on: wrong or NaN df, then an error
   let top = 0;
   for (const v of structure.y) top = Math.max(top, Math.abs(v));
-  const scale = top > 2 ** 500 || top < 2 ** -500 ? Math.floor(Math.log2(top)) : 0;
+  const scale = top > 2 ** 100 || (top > 0 && top < 2 ** -100) ? Math.floor(Math.log2(top)) : 0;
   const scaledY = scale === 0 ? structure : { ...structure, y: ldexpAll(structure.y, -scale) };
   // columns of X of extreme scale divided by powers of 2 (exact; see LmerSatterthwaite.xScale): otherwise nothing changes
   const xScale = extremeColumnExponents(structure.x, structure.xColNames.length);

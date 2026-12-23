@@ -79,3 +79,16 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 塊 C3 を分ける: C3 = 混合モデルと因果推論 (fix1492、12-23 開始)、C4 = 時系列と多変量 (作業場所が空いたら)。
 - **切り口 3 は済み (12-23)**: 残りの分野の検証 (unverified/rest.md) は約 60 項目で、新しい誤りは中 2・軽 1、重大なし。F1 shewhartRules の配列の center と F2 barylag は再現済み → 塊 F。F3 (オプションの代わりの文字列) → 塊 G。疑い S1 (processCapability の Cpm の自由度) は F で R の出力と論文の式で決める。
 - 塊 F を分ける: F1 = 記述統計・分布・乱数・平滑化 (fix1492f、dev/fix-1.49.2-f、12-23 開始)、F2 = numeric・linalg・special (その後)。
+- **塊 B2 (12-23): 済み** (dev/fix-1.49.2-b。A と C1 を取り込み済み)。1.49.1 との比較 6,979 件で、違いは epiSssupc の例だけ (0.850 → 7.5e-6、直した後が正しい)。新しい試験のうち先に落としていなかった 21 件は、直す前のコードで 16 件落ちることを確かめた。私の判断: aov の Error() + offset() は A の計算を残し、B2 のエラーを外した。pwrRTest の片側で水準 0.5 超は pwr を模倣せず直した (照合の既知の違い 95 件を 1 つの条件で登録。片側の水準の逆算は R では必ずエラーだったが解けるようになった)。
+  - 統合の後: spec:ui-metadata・locales の --sync と訳 (epiSsequb・epiSsequc・powerPaired2x2 の説明 3 件)、spec:scaffold。
+- 塊 C4 (時系列・多変量) は fix1492b で 12-23 開始。
+- **塊 C2 (12-23): 重大はほぼ済み** (dev/fix-1.49.2-d、1a1589a7e。その後 A・B・C1 を取り込み 5fb1cf8e0)。1.49.1 との比較 6,979 件で、数値の違いは survfitCoxph の 2 例 (最初の事象より前の生存率 NaN → 1) だけ (ほかは塊 D の分)。A・B・C1・C2・D を合わせて型検査と新しい試験 817 件が通過。
+  - 私の判断 (R の誤りは模倣しない、の方針): survfit の ctype 2・stype 1 の頑健 SE は R 4.6.2 も同じ誤りなので直し、D0633 と fhRobust の試験を改める。btm の結果のない対戦は patch を採用し、誤りから出るエラーを期待していた試験を改める。
+- D2 = C2 の残り + メタ分析の追加 + C1 の残り (rq など)。fix1492d で 12-23 開始。
+- **塊 E (12-23): 済み** (dev/fix-1.49.2-e)。代表例の結果を format・format full・report に通した 2,226 件の文面を 1.49.1 と比べ、59 件が変わった。私が見つけて直した 2 点: coxph・coxZph の p 値の見出しが "p" になっていた、rmaMv の分散成分の表が崩れていた。未了: コードページ 437・850 (TextDecoder に無い)、ordinalProbData の at の知らない名前 (G へ)。
+  - ほかの塊へ: survdiff の rho・metagen の seTE = 0 の理由 → D2 に依頼済み。forecast の level [0.95] → C4 に依頼済み。手引き 12 章 13 節の「lm and glm」の文 → 文書の仕上げで。
+- **塊 C4・F1 (12-23): 済み**、dev/fix-1.49.2-b に統合。代表例などの 7,679 件で、1.49.1 との違いは epiSssupc (B2) と rlm の丸め (C1) だけ。
+  - 私の判断: mjca の rowdist・rowinertia はカイ二乗距離に直した (R の ca と違う。total と合う)。lda の tol は今のまま (差異に記録)。classIntervals の fixed は R と同じまま (警告が出る)。Cpm の自由度は SAS・qcc と同じまま。loess で局所の点が無いときは NaN + 警告 (警告の目録と 7 言語の訳が要る)。
+  - デモの ROC の例は、Obuchowski の分散が R と違うので DeLong の分散に替えた。
+  - 最後にまとめて: fuzzCoverage の因子の表、spec の rpareto の a・b の説明 (8 言語で形と尺度が逆)、timeseries の locales の古い文、generated の作り直し。
+- F2 を fix1492f で 12-23 開始。
