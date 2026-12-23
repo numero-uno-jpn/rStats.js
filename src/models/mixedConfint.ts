@@ -5,7 +5,7 @@ import { attachState, stateOf } from "../internal/fitState.js";
 import { glmerFixedProfile, glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerAgqDeviance, glmerDeviance } from "./glmerDeviance.js";
 import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
-import { lmerDeviance, lmerProfile, type ProfileTarget } from "./mixedProfile.js";
+import { lmerDeviance, lmerProfile, sizeOf, type ProfileTarget } from "./mixedProfile.js";
 import { bootInterval, bootMerGlmer, bootMerLmer, type MixedBootType } from "./mixedBoot.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserSettings } from "./mixedMinimiser.js";
 import type { MixedModelStructure, RandomEffectsTerm } from "./mixedStructure.js";
@@ -487,74 +487,76 @@ function centredModes(s: MixedModelStructure, centred: MixedModelStructure, thet
   return out;
 }
 
-/** Minimise the profile criterion with one user-scale parameter fixed. */
-function profileAt(
-  kind: "lmer" | "glmer",
-  parameters: readonly Parameter[],
-  evaluate: (values: readonly number[], target: number, targetValue: number) => number,
-  target: number,
-  targetValue: number,
-  scales: readonly number[],
-  gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
-): number {
-  // The standard deviations at 0 at the estimate (on the boundary) have no log transform: they are fixed at 0 in the
-  // minimisation, and then tried away from 0 (0.03 to 3 times their scale, the other parameters at that minimum);
-  // where one of those is lower, they are released from the best of them, and the profile is the lower minimum. Away
-  // from the estimate the minimum over them can be inside: kept at 0, they gave limits that are not roots of the
-  // signed root (1.35.1 P3j: y ~ 1 + (1 | S) on 6 rows with theta 0 at the ML estimate, the profile of sigma at
-  // rStats.js's lower limit 23.18 had zeta -1.654 and R's 21.41 -1.960 by the likelihood itself,
-  // experiments/check1351-p3j-mixedprobe2.txt)
-  // (sigma at 0: no finite deviance, whatever the standard deviations; profileLimit brackets its lower limit there)
-  if (parameters[target]!.kind === "sigma" && !(targetValue > 0)) return Infinity;
-  const atZero = parameters.map((p, i) => (i !== target && p.kind === "sd" && p.value === 0 && scales[i]! > 0 && Number.isFinite(scales[i]!) ? i : -1)).filter((i) => i >= 0);
-  const fixedAtZero = minimiseProfile(kind, parameters, evaluate, target, targetValue, scales, gradientOf, new Map());
-  if (atZero.length === 0 || fixedAtZero.values === undefined) return fixedAtZero.f;
-  let best = fixedAtZero.f;
-  let from: number | undefined;
-  for (const m of [0.03, 0.1, 0.3, 1, 3]) {
-    const values = fixedAtZero.values.slice();
-    for (const i of atZero) values[i] = m * scales[i]!;
-    let f = Infinity;
-    try {
-      f = evaluate(values, target, targetValue);
-    } catch {
-      // not a lower point
-    }
-    if (f < best) {
-      best = f;
-      from = m;
-    }
-  }
-  if (from === undefined) return fixedAtZero.f;
-  const released = minimiseProfile(kind, parameters, evaluate, target, targetValue, scales, gradientOf, new Map(atZero.map((i) => [i, Math.log(from! * scales[i]!)])));
-  return Math.min(best, released.f);
-}
+/** Sizes of the standard deviations, as parts of their scales, and correlations from which a point is looked for */
+const SEARCH_SIZES = [0.1, 0.5, 2];
+const SEARCH_CORRELATIONS = [-0.9, 0, 0.9];
+/** The minimisations from the lowest of those starts */
+const SEARCH_STARTS = 4;
 
 /**
- * profileAt's minimisation over the free parameters (those of `release`, standard deviations at 0 at the estimate,
- * from the given start on the log scale; the others at 0 stay there)
+ * The profile of a standard deviation or a correlation of glmer as a function of its value. A point starts from the solution of the
+ * point before and the estimate; with `search` also from other standard deviations and correlations, whose solution, where
+ * it is lower, is a start of all later points
  */
+function variancePoint(c: Omit<ProfileCoordinates, "other">, target: number): (value: number, search: boolean) => number {
+  const { parameters, scales, evaluate, gradientOf } = c;
+  type Point = { f: number; values?: number[] };
+  const free = parameters.flatMap((p, i) => (i !== target && (p.kind === "sd" || p.kind === "cor") ? [i] : []));
+  // (a standard deviation of 0 at the estimate has no log: it starts inside, and may go back to 0)
+  const inside = parameters.map((p, i) => (p.kind === "sd" && i !== target && !(p.value > 0) ? 0.1 * scales[i]! : p.value));
+  let last: number[] | undefined;
+  const others: number[][] = [];
+  const from = (value: number, start: readonly number[]): Point => minimiseProfile(parameters.map((p, i) => (i === target ? p : { ...p, value: start[i]! })), evaluate, target, value, scales, gradientOf);
+  const at = (value: number, start: readonly number[]): number => {
+    try {
+      return evaluate(start, target, value);
+    } catch {
+      return Infinity;
+    }
+  };
+  return (value, search) => {
+    let best: Point = { f: Infinity };
+    const see = (e: Point): boolean => {
+      if (!(e.f < best.f - 1e-6 || best.f === Infinity)) return false;
+      best = e;
+      return true;
+    };
+    for (const start of [...(last === undefined ? [] : [last]), inside, ...others]) see(from(value, start));
+    // (the minimum with a standard deviation at 0 is there already where one goes to 0)
+    if (free.length > 0 && (search || best.f === Infinity)) {
+      let points: number[][] = [inside];
+      for (const i of free) {
+        const unit = parameters[i]!.value > 0 ? parameters[i]!.value : scales[i]!;
+        const values = parameters[i]!.kind === "sd" ? SEARCH_SIZES.map((v) => v * unit) : SEARCH_CORRELATIONS;
+        points = points.flatMap((p) => values.map((v) => p.map((w, k) => (k === i ? v : w)))).slice(0, 81);
+      }
+      const ranked = points.map((start) => ({ start, f: at(value, start) })).filter((p) => Number.isFinite(p.f)).sort((p, q) => p.f - q.f);
+      for (const { start } of ranked.slice(0, SEARCH_STARTS)) if (see(from(value, start)) && best.values !== undefined) others[0] = best.values;
+    }
+    last = best.values ?? last;
+    return best.f;
+  };
+}
+
+/** The minimisation of a profile's point over the other parameters, from their values (standard deviations at 0 stay there) */
 function minimiseProfile(
-  kind: "lmer" | "glmer",
   parameters: readonly Parameter[],
   evaluate: (values: readonly number[], target: number, targetValue: number) => number,
   target: number,
   targetValue: number,
   scales: readonly number[],
   gradientOf: ((values: readonly number[]) => { f: number; g: number[] } | undefined) | undefined,
-  release: ReadonlyMap<number, number>,
 ): { f: number; values?: number[] } {
   const free = parameters.map((p, i) => (
     i === target ||
-    (kind === "lmer" && p.kind === "beta") ||
-    ((p.kind === "sd" || p.kind === "sigma") && p.value === 0 && !release.has(i))
+    ((p.kind === "sd" || p.kind === "sigma") && p.value === 0)
       ? -1
       : i
   )).filter((i) => i >= 0);
   // A fixed effect is minimised in units of its standard error (the finite differences below use steps of about 1e-4,
   // which for x in units of 1e150 or 1e-150 were far from the fixed effect's scale; 1.35.0)
   const unit = (i: number): number => (parameters[i]!.kind === "beta" && scales[i]! > 0 && Number.isFinite(scales[i]!) ? scales[i]! : 1);
-  const asFitted = free.map((i) => release.get(i) ?? transform(parameters[i]!) / unit(i));
+  const asFitted = free.map((i) => transform(parameters[i]!) / unit(i));
   // A correlation of ±1 at the estimate starts at atanh(±(1 − 1e-12)), where tanh is flat (slope 2e-12): the gradient
   // is 0 and the correlation never moved, so the profile was not the minimum and the limits too narrow. Such a
   // correlation starts at ±0.99; the start as fitted only where that finds nothing
@@ -591,7 +593,7 @@ function minimiseProfile(
       }
       const f = valueAt(x);
       const g = x.map((v, j) => {
-        let h = (kind === "glmer" ? 1e-4 : 2e-5) * Math.max(1, Math.abs(v));
+        let h = 1e-4 * Math.max(1, Math.abs(v));
         for (let attempt = 0; attempt < 8; attempt++, h *= 0.5) {
           const plus = x.slice();
           const minus = x.slice();
@@ -610,7 +612,7 @@ function minimiseProfile(
     },
     diagonal: new Array<boolean>(free.length).fill(false),
     columns: [],
-    settings: kind === "glmer" ? GLMER_PROFILE_SETTINGS : LMER_SETTINGS,
+    settings: GLMER_PROFILE_SETTINGS,
     rejectNonFinite: true,
     failure: "mixed-model profile minimisation did not converge",
     robust: true,
@@ -641,7 +643,7 @@ function minimiseProfile(
     const vanishing = new Set(free.filter((i) => parameters[i]!.kind === "sd" && values[i]! < 1e-4 * scales[i]!));
     if (vanishing.size > 0) {
       const at0 = parameters.map((p, i) => (i === target ? p : { ...p, value: vanishing.has(i) ? 0 : values[i]! }));
-      const inner = minimiseProfile(kind, at0, evaluate, target, targetValue, scales, gradientOf, new Map());
+      const inner = minimiseProfile(at0, evaluate, target, targetValue, scales, gradientOf);
       if (inner.f <= reached.f + 1e-7 * Math.max(1, Math.abs(reached.f))) return inner;
     }
   }
@@ -980,7 +982,7 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
     if (p.kind === "beta") return profileFit.coefTable.stdError[p.beta!]!;
     if (p.kind === "sd") {
       // (a standard deviation of 0, or of 0 to rounding: the residual one in the unit of the effect's column)
-      const residual = residualScale / (Math.sqrt(s.terms[p.term!]!.matrix.reduce((sum, row) => sum + row[p.row!]! ** 2, 0) / s.y.length) || 1);
+      const residual = sizeOf(s, p.term!, p.row!, residualScale);
       return p.value > 1e-6 * residual ? p.value : residual;
     }
     if (p.kind === "sigma") return p.value;
@@ -1164,9 +1166,11 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
       const own = glmerCoordinates(s, internals.theta, uStart, set.parameters, parameterScales, fit.vcov, index, devianceAt);
       const main = own ?? { parameters: set.parameters, scales: parameterScales, evaluate, gradientOf };
       const hat = main.evaluate(main.parameters.map((p) => p.value), index, main.parameters[index]!.value);
-      const at = (value: number): number => {
-        const f = profileAt("glmer", main.parameters, main.evaluate, index, value, main.scales, main.gradientOf);
-        return own?.other === undefined || own.otherAt?.(value) === false ? f : Math.min(f, profileAt("glmer", own.other.parameters, own.other.evaluate, index, value, own.other.scales, own.other.gradientOf));
+      const point = variancePoint(main, index);
+      const other = own?.other === undefined ? undefined : variancePoint(own.other, index);
+      const at = (value: number, search: boolean): number => {
+        const f = point(value, search);
+        return other === undefined || own?.otherAt?.(value) === false ? f : Math.min(f, other(value, search));
       };
       const r = profileIntervals(main.parameters, [index], level, main.scales, new Map(), warnings, hat, () => at);
       lower[index] = r.lower[index]!;
