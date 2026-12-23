@@ -9,6 +9,7 @@
 // No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { requireKind } from "../models/fitKind.js";
 import { checkNewmods } from "../internal/newmods.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -115,6 +116,7 @@ function inv(A: number[][]): number[][] {
  */
 export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (number | string)[], options: RobustRmaOptions = {}): RobustRmaResult {
   checkOptions(options, ROBUST_RMA_KEYS, "robustRma"); // generated: option-keys.mjs
+  requireKind("robustRma", fit, "rma", "rma.mv");
   const cr2 = options.clubSandwich ?? false;
   const adjust = cr2 ? false : (options.adjust ?? true);
   const warnings: string[] = [];
@@ -383,6 +385,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   dataUsage?: DataUsage;
 } {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
+  requireKind("predictRmaMv", fit, "rma.mv");
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
   const m = rmaMvModel(fit);
   const level = metaforLevel(options.level ?? fit.level);

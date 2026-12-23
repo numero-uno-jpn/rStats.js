@@ -321,11 +321,14 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
   dvRaw.forEach((_, i) => keyCols.forEach((c, k) => { if (isMissing(c[i])) usage.drop(i, k === 0 ? "missingLabel" : "missing", keyNames[k]!); }));
   keptRows.forEach((row, i) => {
     if (!removed.has(ids[i]!)) return;
+    // a row with no response is missing that; the other rows of its id are left out with their subject (one reason
+    // each: the two were merged into "missing values: y and id")
     if (Number.isNaN(dvUsed[i])) usage.drop(row, "missing", options.dv);
-    usage.drop(row, "emptyGroup", options.id);
+    else usage.drop(row, "emptyGroup", options.id);
   });
   const subjects0 = new Usage("subject", idOrder.length);
-  idOrder.forEach((id, k) => { if (removed.has(id)) subjects0.drop(k, "missing", options.id); });
+  // (a subject is left out for its missing response, or for a cell without one: the id itself is not missing)
+  idOrder.forEach((id, k) => { if (removed.has(id)) subjects0.drop(k, "missing", options.dv); });
   usage.parts.set("subject", subjects0);
   const dvExp = scaleToUnit([dvUsed.filter((_, i) => !removed.has(ids[i]!))]).k;
   const dv = dvExp === 0 ? dvUsed : ldexpAll(dvUsed, -dvExp);

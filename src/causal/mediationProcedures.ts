@@ -9,6 +9,7 @@
 //   distribution, not R's values, see src/random/mvrnorm.ts); otherwise mediate at the moderator's low and high values
 //   on the same random stream
 
+import { fitKind, notKind } from "../models/fitKind.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
@@ -77,6 +78,12 @@ function modelWarnings(...fits: readonly MediationModel[]): string[] {
 }
 
 /** A coefficient and its variance, by name */
+/** Throws for a model of another kind than lm or glm (a glmer fit has a family too) */
+function requireModel(fit: MediationModel, role: string): void {
+  const kind = fitKind(fit);
+  if (kind !== undefined && kind !== "glm") throw new TypeError(`the ${role} model must be a formula fit of lm or glm${notKind(kind)}`);
+}
+
 /**
  * Variances outside the normal doubles (variables on scales beyond about 1e+-150 give coefficient variances of 1e+-300
  * and more, which overflow or underflow): an error, as mediate's, where the formulas would give Infinity, 0 or NaN
@@ -89,6 +96,7 @@ function checkRange(V: readonly (readonly number[])[], role: string): void {
 }
 
 function coefficient(fit: MediationModel, name: string, role: string): { value: number; v: number; names: string[]; vcov: number[][] } {
+  requireModel(fit, role);
   const cov = modelCovariance(fit);
   const k = cov.names.indexOf(name);
   if (k < 0) throw new RangeError(`the ${role} model has no coefficient '${name}'`);
@@ -402,6 +410,8 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
     throw new TypeError("'treat', 'mediator' and 'moderator' are required");
   const level = options.confLevel ?? 0.95;
   checkLevel(level);
+  requireModel(modelM, "mediator");
+  requireModel(modelY, "outcome");
   // the rows the defaults are computed from: those of positive weight in one of the models (a row of weight 0 in both is
   // as a deleted row; 1.49.2, experiments/review2/cross/kinds-1.md K4)
   const inY = new Set(rowsOfFit(modelY).filter((_, i) => weightOf(modelY, i) > 0));

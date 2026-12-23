@@ -8,8 +8,9 @@ import * as P from "../src/entries/plot.js";
 import * as T from "../src/entries/tests.js";
 import * as F from "../src/entries/format.js";
 import * as C from "../src/entries/causal.js";
+import * as N from "../src/entries/numerics.js";
 
-const R = { ...M, ...G, ...X, ...E, ...P, ...T, ...F, ...C };
+const R = { ...M, ...G, ...X, ...E, ...P, ...T, ...F, ...C, ...N };
 
 const n = 24;
 const idx = Array.from({ length: n }, (_, i) => i);
@@ -86,7 +87,7 @@ describe("R2-6 and K5: fits a function does not take are refused by name", () =>
       expect(() => (R[name] as (...a: unknown[]) => unknown)(cox(), data, name === "add1" ? { scope: "~ x + g + z" } : {})).toThrow(new RegExp(`^${name} needs a fit of lm or glm with a formula, not a coxph fit`));
     }
     expect(() => R.extractAIC(cox() as never)).toThrow("extractAIC needs a fit of lm or glm, not a coxph fit");
-    expect(() => R.extractAIC(R.lmer("t ~ x + (1 | g)", data) as never)).toThrow("not a lmer fit");
+    expect(() => R.extractAIC(R.lmer("t ~ x + (1 | g)", data) as never)).toThrow("not an lmer fit");
   });
   it("predict on coxph fits of both forms, survreg", () => {
     const arr = R.coxph(data.t, data.st, data.x.map((v, i) => [v, data.z[i]!]));
@@ -200,5 +201,75 @@ describe("K4: moderatedMediation's default values with rows of weight 0", () => 
       { treat: "X", mediator: "M", moderator: "W", nmc: 50 });
     const a = run(data), b = run(sub);
     expect([a.wLow, a.wHigh]).toEqual([b.wLow, b.wHigh]);
+  });
+});
+
+describe("R4-1, R4-2: the reasons of dataUsage", () => {
+  it("aovEz names only the missing response", () => {
+    const id = idx.slice(0, 15).map((i) => Math.floor(i / 3));
+    const data = { id, w: idx.slice(0, 15).map((i) => "abc"[i % 3]!), y: idx.slice(0, 15).map((i) => (i === 4 ? NaN : i + Math.sin(i))) };
+    const u = R.aovEz(data, { id: "id", dv: "y", within: ["w"] }).dataUsage!;
+    expect(u.dropped).toEqual([
+      { reason: "emptyGroup", variable: "id", count: 2, rows: [3, 5] },
+      { reason: "missing", variable: "y", count: 1, rows: [4] },
+    ]);
+    expect(u.parts!.subject).toMatchObject({ dropped: [{ reason: "missing", variable: "y", count: 1, rows: [1] }] });
+  });
+  it("metabin: a study without events in either group", () => {
+    const fit = R.metabin([0, 3, 5, NaN], [40, 40, 40, 40], [0, 6, 9, 12], [40, 40, 40, 40]);
+    expect(fit.dataUsage!.dropped).toEqual([
+      { reason: "missing", variable: "e1", count: 1, rows: [3] },
+      { reason: "noEvents", count: 1, rows: [0] },
+    ].sort((a, b) => (a.rows[0]! - b.rows[0]!)));
+    expect(R.format(fit)).toContain("1 study left out with no events, or only events, in both groups");
+  });
+});
+
+describe("R4-3, R4-4: fits of another kind are refused by name", () => {
+  const e1 = [5, 8, 12, 7, 9], n = [40, 50, 60, 45, 50], e2 = [9, 12, 15, 11, 10], yi = [0.2, 0.5, -0.1, 0.3, 0.6], vi = [0.01, 0.04, 0.02, 0.01, 0.03];
+  const t = { ai: e1, n1i: n, ci: e2, n2i: n };
+  it("the functions of rma on mh, peto, glmm and mv fits", () => {
+    const fits = [["rma.mh", R.rmaMh(t)], ["rma.peto", R.rmaPeto(t)], ["rma.glmm", R.rmaGlmm({ ...t, measure: "OR" })], ["rma.mv", R.rmaMv(yi, vi)]] as const;
+    for (const [kind, fit] of fits) {
+      for (const name of ["funnelPlotData", "predictRma", "confintRma", "regtest", "trimfill", "metainf"] as const) {
+        expect(() => (R[name] as (f: unknown) => unknown)(fit)).toThrow(new RegExp(`^${name} needs a fit of .*, not an ${kind} fit`));
+      }
+      if (kind !== "rma.mv") expect(() => R.robustRma(fit as never, [1, 2, 3, 4, 5])).toThrow(`not an ${kind} fit`);
+    }
+  });
+  it("simSlopes and johnsonNeyman on a glmer fit", () => {
+    const data = { x: d.x, z: d.z, g: d.g, b: idx.map((i) => (Math.sin(i * 1.7) + Math.sin(i * 3.9) > 0 ? 1 : 0)) };
+    const fit = R.glmer("b ~ x * z + (1 | g)", data, { family: "binomial" });
+    for (const name of ["simSlopes", "johnsonNeyman"] as const) {
+      expect(() => R[name](fit as never, data, { pred: "x", modx: "z" })).toThrow(`${name}: the model must be a formula fit of lm or glm, not a glmer fit`);
+    }
+  });
+});
+
+describe("R4-5, R4-6", () => {
+  it("format(mle) names the parameters", () => {
+    const y = [26, 17, 13, 12, 20, 5, 9, 8];
+    const fit = R.mle((p) => y.reduce((s, v) => s + (v - p.mu!) ** 2 / (2 * p.sd! ** 2) + Math.log(p.sd!), 0), { start: { mu: 10, sd: 5 } });
+    const s = R.format(fit);
+    expect(s).toMatch(/covariance matrix\n +mu +sd\nmu /);
+    expect(s).not.toContain("[,1]");
+  });
+  it("forestPlotData takes the fit's study labels", () => {
+    const fit = R.metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15], { studlab: ["A", "B", "C"] });
+    expect(R.forestPlotData(fit).layers.studies.map((s) => s.label)).toEqual(["A", "B", "C"]);
+    expect(R.forestPlotData(fit, { labels: ["x", "y", "z"] }).layers.studies.map((s) => s.label)).toEqual(["x", "y", "z"]);
+  });
+});
+
+describe("R4-4: the mediation functions on a mixed model", () => {
+  it("name the kind of fit", () => {
+    const data = { X: idx.map((i) => i % 2), Z: d.z, g: d.g, M: idx.map((i) => (i % 2) + Math.sin(i)), Y: d.y };
+    const mm = R.lm("M ~ X * Z", data), y = R.lmer("Y ~ X * Z + M * Z + (1 | g)", data) as never;
+    const o = { treat: "X", mediator: "M" };
+    const msg = "the outcome model must be a formula fit of lm or glm, not an lmer fit";
+    expect(() => R.sobelTest(mm, y, o)).toThrow(msg);
+    expect(() => R.mediationMonteCarlo(mm, y, o)).toThrow(msg);
+    expect(() => R.moderatedMediation(mm, y, data, { ...o, moderator: "Z" })).toThrow(msg);
+    expect(() => R.mediate(mm, y, data, o)).toThrow(msg);
   });
 });

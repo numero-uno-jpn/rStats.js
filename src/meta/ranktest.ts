@@ -3,6 +3,7 @@
 // was read.
 
 // generated: na-normalize.mjs (import)
+import { requireKind } from "../models/fitKind.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { corTest } from "../htest/cor.js";
 import type { RmaResult } from "../models/metaAnalysis.js";
@@ -56,6 +57,7 @@ export interface RanktestResult extends DataUsageResult {
  */
 export function ranktest(x: readonly number[] | RmaResult, options: RanktestOptions = {}): RanktestResult {
   checkOptions(options, RANKTEST_KEYS, "ranktest"); // generated: option-keys.mjs
+  requireKind("ranktest", x, "rma");
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["vi", "sei"]); // generated: na-normalize.mjs
   let y: number[], v: number[];

@@ -208,7 +208,7 @@ function isPerfectFit(core: LmCore): boolean {
 const OWN_PREDICT: Readonly<Record<string, string>> = {
   coxph: "survfitCoxph", coxme: "coxmePredict", survreg: "survregPredict", tobit: "survregPredict", lmer: "lmerPredict", glmer: "glmerPredict",
   clm: "clmPredict", clmm: "clmmPredict", polr: "polrPredict", multinom: "multinomPredict", nls: "nlsPredict", rq: "rqPredict",
-  betareg: "betaregPredict", geeglm: "geePredict", loess: "predictLoess", "meta-analysis": "predictRma",
+  betareg: "betaregPredict", geeglm: "geePredict", loess: "predictLoess", rma: "predictRma", "rma.mv": "predictRmaMv",
 };
 
 /** The formula fit (lm, and aov without Error()) */

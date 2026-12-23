@@ -856,6 +856,7 @@ const messages: Record<string, string> = {
   usageIncompletePair: "排除不完整的 {units}",
   usageIncompleteBlock: "排除不完整的 {units}",
   usageEmptyGroup: "随所在组整体排除 {units}",
+  usageNoEvents: "因两组均无事件或全部发生事件排除 {units}",
   usageInvalidValue: "因无效值排除 {units}",
   usageUnmatched: "因无匹配排除 {units}",
   cumincTests: "Gray 检验:",

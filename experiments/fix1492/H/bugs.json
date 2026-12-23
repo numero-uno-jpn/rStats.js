@@ -58,5 +58,41 @@
     "severity": "low",
     "area": "causal",
     "en": "moderatedMediation computed its default moderator and treatment values from rows of weight 0 too."
+  },
+  {
+    "item": "R4-1",
+    "severity": "low",
+    "area": "usage",
+    "en": "aovEz reported a subject with one missing response as missing values in the response and in id."
+  },
+  {
+    "item": "R4-2",
+    "severity": "low",
+    "area": "usage",
+    "en": "metabin reported a study without events in either group as left out for missing values."
+  },
+  {
+    "item": "R4-3",
+    "severity": "low",
+    "area": "meta",
+    "en": "Functions of one kind of meta-analysis given another (rmaMh, rmaPeto, rmaGlmm, rmaMv) failed with internal TypeErrors, or funnelPlotData called the fit a meta-regression."
+  },
+  {
+    "item": "R4-4",
+    "severity": "low",
+    "area": "causal",
+    "en": "simSlopes, johnsonNeyman and the mediation functions given a mixed model failed with an internal TypeError."
+  },
+  {
+    "item": "R4-5",
+    "severity": "low",
+    "area": "format",
+    "en": "format() of an mle fit printed the covariance matrix without the parameter names."
+  },
+  {
+    "item": "R4-6",
+    "severity": "low",
+    "area": "plot",
+    "en": "forestPlotData did not use the study labels kept with a meta-analysis fit."
   }
 ]

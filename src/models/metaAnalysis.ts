@@ -4,6 +4,7 @@
 // likelihood, and moment equations; no R or package implementation is used.
 
 // generated: na-normalize.mjs (import)
+import { requireKind } from "./fitKind.js";
 import { checkNewmods } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
 import { lm, type LmResult } from "./lm.js";
@@ -1611,6 +1612,7 @@ export function confintRma(
   dataUsage?: DataUsage;
 } {
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
+  requireKind("confintRma", object, "rma");
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
     level = metaforLevel(options.level ?? object.level),
     alpha = 1 - level / 100;
@@ -1755,6 +1757,7 @@ export function predictRma(
   dataUsage?: DataUsage;
 } {
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
+  requireKind("predictRma", object, "rma");
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
   checkChoice("predictRma", "predtype", options.predtype, ["default", "riley"]);
   const level = metaforLevel(options.level ?? object.level),
@@ -1856,6 +1859,7 @@ export function regtest(
   dataUsage?: DataUsage;
 } {
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
+  requireKind("regtest", x, "rma");
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   viOrOptions = naOptions(viOrOptions, ["ni"]); // generated: na-normalize.mjs

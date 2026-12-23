@@ -4,6 +4,7 @@
 // No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -124,6 +125,7 @@ export interface ProfileRmaMvResult extends DataUsageResult {
  */
 export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): ProfileRmaMvResult {
   checkOptions(options, PROFILE_RMA_MV_KEYS, "profileRmaMv"); // generated: option-keys.mjs
+  requireKind("profileRmaMv", fit, "rma.mv");
   options = naOptions(options, ["xlim", "steps"]); // generated: na-normalize.mjs
   const [group, index] = pick(fit, options);
   const est = fit[group][index];
@@ -201,6 +203,7 @@ export interface ConfintRmaMvResult extends DataUsageResult {
  */
 export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}): ConfintRmaMvResult {
   checkOptions(options, CONFINT_RMA_MV_KEYS, "confintRmaMv"); // generated: option-keys.mjs
+  requireKind("confintRmaMv", fit, "rma.mv");
   const level = metaforLevel(options.level ?? fit.level);
   const given = GROUPS.filter((g) => options[g] !== undefined);
   const list: [Group, number][] = given.length > 0 ? [pick(fit, options)] : GROUPS.flatMap((g) => fit[g].map((_, i) => [g, i] as [Group, number]).filter(([, i]) => !fit.fixed[g][i]));

@@ -12,6 +12,7 @@
 //   original data, and a last original-data draw that gives the point estimates
 // - The same values as R under the same setSeed (the symmetric square root does not depend on eigenvector signs)
 
+import { fitKind, notKind } from "../models/fitKind.js";
 import { dot } from "../internal/denseHelpers.js";
 import { lm, type LmFormulaResult } from "../models/lm.js";
 import { glm, familyOf, type GlmFormulaResult } from "../models/glm.js";
@@ -166,6 +167,8 @@ interface Prepared {
 
 function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outcome"): Prepared {
   const options = fitOptions(fit);
+  const kind = fitKind(fit);
+  if (kind !== undefined && kind !== "glm") throw new TypeError(`the ${role} model must be a formula fit of lm or glm${notKind(kind)}`);
   if (options === undefined || typeof (fit as { formula?: unknown }).formula !== "string")
     throw new TypeError(`the ${role} model must be a formula fit of lm or glm`);
   if (options.weights !== undefined || options.offset !== undefined) throw new RangeError(`weights and offsets are not supported (the ${role} model)`);

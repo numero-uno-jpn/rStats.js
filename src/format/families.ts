@@ -290,6 +290,18 @@ const multinom: Family = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
+// Maximum likelihood (mle): the covariance matrix with the names of the free parameters
+
+const mle: Family = {
+  name: "mle",
+  test: (x) => isObj(x.coef) && isStrArray(x.free) && isMatrix(x.vcov) && (x.vcov as unknown[]).length === (x.free as unknown[]).length,
+  layout(x, ctx) {
+    const free = x.free as string[];
+    return { head: [matrixBlock(x.vcov as ArrayLike<number>[], free, free, ctx, "vcov")], used: new Set(["vcov"]) };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
 // Predicted survival curves of a Cox model: the table of medians, as R's print of survfit
 
 const survfitCoxph: Family = {
@@ -915,4 +927,4 @@ const trimfill: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, aovStrata, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, multinom, coxph, survfitCoxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+export const FAMILIES: readonly Family[] = [power, htest, aovStrata, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, multinom, mle, coxph, survfitCoxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

@@ -827,6 +827,7 @@ const messages: Record<string, string> = {
   usageIncompletePair: "{units} left out as incomplete",
   usageIncompleteBlock: "{units} left out as incomplete",
   usageEmptyGroup: "{units} left out with the whole of their group",
+  usageNoEvents: "{units} left out with no events, or only events, in both groups",
   usageInvalidValue: "{units} left out for invalid values",
   usageUnmatched: "{units} left out without a match",
   cumincTests: "Gray tests:",

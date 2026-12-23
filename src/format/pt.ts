@@ -856,6 +856,7 @@ const messages: Record<string, string> = {
   usageIncompletePair: "exclusão de {units} por dados incompletos",
   usageIncompleteBlock: "exclusão de {units} por dados incompletos",
   usageEmptyGroup: "exclusão de {units} junto com todo o seu grupo",
+  usageNoEvents: "exclusão de {units} sem eventos, ou só com eventos, nos dois grupos",
   usageInvalidValue: "exclusão de {units} por valores inválidos",
   usageUnmatched: "exclusão de {units} sem pareamento",
   cumincTests: "Testes de Gray:",

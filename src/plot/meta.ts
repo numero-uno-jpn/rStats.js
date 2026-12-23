@@ -4,6 +4,7 @@
 // intervals estimate +- z_{(1 + level) / 2} se, the weights in percent, the pooled estimates as diamonds, the pseudo
 // confidence region estimate +- z se of a funnel plot.
 // generated: na-normalize.mjs (import)
+import { requireKind } from "../models/fitKind.js";
 import { usageOf } from "../internal/dataUsage.js";
 import { naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
@@ -29,7 +30,8 @@ const LABBE_PLOT_DATA_KEYS = ["flip", "plim"] as const;
  * @category Plot data
  */
 export interface ForestPlotDataOptions {
-  /** The study labels. Default `"Study 1"`, `"Study 2"`, ... */
+  /** The study labels. Default the fit's `studlab` (rma.mh, rma.peto and rma.mv fits: their labels), else
+   * `"Study 1"`, `"Study 2"`, ... */
   labels?: readonly string[];
   /** The level of the study intervals. Default the fit's `level` (0.95 unless the fit was given another); the pooled
    * intervals are the fit's. */
@@ -154,7 +156,8 @@ export function forestPlotData(
   const te = rma ? fit.yi : fit.TE;
   const se = rma ? fit.vi.map(Math.sqrt) : fit.seTE;
   const k = te.length;
-  const labels = options.labels ?? te.map((_, i) => `Study ${i + 1}`);
+  // the studies' names kept with a meta function's fit (studlab), as meta's forest (1.49.2)
+  const labels = options.labels ?? (rma ? undefined : fit.studlab) ?? te.map((_, i) => `Study ${i + 1}`);
   if (labels.length !== k) throw new RangeError("'labels' must have one label per study");
   const showCommon = !rma && (options.common ?? true);
   const showRandom = !rma && (options.random ?? true);
@@ -294,6 +297,7 @@ export function funnelPlotData(
 ) {
   checkOptions(options, FUNNEL_PLOT_DATA_KEYS, "funnelPlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["contours"]); // generated: na-normalize.mjs
+  requireKind("funnelPlotData", fit, "rma", "meta");
   const zq = z(options.level ?? studyLevel(fit));
   const rma = isRma(fit);
   const te = rma ? fit.yi : fit.TE;

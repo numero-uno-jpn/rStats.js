@@ -3,6 +3,7 @@
 // rStats.js (no ported code) from the help page and experiments/meta127-log.md (experiment 5). No R or package source
 // was read.
 
+import { requireKind } from "./fitKind.js";
 import { rmaMeasureOf, type RmaResult } from "./metaAnalysis.js";
 import type { EmmprepObject } from "./emmGrid.js";
 import type { RmaMvResult } from "../meta/rmaMv.js";
@@ -46,6 +47,7 @@ const LOG_MEASURES = new Set(["RR", "OR", "IRR", "PETO", "IRLN", "ROM", "PLN", "
  */
 export function emmprep(fit: RmaResult | RmaMvResult | RmaGlmmResult, options: EmmprepOptions = {}): EmmprepObject {
   checkOptions(options, EMMPREP_KEYS, "emmprep"); // generated: option-keys.mjs
+  requireKind("emmprep", fit, "rma", "rma.mv", "rma.glmm");
   let beta: number[], vb: number[][], df: number, sigma: number, measure: string | undefined;
   if ("model" in fit && (fit.model === "rma.mv" || fit.model === "rma.glmm")) {
     beta = fit.beta.slice(); vb = fit.vb.map((r) => r.slice());

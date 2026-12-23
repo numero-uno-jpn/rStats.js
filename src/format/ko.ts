@@ -856,6 +856,7 @@ const messages: Record<string, string> = {
   usageIncompletePair: "불완전한 {units} 제외",
   usageIncompleteBlock: "불완전한 {units} 제외",
   usageEmptyGroup: "그룹 전체와 함께 {units} 제외",
+  usageNoEvents: "두 군 모두 사건이 없거나 모두 사건이어서 {units} 제외",
   usageInvalidValue: "유효하지 않은 값으로 {units} 제외",
   usageUnmatched: "매칭 상대가 없어 {units} 제외",
   cumincTests: "Gray 검정:",

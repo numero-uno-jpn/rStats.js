@@ -852,6 +852,7 @@ const messages: Record<string, string> = {
   usageIncompletePair: "不完全な {units}を除外",
   usageIncompleteBlock: "不完全な {units}を除外",
   usageEmptyGroup: "群ごと {units}を除外",
+  usageNoEvents: "両群ともイベントがない (または全例がイベント) ため {units}を除外",
   usageInvalidValue: "無効な値で {units}を除外",
   usageUnmatched: "マッチがなく {units}を除外",
   cumincTests: "Gray 検定:",

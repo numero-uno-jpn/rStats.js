@@ -181,7 +181,9 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
   if (method !== "Inverse") {
     res.refitInputs = { fn: "metabin", data: [e1, n1, e2, n2].map((v) => v.slice()), options: { ...options } };
   }
-  return reported("metabin", withStudies(attachStudyLabels(res, options.studlab, K, "metabin"), { e1, n1, e2, n2 }));
+  return reported("metabin", withStudies(attachStudyLabels(res, options.studlab, K, "metabin"), { e1, n1, e2, n2 },
+    // (a study with a missing count is recorded as missing)
+    keep.flatMap((k, i) => (!k && !missing[i] ? [i] : []))));
 }
 
 function pickRandom(m: MetaResult): Partial<MetaResult> {

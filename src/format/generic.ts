@@ -253,6 +253,7 @@ const REASON_KEYS: Readonly<Record<DataDropReason, string>> = {
   incompletePair: "usageIncompletePair",
   incompleteBlock: "usageIncompleteBlock",
   emptyGroup: "usageEmptyGroup",
+  noEvents: "usageNoEvents",
   unmatched: "usageUnmatched",
   missingWeight: "usageMissingWeight",
   zeroWeight: "usageZeroWeight",

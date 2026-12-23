@@ -79,7 +79,7 @@ describe("format: the line of dataUsage (1.46.0)", () => {
 
   it("every language has the words of every unit and reason (no English left, the placeholders kept)", () => {
     const units = ["row", "pair", "block", "study", "subject", "series", "cell", "group"];
-    const reasons = ["missing", "missingWeight", "zeroWeight", "nonFinite", "missingLabel", "notInLevels", "incompletePair", "incompleteBlock", "emptyGroup", "invalidValue"];
+    const reasons = ["missing", "missingWeight", "zeroWeight", "nonFinite", "missingLabel", "notInLevels", "incompletePair", "incompleteBlock", "emptyGroup", "noEvents", "invalidValue"];
     const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
     const keys = ["usageLine", "usageN", "usageNUnit", "usageNone", "usageDetail", "usageVar", "usageItemSep", "usageVarSep", "usageReasonSep", ...units.flatMap((u) => [`usageUnit${cap(u)}`, `usageUnit${cap(u)}1`]), ...reasons.map((r) => `usage${cap(r)}`)];
     for (const locale of [en, ja, ...others]) {

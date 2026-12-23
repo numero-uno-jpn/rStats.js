@@ -9,6 +9,7 @@
 // - robust "HC3": sandwich's vcovHC with type HC3
 
 // generated: na-normalize.mjs (import)
+import { fitKind, notKind } from "../models/fitKind.js";
 import { fitOptions } from "../models/fitOptions.js";
 import { naOptions } from "../internal/missing.js";
 import type { LmFormulaResult } from "../models/lm.js";
@@ -145,9 +146,12 @@ interface Parts {
 }
 
 /** The coefficients and covariances of the predictor and the interaction, and the moderator's values on the model's rows */
-function parts(fit: ModerationModel, data: DataFrame, pred: string, modx: string, robust: false | "HC3"): Parts {
+function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, modx: string, robust: false | "HC3"): Parts {
   if (typeof pred !== "string" || typeof modx !== "string") throw new TypeError("'pred' and 'modx' are required");
   if (robust !== false && robust !== "HC3") throw new RangeError("robust must be false or \"HC3\"");
+  // (a glmer fit has a family too: refused by its kind)
+  const kind = fitKind(fit);
+  if (kind !== undefined && kind !== "glm") throw new TypeError(`${fn}: the model must be a formula fit of lm or glm${notKind(kind)}`);
   const isGlm = "family" in fit;
   const names = isGlm ? (fit as GlmFormulaResult).model.columnNames : (fit as LmFormulaResult).coefNames;
   if (names === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
@@ -276,7 +280,7 @@ function jn(q: Parts, alpha: number): JohnsonNeymanResult {
  */
 export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: JohnsonNeymanOptions): JohnsonNeymanResult {
   checkOptions(options, JOHNSON_NEYMAN_KEYS, "johnsonNeyman"); // generated: option-keys.mjs
-  return reported("johnsonNeyman", jn(parts(fit, data, options.pred, options.modx, options.robust ?? false), options.alpha ?? 0.05), fit);
+  return reported("johnsonNeyman", jn(parts("johnsonNeyman", fit, data, options.pred, options.modx, options.robust ?? false), options.alpha ?? 0.05), fit);
 }
 
 /**
@@ -314,7 +318,7 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
 export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlopesOptions): SimSlopesResult {
   checkOptions(options, SIM_SLOPES_KEYS, "simSlopes"); // generated: option-keys.mjs
   options = naOptions(options, ["modxValues"]); // generated: na-normalize.mjs
-  const q = parts(fit, data, options.pred, options.modx, options.robust ?? false);
+  const q = parts("simSlopes", fit, data, options.pred, options.modx, options.robust ?? false);
   const width = options.ciWidth ?? 0.95;
   if (!(width > 0 && width < 1)) throw new RangeError("ciWidth must be in (0, 1)");
   const mv = options.modxValues ?? "mean-plus-minus";

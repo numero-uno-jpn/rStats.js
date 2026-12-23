@@ -4,6 +4,7 @@
 // No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { requireKind } from "../models/fitKind.js";
 import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
@@ -255,6 +256,7 @@ interface MetabiasOptions {
  * @category Meta-analysis
  */
 export function metabias(m: MetaResult, options: MetabiasOptions = {}): MetabiasResult {
+  requireKind("metabias", m, "meta");
   checkOptions(options, METABIAS_KEYS, "metabias"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "counts"), METABIAS_COUNTS_KEYS, "metabias", "counts"); // generated: option-keys.mjs
   checkChoice("metabias", "method", options.method, ["Egger", "Begg", "Thompson", "Harbord", "Peters"]);
@@ -327,6 +329,7 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
  * @category Meta-analysis
  */
 export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult {
+  requireKind("metareg", m, "meta");
   mods = naNumbers(mods); // generated: na-normalize.mjs
   // 1.44.3 (K10): one row per study (extra rows were ignored, too few gave a TypeError)
   if (mods.length !== m.TE.length) throw new RangeError(`metareg: mods must have one row per study (${m.TE.length}), not ${mods.length}`);
@@ -515,6 +518,7 @@ function sequenceOf(m: MetaResult | MetapropGlmmResult, subsets: number[][], poo
  * @category Meta-analysis
  */
 export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+  requireKind("metainf", m, "meta");
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
@@ -534,6 +538,7 @@ export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCo
  * @category Meta-analysis
  */
 export function metacum(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+  requireKind("metacum", m, "meta");
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
@@ -560,6 +565,7 @@ export function baujat(m: MetaResult): {
    */
   studlab: string[];
 } {
+  requireKind("baujat", m, "meta");
   // TE and seTE divided by a power of two beyond 2^+-200 (x and y do not depend on it; log 110)
   const idx = finiteIdx(m); const x: number[] = [], y: number[] = [];
   const c = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));
@@ -624,6 +630,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. Stopped there before the number of missing studies settles, the filled studies mirror the last iteration's estimate, as meta's `n.iter.max`. */ maxiter?: number } = {}): TrimfillResult {
+  requireKind("trimfill", m, "meta");
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   checkChoice("trimfill", "side", options.side, ["left", "right"]);
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
