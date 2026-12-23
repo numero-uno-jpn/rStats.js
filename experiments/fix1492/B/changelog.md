@@ -33,3 +33,4 @@
 - blandAltmanRepeated: a missing subject label (NaN/null/undefined) was a subject of its own → left out (dataUsage).
 - blandAltmanRepeated "zou", negative between-subject variance: silent → warning.
 - blandAltmanRegression: means equal up to rounding gave a slope of 7e15 → the error for equal means.
+- aov with Error() and offset(): the offset was ignored → error.

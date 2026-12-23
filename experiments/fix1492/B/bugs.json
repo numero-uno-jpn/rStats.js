@@ -130,5 +130,41 @@
   "severity": "medium",
   "area": "htest",
   "en": "polychor: negative variance and wrong estimate from inaccurate small cell probabilities"
+ },
+ {
+  "item": "htest-2 F3",
+  "severity": "medium",
+  "area": "htest",
+  "en": "aov with Error(): offset() silently ignored"
+ },
+ {
+  "item": "htest6 second H5",
+  "severity": "low",
+  "area": "htest",
+  "en": "tamhaneT2Test list form ignored levels"
+ },
+ {
+  "item": "htest-1 second H5",
+  "severity": "high",
+  "area": "htest",
+  "en": "free1wayConfint: finite limit from rounding noise"
+ },
+ {
+  "item": "htest-2 second H1,H3",
+  "severity": "high",
+  "area": "htest",
+  "en": "bootTTOST/tTOST paired: results depended on the units"
+ },
+ {
+  "item": "htest-2 second H2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "aov(x, g) rejected the label empty string"
+ },
+ {
+  "item": "htest-5 second F2,F4,F5",
+  "severity": "medium",
+  "area": "htest",
+  "en": "blandAltmanRepeated missing subject and zou warning; blandAltmanRegression equal means"
  }
 ]
