@@ -85,6 +85,8 @@ export const ordinalLinkName = (l: ClmLink): string => LINK_NAMES[l];
 export function ordinalParts(fit: object): {
   info: OrdinalInfo; bhat: number[]; coefNames: string[]; cov: number[][]; covExp: number[]; data: DataFrame; rows: number[];
   rhs: FormulaNode; terms: { label: string; variables: string[] }[];
+  /** The case weights of those rows (the grid's frequencies are of the cases) */
+  weights?: ArrayLike<number> & Iterable<number>;
   /** The fit's factor levels in its order (experiments/debug144-log.md E1) */
   xlevels: Record<string, readonly string[]>;
 } | undefined {
@@ -138,7 +140,7 @@ export function ordinalParts(fit: object): {
     const data = atRows(cs.data, f.rows);
     return {
       info, bhat: f.coefficients.filter((_, i) => cs.free[i]), coefNames: f.coefNames.filter((_, i) => cs.free[i]),
-      cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, rhs,
+      cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, weights: cs.problem.weights.map((w) => w * 2 ** cs.wExp), rhs,
       terms: cs.description.terms,
       xlevels: { ...cs.nominalInfo?.xlevels, ...cs.scaleInfo?.xlevels, ...cs.location.xlevels },
     };
@@ -167,7 +169,7 @@ export function ordinalParts(fit: object): {
     return {
       info, bhat: f.coefficients.slice(), coefNames: f.coefNames.slice(),
       cov: ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: ms.exps.slice(0, k),
-      data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, rhs: fixedRhs(ms.location.rhs),
+      data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, weights: ms.problem.weights, rhs: fixedRhs(ms.location.rhs),
       terms: termList(ms.location.rhs), xlevels: ms.location.xlevels,
     };
   }
@@ -209,7 +211,7 @@ export function ordinalParts(fit: object): {
     const data = atRows(polrData(pf), m.rows);
     return {
       info, bhat: [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: v.rows.slice(), cov: v.values, covExp: v.rows.map(() => 0),
-      data, rows: m.rows, rhs: m.rhs, terms: termList(m.rhs), xlevels: m.factorLevels,
+      data, rows: m.rows, weights: m.weights, rhs: m.rhs, terms: termList(m.rhs), xlevels: m.factorLevels,
     };
   }
   return undefined;

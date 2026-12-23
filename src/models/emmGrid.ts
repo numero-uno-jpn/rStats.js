@@ -236,27 +236,37 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
   const keep = info.colNames.map((_, j) => j).filter((j) => j !== ic);
   if (keep.length !== p) throw new TypeError(`${fn}: the fit's columns do not match its formula (strata() in an interaction is not supported)`);
   const data = dataAtRows(info.data!, info.rows!);
+  const aliased = fit.coefficients.map((b) => Number.isNaN(b));
+  // a dependence among the columns may need a constant (A2 + B2 - A2:B2 = 1 with an empty cell), which the baseline
+  // hazard absorbs: with aliased columns the constant is a column of the model, its coefficient 0 without variance, so
+  // that the rows of a mean carry it and estimability is that of the model with an intercept
+  const constant = aliased.some(Boolean) ? [1] : [];
   const rowsOf = (nd: DataFrame): { x: number[][]; offset: number[] } => {
     const r = predictionMatrix(info, nd);
-    return { x: r.x.map((row) => keep.map((j, k) => row[j]! - (centred ? fit.means[k]! : 0))), offset: r.offset };
+    return { x: r.x.map((row) => [...constant, ...keep.map((j, k) => row[j]! - (centred ? fit.means[k]! : 0))]), offset: r.offset };
   };
-  const aliased = fit.coefficients.map((b) => Number.isNaN(b));
   const link = linkTransform("log", Math.exp, Math.exp);
+  const pad = <T>(v: readonly T[], zero: T): T[] => [...constant.map(() => zero), ...v];
+  const covAll = constant.length === 0 ? cov : [new Array<number>(p + 1).fill(0), ...cov.map((r) => [0, ...r])];
+  const exps = pad(covExp, 0);
+  // the weights of the rows used (the grid's frequencies are of the cases)
+  const weights = (fit as { residualInputs?: { options?: { weights?: readonly number[] } } }).residualInputs?.options?.weights;
   return {
     kind: "cox",
     fn,
-    bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
-    coefNames: fit.coefNames,
-    cov,
-    covExp,
+    bhat: pad(fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)), 0),
+    coefNames: pad(fit.coefNames, "(Intercept)"),
+    cov: covAll,
+    covExp: exps,
     sd: 1,
-    nullBasis: aliased.some(Boolean) ? nullBasisOf(rowsOf(data).x, aliased) : NO_NULL,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(rowsOf(data).x, [false, ...aliased]) : NO_NULL,
     data,
+    ...(weights === undefined || weights.length !== info.rows!.length ? {} : { rowWeights: [...weights] }),
     rhs: info.rhs,
     rowsOf,
     staticOffset: 0,
     df: (rows) => rows.map(() => Infinity),
-    covFor: () => ({ cov, sd: 1, covExp }),
+    covFor: () => ({ cov: covAll, sd: 1, covExp: exps }),
     ...(link === undefined ? {} : { link }),
     invLabel: "response",
     terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)).filter((t) => !/^strata\(/.test(t.label)),
@@ -267,8 +277,9 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
 
 /** The model of an ordinal fit (clm, clmm, polr): asymptotic (df Inf); the grid is made by the mode (buildGrid) */
 function ordinalModel(fn: string, op: NonNullable<ReturnType<typeof ordinalParts>>): EmmModel {
-  const { info, bhat, coefNames, cov, covExp, data, rhs, terms, xlevels } = op;
+  const { info, bhat, coefNames, cov, covExp, data, rhs, terms, xlevels, weights, rows } = op;
   return {
+    ...(weights === undefined || weights.length !== rows.length ? {} : { rowWeights: [...weights] }),
     kind: "ordinal", bhat, coefNames, cov, covExp, sd: 1, nullBasis: NO_NULL, data, rhs,
     rowsOf: (nd) => { const r = info.rows(nd); return { x: r.x, offset: r.offset }; },
     staticOffset: 0,
@@ -277,6 +288,10 @@ function ordinalModel(fn: string, op: NonNullable<ReturnType<typeof ordinalParts
     invLabel: "cum.prob", terms, sigma: NaN, fn, ordinal: info, xlevels,
   };
 }
+
+/** The rows of a model matrix that the fit uses: those of positive weight */
+const weighted = (x: readonly (readonly number[])[], w: readonly number[] | undefined): readonly (readonly number[])[] =>
+  (w === undefined ? x : x.filter((_, i) => w[i]! > 0));
 
 /** The data at the rows used */
 function dataAtRows(data: DataFrame, rows: readonly number[]): DataFrame {
@@ -568,7 +583,7 @@ function lmModel(fn: string, fit: LmFormulaResult, info: FormulaModelInfo): EmmM
     cov,
     covExp,
     sd: fit.sigma,
-    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.x, aliased) : NO_NULL,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(weighted(fit.x, fit.weights), aliased) : NO_NULL,
     data,
     ...(fit.weights === undefined ? {} : { rowWeights: fit.weights }),
     rhs: info.rhs,
@@ -622,7 +637,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     cov,
     covExp,
     sd,
-    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : NO_NULL,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(weighted(fit.model.x, fit.priorWeights), aliased) : NO_NULL,
     data,
     ...(fit.priorWeights.length === (Object.values(data)[0]?.length ?? -1) ? { rowWeights: fit.priorWeights } : {}),
     rhs: info.rhs,
@@ -1032,7 +1047,7 @@ export interface RefGridOptions {
 export type RegridTransform = "response" | "log" | "logit" | "probit" | "cloglog" | "sqrt" | "identity";
 
 /** The variables of a right-hand side's terms (the data variables inside calls), in order of appearance */
-function gridVariables(rhs: FormulaNode): { name: string; factorCall: boolean }[] {
+export function gridVariables(rhs: FormulaNode): { name: string; factorCall: boolean }[] {
   const out: { name: string; factorCall: boolean }[] = [];
   const add = (name: string, factorCall: boolean): void => {
     const e = out.find((v) => v.name === name);

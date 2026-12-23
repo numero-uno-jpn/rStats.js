@@ -17,8 +17,7 @@
 // contrasts and levels) as lmer does (src/models/mixedStructure.ts), aliased columns of X dropped.
 
 import { zapsmall } from "../internal/fround.js";
-import { ginv } from "../linalg/kappa.js";
-import { qr, qrResid } from "../linalg/qr.js";
+import { qr, qrCoef, qrResid } from "../linalg/qr.js";
 import { parseFormula, splitBarTerms, termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame, FrameVariable } from "./modelFrame.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
@@ -359,9 +358,13 @@ function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
   const treatment = Object.values(desc.contrasts).every((c) => c === "contr.treatment");
   const xt = treatment ? { x: desc.x, colNames: desc.colNames, assign: desc.assign } : treatmentModelMatrix(desc);
   const rd = fullDummyMatrix(desc);
-  const gInverse = ginv(xt.x);
+  // X_t has full column rank, so its generalised inverse times B is the least-squares solution of X_t C = B. It is
+  // taken from the QR decomposition: ginv()'s cut-off of the small singular values dropped a column of X_t for a
+  // covariate whose mean is large for its spread (dates as serial numbers), and the F of the table was wrong
+  const decomposed = qr(xt.x, { tol: 0 });
+  const solve = (b: number[][]): number[][] => qrCoef(decomposed, b);
   // rows: the columns of rdX; columns: the columns of X_t
-  const L0 = zapsmall(transpose(multiply(gInverse, rd.x, rd.colNames.length), rd.colNames.length));
+  const L0 = zapsmall(transpose(solve(rd.x), rd.colNames.length));
   const containing = containingTerms(desc);
   const byOrder = desc.terms.map((t, k) => ({ k, order: t.variables.length })).sort((a, b) => b.order - a.order || a.k - b.k);
   for (const { k } of byOrder) {
@@ -380,7 +383,7 @@ function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
     if (i === undefined) throw new Error(`lmerHypotheses: the column '${name}' of the model matrix is not a column of the full-dummy matrix`);
     return L0[i]!;
   });
-  const mapping = treatment ? undefined : zapsmall(multiply(gInverse, desc.x, desc.colNames.length));
+  const mapping = treatment ? undefined : zapsmall(solve(desc.x));
   const hypotheses = desc.terms.map((t, k): TermHypothesis => {
     const cols = termColumns(xt.assign, k).filter((j) => L1.reduce((s, row) => s + Math.abs(row[j]!), 0) > ROW_ZERO);
     const values = cols.map((j) => L1.map((row) => row[j]!));

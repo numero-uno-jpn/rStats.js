@@ -823,7 +823,7 @@
       {
         "id": "model",
         "type": "typescript-type",
-        "tsType": "{ formula: string; meanFormula: string; offsetTerms: GeeOffsetTerm[]; offsetOptionColumn: string | undefined; hasExternalOffset: boolean; termAssign: number[]; termLabels: string[]; responseVariable: string; intercept: boolean; x: number[][]; y: number[]; ids: (boolean | number | string)[]; waves: number[]; weights: number[]; offset: number[]; family: GlmFamilyName | GlmFamilySpec; link: GlmLink | undefined; corstr: GeeCorrelation; scaleFix: boolean; scaleValue: number; epsilon: number; maxit: number; zcor: number[][] | undefined; data: DataFrame; factorLevels?: Record<string, readonly string[]>; }",
+        "tsType": "{ formula: string; meanFormula: string; offsetTerms: string[]; offsetOptionColumn: string | undefined; hasExternalOffset: boolean; termAssign: number[]; termLabels: string[]; responseVariable: string; intercept: boolean; x: number[][]; y: number[]; ids: (boolean | number | string)[]; waves: number[]; weights: number[]; offset: number[]; family: GlmFamilyName | GlmFamilySpec; link: GlmLink | undefined; corstr: GeeCorrelation; scaleFix: boolean; scaleValue: number; epsilon: number; maxit: number; zcor: number[][] | undefined; data: DataFrame; factorLevels?: Record<string, readonly string[]>; }",
         "description": "Model-frame, design, and cluster information retained for downstream methods.",
         "required": true,
         "provenance": {

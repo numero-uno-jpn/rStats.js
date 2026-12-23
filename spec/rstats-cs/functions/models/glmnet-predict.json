@@ -462,6 +462,7 @@
       "Each row of newx must have as many entries as the columns used to fit the model, and all entries must be finite.",
       "type = \"class\" is accepted only for binomial and multinomial fits; other families throw.",
       "The offset must have one entry per row of newx.",
+      "A fit made with a nonzero offset needs the offset of the rows of newx: without it a RangeError is thrown.",
       "For a multinomial fit, the validation throws when any offset entry is nonzero, so offsets must be class-specific rather than a single vector.",
       "Every value of s must be positive and finite; no default value for s is stated in the validation lines."
     ],

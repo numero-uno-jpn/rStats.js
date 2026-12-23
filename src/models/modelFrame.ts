@@ -11,7 +11,7 @@
 
 import type { Sample } from "../htest/types.js";
 import { currentUsage } from "../internal/dataUsage.js";
-import { levelKey, type LevelValue } from "../internal/levels.js";
+import { emptyIsMissingIn, levelKey, type LevelValue } from "../internal/levels.js";
 
 /**
  * A data frame: an object of columns of equal length. `null` (and `NaN` in a numeric column) is a missing value.
@@ -123,13 +123,13 @@ function convert(
   // the text of a value as R's as.character writes it (shared with the levels of the array forms, internal/levels.ts);
   // with levels given an empty string is missing too (the user's decision (a)-1; R keeps "" as a value, so the row of
   // an "" not among the levels is dropped as in R, but "" cannot be listed)
-  const str = (x: number | string | boolean | null | undefined): string | null => levelKey(x, levels !== undefined) ?? null;
+  const str = (x: number | string | boolean | null | undefined): string | null => levelKey(x, emptyIsMissingIn(levels)) ?? null;
   const labels = vals.map(str);
   let lev: string[];
   if (levels !== undefined) {
     if (!Array.isArray(levels)) throw new TypeError(`levels of '${name}' must be an array`);
     lev = Array.from(levels, (l) => {
-      const t = levelKey(l);
+      const t = levelKey(l, emptyIsMissingIn(levels));
       if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
       if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
       return t;

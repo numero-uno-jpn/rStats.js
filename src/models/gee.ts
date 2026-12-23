@@ -3,7 +3,7 @@
 // No geepack or R implementation code is used.
 
 // generated: na-normalize.mjs (import)
-import { levelsKeyWarnings } from "../internal/levels.js";
+import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
@@ -376,9 +376,19 @@ function groups(ids: readonly (number | string | boolean)[]): number[][] {
  */
 const pairIndex = (j: number, k: number, size: number): number => j * size - (j * (j + 1)) / 2 + (k - j - 1);
 
+/**
+ * The number of positions of the unstructured correlation: the waves (ranks of the values given, else the positions in
+ * the cluster) that occur. Its alpha is one correlation per pair of them, whatever the order of the rows and whichever
+ * waves a cluster lacks
+ */
+const positionsOf = (waves: readonly number[]): number => maxOf(waves) + 1;
+
+/** The index of the alpha of two rows of a cluster, by their waves */
+const wavePair = (a: number, b: number, positions: number): number => pairIndex(Math.min(a, b), Math.max(a, b), positions);
+
 function correlationMatrix(
   size: number, structure: GeeCorrelation, alpha: readonly number[], waves: readonly number[],
-  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, maxSize: number,
+  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, positions: number,
 ): number[][] {
   const r = identity(size);
   for (let j = 0; j < size; j++) for (let k = j + 1; k < size; k++) {
@@ -386,7 +396,7 @@ function correlationMatrix(
     let v = 0;
     if (structure === "exchangeable") v = alpha[0] ?? 0;
     else if (structure === "ar1") v = (alpha[0] ?? 0) ** Math.abs(waves[j]! - waves[k]!);
-    else if (structure === "unstructured") v = alpha[pairIndex(j, k, maxSize)] ?? 0;
+    else if (structure === "unstructured") v = alpha[wavePair(waves[j]!, waves[k]!, positions)] ?? 0;
     else if (structure === "userdefined") v = dot(zcor?.[pairOffset + pair] ?? [], alpha);
     else if (structure === "fixed") v = zcor?.[pairOffset + pair]?.[0] ?? 0;
     r[j]![k] = v;
@@ -463,14 +473,16 @@ function pairMoments(
     return [(lo + hi) / 2];
   }
   if (structure === "unstructured") {
-    const sums: number[] = [], counts: number[] = [];
-    const maxSize = Math.max(0, maxOf(clusterGroups.map((g) => g.length)));
+    const positions = positionsOf(waves);
+    const pairs = positions * (positions - 1) / 2;
+    const sums = new Array<number>(pairs).fill(0), counts = new Array<number>(pairs).fill(0);
     for (const g of clusterGroups) for (let k = 0; k < g.length; k++) for (let j = 0; j < k; j++) {
-      const ix = pairIndex(j, k, maxSize);
-      sums[ix] = (sums[ix] ?? 0) + term(g[j]!, g[k]!);
-      counts[ix] = (counts[ix] ?? 0) + weight(g[j]!, g[k]!);
+      const ix = wavePair(waves[g[j]!]!, waves[g[k]!]!, positions);
+      sums[ix]! += term(g[j]!, g[k]!);
+      counts[ix]! += weight(g[j]!, g[k]!);
     }
-    return sums.map((v, i) => v / counts[i]!);
+    // a pair of waves that no cluster has: its alpha enters no correlation matrix
+    return sums.map((v, i) => (counts[i]! > 0 ? v / counts[i]! : 0));
   }
   if (structure === "userdefined") {
     if (zcor === undefined) throw new TypeError("zcor is required for userdefined correlation");
@@ -514,10 +526,10 @@ function geeStep(
   const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
   const locals: { bread: number[][]; score: number[] }[] = [];
-  const maxSize = Math.max(0, maxOf(clusterGroups.map((g) => g.length)));
+  const positions = positionsOf(waves);
   for (const rows of clusterGroups) {
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
-    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, maxSize);
+    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, positions);
     pairOffset += rows.length * (rows.length - 1) / 2;
     const V = R.map((r, j) => r.map((v, k) => scale * a[j]! * v * a[k]!));
     const Vi = inverse(V);
@@ -784,6 +796,9 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   if (options.waves === undefined) {
     waves = new Array<number>(n).fill(0);
     for (const g of clusterGroups) for (let j = 0; j < g.length; j++) waves[g[j]!] = j;
+  }
+  if (options.corstr === "unstructured" && clusterGroups.some((g) => new Set(g.map((i) => waves[i]!)).size < g.length)) {
+    throw new RangeError("geeglm: with corstr \"unstructured\" the waves of a cluster must be distinct");
   }
   const family = makeFamily(options.family ?? "gaussian", options.link);
   if (options.zcor !== undefined) {
@@ -1066,8 +1081,14 @@ function refitForAnova(fit: GeeResult, formula: string): GeeResult {
   const rows = fit.rows;
   const columns = Object.entries(fit.model.data).map(([name, column]) => [name, Array.from(column as ArrayLike<unknown>)] as const);
   const data = Object.fromEntries(columns.map(([name, column]) => [name, rows.map((r) => column[r])])) as DataFrame;
+  // the refit is of the model of the fit: its response as fitted (0 and 1 for two labels of `levels`) and its factors'
+  // levels (which may make a column of numbers a factor)
+  data[fit.model.responseVariable] = fit.model.y.slice();
+  const levels = Object.fromEntries(Object.entries(fit.model.factorLevels ?? {}).flatMap(([name, lv]) =>
+    (Object.hasOwn(data, name) ? [[name, fittedLevels(lv)] as const] : [])));
   const options: GeeOptions = {
     id: fit.model.ids, waves: fit.model.waves, family: fit.model.family,
+    ...(Object.keys(levels).length === 0 ? {} : { levels }),
     ...(fit.model.link === undefined ? {} : { link: fit.model.link }),
     corstr: fit.model.corstr, "std.err": "san.se", weights: fit.model.weights, offset: fit.model.offset,
     "scale.fix": fit.model.scaleFix, "scale.value": fit.model.scaleValue, epsilon: fit.model.epsilon, maxit: fit.model.maxit,
@@ -1091,6 +1112,9 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
       fit.clusterIds.length !== reduced.clusterIds.length ||
       fit.clusterIds.some((v, i) => v !== reduced.clusterIds[i])) {
       throw new RangeError("models must use the same observations and cluster identifiers");
+    }
+    if (fit.model.y.length !== reduced.model.y.length || fit.model.y.some((v, i) => v !== reduced.model.y[i])) {
+      throw new RangeError("models were not all fitted to the same response");
     }
     const oldTerms = reduced.model.termLabels;
     if (oldTerms.length >= fit.model.termLabels.length ||
@@ -1133,6 +1157,7 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
  */
 export function geeQIC(fit: GeeResult): GeeQICResult {
   const family = makeFamily(fit.model.family, fit.model.link);
+  const xlogy = (a: number, b: number): number => (a === 0 ? 0 : a * Math.log(b));
   let q = 0;
   // the per-row fields are per row of the model frame: the input row r is at r less the rows left out before it
   const omitted = fit.naAction?.omitted ?? [];
@@ -1141,9 +1166,14 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
     const y = fit.model.y[i]!, mu = fit.fittedValues[frameIndex(fit.rows[i]!)]!, w = fit.model.weights[i]!;
     // R's quasi-likelihood for the gaussian family is -RSS / 2 (not divided by the scale)
     if (family.family === "gaussian") q -= 0.5 * w * (y - mu) ** 2;
-    else if (family.family === "binomial") q += w * (y * Math.log(mu) + (1 - y) * Math.log(1 - mu));
-    else if (family.family === "poisson") q += w * (y * Math.log(mu) - mu);
+    // the quasi families have the quasi-likelihood of their variance function, as binomial and poisson
+    else if (family.family === "binomial" || family.family === "quasibinomial") q += w * (xlogy(y, mu) + xlogy(1 - y, 1 - mu));
+    else if (family.family === "poisson" || family.family === "quasipoisson") q += w * (xlogy(y, mu) - mu);
     else if (family.family === "Gamma") q += w * (-y / mu - Math.log(mu));
+    // the integral of (y - t) / t^3
+    else if (family.family === "inverse.gaussian") q += w * (1 / mu - y / (2 * mu * mu));
+    else if (family.family === "quasi" && family.variance(2) === 1) q -= 0.5 * w * (y - mu) ** 2;
+    else throw new RangeError(`geeQIC: no quasi-likelihood for the family "${family.family}" with this variance function`);
   }
   const p = fit.coefficients.length;
   // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model, the inverse of its

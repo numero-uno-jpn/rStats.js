@@ -45,3 +45,19 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 2. **関数の組み合わせ** (当てはめ → 予測 → 検定 → 表示)。A〜F を取り込んだ後のコードで。
 3. **「確かめていない」と報告された所** (各報告の Coverage)。
 4. **同じ範囲を別の読み手が、リストなしで** (先に始める。前回と同じ版の写しを使う): 4 分野。重なりから残りの数を見積もる (n1*n2/重なり)。
+
+## 8. 塊 C の分け方と、読み直しで増えたもの (12-23)
+- C1 (fix1492、A の続き): lm・式・step・aov の表、glm・gee・svyglm・simulateFit、rlm・rq・nls・mle・splines、emmeans。報告: stage2 と again の models-lm・glm・robust・emm、unverified/models1 の M1〜M6
+- C2: Cox・生存時間・順序と多項・coxme・glmnet
+- C3: 混合モデル、因果推論・時系列・多変量
+- 塊 A は完了 (offsets.ts、189 ファイルの試験、1.49.1 との比較 約 7,000 件で意図しない違い 0)
+
+### 塊 G に足す型: オプションの代わりに数や文字を渡した呼び出し (12-23、私が見つけた)
+`rnorm(3, 100, 1)`・`pnorm(1, 5, 2)`・`tTest(x, y, "less")`・`pAdjust(p, "BH")`・`cor(x, y, "spearman")` は、R の書き方のまま渡すと、エラーも警告もなく既定の設定で計算する (checkOptions が物でない options を素通しにする)。TypeScript では型の誤りになるが、JavaScript では気づけない。再現: experiments/review2/unverified/options-not-object.mjs。
+- 文字列と真偽値: エラーにする (正しい呼び出しではありえない)。
+- 数: `xs.map(mean)` や `[1, 2].map(pnorm)` は 2 番目に番号が渡るので、単純にエラーにすると正しいコードを壊す。**決定 (ユーザー、12-23): 数もエラーにする。ただし `map` などから呼ばれた場合 (次の引数が配列) は今までどおり通す。**
+- 注意: `Array.from(xs, mean)` は番号だけを渡し、配列を渡さないので区別できず、エラーになる。エラーの文に書き方 (`{ mean: ... }` と `Array.from(xs, (x) => mean(x))`) を入れる。
+- 全関数の checkOptions の行 (scripts/option-keys.mjs が作る) を変えるので、A〜F を取り込んだ後に行う。
+- 乱数の関数 (`rgamma(2, { shape: 2, scale: 3 })`・`rnorm(2, { mean: "5" })`・`rbinom(2, "10", "0.5")` など約 14 関数): パラメータに物や文字列を渡すと recycleDraws が無限に再帰し「Maximum call stack size exceeded」で止まる。黙って誤ることはない (軽) が、文を分かりやすいエラーに。再現: experiments/review2/again/rg.mjs
+- 塊 B (12-23): 大半が済み (f946b9214 まで)。1.49.1 との比較 約 7,000 件で違いは 1 件だけ (epiSssupc の文書の例: 0.850 → 7.5e-6。平均が同じ 2 群で「5 以上優れる」と言える確率なので、直した後が正しい)。残りは B2 のエージェント。icc の平均の区間 (H5-6) は被覆率を比べ、今のまま (experiments/fix1492/checks/icc-average-coverage.mjs)。
+- 塊 D (12-23): 済み (dev/fix-1.49.2-d)。1.49.1 との比較 約 7,000 件で、変わった数値は trimfill の tau2 の上限だけ (0.005114 → 0.005130。元の当てはめの区間の方法 (J) を受け継ぐ直し)、ほかは足した欄。新しい試験 393 件のうち 141 件が直す前のコードで落ちることを確かめた (残りは、もとから正しい組み合わせ)。netmeta の欠けた比較はエラーに (D1346 は差異から消す)。残り: fuzzCoverage の因子の表を統合の後に作り直す。
