@@ -705,7 +705,13 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
     // The robust variance kept up per subject as the event times are passed (O(n) per time, not O(n m)). Every curve,
     // also a small one: an earlier loop over the subjects and the event times for 300 subjects or fewer gave the same
     // numbers up to rounding (2.7e-15) and was taken out (S9, the user's decision 2026-12-12)
-    const robustSubjects = !robust ? [] : subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows => groupRows[0]!);
+    // A subject's influence is the sum over its rows of each row's weight times the row's terms. Where the weights are the
+    // same on all rows of a subject, that weight is applied once at the end (to the sums of unweighted terms); where they
+    // differ (time-varying weights), each row's weight enters its terms and the subject's weight at the end is 1
+    const robustSubjects = !robust ? [] : subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows =>
+      groupRows.every(row => row.weight === groupRows[0]!.weight) ? groupRows[0]! : { ...groupRows[0]!, weight: 1 });
+    const varying = !robust || subjectRows === undefined ? undefined : new Set(Array.from(subjectRows.entries())
+      .filter(([, groupRows]) => groupRows.some(row => row.weight !== groupRows[0]!.weight)).map(([key]) => key));
     const accH = robust ? new Float64Array(robustSubjects.length) : undefined;
     const accS = robust ? new Float64Array(robustSubjects.length) : undefined;
     let passed = 0, firstOpen = 0, closedS = 0, closedH = 0;
@@ -803,11 +809,20 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
           }
           for(let s=firstOpen;s<robustSubjects.length;s++){
             const subject=robustSubjects[s]!, ownRows = subjectRows?.get(subject.id);
-            const atRisk=ownRows===undefined?subject.start<ev.t&&subject.time>=ev.t:ownRows.some(row=>row.start<ev.t&&row.time>=ev.t);
-            const event=ownRows===undefined?subject.time===ev.t&&subject.event:ownRows.some(row=>row.time===ev.t&&row.event);
-            if (ctype===1) accH![s]!+=(Number(event)-Number(atRisk)*h)/ev.n;
-            else accH![s]!+=fd*Number(event)+fn*Number(atRisk);
-            if(stype===1 && h<1) accS![s]!-=(Number(event)-Number(atRisk)*h)/((1-h)*ev.n);
+            let atRisk: number, event: number;
+            if(ownRows!==undefined&&varying!.has(subject.id)){
+              atRisk=0; event=0;
+              for(const row of ownRows){
+                if(row.start<ev.t&&row.time>=ev.t) atRisk+=row.weight;
+                if(row.time===ev.t&&row.event) event+=row.weight;
+              }
+            } else {
+              atRisk=Number(ownRows===undefined?subject.start<ev.t&&subject.time>=ev.t:ownRows.some(row=>row.start<ev.t&&row.time>=ev.t));
+              event=Number(ownRows===undefined?subject.time===ev.t&&subject.event:ownRows.some(row=>row.time===ev.t&&row.event));
+            }
+            if (ctype===1) accH![s]!+=(event-atRisk*h)/ev.n;
+            else accH![s]!+=fd*event+fn*atRisk;
+            if(stype===1 && h<1) accS![s]!-=(event-atRisk*h)/((1-h)*ev.n);
           }
         }
         let vS=closedS,vH=closedH;
@@ -897,7 +912,9 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
       for(let q=0,k=0;q<eventRows.length;q++){const ev=eventRows[q]!;if(ev.t>tau||ev.n<=ev.d)continue;
         while(k+1<pts.length&&pts[k]!<keys[q]!) k++;
         const A=fromEnd[k]!;
-        wideSumAdd(varianceSum,A*A*ev.d/(ev.n*(ev.n-ev.d)),eventRows.length+1);
+        // (one factor at a time where n(n - d) over- or underflows: case weights near 1e200 or 1e-200)
+        const den=ev.n*(ev.n-ev.d);
+        wideSumAdd(varianceSum,den>=2**-1022&&den<Infinity&&Number.isFinite(A*A*ev.d)?A*A*ev.d/den:(A/ev.n)*(ev.d/(ev.n-ev.d))*A,eventRows.length+1);
       }
     }
     const varianceScaled=wideSumValue(varianceSum);

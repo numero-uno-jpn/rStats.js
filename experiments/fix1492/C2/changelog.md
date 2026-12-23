@@ -4,3 +4,7 @@
 - `concordance`: a time censored at Infinity, a NaN stratum, negative or infinite weights, times equal up to rounding in the array form: returned a dropped or uncounted row, a number from negative weights, or a result unlike coxph; now the censoring is kept, the NaN stratum dropped, such weights an error, near-equal times merged.
 - `clogit`: confLevel outside (0, 1) with method "exact": returned NaN limits; now a RangeError.
 - `survfitCoxph`: a newdata profile with a very large risk score: returned NaN before the first event; now survival 1 there.
+- `survfit`: robust variance with `id` and case weights that change within a subject: returned standard errors using each subject's first weight; now each row's weight in its terms (infinitesimal jackknife by subject).
+- `survregPredict`: seFit on a robust or cluster fit: returned the model-based standard errors; now those of `var`, the robust variance.
+- `survreg`: a location-scale response of extreme size (1e200, 1e-200): returned NaN or 0 for seFit, ld residuals, dfbeta, robust SE; now values that scale with the response.
+- `survfit`: se(rmean) with case weights 1e200 or 1e-200: returned 0 or Infinity; now the value of weights 1 over sqrt(w).

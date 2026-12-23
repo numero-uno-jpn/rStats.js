@@ -246,6 +246,16 @@ export interface SurvregResult extends NaActionResult {
 export interface SurvregNumericState {
   V: number[][];
   xExponent: number[];
+  /**
+   * The robust variance in the same coordinates (a fit with `robust` or `cluster`); `survregPredict` takes its standard
+   * errors from it. `V` stays the model-based one, which the dfbeta and ld residuals use
+   */
+  robustV?: number[][];
+  /**
+   * For a response of extreme size (2^e, |e| above 300, a location-scale distribution): `V` and `robustV` are those of
+   * the response divided by 2^e, whose squares would over- or underflow
+   */
+  yExponent?: number;
 }
 /** Prediction options for {@link survregPredict}.
  * @category Survival analysis
@@ -1049,7 +1059,19 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
   }
   const v = Array.from({ length: q }, () => new Array<number>(q).fill(0));
   for (const row of sums) for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) v[a]![b]! += row[a]! * row[b]!;
-  const se = fit.value.map((_, j) => Math.sqrt(v[j]![j]!));
+  const state = survregScaledState(fit);
+  const p0 = fit.coefficients.length;
+  const yE = state?.yExponent ?? 0;
+  // the same sandwich in the scaled coordinates of numericState
+  const exponent = (j: number): number => (state === undefined || j >= p0 ? 0 : state.xExponent[j]! - yE);
+  const robustV = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+  for (const row of sums) {
+    const s = row.map((x, j) => ldexpWide(x, exponent(j)));
+    for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) robustV[a]![b]! += s[a]! * s[b]!;
+  }
+  // (the standard error from the scaled sum where the variance itself over- or underflows)
+  const se = fit.value.map((_, j) =>
+    v[j]![j]! > 0 && v[j]![j]! < Infinity ? Math.sqrt(v[j]![j]!) : ldexpWide(Math.sqrt(robustV[j]![j]!), -exponent(j)));
   const z = fit.value.map((val, j) => (Number.isNaN(fit.z[j]!) ? fit.z[j]! : val / se[j]!));
   const p = z.map((zz, j) => (Number.isNaN(fit.z[j]!) ? fit.p[j]! : 2 * pnorm(-Math.abs(zz))));
   return {
@@ -1062,6 +1084,7 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
     se,
     z,
     p,
+    ...(state === undefined ? {} : { numericState: { ...state, robustV } }),
   };
 }
 
@@ -1126,6 +1149,9 @@ function survregArrays(
   return reported("survreg", responseUnscaled(inner, e));
 }
 
+/** Beyond 2^+-300 the variance of a location-scale fit is kept for the scaled response (numericState.yExponent) */
+const EXTREME_RESPONSE = 300;
+
 /** A survreg fit of the response divided by 2^e taken back to the response (exact but for the log scales and log-likelihoods) */
 function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
   const p = f.coefficients.length;
@@ -1162,7 +1188,9 @@ function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
     upper: f.upper.map(up),
   };
   const state = survregScaledState(f);
-  if (state !== undefined) {
+  if (state !== undefined && Math.abs(e) > EXTREME_RESPONSE) {
+    out.numericState = { V: state.V, xExponent: state.xExponent.slice(), yExponent: e };
+  } else if (state !== undefined) {
     out.numericState = {
       V: state.V.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0)))),
       xExponent: state.xExponent.slice(),
@@ -1697,12 +1725,14 @@ export function survregPredict(
           : dot(r, fit.coefficients) + off[i]!,
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[ss[i]!]!;
     const numeric = survregScaledState(fit),
-      covariance = numeric?.V ?? fit.var;
+      // `var` of a robust fit is the robust variance: its copy in the scaled coordinates, not the model-based V
+      covariance = (fit.usedRobust ? numeric?.robustV : numeric?.V) ?? fit.var,
+      yE = numeric?.yExponent ?? 0;
     const one = (z: number) => {
       const v = Array(covariance.length).fill(0);
       for (let j = 0; j < r.length; j++) v[j] = numeric ? ldexpWide(r[j]!, -numeric.xExponent[j]!) : r[j]!;
-      if (covariance.length > r.length) v[r.length + ss[i]!] = z * sig;
-      return Math.sqrt(Math.max(0, dot(v, matVec(covariance, v))));
+      if (covariance.length > r.length) v[r.length + ss[i]!] = ldexpWide(z * sig, -yE);
+      return ldexpWide(Math.sqrt(Math.max(0, dot(v, matVec(covariance, v)))), yE);
     };
     if (type === "lp" || type === "linear" || type === "link") return one(0);
     if (type === "response") return logTime ? expProduct(eta, one(0)) : one(0);
@@ -1750,6 +1780,20 @@ export function survregResidualsRows(fit: SurvregResult, options: SurvregResidua
     throw new RangeError("invalid residual type");
   const numeric = survregScaledState(fit),
     V = numeric?.V ?? fit.var;
+  const yE = numeric?.yExponent ?? 0;
+  if (yE !== 0 && type !== "matrix") {
+    // a response of extreme size: the residuals of the response divided by 2^yE (the squares of the derivatives stay
+    // in range), taken back to the units of the response
+    const down = (a: number): number => ldexpWide(a, -yE);
+    const scaled: SurvregResult = {
+      ...fit, linearPredictors: fit.linearPredictors.map(down), scale: fit.scale.map(down), lower: fit.lower.map(down),
+      upper: fit.upper.map(down), y: fit.y.map(down), numericState: { V, xExponent: numeric!.xExponent },
+    };
+    const res = survregResidualsRows(scaled, options);
+    if (type === "dfbeta") return (res as number[][]).map((row) => row.map((a, j) => (j < p ? ldexpWide(a, yE) : a)));
+    if (type === "working" || type === "response") return (res as number[]).map((a) => ldexpWide(a, yE));
+    return res;
+  }
   const rows = fit.x.map((x, i) => {
     const eta = fit.linearPredictors[i]!,
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[fit.strata[i]!]!;

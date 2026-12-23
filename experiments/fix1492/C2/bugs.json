@@ -34,5 +34,29 @@
   "severity": "low",
   "area": "cox",
   "en": "survfitCoxph: a newdata profile with a very large risk score, returned NaN before the first event; now survival 1 there."
+ },
+ {
+  "item": "surv-again S1",
+  "severity": "high",
+  "area": "surv",
+  "en": "survfit: robust variance with `id` and case weights that change within a subject, returned standard errors using each subject's first weight; now each row's weight in its terms (infinitesimal jackknife by subject)."
+ },
+ {
+  "item": "surv S1, again S2",
+  "severity": "high",
+  "area": "surv",
+  "en": "survregPredict: seFit on a robust or cluster fit, returned the model-based standard errors; now those of `var`, the robust variance."
+ },
+ {
+  "item": "surv S4, again S5",
+  "severity": "medium",
+  "area": "surv",
+  "en": "survreg: a location-scale response of extreme size (1e200, 1e-200), returned NaN or 0 for seFit, ld residuals, dfbeta, robust SE; now values that scale with the response."
+ },
+ {
+  "item": "surv-again S6",
+  "severity": "medium",
+  "area": "surv",
+  "en": "survfit: se(rmean) with case weights 1e200 or 1e-200, returned 0 or Infinity; now the value of weights 1 over sqrt(w)."
  }
 ]
