@@ -1,0 +1,3 @@
+- readSav, new warning: 'the file only declares "ASCII"; its strings were read as UTF-8' (character code 2 or 3, strings not plain ASCII, read as UTF-8, no encoding given).
+- report(): the existing "one-sided" wording in more cases.
+- No new error. Catalogue: 27 ids added (add-warnings.py); "models.warning.prefixed" no longer matches "Note: ...".

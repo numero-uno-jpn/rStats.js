@@ -1,0 +1,8 @@
+- trimfill: always: `side` named the side trimmed ("studies added on the right" for studies added on the left; `side: "left"` filled the right). Now the side filled, as meta's `left` and metafor's `side`; the default's numbers are unchanged. A call that gave `side` must give the other value for the old result.
+- report: one-sided tests with a closed interval or none (binomTest, corTest, propTest, varTest, poissonTest, mantelhaenTest, rocTest, brunnerMunzelTest, fisherTest, ksTest, jonckheereTest): "one-sided" was not said. Now it is, unless the interval has an infinite end.
+- dunnettTest, kwManyOneDunnTest, manyOneUTest, glhtDunnett, pairwiseTTest, pairwiseWilcoxTest, runsTest, dmTest, adfTest, ppTest: a one-sided (adf/pp: explosive) result did not say so. Now it has the field `alternative` (only then), which format() prints.
+- readSav (and the other readers' `encoding`): "CP936", "CP949", "CP950" stopped with "unsupported character encoding". Now read as GBK, EUC-KR, Big5 (also CP874, CP65001).
+- readSav: a file that only declares "ASCII" read as UTF-8 gave no warning. Now one.
+- format(clmConvergence): columns shown as "estimate stdErr gradient error", untranslated (1.49.2's own change). Now "standard error" and translated; the same for rmst2's coefficients.
+- predictionBandData: for y ~ log(age) with a column `log` (or poly's `degree`, ...) in newdata, x was that column. Now the formula's variable.
+- translateWarning: 27 warnings new in 1.49.2 stayed English. Now translated in the seven languages.
