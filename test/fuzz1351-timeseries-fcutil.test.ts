@@ -124,6 +124,7 @@ const KNOWN: KnownFuzz[] = [
   // (meanf with a missing value, D0807: forecast 9.1.0 uses the number of observed values in the interval, as rStats.js)
   { fn: "checkresiduals", when: (c) => has(c, "scaleHuge") && !has(c, "scaleTiny"), reason: "D0698: near 1e300 R's sums in the autocorrelations overflow (Box.test's statistic NaN); rStats.js's do not depend on the scale" },
   { fn: "checkresiduals", when: (c) => has(c, "offset"), reason: "D0810: a series plus 1e8 with small differences: R's mean loses digits, and so its autocorrelations (the Ljung-Box statistic 1e-3 relative off)" },
+  { fn: "bizdays", when: (c) => String(c.opts.FinCenter ?? "New York") === "New York" && Number(c.opts.startYear) >= 2018, reason: "1.49.2 (NYSE): the exchange was closed on 2018-12-05 and 2025-01-09 (days of mourning); R's holiday calendar does not have these closings, so it counts one trading day more in those months" },
   { fn: "InvBoxCox", when: (c) => c.opts.biasadj === true && has(c, "largeN"), reason: "D1252 (NEW-ts-25, r-bug): invBoxCox's bias adjustment where lambda z + 1 < 0 (lambda > 0): rStats.js's b (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (experiments/check1351-p2f-fcutil-probe1.txt: lambda 1.5, z = -3 gives -2.3287 in R, -2.2817 in rStats.js, the unadjusted -2.3052)" },
 ];
 

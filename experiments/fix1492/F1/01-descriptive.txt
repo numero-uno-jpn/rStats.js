@@ -1,0 +1,12 @@
+a
+ x  y 
+    2 
+a
+ x  y 
+    2 
+[1] 0.1190476 0.3095238 0.5000000 0.6904762 0.8809524
+Package 'qcc' version 2.7
+Type 'citation("qcc")' for citing this R package in publications.
+Error in process.capability(q, spec.limits = c(8, 18), target = tg, plot = FALSE,  : 
+  unused argument (plot = FALSE)
+Execution halted

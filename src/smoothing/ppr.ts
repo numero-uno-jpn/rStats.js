@@ -343,7 +343,9 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
  */
 export function pprPredict(fit: PprResult, newx: readonly (readonly number[])[]): number[] {
   newx = naNumbers(newx); // generated: na-normalize.mjs
+  const width = fit.xNames.length;
   return newx.map((row) => {
+    if (row.length !== width) throw new RangeError(`pprPredict: each row of newx must have the ${width} predictor(s) of the fit`);
     let s = 0;
     fit.ridge.forEach((rg, k) => {
       const z = row.reduce((a, v, j) => a + v * fit.alpha[j]![k]!, 0);

@@ -7,7 +7,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { arima, predictArima, registerScaledArima, scaledArima, unscaleArima, type ArimaResult } from "./arima.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
-import { tsInput } from "./input.js";
+import { tsInput, forecastLevels } from "./input.js";
 import { optimize } from "../numerics/integrate.js";
 import { lm } from "../models/lm.js";
 import { reportWarnings, reported, unreported } from "../internal/warnings.js";
@@ -160,7 +160,8 @@ export function boxCoxLambda(x: readonly number[], options: BoxCoxLambdaOptions 
   };
   let best = lower, bestV = -Infinity;
   const steps = Math.round((upper - lower) / 0.05);
-  for (let i = 0; i <= steps; i++) { const lam = lower + 0.05 * i; const v = pll(lam); if (v > bestV) { bestV = v; best = lam; } }
+  for (let i = 0; i <= steps; i++) { // (a grid point meant to be 0 is 0: lower + 0.05 i can give 1e-16, where x^lambda / lambda is all rounding)
+    const at = lower + 0.05 * i; const lam = Math.abs(at) < 1e-9 ? 0 : at; const v = pll(lam); if (v > bestV) { bestV = v; best = lam; } }
   return best;
 }
 
@@ -382,7 +383,7 @@ export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, option
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
   const h0 = options.h ?? (input.arma[4] > 1 ? 2 * input.arma[4] : 10);
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
-  const h = Math.floor(h0); const level = [...(options.level ?? [80, 95])];
+  const h = Math.floor(h0); const level = forecastLevels(options.level);
   if (!Number.isFinite(h) || h < 1) throw new RangeError("forecastFromArima: 'h' must be a finite positive horizon");
   const suppliedXreg = options.xreg ?? [];
   const expectedXreg = input.xreg.length - (input.drift ? 1 : 0);

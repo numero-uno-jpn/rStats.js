@@ -328,8 +328,8 @@ function extremeTail(m: Method, a: number, b: number, ncp: number, o: Odds, lowe
     if (lower) return log ? far : 0;
     return log ? -0 : 1;
   }
-  const expansion =
-    m === "gamma" ? gammaExpansion(a, b, ncp, o, !lower, log) : m === "w" ? wExpansion(a, b, ncp, o, lower, log) : undefined;
+  const expansion = // (b above 1e15 with a small a and λ is "integral" only because of b, and the integral misses the step: "w")
+    m === "gamma" ? gammaExpansion(a, b, ncp, o, !lower, log) : m === "w" || (m === "integral" && b > 1e15 && a + ncp < 1e5) ? wExpansion(a, b, ncp, o, lower, log) : undefined;
   if (expansion !== undefined) return expansion;
   const l = integralTailLog(a, b, ncp, o.lk, lower);
   if (l > -Math.LN2) {

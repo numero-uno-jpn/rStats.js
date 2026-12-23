@@ -75,11 +75,14 @@ const CALLS: Record<string, FuzzCall> = {
         colsup: f.colsup === "NA" ? NaN : f.colsup, subsetcol: f.subsetcol === "NA" ? NaN : f.subsetcol, warnings: f.warnings,
       };
       if (f.rowmass !== undefined) {
-        Object.assign(out, { rowmass: f.rowmass, rowdist: f.rowdist, rowinertia: f.rowinertia, rowcoord: m(f.rowcoord), rowcoordNcol: f.rowcoord ? ncolOf(f.rowcoord) : 0, rowpcoord: m(f.rowpcoord), rowpcoordNcol: f.rowpcoord ? ncolOf(f.rowpcoord) : 0 });
+        // (rowdist and rowinertia are not compared, 1.49.2: R's ca leaves the masses of the categories out of the chi-square
+        // distance; checked against the definition in test/fix1492-mv-review.test.ts)
+        Object.assign(out, { rowmass: f.rowmass, rowcoord: m(f.rowcoord), rowcoordNcol: f.rowcoord ? ncolOf(f.rowcoord) : 0, rowpcoord: m(f.rowpcoord), rowpcoordNcol: f.rowpcoord ? ncolOf(f.rowpcoord) : 0 });
       }
       if (f.indmat !== undefined && f.indmat !== "NA") Object.assign(out, { indmat: flat(f.indmat), indmatNcol: ncolOf(f.indmat) });
       return out;
     },
+    options: { skip: ["rowdist", "rowinertia"] },
     normTol: TOL,
   },
 };

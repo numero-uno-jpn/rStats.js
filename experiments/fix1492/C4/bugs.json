@@ -1,0 +1,92 @@
+[
+ {
+  "item": "ts-arima0",
+  "severity": "high",
+  "area": "timeseries",
+  "en": "arima0 fits with differencing forecast the differenced series"
+ },
+ {
+  "item": "ts-rwf-drift",
+  "severity": "high",
+  "area": "timeseries",
+  "en": "rwf with lag > 1 and drift left the drift out of the forecasts"
+ },
+ {
+  "item": "ts-cvlm",
+  "severity": "high",
+  "area": "timeseries",
+  "en": "cvLm wrong with collinear or constant columns and with large column offsets"
+ },
+ {
+  "item": "ts-autoarima-d",
+  "severity": "high",
+  "area": "timeseries",
+  "en": "autoArima with xreg or lambda chose d and D from the raw series"
+ },
+ {
+  "item": "ts-level",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "forecast levels: fractions read as percentages and out-of-range levels silently accepted"
+ },
+ {
+  "item": "ts-options",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "unknown option strings selected another method"
+ },
+ {
+  "item": "ts-inputs",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "unequal lengths, too many lags, too large qstar, short newxreg or sStart accepted"
+ },
+ {
+  "item": "ts-ets",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "ets damped, forecastEts and forecastStlm bias adjustment"
+ },
+ {
+  "item": "ts-calendar",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "bizdays/monthdays/easter frequencies and periods, two NYSE closings"
+ },
+ {
+  "item": "ts-extreme",
+  "severity": "medium",
+  "area": "timeseries",
+  "en": "specPgram, cpgram, findfrequency, boxCoxLambda at extreme or particular values"
+ },
+ {
+  "item": "mv-kmeans-null",
+  "severity": "high",
+  "area": "multivariate",
+  "en": "kmeans clustered null as 0"
+ },
+ {
+  "item": "mv-lda-cv",
+  "severity": "high",
+  "area": "multivariate",
+  "en": "lda CV with an unused class mislabelled the posterior columns"
+ },
+ {
+  "item": "mv-classintervals",
+  "severity": "medium",
+  "area": "multivariate",
+  "en": "classIntervals: empty or NaN breaks"
+ },
+ {
+  "item": "mv-shapes",
+  "severity": "medium",
+  "area": "multivariate",
+  "en": "ldaPredict named columns, isoMDS matrix, ckmeans zero weights, naiveBayesPredict, caCoord, dist"
+ },
+ {
+  "item": "mv-mjca-rowdist",
+  "severity": "high",
+  "area": "multivariate",
+  "en": "mjca: rowdist and rowinertia were not the chi-square distances and inertias of the rows (as R's ca)"
+ }
+]

@@ -74,7 +74,7 @@ export interface LoessOptions extends NaActionOptions {
 }
 
 /** The local fit's operator rows: its value at the point and (one predictor) its slope */
-interface LocalOps { value: number[]; slope: number[] }
+interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean }
 
 /** The model: data scaled for the distances, and the settings */
 interface Model {
@@ -141,6 +141,9 @@ function trimmedSd(v: readonly number[]): number {
   return Math.sqrt(kept.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, kept.length - 1));
 }
 
+const medianOfSorted = (a: readonly number[]): number =>
+  a.length % 2 === 1 ? a[(a.length - 1) / 2]! : (a[a.length / 2 - 1]! + a[a.length / 2]!) / 2;
+
 /** The local polynomial's columns at x around x0 */
 function design(xr: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): number[] {
   const p = xr.length;
@@ -158,7 +161,7 @@ function design(xr: readonly number[], x0: readonly number[], degree: number, dr
 }
 
 /** Solves the symmetric system A b = r by eigen-free Gaussian elimination with a pseudoinverse fallback (small k) */
-function pseudoSolve(A0: number[][], tol = 1e-10): number[][] {
+function pseudoSolve(A0: number[][], dropped?: { any: boolean }, tol = 1e-10): number[][] {
   // the inverse (or pseudoinverse) of a small symmetric positive semi-definite matrix by Jacobi rotations, after
   // scaling it to a unit diagonal (the columns of a local polynomial differ in scale by powers of the radius)
   const k = A0.length;
@@ -197,6 +200,7 @@ function pseudoSolve(A0: number[][], tol = 1e-10): number[][] {
   const ev = a.map((r, i) => r[i]!);
   const top = maxOf(ev.map(Math.abs));
   const inv = ev.map((e) => (Math.abs(e) > tol * top ? 1 / e : 0));
+  if (dropped !== undefined) dropped.any = inv.includes(0);
   return Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => {
     let s = 0;
     for (let l = 0; l < k; l++) s += V[i]![l]! * inv[l]! * V[j]![l]!;
@@ -204,11 +208,68 @@ function pseudoSolve(A0: number[][], tol = 1e-10): number[][] {
   }));
 }
 
+/** A power of 2 near `v` where `v` is so far from 1 that fourth powers of it leave the range of the doubles, else 1 */
+function unitOf(v: number): number {
+  return v > 0 && v < Infinity && (v > 2 ** 40 || v < 2 ** -40) ? 2 ** Math.round(Math.log2(v)) : 1;
+}
+
+/** The weighted normal equations of the design Z: (Z'WZ)^+, and whether a direction was dropped */
+function normalInverse(Z: readonly (readonly number[])[], w: readonly number[]): { inv: number[][]; dropped: boolean } {
+  const k = Z[0]?.length ?? 1;
+  const ZtWZ = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+  Z.forEach((z, r) => {
+    for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) ZtWZ[a]![b]! += w[r]! * z[a]! * z[b]!;
+  });
+  const dropped = { any: false };
+  return { inv: pseudoSolve(ZtWZ, dropped), dropped: dropped.any };
+}
+
+/**
+ * The value and slope (in the first predictor) of the local polynomial at x0 in a basis centred at the weighted mean of
+ * the observations and scaled by their spread: e(x0)' (Z'WZ)^-1 Z'W. Far from the data the basis centred at x0 is
+ * nearly collinear and loses a direction, where this one does not. Undefined if this one loses one too (the data do not
+ * determine the polynomial)
+ */
+function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): { v: number[]; s: number[] } | undefined {
+  const p = x0.length;
+  const total = w.reduce((a, b) => a + b, 0);
+  const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
+  const spread = mid.map((m, j) => Math.max(...x.map((r) => Math.abs(r[j]! - m))) || 1);
+  const to = (r: readonly number[]): number[] => r.map((v, j) => (v - mid[j]!) / spread[j]!);
+  const zero = new Array<number>(p).fill(0);
+  const Z = x.map((r) => design(to(r), zero, degree, drop));
+  const { inv, dropped } = normalInverse(Z, w);
+  if (dropped) return undefined;
+  const at = to(x0);
+  const e = design(at, zero, degree, drop);
+  // the derivative of the basis in the first predictor, in the order of design()
+  const de = [0];
+  if (degree >= 1) for (let j = 0; j < p; j++) de.push(j === 0 ? 1 / spread[0]! : 0);
+  if (degree >= 2) {
+    for (let j = 0; j < p; j++) {
+      for (let k = j; k < p; k++) {
+        if (j === k && drop.has(j)) continue;
+        de.push(j === 0 ? (k === 0 ? 2 * at[0]! : at[k]!) / spread[0]! : 0);
+      }
+    }
+  }
+  const row = (c: readonly number[]): number[] => {
+    const b = inv.map((col) => col.reduce((a, v, j) => a + v * c[j]!, 0));
+    return Z.map((z, r) => w[r]! * z.reduce((a, v, j) => a + v * b[j]!, 0));
+  };
+  return { v: row(e), s: row(de) };
+}
+
 /** The local fit at x0 (original units) with the weights `extra` (prior times robustness): value and slope operators */
 function localFit(m: Model, x0: readonly number[], extra: readonly number[]): LocalOps {
   const { n, xs, x, scale, distVars, span, degree } = m;
   const x0s = x0.map((v, j) => v / scale[j]!);
-  const d = xs.map((r) => Math.sqrt(distVars.reduce((s, j) => s + (r[j]! - x0s[j]!) ** 2, 0)));
+  const d = xs.map((r) => {
+    // one predictor: |difference|, the same as the square root of its square where that stays in range
+    if (distVars.length === 1) return Math.abs(r[distVars[0]!]! - x0s[distVars[0]!]!);
+    const s = distVars.reduce((s, j) => s + (r[j]! - x0s[j]!) ** 2, 0);
+    return s > 1e-280 && s < Infinity ? Math.sqrt(s) : Math.hypot(...distVars.map((j) => r[j]! - x0s[j]!));
+  });
   let h: number;
   if (span <= 1) {
     const q = Math.floor(n * span + 1e-5);
@@ -225,21 +286,29 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): Lo
   });
   const rows: number[] = [];
   for (let i = 0; i < n; i++) if (wts[i]! > 0) rows.push(i);
-  const Z = rows.map((i) => design(x[i]!, x0, degree, m.dropSquare));
-  const k = Z[0]?.length ?? 1;
-  const ZtWZ = Array.from({ length: k }, () => new Array<number>(k).fill(0));
-  rows.forEach((i, r) => {
-    const z = Z[r]!, wi = wts[i]!;
-    for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) ZtWZ[a]![b]! += wi * z[a]! * z[b]!;
-  });
-  const inv = pseudoSolve(ZtWZ);
   const value = new Array<number>(n).fill(0), slope = new Array<number>(n).fill(0);
+  if (rows.length === 0) return { value, slope, empty: true };
+  // the polynomial in units of a power of 2 near the reach of each predictor (1 in ordinary ranges): (x - x0)^4 of x
+  // near 1e+-80 overflows or underflows. The value does not depend on the unit, the slope is divided by it
+  const unit = x0.map((v, j) => unitOf(rows.reduce((a, i) => Math.max(a, Math.abs(x[i]![j]! - v)), 0)));
+  const inUnits = (r: readonly number[]): number[] => r.map((v, j) => v / unit[j]!);
+  const xu = rows.map((i) => inUnits(x[i]!)), x0u = inUnits(x0);
+  const w = rows.map((i) => wts[i]!);
+  const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare));
+  const k = Z[0]!.length;
+  const { inv, dropped } = normalInverse(Z, w);
+  const centred = dropped && degree >= 1 ? centredFit(xu, w, x0u, degree, m.dropSquare) : undefined;
   rows.forEach((i, r) => {
-    const z = Z[r]!, wi = wts[i]!;
+    const z = Z[r]!, wi = w[r]!;
     let v = 0, s = 0;
-    for (let b = 0; b < k; b++) { v += inv[0]![b]! * z[b]!; if (k > 1) s += inv[1]![b]! * z[b]!; }
-    value[i] = v * wi;
-    slope[i] = s * wi;
+    if (centred === undefined) {
+      for (let b = 0; b < k; b++) { v += inv[0]![b]! * z[b]!; if (k > 1) s += inv[1]![b]! * z[b]!; }
+      value[i] = v * wi;
+      slope[i] = (s * wi) / unit[0]!;
+    } else {
+      value[i] = centred.v[r]!;
+      slope[i] = centred.s[r]! / unit[0]!;
+    }
   });
   return { value, slope };
 }
@@ -294,13 +363,14 @@ function hermiteWeights(v: readonly number[], x: number, nv: number): number[] {
   return out;
 }
 
-/** The operator row of the interpolated surface at x */
-function interpRow(vert: { v: number[]; ops: LocalOps[] }, x: number): number[] {
+/** The operator row of the interpolated surface at x; null where a vertex with a weight there has no estimate */
+function interpRow(vert: { v: number[]; ops: LocalOps[] }, x: number): number[] | null {
   const v = vert.v;
   let c = 0;
   while (c < v.length - 2 && x > v[c + 1]!) c++;
   const [h0, h1, h2, h3] = hermite(x, v[c]!, v[c + 1]!);
   const A = vert.ops[c]!, B = vert.ops[c + 1]!;
+  if ((A.empty === true && (h0 !== 0 || h1 !== 0)) || (B.empty === true && (h2 !== 0 || h3 !== 0))) return null;
   return A.value.map((_, i) => h0 * A.value[i]! + h1 * A.slope[i]! + h2 * B.value[i]! + h3 * B.slope[i]!);
 }
 
@@ -415,6 +485,9 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const scale = X[0]!.map((_, j) => (normalize && p > 1 ? trimmedSd(X.map((r) => r[j]!)) || 1 : 1));
   const w = wIn === undefined ? new Array<number>(n).fill(1) : Array.from(wIn);
   if (w.length !== n) throw new RangeError("loess: 'weights' must have one value per observation");
+  if (w.some((v) => !(v >= 0 && v < Infinity)) || !w.some((v) => v > 0)) {
+    throw new RangeError("loess: 'weights' must be non-negative finite numbers, at least one of them positive");
+  }
   const model: Model = {
     x: X, xs: X.map((r) => r.map((v, j) => v / scale[j]!)), scale, distVars, w, span, degree,
     dropSquare: new Set(options.dropSquare ?? []), n, p,
@@ -433,38 +506,52 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const iterations = family === "symmetric" ? Math.trunc(options.iterations ?? 4) : 1;
   const cell = options.cell ?? 0.2;
   // the operator of the fitted values for given robustness weights
-  const operator = (robust: readonly number[]): { L: number[][]; vertices?: { v: number[]; ops: LocalOps[] }; H?: number[][]; G?: number[][] } => {
+  const operator = (robust: readonly number[]): { L: number[][]; none: boolean[]; vertices?: { v: number[]; ops: LocalOps[] }; H?: number[][]; G?: number[][] } => {
     const extra = w.map((v, i) => v * robust[i]!);
-    if (surface === "direct") return { L: X.map((xi) => localFit(model, xi, extra).value) };
+    if (surface === "direct") {
+      const rows = X.map((xi) => localFit(model, xi, extra));
+      return { L: rows.map((o) => o.value), none: rows.map((o) => o.empty === true) };
+    }
     const xsorted = X.map((r) => r[0]!).sort((a, b) => a - b);
     const fc = Math.floor(n * span * cell);
     const v = kdVertices(xsorted, fc);
     const ops = v.map((vv) => {
       const o = localFit(model, [vv], extra);
-      return degree === 0 ? { value: o.value, slope: new Array<number>(n).fill(0) } : o;
+      return degree === 0 ? { ...o, slope: new Array<number>(n).fill(0) } : o;
     });
     const vertices = { v, ops };
     // L = H G: H the Hermite weights of the points on the vertices' values and slopes, G their operator rows
     const G = ops.flatMap((o) => [o.value, o.slope]);
     const H = X.map((xi) => hermiteWeights(v, xi[0]!, ops.length));
     const L = H.map((h) => G[0]!.map((_, i) => h.reduce((a, hv, r) => (hv === 0 ? a : a + hv * G[r]![i]!), 0)));
-    return { L, vertices, H, G };
+    // no estimate where a vertex without one has a weight
+    const none = H.map((h) => h.some((hv, r) => hv !== 0 && ops[r >> 1]!.empty === true));
+    return { L, none, vertices, H, G };
   };
   let robust = new Array<number>(n).fill(1);
   const first = operator(robust);
   let cur = first;
-  let fitted = cur.L.map((row) => row.reduce((s, l, i) => s + l * Y[i]!, 0));
+  const fittedBy = (op: typeof cur): number[] => op.L.map((row, k) => (op.none[k]! ? NaN : row.reduce((s, l, i) => s + l * Y[i]!, 0)));
+  let fitted = fittedBy(cur);
+  const yScale = Y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
   for (let it = 1; it < iterations; it++) {
     const r = Y.map((v, i) => v - fitted[i]!);
-    const abs = r.map(Math.abs).sort((a, b) => a - b);
-    const med = abs.length % 2 === 1 ? abs[(abs.length - 1) / 2]! : (abs[abs.length / 2 - 1]! + abs[abs.length / 2]!) / 2;
+    const abs = r.map(Math.abs).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
+    const med = medianOfSorted(abs);
+    // half or more of the points are fitted exactly (up to rounding): the bisquare has no scale, and every weight would
+    // be 0 (the fit became 0) or decided by rounding residue. The fit reached is kept, as lowess does
+    if (med <= 8 * Number.EPSILON * yScale || 6 * med < 1e-7 * (abs.reduce((a, b) => a + b, 0) / abs.length)) break;
     robust = r.map((v) => {
+      // (a point without an estimate keeps the weight 1)
+      if (Number.isNaN(v)) return 1;
       const u = v / (6 * med);
       return Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0;
     });
     cur = operator(robust);
-    fitted = cur.L.map((row) => row.reduce((s, l, i) => s + l * Y[i]!, 0));
+    fitted = fittedBy(cur);
   }
+  // (1.49.2: these were 0, or a blend with 0, without a word)
+  if (fitted.some((v) => Number.isNaN(v))) warnings.push("no observation has a positive weight near some points: their fitted values are NaN");
   const residuals = Y.map((v, i) => v - fitted[i]!);
   // the statistics of the first (Gaussian) operator
   const stats = options.statistics ?? "approximate";
@@ -502,17 +589,18 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   }
   let s: number;
   if (stats === "none") s = Infinity;
-  else if (family === "gaussian") s = Math.sqrt(residuals.reduce((a, r, i) => a + w[i]! * r * r, 0) / oneDelta);
+  // (a point of weight 0 may have no estimate: it has no part in s)
+  else if (family === "gaussian") s = Math.sqrt(residuals.reduce((a, r, i) => (w[i] === 0 || Number.isNaN(r) ? a : a + w[i]! * r * r), 0) / oneDelta);
   else {
     // Cleveland's pseudovalues (approximate: R's rule not found, Choice 10)
-    const abs = residuals.map(Math.abs).sort((a, b) => a - b);
-    const med = abs.length % 2 === 1 ? abs[(abs.length - 1) / 2]! : (abs[abs.length / 2 - 1]! + abs[abs.length / 2]!) / 2;
+    const med = medianOfSorted(residuals.map(Math.abs).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b));
     const c6 = 6 * med;
     const u = residuals.map((r) => r / c6);
     const psi = u.map((v) => (Math.abs(v) < 1 ? v * (1 - v * v) ** 2 : 0));
     const dpsi = u.map((v) => (Math.abs(v) < 1 ? (1 - v * v) * (1 - 5 * v * v) : 0));
     const cc = n / dpsi.reduce((a, b) => a + b, 0);
-    s = Math.sqrt(psi.reduce((a, v, i) => a + w[i]! * (cc * v * c6) ** 2, 0) / oneDelta);
+    // (half or more of the points fitted exactly: the limit of the pseudovalues as their scale goes to 0 is 0)
+    s = c6 === 0 ? 0 : Math.sqrt(psi.reduce((a, v, i) => (w[i] === 0 || Number.isNaN(v) ? a : a + w[i]! * (cc * v * c6) ** 2), 0) / oneDelta);
   }
   const out: LoessResult = {
     fitted, residuals, enp: stats === "none" ? -n : oneDelta + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
@@ -569,7 +657,9 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
   const { y, robust, vertices, centre } = st;
   const model: Model = { ...st.model, dropSquare: new Set(st.model.dropSquare) };
-  const pts = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])).map((v, j) => v - centre[j]!));
+  const given = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])));
+  if (given.some((r) => r.length !== model.p)) throw new RangeError(`predictLoess: each point of newdata must have the ${model.p} predictor(s) of the fit`);
+  const pts = given.map((r) => r.map((v, j) => v - centre[j]!));
   const lo = minOf(model.x.map((r) => r[0]!)), hi = maxOf(model.x.map((r) => r[0]!));
   const extra = model.w.map((v, i) => v * robust[i]!);
   const rows = pts.map((pt) => {
@@ -578,7 +668,8 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
       if (pt[0]! < lo || pt[0]! > hi) return null;
       return interpRow(vertices, pt[0]!);
     }
-    return localFit(model, pt, extra).value;
+    const o = localFit(model, pt, extra);
+    return o.empty === true ? null : o.value;
   });
   const out: { fit: number[]; se?: number[]; residualScale?: number; df?: number } = {
     fit: rows.map((r) => (r === null ? NaN : r.reduce((s, l, i) => s + l * y[i]!, 0))),

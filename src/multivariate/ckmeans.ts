@@ -105,6 +105,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   if (w.length === 1) w = new Array<number>(n).fill(w[0]!);
   if (w.length !== n) throw new RangeError("y must have one weight per value of x, or be one number");
   if (w.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("y must be finite and nonnegative");
+  if (!w.some((v) => v > 0)) throw new RangeError("y must have at least one positive weight");
   // weights all equal (one number among them) cluster as no weights: sizes are counts (experiments/cluster138-probe17)
   if (w.every((v) => v === w[0])) w = new Array<number>(n).fill(1);
   let [kmin, kmax] = typeof k === "number" ? [k, k] : [k[0], k[1]];
@@ -216,7 +217,10 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
       const z0 = sz[split.start[c]!]!;
       let d = 0;
       for (let i = split.start[c]!; i < split.start[c + 1]!; i++) d += sw[i]! * (sz[i]! - z0);
-      const mc = z0 + d / sw0;
+      // a cluster of values that all weigh 0 has no weighted mean: their mean, and a sum of squares of 0
+      let plain = 0;
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) plain += sz[i]! - z0;
+      const mc = sw0 > 0 ? z0 + d / sw0 : z0 + plain / (split.start[c + 1]! - split.start[c]!);
       let ss = 0;
       for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += sw[i]! * (sz[i]! - mc) ** 2;
       centers.push(mc);
@@ -299,7 +303,7 @@ function bic(sx: readonly number[], sw: readonly number[], split: Split, st: { c
     return s / c;
   });
   const variance = counts.map((nc, c) => {
-    if (nc < 2) return 0;
+    if (nc < 2 || Wc[c] === 0) return 0;
     if (weighted) return st.withinss[c]! / ((Wc[c]! * (nc - 1)) / nc);
     let ss = 0;
     for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += (sx[i]! - mu[c]!) ** 2;
@@ -322,12 +326,14 @@ function bic(sx: readonly number[], sw: readonly number[], split: Split, st: { c
     for (let i = 0; i < n; i++) {
       let s = 0;
       for (let c = 0; c < kk; c++) s += share[c]! * normal(sx[i]!, mu[c]!, v[c]!);
-      ll += wt(i) * Math.log(s);
+      // (a value of weight 0 does not count, wherever it lies: 0 log 0 was NaN)
+      if (wt(i) > 0) ll += wt(i) * Math.log(s);
     }
     return 2 * ll - (3 * kk - 1) * Math.log(W);
   }
   for (let c = 0; c < kk; c++) {
     for (let i = split.start[c]!; i < split.start[c + 1]!; i++) {
+      if (!(wt(i) > 0)) continue;
       if (variance[c]! > 0) ll += wt(i) * (Math.log(share[c]!) + Math.log(normal(sx[i]!, mu[c]!, variance[c]!)));
       else {
         const a = c > 0 ? (hi(c - 1) + lo(c)) / 2 : lo(c);

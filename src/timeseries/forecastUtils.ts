@@ -116,6 +116,8 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
   // (experiments/check1351-p2f-fcutil-probe1.txt: R's lag for frequencies 1.5, 2 and 2.5 is 2)
   if (!(f >= 1)) throw new RangeError("accuracy: 'frequency' must be at least 1");
   const m = roundHalfEven(f); const y = training.y;
+  // one fitted value or forecast per observation (the rest of the longer one was left out without a word)
+  if (training.fitted.length !== y.length || (options.test && options.test.forecast.length !== options.test.y.length)) throw new RangeError("accuracy: observed and fitted values (or forecasts) must have the same length");
   const scaleDiffs: number[] = []; for (let t = m; t < y.length; t++) if (Number.isFinite(y[t]!) && Number.isFinite(y[t - m]!)) scaleDiffs.push(Math.abs(y[t]! - y[t - m]!));
   const scale = meanOf(scaleDiffs);
   const row = (obs: readonly number[], pred: readonly number[], theil: boolean): AccuracyRow => {
@@ -151,7 +153,7 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
  * @param options Set `centre` to use a centered 2-by-order average for even orders.
  * @category Time series
  */
-export function ma(x: readonly number[], order: number, options: { /** Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `false`. */ centre?: boolean } = {}): number[] {
+export function ma(x: readonly number[], order: number, options: { /** Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `true`. */ centre?: boolean } = {}): number[] {
   checkOptions(options, MA_KEYS, "ma"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   order = naNumber(order); // generated: na-normalize.mjs
@@ -257,7 +259,7 @@ export function fourier(options: FourierOptions): {
   columns: number[][];
 } {
   checkOptions(options, FOURIER_KEYS, "fourier"); // generated: option-keys.mjs
-  const m = options.frequency; const t0 = options.h !== undefined ? options.n : 0; const len = options.h ?? options.n;
+  const m = options.frequency; const t0 = options.h !== undefined ? Math.floor(options.n) : 0; const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
   if (!(m > 0)) throw new RangeError("fourier: 'frequency' must be positive");
   if (!(options.K >= 1)) throw new RangeError("fourier: 'K' must be at least 1");
@@ -306,12 +308,14 @@ const calendarLength = (n: number): void => { if (!(n >= 1)) throw new RangeErro
  * period of 1.5 as a month of its own; R's ts reads a fractional start as a time, July for 2000.5, and its monthdays
  * is then NA; experiments/cs145-lib/p4); then n at least 1
  */
-const calendarArgs = (o: { startYear: number; startPeriod?: number; n: number }): void => {
+const calendarArgs = (o: { startYear: number; startPeriod?: number; n: number; frequency?: number }): void => {
+  // monthly or quarterly only, as R's (any other frequency was read as quarterly)
+  if (o.frequency !== undefined && o.frequency !== 12 && o.frequency !== 4) throw new RangeError("'frequency' must be 12 (monthly) or 4 (quarterly)");
   if (![o.startYear, o.startPeriod ?? 1, o.n].every((v) => Number.isInteger(v))) throw new RangeError("'startYear', 'startPeriod' and 'n' must be integers");
   calendarLength(o.n);
 };
 const periodsOf = (startYear: number, startPeriod: number, n: number, frequency: 12 | 4): { Y: number; p: number }[] =>
-  Array.from({ length: n }, (_, i) => { const k = startPeriod - 1 + i; return { Y: startYear + Math.floor(k / frequency), p: (k % frequency) + 1 }; });
+  Array.from({ length: n }, (_, i) => { const k = startPeriod - 1 + i; return { Y: startYear + Math.floor(k / frequency), p: (((k % frequency) + frequency) % frequency) + 1 }; });
 const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ? [p] : [3 * p - 2, 3 * p - 1, 3 * p]);
 
 /**
@@ -396,7 +400,7 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
       lastDow(Y, 5, 1), obsSF(D(Y, 7, 4)), nthDow(Y, 9, 1, 1), nthDow(Y, 11, 4, 4), obsSF(D(Y, 12, 25))];
     if (Y >= 2022) h.push(obsSF(D(Y, 6, 19)));
     // the NYSE's special closings (log 30, 32)
-    const sp: Record<number, Ymd[]> = { 1994: [D(1994, 4, 27)], 2001: [0, 1, 2, 3].map((k) => D(2001, 9, 11) + k), 2004: [D(2004, 6, 11)], 2007: [D(2007, 1, 2)], 2012: [D(2012, 10, 29), D(2012, 10, 30)] };
+    const sp: Record<number, Ymd[]> = { 1994: [D(1994, 4, 27)], 2001: [0, 1, 2, 3].map((k) => D(2001, 9, 11) + k), 2004: [D(2004, 6, 11)], 2007: [D(2007, 1, 2)], 2012: [D(2012, 10, 29), D(2012, 10, 30)], 2018: [D(2018, 12, 5)], 2025: [D(2025, 1, 9)] };
     return [...h, ...(sp[Y] ?? [])];
   },
   NERC: (Y) => {
@@ -531,6 +535,7 @@ export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): 
 } {
   x = naNumbers(x); // generated: na-normalize.mjs
   y0 = naNumbers(y0); // generated: na-normalize.mjs
+  if (x.length !== y0.length) throw new RangeError("cvLm: y must have one value per row of x");
   // y less a large common value (the residuals do not depend on it) and divided by a power of two (exact): the sums of
   // squares stay in range at 1e+-300 and keep their digits at y + 1e15 (log 110); CV and AIC mapped back
   // the rows with a missing value left out, as R's lm (rStats.js's lm skipped them, but CV and n counted them;
@@ -540,12 +545,14 @@ export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): 
   // a constant response: its residuals are exactly 0 (R's rounding noise for 1e8 + a constant, an exact 0 for 5)
   const constant = ys.every((v) => v === ys[0]);
   const yc = constant ? ys.map(() => 0) : centred(ys); const sy = powerOfTwoScale(yc); const y = yc.map((v) => v / sy);
-  const f = unreported(() => lm(xs as number[][], y as number[], {})); const n = y.length; const k = x[0]!.length;
-  const X = xs.map((r) => [1, ...r]); const p = k + 1;
-  const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => X.reduce((s, r) => s + r[i]! * r[j]!, 0)));
-  const inv = invertSmall(A);
-  const hii = X.map((r) => r.reduce((s, v, i) => s + v * r.reduce((s2, w, j) => s2 + inv[i]![j]! * w, 0), 0));
-  const e = constant ? f.residuals.map(() => 0) : f.residuals; const sse = e.reduce((a, v) => a + v * v, 0);
+  const f = unreported(() => lm(xs as number[][], y as number[], {})); const n = y.length;
+  // the fit and the leverages from an orthonormal basis of the columns, not from the normal equations: a column that is
+  // constant or a combination of the others is left out (as lm leaves it out, so it adds no parameter), and a column's
+  // origin and unit do not matter
+  const { rank, hii, residuals } = orthogonalFit(xs, y);
+  // (an exact fit: lm's residuals are exactly 0 there, the basis leaves rounding)
+  const e = constant || f.residuals.every((v) => v === 0) ? y.map(() => 0) : residuals; const sse = e.reduce((a, v) => a + v * v, 0);
+  const p = rank; const k = rank - 1;
   // (as many coefficients as rows: each leave-one-out error is 0 / 0, R's NaN; rStats.js's rounding gave 0)
   const CV = n <= p ? NaN : meanOf(e.map((v, i) => (v / (1 - hii[i]!)) ** 2)) * sy * sy;
   const AIC = n * Math.log(sse / n) + 2 * n * Math.log(sy) + 2 * (k + 2);
@@ -558,15 +565,26 @@ export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): 
   return { CV, AIC, AICc, BIC, AdjR2 };
 }
 
-function invertSmall(A: number[][]): number[][] {
-  const k = A.length; const M = A.map((r, i) => [...r, ...Array.from({ length: k }, (_, j) => (i === j ? 1 : 0))]);
-  for (let i = 0; i < k; i++) {
-    let p = i; for (let r = i + 1; r < k; r++) if (Math.abs(M[r]![i]!) > Math.abs(M[p]![i]!)) p = r;
-    [M[i], M[p]] = [M[p]!, M[i]!]; const d = M[i]![i]!;
-    for (let c = 0; c < 2 * k; c++) M[i]![c]! /= d;
-    for (let r = 0; r < k; r++) if (r !== i) { const fct = M[r]![i]!; for (let c = 0; c < 2 * k; c++) M[r]![c]! -= fct * M[i]![c]!; }
+/** Least squares of y on an intercept and the columns of x by Gram-Schmidt: the rank, the leverages and the residuals */
+function orthogonalFit(x: readonly (readonly number[])[], y: readonly number[]): { rank: number; hii: number[]; residuals: number[] } {
+  const n = y.length; const basis: number[][] = [];
+  const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
+  // twice, which keeps the basis orthogonal to rounding
+  const project = (v: number[]): number[] => {
+    for (let pass = 0; pass < 2; pass++) for (const q of basis) { const d = dot(q, v); v = v.map((w, i) => w - d * q[i]!); }
+    return v;
+  };
+  const add = (v: number[]): void => { const norm = Math.sqrt(dot(v, v)); basis.push(v.map((w) => w / norm)); };
+  if (n > 0) add(new Array<number>(n).fill(1));
+  for (let j = 0; j < (x[0]?.length ?? 0); j++) {
+    const raw = x.map((r) => r[j]!);
+    if (raw.every((v) => v === raw[0])) continue;
+    const c = powerOfTwoScale(raw); const col = centred(raw.map((v) => v / c));
+    const rest = project([...col]);
+    // lm's tolerance, relative to the column about its mean
+    if (dot(rest, rest) > 1e-14 * dot(col, col)) add(rest);
   }
-  return M.map((r) => r.slice(k));
+  return { rank: basis.length, hii: y.map((_, i) => basis.reduce((s, q) => s + q[i]! * q[i]!, 0)), residuals: project([...y]) };
 }
 
 /**
@@ -758,7 +776,11 @@ export function findfrequency(x: readonly number[]): number {
   // missing ones), then the longest stretch without a missing value (na.contiguous; the first of equal ones). Before
   // 1.43.0 the missing values were dropped first and the times renumbered (experiments/fuzz1351-na-ts.json)
   const obs = x0.flatMap((v, t) => (Number.isFinite(v) ? [t] : []));
-  const fitted = unreported(() => lm(obs.map((t) => [t + 1]), obs.map((t) => x0[t]!), {})).residuals;
+  // The rule compares the spectrum with 10, so it depends on the unit of x (as forecast's). Far from unit scale the
+  // squares overflow or underflow: there the series is divided by a power of two c and the threshold by c^2
+  const c0 = powerOfTwoScale(obs.map((t) => x0[t]!)); const c = Math.abs(Math.log2(c0)) > 200 ? c0 : 1;
+  const limit = 10 / c / c;
+  const fitted = unreported(() => lm(obs.map((t) => [t + 1]), obs.map((t) => x0[t]! / c), {})).residuals;
   const full = x0.map(() => NaN);
   obs.forEach((t, k) => { full[t] = fitted[k]!; });
   let best = [0, 0], start = -1;
@@ -769,7 +791,7 @@ export function findfrequency(x: readonly number[]): number {
   }
   const res = full.slice(best[0], best[1]);
   const { freq, spec } = specAr(res);
-  if (maxOf(spec) <= 10) return 1;
+  if (maxOf(spec) <= limit) return 1;
   let jm = 0; for (let j = 1; j < spec.length; j++) if (spec[j]! > spec[jm]!) jm = j;
   if (jm > 0) return Math.round(1 / freq[jm]!);
   let st = -1; for (let j = 0; j + 1 < spec.length; j++) if (spec[j + 1]! - spec[j]! > 0) { st = j; break; }

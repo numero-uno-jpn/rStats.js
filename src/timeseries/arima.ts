@@ -914,7 +914,7 @@ export interface PredictArimaResult {
  * @param nAhead Number of steps to forecast (default `1`).
  * @param options `newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.
  */
-export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future regressor rows, one per forecast horizon. */ newxreg?: readonly (readonly number[])[]; /** Innovation variance used for prediction instead of the fit's estimate. */ sigma2?: number } = {}): PredictArimaResult {
+export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future values of the regressors, one array per regressor (column), each with a value per horizon. */ newxreg?: readonly (readonly number[])[]; /** Innovation variance used for prediction instead of the fit's estimate. */ sigma2?: number } = {}): PredictArimaResult {
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   options = naOptions(options, ["newxreg"]); // generated: na-normalize.mjs
@@ -939,7 +939,8 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future
   const narma = fit.arma[0] + fit.arma[1] + fit.arma[2] + fit.arma[3];
   const reg = fit.coef.slice(narma);
   const newx = options.newxreg ?? [];
-  if (fit.xreg.length > 0 && newx.length !== fit.xreg.length) throw new RangeError("'xreg' and 'newxreg' have different numbers of columns");
+  if (newx.length !== fit.xreg.length) throw new RangeError("'xreg' and 'newxreg' have different numbers of columns");
+  if (newx.some((col) => col.length < nAhead)) throw new RangeError("'newxreg' must have a value for each of the n.ahead horizons");
   const sigma2 = options.sigma2 ?? fit.sigma2;
   const pred: number[] = [], se: number[] = [];
   for (let h = 0; h < nAhead; h++) {

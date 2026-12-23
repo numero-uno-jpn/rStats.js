@@ -207,7 +207,6 @@ export function isoMDS(
   if (!Number.isInteger(maxit) || maxit < 0) throw new RangeError("'maxit' must be non-negative");
   if (!Number.isFinite(tol) || tol <= 0) throw new RangeError("'tol' must be positive");
   if (parsed.missing && options.y === undefined) throw new RangeError("an initial configuration must be supplied with NA/Infs in 'd'");
-  if (Array.isArray(input)) throw new TypeError("d must be a dist object");
   const built = pairsFor(parsed.d, parsed.missing);
   if (options.y !== undefined && (options.y.length !== n || options.y.some((r) => r.length !== k))) {
     throw new RangeError("invalid initial configuration");

@@ -165,6 +165,8 @@ export function stl(x: readonly number[], options: StlOptions): StlResult {
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = tsInput(x, "stl"); const n = y.length; const np = options.frequency;
   if (!(np >= 2) || n <= 2 * np) throw new RangeError("stl: series is not periodic or has less than two periods");
+  // the period indexes the cycle-subseries: a fraction (52.18 weeks) has none
+  if (!Number.isInteger(np)) throw new RangeError("stl: 'frequency' must be a whole number");
   if (options.sWindow === undefined) throw new RangeError("argument \"s.window\" is missing, with no default");
   const periodic = options.sWindow === "periodic";
   // as R (experiments/check1351-p2f-decomp-probe1.txt): windows below 1 are 1 and jumps below 1 are 1; the numbers of
@@ -268,7 +270,7 @@ function runLine(x: readonly number[], y: readonly number[], span: number, cv: b
  * x + 1), computed directly in each window (1.30.0: R's weighted and periodic supsmu, experiments/smooth130-log.md 6):
  * the window is counted in points, the line inside it is weighted least squares
  */
-function runLineGeneral(x: readonly number[], y: readonly number[], w: readonly number[], span: number, cv: boolean, periodic: boolean): { fit: number[]; res: number[] } {
+function runLineGeneral(x: readonly number[], y: readonly number[], w: readonly number[], span: number, cv: boolean, periodic: boolean, blank = false): { fit: number[]; res: number[] } {
   const n = x.length;
   const k = Math.max(2, Math.floor((span * n) / 2 + 0.5));
   const m = Math.min(2 * k + 1, n);
@@ -289,7 +291,8 @@ function runLineGeneral(x: readonly number[], y: readonly number[], w: readonly 
     for (let j = lo; j < lo + m; j++) { const [xj, yj, wj] = at(j); sxx += wj * (xj - xm) ** 2; sxy += wj * (xj - xm) * (yj - ym); }
     const slope = sxx > tiny * sw / m;
     const b = slope ? sxy / sxx : 0;
-    fit[i] = ym + b * (x[i]! - xm);
+    // with `blank` (the smooth of a fixed span, which nothing smooths again) a window without any weight has no value
+    fit[i] = blank && !(sw > 0) ? NaN : ym + b * (x[i]! - xm);
     if (cv) {
       const hh = sw > 0 ? w[i]! * (1 / sw + (slope ? (x[i]! - xm) ** 2 / sxx : 0)) : 0;
       res[i] = Math.abs(y[i]! - fit[i]!) / (1 - hh);
@@ -343,6 +346,8 @@ export function supsmu(x: readonly number[], y: readonly number[], options: Sups
   options = naOptions(options, ["wt"]); // generated: na-normalize.mjs
   const span0 = options.span ?? "cv";
   if (span0 !== "cv" && !(typeof span0 === "number" && span0 >= 0 && span0 <= 1)) throw new RangeError("'span' must be between 0 and 1.");
+  if (y.length !== x.length) throw new RangeError("supsmu: x and y must have the same length");
+  if (options.wt !== undefined && x.length > 0 && !options.wt.some((v) => v > 0)) throw new RangeError("supsmu: at least one weight must be positive");
   if (options.wt !== undefined && options.wt.length !== x.length) throw new RangeError("number of weights must match number of observations.");
   const wAll = options.wt ?? x.map(() => 1);
   const periodic = options.periodic === true;
@@ -382,7 +387,7 @@ function supsmuGeneral(x: readonly number[], y: readonly number[], w: readonly n
   const rx = periodic ? 0 : shiftReference(xs), cx = periodic ? 1 : powerOfTwoScale(xs.map((v) => v - rx));
   const xr = rx === 0 && cx === 1 ? xs : xs.map((v) => (v - rx) / cx);
   const run = (v: readonly number[], s: number, cv: boolean): { fit: number[]; res: number[] } => runLineGeneral(xr, v, ws, s, cv, periodic);
-  if (typeof span === "number") return uniqueX(xs, run(ys, span, false).fit);
+  if (typeof span === "number") return uniqueX(xs, runLineGeneral(xr, ys, ws, span, false, periodic, true).fit);
   const sp = [0.05, 0.2, 0.5];
   const fits = sp.map((s) => run(ys, s, true));
   const rs = fits.map((f) => run(f.res, 0.2, false).fit);

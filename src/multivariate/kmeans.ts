@@ -67,14 +67,17 @@ export interface KmeansFit {
 
 interface InputData { rows: number[][]; rowNames: string[] | null; colNames: string[] | null; }
 
+/** A cell as a number: null (the library's missing value) and "" are missing, not 0 */
+const cell = (v: unknown): number => (v === null || v === "" ? NaN : Number(v));
+
 function readData(x: readonly unknown[] | readonly (readonly unknown[])[] | Record<string, ArrayLike<unknown>> | KmeansInputTable): InputData {
   if (Array.isArray(x)) {
     if (x.length === 0) throw new RangeError("x must be a non-empty numeric matrix");
-    if (!Array.isArray(x[0])) return { rows: x.map((v) => [Number(v)]), rowNames: null, colNames: null };
+    if (!Array.isArray(x[0])) return { rows: x.map((v) => [cell(v)]), rowNames: null, colNames: null };
     const raw = x as readonly (readonly unknown[])[];
     const p = raw[0]!.length;
     if (p === 0 || raw.some((r) => r.length !== p)) throw new RangeError("x must be a non-empty matrix with equal row lengths");
-    return { rows: raw.map((r) => r.map(Number)), rowNames: null, colNames: null };
+    return { rows: raw.map((r) => r.map(cell)), rowNames: null, colNames: null };
   }
   if (typeof x === "object" && x !== null) {
     const table = x as { values?: readonly (readonly unknown[])[]; rows?: string[] | null; cols?: string[] | null };
@@ -82,13 +85,13 @@ function readData(x: readonly unknown[] | readonly (readonly unknown[])[] | Reco
       const raw = table.values;
       const p = raw[0]?.length ?? 0;
       if (p === 0 || raw.some((r) => r.length !== p)) throw new RangeError("x must be a non-empty matrix with equal row lengths");
-      return { rows: raw.map((r) => r.map(Number)), rowNames: table.rows ?? null, colNames: table.cols ?? null };
+      return { rows: raw.map((r) => r.map(cell)), rowNames: table.rows ?? null, colNames: table.cols ?? null };
     }
     const cols = Object.entries(x as Record<string, ArrayLike<unknown>>);
     if (cols.length === 0) throw new RangeError("x must have at least one column");
     const n = cols[0]![1].length;
     if (cols.some(([, v]) => v.length !== n)) throw new RangeError("columns must have equal lengths");
-    return { rows: Array.from({ length: n }, (_, i) => cols.map(([, v]) => Number(v[i]))), rowNames: null,
+    return { rows: Array.from({ length: n }, (_, i) => cols.map(([, v]) => cell(v[i]))), rowNames: null,
       colNames: cols.map(([name]) => name) };
   }
   throw new TypeError("x must be a numeric vector, matrix, or data frame");

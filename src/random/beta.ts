@@ -8,7 +8,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
-import { generate, recycleDraws, type RecycledParam } from "./common.js";
+import { checkParams, generate, recycleDraws, recycledAt, type RecycledParam } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
 import { rchisq, rgamma1 } from "./gamma.js";
 import { rpois1 } from "./poisson.js";
@@ -157,35 +157,48 @@ export function rbeta(n: number, shape1: Vectorizable, shape2: Vectorizable, opt
   const { ncp } = options;
   if (typeof shape1 !== "number" || typeof shape2 !== "number" || typeof ncp === "object") return rbetaRecycled(n, shape1, shape2, ncp);
   if (ncp === undefined) return generate(n, () => rbeta1(shape1, shape2));
-  // Noncentral beta: as in R, generate n draws X ~ noncentral χ²(2 shape1, ncp), then n draws Y ~ χ²(2 shape2), and return X / (X + Y)
-  let x: number[];
-  let y: number[];
-  if (Number.isFinite(shape1) && Number.isFinite(shape2) && (!Number.isFinite(2 * shape1) || !Number.isFinite(2 * shape2))) {
-    // 2 shape overflows (rbeta(3, 1e308, 1e308, ncp = 0) was NaN, R too): X / 2 and Y / 2 as gamma variates, with the
-    // draws of R's rnchisq (rpois(ncp / 2) and a gamma for the Poisson count, then the gamma for the shape)
-    x = generate(n, () => halfNoncentralChisq(shape1, ncp));
-    y = generate(n, () => rgamma1(shape2, 1));
-  } else {
-    x = rchisq(n, 2 * shape1, { ncp });
-    y = rchisq(n, 2 * shape2);
-  }
-  // With both shapes 0, X = Y = 0 (always for ncp = 0, for a Poisson count 0 otherwise) is the Beta(0, 0) component of
-  // the mixture: 0 or 1 with probability 1/2 each, decided by a uniform as the central rbeta does (R returns 0 / 0 =
-  // NaN without a draw, so the stream differs from R's only there)
-  return x.map((xi, i) => {
-    if (xi === 0 && y[i] === 0 && shape1 === 0 && shape2 === 0) return unifRand() < 0.5 ? 0 : 1;
-    const yi = y[i]!;
-    // (the sum of two variates near 1e308 overflows: halved first)
-    return Number.isFinite(xi + yi) || !Number.isFinite(xi) || !Number.isFinite(yi) ? xi / (xi + yi) : xi / 2 / (xi / 2 + yi / 2);
-  });
+  return noncentralBeta(n, shape1, shape2, ncp);
 }
 
 /** rbeta with vector parameters: as R's X / (X + Y) with X ~ rchisq(n, 2 shape1, ncp) and Y ~ rchisq(n, 2 shape2) (central: one by one) */
 function rbetaRecycled(n: number, shape1: RecycledParam, shape2: RecycledParam, ncp: RecycledParam | undefined): number[] {
   if (ncp === undefined) return recycleDraws(n, [shape1, shape2], (a, b) => rbeta(1, a!, b!)[0]!);
+  checkParams([shape1, shape2, ncp]);
   const empty = (p: RecycledParam): boolean => typeof p !== "number" && p.length === 0;
   if (empty(shape1) || empty(shape2) || empty(ncp)) return generate(n, () => NaN);
-  const x = rchisq(n, typeof shape1 === "number" ? 2 * shape1 : Array.from(shape1, (v) => 2 * v), { ncp });
-  const y = rchisq(n, typeof shape2 === "number" ? 2 * shape2 : Array.from(shape2, (v) => 2 * v));
-  return x.map((xi, i) => xi / (xi + y[i]!));
+  return noncentralBeta(n, shape1, shape2, ncp);
+}
+
+/**
+ * Noncentral beta: as in R, generate n draws X ~ noncentral χ²(2 shape1, ncp), then n draws Y ~ χ²(2 shape2), and
+ * return X / (X + Y). The parameters are recycled element by element
+ */
+function noncentralBeta(n: number, shape1: RecycledParam, shape2: RecycledParam, ncp: RecycledParam): number[] {
+  // 2 shape overflows (rbeta(3, 1e308, 1e308, ncp = 0) was NaN, R too): X / 2 and Y / 2 as gamma variates, with the
+  // draws of R's rnchisq (rpois(ncp / 2) and a gamma for the Poisson count, then the gamma for the shape)
+  const halved = (i: number): boolean => {
+    const a = recycledAt(shape1, i), b = recycledAt(shape2, i);
+    return Number.isFinite(a) && Number.isFinite(b) && (!Number.isFinite(2 * a) || !Number.isFinite(2 * b));
+  };
+  let i = 0;
+  const x = generate(n, () => {
+    const k = i++;
+    const a = recycledAt(shape1, k), c = recycledAt(ncp, k);
+    return halved(k) ? halfNoncentralChisq(a, c) : rchisq(1, 2 * a, { ncp: c })[0]!;
+  });
+  let j = 0;
+  const y = generate(n, () => {
+    const k = j++;
+    const b = recycledAt(shape2, k);
+    return halved(k) ? rgamma1(b, 1) : rchisq(1, 2 * b)[0]!;
+  });
+  // With both shapes 0, X = Y = 0 (always for ncp = 0, for a Poisson count 0 otherwise) is the Beta(0, 0) component of
+  // the mixture: 0 or 1 with probability 1/2 each, decided by a uniform as the central rbeta does (R returns 0 / 0 =
+  // NaN without a draw, so the stream differs from R's only there)
+  return x.map((xi, k) => {
+    if (xi === 0 && y[k] === 0 && recycledAt(shape1, k) === 0 && recycledAt(shape2, k) === 0) return unifRand() < 0.5 ? 0 : 1;
+    const yi = y[k]!;
+    // (the sum of two variates near 1e308 overflows: halved first)
+    return Number.isFinite(xi + yi) || !Number.isFinite(xi) || !Number.isFinite(yi) ? xi / (xi + yi) : xi / 2 / (xi / 2 + yi / 2);
+  });
 }

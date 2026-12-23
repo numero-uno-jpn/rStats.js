@@ -34,7 +34,9 @@ export interface LdaOptions extends NaActionOptions {
   /** Prior class probabilities, in class-level order. Defaults to observed class proportions. */
   prior?: readonly number[];
   /**
-   * Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,
+   * Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4 for the rank; a
+   * variable whose within-groups standard deviation is below `tol` is rejected only when `tol` is given (a constant one
+   * always). As MASS's lda,
    * the linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.
    */
   tol?: number;
@@ -454,6 +456,12 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
         groups = rows.map((i) => groups[i]!);
       }
     }
+    // without naAction a row whose grouping is missing (or not among groupLevels) is still left out of the fit:
+    // dataUsage says so
+    if (options.naAction === undefined && groups.length === values.length) {
+      const missing = (i: number): boolean => { const v = groups[i]; return v === null || v === undefined; };
+      if (groups.some((_, i) => missing(i))) ldaUsage = rowUsage(values.length, [{ name: "grouping", missing, reason: "missingLabel" }]);
+    }
     if (values.some((row) => row.some((v) => !Number.isFinite(v)))) {
       throw new RangeError("infinite, NA or NaN values in 'x'");
     }
@@ -462,7 +470,7 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     }
   }
   const fit = fitCore(values, groups, options, names, matrixDeclared);
-  if (!options.CV) return inheritUsage(matrixRows === undefined ? reported("lda", attachUsage(fit, values.length)) : recordNaAction(reported("lda", fit), matrixRows.na, matrixRows.rows, matrixRows.nInput, ldaUsage as Usage), [{ dataUsage: ldaUsage instanceof Usage ? ldaUsage.build() : ldaUsage }]);
+  if (!options.CV) return inheritUsage(matrixRows === undefined ? reported("lda", attachUsage(fit, ldaUsage ?? values.length)) : recordNaAction(reported("lda", fit), matrixRows.na, matrixRows.rows, matrixRows.nInput, ldaUsage as Usage), [{ dataUsage: ldaUsage instanceof Usage ? ldaUsage.build() : ldaUsage }]);
   ldaUsage ??= fullUsage(values.length);
   const classes: (string | null)[] = [];
   const posterior: number[][] = [];
@@ -479,7 +487,7 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     const gi = groups[i]!;
     if (gi !== null && gi !== undefined && !(typeof gi === "number" && Number.isNaN(gi)) && cvCounts.get(String(gi)) === 1) {
       classes.push(null);
-      posterior.push(fit.lev.map(() => NaN));
+      posterior.push(fit._activeLev.map(() => NaN));
       continue;
     }
     const xx = values.filter((_, j) => j !== i);
@@ -489,7 +497,7 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     classes.push(pred.class[0]!);
     posterior.push(pred.posterior.values[0]!);
   }
-  return inheritUsage(reported("lda", { class: classes, posterior: { rows: null, cols: fit.lev, values: posterior }, warnings: fit.warnings.slice() }), [{ dataUsage: ldaUsage instanceof Usage ? ldaUsage.build() : ldaUsage }]);
+  return inheritUsage(reported("lda", { class: classes, posterior: { rows: null, cols: fit._activeLev, values: posterior }, warnings: fit.warnings.slice() }), [{ dataUsage: ldaUsage instanceof Usage ? ldaUsage.build() : ldaUsage }]);
 }
 
 /**
@@ -503,7 +511,17 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   checkOptions(options, LDA_PREDICT_KEYS, "ldaPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newdata", "prior"]); // generated: na-normalize.mjs
   if (options.method !== undefined && options.method !== "plug-in") throw new RangeError("only method = 'plug-in' is supported");
-  const raw = options.newdata === undefined ? undefined : matrixInput(options.newdata);
+  // newdata as columns by name (natural after a formula fit): the fitted predictors, in their order
+  let given: unknown = options.newdata;
+  if (given !== undefined && typeof given === "object" && given !== null && !Array.isArray(given) && !("values" in given) && !ArrayBuffer.isView(given)) {
+    const cols = given as Record<string, ArrayLike<number>>;
+    const absent = fit._xNames.filter((name) => !(name in cols));
+    if (absent.length > 0) throw new RangeError(`ldaPredict: newdata has no column ${JSON.stringify(absent[0])}`);
+    const n = cols[fit._xNames[0]!]!.length;
+    if (fit._xNames.some((name) => cols[name]!.length !== n)) throw new RangeError("ldaPredict: the columns of newdata must have equal lengths");
+    given = Array.from({ length: n }, (_, i) => fit._xNames.map((name) => { const v: unknown = cols[name]![i]; return v === null || v === "" ? NaN : Number(v); }));
+  }
+  const raw = given === undefined ? undefined : matrixInput(given as VectorOrMatrix);
   const x = raw === undefined ? fit._x : raw.map((r) =>
     r.map((v, j) => (v / fit._scale[j]! - fit._origin[j]!) / fit._spread[j]!));
   const p = fit._xNames.length;

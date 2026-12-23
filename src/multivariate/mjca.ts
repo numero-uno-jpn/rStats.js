@@ -326,7 +326,9 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
     });
   });
   const rowDist = rowMass.map(
-    (_, i) => Math.sqrt(sum(rowTable[i]!.map((v, j) => (v / rowTotals[i]! - rowActiveMass[j]!) ** 2))) / Math.sqrt(n),
+    // (the chi-square distance of the row's profile from the average profile: each squared difference over its mass. R's
+    // ca leaves the masses out and divides by sqrt(n), so its row inertias do not add up to the total)
+    (_, i) => Math.sqrt(sum(rowTable[i]!.map((v, j) => (rowActiveMass[j]! > 0 ? (v / rowTotals[i]! - rowActiveMass[j]!) ** 2 / rowActiveMass[j]! : 0)))),
   );
   const rowInertia = rowMass.map((v, i) => v * rowDist[i]! * rowDist[i]!);
   const colInertia = colMass.map((v, i) => (Number.isNaN(v) ? NaN : v * colDist[i]! * colDist[i]!));

@@ -1,0 +1,39 @@
+$level
+[1] 95
+
+$lower
+Time Series:
+Start = 41 
+End = 42 
+Frequency = 1 
+             95%
+[1,] 20.50292409
+[2,] 18.01885391
+
+[1] "Confidence limit out of range"
+[1] "Confidence limit out of range"
+[1] "Confidence limit out of range"
+[1]  0.5 95.0
+Time Series:
+Start = 17 
+End = 18.2 
+Frequency = 2.5 
+[1] 32.4 30.1 26.5 32.4
+Warning message:
+In lag.default(y, -lag) : 'k' is not an integer
+Time Series:
+Start = 41 
+End = 43 
+Frequency = 1 
+[1] 30.1 26.5   NA
+Warning message:
+In lag.default(y, -lag) : 'k' is not an integer
+Time Series:
+Start = 9.88888888888889 
+End = 10.7777777777778 
+Frequency = 4.5 
+[1] 25.0 28.7 32.4 30.1   NA
+Warning message:
+In lag.default(y, -lag) : 'k' is not an integer
+     Mar Apr
+2023  31  30

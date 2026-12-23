@@ -100,10 +100,10 @@ export function rkumar(n: number, a: Vectorizable, b: Vectorizable): number[] {
  * Distribution parameters may be arrays: they are recycled over the draws as in R (draw `i` uses element `i` modulo the length), and an empty array gives `NaN`.
  *
  * @param n Number of random values to generate.
- * @param options Positive scale `a` and shape `b`.
+ * @param options Positive shape `a` and scale `b` (the lower end of the support).
  * @category Random numbers
  */
-export function rpareto(n: number, options: { /** Positive scale parameter. Default `1`. */ a?: Vectorizable; /** Positive shape parameter. Default `1`. */ b?: Vectorizable } = {}): number[] {
+export function rpareto(n: number, options: { /** Positive shape parameter. Default `1`. */ a?: Vectorizable; /** Positive scale parameter: the lower end of the support. Default `1`. */ b?: Vectorizable } = {}): number[] {
   checkOptions(options, RPARETO_KEYS, "rpareto"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["a", "b"], ["a", "b"]); // generated: na-normalize.mjs
