@@ -312,8 +312,7 @@ function profileIntervals(
     }
     const parameter = parameters[index]!;
     const estimate = parameter.value;
-    // At the fitted estimate, ζ is exactly zero by definition. Do not re-minimise nuisance
-    // parameters here: numerical noise in that redundant refit can exceed a very small cutoff.
+    // (not minimised again at the estimate: the rounding of another minimisation can exceed a very small cutoff)
     const dHat = minimum;
     const pointCache = new Map<number, number>([[estimate, dHat]]);
     const at = profileOf(index);
@@ -518,6 +517,10 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
  * simulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval
  * (`bootType`).
  *
+ * A point of a profile is the maximum likelihood fit with that parameter fixed, looked for as {@link lmer} looks for the
+ * estimate; a limit is where its deviance crosses the level. A standard deviation whose profile stays below the level
+ * down to 0 has the limit 0, a correlation -1 or 1.
+ *
  * @param fit Result returned by {@link lmer}.
  * @param options See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.
  * @category Mixed models
@@ -533,7 +536,8 @@ export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}):
  *
  * The profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the
  * adaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: "boot"` they are
- * those of the parametric bootstrap (as {@link bootMerGlmer}).
+ * those of the parametric bootstrap (as {@link bootMerGlmer}). A point of a profile is the fit with that parameter fixed
+ * (a fixed effect as an offset), looked for as {@link glmer} looks for the estimate.
  *
  * @param fit Result returned by {@link glmer}.
  * @param options See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.

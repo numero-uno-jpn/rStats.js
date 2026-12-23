@@ -46,13 +46,10 @@
 // lme4's own optimiser (and its convergence warnings) are not reproduced: the result is the exact minimiser, which
 // lme4 approaches to its tolerances.
 //
-// The criterion can have several local minima (crossed terms without a fixed intercept, for example, where one term
-// can take the place of the missing intercept). So the local minimum θ* reached from the initial θ is compared with
-// the boundary points of whole terms (oracle/report-0.14.0-behaviour.md, section 1): for each term whose block is not
-// entirely 0 in θ*, the local minimum started at θ* with that term removed (its whole block set to 0) and held at 0.
-// If the lowest of these is lower than θ*'s criterion by more than 1e-8 max(1, |criterion|), the minimisation starts
-// again from it with every element free, and the comparison is repeated; otherwise θ* is the estimate (at most 50
-// restarts). Only whole terms are removed, one at a time.
+// The criterion can have several local minima (small data, a point far out, terms that can take each other's place). The
+// one reached from the initial θ is compared with the others found on the normalised structure (src/models/mixedGlobal.ts),
+// and the minimisation is repeated from a lower one. With one scalar random effect the search is a proof; with several
+// variance parameters it is not.
 //
 // The penalised least-squares problem is linear in y: y − X β₀ for any β₀ gives the same criterion, residuals,
 // random effects and derivatives, and β̂ − β₀. So the fit works with y − X β₀, β₀ the least-squares coefficients of y
@@ -333,11 +330,6 @@ function lmerProblem(s: MixedModelStructure, reml: boolean, criterion: MixedCrit
 }
 
 /**
- * The estimate of θ: the local minimum reached from the initial θ, then compared with the local minima reached from
- * its boundary points with one whole term removed (see the header); a clearly better one is the start of a new local
- * minimisation, until none is.
- */
-/**
  * The exponent e_k of 2 of each element of θ (internal; issue #11): that of the largest |value| of the column of Z of
  * its row in the term (over the levels). With the columns of Z divided by c_i = 2^e_i, Λ' = C Λ: θ'_k = c_i θ_k, the
  * blocks stay lower triangular with the same signs, and the model (and its criterion) is the same
@@ -487,16 +479,17 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  * the starting θ.
  *
  * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms. The criterion
- * can have several local minima: further starts are tried (other than with a `start` of the user), and the lowest
- * point found is kept, so that the estimate does not depend on the units of the columns as lme4's single start does.
- * The estimate
- * is the minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
+ * can have several local minima: other than with a `start` of the user a lower one is looked for, and the lowest found is
+ * kept, so that the estimate does not depend on the origin and units of the columns as lme4's single start does. With
+ * one scalar random effect, `(1 | g)` or `(0 + x | g)`, it is the global minimum; with several variance parameters
+ * the search is wide but no proof. The estimate is the minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
  * differ in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.
  * Elements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group
  * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
- * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
- * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
- * depends on the case, or at a local minimum on the boundary). A criterion that does not depend on θ (REML with one
+ * Where the fixed and random effects fit the response exactly, the criterion decreases without bound as θ grows and the
+ * residual variance tends to 0, or tends to a limit. There is then no estimate, an Error, unless a local minimum lies
+ * below the criterion at random effects 10^4 times the residual standard deviation: that is returned, with a message
+ * in `messages` (lme4 stops at one or the other with a convergence warning that depends on the case). A criterion that does not depend on θ (REML with one
  * residual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
  * the units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
  *
