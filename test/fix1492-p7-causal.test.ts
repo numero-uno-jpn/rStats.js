@@ -55,11 +55,12 @@ describe("simSlopes and johnsonNeyman with the name of a coefficient (C1, C2)", 
   });
   it("where the column cannot change alone, or is no difference of levels: an error", () => {
     const run = (f: string, pred: string): unknown => simSlopes(lm(f, data), data, { pred, ...o });
-    expect(() => run("Y ~ log(M) * W + M", "log(M)")).toThrow("no single slope");
+    // (an expression is a column of the data: M beside it is held)
+    expect(run("Y ~ log(M) * W + M", "log(M)")).toBeDefined();
     expect(() => run("Y ~ poly(M, 2) * W", "poly(M, 2)1")).toThrow("no single slope");
     expect(() => run("Y ~ Tr * W - 1", "Trtreated")).toThrow("a column for every level");
     expect(() => run("Y ~ factor(X) * W + factor(X):C", "factor(X)1")).toThrow("a column for every level");
-    expect(() => run("Y ~ log(M) * W + offset(M)", "log(M)")).toThrow("offset");
+    expect(() => run("Y ~ log(M) * W + offset(log(M))", "log(M)")).toThrow("offset");
     expect(() => run("Y ~ Tr * W", "Tr")).toThrow("no coefficients 'Tr' and 'Tr:W'");
   });
 });
@@ -73,10 +74,10 @@ describe("the interactions of sobelTest and mediationMonteCarlo (C3)", () => {
       for (const [m, y, mediator] of [
         ["log(M) ~ X", "Y ~ X * log(M)", "log(M)"], ["scale(M) ~ X", "Y ~ X * scale(M)", "scale(M)"], ["I(M * 2) ~ X", "Y ~ X * I(M * 2)", "I(M * 2)"],
         ["M ~ X", "Y ~ X + M + X:log(M)", "M"], ["M ~ X", "Y ~ X + M + X:poly(M, 2)", "M"], ["M ~ X", "Y ~ X + M + factor(X):scale(M)", "M"],
-        ["M ~ X", "Y ~ X + M + I(X * log(M))", "M"], ["log(M) ~ X", "Y ~ X + log(M) + X:M", "log(M)"],
+        ["M ~ X", "Y ~ X + M + I(X * log(M))", "M"], ["log(M) ~ X", "Y ~ X + log(M) + I(X * log(M))", "log(M)"],
       ] as const) expect(call(f, m, y, mediator), y).toThrow("interaction");
       for (const [m, y, mediator, treat] of [
-        ["log(M) ~ X", "Y ~ X + log(M) * C", "log(M)", "X"], ["log(M) ~ X", "Y ~ X + log(M) + M:C", "log(M)", "X"], ["M ~ scale(X) * C", "Y ~ scale(X) + M", "M", "scale(X)"],
+        ["log(M) ~ X", "Y ~ X + log(M) * C", "log(M)", "X"], ["log(M) ~ X", "Y ~ X + log(M) + I(log(M) * C)", "log(M)", "X"], ["M ~ scale(X) * C", "Y ~ scale(X) + M", "M", "scale(X)"],
       ] as const) expect(call(f, m, y, mediator, treat), `${m}; ${y}`).toThrow("use mediate");
       expect(call(f, "scale(M) ~ scale(X)", "Y ~ scale(X) * scale(M)", "scale(M)", "scale(X)")).toThrow("interaction");
       // no interaction: a covariate that the mediator's call reads too, and a second term of the mediator
