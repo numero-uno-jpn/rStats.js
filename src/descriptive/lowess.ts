@@ -80,7 +80,9 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
   const yv = Array.from(y);
   const mid = (lo: number, hi: number): number => lo / 2 + hi / 2;
   const cx = mid(xSorted[0]!, xSorted[n - 1]!);
-  const cy = mid(minOf(yv), maxOf(yv));
+  // (the midrange of the finite y only: an infinite one must not reach the points whose window does not hold it)
+  const finite = yv.filter(Number.isFinite);
+  const cy = finite.length === 0 ? 0 : mid(minOf(finite), maxOf(finite));
   const xs = xSorted.map((t) => t - cx), ys = ord.map((i) => y[i]! - cy);
   const range = xs[n - 1]! - xs[0]!;
   const delta = options.delta ?? 0.01 * range;
@@ -123,11 +125,12 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
       }
     }
     let s = 0;
-    for (let k = nleft; k <= nrt; k++) s += w[k]! * ys[k]!;
+    // a point of weight 0 is skipped, so that 0 * Infinity does not make the fit NaN
+    for (let k = nleft; k <= nrt; k++) if (w[k] !== 0) s += w[k]! * ys[k]!;
     return s;
   };
 
-  const yScale = ys.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  const yScale = ys.reduce((m, v) => (Number.isFinite(v) ? Math.max(m, Math.abs(v)) : m), 0);
   for (let it = 0; it <= iter; it++) {
     let nleft = 0, nright = ns - 1, last = -1, i = 0;
     for (;;) {
@@ -161,13 +164,16 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
     }
     for (let k = 0; k < n; k++) res[k] = ys[k]! - fit[k]!;
     if (it === iter) break;
-    const ar = res.map(Math.abs);
+    // (Infinity - Infinity at an infinite y counts as an infinite residual, and the two rules below compare with the
+    // finite residuals only, so that one infinite y does not stop the robustness iterations)
+    const ar = res.map((t) => (Number.isNaN(t) ? Infinity : Math.abs(t)));
     const cmad = 6 * median(ar);
-    if (cmad < 1e-7 * (ar.reduce((s, t) => s + t, 0) / n)) break;
+    const far = ar.filter(Number.isFinite);
+    if (cmad < 1e-7 * (far.reduce((s, t) => s + t, 0) / n)) break;
     // an exact fit: every residual is rounding residue of the scale of y, which would only decide the robustness
     // weights by chance (three points with f = 1 lost the point at 4.807, 1.34.1's fuzz135-descdist; R loses it at
     // iter 3, D1024). R's rule above is relative to the residuals themselves and does not stop there
-    if (maxOf(ar) <= 1024 * Number.EPSILON * yScale) break;
+    if (far.length === n && maxOf(far) <= 1024 * Number.EPSILON * yScale) break;
     const c9 = 0.999 * cmad, c1 = 0.001 * cmad;
     for (let k = 0; k < n; k++) {
       const r = ar[k]!;

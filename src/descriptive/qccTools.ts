@@ -112,11 +112,23 @@ export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCur
     return done({ beta, c, n, grid: [] });
   }
   const lcl = chart.limits.lcl[0]!, ucl = chart.limits.ucl[0]!;
+  // the smallest and the largest count the chart does not signal, by the chart's own comparison of count / scale with
+  // the limits: scale * limit alone can be 7.000000000000001 or 28.999999999999996 for the counts 7 and 29 (qcc takes
+  // ceiling and floor of it)
+  const lowest = (scale: number): number => {
+    const k = Math.ceil(scale * lcl);
+    return (k - 1) / scale >= lcl ? k - 1 : k / scale < lcl ? k + 1 : k;
+  };
+  const highest = (scale: number): number => {
+    const k = Math.floor(scale * ucl);
+    return (k + 1) / scale <= ucl ? k + 1 : k / scale > ucl ? k - 1 : k;
+  };
   if (type === "p" || type === "np") {
     warnings.push("Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.");
     const scale = type === "p" ? size : 1;
     const grid = seqLen(0, 1, 101);
-    const beta = grid.map((p) => pbinom(Math.floor(scale * ucl), size, p) - pbinom(Math.ceil(scale * lcl) - 1, size, p));
+    const lo = lowest(scale), hi = highest(scale);
+    const beta = grid.map((p) => pbinom(hi, size, p) - pbinom(lo - 1, size, p));
     return done({ beta, c: [], n: [], grid });
   }
   warnings.push("Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.");
@@ -127,7 +139,8 @@ export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCur
   // than a million is refused rather than left to run out of memory
   if (!(top <= 1e6)) throw new RangeError(`the OC curve of this ${type} chart would need ${top + 1} points (more than 1e6): its center is too large`);
   const grid = Array.from({ length: top + 1 }, (_, i) => i);
-  const beta = grid.map((l) => ppois(Math.floor(scale * ucl), l) - ppois(Math.ceil(scale * lcl) - 1, l));
+  const lo = lowest(scale), hi = highest(scale);
+  const beta = grid.map((l) => ppois(hi, l) - ppois(lo - 1, l));
   return done({ beta, c: [], n: [], grid });
 }
 
@@ -379,11 +392,34 @@ export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (
   if (options.newdata) {
     sOptions.newdata = type === "T2" ? scaleVars(options.newdata as V3) : scaleRows(options.newdata as V2);
   }
+  if (options.newdata) checkNewdata(data, options.newdata, type, nested);
   const r = fitMqcc(sData, sOptions, type, nested);
   return reported("mqcc", {
     ...r, means: r.means.map((row) => row.map((v, j) => v * sc[j]!)), center: r.center.map((v, j) => v * sc[j]!),
     cov: r.cov.map((row, a) => row.map((v, b) => v * sc[a]! * sc[b]!)),
   });
+}
+
+/**
+ * newdata must have the variables of data and, for "T2", its group size: the statistic of a group and its limits are
+ * formed with the group size of data
+ */
+function checkNewdata(data: unknown, newdata: unknown, type: "T2" | "T2.single", nested: boolean): void {
+  const count = (d: unknown): number => {
+    const a = d as readonly (readonly unknown[])[];
+    return type === "T2" || (nested && Array.isArray((a[0] as readonly unknown[] | undefined)?.[0])) ? a.length : a[0]?.length ?? 0;
+  };
+  const p = count(data);
+  if (type === "T2") {
+    const vars = newdata as readonly (readonly (readonly unknown[])[])[];
+    if (vars.length !== p) throw new RangeError(`newdata must have the ${p} variables of data`);
+    const n = (data as readonly (readonly (readonly unknown[])[])[])[0]![0]!.length;
+    if (vars.some((M) => M.length !== vars[0]!.length || M.some((row) => row.length !== n))) {
+      throw new RangeError(`the groups of newdata must have the group size of data (${n})`);
+    }
+  } else if ((newdata as readonly (readonly unknown[])[]).some((row) => row.length !== p)) {
+    throw new RangeError(`each row of newdata must have the ${p} variables of data`);
+  }
 }
 
 function fitMqcc(data: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[], options: MqccOptions,
@@ -489,6 +525,16 @@ export function qccOverdispersionTest(x: readonly number[], options: QccOverdisp
   options = naOptions(options, ["size"]); // generated: na-normalize.mjs
   const type = options.type ?? (options.size === undefined ? "poisson" : "binomial");
   const k = x.length;
+  // a count below 0 or above its size is not a count: the variance ratio could come out negative (p = sum(x) / sum(size)
+  // above 1), with a p value of 1
+  if (x.some((v) => v < 0)) throw new RangeError("the counts must not be negative");
+  if (type === "binomial" && options.size !== undefined) {
+    const size = typeof options.size === "number" ? undefined : options.size;
+    if (size !== undefined && size.length !== k) throw new RangeError("size must be one value or one value per count");
+    if (x.some((v, i) => v > (size === undefined ? options.size as number : size[i]!))) {
+      throw new RangeError("the counts must not be larger than their sizes");
+    }
+  }
   // the counts (and sizes) divided by a power of 2 near their largest value: the variance of counts near 1e+-200 would
   // overflow or underflow; both ratios are proportional to that scale
   const big = maxOf(x.map(Math.abs));
@@ -653,8 +699,12 @@ const D4 = [3.267, 2.574, 2.282, 2.114, 2.004, 1.924, 1.864, 1.816, 1.777];
 export function medianChart(values: readonly number[], groups: readonly (string | number)[]): MedianChartResult {
   values = naNumbers(values); // generated: na-normalize.mjs
   if (values.length !== groups.length) throw new RangeError("values and groups must have the same length");
-  const keys = [...new Set(groups.map(String))];
-  const data = keys.map((k) => values.filter((_, i) => String(groups[i]) === k));
+  // a row without a group label (null, undefined, NaN) is left out, as qccGroups does (D1494)
+  const labels = Array.from(groups as readonly (string | number | null | undefined)[],
+    (g) => (g === null || g === undefined || (typeof g === "number" && Number.isNaN(g)) ? null : String(g)));
+  const keys = [...new Set(labels.filter((g): g is string => g !== null))];
+  if (keys.length === 0) throw new RangeError("there is no group");
+  const data = keys.map((k) => values.filter((_, i) => labels[i] === k));
   const n = data[0]!.length;
   if (data.some((g) => g.length !== n)) throw new RangeError("the groups must all have the same size");
   if (n < 2 || n > 10) throw new RangeError("the group size must be between 2 and 10");

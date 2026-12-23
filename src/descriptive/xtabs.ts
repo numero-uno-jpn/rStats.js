@@ -150,7 +150,8 @@ function parseXtabsFormula(formula: string): { lhs: string | undefined; rhs: str
  * Contingency table of the rows of a data frame by the variables of a formula: `"~ a + b"` counts the rows, `"n ~ a +
  * b"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are
  * left out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing
- * order, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).
+ * order, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`). A missing
+ * value of the left-hand side or of `weights` is not such a row: it makes its cell NaN, as R's NA by default.
  *
  * @example
  * ```ts
