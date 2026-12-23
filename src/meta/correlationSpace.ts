@@ -33,7 +33,7 @@ export interface CorrelationSpace {
 
 /** The space of the q x q correlation matrices with the entries `given` (i, j); undefined if there is none */
 export function correlationSpace(q: number, given: (i: number, j: number) => number | undefined): CorrelationSpace | undefined {
-  let fixed = given;
+  let fixed = given, most = INSIDE;
   let size = 0;
   const steps = levelOrder(q, (i, j) => fixed(i, j) !== undefined).map(({ level, known, rest }) => {
     // (`from`: the first coordinate of the level)
@@ -76,7 +76,7 @@ export function correlationSpace(q: number, given: (i: number, j: number) => num
       const u: number[] = [], wanted = before.slice(first).map((j) => target[level]![j]!);
       const head = knownPart(L, known.map((j) => fixed(level, j)!));
       wanted.forEach((r, a) => { const row = L[first + a]!, d = row[first + a]!; u.push(d > 0 && !Number.isNaN(r) ? (r - inner(row, [...head, ...u])) / d : 0); });
-      const n = Math.hypot(...u), share = radius > 0 ? Math.min(INSIDE, n / radius) : 0;
+      const n = Math.hypot(...u), share = radius > 0 ? Math.min(most, n / radius) : 0;
       const by = n > 0 ? share / n : 0;
       w.push(...u.map((v) => (direct?.has(level) ? v * by : share > 0 ? (v / n) * Math.asin(share) : 0)));
       return u.map((v) => v * by * radius);
@@ -91,7 +91,8 @@ export function correlationSpace(q: number, given: (i: number, j: number) => num
   // (where the entries leave next to no room the coordinates are those of entries smaller by 1e-8 or so, which leave some)
   const room = Math.max(0, 1e-8 - least), centre = middle.map((r, i) => r.map((v, j) => (i === j ? 1 : v / (1 + room))));
   if (room > 0) fixed = (i, j) => { const v = given(i, j); return v === undefined ? undefined : v / (1 + room); };
-  if (near(centre) === undefined) return undefined;
+  // (a start a little inside the ball has other values of these entries, which a later level may not allow)
+  if (near(centre) === undefined) { most = 1; if (near(centre) === undefined) return undefined; }
   // the matrices with these entries are a convex set: from the target towards one of them
   return {
     size, slack: room > 0 ? 1e-7 : 1e-12, rows, at,
