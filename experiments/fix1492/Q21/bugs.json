@@ -1,0 +1,10 @@
+[
+ {"item": "F1-F6", "severity": "high", "area": "causal", "en": "sobelTest, mediationMonteCarlo, moderatedMediation, simSlopes, johnsonNeyman: with an expression as mediator or predictor, beside terms that read the same variables, the effect was not that of a data column with the same numbers, or was refused"},
+ {"item": "F3", "severity": "low", "area": "causal", "en": "a predictor or treatment read as a factor gave the error of a new level"},
+ {"item": "F8", "severity": "high", "area": "models", "en": "clmConfint with a scale model: an infinite limit where the profile jumps over the level at 0 (the interval contained slopes with a statistic of 9.9)"},
+ {"item": "F9", "severity": "low", "area": "models", "en": "clmConfint with a scale model: NaN where the profile jumps at 0 or levels off"},
+ {"item": "F10", "severity": "high", "area": "models", "en": "clmConfint with nominal effects and a category missing in one group: all limits NaN, without a warning"},
+ {"item": "F13", "severity": "low", "area": "models", "en": "clmConfint with a scale model: about 8 times slower than 1.49.1 with 2000 rows (since Q17 only)"},
+ {"item": "F11", "severity": "low", "area": "htest", "en": "pAdjust(p, null) gave \"Cannot read properties of null\""},
+ {"item": "F12", "severity": "low", "area": "causal", "en": "the text about an offset in the variable"}
+]
