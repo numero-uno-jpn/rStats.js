@@ -11,3 +11,9 @@ In order of time.
 - O6, O8: fixed.
 - O7: open. With the total capped at 0.02, test/fix1492-p7-tests.test.ts fails: it lets eight proportions of 0.13 (sum 1.04, rounded to two decimals) through. Contradiction with an existing test: reverted, the choice (a cap of 0.04 to 0.05 would pass it and refuse 0.55) is left to the user.
 - fuzzCoverage: "fn Arima" came from forecastArima's TSDoc sentence no longer ending in "in R." (fixed in the sentence); factor groups of clm and mqcc written again; the stale clm triples entry taken out. Open: clm (160 triples) and mqcc (11) have uncovered triples that need new comparisons with R; not added to todo.json, so "leaves no triples uncovered" still fails.
+
+## Checks
+- typecheck, spec:validate, na-normalize --check, option-keys --dry-run (0 changed files): pass.
+- 361 test files that call a changed function: 8342 passed, 2 failed, 1 skipped. The failures: the O7 contradiction (reverted afterwards, its file passes) and the 5 s time limit of mcreg135Edge "is fast for large data" (machine load 16; the same call takes 4.7 s with the code before and after).
+- Known or open failures: specLocales (not of this block), fuzzCoverage "no triples uncovered" (clm, mqcc).
+- The generated files of spec/rstats-cs were not rebuilt for the changed TSDoc of predict, bootTTOST and forecastArima.
