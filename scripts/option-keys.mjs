@@ -248,6 +248,23 @@ function analyse(t, paramName, depth, seen) {
   return { kind: "options", keys, nested, nestedExcluded, flags, values, kinds, nullable };
 }
 
+/** The primitive types (number, string, boolean) that a parameter's type accepts; all three for any and unknown */
+function primitiveKinds(t, found = new Set()) {
+  for (const m of members(t)) {
+    if (m.flags & (TypeFlags.Any | TypeFlags.Unknown)) for (const k of ["number", "string", "boolean"]) found.add(k);
+    else if (m.isNumberLiteralType() || m.flags & TypeFlags.Number) found.add("number");
+    else if (m.isStringLiteralType() || m.flags & (TypeFlags.String | TypeFlags.TemplateLiteral)) found.add("string");
+    else if (m.flags & (TypeFlags.BooleanLiteral | TypeFlags.Boolean)) found.add("boolean");
+    else if (m.isIntersectionType() && m.getTypes().some((x) => x.flags & TypeFlags.String)) found.add("string");
+    else if (m.isTypeParameter()) {
+      const c = checker.getBaseConstraintOfType(m);
+      if (c && c.id !== m.id) primitiveKinds(c, found);
+      else for (const k of ["number", "string", "boolean"]) found.add(k);
+    }
+  }
+  return [...found];
+}
+
 /** The kind of a parameter for the table: options, primitive, or excluded with the reasons. */
 const kindOf = (a) => (a.kind === "excluded" ? `excluded:${[...new Set(a.reasons.map((r) => r.reason))].join("|")}` : a.kind);
 
@@ -324,13 +341,14 @@ for (const entryFile of entries) {
     sigs.forEach((sig, overload) => {
       counts.signatures++;
       const params = sig.getParameters();
-      const sigOut = { overload, params: params.map((p) => p.name), kinds: [], options: [] };
+      const sigOut = { overload, params: params.map((p) => p.name), kinds: [], prims: [], options: [] };
       params.forEach((p, index) => {
         counts.parameters++;
         const pt = checker.getTypeOfSymbol(p);
         const rest = sig.hasRestParameter && index === params.length - 1;
         const a = analyse(pt, p.name, 0, new Set(objectIds(pt)));
         sigOut.kinds.push(kindOf(a));
+        sigOut.prims.push(primitiveKinds(pt));
         if (a.kind === "primitive") {
           counts.primitiveParameters++;
         } else if (a.kind === "excluded") {
@@ -538,6 +556,135 @@ function positionReasons(fn, p) {
   return reasons;
 }
 
+/**
+ * Kinds that a function refuses itself at a position, with a message of its own (tTest(x, "pnorm"): "'y' must be a
+ * numeric sample, not a string"), and resolveText's second argument, which is a locale and not options
+ */
+const REFUSED_BY_ITSELF = {
+  tTest: { 1: ["string"] },
+  wilcoxTest: { 1: ["string"] },
+  binomTest: { 1: ["string"] },
+  resolveText: { 1: ["number", "string", "boolean"] },
+};
+
+/**
+ * The line that refuses a primitive at the options position `p`, of the types that no signature takes there; the next
+ * argument goes with it, by which a callback of Array.prototype.map is known. The keys of the example in the message
+ * are inside the branch, so that the check costs one comparison of the type.
+ */
+function primitiveCheck(fn, p, expr, params, restIndex) {
+  const taken = new Set(fn.signatures.flatMap((s) => s.prims[p] ?? []));
+  const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k) && !REFUSED_BY_ITSELF[fn.name]?.[p]?.includes(k));
+  if (!refused.length) return undefined;
+  const condition = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
+  const next = p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
+  const pos = fn.byPosition[p] ?? { keys: [], kinds: {} };
+  const keyOf = (...kinds) => pos.keys.find((k) => kinds.some((kind) => pos.kinds?.[k]?.includes(kind))) ?? (pos.keys[0] ? `${pos.keys[0]}: ...` : "");
+  const examples = [keyOf("number"), keyOf("literal", "string"), keyOf("boolean")];
+  // A position that also takes data in some signature (tTest(x, y) and tTest(x, options)), or an object that is not
+  // named as options (kernelValue's kernel): the message names the argument instead
+  const names = [...new Set(fn.signatures.map((s) => s.params[p]).filter(Boolean))];
+  const optionsOnly = fn.signatures.every((s) => s.kinds[p] === undefined || s.kinds[p] === "options") && names.every((n) => /options|opts|control/i.test(n));
+  const what = optionsOnly ? "" : `, ${JSON.stringify(names.map((n) => n.replace(/OrOptions$/, "")).join(" or "))}`;
+  // The options of a callback are set to {}: the index must not go on to a function that the body calls
+  return `if (${condition}) ${optionsOnly ? `${expr} = ` : ""}notOptions(${expr}, ${next}, ${JSON.stringify(fn.name)}, ${JSON.stringify(examples)}${what});`;
+}
+
+/**
+ * The options of type "a" | "b" whose unknown strings the function itself did not refuse (1.49.2: another method was
+ * then taken without a sign): checkOptionChoice is generated for them, with the values of the type. "partial": R's partial
+ * matching works there and every prefix of a value is let through; "exact": only the values; a list: the values whose
+ * prefixes are let through (the other prefixes were silently another method).
+ */
+const CHOICES = {
+  add1: { test: ["Chisq", "LRT", "F", "none"].filter((v) => v !== "none") },
+  arima: { hessian: "partial" },
+  autoArima: { ic: "exact", seasonalTest: "partial" },
+  balTab: { estimand: "exact", binary: "exact" },
+  boxCoxLambda: { method: "exact" },
+  ciThresholds: { bestMethod: "partial" },
+  classIntervals: { scalest: "partial" },
+  coxph: { ties: "partial" },
+  cvGlmnet: { typeMeasure: ["auc", "class"], typeMultinomial: "partial" },
+  drop1: { test: ["Chisq", "LRT", "F"] },
+  emmConfint: { type: "exact" },
+  emmeans: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  emmipData: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  emmPlotData: { type: "exact" },
+  emmSummary: { type: "exact" },
+  emmTest: { type: "exact" },
+  emtrends: { wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  ets: { optCrit: "exact" },
+  flignerTest: { naAction: "exact" },
+  format: { as: "exact" },
+  frdAllPairsConoverTest: { pAdjustMethod: "partial" },
+  frdManyOneNemenyiTest: { alternative: "partial" },
+  free1wayConfint: { test: "exact" },
+  friedmanTest: { naAction: "exact" },
+  geePredict: { type: "exact" },
+  geeVcov: { type: ["robust"] },
+  glmnet: { typeMultinomial: "partial" },
+  glmnetPredict: { type: ["link", "response", "class"] },
+  holt: { initial: "exact" },
+  hw: { initial: "exact" },
+  jointTests: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact", regrid: "partial", mode: "partial" },
+  kappa: { norm: "partial", method: "exact" },
+  kruskalTest: { naAction: "exact" },
+  ksTest: { naAction: "exact" },
+  loess: { traceHat: "partial", naAction: "exact" },
+  meanAD: { center: "exact" },
+  moodTest: { naAction: "exact" },
+  mstl: { sWindow: "exact" },
+  ndiffs: { type: "exact" },
+  netleague: { bracket: "exact" },
+  nsdiffs: { test: "partial" },
+  ocsbTest: { lagMethod: "partial" },
+  onewayTest: { naAction: "exact" },
+  ansariTest: { naAction: "exact" },
+  bartlettTest: { naAction: "exact" },
+  corTest: { naAction: "exact" },
+  varTest: { naAction: "exact" },
+  wilcoxTest: { naAction: "exact" },
+  pageTest: { alternative: "partial", naAction: "exact" },
+  powerFree1wayTest: { alternative: "exact" },
+  print: { as: "exact" },
+  qccOverdispersionTest: { type: "exact" },
+  qmvt: { tail: "exact" },
+  qmvnorm: { tail: "exact" },
+  metaSubgroup: { methodTau: "partial", methodRandomCi: "partial", methodTauCi: "partial" },
+  qcc: { stdDev: "partial" },
+  cusum: { stdDev: "partial" },
+  mleConfint: { method: "exact" },
+  netrank: { smallValues: "exact" },
+  rmaMv: { struct: "exact", test: "exact", dfs: "exact" },
+  loglmResiduals: { type: "exact" },
+  mjca: { lambda: "exact" },
+  bizdays: { finCenter: "exact" },
+  quadeTest: { naAction: "exact" },
+  rank: { naLast: "partial" },
+  readDta: { dates: "exact" },
+  readPor: { dates: "exact" },
+  readSas: { dates: "exact" },
+  readSav: { dates: "exact" },
+  readXlsx: { dates: "exact", colTypes: "exact" },
+  readXpt: { dates: "exact" },
+  refGrid: { wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  rqPredictInterval: { type: "exact" },
+  ses: { initial: "exact" },
+  specPgram: { naAction: "exact" },
+  spectrum: { naAction: "exact", arMethod: "partial" },
+  stl: { sWindow: "exact" },
+  stlm: { method: "exact", sWindow: "exact" },
+  survfit: { confType: "partial", naAction: "exact" },
+  survfitCoxph: { confType: "partial", ties: "partial" },
+  survivalROC: { window: "partial" },
+  terasvirtaTest: { type: "partial" },
+  toBlocks: { as: "exact" },
+  tTest: { naAction: "exact", alternative: "partial" },
+  whiteTest: { type: "partial" },
+  zTest: { alternative: "partial" },
+};
+
 /** The plan of the checks of one function: its constants and the lines at the start of its body, or the problems */
 function planFunction(fn, body, taken) {
   const problems = [];
@@ -595,12 +742,28 @@ function planFunction(fn, body, taken) {
     const name = constantFor(distinct > 1 ? `${base}_KEYS_${p}` : `${base}_KEYS`, pos.keys);
     const guard = condition ? `if (${condition}) ` : "";
     const named = POSITION_PATHS[fn.name]?.[p];
+    // A number, string or boolean where the options object belongs (1.49.2): R's way of writing, pnorm(1, 5, 2), was
+    // silently ignored. Not for the rest parameters (optionalArgs names them), and not for a first argument that is
+    // also the data
+    const prim = !(restIndex >= 0 && p >= restIndex) && !(p === 0 && (reasons.has("array") || reasons.has("typedArray"))) && primitiveCheck(fn, p, expr, params, restIndex);
+    if (prim) {
+      lines.push(prim);
+      imports.add("notOptions");
+    }
     lines.push(`${guard}checkOptions(${expr}, ${name}, ${JSON.stringify(fn.name)}${named ? `, ${JSON.stringify(named)}` : ""});`);
     for (const [path, keys] of Object.entries(pos.nested)) {
       const nestedName = constantFor(`${base}_${constName(path.replace(/\./g, "_"))}_KEYS`, keys);
       imports.add("nestedOptions");
       const shown = named ? `${named}.${path}` : path;
       lines.push(`${guard}checkOptions(nestedOptions(${expr}, ${JSON.stringify(path)}), ${nestedName}, ${JSON.stringify(fn.name)}, ${JSON.stringify(shown)});`);
+    }
+    for (const [key, mode] of Object.entries(CHOICES[fn.name] ?? {})) {
+      const values = (fn.byPosition[p]?.values?.[key] ?? []).filter((v) => typeof v === "string");
+      if (!values.length) continue;
+      const list = constantFor(`${base}_${constName(key)}_VALUES`, values);
+      const prefixes = mode === "partial" ? "" : mode === "exact" ? ", []" : `, ${JSON.stringify(mode)}`;
+      imports.add("checkOptionChoice");
+      lines.push(`${guard}checkOptionChoice(${expr}, ${JSON.stringify(key)}, ${list}, ${JSON.stringify(fn.name)}${prefixes});`);
     }
   }
   return { constants, lines, imports, problems };
@@ -680,7 +843,7 @@ function writeChecks(fns) {
     if (entry.constants.length) {
       const up = file.split("/").length - 2;
       const internal = `${up === 0 ? "./" : "../".repeat(up)}internal/`;
-      const fromCheck = ["checkOptions", "nestedOptions"].filter((i) => entry.imports.has(i));
+      const fromCheck = ["checkOptions", "nestedOptions", "notOptions", "checkOptionChoice"].filter((i) => entry.imports.has(i));
       const fromArgs = ["isOptionsObject", "optionsIn"].filter((i) => entry.imports.has(i));
       const block = [GENERATED_BEGIN, `import { ${fromCheck.join(", ")} } from "${internal}checkOptions.js";`];
       if (fromArgs.length) block.push(`import { ${fromArgs.join(", ")} } from "${internal}optionalArgs.js";`);

@@ -1,0 +1,32 @@
+[
+  {
+    "item": "primitive in place of options",
+    "severity": "high",
+    "area": "all",
+    "en": "A number, string or boolean given where the options object belongs was silently ignored (R positional calls such as pnorm(1, 5, 2) used the defaults); now a TypeError."
+  },
+  {
+    "item": "unknown option string",
+    "severity": "high",
+    "area": "all",
+    "en": "An unknown string for an option of literal values silently selected another method; now a RangeError."
+  },
+  {
+    "item": "lengths",
+    "severity": "high",
+    "area": "models",
+    "en": "Vectors or formula columns of different lengths returned numbers in loessSmooth, genqInterval, btm, loess, survfit, pageTest, drop1, add1 and step; now a RangeError."
+  },
+  {
+    "item": "empty string as zero",
+    "severity": "high",
+    "area": "all",
+    "en": "An empty string among numbers was read as 0; it is now a missing value, as null and NaN."
+  },
+  {
+    "item": "null refused or zero",
+    "severity": "low",
+    "area": "htest",
+    "en": "null was not treated as NaN in the pilot data of ssizeCT, powerCT, ssizeEpi, powerEpi and numDEpi, nor in the start values of nlminb."
+  }
+]

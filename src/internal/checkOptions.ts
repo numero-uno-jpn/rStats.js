@@ -45,6 +45,50 @@ export function checkOptions(
 }
 
 /**
+ * Throws a TypeError for a number, string or boolean given where the options object belongs (1.49.2): R's positional
+ * arguments, pnorm(1, 5, 2) or tTest(x, y, "less"), would otherwise be ignored and the defaults used. A number followed
+ * by an array is let through: Array.prototype.map, forEach, filter and the like call a function with the element, its
+ * index and the array, so that xs.map(mean) keeps working. `examples` are keys for the message, for a number, a string
+ * and a boolean; one with a colon is written as it is. `argument` is the name of the argument where the position is not
+ * only the options (data in another form of the call).
+ *
+ * A number that is let through comes back as {}, which the generated line assigns to the options: the function behaves
+ * as with the number, which has no keys, and what it passes its options on to is not given the number.
+ */
+export function notOptions<T>(value: T, next: unknown, fnName: string, examples: readonly string[], argument?: string): T {
+  const kinds = ["number", "string", "boolean"];
+  const kind = typeof value;
+  const at = kinds.indexOf(kind);
+  if (at < 0) return value;
+  if (at === 0 && (Array.isArray(next) || ArrayBuffer.isView(next))) return {} as T;
+  const shown = kind === "string" ? JSON.stringify(value) : String(value);
+  const key = examples[at]!;
+  const example = key === "" ? "" : `, such as { ${key.includes(":") ? key : `${key}: ${shown}`} }`;
+  if (argument !== undefined) {
+    throw new TypeError(
+      `${fnName}: ${argument} must be an array or an object, not the ${kind} ${shown}. In a callback write (x) => ${fnName}(x)`,
+    );
+  }
+  throw new TypeError(
+    `${fnName}: the options must be an object${example}, not the ${kind} ${shown}. In a callback write (x) => ${fnName}(x)`,
+  );
+}
+
+/**
+ * Throws a RangeError for a string option outside the values of its type (1.49.2: `{ method: "banana" }` silently took
+ * another method). A prefix of one of `prefixes` is let through, for R's partial matching where the function has it.
+ * Other values (a number, an array, null) are left to the function.
+ */
+export function checkOptionChoice(options: unknown, key: string, values: readonly string[] | ReadonlySet<string>, fnName: string, prefixes?: readonly string[]): void {
+  if (typeof options !== "object" || options === null) return;
+  const value = (options as Record<string, unknown>)[key];
+  if (typeof value !== "string") return;
+  const all = [...values];
+  if (all.includes(value) || (value !== "" && (prefixes ?? all).some((c) => c.startsWith(value)))) return;
+  throw new RangeError(`${fnName}: option '${key}' must be one of ${all.map((v) => `"${v}"`).join(", ")}, not ${JSON.stringify(value)}`);
+}
+
+/**
  * The nested options object at `path` (keys joined by dots, as `"family.link"`) of `options`, or `undefined` where a
  * step is not an object (a family given by name) or is an array (a seasonal order given as `[0, 1, 1]`, which the
  * option's type allows besides an object): what checkOptions is called with for a nested object.
