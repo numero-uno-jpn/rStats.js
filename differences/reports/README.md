@@ -59,7 +59,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387 |
 
-## candidate (45)
+## candidate (43)
 
 worth reporting; nothing drafted or decided yet
 
@@ -84,7 +84,6 @@ worth reporting; nothing drafted or decided yet
 | [R098](R098.md) | R (stats) | predict.lm, predict.glm (non-estimable predictions) |  |  |  |
 | [R099](R099.md) | R (stats) | psmirnov (missing z) |  |  |  |
 | [R100](R100.md) | survival | summary.survfit (se(rmean) of a robust curve) |  |  |  |
-| [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  |  |
 | [R102](R102.md) | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction) |  |  |  |
 | [R103](R103.md) | PMCMRplus | dunnettTest (two-sided p) |  |  |  |
 | [R104](R104.md) | PMCMRplus | shirleyWilliamsTest (two-sided permutation test) |  |  |  |
@@ -103,7 +102,6 @@ worth reporting; nothing drafted or decided yet
 | [R119](R119.md) | lmerTest | anova, contest (joint F of coefficients in very different units) |  |  |  |
 | [R120](R120.md) | geepack | anova.geeglm (std.err "jack", "j1s", "fij") |  |  |  |
 | [R121](R121.md) | MASS | rlm (wt.method = "inv", weights of 0) |  |  |  |
-| [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  |  |
 | [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  |  |
 | [R124](R124.md) | interactions | sim_slopes (weighted fit) |  |  |  |
 | [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  |  |
@@ -157,7 +155,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (15)
+## withdrawn (17)
 
 not to be reported (decided against)
 
@@ -176,5 +174,7 @@ not to be reported (decided against)
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
 | [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  |  |
+| [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  |  |
 | [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  |  |
 | [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  |  |
+| [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  |  |

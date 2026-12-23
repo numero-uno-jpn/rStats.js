@@ -378,7 +378,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R098 | R (stats) | predict.lm, predict.glm (non-estimable predictions): the check is absolute | candidate |  |  |  |
 | R099 | R (stats) | psmirnov (missing z): a missing value gives a number (0.2) | candidate |  |  |  |
 | R100 | survival | summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust | candidate |  |  |  |
-| R101 | survival | survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE | candidate |  |  |  |
+| R101 | survival | survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE | withdrawn |  |  |  |
 | R102 | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest | candidate |  |  |  |
 | R103 | PMCMRplus | dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest \|T\| | candidate |  |  |  |
 | R104 | PMCMRplus | shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used | candidate |  |  |  |
@@ -399,7 +399,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R119 | lmerTest | anova, contest (joint F of coefficients in very different units): a degree of freedom is lost | candidate |  |  |  |
 | R120 | geepack | anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own | candidate |  |  |  |
 | R121 | MASS | rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0 | candidate |  |  |  |
-| R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | candidate |  |  |  |
+| R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | withdrawn |  |  |  |
 | R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | candidate |  |  |  |
 | R124 | interactions | sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale | candidate |  |  |  |
 | R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | candidate |  |  |  |
@@ -671,7 +671,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R098 candidate: decide whether to send (R (stats): predict.lm, predict.glm (non-estimable predictions): the check is absolute)
 - R099 candidate: decide whether to send (R (stats): psmirnov (missing z): a missing value gives a number (0.2))
 - R100 candidate: decide whether to send (survival: summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust)
-- R101 candidate: decide whether to send (survival: survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE)
 - R102 candidate: decide whether to send (PMCMRplus: manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest)
 - R103 candidate: decide whether to send (PMCMRplus: dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest |T|)
 - R104 candidate: decide whether to send (PMCMRplus: shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used)
@@ -690,7 +689,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R119 candidate: decide whether to send (lmerTest: anova, contest (joint F of coefficients in very different units): a degree of freedom is lost)
 - R120 candidate: decide whether to send (geepack: anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own)
 - R121 candidate: decide whether to send (MASS: rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0)
-- R122 candidate: decide whether to send (metafor: rma (ML, REML with two maxima): the maximum next to the start is returned)
 - R123 candidate: decide whether to send (metafor: rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns)
 - R124 candidate: decide whether to send (interactions: sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale)
 - R125 candidate: decide whether to send (mcr: mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit)
