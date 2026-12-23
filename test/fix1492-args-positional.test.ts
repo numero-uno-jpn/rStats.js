@@ -51,6 +51,9 @@ const OWN_CHECK = new Set(["lmerAnova", "glmerAnova", "powerRocTest"]);
 /** Functions whose optional arguments may also be given by position (optionalArgs) */
 const POSITIONAL = new Set(["outer", "propTrendTest", "cohenES", "glmResiduals", "tabulate"]);
 
+/** Refused by the functions' own checks, with messages of their own (option-keys.mjs's REFUSED_BY_ITSELF) */
+const OWN_MESSAGE = new Set(["tTest 1 string", "wilcoxTest 1 string", "binomTest 1 string", "resolveText 1 number", "resolveText 1 string", "resolveText 1 boolean"]);
+
 /** Every options position of every function with the primitive types that no signature takes there */
 function positions(): { name: string; p: number; refused: string[] }[] {
   const out = [];
@@ -77,12 +80,15 @@ describe("a primitive where the options object belongs", () => {
     let count = 0;
     for (const { name, p, refused } of positions()) {
       for (const kind of refused) {
+        if (OWN_MESSAGE.has(`${name} ${p} ${kind}`)) continue;
         count++;
         const args = [...Array.from({ length: p }, () => undefined), VALUES[kind]];
         try {
           api[name]!(...args);
           silent.push(`${name} ${p} ${kind}: no error`);
         } catch (e) {
+          // (lmer and lmerTest's functions refuse what is not an object before the generated check)
+          if (e instanceof TypeError && e.message === "options must be an object") continue;
           if (!(e instanceof TypeError) || !e.message.startsWith(`${name}: `) || !e.message.includes(`not the ${kind}`)) {
             silent.push(`${name} ${p} ${kind}: ${(e as Error).message}`);
           }

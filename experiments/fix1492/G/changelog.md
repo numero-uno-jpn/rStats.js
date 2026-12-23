@@ -5,7 +5,25 @@ Now an error (wrong input that gave a number before):
   TypeError naming a key of the function. A number followed by an array (the callback of map, forEach, filter) is let
   through as before. `Array.from(xs, mean)` is now an error: write `Array.from(xs, (x) => mean(x))`.
 - An unknown string for an option of literal values silently took another method; now a RangeError. Function and
-  options: add1 (test); ansariTest (naAction); arima (hessian); autoArima (ic, seasonalTest); balTab (binary, estimand); bartlettTest (naAction); bizdays (finCenter); boxCoxLambda (method); ciThresholds (bestMethod); classIntervals (scalest); corTest (naAction); coxph (ties); cusum (stdDev); cvGlmnet (typeMeasure, typeMultinomial); drop1 (test); emmConfint (type); emmPlotData (type); emmSummary (type); emmTest (type); emmeans (covReduce, lmerDf, type, wtNuis); emmipData (covReduce, lmerDf, type, wtNuis); emtrends (lmerDf, type, wtNuis); ets (optCrit); flignerTest (naAction); format (as); frdAllPairsConoverTest (pAdjustMethod); frdManyOneNemenyiTest (alternative); free1wayConfint (test); friedmanTest (naAction); geePredict (type); geeVcov (type); glmnet (typeMultinomial); glmnetPredict (type); holt (initial); hw (initial); jointTests (covReduce, lmerDf, mode, regrid, type, wtNuis); kappa (method, norm, uplo); kruskalTest (naAction); ksTest (naAction); loess (naAction, traceHat); loglmResiduals (type); meanAD (center); metaSubgroup (methodRandomCi, methodTau, methodTauCi); mjca (lambda); mleConfint (method); moodTest (naAction); mstl (sWindow); ndiffs (type); netleague (bracket); netrank (smallValues); nsdiffs (test); ocsbTest (lagMethod); onewayTest (naAction); pageTest (alternative, naAction); powerFree1wayTest (alternative); print (as); qcc (stdDev); qccOverdispersionTest (type); qmvnorm (tail); qmvt (tail); quadeTest (naAction); rank (naLast); rcond (uplo); readDta (dates); readPor (dates); readSas (dates); readSav (dates); readXlsx (colTypes, dates); readXpt (dates); refGrid (lmerDf, type, wtNuis); regtest (model, predictor); rmaMv (dfs, dist, struct, test); rocTest (alternative, direction, focus, method); rqPredictInterval (type); ses (initial); specPgram (naAction); spectrum (arMethod, naAction); stl (sWindow); stlm (method, sWindow); survfit (confType, naAction); survfitCoxph (confType, ties); survivalROC (window); survreg (dist, type); tTest (alternative, naAction); terasvirtaTest (type); toBlocks (as); varTest (naAction); whiteTest (type); wilcoxTest (naAction); zTest (alternative); powerRocTest (method).
+  options: add1 (test); ansariTest (naAction); arima (hessian); autoArima (ic, seasonalTest); balTab (binary,
+  estimand); bartlettTest (naAction); bizdays (finCenter); boxCoxLambda (method); ciThresholds (bestMethod);
+  classIntervals (scalest); corTest (naAction); coxph (ties); cusum (stdDev); cvGlmnet (typeMeasure,
+  typeMultinomial); drop1 (test); emmConfint (type); emmPlotData (type); emmSummary (type); emmTest (type); emmeans
+  (covReduce, lmerDf, type, wtNuis); emmipData (covReduce, lmerDf, type, wtNuis); emtrends (lmerDf, type, wtNuis);
+  ets (optCrit); flignerTest (naAction); format (as); frdAllPairsConoverTest (pAdjustMethod); frdManyOneNemenyiTest
+  (alternative); free1wayConfint (test); friedmanTest (naAction); geePredict (type); geeVcov (type); glmnet
+  (typeMultinomial); glmnetPredict (type); holt (initial); hw (initial); jointTests (covReduce, lmerDf, mode,
+  regrid, type, wtNuis); kappa (method, norm, uplo (triangular)); kruskalTest (naAction); ksTest (naAction); loess
+  (naAction, traceHat); loglmResiduals (type); meanAD (center); metaSubgroup (methodRandomCi, methodTau,
+  methodTauCi); mjca (lambda); mleConfint (method); moodTest (naAction); mstl (sWindow); ndiffs (type); netleague
+  (bracket); netrank (smallValues); nsdiffs (test); ocsbTest (lagMethod); onewayTest (naAction); pageTest
+  (alternative, naAction); powerFree1wayTest (alternative); powerRocTest (method); print (as); qcc (stdDev);
+  qccOverdispersionTest (type); qmvnorm (tail); qmvt (tail); quadeTest (naAction); rank (naLast); readDta (dates);
+  readPor (dates); readSas (dates); readSav (dates); readXlsx (colTypes, dates); readXpt (dates); refGrid (lmerDf,
+  type, wtNuis); rmaMv (dfs, dist, struct, test); rqPredictInterval (type); ses (initial); specPgram (naAction);
+  spectrum (arMethod, naAction); stl (sWindow); stlm (method, sWindow); survfit (confType, naAction); survfitCoxph
+  (confType, ties); survivalROC (window); tTest (alternative, naAction); terasvirtaTest (type); toBlocks (as);
+  varTest (naAction); whiteTest (type); wilcoxTest (naAction); zTest (alternative).
 - loessSmooth, genqInterval (lengths of the vectors), btm (players and outcome), loess, survfit, pageTest and the other
   blocked tests with a formula (columns named by the formula), drop1, add1, step, stepAIC (a data frame whose model
   columns no longer have the rows of the fit): vectors of different lengths returned numbers; now a RangeError.

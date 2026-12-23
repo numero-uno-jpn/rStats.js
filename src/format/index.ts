@@ -182,7 +182,6 @@ export function print(x: unknown, options: FormatOptions = {}): void {
 export function resolveText(text: Text, locale?: FormatLocale): string {
   if (typeof text === "number" || typeof text === "boolean") notOptions(text, locale, "resolveText", ["msg: ...","msg","msg: ..."], "text"); // generated: option-keys.mjs
   checkOptions(text, RESOLVE_TEXT_KEYS_0, "resolveText"); // generated: option-keys.mjs
-  if (typeof locale !== "object" && locale !== undefined) notOptions(locale, arguments[2], "resolveText", ["tag: ...","tag","tag: ..."], "locale"); // generated: option-keys.mjs
   checkOptions(locale, RESOLVE_TEXT_KEYS_1, "resolveText"); // generated: option-keys.mjs
   checkValues(locale === undefined ? {} : { locale }, "resolveText");
   return resolve(text, locale === undefined ? en : completeLocale(locale));

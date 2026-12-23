@@ -10,5 +10,5 @@ New error texts (no warning changed):
   drop1, add1, step, stepAIC.
 - "loessSmooth: 'x' and 'y' lengths differ"; "genqInterval: 'y', 'v' and 'a' must have the same length";
   "btm: '<p1>' and '<p2>' must have the same length"; "btm: the outcome '<name>' must have one value per contest (n), not m".
-- lmer, glmer (checkLmerOptions): a number, string or boolean as options now gets the TypeError above instead of
-  "options must be an object".
+- Unchanged: lmer, glmer and lmerTest's functions keep "options must be an object"; tTest, wilcoxTest and binomTest
+  keep their own message for a string as the second argument.

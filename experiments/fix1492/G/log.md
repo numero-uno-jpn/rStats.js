@@ -32,3 +32,15 @@ generator wrote them now). Left (4): merge's key, pivotWider's values, the respo
 is a value or an error.
 
 Part 5. generators.mjs: 26 r* generators with an object or a string for a parameter: all refuse. No change.
+
+After the parts. The 470 test files with toThrow: 10 failures in 8019+. Nine were the new checks coming before a
+function's own refusal, with another message: rocTest, regtest, survreg and rcond refuse those strings themselves (the
+"silent" lines were calls where the position is data) and left CHOICES; rcond's and kappa's uplo is ignored, as R, unless
+the matrix is triangular (kappa took any other value as "L" there: now refused in kappa); rmaMv's dist is checked in
+rmaMv with its own message; lmer keeps "options must be an object"; tTest, wilcoxTest and binomTest keep their own
+message for a string as the second argument; resolveText's second argument is a locale. The tenth was the same
+(tTest's message). No existing test was changed.
+Then: 470 test files with toThrow 8029 of 8029 passed; fix1492-* and issue250 1091 of 1091; fixtures' calls
+(7686 lines, reg surv clm calls other) the same bits; typecheck and spec:validate pass. Time again after all parts, ms,
+before/after, two runs: pnorm(x) 69.3/69.5 and 70.5/68.1; pnorm(x,{mean}) 93.2/91.6 and 91.1/93.8; dnorm(x) 80.7/81.0
+and 79.4/80.4.

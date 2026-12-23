@@ -557,13 +557,24 @@ function positionReasons(fn, p) {
 }
 
 /**
+ * Kinds that a function refuses itself at a position, with a message of its own (tTest(x, "pnorm"): "'y' must be a
+ * numeric sample, not a string"), and resolveText's second argument, which is a locale and not options
+ */
+const REFUSED_BY_ITSELF = {
+  tTest: { 1: ["string"] },
+  wilcoxTest: { 1: ["string"] },
+  binomTest: { 1: ["string"] },
+  resolveText: { 1: ["number", "string", "boolean"] },
+};
+
+/**
  * The line that refuses a primitive at the options position `p`, of the types that no signature takes there; the next
  * argument goes with it, by which a callback of Array.prototype.map is known. The keys of the example in the message
  * are inside the branch, so that the check costs one comparison of the type.
  */
 function primitiveCheck(fn, p, expr, params, restIndex) {
   const taken = new Set(fn.signatures.flatMap((s) => s.prims[p] ?? []));
-  const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k));
+  const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k) && !REFUSED_BY_ITSELF[fn.name]?.[p]?.includes(k));
   if (!refused.length) return undefined;
   const condition = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
   const next = p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
@@ -617,7 +628,7 @@ const CHOICES = {
   holt: { initial: "exact" },
   hw: { initial: "exact" },
   jointTests: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact", regrid: "partial", mode: "partial" },
-  kappa: { norm: "partial", method: "exact", uplo: "exact" },
+  kappa: { norm: "partial", method: "exact" },
   kruskalTest: { naAction: "exact" },
   ksTest: { naAction: "exact" },
   loess: { traceHat: "partial", naAction: "exact" },
@@ -645,13 +656,12 @@ const CHOICES = {
   cusum: { stdDev: "partial" },
   mleConfint: { method: "exact" },
   netrank: { smallValues: "exact" },
-  rmaMv: { struct: "exact", dist: "exact", test: "exact", dfs: "exact" },
+  rmaMv: { struct: "exact", test: "exact", dfs: "exact" },
   loglmResiduals: { type: "exact" },
   mjca: { lambda: "exact" },
   bizdays: { finCenter: "exact" },
   quadeTest: { naAction: "exact" },
   rank: { naLast: "partial" },
-  rcond: { uplo: "exact" },
   readDta: { dates: "exact" },
   readPor: { dates: "exact" },
   readSas: { dates: "exact" },
@@ -659,8 +669,6 @@ const CHOICES = {
   readXlsx: { dates: "exact", colTypes: "exact" },
   readXpt: { dates: "exact" },
   refGrid: { wtNuis: "partial", lmerDf: "exact", type: "exact" },
-  regtest: { model: "partial", predictor: "partial" },
-  rocTest: { method: "partial", focus: "partial", alternative: "partial", direction: "partial" },
   rqPredictInterval: { type: "exact" },
   ses: { initial: "exact" },
   specPgram: { naAction: "exact" },
@@ -670,7 +678,6 @@ const CHOICES = {
   survfit: { confType: "partial", naAction: "exact" },
   survfitCoxph: { confType: "partial", ties: "partial" },
   survivalROC: { window: "partial" },
-  survreg: { type: "partial", dist: "partial" },
   terasvirtaTest: { type: "partial" },
   toBlocks: { as: "exact" },
   tTest: { naAction: "exact", alternative: "partial" },

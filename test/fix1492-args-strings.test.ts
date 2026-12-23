@@ -58,6 +58,8 @@ const fixtures = JSON.parse(readFileSync(join(root, "test/fixtures/fix1492-args-
 
 /** Not options: the kind of a spline object (the functions' data), and the only such keys */
 const DATA = /^(predictSpline|backSpline|splineKnots|splineOrder) 0 kind$/;
+/** Read only for a triangular matrix, and ignored otherwise, as R (test/issue250.test.ts) */
+const IGNORED = /^(rcond|kappa) 1 uplo$/;
 
 describe("an unknown string for an option", () => {
   it("is an error in every function that has one", () => {
@@ -69,7 +71,7 @@ describe("an unknown string for an option", () => {
         for (const [key, values] of Object.entries(pos.values ?? {})) {
           if (!values.some((v) => typeof v === "string")) continue;
           const id = `${fn.name} ${p} ${key}`;
-          if (DATA.test(id)) continue;
+          if (DATA.test(id) || IGNORED.test(id)) continue;
           count++;
           const calls = [
             ...(fixtures[id] === undefined ? [] : [() => fixtures[id]!.map(decode)]),
@@ -119,6 +121,9 @@ describe("an unknown string for an option", () => {
       'tTest: option \'naAction\' must be one of "fail", "omit", not "banana"',
     );
     expect(() => api.meanAD!([1, 2, 4], { center: "med" })).toThrow(RangeError);
+    const m = [[1, 2], [0, 3]];
+    expect(() => api.rcond!(m, { triangular: true, uplo: "X" })).toThrow('"U" or "L"');
+    expect(() => api.kappa!(m, { triangular: true, method: "direct", uplo: "X" })).toThrow('"U" or "L"');
     // R's partial matching stays
     expect(api.tTest!([1, 2, 4], [2, 1, 3], { alternative: "l" })).toEqual(api.tTest!([1, 2, 4], [2, 1, 3], { alternative: "less" }));
   });
