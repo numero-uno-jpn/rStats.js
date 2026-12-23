@@ -4,6 +4,7 @@
 // source was read.
 
 // generated: na-normalize.mjs (import)
+import { residualScale } from "../internal/residualScale.js";
 import { naNumber } from "../internal/missing.js";
 import { getRandomSeed, isRandomSeeded, setRandomSeed, setSeed } from "../random/rng.js";
 import { rbinom } from "../random/binomial.js";
@@ -78,9 +79,9 @@ function pack(draws: number[], n: number, nsim: number, warnings: string[]): Fit
 }
 
 /** The normal draws of a gaussian fit: the variance deviance / df, divided by the weights of the rows */
-function gaussian(fitted: readonly number[], deviance: number, df: number, weights: readonly number[] | undefined, nsim: number): number[] {
-  const vars = deviance / df;
-  const sd = weights === undefined ? fitted.map(() => Math.sqrt(vars)) : weights.map((w) => Math.sqrt(vars / w));
+function gaussian(fitted: readonly number[], residuals: readonly number[], deviance: number, df: number, weights: readonly number[] | undefined, nsim: number): number[] {
+  const sigma = residualScale(deviance, residuals, weights, df);
+  const sd = weights === undefined ? fitted.map(() => sigma) : weights.map((w) => sigma / Math.sqrt(w));
   return rnorm(fitted.length * nsim, { mean: repeated(fitted, nsim), sd: repeated(sd, nsim) });
 }
 
@@ -106,7 +107,7 @@ export function simulateLm(fit: LmResult, options: SimulateFitOptions = {}): Fit
   const nsim = nsimOf(options.nsim);
   const w = fit.weights;
   const rss = fit.residuals.reduce((s, r, i) => s + (w === undefined ? 1 : w[i]!) * r * r, 0);
-  const draws = withSeed(options.seed, () => gaussian(fit.fittedValues, rss, fit.dfResidual, w, nsim));
+  const draws = withSeed(options.seed, () => gaussian(fit.fittedValues, fit.residuals, rss, fit.dfResidual, w, nsim));
   return pack(draws, fit.fittedValues.length, nsim, []);
 }
 
@@ -142,11 +143,12 @@ export function simulateGlm(fit: GlmResult | GlmNbResult, options: SimulateFitOp
   let draws: () => number[];
   if (isGlmNbFit(fit)) {
     if (prior.some((w) => w !== 1)) warnings.push("ignoring prior weights");
-    draws = () => rnegbin(n * nsim, repeated(fitted, nsim), fit.theta);
+    // theta = Infinity (no overdispersion) is the Poisson fit
+    draws = () => (fit.theta === Infinity ? rpois : (size: number, mu: number[]) => rnegbin(size, mu, fit.theta))(n * nsim, repeated(fitted, nsim));
   } else {
     switch (fit.family) {
       case "gaussian":
-        draws = () => gaussian(fitted, fit.deviance, fit.dfResidual, prior.some((w) => w !== 1) ? prior : undefined, nsim);
+        draws = () => gaussian(fitted, fit.y.map((y, i) => y - fitted[i]!), fit.deviance, fit.dfResidual, prior.some((w) => w !== 1) ? prior : undefined, nsim);
         break;
       case "poisson":
         if (prior.some((w) => w !== 1)) warnings.push("ignoring prior weights");

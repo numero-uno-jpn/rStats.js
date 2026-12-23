@@ -271,7 +271,17 @@ export function evaluateNlsWithGradient(
   parameterNames: readonly string[],
 ): { value: number; gradient: number[] } {
   const value = evaluateNlsExpression(expr, data, parameters);
-  const gradient = parameterNames.map(name => evaluateNlsExpression(differentiateNls(expr, name), data, parameters));
+  const gradient = parameterNames.map(name => {
+    const symbolic = evaluateNlsExpression(differentiateNls(expr, name), data, parameters);
+    if (Number.isFinite(symbolic) || !Number.isFinite(value)) return symbolic;
+    // a finite value whose symbolic derivative is 0 x Inf or Inf / Inf (x^p at x = 0, a logistic far from its
+    // midpoint): the central difference, which is the limit there
+    const p = parameters[name]!;
+    const h = 6e-6 * (Math.abs(p) || 1);
+    const at = (v: number): number => evaluateNlsExpression(expr, data, { ...parameters, [name]: v });
+    const numeric = (at(p + h) - at(p - h)) / (2 * h);
+    return Number.isFinite(numeric) ? numeric : symbolic;
+  });
   return { value, gradient };
 }
 

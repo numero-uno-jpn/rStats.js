@@ -1,0 +1,134 @@
+[
+ {
+  "item": "causal.C1",
+  "severity": "high",
+  "area": "offset",
+  "en": "mediate: terms derived from the treatment or mediator now follow the set values"
+ },
+ {
+  "item": "causal.C2",
+  "severity": "high",
+  "area": "offset",
+  "en": "mediate: offset() in a formula is now an error instead of being left out of the predictions"
+ },
+ {
+  "item": "causal.C3",
+  "severity": "medium",
+  "area": "offset",
+  "en": "mediate: the bootstrap works with transformed terms"
+ },
+ {
+  "item": "models-lm.M1",
+  "severity": "high",
+  "area": "offset",
+  "en": "step, stepAIC, add1: refits keep offset() terms"
+ },
+ {
+  "item": "models-lm.M2",
+  "severity": "high",
+  "area": "offset",
+  "en": "drop1 of an lm fit with offset() fits y minus the offset"
+ },
+ {
+  "item": "models-lm.M3",
+  "severity": "high",
+  "area": "offset",
+  "en": "Anova type II/III of an lm fit with offset() uses y minus the offset"
+ },
+ {
+  "item": "models-lm.M7",
+  "severity": "medium",
+  "area": "offset",
+  "en": "add1, step: a scope term that is a new call is evaluated"
+ },
+ {
+  "item": "models-glm.G1",
+  "severity": "high",
+  "area": "offset",
+  "en": "geeglm uses every offset() expression"
+ },
+ {
+  "item": "models-cat.F1",
+  "severity": "high",
+  "area": "offset",
+  "en": "polr uses offset() in any position"
+ },
+ {
+  "item": "models-cat.F6",
+  "severity": "medium",
+  "area": "offset",
+  "en": "emmeans on a polr fit with offset() works"
+ },
+ {
+  "item": "models-cat.F10",
+  "severity": "low",
+  "area": "offset",
+  "en": "emmeans linear predictor: location offset divided by the scale when the scale has only an offset"
+ },
+ {
+  "item": "models-coxme-glmnet.F1",
+  "severity": "high",
+  "area": "offset",
+  "en": "coxme uses offset() in the formula"
+ },
+ {
+  "item": "models-coxme-glmnet.F5",
+  "severity": "high",
+  "area": "offset",
+  "en": "glmnetPredict of a fit with an offset throws without the offset of newx"
+ },
+ {
+  "item": "models-emm.E2",
+  "severity": "high",
+  "area": "offset",
+  "en": "emmeans counterfactuals use each observation's offset"
+ },
+ {
+  "item": "models-emm.E5",
+  "severity": "medium",
+  "area": "offset",
+  "en": "emmeans joint tests no longer refuse contrasts whose offsets cancel"
+ },
+ {
+  "item": "htest-2.F3",
+  "severity": "medium",
+  "area": "offset",
+  "en": "aov with Error() subtracts offset()"
+ },
+ {
+  "item": "models-mixed-2.F5",
+  "severity": "low",
+  "area": "offset",
+  "en": "lmerStep no longer nests offset() in the returned formula"
+ },
+ {
+  "item": "format.F1",
+  "severity": "high",
+  "area": "offset",
+  "en": "format of an emmGrid includes the offset"
+ },
+ {
+  "item": "again/lm.F11",
+  "severity": "medium",
+  "area": "offset",
+  "en": "modelTables means of a fit with offset() use the grand mean of y minus the offset"
+ },
+ {
+  "item": "A.new1",
+  "severity": "medium",
+  "area": "offset",
+  "en": "jointTests of a two-factor fit with offset() no longer throws"
+ },
+ {
+  "item": "A.new2",
+  "severity": "medium",
+  "area": "offset",
+  "en": "survfit formula with offset() warns that it is ignored"
+ },
+ {
+  "item": "A.new3",
+  "severity": "medium",
+  "area": "offset",
+  "en": "lda, ppr, loess and meta-regression moderator formulas refuse offset() instead of ignoring it"
+ }
+]

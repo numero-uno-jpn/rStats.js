@@ -329,7 +329,9 @@ const emmGrid: Family = {
     const grid = x.grid as Obj;
     const L = (x.linfct as ArrayLike<number>[]).map((r) => Array.from(r));
     const bhat = Array.from(x.bhat as ArrayLike<number>);
-    const est = L.map((l) => l.reduce((s, v, j) => (v === 0 ? s : s + v * bhat[j]!), 0));
+    // the estimate of a row is its linear function of the coefficients plus its offset, as emmSummary's
+    const offset = isNumArray(x.offset) ? Array.from(x.offset as ArrayLike<number>) : [];
+    const est = L.map((l, i) => l.reduce((s, v, j) => (v === 0 ? s : s + v * bhat[j]!), 0) + (Number.isNaN(offset[i] ?? 0) ? 0 : (offset[i] ?? 0)));
     let se: number[] | undefined;
     try {
       const { W, s } = rowsCovariance(x as never, L);

@@ -36,6 +36,7 @@ import { dataRowCount, setInputRowCount } from "./inputRows.js";
 import { frameUsage, naActionOption, naFail, padPrediction, recordNaAction, type NaActionOptions, type NaActionResult } from "./naAction.js";
 import { rowUsage, type Usage } from "../internal/dataUsage.js";
 import { setFitOptions } from "./fitOptions.js";
+import { addOffsets } from "./offsets.js";
 import { parseFormula } from "./formula.js";
 import { design, type ModelMatrixOptions } from "./modelMatrix.js";
 import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
@@ -794,8 +795,13 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
   const xr = toRows(x);
   // the shape of all the rows given, before the rows with a missing value are dropped (#463)
   if (xr.some((r) => r.length !== xr[0]!.length)) throw new TypeError("all rows of x must have the same length");
-  const yIsMatrix = y.length > 0 && typeof y[0] !== "number";
-  const yr: number[] | number[][] = yIsMatrix ? (y as MatrixInput).map((r) => Array.from(r)) : Array.from(y as Sample);
+  // a two-column response (successes, failures) is an array of rows; booleans are 0 and 1, and strings are labels,
+  // which need levels.y (a string was read as a row: "13" as 1 success and 3 failures)
+  const yIsMatrix = y.length > 0 && (Array.isArray(y[0]) || ArrayBuffer.isView(y[0]));
+  if (!yIsMatrix && Array.from(y as ArrayLike<unknown>).some((v) => typeof v === "string")) {
+    throw new TypeError("y must be numbers or booleans; for a response of strings give its two values as levels.y");
+  }
+  const yr: number[] | number[][] = yIsMatrix ? (y as MatrixInput).map((r) => Array.from(r)) : Array.from(y as Sample, Number);
   const nAll = yr.length;
   if (xr.length !== nAll) throw new RangeError("variable lengths differ (found for 'x1')");
   const wGiven = options.weights === undefined ? undefined : Array.from(options.weights);
@@ -918,8 +924,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   if (offsetAll !== undefined) matrixOptions.offset = rows.map((i) => offsetAll[i]!);
   // offset() terms of the formula add to the offset argument (R)
   if (d.offset !== undefined) {
-    const off = d.offset;
-    matrixOptions.offset = matrixOptions.offset === undefined ? off.slice() : (matrixOptions.offset as number[]).map((o, i) => o + off[i]!);
+    matrixOptions.offset = addOffsets(d.offset, matrixOptions.offset as number[] | undefined)!;
   }
   const fit = glmMatrix(x, y, matrixOptions, { columnNames: d.colNames, rows, warnings: d.warnings });
   const out: GlmFormulaResult = {
@@ -1523,7 +1528,7 @@ export interface GlmPredictOptions {
    * offset column if the fit's offset named one, are evaluated on it).
    */
   newdata?: MatrixInput | Sample | DataFrame;
-  /** Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. */
+  /** Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. RangeError without `newdata`. */
   newoffset?: Sample;
   /** `"link"` (default; the linear predictor) or `"response"` (the mean). */
   type?: "link" | "response";
@@ -1573,6 +1578,7 @@ export function glmPredict(
   let eta: number[];
   let frameWarnings: string[] = [];
   if (options.newdata === undefined) {
+    if (options.newoffset !== undefined) throw new RangeError("newoffset is the offset of newdata: give newdata with it");
     X = fit.model.x;
     eta = fit.linearPredictors.slice();
   } else if (isDataFrame(options.newdata)) {

@@ -13,7 +13,7 @@
 // from the new data; the user's choice 2, a documented departure from R).
 
 import { formatR } from "../htest/core/simulate.js";
-import { levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
+import { emptyIsMissingIn, levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
 import { compareCodePoints } from "./modelFrame.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
@@ -123,8 +123,9 @@ export function parseExpr(src: string): Expr {
         if (!isOp(next(), ")")) throw invalid(`missing ')' in the call ${t.s}()`);
         return { t: "call", fn: t.s, args };
       }
-      if (t.s === "TRUE" || t.s === "T") return { t: "bool", v: true };
-      if (t.s === "FALSE" || t.s === "F") return { t: "bool", v: false };
+      if (t.s === "TRUE") return { t: "bool", v: true };
+      if (t.s === "FALSE") return { t: "bool", v: false };
+      // (T and F are names, as in R: a column of that name shadows the logical constant, columnValue)
       if (t.s === "pi") return { t: "name", v: "pi" };
       return { t: "name", v: t.s };
     }
@@ -199,7 +200,8 @@ export function exprVariables(e: Expr, out: string[] = []): string[] {
       exprVariables(e.r, out);
       break;
     case "call":
-      for (const a of e.args) exprVariables(a.value, out);
+      // (a flag given by name, raw = T, is the constant TRUE or FALSE, not a column)
+      for (const a of e.args) if (!(a.name !== undefined && a.value.t === "name" && (a.value.v === "T" || a.value.v === "F"))) exprVariables(a.value, out);
       break;
     default:
   }
@@ -264,6 +266,7 @@ const warnOnce = (ctx: EvalContext, w: string): void => {
 
 function columnValue(name: string, ctx: EvalContext): Value {
   if (name === "pi" && !Object.hasOwn(ctx.data, "pi")) return { k: "num", v: [Math.PI] };
+  if ((name === "T" || name === "F") && !Object.hasOwn(ctx.data, name)) return { k: "lgl", v: [name === "T"] };
   const col = Object.hasOwn(ctx.data, name) ? ctx.data[name] : undefined;
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
   const vals = Array.from(col as ArrayLike<unknown>);
@@ -281,8 +284,9 @@ function columnValue(name: string, ctx: EvalContext): Value {
 /** A column with levels given (the model frames' rule, src/models/modelFrame.ts): R's factor(x, levels = ...) */
 function givenFactor(name: string, vals: readonly unknown[], given: readonly LevelValue[]): Value {
   if (!Array.isArray(given)) throw new TypeError(`levels of '${name}' must be an array`);
+  const emptyIsMissing = emptyIsMissingIn(given);
   const levels = given.map((l) => {
-    const t = levelKey(l);
+    const t = levelKey(l, emptyIsMissing);
     if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
     if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
     return t;
@@ -290,14 +294,14 @@ function givenFactor(name: string, vals: readonly unknown[], given: readonly Lev
   const seen = new Set<string>();
   const dup = levels.findIndex((l) => seen.size === seen.add(l).size);
   if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
-  const kinds = new Set(vals.filter((x) => levelKey(x) !== null).map((x) => typeof x));
+  const kinds = new Set(vals.filter((x) => levelKey(x, emptyIsMissing) !== null).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const pos = new Map(levels.map((l, i) => [l, i]));
   // a value not among the levels is missing, as in R (its row is dropped); `unlisted` keeps which rows, for the reason
   // "notInLevels" of dataUsage (the survival formulas pass it to the model frame)
   const unlisted = new Array<boolean>(vals.length).fill(false);
   const codes = vals.map((x, i) => {
-    const t = levelKey(x);
+    const t = levelKey(x, emptyIsMissing);
     if (t === undefined) throw new TypeError(`column '${name}' has values of an unsupported type`);
     if (t === null) return -1;
     const c = pos.get(t);

@@ -1,0 +1,22 @@
+(Intercept)           x 
+ -0.4712121   2.0622378 
+(Intercept)           x 
+ -0.4712121   2.0622378 
+[1] 2
+         x 
+0.20708831 
+         x 
+0.20708831 
+         x 
+0.24326737 
+        x 
+0.1807004 
+Warning message:
+In survfit.formula(Surv(time, status) ~ g + offset(o)) :
+  Offset term ignored
+g=u g=v g=w 
+  4   4   4 
+Warning message:
+In survfit.formula(Surv(time, status) ~ 1 + offset(o)) :
+  Offset term ignored
+[1] 12

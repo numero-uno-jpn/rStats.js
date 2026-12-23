@@ -21,6 +21,7 @@ import { reported, unreported } from "../internal/warnings.js";
 import { ldexp, wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
 import type { DataFrame } from "./modelFrame.js";
 import { survfitGroups } from "./survivalFormula.js";
+import { offsetTerms } from "./offsets.js";
 import type { CoxphFormulaResult } from "./coxph.js";
 import { survfitCoxph, type SurvfitCoxphFitOptions, type SurvfitCoxphResult } from "./survfitCoxph.js";
 import { type NaActionOptions, type NaActionResult, finishNaAction, frameRows, naActionOption, withNaAction } from "./naAction.js";
@@ -535,6 +536,8 @@ function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFor
   }
   finishNaAction(fit, naActionOption(naAction, "survfit"), frameRows(data), rowsUsed);
   if (frame.warnings.length > 0) fit.warnings = [...frame.warnings, ...fit.warnings.filter((w) => !frame.warnings.includes(w))];
+  // (a Kaplan-Meier curve has no linear predictor for an offset: R's survfit warns and leaves it out)
+  if (offsetTerms(formula).length > 0) fit.warnings = ["Offset term ignored", ...fit.warnings];
   if (groups === undefined) return reported("survfit", fit);
   // the groups were numbered in R's order: their names as R's
   const rename = (l: string): string => {

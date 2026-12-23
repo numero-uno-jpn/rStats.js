@@ -12,7 +12,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { gridVariables, NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
@@ -677,7 +677,10 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
   const basis: number[][] = [];
   const x = Array.from({ length: k }, (_, i) => i + 1 - (k + 1) / 2);
   for (let d = 1; d < k; d++) {
-    let v = x.map((t) => t ** d);
+    // x times the polynomial before, orthogonalised: the powers of x themselves are dependent in double arithmetic from
+    // about degree 25 (the contrasts of constant means were not 0)
+    const last = basis[d - 2] ?? x.map(() => 1);
+    let v = x.map((t, i) => t * last[i]!);
     for (let pass = 0; pass < 2; pass++) {
       for (const b of [Array.from({ length: k }, () => 1 / Math.sqrt(k)), ...basis]) {
         const c = dot(v, b);
@@ -687,6 +690,12 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
     const n = Math.hypot(...v);
     const u = v.map((t) => t / n);
     basis.push(u);
+    // (a polynomial of high degree with entries far below the others has no small integers: it stays at length 1;
+    // dividing by the smallest entry, or zeroing the tiny ones, gave a vector that is no contrast)
+    if (u.some((t) => Math.abs(t) > 1e-13 && Math.abs(t) < 1e-6)) {
+      K.push(u);
+      continue;
+    }
     // the integer version: divide by the smallest non-zero magnitude, then the smallest multiplier giving integers
     const nz = u.map(Math.abs).filter((t) => t > 1e-9);
     const m = minOf(nz);
@@ -882,19 +891,21 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     const fam = famOf(grid, famRows ?? rows);
     K.forEach((row, c) => {
       const lin = new Array<number>(p).fill(0);
-      let off = 0;
+      let off = 0, offSize = 0;
       row.forEach((kv, i) => {
         if (kv === 0) return;
         const lr = grid.linfct[rows[i]!]!;
         for (let j = 0; j < p; j++) lin[j]! += kv * lr[j]!;
         off += kv * grid.offset[rows[i]!]!;
+        offSize += Math.abs(kv * grid.offset[rows[i]!]!);
       });
+      off = contrastOffset(off, offSize);
       out.push({ lin, off, labels: names[c]!, key: grp.key, fam });
     });
   }
   // the grid of the contrasts: the label variables, then the by variables
-  const nPer = out.length / Math.max(groups.length, 1);
-  const labelLevels = labelVars.map((_, j) => [...new Set(out.slice(0, nPer).map((o) => o.labels[j]!))]);
+  // (the labels of every group: with nests the groups have different contrasts)
+  const labelLevels = labelVars.map((_, j) => [...new Set(out.map((o) => o.labels[j]!))]);
   const bvars = by.map((b) => grid.variables.find((v) => v.name === b)!);
   const gridOut: Record<string, GridValue[]> = Object.fromEntries([...labelVars, ...by].map((n) => [n, [] as GridValue[]]));
   for (const o of out) {
@@ -1660,6 +1671,26 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   return inheritUsage({ columns, data, messages, warnings: grid.warnings.slice() }, [grid]);
 }
 
+/**
+ * The offset of a contrast of rows: offsets that cancel (equal offsets of averaged means) leave a rounding residue of
+ * the size of the terms' last bits, which is no offset (a joint test of dependent contrasts refused it: 1.49.2)
+ */
+function contrastOffset(off: number, size: number): number {
+  return Math.abs(off) <= 1e-12 * size ? 0 : off;
+}
+
+/** Whether the linear functions of a grid's rows depend on a variable (not so for a covariate of offset() alone) */
+function movesLinfct(g: EmmGrid, name: string): boolean {
+  const rest = g.variables.map((v) => v.name).filter((n) => n !== name);
+  const first = new Map<string, readonly number[]>();
+  return g.linfct.some((l, r) => {
+    const key = keyText(rest.map((n) => g.grid[n]![r]!));
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, l);
+    return seen !== undefined && seen.some((v, j) => !Object.is(v, l[j]));
+  });
+}
+
 /** The joint Wald test of some rows of a grid */
 export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   // (only the estimability, not the inference of every row: experiments/debug144-log.md E9)
@@ -1881,7 +1912,9 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   // decimals), rStats.js from the unrounded ones (Choice 8)
   let confoundedSkipped = 0;
   if (options.showconf ?? true) {
-    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n));
+    // (a covariate only in offset() moves no coefficient: it is averaged over, or its two values would be a contrast
+    // of offsets alone, which is no test: 1.49.2)
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && movesLinfct(g, n));
     if (others.length > 0) {
       // (the consecutive differences of the means built row by row, as contrast "consec" computes them, without its
       // cells × cells coefficient matrix: experiments/debug144-log.md E9)
@@ -1899,7 +1932,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
           }
           return l;
         });
-        const off = rr.slice(1).map((r, i) => 0 + -1 * emmAll.offset[rr[i]!]! + 1 * emmAll.offset[r]!);
+        const off = rr.slice(1).map((r, i) => {
+          const a = emmAll.offset[rr[i]!]!, b = emmAll.offset[r]!;
+          return contrastOffset(0 + -1 * a + 1 * b, Math.abs(a) + Math.abs(b));
+        });
         // (with non-estimable means, the estimable part of the span of n contrasts costs n² p: beyond CONFOUNDED_MAX
         // means the row is left out with a note, experiments/debug144-log.md E9)
         if (lin.length >= CONFOUNDED_MAX && lin.some((l) => notEstimable(emmAll.nullBasis, l))) {
@@ -2210,7 +2246,8 @@ function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar
         nonEst[r] = true;
         continue;
       }
-      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + model.staticOffset);
+      // each observation's own offset (the mean of the offset argument only where the rows' values are not kept)
+      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + (model.rowOffsets?.[i] ?? model.staticOffset));
       const mu = tran === undefined ? eta : tran.linkinv(eta);
       const dmu = tran === undefined ? 1 : tran.muEta(eta);
       sum[a]! += mu;
@@ -2341,12 +2378,14 @@ const EMM_TEST_KEYS = /* @__PURE__ */ new Set([
 
 /** g'(x) of a function of one variable by the same difference quotient */
 function exprSlope(e: Expr, name: string, x: number, h: number): number {
-  const at = (v: number): number => {
-    const val = evalExpr(e, { data: { [name]: [v] }, n: 1, state: {}, predicting: false, warnings: [] });
-    if (val.k !== "num") throw new RangeError("emtrends: 'var' must be a numeric function of its variable");
-    return val.v[0]!;
-  };
-  return (at(x + h) - at(x)) / h;
+  return (exprValue(e, name, x + h) - exprValue(e, name, x)) / h;
+}
+
+/** The value of `var` (an expression in the variable `name`) at x */
+function exprValue(e: Expr, name: string, x: number): number {
+  const val = evalExpr(e, { data: { [name]: [x] }, n: 1, state: {}, predicting: false, warnings: [] });
+  if (val.k !== "num") throw new RangeError("emtrends: 'var' must be a numeric function of its variable");
+  return val.v[0]!;
 }
 
 /**
@@ -2442,6 +2481,10 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   const v0 = g0.variables.find((v) => v.name === name);
   if (v0 === undefined) throw new RangeError(`${fn}: '${name}' is not a variable of the model`);
   if (typeof v0.levels[0] !== "number") throw new RangeError(`${fn}: '${name}' must be numeric`);
+  // (a factor of numbers has no slope: its grid does not move with deltaVar, and the trends were 0)
+  if (g0.model.xlevels?.[name] !== undefined || gridVariables(g0.model.rhs).some((v) => v.name === name && v.factorCall)) {
+    throw new RangeError(`${fn}: '${name}' is a factor in the model, which has no trend`);
+  }
   const col = Array.from(g0.model.data[name] as ArrayLike<number>).filter((x) => Number.isFinite(x));
   const range = maxOf(col) - minOf(col);
   // (a constant covariate: an error that says so, as R's; with a step given, NA where its slope is aliased:
@@ -2482,9 +2525,14 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   const p = grids[0]!.linfct[0]?.length ?? 0;
   const tran = grids[0]!.tran;
   const response = rg === "response" && tran !== undefined;
-  const x0 = (r: number): number => grids[0]!.grid[name]![r] as number;
-  const steps = (r: number): number[] => ts.map((t) => x0(r) + t * hUse - x0(r));
-  const slopeOf = (r: number): number => (isPlain ? 1 : exprSlope(varExpr, name, x0(r), hUse));
+  // the grid at the points asked for (t = 0; the first one is at x0 - floor(D/2) h)
+  const base = grids[ts.indexOf(0)]!;
+  const x0 = (r: number): number => base.grid[name]![r] as number;
+  // var = g(x) with maxDegree above 1: the differences are taken in g itself (in x, and divided by g'(x)^m, they lack
+  // the terms in g'': a quadratic trend for y linear in log(x))
+  const inG = !isPlain && maxDegree > 1;
+  const steps = (r: number): number[] => ts.map((t) => (inG ? exprValue(varExpr, name, x0(r) + t * hUse) - exprValue(varExpr, name, x0(r)) : x0(r) + t * hUse - x0(r)));
+  const slopeOf = (r: number): number => (isPlain || inG ? 1 : exprSlope(varExpr, name, x0(r), hUse));
   // the m-th Newton divided difference over the points from ⌊(D − m)/2⌋ (log 6.1), by the difference table at the
   // steps taken: the differences of a column linear in the variable are then exactly its slope, and its higher ones
   // exactly 0, as R's
@@ -2511,6 +2559,9 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
     // the difference quotient of the response-scale predictions, its covariance by the delta method
     const r0 = rowInference(grids[0]!);
     const r1 = rowInference(grids[1]!);
+    // a row that is not estimable: zeros in the Jacobian and NaN on the diagonal of its identity row, as regrid's (its
+    // NaN reached every row through the products)
+    const nonEst = grids[0]!.linfct.map((l) => notEstimable(grids[0]!.nullBasis, l));
     const mu0 = r0.est.map((e) => tran!.linkinv(e));
     const mu1 = r1.est.map((e) => tran!.linkinv(e));
     const J = Array.from({ length: n }, (_, r) => {
@@ -2518,16 +2569,16 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
       const b = tran!.muEta(r0.est[r]!);
       // (divided by g'(x) for var = g(x), as the link-scale branch: dμ/dg, not dμ/dx; experiments/debug144-log.md E14)
       const st = steps(r)[1]! * slopeOf(r);
-      return grids[1]!.linfct[r]!.map((v, k) => (a * v - b * grids[0]!.linfct[r]![k]!) / st);
+      return grids[1]!.linfct[r]!.map((v, k) => (nonEst[r] ? 0 : (a * v - b * grids[0]!.linfct[r]![k]!) / st));
     });
     const trend = mu1.map((m, r) => (m - mu0[r]!) / (steps(r)[1]! * slopeOf(r)));
     const { cov, covExp } = scaledCovariance(grids[0]!, J, J.map(() => 1));
     const df = grids[0]!.model.df(J, grids[0]!.lmerDf);
     out = {
       ...grids[0]!,
-      linfct: Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))),
+      linfct: Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? (nonEst[i] ? NaN : 1) : 0))),
       offset: new Array<number>(n).fill(0),
-      bhat: trend,
+      bhat: trend.map((v, r) => (nonEst[r] ? 0 : v)),
       cov,
       covExp,
       sd: 1,
@@ -2539,13 +2590,13 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
     delete (out as Partial<EmmGrid>).tran;
   } else if (maxDegree === 1) {
     const { L, off } = rowsOfDegree(1);
-    out = { ...grids[0]!, linfct: L, offset: off, estName };
+    out = { ...base, linfct: L, offset: off, estName };
     delete (out as Partial<EmmGrid>).tran;
   } else {
     // a factor "degree" (the last variable of the grid, varying slowest)
     const degreeNames = Array.from({ length: maxDegree }, (_, d) => POLY_NAMES[d] ?? `degree ${d + 1}`);
     const parts = degreeNames.map((_, d) => rowsOfDegree(d + 1));
-    const g = grids[0]!;
+    const g = base;
     const variables = [...g.variables, { name: "degree", levels: degreeNames as GridValue[] }];
     const stack = <T>(rowsOf: (r: number, d: number) => T): T[] => parts.flatMap((_, d) => Array.from({ length: n }, (__, r) => rowsOf(r, d)));
     const grid: Record<string, GridValue[]> = Object.fromEntries(g.variables.map((v) => [v.name, stack((r) => g.grid[v.name]![r]!)]));

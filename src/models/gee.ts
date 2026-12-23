@@ -3,7 +3,7 @@
 // No geepack or R implementation code is used.
 
 // generated: na-normalize.mjs (import)
-import { levelsKeyWarnings } from "../internal/levels.js";
+import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
@@ -15,6 +15,7 @@ import { predictionState, setFormulaState } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
 import { parseFormula } from "./formula.js";
+import { addOffsets, offsetTerms } from "./offsets.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import { type NaActionOptions, type NaActionResult, padOut, withNaAction } from "./naAction.js";
@@ -96,24 +97,6 @@ export interface GeeOptions extends NaActionOptions {
   maxit?: number;
 }
 
-interface GeeOffsetTerm { variable: string; log: boolean }
-
-function splitOffsets(formula: string): { meanFormula: string; terms: GeeOffsetTerm[] } {
-  const pattern = /offset\s*\(\s*(?:log\s*\(\s*([A-Za-z_.][A-Za-z0-9_.]*)\s*\)|([A-Za-z_.][A-Za-z0-9_.]*))\s*\)/g;
-  const terms: GeeOffsetTerm[] = [];
-  for (const match of formula.matchAll(pattern)) {
-    const logVariable = match[1];
-    const variable = logVariable ?? match[2];
-    if (variable === undefined) continue;
-    terms.push({ variable, log: logVariable !== undefined });
-  }
-  let meanFormula = formula.replace(pattern, "");
-  meanFormula = meanFormula.replace(/~\s*\+/g, "~ ").replace(/\+\s*\+/g, "+").replace(/\+\s*$/g, "").trim();
-  if (/~\s*$/.test(meanFormula)) meanFormula += " 1";
-  if (terms.length > 0 && meanFormula.endsWith("~")) meanFormula += " 1";
-  return { meanFormula, terms };
-}
-
 /** A fitted generalized estimating equation model.
  * @category Regression
  */
@@ -168,12 +151,10 @@ export interface GeeResult extends NaActionResult {
   model: {
     /** Original model formula. */
     formula: string;
-    /** Mean-model formula after offset terms are separated. */
+    /** The mean model's formula (the given one, offset() terms included). */
     meanFormula: string;
-    /** Offset terms extracted from the formula.
-     * @internal
-     */
-    offsetTerms: GeeOffsetTerm[];
+    /** The formula's offset() terms as written, e.g. "offset(log(t))". */
+    offsetTerms: string[];
     /** Name of the data column supplied through the offset option, if any. */
     offsetOptionColumn: string | undefined;
     /** Whether an offset was supplied outside the formula. */
@@ -395,9 +376,19 @@ function groups(ids: readonly (number | string | boolean)[]): number[][] {
  */
 const pairIndex = (j: number, k: number, size: number): number => j * size - (j * (j + 1)) / 2 + (k - j - 1);
 
+/**
+ * The number of positions of the unstructured correlation: the waves (ranks of the values given, else the positions in
+ * the cluster) that occur. Its alpha is one correlation per pair of them, whatever the order of the rows and whichever
+ * waves a cluster lacks
+ */
+const positionsOf = (waves: readonly number[]): number => maxOf(waves) + 1;
+
+/** The index of the alpha of two rows of a cluster, by their waves */
+const wavePair = (a: number, b: number, positions: number): number => pairIndex(Math.min(a, b), Math.max(a, b), positions);
+
 function correlationMatrix(
   size: number, structure: GeeCorrelation, alpha: readonly number[], waves: readonly number[],
-  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, maxSize: number,
+  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, positions: number,
 ): number[][] {
   const r = identity(size);
   for (let j = 0; j < size; j++) for (let k = j + 1; k < size; k++) {
@@ -405,7 +396,7 @@ function correlationMatrix(
     let v = 0;
     if (structure === "exchangeable") v = alpha[0] ?? 0;
     else if (structure === "ar1") v = (alpha[0] ?? 0) ** Math.abs(waves[j]! - waves[k]!);
-    else if (structure === "unstructured") v = alpha[pairIndex(j, k, maxSize)] ?? 0;
+    else if (structure === "unstructured") v = alpha[wavePair(waves[j]!, waves[k]!, positions)] ?? 0;
     else if (structure === "userdefined") v = dot(zcor?.[pairOffset + pair] ?? [], alpha);
     else if (structure === "fixed") v = zcor?.[pairOffset + pair]?.[0] ?? 0;
     r[j]![k] = v;
@@ -482,14 +473,16 @@ function pairMoments(
     return [(lo + hi) / 2];
   }
   if (structure === "unstructured") {
-    const sums: number[] = [], counts: number[] = [];
-    const maxSize = Math.max(0, maxOf(clusterGroups.map((g) => g.length)));
+    const positions = positionsOf(waves);
+    const pairs = positions * (positions - 1) / 2;
+    const sums = new Array<number>(pairs).fill(0), counts = new Array<number>(pairs).fill(0);
     for (const g of clusterGroups) for (let k = 0; k < g.length; k++) for (let j = 0; j < k; j++) {
-      const ix = pairIndex(j, k, maxSize);
-      sums[ix] = (sums[ix] ?? 0) + term(g[j]!, g[k]!);
-      counts[ix] = (counts[ix] ?? 0) + weight(g[j]!, g[k]!);
+      const ix = wavePair(waves[g[j]!]!, waves[g[k]!]!, positions);
+      sums[ix]! += term(g[j]!, g[k]!);
+      counts[ix]! += weight(g[j]!, g[k]!);
     }
-    return sums.map((v, i) => v / counts[i]!);
+    // a pair of waves that no cluster has: its alpha enters no correlation matrix
+    return sums.map((v, i) => (counts[i]! > 0 ? v / counts[i]! : 0));
   }
   if (structure === "userdefined") {
     if (zcor === undefined) throw new TypeError("zcor is required for userdefined correlation");
@@ -533,10 +526,10 @@ function geeStep(
   const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
   const locals: { bread: number[][]; score: number[] }[] = [];
-  const maxSize = Math.max(0, maxOf(clusterGroups.map((g) => g.length)));
+  const positions = positionsOf(waves);
   for (const rows of clusterGroups) {
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
-    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, maxSize);
+    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, positions);
     pairOffset += rows.length * (rows.length - 1) / 2;
     const V = R.map((r, j) => r.map((v, k) => scale * a[j]! * v * a[k]!));
     const Vi = inverse(V);
@@ -694,10 +687,12 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   const stdErr = (requestedStdErr ?? "san.se") as GeeStdErr;
   const epsilon = options.epsilon ?? 1e-4, maxit = options.maxit ?? 25;
   if (!(epsilon > 0) || !Number.isFinite(epsilon) || !Number.isInteger(maxit) || maxit < 1) throw new RangeError("invalid convergence controls");
-  const split = splitOffsets(formula);
+  // offset() terms are evaluated by the design with the mean model (1.49.2: only offset(v) and offset(log(v)) were
+  // read, any other was left out of the fit, and a repeated term was added twice)
+  const parsedMean = parseFormula(formula);
   const inputN = Object.values(data)[0]?.length ?? 0;
   const frameData = { ...data } as unknown as Record<string, unknown>;
-  const extras = split.terms.map((t) => t.variable);
+  const extras: string[] = [];
   const addVectorColumn = (base: string, values: ArrayLike<unknown>) => {
     let name = "__gee_" + base;
     while (name in frameData) name += "_";
@@ -711,7 +706,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   if (typeof options.weights === "string") extras.push(options.weights);
   if (typeof options.offset === "string") extras.push(options.offset);
   else if (options.offset !== undefined) addVectorColumn("offset", options.offset);
-  const d = design(parseFormula(split.meanFormula), frameData as DataFrame, {
+  const d = design(parsedMean, frameData as DataFrame, {
     extraVariables: extras, ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.levels === undefined ? {} : { levels: options.levels, anyResponse: true }),
   });
@@ -739,11 +734,8 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   const frameWeights = d.frame.weights ?? new Array<number>(frameN).fill(1);
   if (frameWeights.some((v) => v < 0)) throw new RangeError("weights must be nonnegative");
   if (frameWeights.some((v) => !Number.isFinite(v))) throw new RangeError("weights must be finite");
-  const frameOffset = vector(options.offset, data, frameRows, inputN, 0, "offset");
-  for (const term of split.terms) {
-    const values = vector(term.variable, data, frameRows, inputN, 0, "offset");
-    for (let i = 0; i < frameOffset.length; i++) frameOffset[i] = frameOffset[i]! + (term.log ? Math.log(values[i]!) : values[i]!);
-  }
+  const frameOffset = addOffsets(d.offset, options.offset === undefined ? undefined : vector(options.offset, data, frameRows, inputN, 0, "offset"))
+    ?? frameRows.map(() => 0);
   const active: number[] = [];
   for (let i = 0; i < frameN; i++) if (frameWeights[i]! > 0) active.push(i);
   if (active.length === 0) throw new RangeError("no observations with positive weight");
@@ -804,6 +796,9 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   if (options.waves === undefined) {
     waves = new Array<number>(n).fill(0);
     for (const g of clusterGroups) for (let j = 0; j < g.length; j++) waves[g[j]!] = j;
+  }
+  if (options.corstr === "unstructured" && clusterGroups.some((g) => new Set(g.map((i) => waves[i]!)).size < g.length)) {
+    throw new RangeError("geeglm: with corstr \"unstructured\" the waves of a cluster must be distinct");
   }
   const family = makeFamily(options.family ?? "gaussian", options.link);
   if (options.zcor !== undefined) {
@@ -958,7 +953,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       covariance: covarianceGiven ?? backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
-      model: { formula, meanFormula: split.meanFormula, offsetTerms: split.terms,
+      model: { formula, meanFormula: formula, offsetTerms: offsetTerms(parsedMean.rhs),
         offsetOptionColumn: typeof options.offset === "string" ? options.offset : undefined,
         hasExternalOffset: options.offset !== undefined, termAssign: d.assign.slice(),
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
@@ -1038,18 +1033,16 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
   const d = design({ ...rhsOnly, response: undefined }, predictionData as DataFrame, {
     levels: levels as Record<string, string[]>,
     ...predictionState(fit),
-    extraVariables: [...fit.model.offsetTerms.map((t) => t.variable), ...(fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn])],
+    extraVariables: fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn],
   });
   const family = makeFamily(fit.model.family, fit.model.link);
   const n = d.x.length;
   const offset = options.newoffset === undefined ? new Array<number>(n).fill(0) : Array.from(options.newoffset);
   if (offset.length !== n) throw new RangeError("newoffset must have one value per retained row");
-  for (const term of fit.model.offsetTerms) {
-    const raw = getColumn(predictionData as DataFrame, term.variable);
+  if (d.offset !== undefined) {
     for (let i = 0; i < n; i++) {
-      const v = raw[d.frame.rows[i]!];
-      if (typeof v !== "number" || !Number.isFinite(v)) throw new RangeError("offset variable must contain finite numbers");
-      offset[i] = offset[i]! + (term.log ? Math.log(v) : v);
+      if (!Number.isFinite(d.offset[i]!)) throw new RangeError("offset variable must contain finite numbers");
+      offset[i] = offset[i]! + d.offset[i]!;
     }
   }
   if (fit.model.offsetOptionColumn !== undefined) {
@@ -1088,8 +1081,14 @@ function refitForAnova(fit: GeeResult, formula: string): GeeResult {
   const rows = fit.rows;
   const columns = Object.entries(fit.model.data).map(([name, column]) => [name, Array.from(column as ArrayLike<unknown>)] as const);
   const data = Object.fromEntries(columns.map(([name, column]) => [name, rows.map((r) => column[r])])) as DataFrame;
+  // the refit is of the model of the fit: its response as fitted (0 and 1 for two labels of `levels`) and its factors'
+  // levels (which may make a column of numbers a factor)
+  data[fit.model.responseVariable] = fit.model.y.slice();
+  const levels = Object.fromEntries(Object.entries(fit.model.factorLevels ?? {}).flatMap(([name, lv]) =>
+    (Object.hasOwn(data, name) ? [[name, fittedLevels(lv)] as const] : [])));
   const options: GeeOptions = {
     id: fit.model.ids, waves: fit.model.waves, family: fit.model.family,
+    ...(Object.keys(levels).length === 0 ? {} : { levels }),
     ...(fit.model.link === undefined ? {} : { link: fit.model.link }),
     corstr: fit.model.corstr, "std.err": "san.se", weights: fit.model.weights, offset: fit.model.offset,
     "scale.fix": fit.model.scaleFix, "scale.value": fit.model.scaleValue, epsilon: fit.model.epsilon, maxit: fit.model.maxit,
@@ -1113,6 +1112,9 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
       fit.clusterIds.length !== reduced.clusterIds.length ||
       fit.clusterIds.some((v, i) => v !== reduced.clusterIds[i])) {
       throw new RangeError("models must use the same observations and cluster identifiers");
+    }
+    if (fit.model.y.length !== reduced.model.y.length || fit.model.y.some((v, i) => v !== reduced.model.y[i])) {
+      throw new RangeError("models were not all fitted to the same response");
     }
     const oldTerms = reduced.model.termLabels;
     if (oldTerms.length >= fit.model.termLabels.length ||
@@ -1150,11 +1152,14 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
 /**
  * Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).
  * Equivalent to `geepack::QIC()` in R.
+ * Quasi families with constant variance, quasipoisson, quasibinomial and inverse.gaussian are handled; a RangeError
+ * says when there is no quasi-likelihood for the variance function.
  * @param fit Result returned by {@link geeglm}.
  * @category Regression
  */
 export function geeQIC(fit: GeeResult): GeeQICResult {
   const family = makeFamily(fit.model.family, fit.model.link);
+  const xlogy = (a: number, b: number): number => (a === 0 ? 0 : a * Math.log(b));
   let q = 0;
   // the per-row fields are per row of the model frame: the input row r is at r less the rows left out before it
   const omitted = fit.naAction?.omitted ?? [];
@@ -1163,9 +1168,14 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
     const y = fit.model.y[i]!, mu = fit.fittedValues[frameIndex(fit.rows[i]!)]!, w = fit.model.weights[i]!;
     // R's quasi-likelihood for the gaussian family is -RSS / 2 (not divided by the scale)
     if (family.family === "gaussian") q -= 0.5 * w * (y - mu) ** 2;
-    else if (family.family === "binomial") q += w * (y * Math.log(mu) + (1 - y) * Math.log(1 - mu));
-    else if (family.family === "poisson") q += w * (y * Math.log(mu) - mu);
+    // the quasi families have the quasi-likelihood of their variance function, as binomial and poisson
+    else if (family.family === "binomial" || family.family === "quasibinomial") q += w * (xlogy(y, mu) + xlogy(1 - y, 1 - mu));
+    else if (family.family === "poisson" || family.family === "quasipoisson") q += w * (xlogy(y, mu) - mu);
     else if (family.family === "Gamma") q += w * (-y / mu - Math.log(mu));
+    // the integral of (y - t) / t^3
+    else if (family.family === "inverse.gaussian") q += w * (1 / mu - y / (2 * mu * mu));
+    else if (family.family === "quasi" && family.variance(2) === 1) q -= 0.5 * w * (y - mu) ** 2;
+    else throw new RangeError(`geeQIC: no quasi-likelihood for the family "${family.family}" with this variance function`);
   }
   const p = fit.coefficients.length;
   // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model, the inverse of its

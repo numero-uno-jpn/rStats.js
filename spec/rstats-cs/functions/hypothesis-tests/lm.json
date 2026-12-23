@@ -867,6 +867,20 @@
         }
       },
       {
+        "id": "offset",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "inputRowCount",
         "type": "number",
         "tsType": "number",

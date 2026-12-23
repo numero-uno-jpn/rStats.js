@@ -590,7 +590,9 @@ function fitCore(
     // and the step below are in the scaled parameters, the step is scaled back before it is used
     const colScale = columnScales(current.jacobian);
     const { matrix, rhs } = normalEquations(current.jacobian.map(row => row.map((v, j) => v / colScale[j]!)), current.residuals, weights);
-    const boundTolerance = values.map(value => Math.max(16 * Number.EPSILON, Math.sqrt(control.tol) * 0.1) * Math.max(1, Math.abs(value)));
+    // relative to the parameter itself (an absolute 1e-7 put every parameter below 1e-7 "at" a bound of 0, and the
+    // start was returned as converged)
+    const boundTolerance = values.map(value => Math.max(16 * Number.EPSILON, Math.sqrt(control.tol) * 0.1) * Math.abs(value));
     const freeIndices = names.map((_, i) => i).filter(i => algorithm !== "port" || !(
       (values[i]! <= lower[i]! + boundTolerance[i]! && rhs[i]! <= 0)
       || (values[i]! >= upper[i]! - boundTolerance[i]! && rhs[i]! >= 0)
@@ -1280,6 +1282,7 @@ export function nlsAnova(...fits: NlsResult[]): NlsAnovaResult {
   const warnings = [...new Set(fits.flatMap(fit => fit.warnings))];
   for (let i = 1; i < fits.length; i++) {
     const a = fits[i - 1]!, b = fits[i]!;
+    if (a.y.length !== b.y.length || a.y.some((v, j) => v !== b.y[j])) throw new Error("models were not all fitted to the same response");
     if (a.response !== b.response || a.rows.length !== b.rows.length
       || a.rows.some((row, j) => row !== b.rows[j])
       || a.weights.length !== b.weights.length || a.weights.some((w, j) => w !== b.weights[j])) {

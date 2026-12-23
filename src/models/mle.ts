@@ -250,6 +250,10 @@ export interface MleProfile {
   parVals: number[][];
 }
 
+/** The profiles that found a higher likelihood than the estimates' */
+const FOUND_BETTER = new WeakSet<object>();
+const BETTER_WARNING = "the profile found a higher likelihood than at the estimates: the fit had not converged, and the profile and its intervals are not to be relied on";
+
 /** The profile of parameter i on R's grid */
 function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: number, maxsteps: number): MleProfile {
   const name = fit.free[i]!;
@@ -257,6 +261,7 @@ function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: num
   const hat = fit.free.map((k) => fit.coef[k]!);
   const others = fit.free.filter((_, j) => j !== i);
   const rows: { theta: number; z: number; vals: number[] }[] = [{ theta: hat[i]!, z: 0, vals: hat.slice() }];
+  let better = false;
   const lo = st.lower[name] ?? -Infinity, hi = st.upper[name] ?? Infinity;
   for (const sgn of [-1, 1]) {
     let prev = hat.slice();
@@ -268,6 +273,8 @@ function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: num
       if (!Number.isFinite(theta)) break;
       if (theta < lo || theta > hi) break;
       const at = profileAt(fit, st, i, theta, others.map((o) => prev[fit.free.indexOf(o)]!));
+      // (a point above the estimates' likelihood: z is 0 there as R's scale cannot show it)
+      better ||= at.min < fit.min - Math.max(0.005, 1e-8 * Math.abs(fit.min));
       const z = sgn * Math.sqrt(Math.max(0, 2 * (at.min - fit.min)));
       prev = at.vals;
       rows.push({ theta, z, vals: at.vals });
@@ -275,11 +282,20 @@ function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: num
     }
   }
   rows.sort((a, b) => a.theta - b.theta);
-  return { name, z: rows.map((r) => r.z), parVals: rows.map((r) => r.vals) };
+  const profile = { name, z: rows.map((r) => r.z), parVals: rows.map((r) => r.vals) };
+  if (better) FOUND_BETTER.add(profile);
+  return profile;
 }
 
 /** The minimum of the minus log-likelihood with parameter i held at theta, the others from `init` */
 function profileAt(fit: MleFit, st: MleState, i: number, theta: number, init: number[]): { min: number; vals: number[] } {
+  // the control's per-parameter vectors for the parameters that stay free (the whole vectors gave each the scale of
+  // the parameter before it, and too narrow intervals)
+  const rest = <T>(v: readonly T[]): T[] => v.filter((_, j) => j !== i);
+  const control = { ...st.control, ...Object.fromEntries((["parscale", "ndeps"] as const).flatMap((k) => {
+    const v = (st.control as Record<string, unknown> | undefined)?.[k];
+    return Array.isArray(v) && v.length === fit.free.length ? [[k, rest(v)]] : [];
+  })) };
   const free = fit.free;
   const others = free.filter((_, j) => j !== i);
   const build = (v: readonly number[]): Record<string, number> => {
@@ -291,7 +307,7 @@ function profileAt(fit: MleFit, st: MleState, i: number, theta: number, init: nu
   if (others.length === 0) return { min: st.f(build([])), vals: [theta] };
   const bounded = Object.keys(st.lower).length > 0 || Object.keys(st.upper).length > 0;
   const r = unreported(() => optim(init, (v) => st.f(build(v)), {
-    method: st.method, control: st.control,
+    method: st.method, control,
     ...(bounded ? { lower: others.map((k) => st.lower[k] ?? -Infinity), upper: others.map((k) => st.upper[k] ?? Infinity) } : {}),
   }));
   const p = build(r.par);
@@ -330,6 +346,7 @@ export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MlePro
   const profiles = which.map((i) => profileOne(fit, st, i, zmax, del, maxsteps));
   // R's "NaNs produced" of the standard error of a negative variance (the array has no `warnings`: the handler only)
   if (which.some((i) => fit.vcov[i]![i]! < 0)) reportWarnings("mleProfile", ["NaNs produced"]);
+  if (profiles.some((pr) => FOUND_BETTER.has(pr))) reportWarnings("mleProfile", [BETTER_WARNING]);
   return profiles;
 }
 
@@ -409,12 +426,14 @@ export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {
       for (let q = 0; q + 1 < theta.length; q++) {
         const a = pr.z[q]! - target, b = pr.z[q + 1]! - target;
         if (a === 0) return theta[q]!;
-        if (a * b < 0) return uniroot((t) => zAt(t) - target, theta[q]!, theta[q + 1]!, { tol: 1e-10 * Math.max(1, Math.abs(theta[q]!)) }).root;
+        if (a * b < 0) return uniroot((t) => zAt(t) - target, theta[q]!, theta[q + 1]!, { tol: 1e-10 * Math.max(Math.abs(theta[q]!), theta[q + 1]! - theta[q]!) }).root;
       }
       return NaN;
     };
     lower.push(root(-zc));
     upper.push(root(zc));
   });
-  return reported("mleConfint", { names: which.map((i) => fit.free[i]!), lower, upper, warnings: withNegativeVariance(fit, which) }, fit);
+  const warnings = withNegativeVariance(fit, which);
+  if (profiles.some((pr) => FOUND_BETTER.has(pr))) warnings.push(BETTER_WARNING);
+  return reported("mleConfint", { names: which.map((i) => fit.free[i]!), lower, upper, warnings }, fit);
 }

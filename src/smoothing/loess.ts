@@ -307,6 +307,7 @@ function interpRow(vert: { v: number[]; ops: LocalOps[] }, x: number): number[] 
 function parseFormula(formula: string, data: Record<string, readonly (number | null)[]>): { x: number[][]; y: number[]; names: string[]; rows: number[]; total: number } {
   const [lhs, rhs] = formula.split("~").map((s) => s.trim());
   if (!lhs || !rhs) throw new RangeError("loess: the formula must be 'y ~ x' or 'y ~ x1 + x2' (or '*')");
+  if (/\boffset\s*\(/.test(rhs)) throw new RangeError("offset() terms are not supported by loess");
   const names = rhs.split(/[+*]/).map((s) => s.trim()).filter((s) => s !== "");
   const cols = [lhs, ...names].map((nm) => {
     const c = data[nm];

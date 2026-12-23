@@ -122,6 +122,8 @@ export interface LmResult extends NaActionResult {
    * given per input row). R has no such element.
    */
   inputRowCount?: number;
+  /** The sum of the formula's offset() terms (rows used), in a formula fit that has any: the least squares are those of y - offset. */
+  offset?: number[];
 }
 
 /**
@@ -233,6 +235,7 @@ export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormul
     warnings,
   };
   if (d.frame.weights !== undefined) out.weights = d.frame.weights;
+  if (off !== undefined) out.offset = off;
   return out;
 }
 

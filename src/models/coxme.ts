@@ -25,6 +25,7 @@
 // Laplace approximation.
 
 // generated: na-normalize.mjs (import)
+import { offsetTerms } from "./offsets.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
@@ -615,7 +616,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     stratumEnd: order.map((k, r) => r === n - 1 || strataCodes[order[r + 1]!] !== strataCodes[k]),
     x: order.map((k) => f.x[k]!.map((v, j) => (v - means[j]!) * scales[j]!)),
     z: sortedZ,
-    offset: new Array<number>(n).fill(0),
+    offset: order.map((k) => f.design.offset?.[k] ?? 0),
     q,
     p,
     efron: ties === "efron",
@@ -1119,10 +1120,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const L = term.levels.length;
     return { group: term.group, levels: term.levels.slice(), variables: term.variables.slice(), values: term.levels.map((_, l) => term.variables.map((__, c) => b[off + c * L + l]!)) };
   });
-  // linear predictors in input order: X β + Z b (not centred, as R's)
+  // linear predictors in input order: offset + X β + Z b (not centred, as R's)
   const lp = new Array<number>(n).fill(0);
   for (let r = 0; r < n; r++) {
-    let e = 0;
+    let e = f.design.offset?.[r] ?? 0;
     for (let j = 0; j < p; j++) e += f.x[r]![j]! * coefficients[j]!;
     terms.forEach((term, t) => {
       const off = termOffset[t]!;
@@ -1297,7 +1298,7 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
     const { lhs, fixedTerms, strataTerms, bars, data, options } = pieces;
     let cols = 0;
     fixedTerms.forEach((term, k) => {
-      const formula = `${lhs} ~ ${[...fixedTerms.slice(0, k + 1), ...strataTerms, ...bars].join(" + ")}`;
+      const formula = `${lhs} ~ ${[...fixedTerms.slice(0, k + 1), ...offsetTerms(fit.formula), ...strataTerms, ...bars].join(" + ")}`;
       const sub = k === fixedTerms.length - 1 ? fit : unreported(() => fitCoxme(formula, data, options));
       for (const w of sub.warnings) if (!refitWarnings.includes(w)) refitWarnings.push(w);
       const nCols = sub.coefNames.length - cols;

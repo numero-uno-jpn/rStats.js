@@ -10,7 +10,7 @@ import { dotColumns, expandDot, type FormulaNode, type ParsedFormula } from "./f
 import type { FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
-import { levelText } from "../internal/levels.js";
+import { fittedLevels, levelText } from "../internal/levels.js";
 
 /** What a formula fit keeps to build its model matrix on new data. */
 export interface FormulaModelInfo {
@@ -90,7 +90,7 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   }
   const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
   const levels: Record<string, string[]> = {};
-  for (const [name, lv] of Object.entries(info.xlevels)) if (Object.hasOwn(newdata, name)) levels[name] = lv;
+  for (const [name, lv] of Object.entries(info.xlevels)) if (Object.hasOwn(newdata, name)) levels[name] = fittedLevels(lv);
   const d = design(parsed, newdata, {
     levels,
     intercept: info.intercept,

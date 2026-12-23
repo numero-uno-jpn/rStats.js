@@ -1,0 +1,116 @@
+[
+ {
+  "item": "models1.M1",
+  "severity": "high",
+  "area": "mixed",
+  "en": "lmerAnova type III wrong for a covariate with a large mean (rank tolerance of ginv); now a QR with tol 0."
+ },
+ {
+  "item": "models1.M3",
+  "severity": "medium",
+  "area": "simulate",
+  "en": "simulateGlm: gaussian residual scale at extreme scales; glm.nb with infinite theta draws Poisson."
+ },
+ {
+  "item": "models1.M5",
+  "severity": "medium",
+  "area": "lm",
+  "en": "Residual standard deviation under- or overflowed at extreme scales of the response."
+ },
+ {
+  "item": "models-lm.M4/F4",
+  "severity": "high",
+  "area": "formula",
+  "en": "Columns named T or F were read as TRUE and FALSE."
+ },
+ {
+  "item": "models-lm.M5",
+  "severity": "medium",
+  "area": "aov",
+  "en": "dummyCoef and modelTables ignored the levels and the intercept of the fit."
+ },
+ {
+  "item": "models-lm.M6+F5,F6,F8",
+  "severity": "medium",
+  "area": "aov",
+  "en": "seContrast with weights or a matrix of the wrong number of rows; aliased columns at extreme scales."
+ },
+ {
+  "item": "models-lm.F10,F12,F13,F14",
+  "severity": "medium",
+  "area": "lm",
+  "en": "step/drop1/add1 at extreme scales; level \"\" of a factor made by a call."
+ },
+ {
+  "item": "models-glm.G2",
+  "severity": "high",
+  "area": "gee",
+  "en": "Unstructured correlation ignored the waves."
+ },
+ {
+  "item": "models-glm.G3,G7",
+  "severity": "medium",
+  "area": "gee",
+  "en": "geeAnova lost the levels of the fit and compared fits of different responses."
+ },
+ {
+  "item": "models-glm.G4",
+  "severity": "high",
+  "area": "svyglm",
+  "en": "Rows dropped for missing values were counted; aliased columns had standard errors."
+ },
+ {
+  "item": "models-glm.G5",
+  "severity": "medium",
+  "area": "gee",
+  "en": "geeQIC for quasi families used the wrong quasi-likelihood."
+ },
+ {
+  "item": "models-glm.G6,G8,G9",
+  "severity": "medium",
+  "area": "glm",
+  "en": "Response of strings or booleans; anova of fits of different responses; newoffset without newdata was ignored."
+ },
+ {
+  "item": "models-emm.E1/again E6",
+  "severity": "high",
+  "area": "emmeans",
+  "en": "Rows of weight 0 entered the null basis of the estimability check."
+ },
+ {
+  "item": "again/models-emm.E1",
+  "severity": "high",
+  "area": "emmeans",
+  "en": "coxph grids without an intercept column called estimable cells non-estimable or the reverse."
+ },
+ {
+  "item": "models-emm.E3/again E2",
+  "severity": "high",
+  "area": "emmeans",
+  "en": "Case weights of clm, clmm, polr and coxph were not used for the weights of the grid."
+ },
+ {
+  "item": "again/models-emm.E3,E4,E5,E7;stage2 E4,E6",
+  "severity": "medium",
+  "area": "emmeans",
+  "en": "emtrends of x with other terms in x, of a factor, of higher degree; nested contrast labels; response scale of non-estimable rows."
+ },
+ {
+  "item": "models-robust.F4,F7-F11,F13-F15; again 2,4,7-12,14",
+  "severity": "medium",
+  "area": "robust",
+  "en": "nls bounds and derivatives, mle profile, rq covariance and rank intervals, splines: see changelog.md."
+ },
+ {
+  "item": "again/models-robust.1 (F3)",
+  "severity": "high",
+  "area": "rq",
+  "en": "Method \"br\" stopped above the minimum on tied data."
+ },
+ {
+  "item": "models-robust.F1,F2",
+  "severity": "medium",
+  "area": "rlm",
+  "en": "rlm tolerances were set by the largest value in the data."
+ }
+]

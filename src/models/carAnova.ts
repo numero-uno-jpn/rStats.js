@@ -49,7 +49,7 @@ function addedSS(fit: LmFormulaResult, base: number[], added: number[], k: numbe
   const kept = q.pivot.slice(0, q.rank);
   const { qty } = ddLeastSquares(
     kept.map((c) => rows.map((i, k) => ddMulNum(swd[k]!, fit.x[i]![cols[c]!]!))),
-    rows.map((i, r) => ddMulNum(swd[r]!, ldexp(fit.y[i]!, -k))),
+    rows.map((i, r) => ddMulNum(swd[r]!, ldexp(fit.y[i]! - (fit.offset?.[i] ?? 0), -k))),
   );
   let ss: DD = [0, 0];
   let df = 0;

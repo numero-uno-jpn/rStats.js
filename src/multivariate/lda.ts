@@ -11,6 +11,7 @@ import { mean } from "../internal/summary.js";
 import { compareLabels, factorLabels, type GroupLabel } from "../htest/groups.js";
 import { design, evaluateCalls } from "../models/modelMatrix.js";
 import { dotColumns, parseFormula } from "../models/formula.js";
+import { rejectOffsets } from "../models/offsets.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { reported } from "../internal/warnings.js";
 import { type NaAction, type NaActionOptions, type NaActionResult, frameRows, frameUsage, naActionOption, naFail, recordNaAction } from "../models/naAction.js";
@@ -364,6 +365,7 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
   let matrixDeclared: readonly GroupLabel[] | undefined;
   if (typeof x === "string") {
     const parsed = parseFormula(x);
+    rejectOffsets(parsed.rhs, "lda");
     const response = parsed.response;
     // a response that is a call (factor(g)): its values as a column of the data
     const data0 = grouping as DataFrame;

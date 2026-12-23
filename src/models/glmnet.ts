@@ -1281,6 +1281,8 @@ export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): n
  * @param fit Fitted penalized model returned by {@link glmnet}.
  * @param newx Predictor matrix for the new observations, with one row per observation.
  * @param options See {@link GlmnetPredictOptions}; selects the penalty value and prediction type.
+ * @throws RangeError when the fit used a nonzero offset and `offset` is not given for the rows of `newx` (R's
+ *   `newoffset`).
  * @category Regression
  */
 export function glmnetPredict(
@@ -1345,6 +1347,10 @@ export function glmnetPredict(
       const probabilities = eta.map(v => Math.exp(v - maxEta) / denominator);
       return type === "response" ? probabilities : eta;
     }));
+  }
+  // a fit with an offset cannot predict without the offset of the new rows (R's predict.glmnet asks for newoffset)
+  if (options.offset === undefined && fit.model.offset.some((v) => v !== 0)) {
+    throw new RangeError("the fit used an offset: give the offset of the rows of newx (option offset)");
   }
   const offset = options.offset ?? new Array<number>(newx.length).fill(0);
   if (offset.length !== newx.length) throw new RangeError("offset length must match newx");

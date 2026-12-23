@@ -64,7 +64,8 @@ export function aov(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): L
  * Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and
  * `contrasts`): the same fit as {@link lm} with a formula; {@link aovSummary} gives the table of R's
  * `summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an
- * {@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum.
+ * {@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum. An `offset()` term is subtracted from
+ * the response, with `Error()` too (R's aov with `Error()` ignores it).
  *
  * @param formula A formula such as `"y ~ A * B"`.
  * @param data The data frame: an object of columns.

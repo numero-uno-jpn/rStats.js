@@ -20,6 +20,7 @@ import { dot } from "../internal/denseHelpers.js";
 import { supsmu } from "../timeseries/stl.js";
 import { smoothSpline, predictSmoothSpline } from "./smoothSpline.js";
 import { parseFormula } from "../models/formula.js";
+import { rejectOffsets } from "../models/offsets.js";
 import { design } from "../models/modelMatrix.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { unreported } from "../internal/warnings.js";
@@ -156,6 +157,7 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
   let usage: DataUsage;
   if (typeof xIn === "string") {
     const parsed = parseFormula(xIn);
+    rejectOffsets(parsed.rhs, "ppr");
     const { value: d, sink } = frameUsage(() => design(parsed, yIn as DataFrame, {}));
     usage = fitUsage(d.frame.rows, sink.nInput < 0 ? d.frame.rows.length : sink.nInput, sink);
     if (d.y === undefined) throw new RangeError("ppr: the formula has no response");
