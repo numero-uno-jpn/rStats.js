@@ -108,7 +108,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample, options?: { level?: number; }): { layers: { band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
+        "tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample, options?: { level?: number; }): { layers: { band: { x: string | number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -138,7 +138,7 @@
       {
         "id": "layers",
         "type": "typescript-type",
-        "tsType": "{ band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }",
+        "tsType": "{ band: { x: string | number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }",
         "description": "The data layers to draw.",
         "required": true,
         "provenance": {
