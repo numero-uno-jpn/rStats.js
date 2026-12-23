@@ -22,3 +22,20 @@
 - tt(): test/fix1492-surv-tt.test.ts (4 of 5 failed before). Fixed: clusters by subject (R sums over split rows, see differences.md; 02-tt.txt), rsq with n, robust: true. An existing full run including all fuzz1351 files was stopped after 12 minutes (workers idle); run without them: 278 passed.
 - cat misc: test/fix1492-cat-misc.test.ts, 5 tests failed before. btm missing/0-0 rows, multinom long data, tobitSummary df, polrPredict factor(): fixed.
 - clmmPredict: 2 tests failed before. Fixed (logical labels; factor slopes an error).
+- Block A examples from the four reports re-run: polr offset spellings, emmeans on polr with offset, coxme offset,
+  glmnetPredict without offset: right.
+
+## Not done (stopped at the tool-call budget)
+
+Medium: crr step control (surv S4) and cost (S7, N5); clm nominal calls (cat F3); emmeans linear.predictor with an
+offset-only scale (cat F10/F7); survreg gaussian interval2 (0, u] (surv S3, needs R); coxphResiduals dfbetas and
+scaledsch at 1e+-200 (N9); deviance residuals weighted NaN (cox-again S1, suspected).
+Low or suspected: cuminc cost (S8); coxphResiduals/coxZph on tt() fits (cox C8, S2); concordance(fit) ignores cluster
+(cox-again S2); collapse by id (cox-again S3); tmerge id 1 against "1" (S9); glmnet class labels (F7); coxme nested
+labels with "/" (F8) and levels of a grouping column (F9); polrConfint profile at extreme scales (S1); loglmAnova order
+(S2); emmeans polr offset option (S3); cum.prob interval wording in the TSDoc of clm and guide 03 (F8).
+
+## For C1
+
+- emmOrdinal.ts: linear.predictor mode does not divide the location offset by sigma when the scale holds only an
+  offset, and latent mode ignores a scale offset without scale coefficients (models-cat F10, again F7).
