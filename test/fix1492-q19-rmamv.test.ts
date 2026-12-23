@@ -62,6 +62,14 @@ describe("the two ends of a range, and a variance of 0", () => {
     expect(there).toBeCloseTo(-12.879784, 5);
     expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
   }, 60000);
+  it("SPLIN beside HCS: a kink at 4.1 with the correlation at its least value (the fit was 0.228 below)", () => {
+    const y = [0.092, -0.738, 0.258, -0.469, -0.864, 0.154, 0.911, 0.029, 0.213, 0.154, 1.256, 0.92, 0.425, -0.928, -0.08, -0.044, 0.656, -0.579, -0.555], v = [0.049, 0.045, 0.084, 0.051, 0.064, 0.037, 0.079, 0.109, 0.033, 0.037, 0.106, 0.022, 0.079, 0.085, 0.114, 0.048, 0.053, 0.04, 0.068];
+    const x = [3.3, 4.5, 7.7, 7.5, 6.4, 5.8, 7, 4.1, 6.1, 8.2, 6.4, 8.3, 6.7, 4.1, 8.1, 1.2, 7.5, 4.3, 4.6], st = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 8, 8], lv = [0, 2, 0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 0, 2, 0, 2, 0, 1, 2];
+    const o: RmaMvOptions = { random: ["~ x | reg", "~ lv | st"], struct: ["SPLIN", "HCS"], data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`), lv: lv.map((i) => `L${i}`) } };
+    const there = ll(rmaMv(y, v, { ...o, tau2: 0.27296, rho: 4.1, gamma2: [0.3985, 0, 0.0788], phi: -0.5 }));
+    expect(there).toBeCloseTo(-15.57909, 4);
+    expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
+  }, 60000);
   it("SPEXP: a profile above the cut at infinity has the upper limit Infinity (not a number near 1e300)", () => {
     const y = [0.704, 0.757, 0.045, -0.361, 0.181, 0.232, -0.483, -0.121, -0.833, -0.642], v = [0.03, 0.054, 0.07, 0.088, 0.058, 0.079, 0.027, 0.027, 0.058, 0.032];
     const x = [7.9, 3.1, 9.6, 9.5, 2.9, 8.4, 5, 0.3, 4.7, 6.2], st = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4];
