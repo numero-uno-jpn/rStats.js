@@ -2009,13 +2009,23 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const overRanges = (from: readonly number[][], all: boolean): void => {
     const found = (theta: number[]): Found => ({ theta, ll: model.logLikelihood(theta) });
     let points = from.map(found);
-    // (beside other terms there are several maxima at one range too: the best of starts with each range, more of the variance
-    // in one term or the other, and correlations of 0 or more)
-    if (all && free.length > 2) for (const { param, values } of rangeStarts) {
-      const at = freeIndex(param), term = params[param]!.term;
-      const starts = values.flatMap((r) => [[1, 1], [0.25, 0.25], [1, 0.05], [0.05, 1]].flatMap(([own, other]) => [0, 0.6].map((rho) =>
-        found(possible(free.map((s, i) => (i === at ? r : !isRho(s) ? total * (s.term === term ? own! : other!) : !Number.isFinite(s.upper) ? opt!.theta[i]! : rho)))))));
-      points.push(...starts.sort((a, b) => b.ll - a.ll).slice(0, matrices ? 5 : 16).flatMap((z) => climbAt(at)(z.theta, 0, Infinity, 25) ?? []));
+    // (beside other terms there are several maxima at one range too: the best of starts spread over the ranges, the distances
+    // among them, with more or less of each variance and correlations from the least to the largest)
+    if (all && free.length > 2) for (const { param } of rangeStarts) {
+      const at = freeIndex(param), { J, dist: D } = innerTerms[params[param]!.term]!, distances = [...new Set(Array.from({ length: J * J }, (_, i) => D![i]!))].filter((d) => d > 0).sort((a, b) => a - b);
+      if (distances.length === 0) continue;
+      const ranges = [distances[0]! / 2, ...Array.from({ length: 24 }, (_, i) => distances[Math.round((i * (distances.length - 1)) / 23)]!), 3 * distances[distances.length - 1]!];
+      // (first with the range kept where the likelihood has kinks)
+      const kinks = ["SPLIN", "SPSPH"].includes(innerTerms[params[param]!.term]!.struct);
+      const large = maxOf(model.blocks.map((r) => r.length)) > 100, count = large ? 2 : Math.min(40, 8 * (free.length - 1));
+      const starts = ranges.flatMap((r, a) => Array.from({ length: count }, (_, b) => found(possible(free.map((s, i) => {
+        // (evenly spread fractions: the multiples of the square roots of primes)
+        const u = ((a * count + b + 1) * Math.sqrt([2, 3, 5, 7, 11, 13, 17, 19, 23, 29][i % 10]!)) % 1;
+        if (i === at) return r;
+        if (!isRho(s)) return total * 0.02 * 100 ** u;
+        return !Number.isFinite(s.upper) ? opt!.theta[i]! : s.lower + (0.05 + 0.9 * u) * (s.upper - s.lower);
+      })))));
+      points.push(...starts.sort((a, b) => b.ll - a.ll).slice(0, large ? 2 : matrices ? 5 : 8 * Math.min(3, free.length - 2)).flatMap((z) => climbAt(at)(z.theta, ...(kinks ? [z.theta[at]!, z.theta[at]!] as const : [0, Infinity] as const), 25) ?? []));
     }
     for (let round = 0; round < (spatialAt.length > 1 ? 3 : 1); round++) {
       const before = opt?.cur.ll ?? -Infinity;

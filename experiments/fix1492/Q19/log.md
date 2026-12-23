@@ -12,9 +12,10 @@ Node 24. `mid` is the code before this block, `old` 1.49.1 (the review's bundles
 8. SPEXP, SPSPH, seeds 7002, 7061: upper limit of the range 1.9e300: Infinity where the profile no longer changes.
 9. bits: the faster gradient changed the last bits of ordinary fits: they use the old one now (`quick`).
 10. t1 seed 80, reported by the script as different from `mid`: higher by 0.0204 (-19.6138 against -19.6342), an improvement.
+11. SPLIN + HCS, seed 9522 of the same list: 0.228 below (a kink at 4.1 with the correlation at its least value). The starts with each range are now spread over 26 ranges, distances among them, the variances and the whole of the correlations, screened by the likelihood, the best climbed from (at a kink with the range kept): found. Then 55 new fits beside HCS, HAR, UN, GEN, DIAG and AR (seeds 11000.. and 12000..): none short.
 
-Items: F1 fixed; F2 fixed; F3 fixed; F4 fixed; F5 fixed; time fixed (see below).
+Items: F1 fixed; F2 fixed; F3 fixed; F4 fixed; F5 fixed but for the case below; time fixed (see below).
 
 Open: test/rmamv135.test.ts, "SPEXP: the profile's default range ...": 2 of its 20 values of metafor's profile of tau2 (0.0825, 0.0956) are not the maximum: -18.3196, -17.4320 against -18.2749, -17.4065 at the range 0. rmaMv with tau2 fixed gave the higher values before this block too, so the profile and the fit disagreed. The test is left as it is and fails; the other 18 values agree to 2e-12.
 
-Open: lim.mjs, seed 9504 with the list SPLIN+HCS,SPSPH+UN,SPGAU+GEN,SPLIN+AR,SPSPH+DIAG,SPLIN+HAR (SPLIN beside HCS, 16 estimates, 8 components, ML): the fit is at the range 0.4, -15.1898; the maximum is a kink at 5.2, -15.1301 (0.060 below; 1.49.1 is 0.17 lower still). The variances of HCS there are another branch, which the scan over the range does not carry. Sweeping the range also from the next best starts did not find it and took 1.5 to 2 times as long: taken out again. rmaMv with the range fixed at 5.2 finds it.
+Open: lim.mjs, seed 9504 with the list SPLIN+HCS,SPSPH+UN,SPGAU+GEN,SPLIN+AR,SPSPH+DIAG,SPLIN+HAR (SPLIN beside HCS, 16 estimates, 8 components, ML): the fit is at the range 0.4, -15.1898; the maximum is a kink at 5.2, -15.1301 (0.060 below; 1.49.1 is 0.17 lower still). The variances of HCS there are another branch, which the scan over the range does not carry. Sweeping the range also from the next best starts did not find it and took 1.5 to 2 times as long: taken out again; nor do the spread starts of 11. rmaMv with the range fixed at 5.2 finds it.
