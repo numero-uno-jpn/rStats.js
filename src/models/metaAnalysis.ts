@@ -117,7 +117,7 @@ export interface EscalcOptions {
   add?: number;
   /** When `add` is added: to the tables with a zero cell, to all, to all if any has one, or never (default "only0"). */
   to?: "only0" | "all" | "if0all" | "none";
-  /** Drop the tables with no events (or only events) in both groups (default true). */
+  /** Drop the tables with no events (or only events) in both groups (default false, as metafor). */
   drop00?: boolean;
 }
 /** Study-level estimates returned by {@link escalc}.

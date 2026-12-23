@@ -1,0 +1,14 @@
+New errors (RangeError unless noted):
+- "<fn>: '<name>' must be one of \"a\", \"b\" (got \"x\")": the meta functions (methodTau, methodRandomCi, methodTauCi, sm, method, methodIncr, pooled, side), metabias method, netrank smallValues, pairwise sm, rmaMh measure/to, rmaGlmm test/to, rmaMv test/dfs, escalc measure/to, regtest model, predictRma predtype
+- "Argument 'level.ma' must be a numeric between 0 and 1." (level, level.predict, level.hetstat likewise): all meta functions
+- "Study 's' has a wrong number of comparisons.\n  Please provide data for all treatment comparisons (two-arm: 1; three-arm: 3; four-arm: 6, ...).": netmeta, discomb, netcomb
+- "netmeta: TE must be finite and seTE finite and positive" (changed), "discomb: TE must be finite and seTE finite and positive"
+- "pairwise: events must lie in 0..n and n > 0"
+- "No missing values allowed in '<cluster|subgroup|obs|type|grp1|grp2>' variable.": vcalc; "... 'cluster' ...": robustRma
+- "Model does not contain a random-effects component.": confintRma, now every type
+- "One or more event counts are larger than the corresponding group sizes.", "One or more counts are negative.": escalc RR/OR/RD/PETO
+- Error "Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.": rma
+- "regtest: the model matrix is no longer of full rank after adding the predictor, which cannot be tested"
+- "metainf / metacum: a metapropGlmm fit is refitted by its GLMM, which takes no 'methodTau' or 'methodTauCi'"
+- TypeError "This function is for an lm fit; for a glm fit use the glm functions (glmHatvalues, glmCooksDistance, ...)" and "This function is for a glm fit; ..."
+- Warning, escalc SMD/ZCOR: "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs."

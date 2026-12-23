@@ -620,7 +620,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `dfbetas()` | `lmDfbetas` | The change of each coefficient when each row is left out, in units of its standard error from the fit without that row. |
 | `dffits()` | `glmDffits` | DFFITS of a generalized linear model, from the weighted working residuals. |
 | `dffits()` | `lmDffits` | The change of each fitted value when its row is left out, in units of its standard error, one per row of non-zero weight. |
-| `netmeta::discomb()` | `discomb` | The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network may be disconnected): treatments are "+"-joined components; the components' effects by weighted least squares on X = B C, Q.additive the weighted residual sum of squares on comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix. |
+| `netmeta::discomb()` | `discomb` | The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network may be disconnected): treatments are "+"-joined components; the components' effects by weighted least squares on X = B C, Q.additive the weighted residual sum of squares on sum(arms - 1) - rank(X) df, tau2 by the DL generalisation with the additive hat matrix and the correlation of a multi-arm study's contrasts. |
 | `drop1()` | `drop1` | The models with one term dropped, for lm and glm. |
 | `PMCMRplus::dscfAllPairsTest()` | `dscfAllPairsTest` | Dwass-Steel-Critchlow-Fligner all-pairs test of pairwise Mann-Whitney statistics. |
 | `dunn.test::dunn.test()` | `dunnTest` | Dunn's test of all pairs of mean ranks. |

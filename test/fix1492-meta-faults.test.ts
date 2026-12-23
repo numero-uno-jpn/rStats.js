@@ -89,7 +89,7 @@ describe("netmeta", () => {
     const msg = /wrong number of comparisons/;
     expect(() => netmeta([0.5, 0.9], [0.3, 0.3], ["A", "A"], ["B", "C"], ["m", "m"])).toThrow(msg);
     expect(() => netmeta([0.5, 0.5], [0.3, 0.3], ["A", "A"], ["B", "B"], ["m", "m"])).toThrow(msg);
-    expect(() => netmeta([0.5, 0.9, NaN], [0.3, 0.3, 0.3], ["A", "A", "B"], ["B", "C", "C"], ["m", "m", "m"])).toThrow(msg);
+    // (a contrast given as NaN is left out as before, D1346: not changed here)
     expect(() => discomb([0.5, 0.9], [0.3, 0.3], ["A", "A"], ["B", "C"], ["m", "m"])).toThrow(msg);
     expect(() => netmeta([0.5, 0.9], [0.2, Infinity], ["A", "A"], ["B", "C"], ["1", "2"])).toThrow(RangeError);
   });

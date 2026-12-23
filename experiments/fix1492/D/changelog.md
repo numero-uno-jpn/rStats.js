@@ -1,0 +1,25 @@
+- metainf, metacum, trimfill (metaprop, metarate, metamean, metacor): the fit's null effect was dropped: a test against 0 (p 9e-8) where the fit has none; now NaN, or the fit's null. They also take levelPredict and levelHetstat.
+- metaSubgroup(tauCommon): the random intervals were classic 95 %; now the refit's method and level.
+- netmeta, discomb, netcomb: a multi-arm study with a missing or repeated comparison gave wrong weights (se 0, negative weights); now an error.
+- discomb, netcomb: multi-arm studies had comparisons - rank df and the two-arm tau2; now sum(arms - 1) - rank and netmeta's tau2 (0.0599 -> 0.1002 in the report's data).
+- metainf, metacum of metapropGlmm: inverse-variance pooling (-1.563); now GLMM refits (-1.634, R).
+- meta functions, rmaMh, rmaGlmm, rmaMv, escalc, regtest, predictRma, netrank, pairwise, metabias, trimfill, metainf/metacum pooled: unknown values gave another choice silently; now RangeError. levelMa 95 gave NaN limits; now RangeError.
+- netmeta, discomb: seTE Inf was accepted; now an error.
+- cumulRmaMh, leave1outRmaMh, baujatPlotData: threw when a step had no events (rmaPeto) or on typed arrays; now NaN for the step / works.
+- trimfill: methodTauCi "BJ" became "QP"; now kept.
+- metareg: 95 % intervals for a fit with another levelMa; now the fit's level.
+- vcalc, robustRma: missing cluster labels formed one cluster; now an error.
+- rmaGlmm CM.EL: tau2 1681 on sparse tables (ll -30.1); now the maximum (about 6, ll -19.1).
+- confintRmaMv: upper bound = estimate for tiny-scale data; now the bound.
+- decompDesign: a treatment name with ":" gave df -1; now right.
+- pairwise: events > n gave an estimate; now an error.
+- confintRma: I^2 0 and H^2 1 for EE/FE fits; now an error (metafor).
+- escalc: negative cells or ai > n1i gave negative variances; now an error. SMD/ZCOR +-Inf now NaN with the warning.
+- rma: an iteration that ran out returned the unconverged tau^2 silently; now an error.
+- predictRma: se wrong for moderators with a large common value (1.8 % at 1e8); now stable.
+- regtest: a dropped predictor returned the moderator's test as the asymmetry test; now an error.
+- rma (mods as typed array): threw; works.
+- lm influence functions on a glm fit returned NaN, glm ones on an lm fit a TypeError from inside; now clear TypeError.
+- forestPlotData (rma.mh, rma.peto, rma.mv, rma.glmm): studies renumbered and slab ignored; now the fit's labels / input numbers; labels may be given for all studies.
+- metagen dataUsage: seTE 0 was "missing"; now "invalidValue".
+- format of a meta-analysis: heterogeneity dropped when an interval is NaN (k = 2); now shown.

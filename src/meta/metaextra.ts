@@ -504,7 +504,8 @@ function sequenceOf(m: MetaResult | MetapropGlmmResult, subsets: number[][], poo
 /**
  * Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` "common"
  * (default) or "random". One step per study as in meta: omitting a study without weight (an NA estimate or standard
- * error) gives the full fit. Each step is pooled with the method of `m`, as meta: a {@link metabin} fit by
+ * error) gives the full fit. Each step is pooled with the method of `m` and its settings (interval methods, levels, null
+ * effect), as meta: a {@link metapropGlmm} fit is refitted as a GLMM (one study alone: its own logit); a {@link metabin} fit by
  * Mantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are refitted on the studies of the step (before
  * 1.34.0 every step was pooled by the inverse variance).
  * Equivalent to `meta::metainf()` in R.

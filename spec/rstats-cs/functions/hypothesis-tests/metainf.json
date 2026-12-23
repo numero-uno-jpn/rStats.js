@@ -20,7 +20,7 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "MetaResult",
+            "tsType": "MetaResult | MetapropGlmmResult",
             "description": "Meta-analysis result to analyze by leaving out one study at a time.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -247,7 +247,7 @@
             }
           }
         ],
-        "tsSignature": "(m: MetaResult, options?: Omit<MetaCommonOptions, \"studlab\"> & { pooled?: \"common\" | \"random\"; }): MetaInfluenceResult",
+        "tsSignature": "(m: MetaResult | MetapropGlmmResult, options?: Omit<MetaCommonOptions, \"studlab\"> & { pooled?: \"common\" | \"random\"; }): MetaInfluenceResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

@@ -163,6 +163,23 @@ export interface NetmetaResult extends DataUsageResult {
 
 interface Fit { theta: number[]; Lp: Mat; Q: number; w: number[]; B: Mat }
 
+/**
+ * Every pair of arms of a study once, as netmeta: a contrast not given would count as a variance of 0 and a repeated
+ * one twice. Checked on the comparisons as given: one left out afterwards for a missing TE or seTE (or a seTE of 0)
+ * keeps the behaviour of D1346.
+ */
+function checkComparisons(t1: readonly string[], t2: readonly string[], stud: readonly string[]): void {
+  for (const s of new Set(stud)) {
+    const idx = stud.flatMap((x, i) => (x === s ? [i] : []));
+    if (idx.length === 1) continue;
+    const k = new Set(idx.flatMap((i) => [t1[i]!, t2[i]!])).size;
+    if (idx.length !== (k * (k - 1)) / 2 || new Set(idx.map((i) => JSON.stringify([t1[i]!, t2[i]!].sort()))).size !== idx.length)
+      throw new RangeError(`Study '${s}' has a wrong number of comparisons.\n  Please provide data for all treatment comparisons (two-arm: 1; three-arm: 3; four-arm: 6, ...).`);
+  }
+}
+/** Internal: an option key under which netmeta and discomb take comparisons already checked (some left out since) */
+const CHECKED: unique symbol = Symbol("comparisonsChecked");
+
 /** The weights of the contrasts: 1/v for two-arm studies, -L_s[i, j] with L_s = pinv(-P V P / 2) for multi-arm ones. */
 function contrastWeights(v: readonly number[], t1: readonly string[], t2: readonly string[], stud: readonly string[]): number[] {
   const w = new Array<number>(v.length).fill(0);
@@ -170,9 +187,6 @@ function contrastWeights(v: readonly number[], t1: readonly string[], t2: readon
     const idx = stud.map((x, i) => (x === s ? i : -1)).filter((i) => i >= 0);
     if (idx.length === 1) { w[idx[0]!] = 1 / v[idx[0]!]!; continue; }
     const arms = [...new Set(idx.flatMap((i) => [t1[i]!, t2[i]!]))]; const k = arms.length;
-    // every pair of arms once, as netmeta: a missing contrast would count as a variance of 0 and a repeated one twice
-    if (idx.length !== (k * (k - 1)) / 2 || new Set(idx.map((i) => JSON.stringify([t1[i]!, t2[i]!].sort()))).size !== idx.length)
-      throw new RangeError(`Study '${s}' has a wrong number of comparisons.\n  Please provide data for all treatment comparisons (two-arm: 1; three-arm: 3; four-arm: 6, ...).`);
     const V = zeros(k, k); for (const i of idx) { const a = arms.indexOf(t1[i]!), b = arms.indexOf(t2[i]!); V[a]![b] = v[i]!; V[b]![a] = v[i]!; }
     const P = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0) - 1 / k));
     const Ls = pinvSym(mul(mul(P, V), P).map((r) => r.map((x) => -x / 2)));
@@ -269,6 +283,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
   const m = TE.length;
   if (![seTE, treat1, treat2, studlab].every((x) => x.length === m)) throw new RangeError("netmeta: the inputs must have the same length");
   if (m === 0) throw new RangeError(NO_COMPARISONS);
+  if (!(options as { [CHECKED]?: boolean })[CHECKED]) checkComparisons(treat1, treat2, studlab);
   // netmeta's checks of the levels (R's message; R also takes a level of exactly 1, with intervals that are not those of
   // a level of 1, rStats.js refuses it; 1.35.1 P3, experiments/check1351-cnet-probe1.json) and of the preset tau2 (R's
   // tau.preset is tau: a negative tau2 has no R counterpart, its sqrt is NaN, which R takes as tau 0; an error here)
@@ -283,7 +298,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
   const left = Array.from({ length: m }, (_, i) => i).filter((i) => Number.isNaN(TE[i]!) || Number.isNaN(seTE[i]!) || seTE[i] === 0);
   if (left.length > 0) {
     const keep = (x: readonly (number | string)[]) => x.filter((_, i) => !left.includes(i));
-    const r = unreported(() => netmeta(keep(TE) as number[], keep(seTE) as number[], keep(treat1) as string[], keep(treat2) as string[], keep(studlab) as string[], options));
+    const r = unreported(() => netmeta(keep(TE) as number[], keep(seTE) as number[], keep(treat1) as string[], keep(treat2) as string[], keep(studlab) as string[], { ...options, [CHECKED]: true } as NetmetaOptions));
     return reported("netmeta", attachUsage({ ...r, warnings: ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.", ...r.warnings] }, comparisonUsage(TE, seTE)));
   }
   for (let i = 0; i < m; i++) {
@@ -771,12 +786,13 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
   if (TE.length === 0) throw new RangeError(NO_COMPARISONS);
+  if (!(options as { [CHECKED]?: boolean })[CHECKED]) checkComparisons(treat1, treat2, studlab);
   // a comparison with TE or seTE missing (NaN) or seTE 0 is left out with netmeta's warning, as in netmeta (1.35.1 P3,
   // experiments/fuzz1351-tests-Cnet.json: discomb fitted them, its estimates NaN)
   const left = TE.map((_, i) => i).filter((i) => Number.isNaN(TE[i]!) || Number.isNaN(seTE[i]!) || seTE[i] === 0);
   if (left.length > 0) {
     const keep = <T,>(x: readonly T[]): T[] => x.filter((_, i) => !left.includes(i));
-    const r = unreported(() => discomb(keep(TE), keep(seTE), keep(treat1), keep(treat2), keep(studlab), options));
+    const r = unreported(() => discomb(keep(TE), keep(seTE), keep(treat1), keep(treat2), keep(studlab), { ...options, [CHECKED]: true } as DiscombOptions));
     return reported("discomb", attachUsage({ ...r, warnings: ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.", ...r.warnings] }, comparisonUsage(TE, seTE)));
   }
   if (TE.some((t, i) => !(Number.isFinite(t) && seTE[i]! > 0 && Number.isFinite(seTE[i]!)))) throw new RangeError("discomb: TE must be finite and seTE finite and positive");
@@ -841,7 +857,7 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
  */
 export function netcomb(fit: NetmetaResult, options: { /** Treatment label whose component is treated as inactive and omitted from the component estimates. */ inactive?: string; /** Separator used to split combination-treatment labels into component names; default `"+"`. */ sep?: string } = {}): NetcombResult {
   checkOptions(options, NETCOMB_KEYS, "netcomb"); // generated: option-keys.mjs
-  return reported("netcomb", unreported(() => discomb(fit.TE, fit.seTE, fit.treat1, fit.treat2, fit.studlab, options)), fit);
+  return reported("netcomb", unreported(() => discomb(fit.TE, fit.seTE, fit.treat1, fit.treat2, fit.studlab, { ...options, [CHECKED]: true } as DiscombOptions)), fit);
 }
 
 function matrixRank(X: Mat): number {

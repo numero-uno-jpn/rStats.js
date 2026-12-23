@@ -695,8 +695,8 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "default": true,
-                "description": "Drop the tables with no events (or only events) in both groups (default true).",
+                "default": false,
+                "description": "Drop the tables with no events (or only events) in both groups (default false, as metafor).",
                 "conditional": "measure == \"RR\" or measure == \"OR\" or measure == \"RD\" or measure == \"PETO\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -746,7 +746,7 @@
     "details": [
       "The function returns the estimates yi and their sampling variances vi for each study, computed from the arguments required by the chosen measure.",
       "The TSDoc text for measure names six measures (RR, OR, RD, MD, SMD, ZCOR); the choices list also includes PETO, IRR, IRD, PLO, PLN, PR and IRLN, and the stated constraint follows the TSDoc text.",
-      "The amount add defaults to 1/2 and is applied according to to, which defaults to only0; drop00 defaults to true and removes tables with no events, or only events, in both groups.",
+      "The amount add defaults to 1/2 and is applied according to to, which defaults to only0; drop00 defaults to false; when true it removes tables with no events, or only events, in both groups.",
       "For ZCOR the sample sizes ni are required, and correlations must lie between -1 and 1 inclusive.",
       "For MD and SMD both group sizes must exceed 1, and both standard deviations must be non-negative."
     ],

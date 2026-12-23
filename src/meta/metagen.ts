@@ -171,7 +171,7 @@ export interface MetaResult extends DataUsageResult {
   methodRandomCi: "classic" | "HK";
   /** The tau2 interval method used. */
   methodTauCi: "QP" | "J" | "BJ";
-  /** The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use. */
+  /** The confidence level of the pooled intervals (meta's level.ma), which the refits (metainf, metacum, trimfill, metareg) use. */
   levelMa: number;
   /** The level of the prediction interval (`levelPredict`), which the refits of the fit use. */
   levelPredict: number;
@@ -327,7 +327,7 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   // (noTauCi: the steps of metainf and metacum, which report no tau2 interval)
   if (k > 1 && !options.noTauCi) {
     if (methodTauCi === "QP") {
-      const fit = unreported(() => rma(TE as number[], v, { method: methodTau as MetaMethod, level: 100 * level }));
+      const fit = unreported(() => rma(TE as number[], v, { method: methodTau as MetaMethod, level: 100 * level, control: { [LAST_ITERATE]: true } as RmaControl }));
       const row = unreported(() => confintRma(fit, { type: "QP", level: 100 * level })).random.rows[0]!;
       // the whole interval at 0 when Q(0) is below the lower quantile (metafor's NA upper bound; meta reports 0)
       lt = row["ci.lb"]; ut = Number.isFinite(row["ci.ub"]) ? row["ci.ub"] : 0;
