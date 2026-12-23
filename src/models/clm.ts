@@ -649,13 +649,27 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const nRowFor = (combo: readonly string[]): number[] => {
     if (dN === undefined) return [1];
     const nd: DataFrame = {};
+    // a term with a call (log(x), factor(k), I(z*2)): the call is evaluated again on the columns it reads, taken from a
+    // row of the data (for a factor, a row with the combination's level); the columns of terms with a numeric variable
+    // are then set to 0, as their variable is
+    const calls = dN.terms.variables.some((v) => !Object.hasOwn(sub, v));
+    if (calls) for (const [name, column] of Object.entries(sub)) nd[name] = [(column as ArrayLike<never>)[0]!];
     dN.terms.variables.forEach((v, i) => {
       const fv = dN.frame.variables[i];
-      if (fv?.kind === "factor") nd[v] = [combo[nFactors.findIndex((f) => f.name === v)]!];
-      else nd[v] = [0];
+      const level = fv?.kind === "factor" ? combo[nFactors.findIndex((f) => f.name === v)]! : undefined;
+      if (Object.hasOwn(sub, v)) nd[v] = [level ?? 0];
+      else if (fv?.kind === "factor") {
+        const row = fv.codes.indexOf(fv.levels.indexOf(level!));
+        for (const name of rawColumns(parseFormula(`~ ${v}`).rhs!, [])) nd[name] = [(sub[name] as ArrayLike<never>)[row]!];
+      }
     });
     const pm = predictionMatrix(nominalInfo!, nd);
-    const row = dN.terms.intercept ? pm.x[0]! : [1, ...pm.x[0]!];
+    const x = pm.x[0]!.map((value, c) => {
+      const term = dN.assign[c]! - 1;
+      const numeric = calls && term >= 0 && dN.terms.factors.some((f, i) => f[term]! > 0 && dN.frame.variables[i]?.kind !== "factor");
+      return numeric ? 0 : value;
+    });
+    const row = dN.terms.intercept ? x : [1, ...x];
     return nKeep.map((j) => row[j]!);
   };
   const thetaOf = (nRow: readonly number[]): number[] => tJac.map((tr) => nRow.reduce((s, nc, k) => s + nc * tr.reduce((t, v, q) => t + v * alphaSets[k]![q]!, 0), 0));

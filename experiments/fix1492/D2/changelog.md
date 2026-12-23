@@ -10,3 +10,4 @@
 - rqSummary se "rank": with y near 1e-8 or smaller, or x near 1e12, the limits were wrong, of zero width, infinite, or an error; now those of the same data in other units.
 - crr: the full Newton step could diverge and throw "empty Fine-Gray risk set" on data with a finite maximum; the step is halved.
 - crr: time grew as n^4 (45 s at n = 1000); now about 1.5 s.
+- clm: a call in nominal (log(x), factor(k), I()) was an error "object not found", and clmNominalTest gave a NaN row for such a term; now fitted.
