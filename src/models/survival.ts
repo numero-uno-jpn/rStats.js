@@ -64,6 +64,8 @@ export interface SurvdiffOptions {
  * @category Survival analysis
  */
 export interface SurvdiffResult extends DataUsageResult {
+  /** The `rho` of the test's weights S(t-)^rho: 0 the log-rank test, 1 the Peto-Peto modification of Gehan-Wilcoxon */
+  rho: number;
   /** Number of observations per group */
   n: number[];
   /** R's names of the groups, `"group=<label>"`, in the order of the sorted labels */
@@ -385,7 +387,7 @@ export function survdiff(
   const warnings = used.length === 0 ? ["NaNs produced"] : [];
   // (dataUsage, 1.46.0: the rows left out by variable)
   const usage = keptUsage(time.length, keep, [{ name: "time", values: time }, { name: "status", values: status }, { name: "group", values: group, reason: "missingLabel" }]);
-  return reported("survdiff", attachUsage({ n, groups: labels, obs: observed, exp: expected, var: V, chisq, df, pvalue, pValue: pvalue, warnings }, usage));
+  return reported("survdiff", attachUsage({ n, groups: labels, obs: observed, exp: expected, var: V, rho, chisq, df, pvalue, pValue: pvalue, warnings }, usage));
 }
 
 /**
