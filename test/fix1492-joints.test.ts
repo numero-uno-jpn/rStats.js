@@ -92,3 +92,10 @@ describe("R2-6 and K5: fits a function does not take are refused by name", () =>
     expect(() => R.predictionBandData(R.glm("st ~ x", data, { family: "binomial" }) as never, { x: [1] } as never)).toThrow("not a glm fit");
   });
 });
+
+describe("K6: survfit's error for cluster()", () => {
+  it("does not name survfit as taking it", () => {
+    const data = { t: [1, 2, 3, 4], st: [1, 0, 1, 1], g: ["a", "a", "b", "b"] };
+    expect(() => R.survfit("Surv(t, st) ~ g + cluster(g)", data)).toThrow("survfit does not take a cluster() term (coxph and survreg do)");
+  });
+});

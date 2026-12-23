@@ -2,3 +2,4 @@
 - `aov` results (without `Error()`): `predict` on a data frame, `predictionBandData`, `emmeans`, `refGrid`, `emtrends`, `jointTests`, and `drop1`/`step` of a weighted fit refused them (the same calls on the `lm` fit work); `dummyCoef` of an `aov` fit with `contrasts` gave wrong effects. They now give what they give for the `lm` fit.
 - `coxph`, `survreg`, `coxme` with `contrasts`: `survfitCoxph(newdata)`, `survregPredict(newdata)`, `emmeans` and `jointTests` stopped with "the model matrix of newdata has the columns ..."; they now build the matrix with the fit's contrasts.
 - `drop1`, `step`, `stepAIC`, `add1`, `extractAIC`, `predict`: a fit of another kind gave an internal TypeError (or, `extractAIC` of lmer/glmer, two NaN); now an error naming the function and the kind of fit. `predictionBandData` of a glm fit returned NaN limits; now an error.
+- `survfit` with a `cluster()` term: the error named survfit among the functions that take it.

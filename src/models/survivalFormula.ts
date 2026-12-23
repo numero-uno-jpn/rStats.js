@@ -436,6 +436,9 @@ export function survfitGroups(formula: string, data: DataFrame, levels?: LevelsO
     } else if (nd.type === "unary" || nd.type === "paren") walk(nd.arg);
   };
   walk(parsed.rhs);
+  for (const e of exprOf.values()) {
+    if (e.t === "call" && e.fn === "cluster") throw new RangeError("survfit does not take a cluster() term (coxph and survreg do)");
+  }
   const parts = vars.map((name) => {
     const e = exprOf.get(name);
     const lv = e?.t === "call" && e.fn === "strata" ? strataValue(e, data, n, levels) : levelsOf(evalExpr(e ?? { t: "name", v: name }, ctx));

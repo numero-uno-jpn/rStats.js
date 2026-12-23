@@ -555,8 +555,9 @@ function evalCall(e: Extract<Expr, { t: "call" }>, ctx: EvalContext): Value {
     case "ns":
     case "bs":
       return evalSpline(e, label, ctx);
-    case "strata":
     case "cluster":
+      throw new RangeError("cluster() is only allowed as a term of coxph and survreg");
+    case "strata":
     case "Surv":
       throw new RangeError(`${e.fn}() is only allowed as a term of the survival functions (coxph, survfit, survreg)`);
     default:
