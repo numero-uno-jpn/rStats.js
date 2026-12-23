@@ -267,6 +267,11 @@ export interface ClmProblem {
   offset: readonly number[];
   scaleOffset: readonly number[];
   weights: readonly number[];
+  /**
+   * The centres taken out of the columns of S, in their units. With them (alpha, beta) are those of the model divided by
+   * exp(kappa), kappa = sum of centre_t zeta_t, and the offset enters divided by exp(kappa) too
+   */
+  sCentre?: readonly number[];
 }
 
 export interface ClmEvaluation {
@@ -287,6 +292,31 @@ export const clmSizes = (p: ClmProblem): { nA: number; a: number; nN: number; pX
  * Hessian in the parameters (alpha, beta, zeta): η = (θ_i − x_iβ − o_i) / exp(z_iζ + o_si), θ_ij = Σ_c N_ic (Jα_c)_j
  */
 export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives = true): ClmEvaluation {
+  const c = p.sCentre;
+  if (c === undefined || p.offset.every((o) => o === 0)) return evaluateProblem(p, psi, derivatives);
+  // the offset as a column whose coefficient is gamma = exp(-kappa): the derivatives in zeta through it by the chain rule
+  const { nA, pX, pS, total } = clmSizes(p), at = nA + pX;
+  const gamma = Math.exp(-c.reduce((s, v, t) => s + v * psi[at + t]!, 0));
+  const { sCentre: _c, ...rest } = p;
+  void _c;
+  const wide: ClmProblem = { ...rest, X: p.X.map((r, i) => [...r, p.offset[i]!]), offset: p.offset.map(() => 0) };
+  const e = evaluateProblem(wide, [...psi.slice(0, at), gamma, ...psi.slice(at)], derivatives);
+  if (!derivatives) return e;
+  const J = Array.from({ length: total + 1 }, (_, i) => {
+    const row = new Array<number>(total).fill(0);
+    if (i < at) row[i] = 1;
+    else if (i > at) row[i - 1] = 1;
+    else for (let t = 0; t < pS; t++) row[at + t] = -c[t]! * gamma;
+    return row;
+  });
+  const gradient = Array.from({ length: total }, (_, j) => J.reduce((s, r, i) => (r[j] === 0 ? s : s + r[j]! * e.gradient[i]!), 0));
+  const HJ = e.hessian.map((r) => Array.from({ length: total }, (_, j) => J.reduce((s, jr, i) => (jr[j] === 0 ? s : s + r[i]! * jr[j]!), 0)));
+  const hessian = Array.from({ length: total }, (_, k) => Array.from({ length: total }, (_, j) =>
+    J.reduce((s, jr, i) => (jr[k] === 0 ? s : s + jr[k]! * HJ[i]![j]!), 0) + (k >= at && j >= at ? e.gradient[at]! * c[k - at]! * c[j - at]! * gamma : 0)));
+  return { value: e.value, gradient, hessian };
+}
+
+function evaluateProblem(p: ClmProblem, psi: readonly number[], derivatives: boolean): ClmEvaluation {
   const { nA, a, nN, pX, pS, total } = clmSizes(p);
   const m = p.J - 1;
   const g = derivatives ? new Array<number>(total).fill(0) : [];

@@ -3,6 +3,7 @@
 // This implementation is independently derived from those published equations and public numerical output.
 
 // generated: na-normalize.mjs (import)
+import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -816,11 +817,13 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame:
   }
   const fits = tauValues.map((tau) => fitOne(x, y, w, tau, method, maxit, eps));
   const coefficients: Record<string, number | number[]> = {};
-  d.colNames.forEach((name, j) => {
+  const nameWarnings: string[] = [];
+  const columnNames = distinctNames(d.colNames, nameWarnings);
+  columnNames.forEach((name, j) => {
     coefficients[name] = tauValues.length === 1 ? fits[0]!.beta[j]! : fits.map((fit) => fit.beta[j]!);
   });
-  const model: RqModel = { formula, x, y, weights: w, rows: kept.map((i) => d.frame.rows[i]!), columnNames: d.colNames, tau: tauValues, method };
-  const warnings = [...d.warnings];
+  const model: RqModel = { formula, x, y, weights: w, rows: kept.map((i) => d.frame.rows[i]!), columnNames, tau: tauValues, method };
+  const warnings = [...d.warnings, ...nameWarnings];
   if (fits.some((fit) => !fit.converged)) warnings.push("quantile regression did not converge within the iteration limit");
   if (fits.some((fit) => fit.nonunique)) warnings.push(NONUNIQUE);
   // the fitted values and residuals of every row of the model frame, the rows of weight 0 included (as R's rq; before
@@ -1563,8 +1566,17 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     if (model.y.length !== smallModel.y.length || model.weights.some((w, i) => w !== smallModel.weights[i])) {
       throw new RangeError("nested Wald comparison requires the same observations and weights");
     }
-    const omitted = model.columnNames.map((name, i) => ({ name, i })).filter(({ name }) => !smallModel.columnNames.includes(name));
-    if (omitted.length === 0 || smallModel.columnNames.some((name) => !model.columnNames.includes(name))) {
+    // (a column of the small model is the large model's one of its name; where the name stands for another column there, a
+    // level of a factor and a variable of one name, the one with its values)
+    const same = (i: number, j: number): boolean => model.x.every((row, r) => row[i] === smallModel.x[r]![j]);
+    const kept = smallModel.columnNames.map((name, j) => {
+      const i = model.columnNames.indexOf(name);
+      if (i >= 0 && same(i, j)) return i;
+      const other = model.columnNames.findIndex((_, c) => same(c, j));
+      return other >= 0 ? other : i;
+    });
+    const omitted = model.columnNames.map((name, i) => ({ name, i })).filter(({ i }) => !kept.includes(i));
+    if (omitted.length === 0 || kept.some((i) => i < 0)) {
       throw new RangeError("the second model must be a strict nested submodel of the first");
     }
     // the fits' warnings, then anova.rq's own ("n non-positive fis" of its covariance, as summary.rq's)

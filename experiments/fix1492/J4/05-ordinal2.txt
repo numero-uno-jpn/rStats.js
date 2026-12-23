@@ -97,3 +97,5 @@ Warning in update.u(rho) :
 Warning: (2) Model is nearly unidentifiable: very large eigenvalue
  - Rescale variables? 
 In addition: Absolute and relative convergence criteria were met
+## clmm t + 2015 
+[1] "ERROR optimizer nlminb failed to converge"

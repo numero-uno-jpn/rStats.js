@@ -742,11 +742,10 @@ export function betaregPredictRows(fit: BetaregResult, options: BetaregPredictOp
     const build = (rhs: FormulaNode | undefined, names: string[], constant: boolean): number[][] => {
       if (constant || rhs === undefined) return Array.from({ length: nRows }, () => [1]);
       const dd = design({ response: undefined, rhs }, data, { levels: m.factorLevels as Record<string, string[]>, contrasts: m.contrasts, ...predictionState(fit) });
-      const cols = names.map((nm) => dd.colNames.indexOf(nm));
-      if (cols.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
+      if (dd.colNames.length !== names.length || names.some((nm, j) => nm !== dd.colNames[j])) throw new RangeError("newdata does not produce the fitted model matrix columns");
       // a row with a missing value predicts NaN (R's NA; it threw "newdata has missing values" before 1.43.0)
       const out = Array.from({ length: nRows }, () => names.map(() => NaN));
-      dd.frame.rows.forEach((r, k) => { out[r] = cols.map((j) => dd.x[k]![j]!); });
+      dd.frame.rows.forEach((r, k) => { out[r] = dd.x[k]!.slice(); });
       return out;
     };
     const X = build(m.meanRhs as FormulaNode | undefined, fit.meanNames, false);

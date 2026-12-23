@@ -377,7 +377,15 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   // separated data: the likelihood rises towards a limit as some coefficients grow without bound, and the fitted
   // probabilities reach 0 or 1 numerically (glm's test); the maximum does not exist
   const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
-  if (converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON))) {
+  const growing = (): boolean => {
+    // (a probability that small can also be that of an outlying row at a maximum that exists. There one more Newton step
+    // is rounding; on separated data every step moves a linear predictor by about 1)
+    const Hi = spdInverse(cur.Hp);
+    if (Hi === null) return true;
+    const step = Hi.map((row) => -row.reduce((acc, v, r) => acc + v * cur.g[r]!, 0));
+    return xs.some((row) => Array.from({ length: K - 1 }, (_, k) => row.reduce((acc, v, j) => acc + v * step[k * q + j]!, 0)).some((v) => !(Math.abs(v) < 0.1)));
+  };
+  if (converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing()) {
     converged = false;
     warnings.push("fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)");
   } else if (!converged) warnings.push("the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)");
@@ -629,17 +637,16 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
       if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
-        if (raw === null || (typeof raw === "number" && Number.isNaN(raw))) continue;
+        if (raw === null || raw === undefined || (typeof raw === "number" && Number.isNaN(raw))) continue;
         const value = typeof raw === "boolean" ? (raw ? "TRUE" : "FALSE") : String(raw);
         if (!levels.includes(value)) throw new RangeError(`factor ${name} has new level ${value}`);
       }
     }
     const d = design({ response: undefined, rhs: model.rhs }, data, { levels: model.factorLevels, contrasts: model.contrasts, ...predictionState(fit) });
-    const columns = fit.columnNames.map((name) => d.colNames.indexOf(name));
-    if (columns.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
+    if (d.colNames.length !== fit.columnNames.length || fit.columnNames.some((name, j) => name !== d.colNames[j])) throw new RangeError("newdata does not produce the fitted model matrix columns");
     const { centre, exps, kept, intercept, scaledCoef } = model.internal;
     const keptProbs = probabilities(d.x.map((row) => kept.map((j) => {
-      const v = row[columns[j]!]!;
+      const v = row[j]!;
       return j === intercept ? v : ldexp(v - centre[j]!, -exps[j]!);
     })), scaledCoef);
     // one row per row of newdata, NaN where a value is missing (R's NA; the design leaves those rows out, 1.43.0)

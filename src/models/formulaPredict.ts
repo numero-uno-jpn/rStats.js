@@ -119,8 +119,7 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   }
   // the rows of the variables the model uses, not of the first column (experiments/debug144-log.md M2)
   const n = d.rowCount;
-  const pos = d.colNames.map((c) => info.colNames.indexOf(c));
-  if (d.colNames.length !== info.colNames.length || pos.some((p, j) => p !== j)) {
+  if (d.colNames.length !== info.colNames.length || d.colNames.some((c, j) => c !== info.colNames[j])) {
     throw new RangeError(`the model matrix of newdata has the columns ${d.colNames.join(", ")}, not those of the fit (${info.colNames.join(", ")})`);
   }
   const x: number[][] = Array.from({ length: n }, () => new Array<number>(info.colNames.length).fill(NaN));

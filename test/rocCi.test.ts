@@ -35,8 +35,10 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
           });
         }
         if (a.kind !== "coords") setSeed(num(a.seed as string));
-        if (a.kind === "se") return ciSe(r, x as number[] | undefined, common);
-        if (a.kind === "sp") return ciSp(r, x as number[] | undefined, common);
+        // (R's default is seq(0, 1, 0.1), i * 0.1: given here. rStats.js's default is the decimals 0, 0.1, ..., 1 since 1.49.2)
+        const seq = Array.from({ length: 11 }, (_, i) => i * 0.1);
+        if (a.kind === "se") return ciSe(r, (x as number[] | undefined) ?? seq, common);
+        if (a.kind === "sp") return ciSp(r, (x as number[] | undefined) ?? seq, common);
         if (a.kind === "th") {
           return ciThresholds(r, x as string | number[] | undefined, {
             ...common,

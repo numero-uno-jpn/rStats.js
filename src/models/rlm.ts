@@ -3,6 +3,7 @@
 // equations in oracle/rlm-behaviour.md; no MASS or R implementation was used.
 
 // generated: na-normalize.mjs (import)
+import { distinctNames } from "./coefficientNames.js";
 import { naOptions, naVectorized } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { chol, chol2inv } from "../linalg/chol.js";
@@ -847,8 +848,10 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  if (p === 0) throw new Error("model has no coefficients");
  // Reject an aliased design before any robust-start search can discard singular subsets.
  const leastSquaresCoefficients = weightedLeastSquares(x, y, observationWeights);
+ const nameWarnings: string[] = [];
+ const columnNames = distinctNames(d.colNames, nameWarnings);
  const model: RlmModel = {
-   formula, x: allX, y: allY, columnNames: d.colNames, observationWeights: allWeights, wtMethod, psi, scaleEst,
+   formula, x: allX, y: allY, columnNames, observationWeights: allWeights, wtMethod, psi, scaleEst,
    k, a, b, c, k2, rows: d.frame.rows,
  };
  const searchWarnings: string[] = [];
@@ -997,11 +1000,11 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    : exactFit
      ? { stddev: 0, cov: unscaledCovariance(x, observationWeights) }
      : covarianceScale(usedResiduals, scale, x, observationWeights, model, p);
- const warnings = [...(mmSmallC ? ["'c' must be at least 1.548 and has been ignored"] : []), ...d.warnings, ...searchWarnings];
+ const warnings = [...(mmSmallC ? ["'c' must be at least 1.548 and has been ignored"] : []), ...d.warnings, ...nameWarnings, ...searchWarnings];
  if (majorityExactFit) warnings.push("more than half of the observations lie exactly on the fitted line; scale and inference are undefined");
  if (!converged) warnings.push("'rlm' failed to converge in " + maxit + " steps");
  const result: RlmResult = {
-   coefficients: Object.fromEntries(d.colNames.map((name, i) => [name, coefficients[i]!])),
+   coefficients: Object.fromEntries(columnNames.map((name, i) => [name, coefficients[i]!])),
    fittedValues, residuals, robustWeights, workingWeights,
    scale, stddev: covariance.stddev,
    covariance: covariance.cov.times(covariance.stddev),

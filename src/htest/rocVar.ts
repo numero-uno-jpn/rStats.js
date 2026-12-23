@@ -539,7 +539,7 @@ function checkProb(v: number, name: string): void {
  * ```
  *
  * With two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of
- * full AUCs as S10 + S01 / kappa per case (pROC changes `ncontrols` only; so do the other methods here).
+ * full AUCs as S10 + S01 / kappa per case, of paired and of unpaired curves (pROC changes `ncontrols` only; so do the other methods here).
  *
  * @category Hypothesis tests
  */
@@ -597,11 +597,13 @@ export function powerRocTest(
     // a corrected partial AUC of the curve: pROC refuses it as for two curves (its power is from the curve's full AUC
     // otherwise; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
     if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
+    // (the power of one curve is that of its full AUC, as pROC's, which says nothing)
+    if (o.partialAuc != null) w.add("'partialAuc' is ignored with one curve: the power is that of its full AUC");
     // a given power with the curve's sizes: the sample size is computed (with the curve's ratio), as pROC
     // (sizes given replace the curve's; one of the two is completed from kappa)
     const given = o.ncases != null || o.ncontrols != null;
     const n = given || (o.power != null && o.sigLevel !== null) ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
-    return reported("powerRocTest", oneCurve({ kappa: a.controls.length / a.cases.length, ...o, auc: a.auc, ...n }, w));
+    return reported("powerRocTest", oneCurve({ ...o, kappa: o.kappa === undefined ? a.controls.length / a.cases.length : o.kappa, auc: a.auc, ...n }, w));
   }
   if (typeof a === "object" && a !== null && "A1" in a) return reported("powerRocTest", fromParameters(a, (b ?? {}) as PowerRocTestOptions, w));
   return reported("powerRocTest", oneCurve(a as PowerRocTestOptions, w));
@@ -689,6 +691,8 @@ function fromParameters(p: BinormalPairParameters, o: PowerRocTestOptions, w: Wa
   const { target, ncases, ncontrols } = sizesOf({ ...o, auc: 0 }, kappa);
   if (target === "auc") throw new RangeError("one of power, the sizes or sigLevel (null) must be left out to be computed");
   const sig = o.sigLevel ?? 0.05;
+  if (target !== "sig") checkProb(sig, "sigLevel");
+  if (o.power != null) checkProb(o.power, "power");
   const R = target === "n" ? kappa : ncontrols / ncases;
   // 1.47.0 (W3, UNRESOLVED-Croc-2): some but not all of the four limits are an error (pROC's help: all four must be set
   // for a partial AUC). pROC then uses a curve's partial area where both its limits are given and the full area of the
@@ -733,11 +737,13 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   const ncontrols = r1.controls.length;
   // 1.44.3 (W5): a null kappa is a missing value, an error (before: the curves' ratio)
   const kappa = naNumber(o.kappa) ?? ncontrols / ncases;
-  if (Number.isNaN(kappa)) throw new RangeError("'kappa' must be positive");
+  if (!(kappa > 0 && kappa < Infinity)) throw new RangeError("'kappa' must be positive");
   const power = o.power ?? null;
   checkOneUnknownLevel(o);
   const target: "power" | "n" | "sig" = power === null ? "power" : o.sigLevel === null ? "sig" : "n";
   const sig = o.sigLevel ?? 0.05;
+  if (target !== "sig") checkProb(sig, "sigLevel");
+  if (power !== null) checkProb(power, "power");
   const a1 = est(r1);
   const a2 = est(r2);
   // per case: the curves' variances times their number of cases
@@ -746,13 +752,14 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   // a sample size with another allocation than the curves': per case the variance is S10 + S01 / kappa (DeLong's
   // components of the cases and the controls); pROC keeps the curves' ratio, so that kappa changes ncontrols only
   // (the bootstrap, Obuchowski's method and partial AUCs keep the curves' ratio, as pROC)
-  if (target === "n" && kappa !== ncontrols / ncases && v1.method === "delong" && spec === null && pairs !== undefined) {
+  if (target === "n" && kappa !== ncontrols / ncases && v1.method === "delong" && spec === null) {
     const p1 = placements(r1);
     const p2 = placements(r2);
     const per = (a: number[], b: number[], other: number): number => covariance(a, b) / (4 * other * other);
-    const at = (a: { k10: number[]; k01: number[] }, b: { k10: number[]; k01: number[] }): number =>
-      per(a.k10, b.k10, ncontrols) + per(a.k01, b.k01, ncases) / kappa;
-    const s1 = at(p1, p1), s2 = at(p2, p2), s12 = at(p1, p2);
+    // (curves of two samples have no covariance; the second one's sizes stay in their proportion to the first one's)
+    const at = (a: typeof p1, b: typeof p1, r: RocResult): number =>
+      per(a.k10, b.k10, r.controls.length) * (ncases / r.cases.length) + (per(a.k01, b.k01, r.cases.length) * (ncontrols / r.controls.length)) / kappa;
+    const s1 = at(p1, p1, r1), s2 = at(p2, p2, r2), s12 = pairs === undefined ? 0 : at(p1, p2, r1);
     V0 = () => 2 * s1 - 2 * s12;
     VA = () => s1 + s2 - 2 * s12;
   }
