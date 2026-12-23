@@ -142,6 +142,8 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
   // (a slope on a covariate far from 0 beside an intercept: the first row of R T in the place of a coordinate)
   const far = nc === 2 && Math.abs(m) > r[1]![1]!;
   const heldRows = correlation ? 2 : 1;
+  // (beside an effect of standard deviation 0 the other of two has one parameter, not a row of two)
+  const nil = nc === 2 && !correlation ? 2 * NEAR_ZERO * sizeOf(given, target.term, target.row, 1) : -1;
   /** The rows of T that are free, in the units of the basis, and the other terms */
   const tail = [...lower.flatMap((line, i) => (i < heldRows ? [] : line.slice(0, i + 1).map((w) => w * r[i]![i]!))), ...others.map((j) => hat[j]!)];
   /** R T at the coordinates, a polynomial of degree 2 in them, and the number of coordinates it takes */
@@ -159,11 +161,13 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
       T[1]![1] = Math.sqrt((1 - value) * (1 + value)) * e;
       k = 2;
     } else T[0]![0] = value;
-    for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / r[i]![i]!;
-    if (!correlation && far) T[1]![0] = (x[0]! - r[0]![0]! * value) / m;
+    const alone = value <= nil;
+    if (alone) T[1]![1] = x[k++]! / r[1]![1]!;
+    else for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / r[i]![i]!;
+    if (!correlation && !alone && far) T[1]![0] = (x[0]! - r[0]![0]! * value) / m;
     const M = r.map((line, i) => Array.from({ length: nc }, (_, j) => line.reduce((sum, w, q) => (q < i ? sum : sum + w * T[q]![j]!), 0)));
     // (without the difference of large numbers)
-    if (far) M[0] = [x[0]!, m * T[1]![1]!];
+    if (far && !alone) M[0] = [x[0]!, m * T[1]![1]!];
     return { M, k, inside };
   };
   const at = (x: readonly number[], value: number): number[] | undefined => {
@@ -191,6 +195,7 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
     if (far) own[0] = r[0]![0]! * lower[0]![0]! + m * lower[1]![0]!;
     if (nc !== 2) return [own, ...[0.3, 3].map((c) => own.map((v, j) => c * (v || (j % 2 ? 0.1 : 0.3))))];
     const rest = own.slice(2);
+    if (value <= nil) return [Math.hypot(tail[0]!, tail[1]!), 0.1, 1, 4].map((v) => [v, ...rest]);
     return [own, ...[-2, -0.5, 0, 0.5, 2].flatMap((a) => [0.1, 1].map((b) => [a, b, ...rest])), ...(rest.length === 0 ? [] : [own.map((v, j) => (j < 2 ? v : 3 * (v || 0.3)))])];
   };
   // With M = R T and L = M Q its lower triangle, Q a rotation: dL = dM Q + L A for the antisymmetric A that keeps L a triangle
