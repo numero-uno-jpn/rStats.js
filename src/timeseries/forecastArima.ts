@@ -248,7 +248,9 @@ export interface ForecastArimaResult extends ArimaResult {
 /**
  * Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and
  * forecast's innovations variance, AICc and BIC.
- * Equivalent to `forecast::Arima()` in R.
+ * Equivalent to `forecast::Arima()` in R, except for a differenced model of a series far from 0 (a level above
+ * 1000 / sqrt(d + D period) times the size of the differenced series): R's variance then grows with the level, through
+ * the residuals of the first d + D period values, and here it does not depend on it.
  *
  * @param y Numeric time series to fit.
  * @param options See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.
