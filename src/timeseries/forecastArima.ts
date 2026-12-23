@@ -296,7 +296,7 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   // 1e6 about 0: the first is the level / 1000, which beyond a level of 1000 times the steps exceeds an ordinary
   // residual (y + 45000: sigma2 50 for 21), and there are sD of them after a seasonal difference. There the filter runs
   // on the series less its first value (1.49.2, K13)
-  const fitS = unreported(() => arima(c === 1 ? z : z.map((v) => v / c), { [FAR_LEVEL]: 1e3, order, seasonal: { order: seasonal, period: frequency }, frequency, includeMean, method: options.method ?? "CSS-ML", ...(fixed ? { fixed: fixed.map((v) => v / c) } : {}),
+  const fitS = unreported(() => arima(c === 1 ? z : z.map((v) => v / c), { ...({ [FAR_LEVEL]: 1e3 } as object), order, seasonal: { order: seasonal, period: frequency }, frequency, includeMean, method: options.method ?? "CSS-ML", ...(fixed ? { fixed: fixed.map((v) => v / c) } : {}),
     ...(xreg.length ? { xreg, xregNames: names } : {}) }));
   const fit = c === 1 ? fitS : unscaleArima(fitS, c, z);
   const ncoef = fit.coef.length;

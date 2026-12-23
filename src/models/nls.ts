@@ -1099,6 +1099,32 @@ interface ProfilePoint {
   nuisance: number[];
   residuals: number[];
   jacobian: number[][];
+  /** What one more least-squares step of the nuisance parameters would take off the objective (0 at a minimum) */
+  slack: number;
+}
+
+/**
+ * The squared length of the part of the weighted residuals in the span of the Jacobian's columns: the fall of the
+ * objective that the linearised model still promises. The columns are brought to size 1 first, so that derivatives
+ * far from 1 (a base of 1e-220) neither overflow nor vanish.
+ */
+function promisedFall(J: readonly (readonly number[])[], residuals: readonly number[], weights: readonly number[]): number {
+  const basis: number[][] = [], r = residuals.map((v, i) => v * Math.sqrt(weights[i]!));
+  const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((sum, v, i) => sum + v * b[i]!, 0);
+  let fall = 0;
+  for (let j = 0; j < (J[0]?.length ?? 0); j++) {
+    const top = maxOf(J.map(row => Math.abs(row[j]!)));
+    if (top === 0) continue;
+    let v = J.map((row, i) => (row[j]! / top) * Math.sqrt(weights[i]!));
+    const own = Math.sqrt(dot(v, v));
+    for (let pass = 0; pass < 2; pass++) for (const q of basis) { const c = dot(q, v); v = v.map((e, i) => e - c * q[i]!); }
+    const length = Math.sqrt(dot(v, v));
+    if (!(length > 1e-10 * own)) continue;
+    const q = v.map(e => e / length);
+    basis.push(q);
+    fall += dot(q, r) ** 2;
+  }
+  return fall;
 }
 
 /** The rows of positive weight of a fit (those of its estimation): their data, responses, weights and residuals */
@@ -1123,7 +1149,8 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   // the scale of a step in each nuisance parameter: its standard error at the estimate, in its own units
   const nuisanceSe = nuisanceIndices.map(i => {
     const k = fit.parameterNames.indexOf(nonlinearNames[i]!), se = Math.sqrt(fit.covariance[k]![k]!);
-    return se > 0 && Number.isFinite(se) ? se : 1;
+    // (the variance of a parameter near the ends of the range under- or overflows: its own size then, 1.49.2, K9)
+    return se > 0 && Number.isFinite(se) ? se : Math.abs(fit.coefficients[nonlinearNames[i]!]!) || 1;
   });
   const parameters = (): number[] => {
     const full = nonlinearNames.map(name => fit.coefficients[name]!);
@@ -1141,7 +1168,14 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   };
   let current = calculate();
   for (let iteration = 0; iteration < 200 && nuisance.length > 0; iteration++) {
-    const { matrix, rhs } = normalEquations(current.jacobian, current.residuals, est.weights);
+    let { matrix, rhs } = normalEquations(current.jacobian, current.residuals, est.weights);
+    // derivatives whose squares leave the range of the numbers (by b3 = 1e-220 of SSgompertz): the columns over their
+    // largest entry first, or no step could be taken (1.49.2, K9)
+    let units: number[] | undefined;
+    if (matrix.some((row, i) => !(row[i]! >= Number.MIN_VALUE * 2 ** 52 && row[i]! < Infinity))) {
+      units = matrix.map((_, j) => maxOf(current.jacobian.map(row => Math.abs(row[j]!))) || 1);
+      ({ matrix, rhs } = normalEquations(current.jacobian.map(row => row.map((v, j) => v / units![j]!)), current.residuals, est.weights));
+    }
     const scales = matrix.map((row, i) => Math.sqrt(Math.max(row[i]!, Number.MIN_VALUE)));
     const scaled = matrix.map((row, i) => row.map((value, j) => value / (scales[i]! * scales[j]!)));
     const scaledRhs = rhs.map((value, i) => value / scales[i]!);
@@ -1153,7 +1187,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
       let delta: number[];
       try {
         const system = scaled.map((row, i) => row.map((value, j) => value + (i === j ? damping : 0)));
-        delta = solve(system, scaledRhs).map((value, i) => value / scales[i]!);
+        delta = solve(system, scaledRhs).map((value, i) => value / scales[i]! / (units?.[i] ?? 1));
       } catch { continue; }
       const stepNorm = Math.max(0, maxOf(delta.map((value, i) => Math.abs(value) / (nuisanceSe[i]! + Math.abs(nuisance[i]!)))));
       if (stepNorm <= 1e-12) continue;
@@ -1181,11 +1215,33 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   const full = fit.algorithm === "plinear"
     ? evaluateProfiled(fit.expression, est.rows, est.y, est.weights, nonlinearNames, fullValues)
     : evaluate(fit.expression, est.rows, est.y, est.weights, nonlinearNames, fullValues, "default");
-  return { value: fixedValue, objective: full.objective, nuisance, residuals: full.residuals, jacobian: full.jacobian.map(row => [row[fixedIndex]!]), };
+  return { value: fixedValue, objective: full.objective, nuisance, residuals: full.residuals, jacobian: full.jacobian.map(row => [row[fixedIndex]!]),
+    slack: promisedFall(current.jacobian, current.residuals, est.weights) };
+}
+
+/**
+ * One profile endpoint. The search starts the nuisance parameters of each point at those of the last; where that ends
+ * nowhere, or at a point whose nuisance parameters are not at their minimum (the limit would be too narrow), it is made
+ * again with starts moved along the covariance of the estimates, for parameters that are strongly correlated (lrc and
+ * pwr of SSweibull with x in grams). NaN where neither gives a limit that holds (1.49.2, K9).
+ */
+function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number): number {
+  let failure: { error: unknown } | undefined;
+  for (const predict of [false, true]) {
+    try {
+      const endpoint = searchEndpoint(fit, index, direction, target, predict);
+      if (Number.isFinite(endpoint)) return endpoint;
+    } catch (error) {
+      // (the second search only adds limits: its errors leave the answer of the first)
+      if (!predict) failure = { error };
+    }
+  }
+  if (failure !== undefined) throw failure.error;
+  return Number.NaN;
 }
 
 /** Find one profile endpoint by outward bracketing and safeguarded Newton refinement (unit-free, as profilePoint). */
-function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number): number {
+function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number, predict: boolean): number {
   const names = fit.parameterNames.filter(name => name !== ".lin");
   const estimate = fit.coefficients[names[index]!]!;
   const seIndex = fit.parameterNames.indexOf(names[index]!);
@@ -1194,14 +1250,20 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   const nuisanceNames = names.filter((_, i) => i !== index);
   let warm = nuisanceNames.map(name => fit.coefficients[name]!);
   const est = estimationRows(fit);
-  const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: est.residuals, jacobian: [] };
+  const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: est.residuals, jacobian: [], slack: 0 };
   let inside = center, outside: ProfilePoint | undefined;
   let distance = Math.max(se, Math.abs(estimate) * 1e-4);
-  const evaluateAt = (value: number, start: number[]) => profilePoint(fit, index, value, start);
+  // the change of each nuisance estimate per unit of the fixed one, from the covariance of the estimates
+  const slopes = nuisanceNames.map(name => {
+    const slope = fit.covariance[fit.parameterNames.indexOf(name)]![seIndex]! / fit.covariance[seIndex]![seIndex]!;
+    return predict && Number.isFinite(slope) ? slope : 0;
+  });
+  const evaluateAt = (value: number, from: ProfilePoint | { value: number; nuisance: number[] }) =>
+    profilePoint(fit, index, value, from.nuisance.map((v, i) => v + slopes[i]! * (value - from.value)));
   for (let k = 0; k < 60; k++) {
     const candidateValue = estimate + direction * distance;
     try {
-      const candidate = evaluateAt(candidateValue, inside.nuisance);
+      const candidate = evaluateAt(candidateValue, inside);
       if (candidate.objective >= target) { outside = candidate; break; }
       inside = candidate;
       distance *= 1.8;
@@ -1227,21 +1289,29 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
     if (!Number.isFinite(nextT) || !(nextT > innerT && nextT < outerT)) nextT = (innerT + outerT) / 2;
     const nextValue = estimate + direction * nextT;
     try {
-      const trial = evaluateAt(nextValue, current.nuisance);
+      const trial = evaluateAt(nextValue, current);
       if (trial.objective >= target) outerT = nextT;
       else innerT = nextT;
       current = trial;
     } catch {
       outerT = nextT;
-      current = evaluateAt(estimate + direction * ((innerT + outerT) / 2), current.nuisance);
+      current = evaluateAt(estimate + direction * ((innerT + outerT) / 2), current);
     }
   }
   const endpoint = Number.isFinite(rootValue) ? rootValue : estimate + direction * ((innerT + outerT) / 2);
   // Independently verify the endpoint from the original fitted nuisance values.
-  const checked = evaluateAt(endpoint, nuisanceNames.map(name => fit.coefficients[name]!));
+  const checked = evaluateAt(endpoint, { value: estimate, nuisance: nuisanceNames.map(name => fit.coefficients[name]!) });
   // (a near-exact fit has an objective known only to the rounding of the response)
   const allowance = Math.max(2e-8 * target, 1e-6 * (target - fit.deviance), 8 * objectiveNoise(checked.residuals, est.y, est.weights));
   if (!(Math.abs(checked.objective - target) <= allowance)) return Number.NaN;
+  // and the nuisance parameters are at their minimum there: an objective left above it closes the interval too soon
+  if (!(checked.slack <= 1e-3 * (target - fit.deviance) + 8 * objectiveNoise(checked.residuals, est.y, est.weights))) return Number.NaN;
+  // after moved starts, the unmoved one too: where it ends lower, the points found lie on a branch that is not the
+  // profile (a ridge towards an infinite asymptote runs below it)
+  if (predict) {
+    const unmoved = profilePoint(fit, index, endpoint, nuisanceNames.map(name => fit.coefficients[name]!));
+    if (unmoved.objective < target - allowance) return Number.NaN;
+  }
   return endpoint;
 }
 
