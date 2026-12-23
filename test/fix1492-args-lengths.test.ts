@@ -1,7 +1,9 @@
 // Paired and per-observation vectors of different lengths are refused (1.49.2). The places that returned numbers in the
 // sweep of experiments/fix1492/G/lengths.mjs (every vector argument of a valid call of every function, shortened by one).
 import { describe, expect, it } from "vitest";
-import { btm, drop1, genqInterval, lm, loess, loessSmooth, pageTest, step, survfit } from "../src/index.js";
+import { drop1, genqInterval, lm, pageTest, step, survfit } from "../src/index.js";
+import { btm } from "../src/entries/regression.js";
+import { loess, loessSmooth } from "../src/entries/smoothing.js";
 
 const x = [1, 2, 3, 4, 5, 6, 7, 8], y = [2, 1, 4, 3, 6, 5, 8, 9], z = [5, 3, 8, 1, 9, 2, 7, 4];
 const fit = lm("y ~ x + z", { y, x, z });
