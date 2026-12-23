@@ -197,7 +197,7 @@ function anovaOfFit(fit: LmerResult, options: LmerAnovaOptions): LmerAnovaTable 
 }
 
 /** Whether two copies of a data frame hold the same columns and values (NaN equal to NaN) */
-function sameFrame(a: DataFrame, b: DataFrame): boolean {
+export function sameFrame(a: DataFrame, b: DataFrame): boolean {
   const keys = Object.keys(a);
   if (keys.length !== Object.keys(b).length) return false;
   return keys.every((k) => {

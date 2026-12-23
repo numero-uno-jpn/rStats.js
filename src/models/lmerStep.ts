@@ -24,7 +24,7 @@
 //   once no random-effects term is left, the F-test of lm's drop1).
 
 import { lmer, lmerInternals, type LmerOptions, type LmerResult } from "./lmer.js";
-import { lmerAnova } from "./lmerAnova.js";
+import { lmerAnova, sameFrame } from "./lmerAnova.js";
 import { emmeans, emmSummary, contrast } from "./emmeans.js";
 import { deparseFormula, splitBarTerms, termsOf, offsetVariables } from "./formula.js";
 import { expandRandomTerms, fixedPartDesign } from "./mixedStructure.js";
@@ -108,7 +108,9 @@ interface ReducedFit {
 
 /** A linear model on the fit's rows, with its weights and offset (internal) */
 interface LmFit {
+  /** The residual sum of squares of the response divided by 2^exponent */
   rss: number;
+  exponent: number;
   p: number;
   n: number;
   logLik: number;
@@ -119,6 +121,21 @@ function refitInputs(fit: LmerResult): { data: DataFrame; options: LmerOptions }
   const internals = lmerInternals(fit);
   const { start: _s, naAction: _n, ...rest } = internals.options;
   return { data: internals.snapshot, options: { ...rest, subset: fit.rows } };
+}
+
+/**
+ * The reduced model to return, fitted to the data object given with the starting fit's options (naAction, subset), so
+ * that its predictions align with the data and it compares with the starting fit; the refit on the starting fit's rows
+ * where that uses other rows (an eliminated variable had missing values) or the data have changed
+ */
+function finalModel(model: LmerResult, fit: LmerResult): LmerResult {
+  const internals = lmerInternals(fit);
+  if (!sameFrame(internals.data, internals.snapshot)) return model;
+  const { start: _s, ...options } = internals.options;
+  // (lmer keeps naAction out of the fit's options: it is read from the fit)
+  const action = (fit as { naAction?: { type: "omit" | "exclude" } }).naAction?.type;
+  const whole = unreported(() => lmer(model.formula, internals.data, action === undefined ? options : { ...options, naAction: action }));
+  return whole.rows.length === fit.rows.length && whole.rows.every((r, i) => r === fit.rows[i]) ? whole : model;
 }
 
 /** lm of the fixed part `fixedLabels` on the fit's rows (REML or ML log-likelihood as R's logLik.lm) */
@@ -133,7 +150,11 @@ function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[],
   const o = internals.offset ?? new Array<number>(n0).fill(0);
   const keep = w.flatMap((v, i) => (v > 0 ? [i] : []));
   const root = w.map(Math.sqrt);
-  const y = keep.map((i) => root[i]! * (fixedDesign.y![i]! - o[i]!));
+  const unscaled = keep.map((i) => root[i]! * (fixedDesign.y![i]! - o[i]!));
+  // (a response whose squares over- or underflow is divided by a power of 2: the LRT was NaN with a p-value of 1 or 0)
+  const top = unscaled.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  const exponent = top > 2 ** 400 || (top > 0 && top < 2 ** -400) ? Math.floor(Math.log2(top)) : 0;
+  const y = exponent === 0 ? unscaled : unscaled.map((v) => v / 2 ** exponent);
   const x = keep.map((i) => fixedDesign.x[i]!.map((v) => root[i]! * v));
   const n = keep.length;
   const logW = keep.reduce((a, i) => a + Math.log(w[i]!), 0);
@@ -147,8 +168,8 @@ function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[],
     for (let k = 0; k < rank; k++) logDet += 2 * Math.log(Math.abs(q.qr[k]![k]!));
   } else rss = y.reduce((a, v) => a + v * v, 0);
   const nu = reml ? n - rank : n;
-  const crit = (reml ? logDet : 0) + nu * (1 + Math.log((2 * Math.PI * rss) / nu)) - logW;
-  return { rss, p: rank, n, logLik: -crit / 2 };
+  const crit = (reml ? logDet : 0) + nu * (1 + Math.log((2 * Math.PI * rss) / nu) + 2 * exponent * Math.LN2) - logW;
+  return { rss, exponent, p: rank, n, logLik: -crit / 2 };
 }
 
 /** The reduced model with the given random terms (and fixed terms): lmer, or lm when no random term is left */
@@ -594,6 +615,7 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
     }
   }
   const formula = formulaOf(pieces, randomTexts, labels);
+  if (model !== undefined && model !== fit) model = finalModel(model, fit);
   const out: LmerStepResult = { random, fixed, formula, model, messages: [], warnings: [] };
   return reported("lmerStep", inheritUsage(out, [fit]), fit);
 }
@@ -626,15 +648,16 @@ function fixedTestsLm(fit: LmerResult, p: FormulaPieces, labels: readonly string
   return candidates.map((c) => {
     const red = lmOf(fit, p, labels.filter((l) => l !== c), false);
     const df = full.p - red.p;
-    const sumSq = red.rss - full.rss;
-    const F = sumSq / df / (full.rss / dfFull);
+    // (all three models have the same response, so the same exponent; the sums of squares in the units of the data)
+    const squares = (v: number): number => v * 2 ** full.exponent * 2 ** full.exponent;
+    const F = (red.rss - full.rss) / df / (full.rss / dfFull);
     return {
-      sumSq,
+      sumSq: squares(red.rss - full.rss),
       meanSq: NaN,
       numDF: df,
       denDF: dfFull,
-      RSS: red.rss,
-      AIC: red.n * Math.log(red.rss / red.n) + 2 * red.p,
+      RSS: squares(red.rss),
+      AIC: red.n * (Math.log(red.rss / red.n) + 2 * red.exponent * Math.LN2) + 2 * red.p,
       F,
       pValue: pf1(F, df, dfFull, false, false),
     };

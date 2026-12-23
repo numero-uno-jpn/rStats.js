@@ -223,7 +223,10 @@ export function fixedPartDesign(formula: string, data: DataFrame, options: Mixed
   const contrastOptions = options.contrasts === undefined ? {} : { contrasts: options.contrasts };
   // (a generalised model's response may be of any type: the family reads it)
   const responseOptions = generalised ? { anyResponse: true as const } : {};
-  const fixedDesign = design(fixedFormula, data, { ...frameOptions, ...contrastOptions, ...responseOptions, extraVariables: allVariables }, fixedRhs);
+  // (the calls of the random-effects terms and grouping factors, (I(x^2) | g) or (1 | factor(g)), are evaluated too:
+  // without them their columns were "not found" unless the fixed part had the same call)
+  const extraCalls = bars.flatMap((bar) => [bar.lhs, bar.group]).reduce<FormulaNode | undefined>((l, r) => (l === undefined ? r : { type: "binary", op: "+", left: l, right: r }), undefined);
+  const fixedDesign = design(fixedFormula, data, { ...frameOptions, ...contrastOptions, ...responseOptions, extraVariables: allVariables, ...(extraCalls === undefined ? {} : { extraCallsRhs: extraCalls }) }, fixedRhs);
   const variables = [...fixedDesign.terms.variables, ...allVariables.filter((v) => !fixedDesign.terms.variables.includes(v))];
   return { parsed, bars, fixedDesign, variables, frameOptions, responseOptions };
 }
