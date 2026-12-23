@@ -137,7 +137,7 @@ describe("sample size and power",()=>{
         const se=Math.sqrt(n(a.treat)*(1-n(a.treat))/nt+n(a.control)*(1-n(a.control))/nc);
         const e=Math.abs(n(a.treat)-n(a.control)-n(a.delta))/se, alpha=n(a.alpha), side=n(a["sided.test"]);
         // below the margin only the rejection in the direction of superiority (1.49.2)
-        const expected=(n(a.treat)-n(a.control)<n(a.delta)?0:Phi(e-z(1-alpha/side)))+Phi(-e-z(1-alpha/side));
+        const expected=Phi((n(a.treat)-n(a.control)<n(a.delta)?-e:e)-z(1-alpha/side));
         expect(close(Number(result.power),expected),reason.supBinary).toBe(true); known.push(i); console.info(reason.supBinary, `case ${i}`);
       } else {
         for(const [k,v] of Object.entries(val)) {

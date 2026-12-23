@@ -260,6 +260,7 @@ add("free1way.two_obs", () => fw([1, 2], ["a", "b"]));
 
 const PV0 = "a pooled within-group variance of 0 (or no residual df) leaves the test undefined: an error (design rule 1, D0401; R: statistic Inf and p 0, or NaN)";
 const known: Record<string, string> = {
+  "epi.sssupb_power_equal": "D1599 (1.49.2): superiority power on the margin: epiR adds the rejection in the direction of inferiority (0.05 for 0.025)",
   "mc.dunnett.tied_groups": PV0,
   "mc.dunnett.one_const": "1.49.2 (review r3 F1): PMCMRplus gives min(1, 2 P(max T >= |t|)) for the two-sided p-value; rStats.js P(max |T| >= |t|), as multcomp",
   "mc.dunnett.two_groups": "two groups (one comparison): R fails (subscript out of bounds); rStats.js gives the single comparison (proposed difference)",

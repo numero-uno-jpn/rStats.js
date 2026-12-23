@@ -73,9 +73,9 @@ function thrown(c: FuzzCase): string {
     return (e as Error).message;
   }
 }
-/** Superiority power below the margin: epiR's less the rejection in the other direction, Phi(|D - delta| / se - z) */
+/** Superiority power: epiR's less the rejection in the other direction, Phi(|D - delta| / se - z) */
 function otherDirection(c: FuzzCase): boolean {
-  if (!nGiven(c) || !(margin(c) < 0) || !only(c, ["power"])) return false;
+  if (!nGiven(c) || !only(c, ["power"])) return false;
   const js = CALLS[c.fn]!.call(c.input, camelOptions(c.opts, true)) as Any;
   const r = r1(c), t = num1(c.input.treat), k = num1(c.input.control);
   const vt = c.fn === "epi.sssupb" ? t * (1 - t) : num1(c.input.sigma) ** 2;
@@ -120,7 +120,7 @@ const KNOWN: KnownFuzz[] = EPI.flatMap((fn): KnownFuzz[] => [
     ? [{ fn, when: (c: FuzzCase) => !nGiven(c) && margin(c) < 0 && c.r.error === undefined && /Target power is not reachable/.test(thrown(c)), reason: "1.49.2 (review htest-4 P3, r-bug): the true difference beyond the margin on the null side: no size reaches the power; epiR squares the distance and returns one (check: the sign of the distance, rStats.js's error)" }]
     : []),
   ...(fn === "epi.sssupb" || fn === "epi.sssupc"
-    ? [{ fn, when: otherDirection, reason: "1.49.2 (review htest-4 P3, r-bug): superiority power with the difference below the margin: epiR adds the rejection in the direction of inferiority, giving a power near 1 for a much worse treatment (check: n given, epiR's value less Phi(|D - delta| / se - z))" }]
+    ? [{ fn, when: otherDirection, reason: "1.49.2 (review htest-4 P3, r-bug): superiority power: epiR adds the rejection in the direction of inferiority, giving a power near 1 for a much worse treatment and twice alpha on the margin (check: n given, epiR's value less Phi(-(D - delta) / se - z))" }]
     : []),
 ]);
 

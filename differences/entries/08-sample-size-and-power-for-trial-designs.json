@@ -259,8 +259,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`, 1.49.2): epiR returns a finite sample size (with power near 1); rStats.js stops with an error, as for non-inferiority. The superiority power below the margin is that of declaring superiority.",
-        "ja": "- **真の差が帰無の側にあるときの標本サイズ** (`epiSssupb`、`epiSssupc`、`epiSsequb`、`epiSsequc`, 1.49.2): epiR は有限の人数を返します (検出力は 1 に近くなります)。rStats.js は非劣性と同じくエラーにします。マージンより下の優越性の検出力は、優越と結論する確率です。"
+        "en": "- **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`, 1.49.2): epiR returns a finite sample size (with power near 1); rStats.js stops with an error, as for non-inferiority. The superiority power is that of declaring superiority; epiR adds the rejections in the other direction (near 1 for a much worse treatment, twice alpha on the margin).",
+        "ja": "- **真の差が帰無の側にあるときの標本サイズ** (`epiSssupb`、`epiSssupc`、`epiSsequb`、`epiSsequc`, 1.49.2): epiR は有限の人数を返します (検出力は 1 に近くなります)。rStats.js は非劣性と同じくエラーにします。優越性の検出力は、優越と結論する確率です。epiR は反対向きの棄却も加えます (ずっと劣る治療で 1 に近く、マージン上で α の 2 倍)。"
       },
       "functions": [
         "epiSsequb",
