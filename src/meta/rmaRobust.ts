@@ -11,7 +11,8 @@
 import { attachState, stateOf } from "../internal/fitState.js";
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
-import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
+import { designCoordinates, type DesignCoordinates } from "../models/designBasis.js";
+import { checkNewmods, rowsOfGiven } from "../internal/newmods.js";
 import { naOptions, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -127,6 +128,8 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
   let Phi: (i: number, j: number) => number;
   let y: number[], X: number[][], W: (i: number, j: number) => number, C: number[][], beta0: number[], names: string[], btt: number[], level: number, mapBack: (v: number[][], b: number[]) => { beta: number[]; vb: number[][] };
   let k: number;
+  // the coordinates of nearly collinear moderators (a year, its square and its cube)
+  let nearly: DesignCoordinates | undefined;
   if ("model" in fit && fit.model === "rma.mv") {
     const m = rmaMvModel(fit);
     k = m.k; y = m.y; X = m.X; names = fit.names; level = fit.level; btt = fit.btt.map((b) => b - 1);
@@ -142,13 +145,15 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     beta0 = C.map((r) => r.reduce((s, v, j) => s + v * XWy[j]!, 0));
     const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? (i === m.icol ? 1 : 1 / m.xScale[j]!) : i === m.icol ? -m.xRef[j]! / m.xScale[j]! : 0)));
     const c = m.scale;
-    mapBack = (v, b) => ({
+    nearly = m.given === undefined ? undefined : designCoordinates(m.given.rows);
+    mapBack = (v, b) => nearly !== undefined ? { beta: nearly.beta(b).map((z, i) => z * c + (i === m.icol ? m.yRef : 0)), vb: nearly.cov(v).map((r) => r.map((z) => z * c * c)) } : ({
       beta: A.map((r, i) => r.reduce((s, a, j) => s + a * b[j]!, 0) * c + (i === m.icol ? m.yRef : 0)),
       vb: A.map((ra) => A.map((rb) => { let s = 0; for (let a = 0; a < p; a++) for (let q = 0; q < p; q++) s += ra[a]! * v[a]![q]! * rb[q]!; return s * c * c; })),
     });
   } else {
     const f = fit as RmaResult;
-    k = f.yi.length; y = f.yi; X = f.mods; level = f.level;
+    nearly = designCoordinates(f.mods);
+    k = f.yi.length; y = f.yi; X = nearly?.q ?? f.mods; level = f.level;
     names = Array.isArray(f.beta.rowNames) ? f.beta.rowNames : f.beta.rowNames === null ? X[0]!.map((_, j) => String(j + 1)) : [f.beta.rowNames];
     // the user's weights of a weighted fit (the coefficients' weights; 1.35.0), else 1/(vi + tau2)
     const w = f.weights ?? f.vi.map((v) => 1 / (v + f.tau2));
@@ -160,7 +165,7 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     beta0 = C.map((r) => r.reduce((s, v, j) => s + v * X.reduce((t, row, i) => t + row[j]! * w[i]! * y[i]!, 0), 0));
     const hasInt = f.intercept && X.every((r) => r[0] === 1);
     btt = Array.from({ length: p }, (_, j) => j).filter((j) => p === 1 || !hasInt || j !== 0);
-    mapBack = (v, b) => ({ beta: b, vb: v });
+    mapBack = (v, b) => (nearly === undefined ? { beta: b, vb: v } : { beta: nearly.beta(b), vb: nearly.cov(v) });
   }
   if (cluster.length !== k) throw new RangeError(`Length of variable specified via 'cluster' (${cluster.length}) does not match length of data (${k}).`);
   const p = X[0]!.length;
@@ -204,11 +209,13 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     const { beta: bFull, vb: vFull } = { beta, vb };
     const vs = btt.map((i) => btt.map((j) => vFull[i]![j]!)), bs = btt.map((i) => bFull[i]!);
     let Q: number;
-    try { const Vi = inv(vs.map((r, a) => r.map((v, b) => v / (se[btt[a]!]! * se[btt[b]!]!)))); const z = bs.map((b, a) => b / se[btt[a]!]!); Q = z.reduce((s, x, a) => s + x * Vi[a]!.reduce((t, v, b) => t + v * z[b]!, 0), 0); }
+    // (on a basis: where the coefficients tested are the last ones, with which its last ones span the same space)
+    const last = nearly !== undefined && btt.every((j) => j >= p - new Set(btt).size);
+    try { if (last) throw new RangeError("the coordinates of the fit"); const Vi = inv(vs.map((r, a) => r.map((v, b) => v / (se[btt[a]!]! * se[btt[b]!]!)))); const z = bs.map((b, a) => b / se[btt[a]!]!); Q = z.reduce((s, x, a) => s + x * Vi[a]!.reduce((t, v, b) => t + v * z[b]!, 0), 0); }
     catch { const Vi = inv(sub); Q = bb.reduce((s, x, a) => s + x * Vi[a]!.reduce((t, v, b) => t + v * bb[b]!, 0), 0); }
     if (C2) {
       // HTZ: F = (eta - m + 1) / (eta m) Q on (m, eta - m + 1) df (Tipton and Pustejovsky 2015)
-      const eta = C2.htz(btt.map(rowOf));
+      const eta = C2.htz(last ? btt.map((j) => zero.map((_, q) => (q === j ? 1 : 0))) : btt.map(rowOf));
       QM = ((eta - m + 1) / (eta * m)) * Q; QMdf2 = eta - m + 1;
       QMp = pf1(QM, m, QMdf2, false, false);
     } else { QM = Q / m; QMp = pf1(QM, m, df, false, false); }
@@ -221,7 +228,9 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
   // CR2: each linear combination x'beta has its own Satterthwaite degrees of freedom; the function that gives them is
   // kept with the result, for predictRmaMv
   if (C2) attachState(result, "contrastDf", (x: readonly number[]): number =>
-    C2.satterthwaite(zero.map((_, q) => x.reduce((s, v, i) => s + v * Acols[q]![i]!, 0))));
+    C2.satterthwaite(nearly?.row(x) ?? zero.map((_, q) => x.reduce((s, v, i) => s + v * Acols[q]![i]!, 0))));
+  // the covariance in the fit's coordinates, for the predictions of predictRmaMv (that of the coefficients cancels)
+  if (nearly !== undefined) attachState(result, "coordinateCovariance", vbInt);
   return result;
 }
 
@@ -341,7 +350,11 @@ function invertSym(M: Float64Array, n: number): Float64Array {
  * @category Meta-analysis
  */
 export interface PredictRmaMvOptions {
-  /** The moderators of the predictions (one row per prediction, without the intercept column). */
+  /**
+   * The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a
+   * constant column of the moderators to the front or dropped redundant ones, a row with a value for every column given
+   * is read in their order, one with a value for each moderator kept as those; any other is an error.
+   */
   newmods?: readonly number[] | readonly (readonly number[])[];
   /** The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names). */
   tau2Levels?: readonly (number | string)[];
@@ -400,6 +413,10 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   const level = metaforLevel(options.level ?? fit.level);
   const vb = options.robust?.vb ?? fit.vb, beta = options.robust?.beta ?? fit.beta;
   const p = fit.p, hasInt = m.icol === 0;
+  // nearly collinear moderators: the predictions in the fit's coordinates, where their terms do not cancel
+  const nearly = m.given === undefined ? undefined : designCoordinates(m.given.rows);
+  const inside = nearly === undefined ? undefined : options.robust === undefined ? m.given!.C : stateOf<number[][]>(options.robust, "coordinateCovariance");
+  if (nearly !== undefined && inside === undefined) throw new TypeError("predictRmaMv: with nearly collinear moderators 'robust' must be the object robustRma returned, not a copy of it");
   let rows: number[][] = [];
   const warnings = fit.warnings.slice();
   const hasTau = fit.tau2.length > 0, hasGamma = fit.gamma2.length > 0;
@@ -409,7 +426,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   // experiments/fuzz1351-tests-Cmvpost.json: rStats.js refused the first and gave one prediction for the second)
   const fitted = options.newmods === undefined && !(p === 1 && hasInt);
   if (fitted) {
-    rows = m.X.map((r) => r.map((v, j) => v * m.xScale[j]! + m.xRef[j]!));
+    rows = m.given?.rows.map((r) => r.slice()) ?? m.X.map((r) => r.map((v, j) => v * m.xScale[j]! + m.xRef[j]!));
     if (options.tau2Levels !== undefined || options.gamma2Levels !== undefined) warnings.push("Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.");
   } else if (options.newmods === undefined) {
     // (with newmods given one of the levels is enough: test/options134.test.ts, gamma2.levels)
@@ -422,12 +439,11 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     const nm = options.newmods;
     checkNewmods("predictRmaMv", nm);
     const asRows: number[][] = typeof nm[0] === "number" ? (p - (hasInt ? 1 : 0) === 1 ? (nm as readonly number[]).map((v) => [v]) : [Array.from(nm as readonly number[])]) : (nm as readonly (readonly number[])[]).map((r) => Array.from(r));
-    rows = asRows.map((r) => {
+    rows = fit.modsGiven !== undefined ? rowsOfGiven("predictRmaMv", nm, fit.modsGiven, hasInt) : asRows.map((r) => {
       if (r.length === p) return r;
       if (hasInt && r.length === p - 1) return [1, ...r];
       throw new RangeError(`Dimensions of 'newmods' (${r.length}) do not match the number of coefficients (${p - (hasInt ? 1 : 0)}).`);
     });
-    checkDroppedColumns("predictRmaMv", rows, hasInt, fit.warnings);
   }
   if (rows.some((r) => r.some(Number.isNaN))) {
     if (p !== 1 || !hasInt) throw new RangeError("Need to specify 'newmods' argument for a model with moderators.");
@@ -455,8 +471,10 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   };
   const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[], warnings };
   rows.forEach((r, i) => {
-    const pred = r.reduce((s, x, j) => s + x * beta[j]!, 0);
-    let v = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) v += r[a]! * vb[a]![b]! * r[b]!;
+    const z = nearly?.row(r) ?? r, V = inside ?? vb;
+    const pred = nearly === undefined ? r.reduce((s, x, j) => s + x * beta[j]!, 0) : z.reduce((s, x, j) => s + x * m.given!.beta[j]!, 0) * m.scale + (m.icol >= 0 ? m.yRef * r[m.icol]! : 0);
+    let v = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) v += z[a]! * V[a]![b]! * z[b]!;
+    if (nearly !== undefined) v *= m.scale * m.scale;
     const se = Math.sqrt(Math.max(0, v));
     const [t2, tl] = pick(fit.tau2, fit["g.levels"], options.tau2Levels, i);
     const [g2, gl] = pick(fit.gamma2, fit["h.levels"], options.gamma2Levels, i);

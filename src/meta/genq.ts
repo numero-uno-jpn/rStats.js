@@ -20,7 +20,8 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
 
 /**
  * P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0: Ruben's (1962) series sum_k c_k P(chi2_{r + 2k} <= q / beta) with
- * beta = 2 lmin lmax / (lmin + lmax), or Imhof's (1961) integral when the series would be long.
+ * beta = 2 lmin lmax / (lmin + lmax), or, when the series would be long, Imhof's (1961) integral, with up to 8 weights
+ * the numerical inversion of the Laplace transform.
  * Not an R function.
  *
  * @param q0 Threshold for the weighted chi-squared sum.
@@ -59,7 +60,34 @@ export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
       return Math.min(1, Math.max(0, total));
     return imhof(q, lam, 1 / Math.sqrt(sum(lam.map((l) => l * l))));
   }
-  return imhof(q, lam, 1);
+  return r <= 8 ? invertedTransform(q, lam) : imhof(q, lam, 1);
+}
+
+/**
+ * P(sum_j lambda_j chi2_1 <= q) for a few very unequal weights, whose Imhof integrand falls off slowly (as t^(-1 - r/2))
+ * and oscillates: the inverse Laplace transform of prod_j (1 + 2 lambda_j s)^(-1/2) / s at q. Its singularities lie on
+ * the negative real axis, so the midpoint rule on a contour of Talbot's kind about that axis converges geometrically,
+ * whatever the spread of the weights; the contour with 24 points is that of Weideman (2006, SIAM Journal on Numerical
+ * Analysis 44, 2342-2362), good to about 1e-12 for up to 8 weights (with many weights the product grows on it).
+ */
+function invertedTransform(q: number, lam: readonly number[]): number {
+  const n = 24;
+  let total = 0;
+  for (let k = 0; k < n / 2; k++) {
+    // z = s q = n (0.5017 t cot(0.6407 t) - 0.6122 + 0.2645 i t) and dz/dt at the midpoints t > 0
+    const t = ((2 * k + 1) * Math.PI) / n, cot = 1 / Math.tan(0.6407 * t);
+    const re = n * (0.5017 * t * cot - 0.6122), im = n * 0.2645 * t;
+    const dre = n * 0.5017 * (cot - (0.6407 * t) / Math.sin(0.6407 * t) ** 2), dim = n * 0.2645;
+    // exp(z) / z prod (1 + 2 lambda z / q)^(-1/2) by its logarithm
+    let size = re - Math.log(Math.hypot(re, im)), angle = im - Math.atan2(im, re);
+    for (const l of lam) {
+      const a = 1 + (2 * l * re) / q, b = (2 * l * im) / q;
+      size -= 0.5 * Math.log(Math.hypot(a, b));
+      angle -= 0.5 * Math.atan2(b, a);
+    }
+    total += Math.exp(size) * (Math.cos(angle) * dim + Math.sin(angle) * dre);
+  }
+  return Math.min(1, Math.max(0, (2 * total) / n));
 }
 
 /** Imhof's (1961) integral for {@link pWeightedChisq}, over u / `unit`. */

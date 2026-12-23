@@ -6,7 +6,9 @@
 // generated: na-normalize.mjs (import)
 import { requireKind } from "./fitKind.js";
 import { columnBasis, covarianceFromBasis, solveUpper } from "./mixedBasis.js";
-import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
+import { designCoordinates, type DesignCoordinates } from "./designBasis.js";
+import { ownPeak, peaks, varianceGrid } from "../meta/maximaOfGrid.js";
+import { checkNewmods, givenModerators, rowsOfGiven, type GivenModerators } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
 import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
@@ -145,7 +147,11 @@ export interface RmaControl {
    * larger maximum is taken where the likelihood has two (metafor gives the one near its start).
    */
   tau2Init?: number;
-  /** The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). */
+  /**
+   * The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). Without it, a
+   * stop where the log-likelihood is more than 1e-5 below the maximum goes on to the maximum (with estimates in small
+   * units a change of 1e-5 is a large one; metafor stops there).
+   */
   threshold?: number;
   /** The maximum number of iterations (default 100). */
   maxiter?: number;
@@ -283,6 +289,11 @@ export interface RmaResult extends DataUsageResult {
   formulaInfo?: FormulaModelInfo;
   /** The measure of the escalc result given (for the back-transformation of `emmprep` and `emmeans`). R has no such element. */
   escalcMeasure?: EscalcMeasure;
+  /**
+   * The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`
+   * is matched to them. R has no such element.
+   */
+  modsGiven?: GivenModerators;
 }
 /** Options for {@link confintRma}.
  * @category Meta-analysis
@@ -304,8 +315,9 @@ export interface ConfintRmaOptions {
 export interface PredictRmaOptions {
   /**
    * The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value
-   * per prediction for a model with one moderator, and one row for a model with two or more (as metafor). Not the
-   * values of moderators that the fit dropped as redundant (an error).
+   * per prediction for a model with one moderator, and one row for a model with two or more (as metafor). Where the
+   * model moved a constant column of the moderators to the front or dropped redundant ones, a row with a value for every
+   * column given is read in their order, one with a value for each moderator kept as those; any other is an error.
    */
   newmods?: MatrixInput | readonly number[];
   /** The prediction interval: "default" or "riley" (a t critical value on k - p - 1 degrees of freedom). */
@@ -409,7 +421,26 @@ function withUnits<T>(fit: (every: boolean) => T): T {
  * a common value 1e8 made X'WX singular to the solver. Ordinary columns are left as they are (the same results).
  */
 function weightedFit(y: number[], v: number[], X: number[][], tau2: number) {
+  const nearly = coordinatesOf(X);
+  if (nearly !== undefined) return fitIn(nearly, y, v, tau2);
   return withUnits((every) => weightedFitIn(y, v, X, tau2, every));
+}
+/** The coordinates of a nearly collinear model matrix (a year, its square and its cube), kept by the matrix */
+const coordinatesByMatrix = new WeakMap<readonly (readonly number[])[], DesignCoordinates | null>();
+function coordinatesOf(X: readonly (readonly number[])[]): DesignCoordinates | undefined {
+  let c = coordinatesByMatrix.get(X);
+  if (c === undefined) coordinatesByMatrix.set(X, (c = designCoordinates(X) ?? null));
+  return c ?? undefined;
+}
+/** Standard errors and correlations of a covariance matrix */
+function correlations(cov: number[][]): { se: number[]; corr: number[][] } {
+  const se = cov.map((r, i) => Math.sqrt(Math.max(0, r[i]!)));
+  return { se, corr: cov.map((r, i) => r.map((z, j) => z / se[i]! / se[j]!)) };
+}
+/** The weighted fit in the coordinates of a nearly collinear model matrix, expressed on its columns */
+function fitIn(c: DesignCoordinates, y: number[], v: number[], tau2: number): ReturnType<typeof weightedFitCore> {
+  const f = weightedFitCore(y, v, c.q, tau2), cov = c.cov(f.cov);
+  return { ...f, beta: c.beta(f.beta), cov, ...correlations(cov), logLik: f.logLik - c.logDet };
 }
 function weightedFitIn(y: number[], v: number[], X: number[][], tau2: number, every: boolean) {
   const p = X[0]!.length;
@@ -472,6 +503,11 @@ function weightedFits(y: number[], v: number[], X: number[][]): FitAt {
  * (both cancel in b; the covariance is scaled back).
  */
 function userWeightedFit(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[]) {
+  const nearly = coordinatesOf(X);
+  if (nearly !== undefined) {
+    const f = userWeightedFitIn(y, v, nearly.q, tau2, a0, false), cov = nearly.cov(f.cov);
+    return { beta: nearly.beta(f.beta), cov, ...correlations(cov) };
+  }
   return withUnits((every) => userWeightedFitIn(y, v, X, tau2, a0, every));
 }
 function userWeightedFitIn(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[], every: boolean) {
@@ -703,61 +739,48 @@ function sjCrudeStart(y: readonly number[]): number {
 export const LAST_ITERATE: unique symbol = Symbol("lastIterate");
 
 /**
- * The maximum of the likelihood over tau2 >= 0 from its score: 0 and every change of the score's sign from positive to
- * negative on a geometric grid from `low` to `high`, bisected; the one of the largest likelihood. undefined if none is
- * found
+ * The highest maximum of the likelihood over tau2 >= 0, from a grid of values that follows from the variances
+ * ({@link varianceGrid}): each maximum of the grid is refined by bisection of the score. With `at`, a maximum the
+ * scoring steps ended at, only a higher one is returned, and the one near `at` itself only with `short` and where the
+ * log-likelihood at `at` is more than 1e-5 below it: metafor's threshold is an absolute change of tau2, 1e-5, which leaves
+ * ordinary estimates that near to the maximum but not those in small units. Undefined if there is none. The scoring steps end at the maximum near
+ * their start (metafor's too: experiments/fix1492/J10/03-metafor.txt)
  */
-function largestMaximum(score: (t: number) => number, logLik: (t: number) => number, low: number, high: number): number | undefined {
-  const found: number[] = score(0) <= 0 ? [0] : [];
-  const POINTS = 120;
-  let before = 0, positive = score(0) > 0;
-  for (let i = 0; i <= POINTS; i++) {
-    const t = low * (high / low) ** (i / POINTS);
-    const up = score(t) > 0;
-    if (positive && !up) {
-      let lo = before, hi = t;
-      for (let k = 0; k < 200; k++) {
-        const mid = lo + (hi - lo) / 2;
-        if (mid === lo || mid === hi) break;
-        if (score(mid) > 0) lo = mid;
-        else hi = mid;
+function highestMaximum(y: readonly number[], v: readonly number[], X: readonly (readonly number[])[], reml: boolean, sumOfSquares: number, fitAt: FitAt, at?: number, short = false): number | undefined {
+  const grid = varianceGrid(minOf(v), maxOf(v), sumOfSquares);
+  if (grid.length === 1) return undefined;
+  const logLik = profileLikelihood(y, v, X, reml), values = grid.map(logLik);
+  const here = at === undefined ? -Infinity : logLik(at);
+  const own = at === undefined ? undefined : ownPeak(grid, values, at, here);
+  const score = (t: number): number => (reml ? fitAt(t).score : fitAt(t).mlScore);
+  // what a Newton step from `at` would gain, a guess that decides whether the maximum near it is looked for
+  const gain = (): number => {
+    const f = fitAt(at!), s = score(at!) / f.minVariance;
+    return at === 0 && s <= 0 ? 0 : (s * s) / (2 * (reml ? 0.5 * f.traceP2Norm : f.mlInfo));
+  };
+  const flat = at !== undefined && gain() < 1e-7;
+  // (from a flat stretch, where the steps stop too, the grid climbs to a maximum elsewhere: not the one near `at`)
+  const near = at !== undefined && (flat ? own !== undefined && values[own]! > here + 1e-5 : short);
+  let best: number | undefined, top = at === undefined ? here : here + 1e-9 * Math.max(1, Math.abs(here));
+  for (const i of peaks(values)) {
+    if (i === own && !near) continue;
+    let t = grid[i]!;
+    if (i > 0 || score(0) > 0) {
+      let lo = i > 0 && score(t) <= 0 ? grid[i - 1]! : t, hi = lo === t ? (grid[i + 1] ?? t) : t;
+      if (score(lo) > 0 && score(hi) <= 0) {
+        for (let k = 0; k < 200; k++) {
+          const mid = lo + (hi - lo) / 2;
+          if (mid === lo || mid === hi) break;
+          if (score(mid) > 0) lo = mid;
+          else hi = mid;
+        }
+        t = lo + (hi - lo) / 2;
       }
-      found.push(lo + (hi - lo) / 2);
     }
-    before = t;
-    positive = up;
-  }
-  let best: number | undefined, top = -Infinity;
-  for (const t of found) {
     const value = logLik(t);
-    if (value > top) [best, top] = [t, value];
+    if (value > (i === own ? Math.max(top, here + 1e-5) : top)) [best, top] = [t, value];
   }
   return best;
-}
-
-/**
- * A maximum of the likelihood over tau2 higher than the one at `at`, behind a minimum; undefined if there is none. With a
- * few studies of very different precision the likelihood can have two maxima, one often at 0, and the scoring steps end
- * at the one near their start (metafor's too: experiments/fix1492/J10/03-metafor.txt). The likelihood is first looked at
- * on a grid of ratio 2, cheaply; a stop of the iteration a little short of the same maximum (its threshold) is left as
- * it is
- */
-function higherMaximum(y: readonly number[], v: readonly number[], X: readonly (readonly number[])[], reml: boolean, at: number, fitAt: FitAt, spread: number): number | undefined {
-  const low = 1e-2 * minOf(v), high = 100 * (spread + maxOf(v));
-  if (!(low > 0) || !Number.isFinite(high)) return undefined;
-  const logLik = profileLikelihood(y, v, X, reml);
-  const here = logLik(at);
-  // (0 is one of the points: a fit inside may stand below the likelihood at 0)
-  let beyond = logLik(0) > here + 1e-6;
-  for (let t = low; !beyond && t < 2 * high; t *= 2) beyond = logLik(t) > here + 1e-6;
-  if (!beyond) return undefined;
-  const found = largestMaximum((t) => (reml ? fitAt(t).score : fitAt(t).mlScore), (t) => (reml ? fitAt(t).logLik : fitAt(t).mlLogLik), low, high);
-  if (found === undefined || !(logLik(found) > here + 1e-6)) return undefined;
-  // a minimum between the two: otherwise it is the same maximum
-  for (let i = 1; i < 60; i++) if (logLik(at + ((found - at) * i) / 60) < here - 1e-9) return found;
-  const [a, b] = [Math.max(at, low), Math.max(found, low)];
-  for (let i = 1; i < 60; i++) if (logLik(a * (b / a) ** (i / 60)) < here - 1e-9) return found;
-  return undefined;
 }
 
 /** The log-likelihood (ML, or REML up to a constant) of tau2, from the QR decomposition of the weighted columns */
@@ -865,6 +888,9 @@ function tauEstimate(
     threshold = control.threshold ?? 1e-5,
     stepadj = control.stepadj ?? 1;
   if (maxiter <= 1) return tau2;
+  // (a start given by the caller asks for the maximum near it, a threshold for the stop it gives)
+  const highest = (at: number): number | undefined =>
+    control.tau2Init === undefined && maxiter >= 100 ? highestMaximum(y, v, X, method === "REML", raw, fitAt, at, control.threshold === undefined) : undefined;
   for (let i = 0; i < maxiter; i++) {
     const fit = fitAt(tau2);
     const score = method === "REML" ? fit.score : fit.mlScore;
@@ -883,18 +909,16 @@ function tauEstimate(
     const next = Math.max(0, tau2 + step);
     if (!Number.isFinite(next)) return tau2;
     change = Math.abs(next - tau2);
-    if (change < threshold)
-      return control.tau2Init === undefined && (control.maxiter === undefined || (control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) ? higherMaximum(y, v, X, method === "REML", next, fitAt, raw / Math.max(1, df)) ?? next : next;
+    if (change < threshold) return highest(next) ?? next;
     tau2 = next;
   }
   // out of iterations: the scoring steps can jump to and fro over the maximum for ever (0.3 % of small data sets; 1.49.2:
   // the last iterate was taken for the estimate). The largest maximum is then found from the changes of the
-  // sign of the score, unless the caller limits the iterations; else metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
-  // it can never be met. The meta functions' own fits keep the last iterate, LAST_ITERATE)
-  if (change > 1e-10 * tau2 && (control.maxiter === undefined || (control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE])) {
-    const reml = method === "REML";
-    const found = largestMaximum((t) => (reml ? fitAt(t).score : fitAt(t).mlScore), (t) => (reml ? fitAt(t).logLik : fitAt(t).mlLogLik),
-      1e-6 * minOf(v), 100 * (raw / Math.max(1, df) + maxOf(v)));
+  // sign of the score, unless the caller allows fewer iterations than the default; else metafor's error. (A change at the
+  // rounding level of tau2 is convergence too: a threshold below it can never be met. The meta functions' own fits keep
+  // the last iterate, LAST_ITERATE)
+  if (change > 1e-10 * tau2 && maxiter >= 100) {
+    const found = highestMaximum(y, v, X, method === "REML", raw, fitAt);
     if (found !== undefined) return found;
   }
   if (change > 1e-10 * tau2 && !(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");
@@ -938,7 +962,7 @@ export function buildDesign(
   intercept: boolean,
   data?: DataFrame,
   dropFirst = false,
-): { x: number[][]; names: string[]; warnings: string[]; info?: FormulaModelInfo; dropped?: boolean } {
+): { x: number[][]; names: string[]; warnings: string[]; info?: FormulaModelInfo; dropped?: boolean; modsGiven?: GivenModerators } {
   // dropFirst (rma): the redundant columns are dropped before the number of coefficients is compared with k, as
   // metafor's rma.uni (1.34.1, BUG-meta-6: two studies and "~ x + g" with redundant columns fit with EE); rma checks
   // k against the coefficients kept. rma.mv and rma.glmm keep the check on the columns given.
@@ -965,6 +989,9 @@ export function buildDesign(
     if (!dropFirst && rows[0]!.length > k)
       throw new Error("Number of parameters to be estimated is larger than the number of observations.");
     const keep = independentColumnIndices(rows);
+    // (the columns a row of newmods is asked for are those behind the intercept)
+    const first = names[0] === "intrcpt" ? 1 : 0;
+    const modsGiven = givenModerators(names.slice(first), rows, names.map((_, j) => j - first), keep);
     // the formula's information for emmprep (the reference grids of emmeans)
     return {
       x: rows.map((r) => keep.map((j) => r[j]!)),
@@ -972,6 +999,7 @@ export function buildDesign(
       warnings: keep.length < rows[0]!.length ? ["Redundant predictors dropped from the model."] : [],
       info: formulaModelInfo(parsed, d, data),
       dropped: keep.length < rows[0]!.length,
+      ...(modsGiven === undefined ? {} : { modsGiven }),
     };
   } else if (ArrayBuffer.isView(mods)) {
     return buildDesign(k, Array.from(mods as unknown as ArrayLike<number>), intercept, data, dropFirst);
@@ -1033,10 +1061,13 @@ export function buildDesign(
   // (an own column of 1 is the intercept wherever it stands, and comes first, as in metafor:
   // experiments/fix1492/J10/04-order-names.txt)
   const own = intercept ? -1 : (rows[0] ?? []).findIndex((_, j) => rows.every((r) => r[j] === 1));
+  const givenNames = (rows[0] ?? []).map((_, j) => (explicitNames && names[j] ? names[j]! : `column ${j + 1}`));
+  let source = givenNames.map((_, j) => j);
   if (own > 0) {
     if (!explicitNames) names = rows[0]!.map((_, j) => `.${j + 1}`);
     const first = <T>(v: readonly T[]): T[] => [v[own]!, ...v.filter((_, j) => j !== own)];
     rows = rows.map(first);
+    source = first(source);
     names = ["intrcpt", ...first(names).slice(1)];
     explicitNames = true;
   }
@@ -1048,11 +1079,13 @@ export function buildDesign(
   if (intercept || coerced) {
     rows = rows.map((r) => [1, ...r]);
     names = ["intrcpt", ...names];
+    source = [-1, ...source];
   }
   if (!dropFirst && rows[0]!.length > k)
     throw new Error("Number of parameters to be estimated is larger than the number of observations.");
   const keep = independentColumnIndices(rows),
     dropped = keep.length < rows[0]!.length;
+  const modsGiven = givenModerators(givenNames, rows, source, keep);
   if (dropped && !explicitNames && rawModeratorCount > 0) {
     for (let j = 0; j < keep.length; j++)
       if (keep[j] !== 0 || !intercept) {
@@ -1067,6 +1100,7 @@ export function buildDesign(
       ...(coerced ? ["Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."] : []),
       ...(keep.length < rows[0]!.length ? ["Redundant predictors dropped from the model."] : []),
     ],
+    ...(modsGiven === undefined ? {} : { modsGiven }),
   };
 }
 
@@ -1460,8 +1494,12 @@ export function rmaMeasureOf(fit: object): EscalcMeasure | undefined {
   return typeof m === "string" ? (m as EscalcMeasure) : undefined;
 }
 
-/** The fit with its moderators' formula information kept (emmprep), when the moderators were a formula. */
-export function withFormula<T extends object>(built: { info?: FormulaModelInfo; dropped?: boolean }, fit: T): T {
+/**
+ * The fit with its moderators' formula information kept (emmprep), when the moderators were a formula, and the record of
+ * the columns given where the model moved or dropped some
+ */
+export function withFormula<T extends object>(built: { info?: FormulaModelInfo; dropped?: boolean; modsGiven?: GivenModerators }, fit: T): T {
+  if (built.modsGiven !== undefined) (fit as { modsGiven?: GivenModerators }).modsGiven = built.modsGiven;
   return built.info !== undefined && !built.dropped ? attachFormulaInfo(fit, built.info) : fit;
 }
 
@@ -1623,8 +1661,14 @@ export function rma(
     // z' R^-1 z with the correlations of the coefficients (the same as b' C^-1 b; in range where C is not; log 110)
     const z = stat.slice(start),
       c = est.corr.slice(start).map((row) => row.slice(start));
+    const nearly = coordinatesOf(X);
     try {
-      qm = dot(z, solve(c, z));
+      if (nearly !== undefined) {
+        // (all the coefficients, or all behind the intercept: the statistic of the coordinates' coefficients)
+        const g = userWeights === null ? weightedFit(y, v, nearly.q, tau2) : userWeightedFit(y, v, nearly.q, tau2, userWeights);
+        const b = g.beta.slice(start);
+        qm = dot(b, solve(g.cov.slice(start).map((row) => row.slice(start)), b)) / kh;
+      } else qm = dot(z, solve(c, z));
     } catch {
       qm = NaN;
     }
@@ -1926,18 +1970,19 @@ export function predictRma(
     checkNewmods("predictRma", n);
     // 1.44.3 (K1): a vector is one value per prediction for a model of one moderator, and one row (the values of the
     // moderators) for two or more, as metafor; each element became a row [1, z] before, wrong for two or more moderators
-    if (n.length > 0 && typeof n[0] === "number" && p - (object.intercept ? 1 : 0) > 1) rows = [Array.from(n as readonly number[])];
+    if (object.modsGiven !== undefined) rows = rowsOfGiven("predictRma", n as readonly (readonly number[])[], object.modsGiven, object.intercept);
+    else if (n.length > 0 && typeof n[0] === "number" && p - (object.intercept ? 1 : 0) > 1) rows = [Array.from(n as readonly number[])];
     else if (n.length > 0 && typeof n[0] === "number")
       rows = Array.from(n as readonly number[], (z) => (object.intercept ? [1, z] : [z]));
     else rows = Array.from(n as MatrixInput, (r) => Array.from(r));
-    if (rows.some((r) => r.length === p - (object.intercept ? 1 : 0)))
+    if (object.modsGiven === undefined && rows.some((r) => r.length === p - (object.intercept ? 1 : 0)))
       rows = rows.map((r) => (object.intercept ? [1, ...r] : r));
     if (rows.some((r) => r.length !== p)) throw new RangeError("newmods has the wrong number of columns");
-    checkDroppedColumns("predictRma", rows, object.intercept, object.warnings);
   }
   const beta = object.beta.rows.map((r) => r[0]!);
-  const pred = rows.map((r) => dot(r, beta));
-  const se = predictionSe(object, rows);
+  const nearly = predictionIn(object, rows);
+  const pred = nearly?.pred ?? rows.map((r) => dot(r, beta));
+  const se = nearly?.se ?? predictionSe(object, rows);
   const crit = object.test === "z" ? qnorm(1 - alpha / 2) : qt(1 - alpha / 2, object.k - p);
   // Riley's t on k - p - 1 df, at least 1, as metafor (1.34.1, BUG-meta-12: NaN limits with k - p - 1 = 0)
   const piCrit = options.predtype === "riley" ? qt(1 - alpha / 2, Math.max(1, object.k - p - 1)) : crit;
@@ -1951,6 +1996,20 @@ export function predictRma(
     "pi.ub": scalar(pred.map((z, i) => z + piCrit * piScale[i]!)),
     warnings: object.warnings.slice(),
   }, [object]);
+}
+
+/**
+ * The predictions at the rows x and their standard errors in the coordinates of a nearly collinear model matrix (a year,
+ * its square and its cube), where the terms of the sums do not cancel; undefined for any other fit
+ */
+function predictionIn(object: RmaResult, rows: number[][]): { pred: number[]; se: number[] } | undefined {
+  const c = coordinatesOf(object.mods), k = object.yi.length, p = object.mods[0]!.length;
+  if (c === undefined || extremeEffectScale(object.yi, object.vi.map(Math.sqrt)) !== 1) return undefined;
+  const base = weightedFit(object.yi, object.vi, c.q, object.tau2);
+  const f = object.weights === null ? base : userWeightedFit(object.yi, object.vi, c.q, object.tau2, object.weights);
+  const kh = object.test === "knha" && k > p ? base.qe / (k - p) : 1;
+  const z = rows.map((r) => c.row(r));
+  return { pred: z.map((r) => dot(r, f.beta)), se: z.map((r) => Math.sqrt(Math.max(0, kh * dot(r, matVec(f.cov, r))))) };
 }
 
 /**

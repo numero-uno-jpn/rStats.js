@@ -48,7 +48,7 @@
                 "type": "numeric-vector-or-rows",
                 "required": false,
                 "tsType": "readonly (readonly number[])[] | readonly number[]",
-                "description": "The moderators of the predictions (one row per prediction, without the intercept column).",
+                "description": "The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a\nconstant column of the moderators to the front or dropped redundant ones, a row with a value for every column given\nis read in their order, one with a value for each moderator kept as those; any other is an error.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -650,6 +650,7 @@
     "tests": [
       "test/cs145Lib.test.ts",
       "test/fix1492-review-meta.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/meta127.test.ts",
       "test/options134.test.ts",

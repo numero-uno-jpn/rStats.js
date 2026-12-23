@@ -62,23 +62,51 @@ export function gaussHermite(n: number): { x: number[]; w: number[] } {
 }
 
 /**
+ * The mode of g(b) = log P(X = x | eta + b) - b^2 / (2 t2), which is concave, by Newton's steps; where they do not settle
+ * (the variance of X falls off away from its middle, so that a full step can overshoot and come back for ever), by
+ * Newton's steps kept in a bracket. The score of the density is x - E(X), so the mode lies between t2 (x - hi) and
+ * t2 (x - lo).
+ */
+function modeOfIntegrand(m: TableMargins, eta: number, t2: number): number {
+  const at = (b: number): { g1: number; step: number } => {
+    const d = logDensity(m, eta + b), g1 = d.d1 - b / t2;
+    return { g1, step: g1 / (d.d2 - 1 / t2) };
+  };
+  let b = 0, step = Infinity;
+  for (let it = 0; it < 100; it++) {
+    ({ step } = at(b));
+    b -= step;
+    if (Math.abs(step) <= 1e-14 * Math.max(1, Math.abs(b))) return b;
+  }
+  // (steps that go to and fro at the level of rounding have settled too)
+  if (Math.abs(step) <= 1e-10 * Math.max(1, Math.abs(b))) return b;
+  let lo = t2 * (m.x - m.hi), hi = t2 * (m.x - m.lo);
+  b = (lo + hi) / 2;
+  for (let it = 0; it < 2000; it++) {
+    const { g1, step: s } = at(b);
+    if (g1 > 0) lo = b;
+    else if (g1 < 0) hi = b;
+    else return b;
+    // a step that leaves the bracket, or does not halve the last one, is replaced by its middle
+    let next = b - s;
+    if (!(next > lo && next < hi) || Math.abs(s) > 0.5 * Math.abs(step)) next = lo + (hi - lo) / 2;
+    step = next - b;
+    b = next;
+    if (Math.abs(step) <= 1e-14 * Math.max(1, Math.abs(b))) break;
+  }
+  return b;
+}
+
+/**
  * log of the integral over b ~ N(0, tau2) of P(X = x | log odds ratio eta + b), by adaptive Gauss-Hermite quadrature
- * centred at the mode of the integrand with its curvature (to about 1e-13 relative with 40 nodes for these smooth,
- * log-concave integrands), and its derivatives in eta and in tau (numerically stable at tau = 0, where it is the
- * density itself).
+ * centred at the mode of the integrand with its curvature (with 40 nodes to about 1e-13 up to tau = 1, 1e-7 at 2 and
+ * only 1e-2 at 16, where the integrand is a normal density cut off on one side: {@link logIntegratedWide}). At tau = 0
+ * it is the density itself.
  */
 export function logIntegrated(m: TableMargins, eta: number, tau: number, nodes = 40): number {
   if (tau === 0) return logDensity(m, eta).ll;
-  // the mode of g(b) = log P(x | eta + b) - b^2 / (2 tau^2) by Newton (concave)
-  let b = 0;
   const t2 = tau * tau;
-  for (let it = 0; it < 100; it++) {
-    const d = logDensity(m, eta + b);
-    const g1 = d.d1 - b / t2, g2 = d.d2 - 1 / t2;
-    const step = g1 / g2;
-    b -= step;
-    if (Math.abs(step) <= 1e-14 * Math.max(1, Math.abs(b))) break;
-  }
+  const b = modeOfIntegrand(m, eta, t2);
   const curv = -(logDensity(m, eta + b).d2 - 1 / t2);
   const s = Math.sqrt(2 / curv);
   const { x, w } = gaussHermite(nodes);
@@ -87,4 +115,28 @@ export function logIntegrated(m: TableMargins, eta: number, tau: number, nodes =
   let sum = 0;
   vals.forEach((v, i) => { sum += w[i]! * Math.exp(v - mx); });
   return mx + Math.log(sum) + Math.log(s) - 0.5 * Math.log(2 * Math.PI * t2);
+}
+
+/**
+ * The same integral by the trapezoid rule, exact to rounding for every tau. The generating polynomial of the
+ * hypergeometric distribution has real roots only, so the density is analytic in b up to pi off the real axis, and the
+ * error of the rule falls off as exp(-2 pi d / h) for a strip of half-width d: a step h of 0.4, or half a
+ * standard deviation of the integrand at its mode where that is less, is enough. The terms are added from the mode
+ * outwards until they no longer count (the integrand is log-concave).
+ */
+export function logIntegratedWide(m: TableMargins, eta: number, tau: number): number {
+  if (tau === 0) return logDensity(m, eta).ll;
+  const t2 = tau * tau;
+  const b = modeOfIntegrand(m, eta, t2);
+  const g = (u: number): number => logDensity(m, eta + u).ll - (u * u) / (2 * t2);
+  const h = Math.min(0.4, 0.5 / Math.sqrt(1 / t2 - logDensity(m, eta + b).d2));
+  const top = g(b);
+  let sum = 1;
+  for (const side of [-1, 1])
+    for (let i = 1; ; i++) {
+      const term = Math.exp(g(b + side * i * h) - top);
+      sum += term;
+      if (!(term > 1e-18)) break;
+    }
+  return top + Math.log(sum) + Math.log(h) - 0.5 * Math.log(2 * Math.PI * t2);
 }

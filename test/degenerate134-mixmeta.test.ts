@@ -63,8 +63,6 @@ const KNOWN: Record<string, string> = {
   "rma.vi0 HE": "a sampling variance of 0: metafor fits REML and HE with a warning (QE NA), rStats.js throws for every random-effects estimator (proposed entry, X3)",
   "rma.two PM": "PM: R's uniroot stops at eps^0.25, rStats.js solves Q(tau2) = k - p exactly (0.005 here, in closed form) (D0666)",
   "rma.equal_vi PM": "PM: R's uniroot stops at eps^0.25, rStats.js solves Q(tau2) = k - p exactly (0.003 here, in closed form) (D0666)",
-  "meta.metaprop_zero": "the GLMM with no events: no finite estimate; R returns -26 (separation), rStats.js's glmer throws \"Response is constant\"",
-  "meta.metaprop_all": "the GLMM with only events: no finite estimate; R returns 26, rStats.js throws",
   "meta.metacor_one": "a correlation of 1 (ZCOR): R pools to Inf, rStats.js throws (it had left the study out silently; X3)",
   "meta.metacor_n3": "n = 3 with ZCOR: the variance 1 / (n - 3) is infinite, R gives the study no weight, rStats.js throws (n must exceed 3)",
 };

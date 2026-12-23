@@ -23,7 +23,7 @@ import { optim } from "../optim/optim.js";
 import { checkChoice } from "../internal/choice.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
-import { logDensity, logIntegrated, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
+import { logDensity, logIntegrated, logIntegratedWide, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
 import type { RmaCorrectionTo } from "./rmaMh.js";
 import { maxOf } from "../internal/extremes.js";
 import { attachUsage, studyUsage } from "../internal/dataUsage.js";
@@ -299,8 +299,32 @@ function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
   const XWX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r, i) => s + r[a]! * w[i]! * r[b]!, 0)));
   const XWt = Array.from({ length: p }, (_, a) => X.reduce((s, r, i) => s + r[a]! * w[i]! * theta[i]!, 0));
   let q = theta.reduce((s, t, i) => s + w[i]! * t * t, 0);
-  if (p > 0) { const C = invert(XWX); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) q -= XWt[a]! * C[a]![b]! * XWt[b]!; }
+  if (p > 0) {
+    let C: number[][];
+    try {
+      C = invert(XWX);
+    } catch {
+      return residualSquares(theta, w, X);
+    } for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) q -= XWt[a]! * C[a]![b]! * XWt[b]!; }
   return q;
+}
+
+/**
+ * The same where the tables of positive weight do not identify every coefficient (their columns are collinear): the
+ * weighted residual sum of squares, with a column that adds nothing to those before it left out
+ */
+function residualSquares(theta: readonly number[], w: readonly number[], X: readonly (readonly number[])[]): number {
+  const root = w.map(Math.sqrt), basis: number[][] = [];
+  const left = (v: number[]): number[] => {
+    let r = v;
+    for (let pass = 0; pass < 2; pass++) for (const b of basis) { const c = b.reduce((s, z, i) => s + z * r[i]!, 0); r = r.map((z, i) => z - c * b[i]!); }
+    return r;
+  };
+  X[0]!.forEach((_, j) => {
+    const v = X.map((row, i) => row[j]! * root[i]!), r = left(v), n = Math.hypot(...r);
+    if (n > 1e-9 * Math.hypot(...v)) basis.push(r.map((z) => z / n));
+  });
+  return left(theta.map((t, i) => t * root[i]!)).reduce((s, z) => s + z * z, 0);
 }
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
@@ -625,6 +649,11 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   // ML model", experiment 6)
   if (T.every((t) => t.x === t.lo) || T.every((t) => t.x === t.hi)) throw new RangeError("Cannot fit FE model: the first cell of every table is at the end of its range (the odds ratio is 0 or Inf).");
   const ee = newtonEE(X);
+  // (nor is there one where the moderators separate the tables of the lower end from those of the upper end; the message
+  // was "singular matrix")
+  if (ee.cov.some((r) => r.some(Number.isNaN)) && T.every((t) => t.x === t.lo || t.x === t.hi)) {
+    throw new RangeError("Cannot fit FE model: the moderators separate the tables whose first cell is at the lower end of its range from those at the upper end (a coefficient is infinite).");
+  }
   // the saturated model study by study: the conditional MLE of each table's log odds ratio and its information
   // Var(X | theta); a table whose first cell is at the end of its support has its MLE at -+Inf, where its
   // log-likelihood is 0 and its term of the Wald statistic, theta^2 Var, tends to 0 (weight 0)
@@ -645,9 +674,10 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   const QEW = waldDiagonal(th, wt, X);
   if (method === "EE") return { beta: ee.beta, vb: ee.cov, tau2: 0, ll: ee.ll, llEE: ee.ll, llSat: sat.ll, QEW };
   // random effects: maximise sum log int over (beta, tau) by BFGS, then Newton polish with the numerical Hessian
+  let integral = logIntegrated;
   const negll = (par: number[]): number => {
     const tau = Math.abs(par[p]!); let s = 0;
-    for (let i = 0; i < k; i++) s += logIntegrated(T[i]!, eta(par, i), tau);
+    for (let i = 0; i < k; i++) s += integral(T[i]!, eta(par, i), tau);
     return -s;
   };
   const bfgs = (from: number[]) => unreported(() => optim(from, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
@@ -673,20 +703,27 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   // short (the slope depended on the moderator's origin by 0.07 standard errors): the maximum is sought again for the
   // columns centred and scaled, and taken where it is higher
   const one = X[0]!.map((_, j) => X.every((r) => r[j] === 1)).indexOf(true);
-  if (one >= 0 && p > 1) {
-    const mean = X[0]!.map((_, j) => (j === one ? 0 : X.reduce((s, r) => s + r[j]!, 0) / k));
-    const sd = X[0]!.map((_, j) => (j === one ? 1 : Math.hypot(...X.map((r) => r[j]! - mean[j]!)) / Math.sqrt(k) || 1));
-    // gamma (the coefficients of the centred and scaled columns, then tau) to (beta, tau) and back
-    const toBeta = (g: number[]): number[] =>
-      g.map((v, j) => (j === p ? v : j === one ? v - g.reduce((s, x, q) => s + (q === one || q === p ? 0 : (mean[q]! / sd[q]!) * x), 0) : v / sd[j]!));
-    const toGamma = (b: number[]): number[] =>
-      b.map((v, j) => (j === p ? v : j === one ? v + b.reduce((s, x, q) => s + (q === one || q === p ? 0 : mean[q]! * x), 0) : v * sd[j]!));
+  const mean = X[0]!.map((_, j) => (one < 0 || j === one ? 0 : X.reduce((s, r) => s + r[j]!, 0) / k));
+  const sd = X[0]!.map((_, j) => (one < 0 || j === one ? 1 : Math.hypot(...X.map((r) => r[j]! - mean[j]!)) / Math.sqrt(k) || 1));
+  // gamma (the coefficients of the centred and scaled columns, then tau) to (beta, tau) and back
+  const toBeta = (g: number[]): number[] =>
+    g.map((v, j) => (j === p ? v : j === one ? v - g.reduce((s, x, q) => s + (q === one || q === p ? 0 : (mean[q]! / sd[q]!) * x), 0) : v / sd[j]!));
+  const toGamma = (b: number[]): number[] =>
+    b.map((v, j) => (j === p ? v : j === one ? v + b.reduce((s, x, q) => s + (q === one || q === p ? 0 : mean[q]! * x), 0) : v * sd[j]!));
+  const centredSearch = (): void => {
     let g = toGamma(par);
     for (let round = 0; round < 3; round++) {
       g = unreported(() => optim(g, (x) => negll(toBeta(x)), { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } })).par.slice();
     }
     const again = toBeta(g), before = negll(par);
     if (negll(again) < before - 1e-8 * Math.max(1, Math.abs(before))) par = again;
+  };
+  if (one >= 0 && p > 1) centredSearch();
+  // the Gauss-Hermite rule loses digits for a wide random effect: the maximum is sought again, and the Hessian below
+  // taken, with the integral that is exact there
+  if (Math.abs(par[p]!) > 1.5) {
+    integral = logIntegratedWide;
+    centredSearch();
   }
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];
@@ -703,14 +740,17 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   };
   const tau = Math.abs(par[p]!);
   // the standard errors from the Hessian in (beta, tau2); at tau2 near 0 (below 1e-4, as metafor) in beta alone
-  let vb: number[][];
-  if (tau * tau < 1e-4) {
-    const fb = (bb: number[]): number => negll([...bb, tau]);
-    vb = invert(hessian(fb, par.slice(0, p)));
-  } else {
-    const f2 = (q: number[]): number => negll([...q.slice(0, p), Math.sqrt(Math.max(0, q[p]!))]);
-    const Hm = hessian(f2, [...par.slice(0, p), tau * tau]);
-    vb = invert(Hm).slice(0, p).map((r) => r.slice(0, p));
+  // (with a moderator whose mean is far from 0 the differences are taken for the centred and scaled columns: in the
+  // coordinates given their rounding is magnified)
+  const far = mean.some((v, j) => Math.abs(v) > 2 * sd[j]!);
+  const at = (far ? toGamma(par) : par).slice(0, p);
+  const f2 = (q: number[]): number => { const full = [...q.slice(0, p), q.length > p ? Math.sqrt(Math.max(0, q[p]!)) : tau]; return negll(far ? toBeta(full) : full); };
+  let vb = tau * tau < 1e-4 ? invert(hessian(f2, at)) : invert(hessian(f2, [...at, tau * tau])).slice(0, p).map((r) => r.slice(0, p));
+  if (far) {
+    // beta = A gamma
+    const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 / sd[j]! : i === one ? -mean[j]! / sd[j]! : 0)));
+    const V = vb;
+    vb = A.map((ra) => A.map((rb) => ra.reduce((s, a, i) => s + (a === 0 ? 0 : a * rb.reduce((t, b, j) => t + V[i]![j]! * b, 0)), 0)));
   }
   return { beta: par.slice(0, p), vb, tau2: tau * tau, ll: -negll(par), llEE: ee.ll, llSat: sat.ll, QEW };
 }

@@ -231,7 +231,7 @@
                     "required": false,
                     "tsType": "number",
                     "default": 0.00001,
-                    "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+                    "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). Without it, a\nstop where the log-likelihood is more than 1e-5 below the maximum goes on to the maximum (with estimates in small\nunits a change of 1e-5 is a large one; metafor stops there).",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
@@ -592,7 +592,7 @@
                     "required": false,
                     "tsType": "number",
                     "default": 0.00001,
-                    "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+                    "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). Without it, a\nstop where the log-likelihood is more than 1e-5 below the maximum goes on to the maximum (with estimates in small\nunits a change of 1e-5 is a large one; metafor stops there).",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
@@ -1209,6 +1209,20 @@
         "type": "string",
         "tsType": "EscalcMeasure",
         "description": "The measure of the escalc result given (for the back-transformation of `emmprep` and `emmeans`). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "modsGiven",
+        "type": "typescript-type",
+        "tsType": "GivenModerators",
+        "description": "The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`\nis matched to them. R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -2073,6 +2087,9 @@
       "test/fix1492-meta2-zerov.test.ts",
       "test/fix1492-metareg.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-format.test.ts",
+      "test/fix1492-review-plot.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatB2146-stage3.test.ts",
