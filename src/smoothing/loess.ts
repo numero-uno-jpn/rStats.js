@@ -94,7 +94,7 @@ interface Model {
   dropSquare: Set<number>;
   n: number;
   p: number;
-  rounding: number; // of a distance, from that of the predictors as given
+  rounding?: number; // of a distance, from that of the predictors as given (0 in fits stored by earlier versions)
 }
 
 /**
@@ -427,7 +427,7 @@ function snapper(column: readonly number[], centre: number): (v: number) => numb
 
 /** The tricube weights of the observations in the neighbourhood of x0 times `extra` */
 function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]): number[] {
-  const { n, xs, scale, distVars, span, rounding } = m;
+  const { n, xs, scale, distVars, span, rounding = 0 } = m;
   const x0s = x0.map((v, j) => v / scale[j]!);
   const d = xs.map((r) => {
     // one predictor: |difference|, the same as the square root of its square where that stays in range
@@ -617,10 +617,10 @@ function hermiteWeights(v: readonly number[], x: number, nv: number): number[] {
 
 /**
  * How many times as large as in the local fit at the point itself the sum of absolute weights of the interpolant may be.
- * In ordinary data the interpolant is nearly the local fit (experiments/fix1492/Q12/log.md: 1.2 to 2 give the same values
- * there, and the larger limit larger errors in skewed predictors)
+ * Between the points of small ordinary data sets R's interpolant has up to about 2 where the local fit has 1; a larger
+ * limit leaves larger errors beside the largest values of skewed predictors (experiments/fix1492/Q12/log.md)
  */
-const MAX_RATIO = 1.5;
+const MAX_RATIO = 2;
 
 /**
  * The limit on the sum of absolute weights of the value at a vertex. The vertices at the ends lie outside the data by 0.5 %
@@ -656,7 +656,8 @@ interface SurfaceRow { row: number[]; share: number; other?: number[] }
  * as its sum of absolute weights is at most MAX_RATIO times that of the local fit, and beyond that the value passes over
  * to the local fit. (Weights of a value add up to 1, so up to MAX_RATIO no local fit is needed.) As every value lies
  * between the interpolant and the local fit, none is further from the local fit than the interpolant is. The value also
- * passes over to the local fit where the fit at a vertex is of a lower degree, or its value or slope uncertain.
+ * passes over to the local fit, where that is determined, if the fit at a vertex is not (a lower degree, or an uncertain
+ * value or slope).
  *
  * Where the neighbours do not determine the fit at x, in the middle of a wide gap, the values at the two vertices are
  * joined by a smooth step in its place
@@ -681,15 +682,17 @@ function surfaceRow(m: Model, extra: readonly number[], vertices: Vertices, x: n
     const [a, b] = [v[c]!, v[c + 1]!].map((at) => localFit(m, [at], extra).value) as [number[], number[]];
     return a.map((l, i) => h[0] * l + h[2] * b[i]!);
   };
+  let determined = 0; // the share of the local fit of the full degree at x
   const valueOf = (degree: number): number[] => {
     if (near === undefined) return level();
     const f = near.polynomial(degree);
     if (f === undefined) return valueOf(degree - 1);
     const part = shareOf(growth(f.v), degree === m.degree ? MAX_GROWTH : MAX_LOWER), { value } = near.operators(f);
+    if (degree === m.degree) determined = part;
     return part === 1 ? value : mix(part, value, degree > 1 || missing ? valueOf(degree - 1) : level());
   };
   const other = valueOf(m.degree);
-  const share = trust * shareOf(size, MAX_RATIO * growth(other));
+  const share = missing ? 0 : (1 - determined * (1 - trust)) * shareOf(size, MAX_RATIO * growth(other));
   return share === 1 ? { row, share } : { row: mix(share, row, other), share, other };
 }
 

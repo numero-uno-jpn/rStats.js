@@ -1,0 +1,6 @@
+[
+{"item": "L1", "severity": "high", "area": "smoothing", "en": "loess (1.49.2 before release) of degree 2: with doses off by 1e-5 to 1e-3 in unequal numbers a fitted value at an observation was up to 47 off (-19.13 for data at 26.3 to 28.5) and enp 1616 for n = 26."},
+{"item": "L1b", "severity": "high", "area": "smoothing", "en": "loess: near-ties of 1e-3 (doses read to three decimals) gave fitted values far outside the data (127.85 for y = 33.1; 75.87 in 1.49.2 before release)."},
+{"item": "L2", "severity": "high", "area": "smoothing", "en": "loess of degree 1 and loessSmooth: x with steps of 0.1 at 2000 and ties: a constant series of 100 was fitted as 125, because a point at the bandwidth had a weight of 1e-34 by rounding."},
+{"item": "L3", "severity": "medium", "area": "smoothing", "en": "loess with several predictors: a 0/1 predictor with at most 10 % ones gave another fit than the same one coded 1/2 (its trimmed scale was a rounding error)."}
+]

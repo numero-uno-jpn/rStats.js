@@ -112,6 +112,16 @@ describe("loess: a predictor constant after trimming (L3)", () => {
   });
 });
 
+describe("loess: between doses whose neighbours do not determine the fit", () => {
+  it("keeps the interpolant of 1.49.1 and of R (case loess#24 of the comparison with R)", () => {
+    const x = [3,5,2,4,4,3,2,4,3,4,2,3,2,5,4,2,3,2,2,2,4,4,4,3,3,2,3,3,3,3,2,4,2,4,1,3,2,1,3,3,3,3,2,2,2,4,2,3,4,4,3,4,2,4,1,4,2,4,3,1,2,4,4,3,2,4,4];
+    const y = [4,4,2,5,5,4,2,5,5,6,3,3,2,4,5,4,4,2,2,3,5,5,6,4,5,3,4,4,4,4,3,5,2,5,4,3,2,3,3,5,4,4,2,3,2,5,2,5,5,6,3,5,2,4,3,6,4,5,3,4,3,4,5,4,4,6,5]; // (in units of 1e-4)
+    const p = predictLoess(loess(x, y), [3.5, 2.5]).fit; // R 4.6.2: 0.0004543304 and 0.0003303125
+    expect(p[0]).toBeCloseTo(4.543304, 6);
+    expect(p[1]).toBeCloseTo(3.303125, 6);
+  });
+});
+
 describe("loess: ties at the bandwidth of every neighbour", () => {
   it("a group of ties at the end as large as the span has its mean", () => {
     const x = [1, 2, 3, 4, 5, 6, 7, 7, 7, 7, 7, 7], y = [1, 2, 3, 4, 5, 6, 8, 9, 8, 9, 8, 9];
