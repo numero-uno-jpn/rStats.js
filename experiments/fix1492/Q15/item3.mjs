@@ -1,0 +1,5 @@
+import {makeCase} from '../../../../../../../rstats-fuzz/src/cases.mjs';import {functions} from '../../../../../../../rstats-fuzz/src/functions.mjs';
+const R=await import(process.argv[2]);
+for(const s of [294,484,533]){const c=makeCase('lmer',s);const st=functions.lmer.steps(c);console.log(s,c.quirks.join('/'),st.map(x=>x.js).join(' ; '),'n='+c.frames.d.y.length);
+ for(const [k,tr] of [['given',d=>d],['y*2^20',d=>({...d,y:d.y.map(v=>v===null?null:v*2**20)})],['y/2^20',d=>({...d,y:d.y.map(v=>v===null?null:v/2**20)})],['centred',d=>({...d,...Object.fromEntries(['x1','x2'].filter(q=>d[q]).map(q=>{const o=d[q].filter(v=>v!==null),m=o.reduce((a,b)=>a+b,0)/o.length;return[q,d[q].map(v=>v===null?null:v-m)]}))})]]){
+  const d=tr(c.frames.d);const fit=new Function('R','d','return '+st[0].js)(R,d),sm=R.lmerSummary(fit);const V=fit.varCorr.map(v=>[v.stdDev??v.sd,v.correlation?.[1]?.[0]]);console.log(' ',k,'ll',fit.logLik,'theta',fit.theta.map(v=>v.toPrecision(8)).join(),'sigma',fit.sigma.toPrecision(6),JSON.stringify(V),'se',fit.coefTable.stdError.map(v=>v.toPrecision(7)).join(),'df',(sm.coefTable?.df??sm.coefficients?.df??[]).map?.(v=>v.toPrecision(7)).join())}}

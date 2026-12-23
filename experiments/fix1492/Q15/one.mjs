@@ -1,0 +1,1 @@
+const R=await import(process.argv[2]);const d={x1:[4,5,2,3,4,3,5,5,4],y:[27.2,21.2,34.1,25.4,17.7,28.7,30.6,23.3,21],id:['s1','s2','s3','s4','s5','s6','s6','s7','s7']};const f=R.lmer('y ~ x1 + (1|id)',d);console.log(f.logLik,f.theta,f.beta??f.fixef)

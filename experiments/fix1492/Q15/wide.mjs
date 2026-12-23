@@ -1,0 +1,6 @@
+// The curves by the products formed at each time (WIDE_SCORE -1) against the bundle before, on ordinary data; and new = old bits
+import {rng,norm} from './crit.mjs';import {diff} from './diffonly.mjs';const [o,w,n]=process.argv.slice(2);const O=await import(o),W=await import(w),N=await import(n);let c=0,bad=0,bits=0;
+for(let s=1;s<=300;s++){const r=rng(s),m=10+Math.floor(r()*40),d={time:[],start:[],status:[],x:[],g:[],h:[],w:[]};for(let i=0;i<m;i++){const x=norm(r);let t=Math.ceil(-Math.log(1-r())*Math.exp(-x)*(s%2?5:500));d.x.push(x+(s%5?0:50));d.g.push('abc'[i%3]);d.h.push('uv'[+(r()<.5)]);d.time.push(t);d.start.push(r()<.5?0:t*r()*.8);d.status.push(+(r()<.7));d.w.push(1+Math.floor(r()*3))}
+ const f=`Surv(${s%3?'':'start, '}time, status) ~ x + g${s%4?'':' + strata(h)'}`,opt={ties:s%7<3?'breslow':'efron',...(s%2?{weights:d.w}:{})},so={confType:['log','plain','log-log'][s%3],...(s%2?{newdata:{x:[d.x[0],d.x[1]+1],g:['a','c']}}:{})};
+ try{const v=[O,W,N].map(L=>{const q=L.survfitCoxph(L.coxph(f,d,opt),so);return {t:q.time,s:q.surv,e:q.stdErr,l:q.lower,u:q.upper,h:q.cumhaz,m:q.median,at:q.at}});c++;const D=diff(v[0],v[1],1e-9);if(D.length){bad++;if(bad<5)console.log(s,f,D.length,D[0].join(' '))}if(JSON.stringify(v[0])===JSON.stringify(v[2]))bits++}catch(e){console.log(s,e.message.slice(0,80))}}
+console.log({c,bad,bits})
