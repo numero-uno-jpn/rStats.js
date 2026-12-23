@@ -77,3 +77,5 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
   - R が要る疑い: S1・S3 (robust)、emmeans の S1・S2。G10 (glmNb の start) は R との照合に反したので今のまま。
   - 混合モデルの M6 (極端な尺度) は C3 へ。
 - 塊 C3 を分ける: C3 = 混合モデルと因果推論 (fix1492、12-23 開始)、C4 = 時系列と多変量 (作業場所が空いたら)。
+- **切り口 3 は済み (12-23)**: 残りの分野の検証 (unverified/rest.md) は約 60 項目で、新しい誤りは中 2・軽 1、重大なし。F1 shewhartRules の配列の center と F2 barylag は再現済み → 塊 F。F3 (オプションの代わりの文字列) → 塊 G。疑い S1 (processCapability の Cpm の自由度) は F で R の出力と論文の式で決める。
+- 塊 F を分ける: F1 = 記述統計・分布・乱数・平滑化 (fix1492f、dev/fix-1.49.2-f、12-23 開始)、F2 = numeric・linalg・special (その後)。
