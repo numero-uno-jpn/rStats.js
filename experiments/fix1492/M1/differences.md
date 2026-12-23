@@ -1,0 +1,3 @@
+- D0713 (changed text): match counts distances as tied when they are equal up to the rounding of `x` (a few units in the last place of the larger value; src/internal/roundingTies.ts). R treats distances within `distance.tolerance` (1e-5) as ties.
+- D1627 (extends): "" among numbers is a missing value also in arrays of group labels, states, clusters, strata and blocks; in an array with other strings it stays a label. lda's matrix form leaves such a row out (a NaN label stays its error).
+- No new difference for K12: R's coxph refuses a weight of 0 with a frailty term (experiments/fix1492/M1/k12.out).
