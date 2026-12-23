@@ -204,7 +204,8 @@ export interface GlmerResult extends NaActionResult {
   vcovFrom: "hessian" | "RX";
   /**
    * R's `sigma()`: 1 for binomial and poisson; otherwise the square root of the sum of the squared Pearson residuals
-   * plus the squared length of the spherical random effects, over nObs.
+   * plus the squared length of the spherical random effects, over the number of rows of positive prior weight (R divides
+   * by nObs).
    */
   sigma: number;
   /** The variance components, one entry per random-effects term (R's `VarCorr()`; not scaled by sigma). */
@@ -235,7 +236,7 @@ export interface GlmerResult extends NaActionResult {
   df: number;
   /** Akaike's information criterion (R's `AIC()`). */
   AIC: number;
-  /** Schwarz's Bayesian information criterion (R's `BIC()`). */
+  /** Schwarz's Bayesian information criterion (R's `BIC()`), with the number of rows of positive prior weight. */
   BIC: number;
   /**
    * Whether the fit is singular: a diagonal element of a relative covariance factor below 1e-4, as R's `isSingular()`,

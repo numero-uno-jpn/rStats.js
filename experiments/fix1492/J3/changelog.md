@@ -1,0 +1,22 @@
+- simSlopes, johnsonNeyman: with a factor level and a covariate whose joined names agree (G level "2" and G2), or a term X:Z:G without X:Z, returned the slope of another cell; now by the columns' variables and levels.
+- simSlopes: a term that reads the predictor through a call (log(X):Z, I(X * Z)) was left out of the slope; now evaluated, or an error where the slope depends on the predictor.
+- simSlopes, johnsonNeyman: rows of prior weight 0 counted in the means and standard deviations of the data; now left out.
+- mediate: a term of a call of the treatment and the mediator was not seen as an interaction; now it is. The error for a value outside log or sqrt names the call.
+- sobelTest, mediationMonteCarlo, moderatedMediation: a model with an interaction of the treatment or the mediator with another variable returned the effect at 0 of that variable; now an error that points to mediate. Covariates that interact among themselves are accepted.
+- mediationMonteCarlo: a "0"/"1" treatment with sum or other contrasts returned an effect in units of the coding; now the difference between the two values.
+- lmer: a lower minimum at a large theta was thrown away (1.49.2 only); now kept.
+- lmer, glmer: a random slope on a covariate far from 0 (years, dates) gave errors, a fit short of the minimum or wrong standard errors; now those of the centred covariate.
+- lmerContest, lmerSummary, lmerAnova: with such a covariate Kenward-Roger's and Satterthwaite's df and F were wrong; now those of the centred covariate.
+- lmer: a group standard deviation 1000 times the residual one or more could end in "the criterion decreases without bound"; now the fit.
+- lmer, glmer: the unit of a random slope's covariate changed `singular` and, in glmer, the standard errors; now neither.
+- glmer: Gamma fits with the inverse link could fail with "PIRLS loop resulted in NaN value"; now retried from smaller theta.
+- glmer: rows of prior weight 0 counted in sigma, BIC and the RX standard errors; now left out.
+- lmer, glmer: a factor level that occurs only in rows of weight 0 was an internal error; now its column is dropped.
+- lmerAnova: failed for (log(x) | g) and other calls in the random terms (object not found); now works. lmerPredict and glmerPredict with newdata likewise for (log(x) || g).
+- lmerAnova: types I and II with a covariate of a large mean (a year) returned a later term's hypothesis; now that of the centred covariate.
+- lmerAnova: rows of prior weight 0 counted in the hypotheses; now left out.
+- lmerAnova type III: NaN for a covariate in seconds that is constant in one level of a factor; now the test. With a factor level and a covariate of the same joined name, a wrong F; now right.
+- lmerAnova, lmerContest: a joint test lost a degree of freedom where the coefficients had very different units; now the full test.
+- ranova, lmerStep: with scale() or poly() and dropped rows the reduced models used other columns than the fit, so the REML likelihood ratio was wrong; now the same columns.
+- lsMeans: an error for a term factor(n); now its means.
+- simulateLmer: with newdata the prior weights were ignored; now read from the weights column of newdata.

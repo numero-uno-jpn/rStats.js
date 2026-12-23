@@ -48,7 +48,7 @@ export interface MixedSimulateOptions {
    * {@link lmerPredict}). New effects are drawn for the levels present in it; a conditioned term uses the fitted
    * conditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two
    * columns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name
-   * (otherwise 1).
+   * (otherwise 1). The prior weights of other fits, lmer's too, are taken in the same way.
    */
   newdata?: DataFrame;
   /**
