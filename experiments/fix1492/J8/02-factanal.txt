@@ -1,0 +1,5 @@
+Phi 1 0.490013 0.490013 1 
+R less z S^-1 L: 1.77636e-15   less z S^-1 L Phi: 1.78911 
+mean squared error: R 0.4369  with Phi 0.198318  Bartlett 0.256477 
+correlation of the two score columns: R -0.388299  with Phi 0.579948 
+R less the unrotated scores turned by U^-T: 1.78911 

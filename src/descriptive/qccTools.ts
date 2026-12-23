@@ -201,7 +201,8 @@ export interface ProcessCapabilityResult {
 /**
  * Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and
  * Cp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's
- * (nu = n (1 + d^2) / (1 + 2 d^2)). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4
+ * (nu = n (1 + d^2)^2 / (1 + 2 d^2) with d = (center - target) / sd; qcc has 1 + d^2 without the square, so that its
+ * interval is too wide away from the target). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4
  * are reported as 0.
  *
  * Equivalent to `qcc::process.capability()` in R.
@@ -251,8 +252,12 @@ export function processCapability(chart: QccResult, specLimits: readonly [number
   const cpm = (usl - lsl) / (2 * k * Math.hypot(sd, center - target));
   // (nu in 1 / d^2 for a large d: d^2 overflows where the center is far from the target in standard deviations)
   const d = (center - target) / sd;
-  const nu = Math.abs(d) > 1 ? n * (1 / (d * d) + 1) / (1 / (d * d) + 2) : n * (1 + d * d) / (1 + 2 * d * d);
-  const chi = (df: number) => [Math.sqrt(qchisq(a / 2, df) / df), Math.sqrt(qchisq(1 - a / 2, df) / df)];
+  // Cpm's degrees of freedom by matching two moments (Boyles 1991): the sum of squares about the target is sigma^2 times
+  // a noncentral chi-square with mean n (1 + d^2) and variance 2 n (1 + 2 d^2), so nu = n (1 + d^2)^2 / (1 + 2 d^2). qcc
+  // leaves out the square (1.49.2, review descriptive D6): its 95 % interval covers 100 % at d = 2
+  const nu = Math.abs(d) > 1 ? (n * (1 / (d * d) + 1) / (1 / (d * d) + 2)) * (1 + d * d) : n * (1 + d * d) ** 2 / (1 + 2 * d * d);
+  // (beyond 1e15 the interval is narrower than the rounding of its quantiles: the limit, the value itself)
+  const chi = (df: number) => df > 1e15 ? [1, 1] : [Math.sqrt(qchisq(a / 2, df) / df), Math.sqrt(qchisq(1 - a / 2, df) / df)];
   const cpCI = chi(n - 1).map((f) => cp * f), cpmCI = chi(nu).map((f) => cpm * f);
   // the one-sided indices Cp_l and Cp_u take the one-sided quantile qnorm(1 - a), Cp_k the two-sided one (as qcc)
   const cplCI = bissell(cpl, qnorm(1 - a)), cpuCI = bissell(cpu, qnorm(1 - a)), cpkCI = bissell(cpk, z);
@@ -588,8 +593,8 @@ export interface ParetoChartResult {
  */
 export function paretoChart(data: readonly number[] | Readonly<Record<string, number>>, names?: readonly string[]): ParetoChartResult {
   data = naNumbers(data); // generated: na-normalize.mjs
-  // null in the named form is a missing frequency, as NaN (experiments/debug144-log.md null)
-  const values = Array.isArray(data) ? [...(data as readonly number[])] : Object.values(data as Record<string, number>).map((v) => naNumber(v));
+  // null, and "" among numbers, in the named form is a missing frequency, as NaN (experiments/debug144-log.md null)
+  const values = Array.isArray(data) ? [...(data as readonly number[])] : [...naNumbers(Object.values(data as Record<string, number>))];
   const labels = names ? [...names] : Array.isArray(data) ? values.map((_, i) => letterName(i)) : Object.keys(data);
   // missing frequencies (NaN) last with NaN in every column, left out of the total and the cumulative sums (qcc's;
   // 1.35.1 P3e: before, a NaN in the sort's comparison put the categories out of order and made the sums NaN)

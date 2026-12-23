@@ -184,7 +184,8 @@ export function xtabs(formula: string, data: DataFrame, options: XtabsOptions = 
   const wSource = lhs ?? options.weights;
   if (wSource !== undefined) {
     const raw = typeof wSource === "string" ? col(wSource) : wSource;
-    w = Array.from(raw as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+    // ("" is a missing number, as in an array of weights; Number("") is 0)
+    w = Array.from(raw as ArrayLike<number | null | "">, (v) => (v === null || v === "" ? NaN : Number(v)));
     if (w.length !== n) throw new RangeError("xtabs: the weights must have one value per row");
   }
   const factors = rhs.map((name) => {

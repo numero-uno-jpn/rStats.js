@@ -4,7 +4,7 @@
 // both signs, so a small one is determined only to about 1e-14 absolutely)
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { factanal, type FactanalRotation, type FactanalScores } from "../src/index.js";
+import { factanal, solve, type FactanalRotation, type FactanalScores } from "../src/index.js";
 import { num, relativeError } from "./helpers/fixture.js";
 
 interface Case {
@@ -46,7 +46,13 @@ describe("factanal against R", () => {
       if (e.scores !== undefined) {
         // a score may also be within 1e-12 times the largest absolute score of its column, as a loading (the
         // smallest scores have relative errors of about 1e-12 from cancellation in z R^-1 L)
-        const Sc = mat(e.scores);
+        const R = mat(e.scores);
+        // R leaves the factors' correlations Phi = (U' U)^-1 out of the regression scores of promax: its scores turned
+        // with Phi are the right ones (1.49.2, review descriptive D1, experiments/fix1492/J8/02-factanal.txt)
+        const U = r.rotmat;
+        const oblique = scores === "regression" && a.rotation === "promax" && U !== undefined;
+        const UtU = oblique ? U.map((_, i) => U.map((_, j) => U.reduce((s, row) => s + row[i]! * row[j]!, 0))) : [];
+        const Sc = oblique ? R.map((row) => solve(UtU, row)) : R;
         expect(r.scores?.length).toBe(Sc.length);
         const scMax = Sc[0]!.map((_, j) => Math.max(...Sc.map((row) => Math.abs(row[j]!))));
         Sc.forEach((row, i) => row.forEach((v, j) => check(`scores[${i}][${j}]`, r.scores![i]![j]!, v, scMax[j]!)));
