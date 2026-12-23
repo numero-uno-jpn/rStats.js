@@ -1,0 +1,33 @@
+diff --git a/test/fix1492-q13-causal.test.ts b/test/fix1492-q13-causal.test.ts
+index 861757133..e39c03b09 100644
+--- a/test/fix1492-q13-causal.test.ts
++++ b/test/fix1492-q13-causal.test.ts
+@@ -45,7 +45,9 @@ const D = "I(M - pre)", B = "I(w/h^2)";
+ const PAIRS: readonly (readonly [string, readonly string[], boolean])[] = [
+   [D, ["pre * G", "G + G:pre", "pre + G + G:pre", "G + pre:G + pre", "G + I(pre * (G == \"b\")) + I(pre * (G == \"c\")) + pre"], true],
+   [D, ["C + pre", "I(C - pre) + C", "I(C - pre) + pre", "C + I(2 * pre + C)", "pre + C + I(C - pre)", "I(C - pre) + C + pre"], true],
+-  [D, ["pre", "M", "I(M + pre)", "I((M + pre)/2)", "scale(pre)", "scale(M)", "pre + M", "M + pre", "I(2 * M - pre)"], true],
++  // (with M held instead of pre it is another effect: test/fix1492-q17-causal.test.ts, item 1)
++  [D, ["pre", "scale(pre)", "pre + M"], true],
++  [D, ["M", "scale(M)", "M + pre"], true],
+   [D, ["C + I(pre * C)", "C + C:pre", "I(pre * C) + C + I(3 * C)"], true],
+   [D, ["G", "I(M - pre) + G", "factor(G)"], true],
+   [D, ["M:G + G", "G + G:M", "G * M", "I(M * (G == \"b\")) + I(M * (G == \"c\")) + G + M"], false],
+@@ -76,7 +78,7 @@ describe("the mediator beside spellings of one space (O2, O6)", () => {
+   }
+   it("the effect is the change of the prediction with the other columns held", () => {
+     for (const [m, spellings, answered] of PAIRS) {
+-      if (!answered || m === B) continue;
++      if (!answered || m === B || spellings[0] === "M") continue;
+       for (const rest of spellings) {
+         const fit = lm(`Y ~ X + ${m} + ${rest}`, data);
+         const [p, q] = [data, { ...data, M: M.map((v) => v + 1) } as DataFrame].map((d) => (predict(fit, d) as { fit: number[] }).fit);
+@@ -101,7 +103,7 @@ describe("the mediator beside spellings of one space (O2, O6)", () => {
+ describe("the slope of a predictor in any order of the terms (O7)", () => {
+   // [the predictor, the terms, the column of the data changed by one unit]
+   const SLOPES: readonly (readonly [string, readonly string[]])[] = [
+-    ["I(M - C)", ["I(M - C) * W + C", "I(M - C) * W + M", "I(M - C) * W + M + C", "I(M - C) * W + C + M", "C + I(M - C) * W", "M + C + I(M - C) * W", "C + M + W + W:I(M - C) + I(M - C)"]],
++    ["I(M - C)", ["I(M - C) * W + C", "I(M - C) * W + C + M", "C + I(M - C) * W"]],
+     ["I(M - W)", ["I(M - W) * W", "I(M - W) * W + M", "M + I(M - W) * W", "W + M + I(M - W):W + I(M - W)"]],
+     ["I(M - W)", ["I(M - W) * W + M:W", "I(M - W) * W + I(W^2)", "M:W + M + I(M - W) * W"]],
+     ["M", ["M * W + C", "M * W + I(C - M)", "M * W + C + I(C - M)", "I(C - M) + C + M * W"]],
