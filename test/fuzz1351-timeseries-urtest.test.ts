@@ -88,8 +88,8 @@ const KNOWN: KnownFuzz[] = [
   },
   // (after the specific ones: the generic causes of the scale and the common value)
   // (ocsb.test left both lists in 1.45.0: its differing cases there had maxlag -1, now an error as R's; LB16)
-  ...(["adf.test", "kpss.test", "pp.test", "po.test", "jarque.bera.test", "terasvirta.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c), reason: D0808 })),
-  ...(["pp.test", "jarque.bera.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset"), reason: D0810 })),
+  ...(["adf.test", "kpss.test", "pp.test", "po.test", "jarque.bera.test", "terasvirta.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c), reason: D0808 })),
+  ...(["pp.test", "jarque.bera.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset"), reason: D0810 })),
 ];
 
 describe("fuzz1351-timeseries-urtest: the tests of tseries and forecast on covering arrays", () => {

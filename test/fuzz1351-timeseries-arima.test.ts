@@ -121,6 +121,11 @@ const levelRounding = (c: FuzzCase): boolean => {
   const sd = Math.sqrt(o.reduce((a, b) => a + (b - m) ** 2, 0) / (o.length - 1));
   return sd > 0 && Math.abs(m) > 1e12 * sd;
 };
+/** The standard deviation of the series */
+const spread = (c: FuzzCase): number => {
+  const o = observed(c), m = o.reduce((a, b) => a + b, 0) / o.length;
+  return Math.sqrt(o.reduce((a, b) => a + (b - m) ** 2, 0) / (o.length - 1));
+};
 const ALL = ["arima", "predict.Arima", "arima0", "arimaorder", "tsdiag"];
 const D0808 = "D0808: far from unit scale (beyond 1e+-100) R's fits overflow or underflow (\"initial value in 'vmmin' is not finite\", \"non-finite value supplied by optim\", a log-likelihood of -Inf); rStats.js fits the series divided by a power of two";
 const D1034 = "D1034: R's optim (BFGS, reltol 1e-8) stops short of the maximum likelihood (rStats.js's log-likelihood at least R's, checked here), so the coefficients, their variances, the residuals and what follows from them (the predictions, tsdiag's panels) differ; where R's search passes through invalid points it also warns \"NaNs produced\"";
@@ -137,6 +142,11 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1234 (NEW-ts-40, both): ARIMA fits of at most five values, about as many as the coefficients: the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-finite value supplied by optim\" for one value, \"Lapack routine dgesv: system is exactly singular\", \"non-stationary AR part from CSS\") or stops elsewhere than rStats.js's (other coefficients, residuals of other signs)",
   })),
   ...["arima", "predict.Arima", "arima0"].map((fn) => ({ fn, when: notWorse, reason: D1034 })),
+  {
+    fn: "predict.Arima",
+    when: (c) => Math.abs(observed(c)[0]!) > 1e10 * spread(c) && Number(c.input.order[1]) + Number(c.input.seasonal?.[1] ?? 0) > 0,
+    reason: "1.49.2: a differenced model of a series of 1e8 plus steps of 1e-5: R's likelihood depends on the level (its prior of the past levels, normal about 0 with variance kappa sigma^2, is not wide there); rStats.js gives that of the series less its first value (395.374 for case 173, where R has 405.564)",
+  },
   ...["arima0", "tsdiag"].map((fn) => ({
     fn,
     when: levelRounding,

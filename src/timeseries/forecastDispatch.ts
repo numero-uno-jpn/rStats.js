@@ -9,8 +9,8 @@ import { qnorm } from "../distributions/normal.js";
 import type { ArimaResult } from "./arima.js";
 import { autoArima } from "./autoArima.js";
 import { ets, forecastEts, type EtsResult } from "./ets.js";
-import { boxCox, forecastFromArima, invBoxCox, type ForecastArimaResult } from "./forecastArima.js";
-import { meanf } from "./forecastSimple.js";
+import { boxCox, boxCoxDropped, forecastFromArima, invBoxCox, type ForecastArimaResult } from "./forecastArima.js";
+import { meanf, stlf } from "./forecastSimple.js";
 import { predictHoltWinters, type HoltWintersResult } from "./holtWinters.js";
 import { predictAr, type ArResult } from "./statsTs.js";
 import { mstlFit, type MstlResult } from "./stl.js";
@@ -153,7 +153,7 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   const fvar = obs.reduce((a, v) => a + (v - mu) ** 2, 0) / (obs.length - 1);
   const fitted = lambda === null ? fittedT : invBoxCox(fittedT, lambda, biasadj ? { biasadj: true, fvar } : {});
   return reported("stlm", { kind: "stlm", stl: dec, model, adjusted, fitted, residuals, frequency: m, lambda, biasadj,
-    warnings: [...new Set([...stlmWarnings, ...dec.warnings, ...model.warnings])] });
+    warnings: [...new Set([...stlmWarnings, ...(lambda === null ? [] : boxCoxDropped(y, x)), ...dec.warnings, ...model.warnings])] });
 }
 
 
@@ -246,7 +246,7 @@ export function forecast(
       const fc = unreported(() => meanf(y, { h: hFor(m), level }));
       return reported("forecast", { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings });
     }
-    if (m > 12 && y.length > 2 * m) return reported("forecast", forecastStlm(unreported(() => stlm(y, { frequency: m })), { h: hFor(m), level }));
+    if (m > 12 && y.length > 2 * m) return reported("forecast", unreported(() => stlf(y, { frequency: m, h: hFor(m), level })));
     const f = unreported(() => ets(y, { frequency: m })); const fc = forecastEts(f, { h: hFor(m), level });
     return reported("forecast", { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings });
   }
