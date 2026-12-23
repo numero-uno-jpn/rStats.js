@@ -93,11 +93,11 @@ function distance(a: readonly number[], b: readonly number[]): number {
   return scale === 0 ? 0 : scale * Math.sqrt(ssq);
 }
 function parseD(input: DistResult | SammonInputTable | readonly (readonly number[])[]): ParsedD {
-  let values: number[][],
+  let values: number[][] = [],
     labels: string[] | null = null,
     condensed: number[] = [];
-  if (Array.isArray(input)) {
-    const matrix = input as readonly (readonly number[])[];
+  // a square matrix, alone or in a table: checked and made symmetric alike
+  const square = (matrix: readonly (readonly number[])[]): void => {
     const n = matrix.length;
     if (n < 2 || matrix.some((row) => row.length !== n)) throw new RangeError("dissimilarity matrix must be square");
     values = matrix.map((row) => Array.from(row));
@@ -108,7 +108,9 @@ function parseD(input: DistResult | SammonInputTable | readonly (readonly number
     if (values.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("dissimilarities must be finite");
     symmetrize(values);
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) condensed.push(values[i]![j]!);
-  } else {
+  };
+  if (Array.isArray(input)) square(input as readonly (readonly number[])[]);
+  else {
     if (typeof input !== "object" || input === null || !Array.isArray((input as DistResult).values))
       throw new TypeError("d must be a dist object or a square matrix");
     if ("size" in input) {
@@ -128,23 +130,10 @@ function parseD(input: DistResult | SammonInputTable | readonly (readonly number
           condensed.push(v);
         }
     } else {
-      const m = input as SammonInputTable,
-        n = m.values.length;
-      if (n < 2 || m.values.some((row) => row.length !== n))
-        throw new RangeError("dissimilarity matrix must be square");
-      values = m.values.map((row) => Array.from(row));
-      // (0 up to rounding: 1 - the sum of products / |a| / |a| is not always 0)
-    const largest = maxOf(values.map((row) => maxOf(row.map((v) => (Math.abs(v) < Infinity ? Math.abs(v) : 0)))));
-    if (values.some((row, i) => !(Math.abs(row[i]!) <= 1e-10 * largest))) throw new RangeError("dissimilarity matrix diagonal must be zero");
-    values.forEach((row, i) => { row[i] = 0; });
+      const m = input as SammonInputTable;
+      square(m.values);
       labels = m.rows ?? m.cols;
-      if (labels !== null && labels.length !== n) throw new RangeError("invalid dissimilarity labels");
-      for (let i = 0; i < n; i++)
-        for (let j = i + 1; j < n; j++) {
-          if (!Number.isFinite(values[i]![j]!) || values[i]![j] !== values[j]![i])
-            throw new RangeError("dissimilarity matrix must be finite and symmetric");
-          condensed.push(values[i]![j]!);
-        }
+      if (labels !== null && labels.length !== m.values.length) throw new RangeError("invalid dissimilarity labels");
     }
   }
   for (let i = 0; i < values.length; i++)
