@@ -3,6 +3,8 @@
 // studies and survival studies with tied death times", Biometrika 68, 703-707), "approximate" (= "breslow") is the
 // Cox partial likelihood with Breslow's ties on equal times (coxph). Newton-Raphson as coxph (Therneau & Grambsch
 // 2000, chapter 3). Written for rStats.js from the documentation and the published output (no ported code).
+import { covarianceOfDesign, designBasis, ILL_CONDITIONED } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 // generated: na-normalize.mjs (import)
 import { ldexp } from "../internal/summary.js";
 import { naNumbers, naLabels } from "../internal/missing.js";
@@ -253,7 +255,23 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
     if (g === undefined) { g = { cases: [], controls: [] }; groups.set(strata[i]!, g); }
     (cases[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => ldexp(v - means[j]!, -unit[j]!)));
   }
-  const sets = [...groups.values()].map((g) => ({ x: [...g.cases, ...g.controls], cases: g.cases.length }));
+  let sets = [...groups.values()].map((g) => ({ x: [...g.cases, ...g.controls], cases: g.cases.length }));
+  // x * z with x far from 0 (a date): the product is nearly collinear with z, and its pivot fell below the tolerance.
+  // A constant added to a column within a set does not change the likelihood: where a column has less than 1 % left
+  // outside the set's constant and the columns before it, the fit is made in the orthogonal basis of the columns
+  // centred within the informative sets (z - centre = q R), and taken back. The rank is that of these columns
+  const informative = sets.filter((g) => g.cases > 0 && g.cases < g.x.length);
+  const within = informative.flatMap((g) => {
+    const middle = means.map((_, j) => g.x.reduce((s, row) => s + row[j]!, 0) / g.x.length);
+    return g.x.map((row) => row.map((v, j) => v - middle[j]!));
+  });
+  const sizes = means.map((_, j) => Math.sqrt(x.reduce((s, row) => s + ldexp(row[j]!, -unit[j]!) ** 2, 0) / n));
+  const own = within.length === 0 ? undefined : designBasis(within, undefined, sizes);
+  const basis = own !== undefined && own.smallest < ILL_CONDITIONED ? own : undefined;
+  if (basis !== undefined) {
+    let at = 0;
+    sets = informative.map((g) => ({ x: basis.q.slice(at, (at += g.x.length)), cases: g.cases }));
+  }
 
   // Newton-Raphson with step halving, as coxph; the pivots of the information below 2^-39 of the largest are dropped
   // (an aliased covariate gets NaN, as R's NA)
@@ -315,10 +333,25 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
   const scaled = beta.map((b, j) => (fin.rank < p && inverse[j]![j] === 0 ? NaN : b));
   // Wald statistic beta' var^-1 beta over the coefficients kept
   const kept = scaled.map((c, j) => (Number.isNaN(c) ? -1 : j)).filter((j) => j >= 0);
+  // Separated data: the likelihood rises without a maximum and the iterations stop where it no longer changes. A
+  // coefficient is named where the next Newton step would still move it (R's test: more than sqrt(eps) times itself), or
+  // where the information on it is gone (NaN) though its column is not aliased with the others
+  if (converged) {
+    const next = cholSolve(factorOf(ev.info).f, ev.score);
+    const move = basis === undefined ? next : solveUpper(basis.r, next);
+    const at = basis === undefined ? beta : solveUpper(basis.r, beta);
+    const lost = scaled.flatMap((c, j) =>
+      (Number.isNaN(c) ? own?.aliased.has(j) === false : Math.abs(move[j]!) > Math.sqrt(eps) * (Math.abs(at[j]!) + 1)) ? [j + 1] : [],
+    );
+    if (lost.length > 0) warnings.push(`Loglik converged before variable  ${lost.join(",")} ; beta may be infinite. `);
+  }
   let wald = 0;
   for (const a of kept) for (const b of kept) wald += beta[a]! * ev.info[a]![b]! * beta[b]!;
   // back to the units of the columns
-  const coefficients = scaled.map((c, j) => ldexp(c, -unit[j]!));
-  const variance = inverse.map((row, i) => row.map((v, j) => ldexp(v, -unit[i]! - unit[j]!)));
+  const inUnits = basis === undefined ? scaled : solveUpper(basis.r, beta).map((v, j) => (Number.isNaN(scaled[j]!) ? NaN : v));
+  const covariance = basis === undefined ? inverse : covarianceOfDesign(basis.r, inverse);
+  if (basis !== undefined) scaled.forEach((c, j) => Number.isNaN(c) && covariance.forEach((row, i) => (row[j] = covariance[j]![i] = 0)));
+  const coefficients = inUnits.map((c, j) => ldexp(c, -unit[j]!));
+  const variance = covariance.map((row, i) => row.map((v, j) => ldexp(v, -unit[i]! - unit[j]!)));
   return inheritUsage(finish(coefficients, variance, loglik, score, wald, iter, "exact", warnings), [{ dataUsage: usage }]);
 }

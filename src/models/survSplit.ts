@@ -5,7 +5,7 @@
 // experiment 6; the help pages of survSplit and tmerge read as documentation).
 
 // generated: na-normalize.mjs (import)
-import { cellNumber } from "../internal/missing.js";
+import { cellNumber, naLabels } from "../internal/missing.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { markData } from "../internal/dataMark.js";
@@ -186,7 +186,8 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
       return t === texts[0] ? 0 : t === texts[1] ? 1 : NaN;
     });
   } else {
-    const reading = readEvent(statusRaw, SURV_EVENT_TYPE);
+    // ("" among numbers is missing)
+    const reading = readEvent(naLabels(statusRaw), SURV_EVENT_TYPE);
     if (reading.invalid) reportWarnings("survSplit", [INVALID_STATUS]);
     status = reading.status;
   }
@@ -359,8 +360,9 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   const key = (v: Cell): string => (typeof v === "number" ? `n${v}` : `s${String(v)}`);
   // the current rows: per subject, its intervals in order
   let rows: Record<string, Cell>[] = Array.from({ length: n1 }, (_, i) => Object.fromEntries(Object.keys(data1).map((c) => [c, (data1[c] as ArrayLike<Cell>)[i]!])));
-  const id1 = colOf(data1, prev === undefined ? id : idname);
-  const id2 = colOf(data2, id);
+  // ("" among numbers is a missing id, among other strings an id of its own)
+  const id1 = naLabels(colOf(data1, prev === undefined ? id : idname));
+  const id2 = naLabels(colOf(data2, id));
   if (prev === undefined) {
     // first call: one interval per subject
     if (new Set(id1.map(key)).size !== n1) throw new RangeError("the first call to tmerge needs one row per subject in data1");
@@ -401,7 +403,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
     // a value column with text that is not a number is carried as text (R's character values); missing is then null
     const isText = raw !== undefined && raw.some((v) => typeof v === "string" && v !== "NaN" && Number.isNaN(Number(v)));
     if (isText && (op.type === "cumtdc" || op.type === "cumevent")) throw new RangeError("invalid increment for cumtdc or cumevent");
-    const vals: (number | string | null)[] | undefined = raw?.map((v) => (isText ? (isMissing(v) ? null : String(v)) : isMissing(v) ? NaN : typeof v === "boolean" ? (v ? 1 : 0) : Number(v)));
+    const vals: (number | string | null)[] | undefined = raw?.map((v) => (isText ? (isMissing(v) ? null : String(v)) : cellNumber(v)));
     const missingValue = (v: number | string | null): boolean => v === null || (typeof v === "number" && Number.isNaN(v));
     const cnt = Object.fromEntries(TMERGE_TYPES.map((t) => [t, 0])) as Record<TmergeMatchType, number>;
     // per subject: the occurrences (time, value), in data order

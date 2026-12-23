@@ -11,6 +11,8 @@ import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/miss
 import { zeros } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
+import { covarianceOfDesign, type DesignBasis, designBasis, ILL_CONDITIONED, toBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { factorLabels, compareLabels, type GroupLabel } from "../htest/groups.js";
 import { checkLevelsKeys, levelComparator, levelText, orderedLevels, type LevelsOption } from "../internal/levels.js";
 import { reported, Warnings, unreported } from "../internal/warnings.js";
@@ -668,6 +670,24 @@ export function crr(
   const zByTime = scaledCols ? zRaw.map((rows) => rows.map((row) => row.map((v, a) => ldexp(v, -colExp[a]!)))) : zRaw;
   /** The floor of max(|β_j|, ·) in the test of convergence, in the units of the scaled column j */
   const testFloor = colExp.map((e) => (e <= -16 ? 1 : e >= 40 ? 1 : 2 ** e));
+  // A covariate far from 0 (a date), or one with its square or a product: the information, a difference of large sums,
+  // lost its digits and the iterations did not converge. The likelihood does not change with a constant added to a
+  // column at a failure time, nor with an invertible combination of the columns: where a column has less than 1 % left
+  // outside a constant and the columns before it, the fit is made in the orthogonal basis of the columns centred at each
+  // failure time (z - centre = q R), and the results are taken back
+  let centres: number[][] | undefined, basis: DesignBasis | undefined;
+  if (p1 > 0 || p2 > 0) {
+    const nObs = t.length;
+    const times = p2 === 0 ? [zByTime[0]!] : zByTime; // (without tf the columns are the same at every time)
+    const sizes = Array.from({ length: p }, (_, a) => Math.sqrt(sum(times.map((rows) => sum(rows.map((row) => row[a]! ** 2)))) / (nObs * times.length)));
+    const at = times.map((rows) => Array.from({ length: p }, (_, a) => sum(rows.map((row) => row[a]!)) / nObs));
+    const b = designBasis(times.flatMap((rows, j) => rows.map((row) => row.map((v, a) => v - at[j]![a]!))), undefined, sizes);
+    if (b.aliased.size === 0 && b.smallest < ILL_CONDITIONED) {
+      basis = b;
+      centres = p2 === 0 ? uftime.map(() => at[0]!) : at;
+    }
+  }
+  const zFit = basis === undefined ? zByTime : uftime.map((_, j) => (p2 === 0 ? basis!.q : basis!.q.slice(j * t.length, (j + 1) * t.length)));
   // Preserve distinct very small time values despite survfit's absolute timefix tolerance.
   const maxAbsTime = t.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   const timeScale = maxAbsTime > 0 && maxAbsTime < 1
@@ -726,7 +746,7 @@ export function crr(
       const u = uftime[j]!;
       const dIndices = failures[j]!;
       const d = dIndices.length;
-      const zz = zByTime[j]!;
+      const zz = zFit[j]!;
       const lp = zz.map((row) => dot(beta, row));
       // Reassert the model definition locally: every failure at u is in its own risk set,
       // independently of the censoring KM (which may be zero after the last censoring time).
@@ -789,7 +809,7 @@ export function crr(
     }
     const eta = zeros(t.length, p);
     for (let j = 0; j < uftime.length; j++) {
-      const zz = zByTime[j]!, rf = riskFactors[j]!, meanZ = means[j]!;
+      const zz = zFit[j]!, rf = riskFactors[j]!, meanZ = means[j]!;
       const u = uftime[j]!;
       for (let i = 0; i < t.length; i++) {
         const isFail = t[i] === u && s[i] === failcodeValue ? 1 : 0;
@@ -801,17 +821,21 @@ export function crr(
     const score = scoreTerms.map(sum);
     const inf = infTerms.map((row) => row.map(sum));
     const loglik = sum(loglikTerms);
-    return { loglik, score, inf, bfitj, logBfitj, res, eta, means, riskFactors, zByTime };
+    return { loglik, score, inf, bfitj, logBfitj, res, eta, means, riskFactors, zByTime: zFit };
   };
   const initial = init === undefined ? new Array<number>(p).fill(0) : Array.from(init);
   if (!initial.every(Number.isFinite)) throw new RangeError("'init' must contain finite values");
   // (β in the units of the scaled columns: β_j 2^ce_j; the score u_j / 2^ce_j)
-  let beta = initial.map((v, j) => ldexp(v, colExp[j]!)), state = evaluate(beta), converged = false, iterations = 0;
+  const start = initial.map((v, j) => ldexp(v, colExp[j]!));
+  let beta = basis === undefined ? start : toBasis(basis.r, start), state = evaluate(beta), converged = false, iterations = 0;
   // R's test in the original units is |u'_j| max(|β'_j|, 2^ce_j) in the scaled ones; testFloor as above (1: the
   // scaled column's own test; below 2^-16 max(2^ce_j, 1) = 1 too, as ce_j < 0)
+  // (in the basis, whose columns have mean square 1, a smaller tolerance: with the scores of covariates of ordinary size
+  // gtol asks for more there, and the estimates would stop some 1e-5 of a standard error short of those at the origin)
+  const tolerance = basis === undefined ? gtol : Math.max(gtol * 1e-4, Math.min(gtol, 1e-12));
   const criterion = (st: CrrState, b: readonly number[]) =>
-    maxOf(st.score.map((u, j) => Math.abs(u) * Math.max(Math.abs(b[j]!), testFloor[j]!))) <
-    gtol * Math.max(Math.abs(st.loglik), 1);
+    maxOf(st.score.map((u, j) => Math.abs(u) * Math.max(Math.abs(b[j]!), basis === undefined ? testFloor[j]! : 1))) <
+    tolerance * Math.max(Math.abs(st.loglik), 1);
   for (;;) {
     if (criterion(state, beta)) { converged = true; break; }
     if (iterations >= maxiter) break;
@@ -835,7 +859,7 @@ export function crr(
     state = next.state;
   }
   // The R algorithm tests once more at the final beta after maxiter steps; the loop above does so naturally.
-  const invinf = solve(state.inf);
+  let invinf = solve(state.inf);
   let varianceMatrix = zeros(p);
   if (variance) {
     const meat = zeros(p);
@@ -886,6 +910,22 @@ export function crr(
     varianceMatrix = multiply(left, invinf);
   } else {
     varianceMatrix = zeros(p).map((r) => r.map(() => NaN));
+  }
+  if (basis !== undefined) {
+    // back to the covariates as given (in their powers of 2)
+    const { r } = basis;
+    const columns = r.map((_, a) => r.map((row) => row[a]!)); // R'
+    const timesR = (m: readonly (readonly number[])[]): number[][] => m.map((row) => columns.map((c) => sum(row.map((v, i) => v * c[i]!))));
+    beta = solveUpper(r, beta);
+    varianceMatrix = covarianceOfDesign(r, varianceMatrix);
+    invinf = covarianceOfDesign(r, invinf);
+    const inf = timesR(state.inf); // I_q R, then R' of it
+    // the baseline is that of covariates 0
+    const logBfitj = state.logBfitj.map((v, j) => v - sum(beta.map((b, a) => b * centres![j]![a]!)));
+    state = {
+      ...state, score: timesR([state.score])[0]!, res: timesR(state.res), logBfitj, bfitj: logBfitj.map(Math.exp),
+      inf: columns.map((c) => r.map((_, b) => sum(inf.map((row, i) => row[b]! * c[i]!)))),
+    };
   }
   // back to the units of the covariates (z from the scaled units: the same bits where nothing is scaled)
   const seScaled = variance ? varianceMatrix.map((r, i) => Math.sqrt(r[i]!)) : undefined;

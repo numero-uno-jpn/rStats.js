@@ -1,0 +1,3 @@
+- survreg, tobit (extends the entry on covariates with a large common value): a design whose columns are nearly collinear (less than 1 % of a column outside the earlier ones) is fitted in an orthogonal basis; columns R drops as singular (NA) are kept unless they are linear combinations of the others to rounding.
+- clogit (exact): the same (R: NA). crr: the same (cmprsk stops or does not converge).
+- clogit's warning for separated data that converge: the text and the case of R (01-clogit-separated.txt), judged in the units of the columns' spread.

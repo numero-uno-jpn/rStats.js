@@ -537,10 +537,12 @@ function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFor
     return frame.rows.map((r) => col[r]!);
   };
   const o: SurvfitOptions = { ...rest };
-  const w = pick(typeof weights === "string" ? (data[weights] as ArrayLike<number>) : (weights as ArrayLike<number> | undefined), "weights");
+  // ("" among numbers is a missing weight or id)
+  const column = <T,>(name: string): T[] | undefined => (data[name] === undefined ? undefined : Array.from(data[name] as ArrayLike<unknown>) as T[]);
+  const w = pick(naNumbers(typeof weights === "string" ? column<number>(weights) : (weights as ArrayLike<number> | undefined)), "weights");
   if (typeof weights === "string" && data[weights] === undefined) throw new RangeError(`object '${weights}' not found`);
   if (w !== undefined) o.weights = w.map((v) => (v === null ? NaN : v));
-  const ids = pick(typeof id === "string" ? (data[id] as ArrayLike<GroupLabel | null>) : id, "id");
+  const ids = pick(naLabels(typeof id === "string" ? column<GroupLabel | null>(id) : id), "id");
   if (typeof id === "string" && data[id] === undefined) throw new RangeError(`object '${id}' not found`);
   if (ids !== undefined) o.id = ids;
   if (frame.start !== undefined) o.start = frame.start;
