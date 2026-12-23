@@ -71,6 +71,17 @@ export interface AovStrataFit extends DataUsageResult {
 /** Squared length of a column's projection on a stratum, relative to its own, below which it is not in the stratum */
 const STRATUM_TOL = 1e-14;
 
+/** The squared lengths of the columns of a design that STRATUM_TOL refers to: see the call in the fit */
+export function strataColumnSquares(cols: readonly (readonly number[])[]): number[] {
+  const hasIntercept = cols.some((c) => c.every((v) => v === c[0] && v !== 0));
+  return cols.map((c) => {
+    const square = c.reduce((s, v) => s + v * v, 0);
+    if (!hasIntercept || c.every((v) => v === c[0])) return square;
+    const mean = c[0]! + c.reduce((s, v) => s + (v - c[0]!) / c.length, 0);
+    return Math.max(c.reduce((s, v) => s + (v - mean) ** 2, 0), 1e-16 * square);
+  });
+}
+
 /**
  * The table of a stratum: terms that have columns in it, then Residuals when its df is positive (twice: scaled back,
  * and as fitted), and whether summary.aov (R 4.6) finds the stratum fitted essentially perfectly
@@ -210,8 +221,10 @@ export function aovStrataFit(
   );
   // the scaled response with weights 1, for the check of a residual sum of squares at the level of rounding
   const wy = scaledY[0]!.map((v) => [1, v] as const);
-  // the squared length of each treatment column (the scale of its threshold in stratumTable)
-  const columnSS = tcols.map((c) => ddSumSquares(c)[0]);
+  // the squared length of each treatment column (the scale of its threshold in stratumTable): about its mean where the
+  // model has an intercept, as the origin of a covariate (a time in seconds since 1970) does not change its strata; at
+  // least the rounding of the column itself
+  const columnSS = strataColumnSquares(tcols.map((c) => c.map(([v]) => v)));
   // the strata: positions of Q's columns by term of the error model, then the rest
   const groups: { name: string; idx: number[] }[] = [];
   kept.forEach((j, k) => {

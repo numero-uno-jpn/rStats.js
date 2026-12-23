@@ -17,6 +17,7 @@
 // efficiency 3/4 between blocks and 1/4 within takes the within stratum's sigma).
 import { dot } from "../internal/denseHelpers.js";
 import { qr, qrQty, qrQy } from "../linalg/qr.js";
+import { strataColumnSquares } from "./aovStrata.js";
 import type { Design } from "./modelMatrix.js";
 
 /**
@@ -76,7 +77,7 @@ function project(st: StrataState, s: number, v: readonly number[]): number[] {
 export function strataProjections(st: StrataState): StratumProjection[] {
   const n = st.y.length, p = st.colNames.length;
   const cols = Array.from({ length: p }, (_, j) => st.x.map((r) => r[j]!));
-  const colSS = cols.map((c) => dot(c, c));
+  const colSS = strataColumnSquares(cols);
   return st.strata.map((g, s) => {
     const ys = project(st, s, st.y);
     const xs = cols.map((c) => project(st, s, c));

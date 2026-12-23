@@ -5,7 +5,8 @@
 
 // generated: na-normalize.mjs (import)
 import { requireKind } from "./fitKind.js";
-import { checkNewmods } from "../internal/newmods.js";
+import { columnBasis, covarianceFromBasis, solveUpper } from "./mixedBasis.js";
+import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
 import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
@@ -139,7 +140,10 @@ export interface EscalcResult {
  * @category Meta-analysis
  */
 export interface RmaControl {
-  /** The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate). */
+  /**
+   * The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate). Without it, the
+   * larger maximum is taken where the likelihood has two (metafor gives the one near its start).
+   */
   tau2Init?: number;
   /** The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). */
   threshold?: number;
@@ -177,7 +181,10 @@ export interface RmaOptions {
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
   /** The data frame that the formula of `mods` refers to. */
   data?: DataFrame;
-  /** Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor). */
+  /**
+   * Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor). An
+   * own column of 1 among the moderators is the intercept and becomes the first coefficient, as in metafor.
+   */
   intercept?: boolean;
   /** The tests and intervals of the coefficients: "z", "t" or "knha" (default "z"). */
   test?: MetaTest;
@@ -297,7 +304,8 @@ export interface ConfintRmaOptions {
 export interface PredictRmaOptions {
   /**
    * The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value
-   * per prediction for a model with one moderator, and one row for a model with two or more (as metafor).
+   * per prediction for a model with one moderator, and one row for a model with two or more (as metafor). Not the
+   * values of moderators that the fit dropped as redundant (an error).
    */
   newmods?: MatrixInput | readonly number[];
   /** The prediction interval: "default" or "riley" (a t critical value on k - p - 1 degrees of freedom). */
@@ -366,19 +374,47 @@ const upperRoot = (f: (x: number) => number, start: number): number => {
 };
 
 /**
+ * The common value taken out of each column of X and the power of two it is divided by (not of the intercept, the column
+ * `icol`). `every`: every column is centred at its mean (with an intercept) and scaled, for columns whose products are
+ * singular to the solver in the units of the data (a population of millions beside the intercept, a year and its square)
+ */
+function columnUnits(X: readonly (readonly number[])[], icol: number, every: boolean): { ref: number[]; csc: number[] } {
+  const column = (j: number): number[] => X.map((r) => r[j]!);
+  const ref = X[0]!.map((_, j) => {
+    if (j === icol || icol < 0) return 0;
+    const x = column(j);
+    if (!every) return shiftReference(x);
+    // (from the first value, so that a common value is taken out exactly)
+    return x[0]! + x.reduce((s, z) => s + (z - x[0]!) / x.length, 0);
+  });
+  const csc = X[0]!.map((_, j) => {
+    if (j === icol) return 1;
+    const c = powerOfTwoScale(column(j).map((z) => z - ref[j]!));
+    return every ? c || 1 : Math.abs(Math.log2(c)) > 200 ? c : 1;
+  });
+  return { ref, csc };
+}
+/** A fit whose normal equations are singular in the units of the data is made again on centred and scaled columns */
+function withUnits<T>(fit: (every: boolean) => T): T {
+  try {
+    return fit(false);
+  } catch (e) {
+    if (!(e instanceof RangeError)) throw e;
+    return fit(true);
+  }
+}
+/**
  * The weighted fit with the columns of X other than the intercept less a large common value and divided by a power
  * of two (exact), the coefficients and their covariance mapped back (1.20.0, log 110): moderators near 1e+-150 or with
  * a common value 1e8 made X'WX singular to the solver. Ordinary columns are left as they are (the same results).
  */
 function weightedFit(y: number[], v: number[], X: number[][], tau2: number) {
+  return withUnits((every) => weightedFitIn(y, v, X, tau2, every));
+}
+function weightedFitIn(y: number[], v: number[], X: number[][], tau2: number, every: boolean) {
   const p = X[0]!.length;
   const icol = Array.from({ length: p }, (_, j) => j).find((j) => X.every((r) => r[j] === 1)) ?? -1;
-  const ref = Array.from({ length: p }, (_, j) => (j === icol || icol < 0 ? 0 : shiftReference(X.map((r) => r[j]!))));
-  const csc = Array.from({ length: p }, (_, j) => {
-    if (j === icol) return 1;
-    const c = powerOfTwoScale(X.map((r) => r[j]! - ref[j]!));
-    return Math.abs(Math.log2(c)) > 200 ? c : 1;
-  });
+  const { ref, csc } = columnUnits(X, icol, every);
   if (ref.every((r) => r === 0) && csc.every((c) => c === 1)) return weightedFitCore(y, v, X, tau2);
   const Xt = X.map((r) => r.map((z, j) => (z - ref[j]!) / csc[j]!));
   const f = weightedFitCore(y, v, Xt, tau2);
@@ -436,14 +472,12 @@ function weightedFits(y: number[], v: number[], X: number[][]): FitAt {
  * (both cancel in b; the covariance is scaled back).
  */
 function userWeightedFit(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[]) {
+  return withUnits((every) => userWeightedFitIn(y, v, X, tau2, a0, every));
+}
+function userWeightedFitIn(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[], every: boolean) {
   const p = X[0]!.length;
   const icol = Array.from({ length: p }, (_, j) => j).find((j) => X.every((r) => r[j] === 1)) ?? -1;
-  const ref = Array.from({ length: p }, (_, j) => (j === icol || icol < 0 ? 0 : shiftReference(X.map((r) => r[j]!))));
-  const csc = Array.from({ length: p }, (_, j) => {
-    if (j === icol) return 1;
-    const c = powerOfTwoScale(X.map((r) => r[j]! - ref[j]!));
-    return Math.abs(Math.log2(c)) > 200 ? c : 1;
-  });
+  const { ref, csc } = columnUnits(X, icol, every);
   const Xt = X.map((r) => r.map((z, j) => (z - ref[j]!) / csc[j]!));
   const amax = maxOf(a0);
   const a = a0.map((w) => w / amax);
@@ -500,7 +534,9 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
   const beta = matVec(covNorm, xtwy);
   const fitted = matVec(X, beta);
   const residuals = y.map((z, i) => z - fitted[i]!);
-  const qeScaled = y.every((z) => z === y[0]) ? 0 : residuals.reduce((s, z, i) => s + weights[i]! * z * z, 0);
+  // (equal estimates leave no residual where the constant is in the model's space, whatever the rounding; without it, as
+  // in a regression through the origin, they do. metafor gives 0 there too: experiments/fix1492/J10/03-metafor.txt)
+  const qeScaled = y.every((z) => z === y[0]) && residuals.every((r) => Math.abs(r) <= 1e-10 * Math.abs(y[0]!)) ? 0 : residuals.reduce((s, z, i) => s + weights[i]! * z * z, 0);
   const qe = qeScaled / minVariance;
   // P = D - D H D (D = diag(w), H = X C X', C = covNorm), in closed form without the k x k matrix (1.20.0, log 109:
   // k = 1000 studies took 22 s): tr P = sum w - sum w^2 h_ii, tr P^2 = sum w^2 - 2 sum w^3 h_ii + tr((C G)^2) with
@@ -699,6 +735,67 @@ function largestMaximum(score: (t: number) => number, logLik: (t: number) => num
   return best;
 }
 
+/**
+ * A maximum of the likelihood over tau2 higher than the one at `at`, behind a minimum; undefined if there is none. With a
+ * few studies of very different precision the likelihood can have two maxima, one often at 0, and the scoring steps end
+ * at the one near their start (metafor's too: experiments/fix1492/J10/03-metafor.txt). The likelihood is first looked at
+ * on a grid of ratio 2, cheaply; a stop of the iteration a little short of the same maximum (its threshold) is left as
+ * it is
+ */
+function higherMaximum(y: readonly number[], v: readonly number[], X: readonly (readonly number[])[], reml: boolean, at: number, fitAt: FitAt, spread: number): number | undefined {
+  const low = 1e-2 * minOf(v), high = 100 * (spread + maxOf(v));
+  if (!(low > 0) || !Number.isFinite(high)) return undefined;
+  const logLik = profileLikelihood(y, v, X, reml);
+  const here = logLik(at);
+  // (0 is one of the points: a fit inside may stand below the likelihood at 0)
+  let beyond = logLik(0) > here + 1e-6;
+  for (let t = low; !beyond && t < 2 * high; t *= 2) beyond = logLik(t) > here + 1e-6;
+  if (!beyond) return undefined;
+  const found = largestMaximum((t) => (reml ? fitAt(t).score : fitAt(t).mlScore), (t) => (reml ? fitAt(t).logLik : fitAt(t).mlLogLik), low, high);
+  if (found === undefined || !(logLik(found) > here + 1e-6)) return undefined;
+  // a minimum between the two: otherwise it is the same maximum
+  for (let i = 1; i < 60; i++) if (logLik(at + ((found - at) * i) / 60) < here - 1e-9) return found;
+  const [a, b] = [Math.max(at, low), Math.max(found, low)];
+  for (let i = 1; i < 60; i++) if (logLik(a * (b / a) ** (i / 60)) < here - 1e-9) return found;
+  return undefined;
+}
+
+/** The log-likelihood (ML, or REML up to a constant) of tau2, from the QR decomposition of the weighted columns */
+function profileLikelihood(y: readonly number[], v: readonly number[], X: readonly (readonly number[])[], reml: boolean): (tau2: number) => number {
+  const k = y.length, p = X[0]!.length;
+  const icol = X[0]!.findIndex((_, j) => X.every((r) => r[j] === 1));
+  const { ref, csc } = columnUnits(X, icol, true);
+  const columns = X[0]!.map((_, j) => Float64Array.from(X, (r) => (r[j]! - ref[j]!) / csc[j]!));
+  const response = Float64Array.from(y, (z) => (icol < 0 ? z : z - y[0]!));
+  const work = [...columns, response].map(() => new Float64Array(k));
+  return (tau2) => {
+    let logdet = 0;
+    for (let i = 0; i < k; i++) {
+      const s = v[i]! + tau2, root = 1 / Math.sqrt(s);
+      logdet += Math.log(s);
+      for (let j = 0; j < p; j++) work[j]![i] = columns[j]![i]! * root;
+      work[p]![i] = response[i]! * root;
+    }
+    let logdetX = 0;
+    for (let j = 0; j < p; j++) {
+      const q = work[j]!;
+      let square = 0;
+      for (let i = 0; i < k; i++) square += q[i]! * q[i]!;
+      logdetX += Math.log(square);
+      for (let l = j + 1; l <= p; l++) {
+        const w = work[l]!;
+        let c = 0;
+        for (let i = 0; i < k; i++) c += q[i]! * w[i]!;
+        c /= square;
+        for (let i = 0; i < k; i++) w[i]! -= c * q[i]!;
+      }
+    }
+    let rss = 0;
+    for (const z of work[p]!) rss += z * z;
+    return -0.5 * (logdet + rss + (reml ? logdetX : 0));
+  };
+}
+
 function tauEstimate(
   y: number[],
   v: number[],
@@ -786,7 +883,8 @@ function tauEstimate(
     const next = Math.max(0, tau2 + step);
     if (!Number.isFinite(next)) return tau2;
     change = Math.abs(next - tau2);
-    if (change < threshold) return next;
+    if (change < threshold)
+      return control.tau2Init === undefined && (control.maxiter === undefined || (control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) ? higherMaximum(y, v, X, method === "REML", next, fitAt, raw / Math.max(1, df)) ?? next : next;
     tau2 = next;
   }
   // out of iterations: the scoring steps can jump to and fro over the maximum for ever (0.3 % of small data sets; 1.49.2:
@@ -932,6 +1030,16 @@ export function buildDesign(
   }
   if (rows.some((r) => r.length !== rows[0]!.length))
     throw new TypeError("all rows of the moderator matrix must have the same length");
+  // (an own column of 1 is the intercept wherever it stands, and comes first, as in metafor:
+  // experiments/fix1492/J10/04-order-names.txt)
+  const own = intercept ? -1 : (rows[0] ?? []).findIndex((_, j) => rows.every((r) => r[j] === 1));
+  if (own > 0) {
+    if (!explicitNames) names = rows[0]!.map((_, j) => `.${j + 1}`);
+    const first = <T>(v: readonly T[]): T[] => [v[own]!, ...v.filter((_, j) => j !== own)];
+    rows = rows.map(first);
+    names = ["intrcpt", ...first(names).slice(1)];
+    explicitNames = true;
+  }
   if (!explicitNames)
     names = Array.from({ length: rawModeratorCount }, (_, j) => (rawModeratorCount > 1 ? `.${j + 1}` : ""));
   // without moderators the intercept is fitted whatever `intercept` says, as metafor (1.35.1: rma.mv's fit of
@@ -1825,6 +1933,7 @@ export function predictRma(
     if (rows.some((r) => r.length === p - (object.intercept ? 1 : 0)))
       rows = rows.map((r) => (object.intercept ? [1, ...r] : r));
     if (rows.some((r) => r.length !== p)) throw new RangeError("newmods has the wrong number of columns");
+    checkDroppedColumns("predictRma", rows, object.intercept, object.warnings);
   }
   const beta = object.beta.rows.map((r) => r[0]!);
   const pred = rows.map((r) => dot(r, beta));
@@ -2019,6 +2128,19 @@ function linearRegression(X0: number[][], y: number[]) {
   const q = X0[0]!.length;
   const sc = X0[0]!.map((_, j) => powerOfTwoScale(X0.map((r) => r[j]!)) || 1);
   const X = X0.map((r) => r.map((z, j) => z / sc[j]!));
+  // (a moderator of a large common value is nearly in the span of the others: on an orthogonal basis, X = Q R)
+  const basis = columnBasis(X);
+  if (basis !== undefined && basis.smallest < 2e-3) {
+    const n = X.length;
+    const betaS = solveUpper(basis.r, basis.r.map((_, a) => basis.q.reduce((s, r, i) => s + (r[a]! * y[i]!) / n, 0)));
+    const inv = covarianceFromBasis(basis.r, identity(q).map((r) => r.map((z) => z / n)));
+    const res = y.map((v, i) => v - dot(basis.q[i]!, basis.r.map((r) => r.reduce((s, z, b) => s + z * betaS[b]!, 0))));
+    return {
+      beta: betaS.map((b, j) => b / sc[j]!),
+      cov: inv.map((r, a) => r.map((z, b) => z / sc[a]! / sc[b]!)),
+      sigma2: n > q ? res.reduce((s, z) => s + z * z, 0) / (n - q) : NaN,
+    };
+  }
   const xtx = Array.from({ length: q }, (_, a) =>
     Array.from({ length: q }, (_, b) => X.reduce((s, r) => s + r[a]! * r[b]!, 0)),
   );

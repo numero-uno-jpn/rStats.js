@@ -11,7 +11,7 @@
 import { attachState, stateOf } from "../internal/fitState.js";
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
-import { checkNewmods } from "../internal/newmods.js";
+import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -426,6 +426,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
       if (hasInt && r.length === p - 1) return [1, ...r];
       throw new RangeError(`Dimensions of 'newmods' (${r.length}) do not match the number of coefficients (${p - (hasInt ? 1 : 0)}).`);
     });
+    checkDroppedColumns("predictRmaMv", rows, hasInt, fit.warnings);
   }
   if (rows.some((r) => r.some(Number.isNaN))) {
     if (p !== 1 || !hasInt) throw new RangeError("Need to specify 'newmods' argument for a model with moderators.");

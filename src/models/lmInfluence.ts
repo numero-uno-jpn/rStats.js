@@ -114,6 +114,16 @@ export function lmRstandardRows(fit: LmResult, options: LmRstandardOptions = {})
 }
 
 /**
+ * sigma(i) / s, for d residual degrees of freedom, the residual u in units of s and the leverage h: 0 where the other
+ * rows are fitted exactly, that is where the difference is at the level of its own rounding (the residual is then
+ * infinite; the difference was NaN, 0 or 1e-8 as the rounding fell, as R's is: experiments/fix1492/J10/03-metafor.txt)
+ */
+export function leftOutRatio(d: number, u: number, h: number): number {
+  const left = d - (u * u) / (1 - h);
+  return Math.abs(left) <= ((8 + d / 30) * Number.EPSILON * d) / (1 - h) ? 0 : Math.sqrt(left / (d - 1));
+}
+
+/**
  * The externally studentized residuals of a linear model (each scaled by the residual standard error of the fit
  * without that row), one per row of non-zero weight. Equivalent to R's `rstudent()`. For an `lm` fit; NaN for a row of
  * leverage 1, and where the deleted fit has no residual degrees of freedom.
@@ -142,7 +152,7 @@ export function lmRstudentRows(fit: LmResult): number[] {
     if (!(hi < 1) || !(d > 1)) return NaN;
     // in units of s, so that residuals near 1e200 do not overflow when squared
     const u = v / s;
-    const si = s * Math.sqrt((d - (u * u) / (1 - hi)) / (d - 1));
+    const si = s * leftOutRatio(d, u, hi);
     return v / (si * Math.sqrt(1 - hi));
   });
 }
