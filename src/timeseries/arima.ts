@@ -544,7 +544,51 @@ function normalizeSeasonal(opt: ArimaOptions): { P: number; D: number; Q: number
   // a seasonal part needs a period of at least 1 (R crashes for a negative period with a seasonal AR part, fits a
   // seasonal lag 0 for period 0 and finds the system singular for 0.5: the probe's cases A, B, C, J)
   if (order[0]! + order[1]! + order[2]! > 0 && !(period >= 1)) throw new RangeError("the seasonal period must be at least 1");
-  return { P: order[0]!, D: order[1]!, Q: order[2]!, s: period };
+  // (a period that is not an integer, e.g. 365.25 / 7, truncated, as R's: experiments/fix1492/J6/04-freq.txt)
+  return { P: order[0]!, D: order[1]!, Q: order[2]!, s: Math.trunc(period) };
+}
+
+/** The differences of `v` at the lags of `delta` (a value with a missing one among them is missing) */
+const differenced = (v: readonly number[], delta: readonly number[]): number[] =>
+  v.slice(delta.length).map((w, i) => delta.reduce((z, dk, k) => z - dk * v[i + delta.length - k - 1]!, w));
+
+/**
+ * Gram-Schmidt (twice, for the rounding) of the columns over the rows given: `norms` the length of each column's part
+ * outside the ones before it, relative to its own length (0 for a column of zeros), and `basis` those parts.
+ */
+function orthogonalise(columns: readonly (readonly number[])[], rows: readonly number[]): { norms: number[]; basis: number[][] } {
+  const basis: number[][] = [], norms: number[] = [];
+  const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
+  for (const column of columns) {
+    let v = rows.map((t) => column[t]!);
+    const top = maxOf(v.map(Math.abs));
+    if (top > 0) v = v.map((w) => w / top);
+    const own = Math.sqrt(dot(v, v));
+    for (let pass = 0; pass < 2; pass++) for (const b of basis) {
+      const bb = dot(b, b);
+      if (bb > 0) { const c = dot(b, v) / bb; v = v.map((w, i) => w - c * b[i]!); }
+    }
+    const norm = own > 0 ? Math.sqrt(dot(v, v)) / own : 0;
+    norms.push(norm);
+    basis.push(norm > COLLINEAR ? v : v.map(() => 0));
+  }
+  return { norms, basis };
+}
+
+/** A column whose part outside the others is below this share of its length is a combination of them up to rounding */
+const COLLINEAR = 1e-11;
+
+/**
+ * Whether the coefficients of the regressors are determined: the observed rows of the regressors together with the
+ * series the differencing removes (t^j within each season for j < D, and t^j for j < d + D) have full rank.
+ */
+function regressorsIdentified(xreg: readonly (readonly number[])[], observed: readonly number[], n: number, d: number, D: number, s: number): boolean {
+  const at = (t: number): number => (2 * t) / Math.max(1, n - 1) - 1;
+  const removed: number[][] = [];
+  for (let j = 0; j < d + D; j++) removed.push(Array.from({ length: n }, (_, t) => at(t) ** j));
+  if (s > 1) for (let j = 0; j < D; j++) for (let k = 1; k < s; k++) removed.push(Array.from({ length: n }, (_, t) => (t % s === k ? at(t) ** j : 0)));
+  // (columns of the removed part that the observed rows do not tell apart are no fault of the regressors)
+  return orthogonalise([...removed, ...xreg], observed).norms.slice(removed.length).every((v) => v > COLLINEAR);
 }
 
 /**
@@ -642,7 +686,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   // NaN tails treated as missing observations, a long one silently truncated)
   if (xreg0.some((col) => col.length !== n)) throw new RangeError("lengths of 'x' and 'xreg' do not match");
   const includeMean = (options.includeMean ?? true) && d + D === 0;
-  const xreg = includeMean ? [new Array<number>(n).fill(1), ...xreg0] : xreg0;
+  let xreg = includeMean ? [new Array<number>(n).fill(1), ...xreg0] : xreg0;
   const nreg = xreg.length; const narma = p + q + P + Q; const ncoef = narma + nreg;
   // one name per regressor (R takes the names from the columns of xreg, so it has no names without regressors)
   if (options.xregNames !== undefined && options.xregNames.length !== xreg0.length) throw new RangeError(`'xregNames' must have one name per column of 'xreg' (${options.xregNames.length} names, ${xreg0.length} columns)`);
@@ -675,10 +719,31 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   // regression starting values: least squares of the differenced series on the differenced regressors
   const init = new Array<number>(ncoef).fill(0);
   const regScales = new Array<number>(nreg).fill(1);
+  // the coefficients of the free regressors as given, from those of the regressors the fit is made in
+  let toOriginal: number[][] | undefined;
   if (nreg > 0) {
-    const diffed = (v: number[]): number[] => { const out: number[] = []; for (let t = delta.length; t < n; t++) { let z = v[t]!; for (let k = 0; k < delta.length; k++) z -= delta[k]! * v[t - k - 1]!; out.push(z); } return out; };
-    const yy = diffed(x); const XX = xreg.map(diffed);
+    const yy = differenced(x, delta); let XX = xreg.map((col) => differenced(col, delta));
     const ok = yy.map((v, i) => !Number.isNaN(v) && XX.every((c) => !Number.isNaN(c[i]!)));
+    const rows = ok.map((v, i) => (v ? i : -1)).filter((i) => i >= 0), freeRegs = xreg.map((_, i) => i).filter((i) => mask[narma + i]);
+    // 1.49.2 (T5): coefficients the data do not determine (two dummies that add up to 1 beside the mean, a column given
+    // twice, a constant column in a differenced model) gave NaN or 0 standard errors; R's optimiser stops there
+    const { norms } = orthogonalise(freeRegs.map((i) => XX[i]!), rows);
+    // (a differenced column of rounding errors only: a seasonal pattern under a seasonal difference)
+    const vanishes = freeRegs.map((i) => delta.length > 0 && maxOf(rows.map((t) => Math.abs(XX[i]![t]!))) <= 1e-14 * maxOf(xreg[i]!.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
+    const deficient = norms.some((v, i) => !(v > COLLINEAR) || vanishes[i]!);
+    if (deficient) {
+      const observed = x.map((v, t) => (!Number.isNaN(v) && xreg.every((col) => !Number.isNaN(col[t]!)) ? t : -1)).filter((t) => t >= 0);
+      if (!regressorsIdentified(freeRegs.map((i) => xreg[i]!), observed, n, d, D, s)) {
+        throw new RangeError(`the regressors are collinear${includeMean ? " (with the mean or with each other)" : d + D > 0 ? " after the differencing" : ""}: their coefficients are not determined`);
+      }
+    } else if (norms.some((v) => v < ILL_CONDITIONED)) {
+      // 1.49.2 (T1): nearly collinear regressors (dates of 45000 beside the mean, year and year^2): the numerical Hessian
+      // was that of a nearly singular problem and the standard errors were wrong by any factor, or NaN. The fit is made
+      // in the parts of the regressors outside the ones before them (each less a combination of those), and mapped back
+      const { columns, map } = regressionBasis(freeRegs.map((i) => xreg[i]!), freeRegs.map((i) => XX[i]!), rows);
+      const work = xreg.slice(); freeRegs.forEach((i, j) => { work[i] = columns[j]!; });
+      xreg = work; XX = xreg.map((col) => differenced(col, delta)); toOriginal = map;
+    }
     const k = XX.length; const A = Array.from({ length: k }, () => new Array<number>(k).fill(0)); const b = new Array<number>(k).fill(0);
     for (let i = 0; i < yy.length; i++) { if (!ok[i]) continue; for (let a1 = 0; a1 < k; a1++) { b[a1]! += XX[a1]![i]! * yy[i]!; for (let a2 = 0; a2 < k; a2++) A[a1]![a2]! += XX[a1]![i]! * XX[a2]![i]!; } }
     const sol = solveSymmetric(A.map((r) => r.slice()), b);
@@ -687,12 +752,35 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     for (let i = 0; i < yy.length; i++) { if (!ok[i]) continue; let e = yy[i]!; for (let a1 = 0; a1 < k; a1++) e -= init[narma + a1]! * XX[a1]![i]!; ssr += e * e; m++; }
     for (let a1 = 0; a1 < k; a1++) { const sc = Math.sqrt(A[a1]![a1]! / (ssr > 0 ? ssr : m || 1)); regScales[a1] = Number.isFinite(sc) && sc > 0 ? sc : 1; }
   }
-  if (options.init) options.init.forEach((v, i) => { if (!Number.isNaN(Number(v))) init[i] = Number(v); });
+  if (options.init) {
+    // (starting values are given for the regressors as given)
+    const freeRegs = xreg.map((_, i) => narma + i).filter((i) => mask[i]);
+    if (toOriginal) mapBack(toOriginal, freeRegs.map((i) => init[i]!)).forEach((v, j) => { init[freeRegs[j]!] = v; });
+    options.init.forEach((v, i) => { if (!Number.isNaN(Number(v))) init[i] = Number(v); });
+    if (toOriginal) mapForward(toOriginal, freeRegs.map((i) => init[i]!)).forEach((v, j) => { init[freeRegs[j]!] = v; });
+  }
   for (let i = 0; i < ncoef; i++) if (!mask[i]) init[i] = fixed[i]!;
 
+  // A differenced model does not depend on the level of the series, but the prior of its past levels, normal about 0 with
+  // variance kappa sigma^2, does once the level reaches about sqrt(kappa) times the size of the steps (1.49.2, T8: the
+  // log-likelihood of lh + 1e6 under ARIMA(0,2,2) was -45.7 for -36.1). There the filter runs on the series less its
+  // first observed value. Not below, where the fit is R's; not with a kappa given, which is a prior asked for
+  const firstOf = (z: readonly number[]): number => z.find((v) => !Number.isNaN(v)) ?? 0;
+  const filtered = (reg: readonly number[], phi: readonly number[], theta: readonly number[], light = false): FilterResult => {
+    const z = residualSeries(reg);
+    if (!farLevel) return kalman(z, phi, theta, delta, kappa, light);
+    const level = firstOf(z), f = kalman(z.map((v) => v - level), phi, theta, delta, kappa, light);
+    const lags = Math.max(phi.length, theta.length + 1);
+    return light ? f : { ...f, a: f.a.map((v, i) => (i >= lags ? v + level : v)) };
+  };
   const split = (cf: readonly number[]): { ar: number[]; ma: number[]; sar: number[]; sma: number[]; reg: number[] } => ({
     ar: cf.slice(0, p), ma: cf.slice(p, p + q), sar: cf.slice(p + q, p + q + P), sma: cf.slice(p + q + P, narma), reg: cf.slice(narma) });
   const residualSeries = (reg: readonly number[]): number[] => x.map((v, t) => { let z = v; for (let k = 0; k < nreg; k++) z -= reg[k]! * xreg[k]![t]!; return z; });
+  const farLevel = delta.length > 0 && options.kappa === undefined && (() => {
+    const z = residualSeries(init.slice(narma)), steps = differenced(z, delta).filter((v) => !Number.isNaN(v));
+    const size = Math.sqrt(steps.reduce((a, v) => a + v * v, 0) / steps.length);
+    return size > 0 && Math.abs(firstOf(z)) > 1e4 * size;
+  })();
   // transformed <-> natural parameters
   const toNatural = (u: readonly number[]): number[] => {
     if (!transformPars) return u.slice();
@@ -723,7 +811,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const mlObjectiveNat = (cfNat: readonly number[]): number => {
     const { ar, ma, sar, sma, reg } = split(cfNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
     if (phi.length && minRootModulus(phi.map((v) => -v)) <= 1) return Infinity;
-    const f = kalman(residualSeries(reg), phi, theta, delta, kappa, true);
+    const f = filtered(reg, phi, theta, true);
     return f.nu > 0 ? 0.5 * Math.log(f.ssq / f.nu) + (0.5 * f.sumlog) / f.nu : Infinity;
   };
 
@@ -786,7 +874,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     nobs = x.filter((v) => !Number.isNaN(v)).length - delta.length;
     loglik = -0.5 * nobs * (Math.log(2 * Math.PI * sigma2) + 1);
     resid = r.resid;
-    const f = kalman(residualSeries(reg), phi, theta, delta, kappa);
+    const f = filtered(reg, phi, theta);
     model = { phi, theta, delta, a: f.a, P: f.P };
   } else {
     const startU = toTransformed(coefNat);
@@ -811,7 +899,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
       }
     }
     const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
-    const f = kalman(residualSeries(reg), phi, theta, delta, kappa);
+    const f = filtered(reg, phi, theta);
     sigma2 = f.ssq / f.nu; nobs = f.nu;
     loglik = -0.5 * (f.nu * Math.log(2 * Math.PI * sigma2) + f.sumlog + f.nu);
     resid = f.resid;
@@ -847,12 +935,53 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const freeIdx = mask.map((m, i) => (m ? i : -1)).filter((i) => i >= 0);
     const sc = freeIdx.map((i) => (i >= narma ? regScale[i - narma]! : 1));
     varCoef = varCoef.map((row, a) => row.map((v, b) => v / (sc[a]! * sc[b]!)));
+    if (toOriginal) {
+      const map = toOriginal, freeRegs = freeIdx.filter((i) => i >= narma), first = freeIdx.length - freeRegs.length;
+      mapBack(map, freeRegs.map((i) => coefNat[i]!)).forEach((v, j) => { coefNat[freeRegs[j]!] = v; });
+      const M = freeIdx.map((_, i) => freeIdx.map((_, j) => (i >= first && j >= first ? map[i - first]![j - first]! : i === j ? 1 : 0)));
+      const MV = M.map((row) => freeIdx.map((_, j) => row.reduce((s, m, k) => s + m * varCoef[k]![j]!, 0)));
+      varCoef = MV.map((row) => M.map((other) => row.reduce((s, v, k) => s + v * other[k]!, 0)));
+    }
   }
   const npar = nFree + 1;
   const aic = method === "CSS" ? NaN : -2 * loglik + 2 * npar;
   if (code !== 0) warnings.push(`possible convergence problem: optim gave code = ${code}`);
   return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, Math.trunc(s), d, D], residuals: resid, method,
     nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };
+}
+
+/** Below this share outside the other regressors a regressor makes the fit change its coordinates (`regressionBasis`) */
+const ILL_CONDITIONED = 0.01;
+
+/**
+ * Regressors whose differenced columns are orthogonal over `rows`: each of `columns` less a combination of those before
+ * it. `map` (upper triangular, 1 on its diagonal) takes coefficients of the new columns to those of the old ones.
+ */
+function regressionBasis(columns: readonly (readonly number[])[], diffs: readonly (readonly number[])[], rows: readonly number[]): { columns: number[][]; map: number[][] } {
+  const k = columns.length, level: number[][] = [], diff: number[][] = [];
+  const map = columns.map((_, i) => columns.map((_, j) => (i === j ? 1 : 0)));
+  for (let j = 0; j < k; j++) {
+    let v = columns[j]!.slice(), w = diffs[j]!.slice();
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < j; i++) {
+      const q = diff[i]!; let qq = 0, qw = 0;
+      for (const t of rows) { qq += q[t]! ** 2; qw += q[t]! * w[t]!; }
+      const c = qw / qq;
+      v = v.map((e, t) => e - c * level[i]![t]!); w = w.map((e, t) => e - c * q[t]!);
+      for (let a = 0; a <= i; a++) map[a]![j]! -= c * map[a]![i]!;
+    }
+    level.push(v); diff.push(w);
+  }
+  return { columns: level, map };
+}
+
+/** The coefficients of the regressors as given, from those of `regressionBasis` */
+const mapBack = (map: readonly (readonly number[])[], b: readonly number[]): number[] => map.map((row) => row.reduce((s, m, j) => s + m * b[j]!, 0));
+
+/** The reverse of `mapBack` (`map` is upper triangular with ones on its diagonal) */
+function mapForward(map: readonly (readonly number[])[], b: readonly number[]): number[] {
+  const out = b.slice();
+  for (let i = out.length - 1; i >= 0; i--) for (let j = i + 1; j < out.length; j++) out[i]! -= map[i]![j]! * out[j]!;
+  return out;
 }
 
 function solveSymmetric(A: number[][], b: number[]): number[] {
